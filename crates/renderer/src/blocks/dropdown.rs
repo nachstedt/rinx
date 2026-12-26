@@ -445,6 +445,7 @@ mod tests {
                     nodes: vec![Node::paragraph(vec![InlineNode::Text("Item".to_string())])],
                     block: None,
                 }],
+                classes: Vec::new(),
             }],
             ..titled("Details")
         };

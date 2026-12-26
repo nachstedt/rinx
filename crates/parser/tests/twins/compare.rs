@@ -22,10 +22,12 @@ struct Outcome {
     messages: Vec<String>,
 }
 
-/// A configuration with fences of colons and math between dollar signs.
+/// A configuration with the extensions that write what reStructuredText can say.
 static EXTENDED: LazyLock<ParserConfig> = LazyLock::new(|| {
-    load_parser_config("[myst]\nenable_extensions = [\"colon_fence\", \"dollarmath\"]\n")
-        .expect("a configuration")
+    load_parser_config(
+        "[myst]\nenable_extensions = [\"attrs_block\", \"colon_fence\", \"dollarmath\"]\n",
+    )
+    .expect("a configuration")
 });
 
 /// The outcome of `text`, in the format of the suffix of `path`.

@@ -34,6 +34,7 @@ mod test_support;
 
 pub(in crate::directives) use block::{CODE_BLOCK_SPEC, CODE_SPEC, interpret_code_block};
 pub(in crate::directives) use dedent::{Dedent, apply_dedent};
+pub(crate) use emphasize::emphasized_lines;
 pub(in crate::directives) use emphasize::resolve_emphasize_lines;
 pub(in crate::directives) use highlight::{HIGHLIGHT_SPEC, interpret_highlight};
 pub(in crate::directives) use literal_include::{LITERAL_INCLUDE_SPEC, interpret_literal_include};

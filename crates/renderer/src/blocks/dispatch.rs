@@ -21,17 +21,15 @@ use super::figure::render_figure_directive;
 use super::glossary::{render_glossary, render_index_anchor};
 use super::image::render_image_directive;
 use super::line_block::render_line_block;
-use super::lists::{render_bullet_list, render_definition_list, render_enumerated_list};
+use super::lists::render_list;
 use super::math::render_math;
-use super::option_list::render_option_list;
 use super::page_sections::PageSections;
 use super::source_line::{LineExtent, mark_source_lines};
 use super::table_directive::{TableDirectiveParams, render_table_directive};
-use super::target_anchor::{
-    render_anonymous_target_anchor, render_slug_anchor, render_target_anchor,
-};
+use super::target_anchor::{render_slug_anchor, render_target};
 use super::uml::render_uml_directive;
 use crate::RenderCtx;
+use crate::class_attribute::class_attribute;
 use crate::inline::render_inline;
 use crate::link::draws_link;
 use crate::nav::{expand_toctree_entries, write_nav_list};
@@ -62,17 +60,11 @@ fn render_paragraph(
     html: &mut String,
     inlines: &[InlineNode],
     class: Option<&str>,
+    classes: &[String],
     ctx: &mut RenderCtx<'_>,
 ) {
-    match class {
-        Some(class) => {
-            let class_attr = html_escape::encode_double_quoted_attribute(class);
-            let _ = write!(html, "<p class=\"{class_attr}\">");
-        }
-        None => {
-            let _ = write!(html, "<p>");
-        }
-    }
+    let classes = class.into_iter().chain(classes.iter().map(String::as_str));
+    let _ = write!(html, "<p{}>", class_attribute(classes));
     render_inlines(html, inlines, ctx);
     let _ = writeln!(html, "</p>");
 }
@@ -116,34 +108,31 @@ pub(crate) fn render_nodes_with_paragraph_class(
         }
         match node {
             Node::Heading {
-                level, text, slug, ..
+                level,
+                text,
+                slug,
+                classes,
+                ..
             } => {
                 let id = ctx.current_section.clone().filter(|_| at_top_level);
                 render_slug_anchor(html, slug.as_ref(), ctx);
-                render_heading(html, *level, text, id.as_ref(), index == title_index, ctx);
+                let id = HeadingId {
+                    id: id.as_ref(),
+                    is_title: index == title_index,
+                };
+                render_heading(html, *level, text, id, classes, ctx);
             }
             Node::Paragraph {
-                content: inlines, ..
-            } => {
-                render_paragraph(html, inlines, paragraph_class, ctx);
-            }
-            Node::Target {
-                name,
-                destination: None,
+                content: inlines,
+                classes,
                 ..
             } => {
-                render_target_anchor(html, name.value(), ctx);
+                render_paragraph(html, inlines, paragraph_class, classes, ctx);
             }
-            Node::AnonymousTarget {
-                destination: None, ..
-            } => {
-                render_anonymous_target_anchor(html, node, ctx);
+            Node::Target { .. } | Node::AnonymousTarget { .. } => {
+                render_target(html, node, ctx);
             }
-            // External targets and comments produce no HTML output.
-            Node::Target { .. }
-            | Node::AnonymousTarget { .. }
-            | Node::Comment
-            | Node::SectionEnd { .. } => {}
+            Node::Comment | Node::SectionEnd { .. } => {}
             Node::Transition { .. } => {
                 let _ = writeln!(html, "<hr />");
             }
@@ -154,21 +143,16 @@ pub(crate) fn render_nodes_with_paragraph_class(
             Node::Directive { directive, .. } => {
                 render_directive(html, directive, ctx);
             }
-            Node::BulletList { items, .. } => render_bullet_list(html, items, ctx),
-            Node::EnumeratedList { start, items } => {
-                render_enumerated_list(html, *start, items, ctx);
-            }
-            Node::OptionList { items } => {
-                render_option_list(html, items, ctx);
-            }
-            Node::DefinitionList { items, classes } => {
-                render_definition_list(html, items, classes, ctx);
-            }
+            Node::BulletList { .. }
+            | Node::EnumeratedList { .. }
+            | Node::OptionList { .. }
+            | Node::DefinitionList { .. } => render_list(html, node, ctx),
             Node::Table {
                 header_rows,
                 body_rows,
+                classes,
                 ..
-            } => super::tables::render_table(html, header_rows, body_rows, ctx),
+            } => super::tables::render_table(html, header_rows, body_rows, classes, ctx),
             // A `::` block carries no options and names no language of its
             // own, but it is still highlighted — with whatever language the
             // enclosing `.. highlight::` set, exactly as Sphinx does.
@@ -176,25 +160,32 @@ pub(crate) fn render_nodes_with_paragraph_class(
                 language, content, ..
             } => {
                 let resolved = language.resolve(&ctx.highlight_language);
-                let force = ctx.highlight_force;
                 let layout =
                     super::code_block::CodeLayout::numbered_from(content, ctx.linenothreshold);
-                super::code_block::render_code(html, content, &resolved, &layout, force, None, ctx);
+                super::code_block::render_code(
+                    html,
+                    content,
+                    &resolved,
+                    &layout,
+                    ctx.highlight_force,
+                    None,
+                    ctx,
+                );
             }
             // A bare `>>>` block. Rendered like the `.. doctest::` directive
             // form, which is what Sphinx does — and, unlike the literal block
             // above, this one is also executed.
             Node::DoctestBlock { content, .. } => {
-                let rendered = render_bare_doctest_block(content, ctx);
-                html.push_str(&rendered);
+                html.push_str(&render_bare_doctest_block(content, ctx));
             }
             Node::LineBlock { items, .. } => render_line_block(html, items, ctx),
             Node::BlockQuote {
                 content,
                 attribution,
+                classes,
                 ..
             } => {
-                render_block_quote(html, content, attribution.as_deref(), ctx);
+                render_block_quote(html, content, attribution.as_deref(), classes, ctx);
             }
         }
         mark_source_lines(
@@ -208,25 +199,32 @@ pub(crate) fn render_nodes_with_paragraph_class(
     ctx.at_top_level = at_top_level;
 }
 
+/// What the page knows a heading by.
+#[derive(Clone, Copy)]
+struct HeadingId<'a> {
+    /// The anchor of its section, unless it starts none.
+    id: Option<&'a rinx_ast::SectionId>,
+    /// Whether it is the title of the document.
+    is_title: bool,
+}
+
 /// Renders one heading, with its section anchor and `:numbered:` number.
 fn render_heading(
     html: &mut String,
     level: u8,
     text: &[InlineNode],
-    id: Option<&rinx_ast::SectionId>,
-    is_title: bool,
+    HeadingId { id, is_title }: HeadingId<'_>,
+    classes: &[String],
     ctx: &mut RenderCtx<'_>,
 ) {
     let tag = format!("h{}", level.clamp(1, 6));
-    match id {
-        Some(id) => {
-            let escaped = html_escape::encode_double_quoted_attribute(id.as_str());
-            let _ = write!(html, "<{tag} id=\"{escaped}\">");
-        }
-        None => {
-            let _ = write!(html, "<{tag}>");
-        }
+    let class = class_attribute(classes.iter().map(String::as_str));
+    let _ = write!(html, "<{tag}{class}");
+    if let Some(id) = id {
+        let escaped = html_escape::encode_double_quoted_attribute(id.as_str());
+        let _ = write!(html, " id=\"{escaped}\"");
     }
+    html.push('>');
     // A `.. contents::` covering this heading with `:backlinks:` other than
     // `none` wraps it in a link back to the table of contents — cloned out of
     // the map up front, since the map lives on `ctx` and every call below

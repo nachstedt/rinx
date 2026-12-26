@@ -94,6 +94,7 @@ fn test_image_paths_find_an_image_in_a_text_at_any_depth() {
                 name: None,
                 text: vec![inline("a.png", 3), inline("https://e.example/b.png", 3)],
                 block: None,
+                classes: Vec::new(),
             },
         ],
     );

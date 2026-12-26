@@ -593,6 +593,7 @@ fn test_analyze_registers_domain_object_nested_in_table_cell() {
                 }],
             }],
             block: None,
+            classes: Vec::new(),
         }],
     );
 
@@ -672,6 +673,7 @@ fn test_analyze_registers_domain_object_nested_in_bullet_list() {
                 })],
                 block: None,
             }],
+            classes: Vec::new(),
         }],
     );
 

@@ -82,6 +82,7 @@ mod tests {
             text: vec![InlineNode::Text(title.to_string())],
             slug: None,
             block: None,
+            classes: Vec::new(),
         }
     }
 

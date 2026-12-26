@@ -2,43 +2,67 @@
 
 use std::fmt::Write as _;
 
-use rinx_ast::{Checkbox, DefinitionListItem, Enumerator, ListItem};
+use rinx_ast::{Checkbox, DefinitionListItem, Enumerator, ListItem, Node};
 
 use super::dispatch::render_inlines;
+use super::option_list::render_option_list;
 use super::render_nodes;
 use super::source_line::{LineExtent, mark_source_lines};
 use crate::RenderCtx;
+use crate::class_attribute::class_attribute;
+
+/// Renders the list that `node` is, of whatever kind.
+pub(super) fn render_list(html: &mut String, node: &Node, ctx: &mut RenderCtx) {
+    match node {
+        Node::BulletList { items, classes, .. } => render_bullet_list(html, items, classes, ctx),
+        Node::EnumeratedList {
+            start,
+            items,
+            classes,
+        } => render_enumerated_list(html, *start, items, classes, ctx),
+        Node::OptionList { items } => render_option_list(html, items, ctx),
+        Node::DefinitionList { items, classes } => {
+            render_definition_list(html, items, classes, ctx);
+        }
+        _ => unreachable!("render_nodes routes every other variant to its own arm"),
+    }
+}
 
 /// Renders a bullet list.
-pub(super) fn render_bullet_list(html: &mut String, items: &[ListItem], ctx: &mut RenderCtx) {
-    html.push_str(if holds_tasks(items) {
-        "<ul class=\"contains-task-list\">\n"
-    } else {
-        "<ul>\n"
-    });
+fn render_bullet_list(
+    html: &mut String,
+    items: &[ListItem],
+    classes: &[String],
+    ctx: &mut RenderCtx,
+) {
+    let classes = task_class(items)
+        .into_iter()
+        .chain(classes.iter().map(String::as_str));
+    let _ = writeln!(html, "<ul{}>", class_attribute(classes));
     render_list_items(html, items, ctx);
     let _ = writeln!(html, "</ul>");
 }
 
 /// Renders an enumerated list that begins with `start`.
-pub(super) fn render_enumerated_list(
+fn render_enumerated_list(
     html: &mut String,
     start: Enumerator,
     items: &[ListItem],
+    classes: &[String],
     ctx: &mut RenderCtx,
 ) {
-    let _ = writeln!(
-        html,
-        "{}",
-        open_enumerated_list_tag(start, holds_tasks(items))
-    );
+    let classes = task_class(items)
+        .into_iter()
+        .chain(classes.iter().map(String::as_str));
+    let _ = writeln!(html, "{}", open_enumerated_list_tag(start, classes));
     render_list_items(html, items, ctx);
     let _ = writeln!(html, "</ol>");
 }
 
-/// Whether one of `items` can be checked off, for which its list has a class.
-fn holds_tasks(items: &[ListItem]) -> bool {
-    items.iter().any(|item| item.checkbox.is_some())
+/// The class of a list of `items`, one of which can be checked off.
+fn task_class(items: &[ListItem]) -> Option<&'static str> {
+    let holds_tasks = items.iter().any(|item| item.checkbox.is_some());
+    holds_tasks.then_some("contains-task-list")
 }
 
 /// Renders the `<li>` elements shared by both list kinds.
@@ -85,19 +109,14 @@ fn checkbox_tag(checkbox: Checkbox) -> String {
 
 /// Renders a definition list with `classes`, each item's `<dt>` naming its
 /// lines.
-pub(super) fn render_definition_list(
+fn render_definition_list(
     html: &mut String,
     items: &[DefinitionListItem],
     classes: &[String],
     ctx: &mut RenderCtx,
 ) {
-    if classes.is_empty() {
-        let _ = writeln!(html, "<dl>");
-    } else {
-        let classes = classes.join(" ");
-        let classes = html_escape::encode_double_quoted_attribute(&classes);
-        let _ = writeln!(html, "<dl class=\"{classes}\">");
-    }
+    let classes = class_attribute(classes.iter().map(String::as_str));
+    let _ = writeln!(html, "<dl{classes}>");
     for item in items {
         let from = html.len();
         let _ = write!(html, "<dt>");
@@ -126,17 +145,12 @@ pub(super) fn render_definition_list(
 /// suppressed in CSS, so the starting point is additionally handed to the
 /// counter as an inline `counter-reset`; the `start` attribute is still
 /// present so the list numbers correctly without the stylesheet.
-fn open_enumerated_list_tag(start: Enumerator, holds_tasks: bool) -> String {
-    let mut tag = format!(
-        "<ol class=\"{} {}{}\"",
-        start.sequence().css_class(),
-        start.format().css_class(),
-        if holds_tasks {
-            " contains-task-list"
-        } else {
-            ""
-        }
-    );
+fn open_enumerated_list_tag<'c>(
+    start: Enumerator,
+    classes: impl IntoIterator<Item = &'c str>,
+) -> String {
+    let own = [start.sequence().css_class(), start.format().css_class()];
+    let mut tag = format!("<ol{}", class_attribute(own.into_iter().chain(classes)));
     if start.ordinal() != 1 {
         let _ = write!(tag, " start=\"{}\"", start.ordinal());
     }
@@ -181,6 +195,7 @@ mod tests {
                     block: None,
                 },
             ],
+            classes: Vec::new(),
         }
     }
 
@@ -207,6 +222,7 @@ mod tests {
                         block: None,
                     },
                 ],
+                classes: Vec::new(),
             }],
         );
         let index = ProjectIndex::default();
@@ -240,10 +256,12 @@ mod tests {
                                 )])],
                                 block: None,
                             }],
+                            classes: Vec::new(),
                         },
                     ],
                     block: None,
                 }],
+                classes: Vec::new(),
             }],
         );
         let index = ProjectIndex::default();
@@ -271,6 +289,7 @@ mod tests {
                     ],
                     block: None,
                 }],
+                classes: Vec::new(),
             }],
         );
         let index = ProjectIndex::default();
@@ -475,6 +494,7 @@ mod tests {
                     ],
                     block: None,
                 }],
+                classes: Vec::new(),
             }],
         );
         let index = ProjectIndex::default();
@@ -590,6 +610,7 @@ mod tests {
                 item(None, vec![paragraph()]),
                 item(checkbox(true, false), vec![]),
             ],
+            classes: Vec::new(),
         };
 
         // When

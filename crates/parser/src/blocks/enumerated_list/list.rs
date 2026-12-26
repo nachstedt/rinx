@@ -138,6 +138,7 @@ pub(crate) fn try_parse_enumerated_list(
         Node::EnumeratedList {
             start: state.start,
             items,
+            classes: Vec::new(),
         },
     ))
 }

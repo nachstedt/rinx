@@ -230,6 +230,7 @@ mod tests {
             level: 1,
             text: vec![InlineNode::Text(title.to_string())],
             block: None,
+            classes: Vec::new(),
         }
     }
 
@@ -342,6 +343,7 @@ mod tests {
                 nodes: vec![external("Python", "https://python.org")],
                 block: None,
             }],
+            classes: Vec::new(),
         }];
 
         // When

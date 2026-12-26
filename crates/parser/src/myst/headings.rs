@@ -52,6 +52,7 @@ impl Lowering<'_, '_> {
             text,
             slug,
             block: ctx.record_block_lines(line),
+            classes: Vec::new(),
         }
     }
 

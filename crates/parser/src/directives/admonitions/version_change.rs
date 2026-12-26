@@ -98,6 +98,7 @@ fn parse_explanation(invocation: &DirectiveInvocation<'_, '_>) -> Option<Node> {
     Some(Node::Paragraph {
         content: parse_inline_lines(lines, ctx)?,
         block: ctx.record_block_lines(extent),
+        classes: Vec::new(),
     })
 }
 

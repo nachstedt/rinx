@@ -31,6 +31,36 @@ pub(super) struct Attributes<'a> {
     state: &'a MarkdownState,
 }
 
+/// Reports all of `attributes`, for which `element` has no use whatever they are.
+/// `place` and `state` are as in [`Attributes::new`].
+pub(super) fn refuse_attributes<'a>(
+    attributes: impl IntoIterator<Item = &'a Attribute>,
+    element: &str,
+    place: &dyn Fn(ZeroBasedSpan) -> Option<Span>,
+    state: &MarkdownState,
+) {
+    for unused in attributes {
+        state.report(unused_attribute(
+            unused,
+            format_args!("has no effect on {element}"),
+            place,
+        ));
+    }
+}
+
+/// The report that `unused` is so for `reason`.
+fn unused_attribute(
+    unused: &Attribute,
+    reason: fmt::Arguments<'_>,
+    place: &dyn Fn(ZeroBasedSpan) -> Option<Span>,
+) -> Diagnostic {
+    Diagnostic::at(
+        DiagnosticCode::AttributeUnused,
+        format!("`{unused}` {reason}"),
+        place(unused.span),
+    )
+}
+
 impl<'a> Attributes<'a> {
     pub(super) fn new(
         attributes: impl IntoIterator<Item = &'a Attribute>,
@@ -105,13 +135,18 @@ impl<'a> Attributes<'a> {
         let attribute = self.take(names)?;
         let value = read(&attribute.value);
         if value.is_none() {
-            self.state.report(Diagnostic::at(
-                DiagnosticCode::AttributeInvalidValue,
-                format!("`{attribute}` is not used: it takes {takes}"),
-                (self.place)(attribute.span),
-            ));
+            self.report_value(attribute, &format!("it takes {takes}"));
         }
         value
+    }
+
+    /// Reports that the value of `attribute` is wrong in the way `message` says.
+    pub(super) fn report_value(&self, attribute: &Attribute, message: &str) {
+        self.state.report(Diagnostic::at(
+            DiagnosticCode::AttributeInvalidValue,
+            format!("`{attribute}`: {message}"),
+            (self.place)(attribute.span),
+        ));
     }
 
     /// Reports the attributes that `element` had no use for.
@@ -131,11 +166,8 @@ impl<'a> Attributes<'a> {
     }
 
     fn report_unused(&self, unused: &Attribute, reason: fmt::Arguments<'_>) {
-        self.state.report(Diagnostic::at(
-            DiagnosticCode::AttributeUnused,
-            format!("`{unused}` {reason}"),
-            (self.place)(unused.span),
-        ));
+        self.state
+            .report(unused_attribute(unused, reason, self.place));
     }
 }
 
@@ -249,6 +281,6 @@ mod tests {
 
         // Then
         assert_eq!(read, [Some(1), None, None]);
-        assert_eq!(reported, ["`b=x` is not used: it takes a number"]);
+        assert_eq!(reported, ["`b=x`: it takes a number"]);
     }
 }

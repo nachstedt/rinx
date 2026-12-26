@@ -1,0 +1,69 @@
+What attributes say in Markdown and options or other markup in reStructuredText.
+
+%%% lines of code
+.. _numbered:
+
+.. code-block:: python
+   :lineno-start: 5
+   :emphasize-lines: 1,3-
+   :class: wide narrow
+
+   a = 1
+   b = 2
+   c = 3
+%%%
+{#numbered .wide .narrow}
+{lineno-start=5 emphasize-lines="1,3-"}
+```python
+a = 1
+b = 2
+c = 3
+```
+
+%%% the attribution of a quote
+.. _said:
+
+   To *be*
+
+   -- W. *Shakespeare*
+%%%
+{#said attribution="W. *Shakespeare*"}
+> To *be*
+
+%%% numbered lists
+a) one
+b) two
+
+.. a comment
+
+I. one
+II. two
+%%%
+{style=lower-alpha}
+1) one
+2) two
+
+% a comment
+
+{style=upper-roman}
+1. one
+2. two
+
+%%% a table with a title
+.. _parts:
+
+.. table:: Parts
+   :class: wide
+
+   === ===
+   a   b
+   === ===
+   c   d
+   === ===
+%%%
+```{table} Parts
+{#parts .wide}
+| a | b |
+|---|---|
+| c | d |
+```

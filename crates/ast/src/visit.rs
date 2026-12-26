@@ -42,6 +42,7 @@ use crate::node::Node;
 ///         nodes: vec![Node::Comment],
 ///         block: None,
 ///     }],
+///     classes: Vec::new(),
 /// }];
 ///
 /// let mut seen = 0;
@@ -157,6 +158,7 @@ mod tests {
                 nodes: vec![Node::Transition { block: None }],
                 block: None,
             }],
+            classes: Vec::new(),
         }];
 
         // When
@@ -234,6 +236,7 @@ mod tests {
                     block: None,
                 },
             ],
+            classes: Vec::new(),
         }];
 
         // When
@@ -292,6 +295,7 @@ mod tests {
             content: vec![diagram("nested-in-block-quote")],
             attribution: None,
             block: None,
+            classes: Vec::new(),
         }];
 
         // When
@@ -308,6 +312,7 @@ mod tests {
             header_rows: vec![row_with(vec![diagram("in-header")])],
             body_rows: vec![row_with(vec![diagram("in-body")])],
             block: None,
+            classes: Vec::new(),
         }];
 
         // When
@@ -413,6 +418,7 @@ mod tests {
                     })],
                     block: None,
                 }],
+                classes: Vec::new(),
             }],
         })];
 

@@ -6,6 +6,7 @@ use std::fmt::Write as _;
 
 use super::render_nodes;
 use crate::RenderCtx;
+use crate::class_attribute::class_attribute;
 
 /// Renders a bare grid or simple table — [`rinx_ast::Node::Table`],
 /// as opposed to the `.. table::`-wrapped or `list-table`/`csv-table` forms,
@@ -15,9 +16,14 @@ pub(crate) fn render_table(
     html: &mut String,
     header_rows: &[TableRow],
     body_rows: &[TableRow],
+    classes: &[String],
     ctx: &mut RenderCtx<'_>,
 ) {
-    let _ = writeln!(html, "<table>");
+    let _ = writeln!(
+        html,
+        "<table{}>",
+        class_attribute(classes.iter().map(String::as_str))
+    );
     if !header_rows.is_empty() {
         let _ = writeln!(html, "<thead>");
         for row in header_rows {
@@ -131,6 +137,7 @@ mod tests {
                     ],
                 }],
                 block: None,
+                classes: Vec::new(),
             }],
         );
         let index = ProjectIndex::default();
@@ -163,6 +170,7 @@ mod tests {
                     }],
                 }],
                 block: None,
+                classes: Vec::new(),
             }],
         );
         let index = ProjectIndex::default();
@@ -195,6 +203,7 @@ mod tests {
                     }],
                 }],
                 block: None,
+                classes: Vec::new(),
             }],
         );
         let index = ProjectIndex::default();

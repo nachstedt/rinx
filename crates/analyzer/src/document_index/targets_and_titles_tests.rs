@@ -28,6 +28,7 @@ fn test_analyze_returns_default_index_for_populated_document() {
             level: 1,
             text: vec![InlineNode::Text("Title".to_string())],
             block: None,
+            classes: Vec::new(),
         }],
     );
 
@@ -78,6 +79,7 @@ fn test_analyze_extracts_h1_title() {
                 level: 1,
                 text: vec![InlineNode::Text("My Title".to_string())],
                 block: None,
+                classes: Vec::new(),
             },
             Node::Heading {
                 slug: None,
@@ -85,6 +87,7 @@ fn test_analyze_extracts_h1_title() {
                 level: 1,
                 text: vec![InlineNode::Text("Ignored Second H1".to_string())],
                 block: None,
+                classes: Vec::new(),
             },
         ],
     );
@@ -141,6 +144,7 @@ fn test_analyze_extracts_h1_title_as_plain_text_when_heading_has_domain_object_r
                 InlineNode::Text(" Module".to_string()),
             ],
             block: None,
+            classes: Vec::new(),
         }],
     );
 
@@ -228,6 +232,7 @@ fn test_analyze_registers_target_nested_in_table_cell() {
                 }],
             }],
             block: None,
+            classes: Vec::new(),
         }],
     );
 
@@ -869,6 +874,7 @@ fn heading(title: &str) -> Node {
         level: 2,
         text: vec![InlineNode::Text(title.to_string())],
         block: None,
+        classes: Vec::new(),
     }
 }
 
@@ -1206,6 +1212,7 @@ fn test_analyze_records_the_anchor_of_a_label_a_section_has_the_id_of() {
                 level: 1,
                 text: vec![InlineNode::Text("Setup".to_string())],
                 block: None,
+                classes: Vec::new(),
             },
             label("setup"),
             Node::paragraph(vec![InlineNode::Text("Text.".to_string())]),
@@ -1276,6 +1283,7 @@ fn test_analyze_registers_a_label_inside_a_block_quote() {
             content: vec![label("quoted")],
             attribution: None,
             block: None,
+            classes: Vec::new(),
         }],
     );
 

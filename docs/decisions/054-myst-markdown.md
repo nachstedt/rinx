@@ -423,6 +423,9 @@ where it can:
   literal, `lineno-start` and `emphasize-lines` on a code block, `width`,
   `height` and `align` on an image, `start` and `style` on a list,
   `attribution` on a quote.
+- Above a block, `myst/block_attributes.rs` sets them on the node that the block
+  became, so that the lowering of each kind of block need not know of them. The
+  classes of a heading are on its `<h2>`, for the page has no element for a section.
 - Anything else is reported as `attribute.unused`, and a value that the option does
   not take as `attribute.invalid-value`. MyST-Parser leaves out most of it without a
   word.
@@ -854,7 +857,20 @@ the MiniJinja that renders templates, and the parser does the rest
     reported. MyST-Parser does so for the values of `width`, `height`, `align` and
     `emphasize-lines` alone.
 60. The id of a link to an address can be linked to. Sphinx does not find it.
-61. The `title` of an image's attributes is shown, as that of the image is.
+61. The `title` of an image's attributes is shown, as that of the image is. That of a
+    link can be written as `title`, not as `reftitle`, docutils' own name for it.
+62. Attributes above a block that MyST-Parser gives none are reported: a transition,
+    a formula, HTML, a comment, a label, an alert, a directive. So are those that no
+    block follows. For a formula they do not become options, for it has a label.
+63. A numbered list keeps its numbers when `style` names none docutils has, or one
+    that cannot write the first number. Sphinx writes `start=…` as it stands, even if
+    it is no number.
+64. A wrong entry of `emphasize-lines` leaves out itself, as in a directive, and a
+    `lineno-start` below 1 is reported. Sphinx leaves out all the lines for the
+    former, and says nothing about the latter.
+65. Attributes above the caption of a `{figure}`: the id is that of the figure, and a
+    class is reported, where docutils drops both. A `(label)=` above it or the table of
+    `{table}` does the same.
 
 ## Alternatives considered
 

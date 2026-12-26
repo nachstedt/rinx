@@ -123,6 +123,7 @@ mod tests {
                 nodes: vec![index_directive()],
                 block: None,
             }],
+            classes: Vec::new(),
         }];
         let mut counter = 0;
 
@@ -207,6 +208,7 @@ mod tests {
                 }],
             }],
             block: None,
+            classes: Vec::new(),
         }];
         let mut counter = 0;
 
@@ -233,6 +235,7 @@ mod tests {
                     nodes: vec![index_directive()],
                     block: None,
                 }],
+                classes: Vec::new(),
             },
         ];
         let mut counter = 0;
@@ -256,6 +259,7 @@ mod tests {
             content: vec![index_directive()],
             attribution: None,
             block: None,
+            classes: Vec::new(),
         }];
         let mut counter = 0;
 

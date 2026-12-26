@@ -817,6 +817,7 @@ mod tests {
                 content: vec![Node::paragraph(vec![InlineNode::Text("Red".to_string())])],
                 attribution: None,
                 block: None,
+                classes: Vec::new(),
             }]
         );
     }

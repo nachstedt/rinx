@@ -187,6 +187,7 @@ mod tests {
                 level: 1,
                 text: vec![InlineNode::Text(format!("Title of {path}"))],
                 block: None,
+                classes: Vec::new(),
             };
             Document::new(path.to_string(), vec![heading])
         };

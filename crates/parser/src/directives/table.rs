@@ -11,11 +11,12 @@
 use crate::diagnostics::Diagnostics;
 use crate::directives::error_node::malformed_directive;
 use crate::directives::inline_text::parse_title_argument;
-use crate::directives::invocation::{DirectiveInvocation, ParseState, single};
+use crate::directives::invocation::{DirectiveInvocation, ParseState};
 use crate::directives::options::{DirectiveOptions, classify_options};
 use crate::directives::spec::{Arguments, DirectiveSpec};
 use crate::directives::table_options::{CommonTableOptions, TableOption, read_table_option};
 use crate::directives::table_widths::widths_for_columns;
+use crate::directives::targets_above::take_targets_above;
 use crate::section_levels::SectionLevels;
 use rinx_ast::{DiagnosticCode, Directive, InlineNode, Node, SourceFormat};
 
@@ -38,19 +39,18 @@ pub(in crate::directives) fn interpret_table(
     input: &DirectiveInvocation<'_, '_>,
     state: &mut ParseState<'_>,
 ) -> Vec<rinx_ast::Node> {
-    single(parse_table_directive(
-        input,
-        state.section_levels,
-        state.diagnostics,
-    ))
+    let (mut nodes, table) = parse_table_directive(input, state.section_levels, state.diagnostics);
+    nodes.push(Node::directive(table));
+    nodes
 }
 
-/// Parses a `.. table::` directive, its argument the table's title.
+/// Parses a `.. table::` directive, its argument the table's title. The targets
+/// that the content has above the table come with it.
 pub(in crate::directives) fn parse_table_directive(
     invocation: &DirectiveInvocation<'_, '_>,
     section_levels: &mut SectionLevels,
     diagnostics: &mut Diagnostics,
-) -> Directive {
+) -> (Vec<Node>, Directive) {
     let ctx = &invocation.ctx;
     let mut title = parse_title_argument(invocation);
 
@@ -66,6 +66,8 @@ pub(in crate::directives) fn parse_table_directive(
     // parses whose diagnostics must point at the right source line, which the
     // content's own context does.
     let mut body_nodes = invocation.content().parse(section_levels, diagnostics);
+    let is_table = |node: &Node| matches!(node, Node::Table { .. });
+    let targets = take_targets_above(&mut body_nodes, ctx.format(), is_table);
     if let Some(rest) = take_wrapped_title(&mut body_nodes, invocation) {
         title = Some(joined_title(title.unwrap_or_default(), rest));
     }
@@ -75,12 +77,15 @@ pub(in crate::directives) fn parse_table_directive(
         Node::Table {
             header_rows,
             body_rows,
+            classes,
             ..
         },
     ] = body_nodes.as_slice()
     else {
-        return malformed_table_directive(node_count, invocation, diagnostics);
+        let malformed = malformed_table_directive(node_count, invocation, diagnostics);
+        return (targets, malformed);
     };
+    options.classes.extend_from_slice(classes);
 
     let ncols = body_rows
         .first()
@@ -90,7 +95,7 @@ pub(in crate::directives) fn parse_table_directive(
         .widths
         .and_then(|widths| widths_for_columns(widths, ncols, DIRECTIVE, diagnostics));
 
-    Directive::Table {
+    let table = Directive::Table {
         title,
         widths,
         width: options.width,
@@ -99,7 +104,8 @@ pub(in crate::directives) fn parse_table_directive(
         name: options.name,
         header_rows: header_rows.clone(),
         body_rows: body_rows.clone(),
-    }
+    };
+    (targets, table)
 }
 
 /// Takes the rest of a title wrapped onto the lines below out of `nodes`, the
@@ -122,7 +128,15 @@ fn take_wrapped_title(
         // An option in the wrong place, which would be lost in the title.
         return None;
     }
-    if let [Node::Paragraph { content, .. }, Node::Table { .. }] = &mut nodes[..] {
+    // With attributes it is a paragraph of its own.
+    if let [
+        Node::Paragraph {
+            content, classes, ..
+        },
+        Node::Table { .. },
+    ] = &mut nodes[..]
+        && classes.is_empty()
+    {
         let title = std::mem::take(content);
         nodes.remove(0);
         return Some(title);
@@ -317,7 +331,8 @@ mod tests {
             &mut diagnostics,
             &ctx,
         );
-        let directive = parse_table_directive(&invocation, &mut section_levels, &mut diagnostics);
+        let (_, directive) =
+            parse_table_directive(&invocation, &mut section_levels, &mut diagnostics);
         (directive, diagnostics)
     }
 

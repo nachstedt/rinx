@@ -411,6 +411,7 @@ pub(super) fn try_parse_heading(
             name,
             text,
             block: ctx.record_block_lines(ctx.line_span(text_line, lines[text_line])),
+            classes: Vec::new(),
         },
     ))
 }

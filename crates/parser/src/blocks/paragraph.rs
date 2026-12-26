@@ -130,6 +130,7 @@ pub(super) fn parse_paragraph(
         let paragraph = Node::Paragraph {
             content: inlines,
             block: ctx.record_block_lines(written_extent(lines, i, current_pos_line - i, ctx)),
+            classes: Vec::new(),
         };
         let mut nodes = vec![paragraph];
         nodes.extend(literal_node);

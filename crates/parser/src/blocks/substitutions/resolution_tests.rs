@@ -359,6 +359,7 @@ fn test_resolves_a_reference_inside_a_heading() {
             level: 1,
             text: vec![InlineNode::Text("Version ".to_string()), reference("v")],
             block: None,
+            classes: Vec::new(),
         },
     ];
     let mut diagnostics = Diagnostics::default();

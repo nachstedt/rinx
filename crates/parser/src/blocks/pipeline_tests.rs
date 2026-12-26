@@ -532,6 +532,7 @@ fn test_parse_escaped_double_colon_introduces_no_literal_block() {
                 content: vec![Node::paragraph(vec![InlineNode::Text("code".into())])],
                 attribution: None,
                 block: None,
+                classes: Vec::new(),
             },
         ]
     );

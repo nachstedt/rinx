@@ -116,6 +116,7 @@ fn test_analyze_registers_genindex_entry_for_index_directive_nested_in_bullet_li
                 })],
                 block: None,
             }],
+            classes: Vec::new(),
         }],
     );
 

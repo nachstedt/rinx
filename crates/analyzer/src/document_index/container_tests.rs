@@ -28,6 +28,7 @@ fn block_quote(content: Vec<Node>) -> Node {
         content,
         attribution: None,
         block: None,
+        classes: Vec::new(),
     }
 }
 

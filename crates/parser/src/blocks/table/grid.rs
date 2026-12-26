@@ -180,6 +180,7 @@ pub(crate) fn try_parse_grid_table(
             header_rows,
             body_rows,
             block: None,
+            classes: Vec::new(),
         },
     ))
 }

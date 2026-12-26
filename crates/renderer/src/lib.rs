@@ -17,6 +17,7 @@ mod asset_href;
 mod blocks;
 mod broken_link;
 mod chart;
+mod class_attribute;
 pub mod config;
 mod copied_content;
 mod embedded_assets;
@@ -623,6 +624,7 @@ mod tests {
                     level: 1,
                     text: vec![InlineNode::Text("Guide".to_string())],
                     block: None,
+                    classes: Vec::new(),
                 },
                 Node::Heading {
                     slug: None,
@@ -630,6 +632,7 @@ mod tests {
                     level: 2,
                     text: vec![InlineNode::Text("Install".to_string())],
                     block: None,
+                    classes: Vec::new(),
                 },
             ],
         );
@@ -669,6 +672,7 @@ mod tests {
                 level: 2,
                 text: vec![InlineNode::Text("Install".to_string())],
                 block: None,
+                classes: Vec::new(),
             }],
         );
         let mut numbers = rinx_index::DocumentNumbers::default();
@@ -702,6 +706,7 @@ mod tests {
                 level: 1,
                 text: vec![InlineNode::Text("Guide".to_string())],
                 block: None,
+                classes: Vec::new(),
             }],
         );
         let index = ProjectIndex::default();
@@ -737,6 +742,7 @@ mod tests {
                     level: 1,
                     text: vec![InlineNode::Text("Title".to_string())],
                     block: None,
+                    classes: Vec::new(),
                 },
                 Node::paragraph(vec![rinx_ast::InlineNode::Text("Paragraph".to_string())]),
                 Node::Heading {
@@ -745,6 +751,7 @@ mod tests {
                     level: 1,
                     text: vec![InlineNode::Text("Another Heading".to_string())],
                     block: None,
+                    classes: Vec::new(),
                 },
             ],
         );
@@ -782,6 +789,7 @@ mod tests {
                     InlineNode::Text(" Module".to_string()),
                 ],
                 block: None,
+                classes: Vec::new(),
             }],
         );
         let mut index = ProjectIndex::default();
@@ -814,6 +822,7 @@ mod tests {
                     level: 1,
                     text: vec![InlineNode::Text("Title <script>".to_string())],
                     block: None,
+                    classes: Vec::new(),
                 },
                 Node::paragraph(vec![rinx_ast::InlineNode::Text("A & B > C".to_string())]),
             ],
@@ -840,6 +849,7 @@ mod tests {
                 level: 1,
                 text: vec![InlineNode::Text("Top".to_string())],
                 block: None,
+                classes: Vec::new(),
             }],
         );
         let index = ProjectIndex::default();
@@ -861,6 +871,7 @@ mod tests {
                 level: 2,
                 text: vec![InlineNode::Text("Sub".to_string())],
                 block: None,
+                classes: Vec::new(),
             }],
         );
         let index = ProjectIndex::default();
@@ -882,6 +893,7 @@ mod tests {
                 level: 6,
                 text: vec![InlineNode::Text("Deep".to_string())],
                 block: None,
+                classes: Vec::new(),
             }],
         );
         let index = ProjectIndex::default();
@@ -903,6 +915,7 @@ mod tests {
                 level: 7,
                 text: vec![InlineNode::Text("VeryDeep".to_string())],
                 block: None,
+                classes: Vec::new(),
             }],
         );
         let index = ProjectIndex::default();
@@ -1399,6 +1412,7 @@ Para.
                         }],
                         block: None,
                     }],
+                    classes: Vec::new(),
                 },
                 Node::paragraph(vec![InlineNode::AnonymousReference {
                     text: "here".to_string(),

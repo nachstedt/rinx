@@ -450,6 +450,7 @@ mod tests {
                 header_rows: vec![table_row(&["Fruit", "Colour"])],
                 body_rows: vec![table_row(&["Apple", "Red"])],
                 block: None,
+                classes: Vec::new(),
             }],
         );
 

@@ -113,6 +113,7 @@ mod tests {
             content,
             attribution: attribution.map(|text| vec![InlineNode::Text(text.to_string())]),
             block: None,
+            classes: Vec::new(),
         }
     }
 
@@ -206,6 +207,7 @@ mod tests {
             Node::BulletList {
                 bullet: '-',
                 items: vec![item("first"), item("last")],
+                classes: Vec::new(),
             },
             external("https://one.example"),
         ];

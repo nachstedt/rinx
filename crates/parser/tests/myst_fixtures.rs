@@ -107,7 +107,7 @@ const UNKNOWN: &[&str] = &[
 
 /// A configuration with the extensions of the files for them.
 static EXTENDED: LazyLock<ParserConfig> = LazyLock::new(|| {
-    let text = "[myst]\nenable_extensions = [\"alert\", \"amsmath\", \"attrs_inline\", \"colon_fence\", \"deflist\", \"dollarmath\", \
+    let text = "[myst]\nenable_extensions = [\"alert\", \"amsmath\", \"attrs_block\", \"attrs_inline\", \"colon_fence\", \"deflist\", \"dollarmath\", \
                 \"gfm_autolink\", \"linkify\", \
                 \"replacements\", \"smartquotes\", \"strikethrough\", \"substitution\", \
                 \"tasklist\"]\nstrikethrough_single_tilde = true\n";
@@ -116,13 +116,16 @@ static EXTENDED: LazyLock<ParserConfig> = LazyLock::new(|| {
 
 /// The attributes of docutils' nodes that are compared, where not empty. Not the
 /// `level` of a rubric, which Sphinx does not show.
-const ATTRIBUTES: [&str; 13] = [
+const ATTRIBUTES: [&str; 14] = [
     "refuri", "reftitle", "uri", "alt", "title", "start", "checked", "disabled", "width", "height",
-    "align", "target", "rel",
+    "align", "target", "rel", "enumtype",
 ];
 
 /// The nodes whose classes are compared.
-const WITH_CLASSES: [&str; 10] = [
+const WITH_CLASSES: [&str; 13] = [
+    "paragraph",
+    "block_quote",
+    "enumerated_list",
     "inline",
     "literal",
     "reference",
@@ -278,6 +281,12 @@ impl Outline {
         self.lines.push(format!("<{shown}>"));
     }
 
+    /// Opens the node `name` with the classes in `fields`.
+    fn classified(&mut self, name: &str, fields: &Value) {
+        let classes = strings(&fields["classes"]);
+        self.open(name, &[("classes", Some(&classes))]);
+    }
+
     fn text(&mut self, text: &str) {
         let lines = text.lines().map(str::trim).filter(|line| !line.is_empty());
         self.lines.extend(lines.map(str::to_string));
@@ -298,7 +307,7 @@ impl Outline {
                 self.inlines(&fields["text"]);
             }
             "Paragraph" => {
-                self.open("paragraph", &[]);
+                self.classified("paragraph", fields);
                 self.inlines(&fields["content"]);
             }
             "BulletList" => {
@@ -308,7 +317,8 @@ impl Outline {
                     items.any(|item| item["checkbox"].is_object())
                 });
                 let class = holds_tasks.then_some("contains-task-list");
-                self.open("bullet_list", &[("classes", class)]);
+                let classes = strings(&fields["classes"]);
+                self.open("bullet_list", &[("classes", class.or(Some(&classes)))]);
                 self.items(&fields["items"]);
             }
             "DefinitionList" => {
@@ -331,12 +341,20 @@ impl Outline {
             "EnumeratedList" => {
                 let start = fields["start"]["ordinal"].to_string();
                 let start = Some(start.as_str()).filter(|start| *start != "1");
-                self.open("enumerated_list", &[("start", start)]);
+                let enumtype = fields["start"]["sequence"].as_str().map(str::to_lowercase);
+                let classes = strings(&fields["classes"]);
+                let attributes = [
+                    ("start", start),
+                    ("enumtype", enumtype.as_deref()),
+                    ("classes", Some(classes.as_str())),
+                ];
+                self.open("enumerated_list", &attributes);
                 self.items(&fields["items"]);
             }
             "BlockQuote" => {
-                self.open("block_quote", &[]);
+                self.classified("block_quote", fields);
                 self.blocks(&fields["content"]);
+                self.title("attribution", &fields["attribution"]);
             }
             "Table" => {
                 self.open("table", &[]);
@@ -442,7 +460,8 @@ impl Outline {
                 }
             }
             "Table" => {
-                self.open("table", &[]);
+                let align = fields["align"].as_str().map(str::to_lowercase);
+                self.open("table", &[("align", align.as_deref())]);
                 self.title("title", &fields["title"]);
                 self.rows("thead", &fields["header_rows"]);
                 self.rows("tbody", &fields["body_rows"]);
@@ -663,7 +682,11 @@ fn assert_same_nodes_with(config: &ParserConfig, file: &str, different: &[(&str,
         if title.starts_with("SKIP") || unknown_directive(text).is_some() {
             continue;
         }
-        let (expected, made) = (docutils_outline(tree), outline(text, config));
+        let (expected, mut made) = (docutils_outline(tree), outline(text, config));
+        if !tree.contains("<target") {
+            // The id of an attribute, which docutils has on the node below.
+            made.retain(|line| line != "<target>");
+        }
         let listed = different.iter().any(|(listed, _)| *listed == title);
         if (expected != made) != listed {
             let _ = writeln!(
@@ -689,6 +712,7 @@ fn test_the_nodes_of_the_extensions_are_those_of_myst_parser() {
     // Given / When / Then
     assert_same_nodes_with(&EXTENDED, include_str!("myst/amsmath.md"), &[]);
     assert_same_nodes_with(&EXTENDED, include_str!("myst/containers.md"), &[]);
+    assert_same_nodes_with(&EXTENDED, include_str!("myst/attributes.md"), &[]);
     assert_same_nodes_with(&EXTENDED, include_str!("myst/definition_lists.md"), &[]);
     assert_same_nodes_with(&EXTENDED, include_str!("myst/dollarmath.md"), &[]);
     assert_same_nodes_with(

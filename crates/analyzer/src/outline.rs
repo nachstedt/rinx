@@ -201,6 +201,7 @@ mod tests {
             level,
             text: vec![InlineNode::Text(title.to_string())],
             block: None,
+            classes: Vec::new(),
         }
     }
 
@@ -603,6 +604,7 @@ mod tests {
                     InlineNode::Text(" path".to_string()),
                 ],
                 block: None,
+                classes: Vec::new(),
             },
         ];
 
@@ -627,6 +629,7 @@ mod tests {
                     InlineNode::TitleReference("Dune".to_string()),
                 ],
                 block: None,
+                classes: Vec::new(),
             },
         ];
 
@@ -656,6 +659,7 @@ mod tests {
                     InlineNode::Text(" levels".to_string()),
                 ],
                 block: None,
+                classes: Vec::new(),
             },
         ];
 

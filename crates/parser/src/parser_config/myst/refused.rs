@@ -65,7 +65,6 @@ pub(super) const SETTINGS: &[(&str, Refusal)] = &[
 
 /// The extensions, those of `enable_extensions`.
 pub(super) const EXTENSIONS: &[(&str, Refusal)] = &[
-    ("attrs_block", Refusal::Step(17)),
     (
         "fieldlist",
         Refusal::Never("rinx reads no field list but the one at the head of a document"),

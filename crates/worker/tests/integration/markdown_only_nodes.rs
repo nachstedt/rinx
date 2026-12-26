@@ -6,8 +6,8 @@
 use rinx_analyzer::{IndexSettings, build_project_index_reporting};
 use rinx_ast::{
     AdvisoryTitle, AssetUri, Checkbox, Contents, DefinitionListItem, Directive, Document,
-    HyperlinkTarget, ImageOptions, InlineNode, LinkAddress, LinkAttributes, ListItem, Node,
-    TableAlign, TableCell, TableRow, TargetName, explicit_targets,
+    Enumerator, EnumeratorFormat, HyperlinkTarget, ImageOptions, InlineNode, LinkAddress,
+    LinkAttributes, ListItem, Node, TableAlign, TableCell, TableRow, TargetName, explicit_targets,
 };
 use rinx_entity::EntitySchema;
 use rinx_index::ProjectIndex;
@@ -40,6 +40,7 @@ fn heading(level: u8, text: Vec<InlineNode>) -> Node {
         name: None,
         text,
         block: None,
+        classes: Vec::new(),
     }
 }
 
@@ -326,6 +327,7 @@ fn test_tasks_and_further_definitions_define_what_they_hold() {
             nodes: vec![Node::paragraph(vec![text("Done.")]), target("a")],
             block: None,
         }],
+        classes: Vec::new(),
     };
     let terms = Node::DefinitionList {
         classes: vec!["myst".to_string()],
@@ -371,6 +373,7 @@ fn test_the_cells_of_an_aligned_column_carry_its_side() {
         header_rows: vec![row(["a", "b", "c"])],
         body_rows: vec![row(["1", "2", "3"])],
         block: None,
+        classes: Vec::new(),
     }]);
 
     // Then
@@ -382,4 +385,73 @@ fn test_the_cells_of_an_aligned_column_carry_its_side() {
         "{html}"
     );
     assert!(html.contains("<td class=\"text-right\"><p>3</p>"), "{html}");
+}
+
+#[test]
+fn test_blocks_have_their_classes_on_the_element_itself() {
+    // Given
+    let paragraph = || Node::paragraph(vec![text("t")]);
+    let item = || ListItem {
+        checkbox: None,
+        nodes: vec![paragraph()],
+        block: None,
+    };
+    let classes = || vec!["a".to_string(), "b\"<".to_string()];
+    let mut nodes = vec![
+        heading(1, vec![text("H")]),
+        paragraph(),
+        Node::BlockQuote {
+            content: vec![paragraph()],
+            attribution: None,
+            block: None,
+            classes: Vec::new(),
+        },
+        Node::BulletList {
+            bullet: '-',
+            items: vec![item()],
+            classes: Vec::new(),
+        },
+        Node::EnumeratedList {
+            start: Enumerator::arabic(EnumeratorFormat::Period, 1),
+            items: vec![item()],
+            classes: Vec::new(),
+        },
+        Node::Table {
+            header_rows: Vec::new(),
+            body_rows: Vec::new(),
+            block: None,
+            classes: Vec::new(),
+        },
+    ];
+    let plain = page(nodes.clone());
+    for node in &mut nodes {
+        if let Node::Heading { classes: own, .. }
+        | Node::Paragraph { classes: own, .. }
+        | Node::BlockQuote { classes: own, .. }
+        | Node::BulletList { classes: own, .. }
+        | Node::EnumeratedList { classes: own, .. }
+        | Node::Table { classes: own, .. } = node
+        {
+            *own = classes();
+        }
+    }
+
+    // When
+    let html = page(nodes);
+
+    // Then
+    for tag in [
+        "<h1 class=\"a b&quot;&lt;\" id=\"h\">",
+        "\n<p class=\"a b&quot;&lt;\">",
+        "<blockquote class=\"a b&quot;&lt;\">\n<p>",
+        "<ul class=\"a b&quot;&lt;\">",
+        "<ol class=\"arabic period a b&quot;&lt;\">",
+        "<table class=\"a b&quot;&lt;\">",
+    ] {
+        assert!(html.contains(tag), "{tag}: {html}");
+    }
+    let without = html
+        .replace(" a b&quot;&lt;", "")
+        .replace(" class=\"a b&quot;&lt;\"", "");
+    assert_eq!(without, plain);
 }

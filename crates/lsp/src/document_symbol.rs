@@ -518,6 +518,7 @@ mod tests {
             level,
             text: vec![InlineNode::Text(title.to_string())],
             block: span.map(|span| source_map.record_block_lines(span)),
+            classes: Vec::new(),
         }
     }
 
@@ -565,6 +566,7 @@ mod tests {
             level: 1,
             text,
             block: Some(source_map.record_block_lines(span_at(line, 3))),
+            classes: Vec::new(),
         };
         let raw = |html: &str| InlineNode::RawHtml(html.to_string());
         let broken = vec![

@@ -1,8 +1,8 @@
 //! `% noqa:` comments, and what the page has of any other comment.
 
-use rinx_ast::{DiagnosticCode, Node, Suppression, SuppressionCodes, retain_reportable};
+use rinx_ast::{DiagnosticCode, Document, Node, Suppression, SuppressionCodes, retain_reportable};
 
-use super::test_support::reported;
+use super::test_support::{parse_with, reported};
 use crate::parse_document;
 
 /// The first and last line a suppression covers, and whether it covers every
@@ -11,8 +11,13 @@ type Suppressed = (u32, u32, bool);
 
 /// The suppressions of `source`.
 fn suppressed(source: &str) -> Vec<Suppressed> {
+    suppressions_of(&parse_document("a.md", source))
+}
+
+/// The suppressions of `document`.
+fn suppressions_of(document: &Document) -> Vec<Suppressed> {
     let is_blanket = |codes: &SuppressionCodes| matches!(codes, SuppressionCodes::All);
-    parse_document("a.md", source)
+    document
         .suppressions
         .iter()
         .map(|at: &Suppression| (at.start_line, at.end_line, is_blanket(&at.codes)))
@@ -68,6 +73,22 @@ fn test_a_noqa_covers_the_next_block() {
     for (name, source, expected) in cases {
         // When / Then
         assert_eq!(suppressed(source), *expected, "{name}");
+    }
+}
+
+#[test]
+fn test_a_noqa_above_attributes_covers_them_and_their_block() {
+    for (source, expected) in [
+        ("% noqa\n{.a}\n\n{.b}\nc\nd\n\ne\n", vec![(2, 6, true)]),
+        ("% noqa\n{.a}\n\n{.b}\n", vec![(2, 4, true)]),
+        ("{.a}\n% noqa\nb\n", vec![(3, 3, true)]),
+    ] {
+        // Given / When
+        let settings = "enable_extensions = [\"attrs_block\"]\n";
+        let document = parse_with(settings, source).document;
+
+        // Then
+        assert_eq!(suppressions_of(&document), expected, "{source}");
     }
 }
 

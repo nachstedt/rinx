@@ -12,6 +12,7 @@ use rinx_markdown::{
     Text, ZeroBasedPosition,
 };
 
+use super::block_attributes::lines_with_attributes;
 use super::inlines::{lower_markup, read_markup};
 use super::links::refused_destination;
 use super::page_head::{PageHead, read_page_head};
@@ -196,7 +197,16 @@ impl Lowering<'_, '_> {
         let mut nodes = Vec::with_capacity(blocks.len());
         let mut empty_quotes = Vec::new();
         let mut noqa = PendingNoqa::default();
+        let mut attributes = Vec::new();
         for (index, block) in blocks.iter().enumerate() {
+            if let BlockKind::Attributes(group) = &block.kind {
+                if attributes.is_empty() {
+                    let lines = lines_with_attributes(&blocks[index..]);
+                    noqa.resolve(lines.start, lines.len(), self.diagnostics, ctx);
+                }
+                attributes.extend(group);
+                continue;
+            }
             let above = nodes.len();
             if let BlockKind::Comment(text) = &block.kind {
                 self.read_noqa(text, &mut noqa, ctx);
@@ -209,15 +219,20 @@ impl Lowering<'_, '_> {
                 let is_last = index + 1 == blocks.len();
                 self.check_transition(block, nodes.last(), is_last, ctx);
             }
-            if let Some((fence, marker)) = directive_of(block) {
-                nodes.extend(self.directive(block, fence, marker, ctx));
+            let mut own = if let Some((fence, marker)) = directive_of(block) {
+                self.directive(block, fence, marker, ctx)
             } else if let BlockKind::FrontMatter(front_matter) = &block.kind
                 && let Some(head) = ctx.document_head()
             {
-                nodes.extend(self.read_front_matter(block, front_matter, head, ctx));
+                self.read_front_matter(block, front_matter, head, ctx)
             } else {
-                nodes.extend(self.placed_block(block, ctx));
+                self.placed_block(block, ctx)
+            };
+            if !attributes.is_empty() {
+                self.attribute_block(block, &attributes, &mut own, ctx);
+                attributes.clear();
             }
+            nodes.append(&mut own);
             if nodes.last().is_some_and(|node| is_empty_quote(block, node)) {
                 empty_quotes.push(nodes.len() - 1);
             }
@@ -226,6 +241,10 @@ impl Lowering<'_, '_> {
             if let Some(head) = ctx.document_head() {
                 head.pass(&nodes[above..]);
             }
+        }
+        if !attributes.is_empty() {
+            self.attribute_nothing(&attributes, ctx);
+            self.diagnostics.extend(self.state.take_reports());
         }
         without(nodes, &empty_quotes)
     }
@@ -290,6 +309,7 @@ impl Lowering<'_, '_> {
                 content: self.contained(content, block.lines.end, ctx),
                 attribution: None,
                 block: None,
+                classes: Vec::new(),
             },
             BlockKind::List(list) => self.list(list, ctx),
             BlockKind::DefinitionList(list) => self.definition_list(list, ctx),
@@ -308,7 +328,7 @@ impl Lowering<'_, '_> {
                 self.front_matter_of_item(block, front_matter, ctx)
             }
             BlockKind::Target(label) => target(*label, ctx),
-            // No extension reads them yet.
+            // They become part of the block below: see `blocks`.
             BlockKind::Attributes(_) => return Vec::new(),
             BlockKind::Footnote(_) => self.footnote(block, ctx),
             BlockKind::TooDeep(text) => self.too_deep(block, text, ctx),

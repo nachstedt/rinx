@@ -333,6 +333,7 @@ mod tests {
             content: vec![Node::Transition { block: None }, Node::Comment],
             attribution: Some(text("author")),
             block: None,
+            classes: Vec::new(),
         };
 
         // When / Then — in the order a reader meets them
@@ -456,6 +457,7 @@ mod tests {
             content: vec![Node::Comment],
             attribution: Some(text("author")),
             block: None,
+            classes: Vec::new(),
         };
         let expected = children_of(&node);
 

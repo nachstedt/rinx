@@ -10,7 +10,7 @@ use rinx_ast::{
 /// Returns the single enumerated list a document is expected to contain.
 fn only_list(doc: &Document) -> (&Enumerator, &[ListItem]) {
     match doc.nodes.as_slice() {
-        [Node::EnumeratedList { start, items }] => (start, items),
+        [Node::EnumeratedList { start, items, .. }] => (start, items),
         other => panic!("Expected exactly one EnumeratedList, got {other:?}"),
     }
 }
@@ -302,6 +302,7 @@ fn test_parses_a_nested_list_inside_an_item() {
             Node::EnumeratedList {
                 start,
                 items: inner,
+                ..
             },
         ] => {
             assert_eq!(start.sequence(), EnumeratorSequence::LowerAlpha);
