@@ -5,7 +5,7 @@
 // `configurationDefaults`. A unit test compares the two.
 
 /** The language ids of the documents that the server and the preview are for. */
-export const DOCUMENT_LANGUAGES: readonly string[] = ['restructuredtext'];
+export const DOCUMENT_LANGUAGES: readonly string[] = ['restructuredtext', 'markdown'];
 
 /** Whether a document in the language `languageId` is one rinx reads. */
 export function isDocumentLanguage(languageId: string): boolean {

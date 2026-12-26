@@ -16,7 +16,8 @@
     "Other"
   ],
   "activationEvents": [
-    "onLanguage:restructuredtext"
+    "onLanguage:restructuredtext",
+    "onLanguage:markdown"
   ],
   "main": "./dist/extension.js",
   "contributes": {
@@ -47,7 +48,7 @@
       "editor/title": [
         {
           "command": "rinx.showPreview",
-          "when": "editorLangId == restructuredtext && !notebookEditorFocused",
+          "when": "editorLangId == restructuredtext && !notebookEditorFocused || editorLangId == markdown && resource in rinx.projectMarkdown && !notebookEditorFocused",
           "group": "navigation"
         }
       ]
@@ -143,7 +144,7 @@
       {
         "id": "directive",
         "superType": "macro",
-        "description": "A directive's name and its `::`."
+        "description": "A directive's name, with its `::` in reStructuredText."
       },
       {
         "id": "option",
@@ -163,7 +164,7 @@
       {
         "id": "substitution",
         "superType": "variable",
-        "description": "A `|substitution|`, used or defined."
+        "description": "A `|substitution|`, used or defined, or a `{{ substitution }}` of Markdown."
       }
     ],
     "semanticTokenScopes": [
@@ -186,10 +187,33 @@
             "variable.other.substitution.restructuredtext"
           ]
         }
+      },
+      {
+        "language": "markdown",
+        "scopes": {
+          "directive": [
+            "keyword.control.directive.markdown"
+          ],
+          "option": [
+            "variable.parameter.option.markdown"
+          ],
+          "role": [
+            "entity.name.function.role.markdown"
+          ],
+          "reference": [
+            "markup.underline.link.markdown"
+          ],
+          "substitution": [
+            "variable.other.substitution.markdown"
+          ]
+        }
       }
     ],
     "configurationDefaults": {
       "[restructuredtext]": {
+        "editor.semanticHighlighting.enabled": true
+      },
+      "[markdown]": {
         "editor.semanticHighlighting.enabled": true
       }
     }

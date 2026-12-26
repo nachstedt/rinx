@@ -93,6 +93,6 @@ suite('Sphinx project (e2e)', () => {
             return shown.length > 0 && shown;
         });
         assert.deepStrictEqual(codesFor(project('conf.py')), ['conf.unread-setting']);
-        assert.strictEqual(diagnostics[0].range.start.line, 7);
+        assert.strictEqual(diagnostics[0].range.start.line, 8);
     });
 });

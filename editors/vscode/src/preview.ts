@@ -1,5 +1,6 @@
 // The preview panel: shows the page the language server renders for the
-// active reStructuredText document, with a `rinx/preview` request.
+// active document, with a `rinx/preview` request. A Markdown file is one only
+// when a project holds it (`projects.ts`): a README is VS Code's own preview's.
 //
 // The server holds every document's latest text and the project's current
 // index, so the page is never stale: a title changed in another file shows at
@@ -51,6 +52,7 @@ import {
 } from './diagrams';
 import { errorMessage } from './errors';
 import { isDocumentLanguage } from './languages';
+import { isAlwaysRead } from './projects';
 import { ACTIVE_LINE_STYLE, SCROLL_SYNC, THROTTLED, revealedPosition, syncEnabled, visibleLine } from './scrollSync';
 
 /** The request the server answers with a document's page. */
@@ -589,6 +591,8 @@ interface PanelSetup {
     extensionUri: vscode.Uri;
     /** How long a page may take to load before the panel is replaced; never replaced without. */
     loadTimeout?: number;
+    /** Whether the panel follows the editor to a Markdown document: one that a project holds. */
+    isInProject: (document: vscode.TextDocument) => Promise<boolean>;
 }
 
 /** The document a panel shows, and the editor column it was last active in. */
@@ -597,14 +601,14 @@ interface Source {
     column: vscode.ViewColumn | undefined;
 }
 
-/** Whether `document` is one the preview can show. */
+/** Whether `document` is in a language the preview can show. */
 function isDocument(document: vscode.TextDocument): boolean {
     return isDocumentLanguage(document.languageId);
 }
 
 /**
- * The one preview panel, showing the reStructuredText document last active
- * in an editor — still while the panel itself has the focus.
+ * The one preview panel, showing the document last active in an editor — still
+ * while the panel itself has the focus.
  */
 export class PreviewPanel {
     public static currentPanel: PreviewPanel | undefined;
@@ -639,19 +643,21 @@ export class PreviewPanel {
      * page can be watched while typing; `client` gives the running language
      * client, if any, and `extensionUri` the extension, whose diagram engine
      * the page loads. A panel whose page has not loaded after `loadTimeout`
-     * milliseconds is replaced, once.
+     * milliseconds is replaced, once. It follows the editor to those Markdown
+     * documents that `isInProject` says a project holds.
      */
     public static createOrShow(
         client: () => PanelClient | undefined,
         extensionUri: vscode.Uri,
         loadTimeout = LOAD_TIMEOUT_MS,
+        isInProject: PanelSetup['isInProject'] = () => Promise.resolve(true),
     ): void {
         const placement = { viewColumn: vscode.ViewColumn.Beside, preserveFocus: true };
         if (PreviewPanel.currentPanel) {
             PreviewPanel.currentPanel.panel.reveal(placement.viewColumn, placement.preserveFocus);
             return;
         }
-        PreviewPanel.create(placement, { client, extensionUri, loadTimeout });
+        PreviewPanel.create(placement, { client, extensionUri, loadTimeout, isInProject });
     }
 
     /** Creates the panel at `placement`, showing `source`, or else the active editor's document. */
@@ -677,7 +683,7 @@ export class PreviewPanel {
             this.document = source.document;
             this.sourceColumn = source.column;
         } else {
-            this.followEditor(vscode.window.activeTextEditor);
+            this.showEditor(vscode.window.activeTextEditor);
         }
         this.panel.onDidDispose(() => this.dispose(), null, this.disposables);
         this.panel.webview.onDidReceiveMessage(
@@ -761,7 +767,7 @@ export class PreviewPanel {
             watcher.onDidDelete(() => this.scheduleFileUpdate(), null, this.disposables);
             this.disposables.push(watcher);
         }
-        vscode.window.onDidChangeActiveTextEditor((editor) => this.followEditor(editor), null, this.disposables);
+        vscode.window.onDidChangeActiveTextEditor((editor) => void this.followEditor(editor), null, this.disposables);
         vscode.workspace.onDidChangeWorkspaceFolders(
             () => {
                 this.panel.webview.options = {
@@ -872,6 +878,13 @@ export class PreviewPanel {
         void this.update();
     }
 
+    /** Asks for the page again, as the document may be in a project now, or in none. */
+    public onProjectsChanged(): void {
+        void this.update({ onlyIfChanged: true });
+        const editor = vscode.window.activeTextEditor;
+        if (editor && !this.shows(editor.document)) void this.followEditor(editor);
+    }
+
     public dispose(): void {
         this.disposed = true;
         this.cancelUpdate();
@@ -903,8 +916,28 @@ export class PreviewPanel {
         void this.panel.webview.postMessage(message);
     }
 
-    /** Shows the document of `editor`, if it is one the preview can show. */
-    private followEditor(editor: vscode.TextEditor | undefined): void {
+    /**
+     * Shows the document of `editor`, which became the active one, if it is
+     * rinx's: a README opened beside the panel leaves the page shown alone.
+     */
+    private async followEditor(editor: vscode.TextEditor | undefined): Promise<void> {
+        if (!editor || !isDocument(editor.document)) return;
+        if (!isAlwaysRead(editor.document)) {
+            const isFollowed = await this.setup.isInProject(editor.document);
+            // Another editor may be active by now.
+            if (!isFollowed || this.disposed || vscode.window.activeTextEditor !== editor) return;
+            // A link was followed to this document meanwhile: another update
+            // would scroll away from its anchor.
+            if (this.shows(editor.document)) {
+                this.sourceColumn = editor.viewColumn ?? this.sourceColumn;
+                return;
+            }
+        }
+        this.showEditor(editor);
+    }
+
+    /** Shows the document of `editor`, if it is in a language the preview can show. */
+    private showEditor(editor: vscode.TextEditor | undefined): void {
         if (!editor || !isDocument(editor.document)) return;
         this.document = editor.document.uri;
         this.sourceColumn = editor.viewColumn ?? this.sourceColumn;

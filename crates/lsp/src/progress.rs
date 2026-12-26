@@ -18,8 +18,9 @@ use lsp_server::{Message, Notification, Request, RequestId, Response};
 use lsp_types::notification::{Notification as _, Progress};
 use lsp_types::request::{Request as _, WorkDoneProgressCreate};
 use lsp_types::{
-    NumberOrString, ProgressParams, ProgressParamsValue, WorkDoneProgress, WorkDoneProgressBegin,
-    WorkDoneProgressCreateParams, WorkDoneProgressEnd, WorkDoneProgressReport,
+    NumberOrString, ProgressParams, ProgressParamsValue, TextDocumentIdentifier, WorkDoneProgress,
+    WorkDoneProgressBegin, WorkDoneProgressCreateParams, WorkDoneProgressEnd,
+    WorkDoneProgressReport,
 };
 use serde::{Deserialize, Serialize};
 
@@ -70,6 +71,18 @@ pub enum ProjectStatus {
     Folder { root: String },
     /// A `rinx_site`, named by its label (`//docs:site`).
     Bazel { site: String },
+}
+
+/// The request asking which project holds a document, answered with a
+/// [`ProjectStatus`], or `null` for a document of none.
+pub const DOCUMENT_PROJECT_METHOD: &str = "rinx/documentProject";
+
+/// What a `rinx/documentProject` request asks for.
+#[derive(Debug, Clone, PartialEq, Eq, Deserialize, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct DocumentProjectParams {
+    /// The document, which need not be open.
+    pub text_document: TextDocumentIdentifier,
 }
 
 impl IndexStatus {

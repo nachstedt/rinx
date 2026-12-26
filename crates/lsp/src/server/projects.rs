@@ -379,6 +379,13 @@ impl ServerState {
             .collect()
     }
 
+    /// The project holding the document at `uri`, or `None` when it is a
+    /// document of none.
+    pub(super) fn document_project(&self, uri: &Uri) -> Option<ProjectStatus> {
+        let (id, _) = self.locate(&file_path(uri)?)?;
+        self.project_status(self.projects.get(&id)?)
+    }
+
     /// How `project` is named, unless it is a folder holding no documents.
     fn project_status(&self, project: &Project) -> Option<ProjectStatus> {
         let root = self.folders.get(project.folder())?;

@@ -103,6 +103,8 @@ impl std::fmt::Display for PreviewError {
 pub enum PreviewRefusal {
     /// The document is not open, so the server holds no text of it.
     NotOpen,
+    /// The document is Markdown that no project holds, such as a README.
+    NoProject,
     /// Rendering failed.
     Failed(PreviewError),
 }
@@ -111,6 +113,10 @@ impl std::fmt::Display for PreviewRefusal {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
             Self::NotOpen => f.write_str("the document is not open"),
+            Self::NoProject => f.write_str(
+                "no project that rinx reads holds this Markdown file: \
+                 neither a Sphinx project whose conf.py declares myst_parser nor a rinx_site",
+            ),
             Self::Failed(error) => error.fmt(f),
         }
     }

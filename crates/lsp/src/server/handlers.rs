@@ -32,6 +32,7 @@ use crate::code_action::MIGRATE_KIND;
 use crate::position::PositionEncoding;
 use crate::preview::{PREVIEW_METHOD, PreviewParams, PreviewRefusal, PreviewResult};
 use crate::preview_link::{PREVIEW_LINK_METHOD, PreviewLinkParams};
+use crate::progress::{DOCUMENT_PROJECT_METHOD, DocumentProjectParams};
 use crate::semantic_tokens::legend;
 
 /// The answer to `initialize` for a client announcing `capabilities`, and the
@@ -162,10 +163,16 @@ pub fn handle_notification(state: &mut ServerState, notification: Notification) 
 /// itself: a completion, a hover, a definition, the uses of a definition, a
 /// rename, a document's outline, folding ranges or coloured names, a search
 /// of the workspace's definitions, the quick fixes, or a preview or where one
-/// of its links leads — or the refusal of a method rinx does not support or
-/// of parameters that do not parse.
+/// of its links leads, or a document's project — or the refusal of a method
+/// rinx does not support or of parameters that do not parse. A question of the
+/// protocol's own about Markdown that rinx has nothing to do with has no answer.
 pub fn handle_request(state: &mut ServerState, request: Request) -> Response {
     let Request { id, method, params } = request;
+    if method.starts_with("textDocument/")
+        && named_document(&params).is_some_and(|uri| state.is_foreign_markdown(&uri))
+    {
+        return Response::new_ok(id, serde_json::Value::Null);
+    }
     match method.as_str() {
         HoverRequest::METHOD => answer(id, &method, params, |id, params: HoverParams| {
             let position = params.text_document_position_params;
@@ -219,7 +226,20 @@ pub fn handle_request(state: &mut ServerState, request: Request) -> Response {
                 .collect();
             Response::new_ok(id, actions)
         }),
-        PREVIEW_METHOD => answer(id, &method, params, |id, params: PreviewParams| match state
+        _ => answer_extension(state, id, &method, params),
+    }
+}
+
+/// The response to a request of rinx's own, which no editor sends unless it
+/// was made for rinx, or the refusal of a method rinx does not support.
+fn answer_extension(
+    state: &mut ServerState,
+    id: RequestId,
+    method: &str,
+    params: serde_json::Value,
+) -> Response {
+    match method {
+        PREVIEW_METHOD => answer(id, method, params, |id, params: PreviewParams| match state
             .preview(
                 &params.text_document.uri,
                 params.resource_root.as_deref(),
@@ -229,7 +249,9 @@ pub fn handle_request(state: &mut ServerState, request: Request) -> Response {
             Err(refusal) => {
                 let code = match refusal {
                     PreviewRefusal::NotOpen => ErrorCode::InvalidParams,
-                    PreviewRefusal::Failed(_) => ErrorCode::RequestFailed,
+                    PreviewRefusal::NoProject | PreviewRefusal::Failed(_) => {
+                        ErrorCode::RequestFailed
+                    }
                 };
                 Response::new_err(id, code as i32, refusal.to_string())
             }
@@ -237,7 +259,7 @@ pub fn handle_request(state: &mut ServerState, request: Request) -> Response {
         PREVIEW_LINK_METHOD => {
             answer(
                 id,
-                &method,
+                method,
                 params,
                 |id, params: PreviewLinkParams| match state
                     .preview_link(&params.text_document.uri, &params.href)
@@ -249,18 +271,26 @@ pub fn handle_request(state: &mut ServerState, request: Request) -> Response {
                 },
             )
         }
-        ANALYSE_PROJECT_METHOD => {
-            answer(id, &method, params, |id, params: AnalyseProjectParams| {
-                let document = params.text_document.map(|document| document.uri);
-                Response::new_ok(id, state.analyse_project(document.as_ref()))
+        DOCUMENT_PROJECT_METHOD => {
+            answer(id, method, params, |id, params: DocumentProjectParams| {
+                Response::new_ok(id, state.document_project(&params.text_document.uri))
             })
         }
+        ANALYSE_PROJECT_METHOD => answer(id, method, params, |id, params: AnalyseProjectParams| {
+            let document = params.text_document.map(|document| document.uri);
+            Response::new_ok(id, state.analyse_project(document.as_ref()))
+        }),
         _ => Response::new_err(
             id,
             ErrorCode::MethodNotFound as i32,
             format!("rinx does not support '{method}'"),
         ),
     }
+}
+
+/// The document a request's `params` name, if they name one.
+fn named_document(params: &serde_json::Value) -> Option<Uri> {
+    serde_json::from_value(params.get("textDocument")?.get("uri")?.clone()).ok()
 }
 
 /// The answer to a `textDocument/prepareRename` or `textDocument/rename`

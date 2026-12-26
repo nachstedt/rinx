@@ -7,6 +7,7 @@
 
 import * as vscode from 'vscode';
 import { CodeActionRequest, type LanguageClient } from 'vscode-languageclient/node';
+import { FOREIGN_FOLDERS } from './projects';
 
 /** The kind the server offers the migration as. */
 export const MIGRATE_KIND = 'source.migrateToRinx';
@@ -71,7 +72,7 @@ async function confToMigrate(given: vscode.Uri | undefined): Promise<vscode.Uri 
     if (given) return given;
     const active = vscode.window.activeTextEditor?.document.uri;
     if (active?.path.endsWith('/conf.py')) return active;
-    const found = await vscode.workspace.findFiles('**/conf.py', '**/{node_modules,.*,bazel-*}/**');
+    const found = await vscode.workspace.findFiles('**/conf.py', FOREIGN_FOLDERS);
     if (found.length <= 1) return found[0];
     const picked = await vscode.window.showQuickPick(
         found.map((uri) => ({ label: vscode.workspace.asRelativePath(uri), uri })),
@@ -84,7 +85,7 @@ async function confToMigrate(given: vscode.Uri | undefined): Promise<vscode.Uri 
  * The source actions of `kind` the server behind `client` offers on `uri`.
  *
  * Asked of the client rather than through `vscode.executeCodeActionProvider`:
- * the client is registered for reStructuredText only, so VS Code would ask
+ * the client is registered for the documents' languages only, so VS Code would ask
  * it nothing about a conf.py.
  */
 async function serverCodeActions(client: LanguageClient, uri: vscode.Uri, kind: string): Promise<vscode.CodeAction[]> {

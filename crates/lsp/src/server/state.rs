@@ -670,7 +670,8 @@ impl ServerState {
     /// index, which every change brings up to date before the next message
     /// is handled, so a preview is never stale and never waits for the render
     /// tier. A document in no project — a file outside every workspace
-    /// folder — is drawn on its own, with the build's defaults.
+    /// folder — is drawn on its own, with the build's defaults, but for
+    /// Markdown that rinx has nothing to do with, which is refused.
     ///
     /// [`PreviewParams`]: crate::preview::PreviewParams
     pub(super) fn preview(
@@ -681,6 +682,9 @@ impl ServerState {
     ) -> Result<String, PreviewRefusal> {
         if self.documents.get(uri).is_none() {
             return Err(PreviewRefusal::NotOpen);
+        }
+        if self.is_foreign_markdown(uri) {
+            return Err(PreviewRefusal::NoProject);
         }
         let tracked = self.tracked.get(uri).ok_or(PreviewRefusal::NotOpen)?;
         let read = |path: &Path| std::fs::read_to_string(path);
@@ -1265,9 +1269,7 @@ impl ServerState {
         }
         let mut touched = Vec::new();
         let is_document = self.locate(&path).is_some();
-        let is_read = !self.graph.includers_of(&path).is_empty()
-            || !self.workspace_includers_of(&path).is_empty();
-        if is_document || is_read {
+        if is_document || self.is_included(&path) {
             touched.extend(self.uri_of_path(&path));
         }
         // The file may be a second one for a document, or no longer.
@@ -1566,14 +1568,22 @@ impl ServerState {
     /// document. A file in reStructuredText outside every project is reported
     /// on, since next to nobody writes that for another tool.
     fn is_silent(&self, uri: &Uri, tracked: &TrackedDocument) -> bool {
-        let is_markdown = || {
-            let open = self.documents.get(uri);
-            open.map_or_else(
-                || SourceFormat::of_path(uri.path().as_str()) == Some(SourceFormat::Markdown),
-                |open| open.is_markdown,
-            )
-        };
-        tracked.project.is_none() && (is_markdown() || !self.same_docname_failures(uri).is_empty())
+        tracked.project.is_none()
+            && (self.is_markdown(uri) || !self.same_docname_failures(uri).is_empty())
+    }
+
+    /// Whether the file at `uri` is Markdown: by what the client calls it when
+    /// it is open, else by its name.
+    pub(super) fn is_markdown(&self, uri: &Uri) -> bool {
+        self.documents.get(uri).map_or_else(
+            || SourceFormat::of_path(uri.path().as_str()) == Some(SourceFormat::Markdown),
+            |open| open.is_markdown,
+        )
+    }
+
+    /// Whether the latest parse of any document read the file at `path`.
+    pub(super) fn is_included(&self, path: &Path) -> bool {
+        !self.graph.includers_of(path).is_empty() || !self.workspace_includers_of(path).is_empty()
     }
 
     /// What is wrong with the file at `uri` for the other files that are the

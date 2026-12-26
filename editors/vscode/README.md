@@ -1,6 +1,6 @@
 # Rinx for VS Code
 
-Diagnostics and a live preview for reStructuredText documentation built with
+Diagnostics and a live preview for reStructuredText and MyST Markdown documentation built with
 [rinx](https://github.com/nachstedt/rinx), a fast, Bazel-native
 re-implementation of Sphinx.
 
@@ -9,6 +9,9 @@ re-implementation of Sphinx.
   reports, with the same codes.
 - **Live preview.** `Rinx: Show Preview` renders the open document the way
   the site will.
+- **Markdown where it is yours.** The Markdown pages of a Sphinx project with
+  MyST-Parser, or of a `rinx_site`, get all of this. A README and other Markdown
+  stay with VS Code's own preview and tools.
 - **Project analysis.** `Rinx: Analyse Project` lists what a project writes
   that rinx does not support, with counts and links to the compatibility page.
 
