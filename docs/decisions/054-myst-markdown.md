@@ -1,0 +1,543 @@
+# 54. MyST Markdown is a second input format
+
+## Status
+
+Accepted. Implemented step by step; `docs/dev/myst-roadmap.md` has the steps
+and their status.
+
+## Context
+
+A Sphinx project can write pages in MyST Markdown through MyST-Parser. rinx
+reads only reStructuredText, so such a project cannot use it, and rinx's own
+decision records, which are Markdown, are missing from its documentation site.
+
+The goal is that a `.md` document can do what a `.rst` document can: the same
+directives, roles, cross-references, Bazel rules, language server and preview.
+
+ADR-043 and ADR-044 prepared for this. A directive is interpreted from a
+`DirectiveInvocation`, never from its source, and neither a `DirectiveSpec`
+nor a `RoleSpec` says anything about the syntax it is written in.
+
+Four questions were decided with the maintainer:
+
+| Question | Decision |
+|---|---|
+| Reference dialect | MyST-Parser 5.2.1, by its source and its real output. mystmd is measured, not implemented |
+| Grammar | Port the rules of markdown-it-py 4.4 and of the mdit-py-plugins 0.8 that MyST-Parser uses. `pulldown-cmark` only as a dev-dependency to compare with |
+| Optional syntax | Off by default, as in MyST-Parser; turned on in a `[myst]` table of `rinx_parser.toml`, which `rinx init` fills in from `conf.py` |
+| Footnotes | Not part of this work: shown as written, with a diagnostic. RST lacks them too; #708 covers both |
+
+What this record says about MyST-Parser was read in its source and, where
+behaviour was in doubt, checked against the output of Sphinx 9.0.4.
+
+## Decision
+
+### 1. A crate of its own reads the grammar into a tree
+
+```
+.rst ─► parser: blocks/, inline/ ─────────────┐
+                                              ├─► directive and role interpreters ─► Document (.ast)
+.md ──► rinx_markdown ─► parser: myst/ ───────┘
+        (syntax tree)    (lowering)
+```
+
+`crates/markdown` (`rinx_markdown`) turns text into a syntax tree with source
+positions. It knows that a fence has an info string and content, not that
+`{note}` is a directive. It is a leaf crate: it does not depend on `rinx_ast`,
+and does no I/O. `crates/parser/src/myst/` lowers the tree to `rinx_ast`.
+
+Markdown gets a tree although RST is parsed straight into the AST, for three
+reasons:
+
+- **Blocks must be read before inlines.** `[text][label]` is a link only if
+  `[label]: url` stands somewhere in the document, possibly further down.
+  RST reads `` `text`_ `` as a reference without knowing its target.
+- **The tree can be tested exactly.** The CommonMark suite, the comparison
+  with `pulldown-cmark` and fuzzing all apply to the grammar alone. The
+  `.ast` could not express their expectations: it has no node for a tight
+  list, for one.
+- **A fence marks its own end.** In MyST a directive's block ends where its
+  fence does, whatever its name, so the grammar needs no directive table. In
+  RST, how a block splits into argument, options and content depends on which
+  directive it is (ADR-043), and the blocks inside can only be read once
+  that is known. A generic RST tree would hold little more than indented text.
+
+The price is an asymmetry: two front ends of different shape, and a second set
+of node types. The tree exists only in memory, while one document is parsed.
+It never reaches the `.ast`, and no later phase knows of it.
+
+The rules keep markdown-it's names and order, so a rule can be compared with
+its original. The ported code is MIT; `THIRD_PARTY.md` carries the notices.
+
+What the crate offers, so that the lowering can rely on it:
+
+- `parse` reads blocks, `parse_inline` a single run of text. Both take the
+  enabled syntax, the link definitions already known and the nesting left.
+- A block carries its line range. The text of a leaf block, a fence's content
+  included, is a list of lines, each with its line number and the number of
+  characters stripped in front of it.
+- Link definitions are returned beside the blocks: labels normalized, the first
+  of a label wins, the others are listed so they can be reported.
+
+### 2. The lowering builds what the interpreters already read
+
+**Directives.** ```` ```{name} argument ```` becomes a `DirectiveInvocation` in
+the index space it has today: line 0 is the text after `{name}`, line *i* the
+*i*-th line below the opening fence. The name is looked up as RST's is: a
+domain object, an entity type, the registry, a scope directive, an entity
+section, else unknown. `directives/dispatch.rs` and `reader.rs` are therefore
+split into reading an RST block and interpreting an invocation; a second
+reader splits a fence as MyST-Parser's `parse_directive_text` and `options.py`
+do:
+
+- The argument is the opening line only. It never continues below, so a
+  directive reading one entry per argument line (`{index}`, a domain object
+  with several signatures) takes one per fence.
+- Options are either the lines starting with `:` directly below, or a block
+  between `---` lines. Values follow the small YAML subset of `options.py`,
+  multi-line values and comments included.
+- The reader records where each option's name and value stand. Today their
+  positions are computed from the RST spelling `:name:`, which is wrong for
+  `name: value`.
+- For a directive without arguments, text on the opening line is the start of
+  the content. One blank line above the content is dropped.
+- Shape errors and unknown options have the codes ADR-043 gave them.
+
+**Roles.** The handlers in `inline/roles/` re-read ``:name:`text` `` with
+regular expressions. They get a `RoleInvocation` instead: the name as written
+and its domain, what an `external` prefix asks for, the text, and the source
+for a refusal to quote. The RST scanner builds one from a match, the lowering
+from ``{name}`text` ``. The text's type must keep the two apart: RST text
+carries escape markers (`EscapedText`), while in a MyST role a backslash is a
+character like any other.
+
+**Quoting.** An error block shows a fence where a fence was written.
+`Directive::Unknown` and `Directive::Malformed` therefore keep the source
+beside the name, argument and body they have today.
+`InlineNode::RefusedRole` already does.
+
+**What each construct becomes:**
+
+| Markdown | AST |
+|---|---|
+| Paragraph, block quote, lists, thematic break, table | the nodes RST uses |
+| ```` ```python ```` | `Directive::CodeBlock`; without a language it inherits the `{highlight}` in force |
+| Indented code | a code block that is not highlighted, as MyST-Parser gives it `none` |
+| `(label)=` | `Node::Target` without a destination, standing for what follows |
+| `% comment`, `+++` | `Node::Comment` |
+| `**x**`, `*x*`, `` `x` `` | `Strong`, `Emphasis`, `Literal` |
+| `![alt](file)` | `InlineNode::InlineImage`, in its paragraph |
+| Front matter | the document's metadata, as a leading field list is |
+
+### 3. `ParseCtx` knows the format of the lines being read
+
+`ParseCtx` gains a `format: SourceFormat` (its field `syntax` is already taken
+by the `SyntaxRecorder`). `parse_blocks` and `scan_inline_text` dispatch on it.
+The second lies below every function reading inline text, those for titles
+included, which also need their text from before smart typography. An
+interpreter keeps calling them for its content, title or caption, and gets the
+syntax it was written in. No directive is implemented twice. Only `{include}`
+asks which format it is in, for the options that Markdown alone has.
+
+The format changes in three places only:
+
+- `{eval-rst}` reads its content as RST.
+- `:parser:` on an include names the format of the file. Without it a file is
+  read in the format of the text including it, whatever its suffix, as in
+  Sphinx.
+- `rst-example` and its sibling `myst-example` (ADR-052) read the syntax their
+  name says.
+
+`{eval-rst}` shares the document's `DocumentRoles`, link targets and
+substitutions with the rest of the document.
+
+**Includes.** `:parser:` accepts docutils' names. `rst`, `restructuredtext`,
+`rest`, `restx`, `rtxt` and `docutils.parsers.rst` mean RST; `myst`,
+`markdown`, `commonmark`, `recommonmark`, `myst_parser.docutils_` and
+`myst_parser.sphinx_` mean MyST. Any other name is refused. The front matter of
+an included file is dropped. Three options exist only in Markdown, and stay
+unknown in RST:
+
+- `:heading-offset:` is added to the level of each heading.
+- `:relative-images:` resolves the paths of images against the included file
+  instead of the including one.
+- `:relative-docs: prefix` does the same for links starting with `prefix`.
+
+**Messages** name a construct in the format of the text: `{rubric}`, not
+`.. rubric::`. One helper on `ParseCtx` spells it. The renderer, which suggests
+a role for an ambiguous reference, makes the same choice by the document's
+format.
+
+**Link definitions** are state of the document, in a table on `ParseCtx` like
+`DocumentRoles`. The document's own are all entered before anything is
+lowered, so a directive's content may use one written further down. The same
+holds for the text inside a directive: its definitions are entered first, and
+the directives after it can use them. The text around the directive cannot,
+because all inlines of one text are read against the table as it stood once
+that text's own definitions were entered, before any of its directives is
+interpreted. MyST-Parser's shared environment has the same effect.
+
+### 4. Positions
+
+The lines of a directive inside a block quote may each have lost a different
+prefix: `> text` two characters, `>text` one. The indentation of a fence is
+also taken off each line only as far as the line has it. One column offset, as
+`ParseCtx::nested` takes, cannot say that. `LineShifts` can: it holds a shift
+per line, is keyed by the lines of the parsed text and adds up when nested. It
+exists for table cells and is used here:
+
+- The lowering enters a fence's content with `nested(line, 0)` and a
+  `LineShifts` made from the characters stripped off each line. The argument on
+  the opening line is placed with `hanging`, as in RST.
+- Inline text is placed by the `SourceMap` of `inline/source_map.rs`, one
+  segment per line.
+
+Markdown text is **not** tab-expanded before it is read, unlike RST: a tab in
+code is content, and Markdown's tab stops are 4 apart, not 8. The content of an
+`{eval-rst}` is expanded when it is entered, as an included file is. A tab stop
+there counts from the start of the fence's content, not of the line in the
+file. A column is therefore taken back through the expansion first, and moved
+by the line's shift afterwards. `ParseCtx::position` does it the other way
+round today, which is right only while the two never meet.
+
+As in RST, where something was written is recorded in the source map beside the
+document. Only the spans a later phase reports at stay in the `.ast`.
+
+### 5. Blocks and inline content both have a nesting limit
+
+`parse_blocks` counts one level per call, but `rinx_markdown` reads all quotes
+and lists of a text in one call. It is therefore given `ctx.nesting_left()`,
+and returns what lies deeper as one refused block, which becomes the
+`RefusedSource` and `block.depth-exceeded` RST has. The lowering takes
+`one_level_deeper` for each quote and list item it enters, so that the content
+of a fence starts at its real depth and not at zero. markdown-it drops the text
+beyond its limit of 20 silently.
+
+Inline content can now nest as well, and every later phase recurses into it.
+The lowering limits it: markup deeper than the limit keeps its text, loses its
+effect and is reported. New containers join
+`crates/worker/tests/integration/nesting_depth.rs`.
+
+### 6. Heading levels
+
+The parameter `adornment_order: &mut Vec<Adornment>` becomes one type for both
+formats, which knows the RST adornments in order, the Markdown headings that
+are open, and the level of the section being read.
+
+- **RST in RST** is unchanged: an included file shares the adornment order.
+- **Markdown** levels are depths, not counts of `#`. `# A` followed by `### B`
+  gives levels 1 and 2, and a document starting with `##` starts at level 1.
+  Both are reported, as MyST-Parser does.
+- **Markdown in Markdown**: an included file counts its `#` with the page's
+  own, after adding `:heading-offset:`. Its `# Part` is a sibling of the page's
+  `# Title`, not a section of it.
+- **RST in Markdown** (`{eval-rst}`, or an include with `:parser: rst`): a
+  fresh adornment order for each block or file, whose first level lies one
+  below the section around it.
+- **Markdown in RST** (`:parser:`): the first `#` lies one below the section
+  around the include.
+- **The content of a domain object** is read the same way: its first heading
+  lies one below the section around the object. When the object ends, the open
+  sections are again those from before it.
+
+Where a section may not stand, in a list or most directives, a Markdown
+heading is a rubric, without a report, as in MyST-Parser. Its `heading_level`
+stays `None`, as MyST-Parser writes `<p class="rubric">`. RST reports
+`heading.unexpected` there, as docutils does.
+
+### 7. Changes to the AST
+
+`Emphasis`, `Strong` and `Hyperlink` hold `Vec<InlineNode>` instead of a
+`String`, for `` **bold `code`** `` and `[*x*](url)`. A link written inside a
+link is drawn as its text, as in a button's label.
+
+New, each added by the step that first needs it:
+
+| Node or field | For |
+|---|---|
+| `Node::RawHtml`, `InlineNode::RawHtml` | HTML, passed through unchanged |
+| `InlineNode::LineBreak` | a hard line break |
+| `title` on `Hyperlink` and `ImageOptions` | `[a](b "title")` |
+| an alignment on `TableCell` | `:--:` columns |
+| `InlineNode::MarkdownLink` | a destination only the index can resolve (section 9) |
+| `slug` on `Node::Heading` and `Rubric` | `heading_anchors` |
+| `checked` on `ListItem` | `tasklist` |
+| `InlineNode::Strikethrough` | `strikethrough` |
+| `Node::Container`, `InlineNode::Span` | `:::name` without braces, `[x]{.class}` |
+| `source` on `Directive::Unknown` and `Malformed` | the block as written (section 2) |
+| `classes` on the nodes named below | `attrs_block`, `attrs_inline` |
+
+**Attributes** (`{#id .class key=value}`) become what the AST can already say,
+where it can:
+
+- `#id` is a `Node::Target` before the block. Before an inline it is an
+  `InternalTarget` without text. Either can be linked to, as in MyST-Parser.
+- `.class` goes into one shared `classes` field, written on the element itself.
+  MyST-Parser puts classes on paragraphs, headings, quotes, lists and their
+  items, tables, code blocks, math, links, literals and images, so these nodes
+  have the field. It is not specific to Markdown: `.. class::`, which rinx
+  lacks, can fill it later.
+- A key that an option of the node expresses sets that option: `language` on a
+  literal, `lineno-start` and `emphasize-lines` on a code block, `width`,
+  `height` and `align` on an image, `start` and `style` on a list,
+  `attribution` on a quote.
+- Anything else is reported, and so are attributes on a directive's fence,
+  which MyST-Parser ignores.
+
+Raw HTML is not checked or cleaned, as in MyST-Parser: the authors of a site
+are trusted. It is left out of titles, labels and other plain text.
+
+### 8. Document names
+
+`SourceFormat` in `rinx_ast` answers both questions about a path: which format
+it has, and what its docname is. It replaces the `.rst` checks spread over
+`toctree`, `analyzer`, `renderer` and `lsp`.
+
+- The project knows a document by its logical path, which ends in the canonical
+  suffix of its format: `.rst` or `.md`. Under Bazel that is the file's own
+  suffix, which the rules must stop stripping. The language server maps the
+  suffixes of a project's `source_suffix` to a format, so with
+  `{'.txt': 'markdown'}` the file `intro.txt` is `intro.md`. Today it names
+  every document `.rst`.
+- A docname is resolved against the known documents instead of by appending
+  `.rst`. A toctree entry or a `:doc:` may name either format. An entry written
+  with a suffix (`intro.md`) names that document.
+- `a.rst` beside `a.md` is an error naming both files, since both would write
+  `a.html`. `library.bzl` calls `fail()`; Bazel would only complain about two
+  actions with one output. The index phase refuses a pair from two libraries or
+  from a build without Bazel. In the language server it is a diagnostic.
+
+### 9. Links
+
+What a destination means is split between the phases by what each can know. The
+parser sees only the text: it does no I/O, and nothing about other files may
+enter the `.ast`, which would then change when they do. The renderer has the
+index.
+
+**The parser** classifies, in MyST-Parser's order (`render_link`):
+
+| Destination | Becomes |
+|---|---|
+| any, with `all_links_external` or the class `external` | `Hyperlink` |
+| `#name` | `MarkdownLink`, a name |
+| a scheme in `url_schemes` (`http`, `https`, `mailto`, `ftp`) | `Hyperlink` |
+| `inv:key:domain:type#name` | `MarkdownLink`, an inventory filter |
+| `path:file` | `MarkdownLink`, a file |
+| `project:#name`, `project:page.md#name` | `MarkdownLink`, a name or a document |
+| `<scheme:…>` with any other scheme | `Hyperlink` |
+| anything else | `MarkdownLink`, a path |
+
+**The index** gains three things. As with inventories, it keeps only what the
+documents write, so a site without Markdown has the same index as before.
+
+- *Slugs*: the slug, id and title of each heading of a Markdown document that
+  has a slug.
+- *Section ids*, of documents in either format, are already in
+  `document_outlines`, except that of a lone title heading. It is added for
+  each document that a Markdown link names with a fragment.
+- *Files*: which declared downloads a Markdown path names. `rinx index` gets
+  the paths of the declared downloads in a flag, never their contents, so
+  editing a file does not index the site again. A project without a manifest
+  declares none; there the language server supplies the files on disk.
+
+The pruning of the inventories has to keep whatever an `inv:` filter matches,
+wildcards included.
+
+**The renderer** resolves, through `ReferenceResolver`, so hover and
+go-to-definition agree with the page:
+
+- *A name*: an explicit target of this page, a heading slug of this page, then
+  whatever `:any:` finds in the project and the inventories, last a section id
+  of this page.
+- *A document*: the document, by its path with the suffix. A fragment is a slug
+  of it, a section id of it, or a label in it.
+- *A path*: a document as above; else a declared download file; else, taken
+  whole, whatever `:any:` finds (`[](label)`, `[](page)` without a suffix).
+- *A file*: a download. `validate_assets` checks that it is declared, as it
+  does for `:download:`.
+- *An inventory filter*: the one URL its matches have. Several matches with the
+  same URL count as one. With different URLs the link resolves to nothing, and
+  the message names the candidates as `inv:key:domain:type#name`.
+
+What `:any:` finds is decided by the code of `:any:`, inventories included:
+there the first listing wins, without a report.
+
+A link without text shows the title of what it reaches. One that resolves
+nowhere is reported. A path or `#name` then links to the destination as
+written; `project:`, `path:` and `inv:`, which no browser can follow, leave
+only the text. For a path that names no document, the message mentions
+`downloads`.
+
+Slugs follow `slugs.py`, with its three presets. They are computed while
+parsing, from the heading's text before smart typography, and numbered within
+the document. Only text and code directly in the heading count, not what stands
+in emphasis or links. A slug is an additional id beside the section's own,
+unless the page already has an element with that id.
+`heading_anchors_html_ids = false` leaves the slug out of the page, and links
+go to the section's id. A heading without a section id, which is a rubric or
+stands in a domain object, can be reached by its slug only, so it keeps the
+slug as its id even then.
+
+### 10. Configuration
+
+`rinx_parser.toml` gets a `[myst]` table. Its keys are MyST-Parser's names
+without `myst_`. The defaults are MyST-Parser's, so all optional syntax is off.
+An unknown key, and every field or extension marked *refused* below, is an
+error when the file is loaded, naming the key and the reason. Ignoring one
+would change what a page says without a word.
+
+Some of the settings only affect HTML and could live in `rinx.toml`. They stay
+together because a document may override them in its front matter, under
+`myst:`, which only the parser reads. `heading_slug_func` is the exception, as
+in MyST-Parser. A wrong value in front matter is a diagnostic, not an error.
+
+The number is the roadmap step that adds the field.
+
+| Field | Support |
+|---|---|
+| `enable_extensions` | 14, the extensions below |
+| `disable_syntax` | 14; the names of the ported rules |
+| `all_links_external` | 12 |
+| `links_external_new_tab` | 17 |
+| `url_schemes` | 17; the default schemes from 12 |
+| `fence_as_directive` | 17 |
+| `number_code_blocks` | 14 |
+| `title_to_header` | 14 |
+| `heading_anchors` | 12 |
+| `heading_slug_func` | 12, the presets `docutils`, `github`, `gitlab`. A Python import path is refused: rinx runs no Python |
+| `heading_anchors_html_ids` | 12 |
+| `substitutions`, `sub_delimiters` | 16 |
+| `linkify_fuzzy_links` | 16 |
+| `dmath_allow_labels`, `dmath_allow_space`, `dmath_allow_digits`, `dmath_double_inline` | 15 |
+| `enable_checkboxes` | 14 |
+| `strikethrough_single_tilde` | 14 |
+| `colon_fence_exact_match` | 14 |
+| `commonmark_only`, `gfm_only` | refused: without directives and roles a page cannot use rinx |
+| `ref_domains` | refused: rinx has four domains, and an ambiguous link is reported with the roles that settle it |
+| `html_meta` | refused: rinx has no `.. meta::` either |
+| `footnote_sort`, `footnote_transition` | refused, with footnotes (#708) |
+| `words_per_minute` | refused: rinx counts no words |
+| `update_mathjax`, `mathjax_classes` | refused: math is MathML, without MathJax (ADR-004) |
+| `suppress_warnings` | refused: MyST-Parser reads it only without Sphinx; use `% noqa:` |
+| `highlight_code_blocks`, `inventories` | refused: read only without Sphinx, where rinx has settings of its own |
+
+| Extension | Support |
+|---|---|
+| `alert`, `colon_fence`, `deflist`, `strikethrough`, `tasklist` | 14 |
+| `amsmath`, `dollarmath` | 15 |
+| `gfm_autolink`, `linkify`, `replacements`, `smartquotes`, `substitution` | 16 |
+| `attrs_block`, `attrs_inline`, `html_admonition`, `html_image` | 17 |
+| `attrs_image` | refused: deprecated in favour of `attrs_inline` |
+| `fieldlist` | refused: rinx reads no field lists outside a document's head (#709) |
+| `section_ref` | refused: not implemented (`§1.2` as a link to a section of the page) |
+
+rinx's own `smartquotes` setting applies to `.md` as well: Sphinx sets quotes
+and dashes in every document, whether or not the MyST extension of that name is
+on.
+
+`rinx init` and the language server read `myst_*` from `conf.py`. There a
+refused field is reported and left out rather than failing.
+
+### 11. What else differs from RST
+
+- **`rst_prolog` and `rst_epilog` do not apply to `.md`.** Sphinx adds them in
+  `RSTParser.decorate`, which MyST-Parser does not go through. They do not
+  reach an `{eval-rst}` either.
+- **`% noqa: code`** is `.. noqa: code`: same codes, same scope, the next
+  block. MyST-Parser joins adjacent comment lines into one; each is read on its
+  own here.
+- **There is no default role.** Single backquotes are code. `default_role`
+  affects only `{eval-rst}`.
+- **What rinx lacks in RST it lacks here.** A footnote is recognised, since
+  MyST always enables it, then shown as written and reported (#708). An unknown
+  directive or role (`{raw}` (#710), `{only}`, `{kbd}`) is reported as in RST.
+
+### 12. Deliberate deviations from MyST-Parser
+
+1. `:parser:` on an `{include}` is honoured. MyST-Parser accepts it and reads
+   the file as Markdown regardless.
+2. A substitution defined in an `{eval-rst}` can be used, there and in later
+   ones. MyST-Parser reports it as undefined even in the block defining it.
+3. A heading in a domain object's content stays there, as in RST. MyST-Parser
+   takes the section out of the object and puts it where its count of `#`
+   belongs among the sections open around it.
+4. A fragment naming a section id that exists (`page.rst#section`, or a heading
+   below the `heading_anchors` depth) resolves. MyST-Parser links it but warns,
+   as it knows slugs only.
+5. A name that is ambiguous within the project resolves to nothing, as with
+   `:any:`, and so does an `inv:` filter matching several URLs. Both name the
+   candidates. MyST-Parser takes the first and warns.
+6. A link to a file needs the file declared in `downloads`; MyST-Parser looks
+   at the disk. A path to an undeclared file is reported as a broken link,
+   since the renderer cannot tell it from a typing error.
+7. A flag may have a value, as MyST-Parser allows, but one that says no
+   (`:hidden: false`) is reported: the flag applies all the same.
+8. `a.rst` beside `a.md` is an error. Sphinx warns and builds one of them.
+9. An unresolved `project:`, `path:` or `inv:` link always leaves its text.
+   MyST-Parser does so for `project:missing.md`, but drops the text of an
+   `inv:` link and gives `project:missing` a link to `project:missing`.
+
+## Alternatives considered
+
+**An existing parser** (checked 2026-12-23):
+
+- **`pulldown-cmark` 0.13.6** (MIT, maintained). Its grammar is fixed. Its
+  `:::` containers know only the spoiler kind, and it cannot be given a rule
+  for `(label)=`, `%` or `+++`. Cutting these out beforehand means finding
+  block boundaries, which is the parser's job. Good to compare with, so it is
+  a dev-dependency.
+- **`markdown-it` 0.6.1** (MIT). A Rust port of the same original, and
+  extensible, but its last commit is from July 2024. We would adopt it and
+  still write every MyST rule.
+- **`comrak`** (BSD-2-Clause) is outside the MIT or Apache-2.0 rule.
+- **`markdown` 1.0** (MIT, last release April 2025) cannot be extended.
+
+**Translating Markdown to RST text** and parsing that. Positions would be lost,
+errors would quote text nobody wrote, and RST cannot express nested inline
+markup.
+
+**Lowering while reading**, without a tree. Link definitions would need a pass
+of their own over the same block structure, and the CommonMark suite could
+only test the result through the renderer.
+
+**A syntax tree for RST too**, for symmetry. It would rewrite a parser that
+works, for a tree that says little (section 1).
+
+**Resolving links while parsing**, as MyST-Parser does with files. The parser
+would read the directory, and a page's `.ast` would change when another file is
+added.
+
+## Consequences
+
+- Every directive and role works in `.md` when it works in `.rst`. A new one
+  needs no Markdown code, and fails a test if it has no MyST spelling.
+- The `.ast` of an RST document changes shape once, for nested inline content.
+  Its HTML does not.
+- A YAML reader is needed for front matter. `serde_yaml` is deprecated;
+  `saphyr` and `serde-saphyr` are maintained under MIT or Apache-2.0. PyYAML
+  reads YAML 1.1, where `yes` is a boolean, and aliases can expand
+  exponentially, so step 11 compares the crates on both points and records its
+  choice here.
+- A project mixing formats can move one page at a time.
+- MyST-Parser's `{figure-md}` directive and `{sub-ref}` role are not in the
+  registries rinx has, and are reported as unknown until the parity audit
+  decides on them.
+
+### How parity is measured
+
+1. **The twin test.** Driven by the registries, not by a list of its own: each
+   directive, role, domain object, scope directive and entity directive is
+   written in RST and in MyST, and must give the same AST, positions aside. It
+   has no list of exceptions.
+2. **The CommonMark suite.** Every example of the specification passes in
+   `rinx_markdown`, through an HTML writer that exists only in the tests. The
+   examples are CC-BY-SA, so they stay out of the published crate.
+3. **MyST-Parser's fixtures.** Each passes, or is listed with a reason.
+4. **Property tests and fuzzing.** The tree is compared with
+   `pulldown-cmark`'s; no input may panic, and long pathological ones must
+   parse in linear time.
+5. **Two corpora in CI**: MyST-Parser's documentation, the reference dialect,
+   and mystmd's. Each remaining warning is classified as mystmd-only,
+   unsupported in RST too, or a filed issue.
+6. **The build and the editor agree.** `lsp_parity.rs` and
+   `ast_round_trip.rs` cover `.md` files.
