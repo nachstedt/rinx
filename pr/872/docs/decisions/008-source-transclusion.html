@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>8. Source transclusion: .. include:: and .. literalinclude:: — rinx</title>
+  <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../version_switcher.js"></script>
+  <script defer src="../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">rinx</h2>
+        
+        <div class="version-switcher" data-json-url="https:&#x2f;&#x2f;nachstedt.github.io&#x2f;rinx&#x2f;versions.json" hidden></div>
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
+        <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <p class="caption"><span class="caption-text">Start</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../getting_started.html">Getting started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../showcase.html">Real projects</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Writing</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../features/index.html">Features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../entities/index.html">Entities</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Building with Bazel</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../rules.html">Bazel rules</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../intersphinx.html">Linking between documentation sites</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Editors</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../vscode.html">VS Code Extension</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../editors.html">Other editors</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../compatibility.html">Supported features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../diagnostics.html">Diagnostic codes</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Development</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1 ancestor has-children">
+            <a href="index.html">Decision records</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Decision records"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="001-template-system.html">1. HTML templates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="002-doctest-execution.html">2. Doctests</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="003-diagnostics.html">3. Diagnostics</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="004-math-rendering.html">4. Math</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="005-toctree-model.html">5. Toctrees</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="006-syntax-highlighting.html">6. Syntax highlighting</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="007-image-assets.html">7. Images</a>
+            
+          </li>
+        
+          <li class="toctree-l2 current has-children">
+            <a href="008-source-transclusion.html">8. Included sources</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle 8. Included sources"></span></summary>
+              <ul>
+                
+          <li class="toctree-l3">
+            <a href="008-source-transclusion.html#status">Status</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="008-source-transclusion.html#context">Context</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="008-source-transclusion.html#decision">Decision</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="008-source-transclusion.html#consequences">Consequences</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="008-source-transclusion.html#narrowings">Narrowings</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="009-entities.html">9. Entities</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="010-entity-export.html">10. Entity export</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="011-entity-listing.html">11. Entity tables</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="012-entity-diagrams.html">12. Entity diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="013-source-templating.html">13. Jinja templates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="014-entity-flow.html">14. Entity flowcharts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="015-builder-conditionals.html">15. Conditional content</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="016-needimport.html">16. Importing entities</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="017-entity-pie.html">17. Pie charts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="018-button-link.html">18. Button links</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="019-entity-update.html">19. Entity updates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="020-entity-sequence.html">20. Sequence diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="021-entity-bar.html">21. Bar charts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="022-value-patterns.html">22. Value patterns</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="023-inventories.html">23. Inventories</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="024-versioned-docs.html">24. Versioned documentation</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="025-any-role.html">25. any role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="026-doc-role.html">26. doc role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="027-download-role.html">27. download role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="028-numref-role.html">28. numref role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="029-code-role.html">29. code role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="030-pep-role.html">30. pep role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="031-collapsed-navigation.html">31. Collapsed navigation</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="032-python-module-index.html">32. Python module index</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="033-pep-reference-role.html">33. pep-reference role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="034-registry-roles.html">34. Registry roles</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="035-index-role.html">35. index role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="036-script-roles.html">36. Sub- and superscript</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="037-default-role.html">37. Default role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="038-language-server.html">38. Language server</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="039-duplicate-definitions.html">39. Duplicate definitions</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="040-rst-prolog.html">40. Prolog and epilog</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="041-dependency-quick-fix.html">41. Dependency quick fix</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="042-preview-diagrams.html">42. Diagrams in the preview</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="043-directive-table.html">43. Table of directives</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="044-role-table.html">44. Table of roles</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="045-definition-spans.html">45. Lines of definitions</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="046-rename.html">46. Rename</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="047-syntax-table.html">47. Syntax for editors</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="048-preview-scroll-sync.html">48. Scrolling the preview</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="049-init-from-sphinx.html">49. Migration from Sphinx</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="050-rules-rs.html">50. Building with rules_rs</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="051-case-sensitive-object-names.html">51. Case of object names</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="052-rst-example.html">52. Source and result</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="053-search.html">53. Site search</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="054-myst-markdown.html">54. MyST Markdown</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="007-image-assets.html">&larr; 007 — Image assets: declaration, layout, and embedding</a>
+        <a class="next" href="009-entities.html">009 — A user-definable entity meta-model &rarr;</a>
+      </nav>
+      
+      <h1 id="source-transclusion-include-and-literalinclude">8. Source transclusion: <code>.. include::</code> and <code>.. literalinclude::</code></h1>
+<h2 id="status">Status</h2>
+<p>Accepted.</p>
+<h2 id="context">Context</h2>
+<p>Both directives name a file and put its contents into the page. They are among
+the most-used directives in real Sphinx projects — shared boilerplate
+fragments, and showing real source files instead of copy-pasted snippets — and
+the CPython corpus the benchmark builds leans on both.</p>
+<p>They are also the first constructs whose content comes from a <em>different file</em>
+than the one being parsed. Three things in this codebase assumed one document
+== one file: source positions, <code>.. noqa:</code> suppressions, and the Bazel
+declaration of what a build action reads.</p>
+<h2 id="decision">Decision</h2>
+<h3 id="inclusion-happens-while-parsing">Inclusion happens while parsing</h3>
+<p>Both directives read their file in <code>rinx_parser</code>, through the injected
+<code>ParseFileLoader</code> seam on <code>ParseCtx</code> that <code>.. csv-table::</code>’s <code>:file:</code> already
+used. The parser still performs no I/O of its own;
+<code>crates/worker/src/commands/parse_files.rs</code> supplies the filesystem, and the
+live-preview path gets the same behaviour for free.</p>
+<p>Neither directive could be a “resolve later” AST node:</p>
+<ul>
+<li><p><code>.. include::</code> inserts <strong>reStructuredText</strong>. Sections, hyperlink targets,
+<code>.. toctree::</code> entries and index entries inside it belong to the <em>including</em>
+document. Deferring would break section structure, outlines, section
+numbering and toctree validation at once.</p>
+</li>
+<li><p><code>.. literalinclude::</code> inserts <strong>verbatim text</strong> that <code>:dedent:</code>, <code>:lines:</code>,
+<code>:start-after:</code> and the rest transform before anyone sees it — exactly the
+transform <code>.. code-block::</code> already performs while parsing.</p>
+</li>
+</ul>
+<h3 id="an-include-is-a-transclusion-not-a-container">An include is a transclusion, not a container</h3>
+<p><code>.. include::</code> is the only directive that yields <em>several</em> nodes, which is why
+<code>try_parse_directive</code> returns <code>Option&lt;(usize, Vec&lt;Node&gt;)&gt;</code>. A wrapper node
+would have been cheaper and is wrong: it would nest the fragment’s sections
+inside itself, so a heading in a shared fragment would stop being a heading of
+the page that included it.</p>
+<p>For the same reason the include parser does <strong>not</strong> reset <code>adornment_order</code>.
+An included heading takes its level from the including document’s own adornment
+sequence, which is what makes transclusion transparent.</p>
+<h3 id="there-is-deliberately-no-cache-firewall">There is deliberately no cache firewall</h3>
+<p>The doctest plans (ADR 2) and the embedded image assets (ADR 7) both exist to
+keep expensive downstream work from re-running when an input changes in a way
+that does not matter. There is no equivalent here, and there should not be: an
+included file’s text genuinely <em>is</em> part of the including document’s <code>.ast</code>, so
+editing a fragment must re-parse and re-render every page that includes it. The
+page really did change.</p>
+<p>That is why <code>parse_data</code> files are ordinary parse-action inputs with no sidecar
+in between.</p>
+<h3 id="a-span-carries-the-file-it-was-measured-in">A span carries the file it was measured in</h3>
+<p>This is the part that took two attempts.</p>
+<p>The first design put the file’s path on <code>Diagnostic</code>. That handles parse-time
+diagnostics and nothing else. <strong>Render-time</strong> diagnostics — a broken <code>:ref:</code>, a
+<code>:math:</code> that will not convert, a code block whose grammar fails — take their
+position from the <code>Span</code> stored on an AST node, in a different process, long
+after the parse. Once an include splices a fragment’s nodes into the document,
+those spans hold the <em>fragment’s</em> line numbers. A path recorded only on
+parse-time diagnostics cannot fix that: a broken cross-reference in a shared
+fragment would be reported against the including document’s unrelated line 3.
+Confidently wrong is worse than positionless.</p>
+<p>So the file rides on <code>Span</code>:</p>
+<div class="highlight-rust notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-rust"><span class="hl-meta hl-struct hl-rust"><span class="hl-storage hl-modifier hl-rust">pub</span> <span class="hl-storage hl-type hl-struct hl-rust">struct</span> </span><span class="hl-meta hl-struct hl-rust"><span class="hl-entity hl-name hl-struct hl-rust">Span</span> </span><span class="hl-meta hl-struct hl-rust"><span class="hl-meta hl-block hl-rust"><span class="hl-punctuation hl-section hl-block hl-begin hl-rust">{</span></span></span></span>
+<span class="hl-source hl-rust"><span class="hl-meta hl-struct hl-rust"><span class="hl-meta hl-block hl-rust">    <span class="hl-storage hl-modifier hl-rust">pub</span> <span class="hl-variable hl-other hl-member hl-rust">start</span><span class="hl-punctuation hl-separator hl-type hl-rust">:</span> Position,</span></span></span>
+<span class="hl-source hl-rust"><span class="hl-meta hl-struct hl-rust"><span class="hl-meta hl-block hl-rust">    <span class="hl-storage hl-modifier hl-rust">pub</span> <span class="hl-variable hl-other hl-member hl-rust">end</span><span class="hl-punctuation hl-separator hl-type hl-rust">:</span> Position,</span></span></span>
+<span class="hl-source hl-rust"><span class="hl-meta hl-struct hl-rust"><span class="hl-meta hl-block hl-rust">    <span class="hl-storage hl-modifier hl-rust">pub</span> <span class="hl-variable hl-other hl-member hl-rust">file</span><span class="hl-punctuation hl-separator hl-type hl-rust">:</span> <span class="hl-meta hl-generic hl-rust"><span class="hl-support hl-type hl-rust">Option</span><span class="hl-punctuation hl-definition hl-generic hl-begin hl-rust">&lt;</span>FileId<span class="hl-punctuation hl-definition hl-generic hl-end hl-rust">&gt;</span></span>,   <span class="hl-comment hl-line hl-double-slash hl-rust"><span class="hl-punctuation hl-definition hl-comment hl-rust">//</span> None = the document being processed</span></span></span></span>
+<span class="hl-source hl-rust"><span class="hl-meta hl-struct hl-rust"><span class="hl-meta hl-block hl-rust"></span><span class="hl-meta hl-block hl-rust"><span class="hl-punctuation hl-section hl-block hl-end hl-rust">}</span></span></span></span></pre></div>
+</div>
+<p><code>FileId</code> is an interned <code>u32</code> indexing <code>Document::source_files</code>, not a path.
+<code>Span</code> is <code>Copy</code> and is passed by value through every reporting signature in
+the workspace; a <code>String</code> on it would end that, and an <code>Arc&lt;str&gt;</code> would too.
+There is one span per inline node in an <code>.ast</code>, so the four bytes matter.</p>
+<p><code>Diagnostic</code> needed no new field at all — it already carries a <code>Span</code>.</p>
+<p>Two invariants follow, and both are enforced rather than documented:</p>
+<ul>
+<li><p><strong>Every span is built in one place.</strong> <code>ParseCtx::span</code> is the only
+constructor that stamps the file, and the crate’s three span-building helpers
+(<code>ParseCtx::line_span</code>/<code>lines_span</code>, the simple-table context’s, and the
+inline <code>SourceMap</code>’s) all route through it. A span that skipped it would carry
+a fragment’s line numbers under the document’s name.</p>
+</li>
+<li><p><strong>A <code>.. noqa:</code> is file-scoped.</strong> <code>Suppression</code> carries the matching
+<code>Option&lt;FileId&gt;</code>, and <code>Suppression::suppresses</code> compares it. Without that, a
+comment on line 3 of a document would silence a diagnostic from line 3 of a
+fragment it includes — a different place entirely, and one the author never
+looked at.</p>
+</li>
+</ul>
+<p>The worker’s <code>WarningOrigin</code> (<code>commands/diagnostics.rs</code>) is the single place an
+id becomes a path again:</p>
+<div class="highlight-none notranslate">
+<div class="highlight hl-code"><pre>
+warning: shared/params.rst:7:3 (included from guide/api.rst): table.grid.no-body-rows: ...</pre></div>
+</div>
+<p>One line, not two, because these are read with <code>grep</code> as often as with eyes.
+The fragment is named first: it is the file the author has to open. An id with
+no table entry drops the position rather than printing the document’s path
+against a foreign line number.</p>
+<h3 id="literalinclude-adds-no-ast-node"><code>.. literalinclude::</code> adds no AST node</h3>
+<p>It lowers to the same <code>Directive::CodeBlock</code> the two inline code directives
+produce, tagged <code>CodeBlockSource::LiteralInclude</code>. Every option it adds is a
+parse-time source transform — <code>:lines:</code>, <code>:dedent:</code>, <code>:prepend:</code>,
+<code>:lineno-match:</code>, <code>:diff:</code> — so by the time the AST exists it <em>is</em> a code
+block: the same content and the same nine presentation options.</p>
+<p>The renderer needed no changes whatsoever. Highlighting, line numbers,
+emphasis and captions all worked as they stood.</p>
+<h3 id="each-directive-selects-as-its-own-reference-does">Each directive selects as its own reference does</h3>
+<p>Both have <code>:start-after:</code> and <code>:end-before:</code>, but docutils’ and Sphinx’s are
+not one operation, so there are two types rather than one with the union of the
+options. docutils clips <em>text</em>: <code>:start-line:</code>/<code>:end-line:</code> first, then at the
+characters of a marker, keeping what stands beside it on its line. Sphinx
+filters <em>lines</em>: the markers first, then <code>:lines:</code> within the result. In both,
+the end marker is searched only in what the start marker left.</p>
+<h3 id="selecting-nothing-is-always-a-diagnostic">Selecting nothing is always a diagnostic</h3>
+<p><code>:start-after:</code> text that appears nowhere, a <code>:lines:</code> past the end of the
+file, a range that ends before it begins, bounds that cross: each is its own
+code in the <code>include.*</code> family rather than a silently empty block. A marker
+that does not match is a typo nine times out of ten, and a directive that
+answered it with silence would leave the author looking at a page with a
+section quietly missing.</p>
+<h2 id="consequences">Consequences</h2>
+<ul>
+<li><p>One Bazel attribute, <code>parse_data</code>, declares everything the parser reads:
+csv data, included reStructuredText, literal-included sources. It replaced
+<code>csv_data</code> outright rather than being added beside it — the project is
+pre-1.0 and one honest name beats two overlapping ones.</p>
+</li>
+<li><p>A declared file a Bazel rule generates lies below <code>bazel-out/</code> in the parse
+action’s sandbox, not at the project path a document names. <code>rinx_library</code>
+locates each with <code>--parse-file &lt;project path&gt; &lt;file&gt;</code>; the file’s id stays its
+project path, so the output directory never reaches the <code>.ast</code>. The language
+server finds it through the manifest’s <code>generated_parse_data</code>.</p>
+</li>
+<li><p>An <code>.rst</code> reached by <code>.. include::</code> must <strong>not</strong> also appear in <code>srcs</code>, which
+would publish it as a page of its own as well as splicing it in.</p>
+</li>
+<li><p>A <code>.. toctree::</code> written <em>inside</em> an included fragment still needs its
+documents in <code>deps</code>: <code>validate_toctree</code> runs on the already-merged AST, so
+this works, but the dependency is real.</p>
+</li>
+<li><p>Nested includes resolve relative to the file they are written in, as docutils
+does, which is why <code>ParseFileLoader::load</code> takes a <code>relative_to</code> and returns
+a resolved <code>id</code> alongside the text. That id is also what cycle detection
+compares — <code>../a/x.rst</code> and <code>x.rst</code> may well be the same file.</p>
+</li>
+<li><p>A cycle is reported with the whole chain (<code>a.rst -&gt; b.rst -&gt; a.rst</code>), because
+the offending edit may be in any link of it.</p>
+</li>
+</ul>
+<h2 id="narrowings">Narrowings</h2>
+<ul>
+<li><p><code>:pyobject:</code> on <code>.. literalinclude::</code> is refused with
+<code>literalinclude.pyobject-unsupported</code>, pointing at <code>:start-after:</code>/
+<code>:end-before:</code>. Implementing it means a Python block scanner, which belongs
+in its own change.</p>
+</li>
+<li><p><code>:parser:</code> on <code>.. include::</code> (pluggable alternate markup parsers) is
+unsupported.</p>
+</li>
+<li><p><code>:encoding:</code> accepts UTF-8 and its ASCII subset only, matching the limit
+<code>.. csv-table::</code> already had.</p>
+</li>
+<li><p><code>:lineno-match:</code> is refused on a discontinuous <code>:lines:</code>, which has no single
+line to number from.</p>
+</li>
+<li><p>Of two options that contradict each other (Sphinx’s <code>INVALID_OPTIONS_PAIR</code>,
+and <code>:literal:</code> with <code>:code:</code>), one applies and the other is reported as
+<code>include.conflicting-options</code>, where Sphinx shows nothing at all.</p>
+</li>
+</ul>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="007-image-assets.html">&larr; 007 — Image assets: declaration, layout, and embedding</a>
+        <a class="next" href="009-entities.html">009 — A user-definable entity meta-model &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>

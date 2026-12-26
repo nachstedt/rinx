@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Directives and roles — rinx</title>
+  <link rel="stylesheet" href="../../../default.css">
+  <script defer src="../../../version_switcher.js"></script>
+  <script defer src="../../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">rinx</h2>
+        
+        <div class="version-switcher" data-json-url="https:&#x2f;&#x2f;nachstedt.github.io&#x2f;rinx&#x2f;versions.json" hidden></div>
+        <div class="search" data-root="../../../" data-page="../../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../../genindex.html">Index</a></p>
+        <p class="sidebar-index-link"><a href="../../../py-modindex.html">Module Index</a></p>
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <p class="caption"><span class="caption-text">Start</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../../getting_started.html">Getting started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../showcase.html">Real projects</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Writing</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1 ancestor has-children">
+            <a href="../index.html">Features</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Features"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="../text/index.html">Text</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../tables/index.html">Tables</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../code/index.html">Code</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../media/index.html">Images, diagrams and formulas</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../links/index.html">Links and references</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../boxes/index.html">Boxes and buttons</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../structure/index.html">Structure</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../domains/index.html">Describing code</a>
+            
+          </li>
+        
+          <li class="toctree-l2 ancestor has-children">
+            <a href="index.html">Markdown</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Markdown"></span></summary>
+              <ul>
+                
+          <li class="toctree-l3">
+            <a href="index.html#adding-a-markdown-page">Adding a Markdown page</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="index.html#together-with-restructuredtext">Together with reStructuredText</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="index.html#what-you-have-to-turn-on">What you have to turn on</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="index.html#differences-from-sphinx">Differences from Sphinx</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="text.html">Text and blocks</a>
+            
+          </li>
+        
+          <li class="toctree-l3 current has-children">
+            <a href="directives.html">Directives and roles</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Directives and roles"></span></summary>
+              <ul>
+                
+          <li class="toctree-l4">
+            <a href="directives.html#directives">Directives</a>
+            
+          </li>
+        
+          <li class="toctree-l4">
+            <a href="directives.html#roles">Roles</a>
+            
+          </li>
+        
+          <li class="toctree-l4">
+            <a href="directives.html#examples-and-their-results">Examples and their results</a>
+            
+          </li>
+        
+          <li class="toctree-l4">
+            <a href="directives.html#differences-from-sphinx">Differences from Sphinx</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="links.html">Links and targets</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="extensions.html">Optional syntax</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="other_text.html">Includes and reStructuredText</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="from_sphinx.html">Coming from Sphinx</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../problems/index.html">When something is wrong</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../search.html">Search</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../entities/index.html">Entities</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Building with Bazel</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../../rules.html">Bazel rules</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../intersphinx.html">Linking between documentation sites</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Editors</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../../vscode.html">VS Code Extension</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../editors.html">Other editors</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../../compatibility.html">Supported features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../diagnostics.html">Diagnostic codes</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Development</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../../decisions/index.html">Decision records</a>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="text.html">&larr; Text and blocks</a>
+        <a class="next" href="links.html">Links and targets &rarr;</a>
+      </nav>
+      
+      <a id="markdown-directives"></a>
+<h1 id="directives-and-roles">Directives and roles</h1>
+<p>Every directive and role that rinx has works in Markdown, with the same options. Only the
+way to write it is another. The pages about the <a class="reference internal" href="../index.html">features</a> show them in
+reStructuredText, and this table turns that into Markdown:</p>
+<table class="list-table">
+<colgroup>
+<col style="width: 50.00%" />
+<col style="width: 50.00%" />
+</colgroup>
+<thead>
+<tr>
+<th><p>reStructuredText</p>
+</th>
+<th><p>Markdown</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> tip<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   Water the <span class="hl-markup hl-italic hl-restructuredtext"><span class="hl-punctuation hl-definition hl-italic hl-restructuredtext">*</span>trees<span class="hl-punctuation hl-definition hl-italic hl-restructuredtext">*</span></span>.</span></span></pre></div>
+</div>
+</td>
+<td><div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-code-fence hl-definition hl-begin hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-begin hl-markdown">```</span>{tip}</span><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">Water the *trees*.</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span><span class="hl-meta hl-code-fence hl-definition hl-end hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-end hl-markdown">```</span></span></span></span></pre></div>
+</div>
+</td>
+</tr>
+<tr>
+<td><div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> figure<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span> apple.svg</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>width<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> 80</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   An apple</span></span></pre></div>
+</div>
+</td>
+<td><div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-code-fence hl-definition hl-begin hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-begin hl-markdown">```</span>{figure} apple.svg</span><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">:width: 80</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">An apple</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span><span class="hl-meta hl-code-fence hl-definition hl-end hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-end hl-markdown">```</span></span></span></span></pre></div>
+</div>
+</td>
+</tr>
+<tr>
+<td><div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>ref<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span><span class="hl-markup hl-other hl-command hl-restructuredtext"><span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span>trees<span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span></span></span></span></pre></div>
+</div>
+</td>
+<td><div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">{ref}<span class="hl-markup hl-raw hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-raw hl-begin hl-markdown">`</span>trees<span class="hl-punctuation hl-definition hl-raw hl-end hl-markdown">`</span></span></span></span></pre></div>
+</div>
+</td>
+</tr>
+<tr>
+<td><div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>ref<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span><span class="hl-markup hl-other hl-command hl-restructuredtext"><span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span>the trees &lt;trees&gt;<span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span></span></span></span></pre></div>
+</div>
+</td>
+<td><div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">{ref}<span class="hl-markup hl-raw hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-raw hl-begin hl-markdown">`</span>the trees &lt;trees&gt;<span class="hl-punctuation hl-definition hl-raw hl-end hl-markdown">`</span></span></span></span></pre></div>
+</div>
+</td>
+</tr>
+<tr>
+<td><div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>py<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span>func:<span class="hl-markup hl-other hl-command hl-restructuredtext"><span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span>press.start<span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span></span></span></span></pre></div>
+</div>
+</td>
+<td><div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">{py:func}<span class="hl-markup hl-raw hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-raw hl-begin hl-markdown">`</span>press.start<span class="hl-punctuation hl-definition hl-raw hl-end hl-markdown">`</span></span></span></span></pre></div>
+</div>
+</td>
+</tr>
+<tr>
+<td><div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-comment hl-line hl-double-dot hl-restructuredtext"><span class="hl-punctuation hl-definition hl-comment hl-restructuredtext">..</span> _trees:</span></span></span></pre></div>
+</div>
+</td>
+<td><div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">(trees)=</span></span></pre></div>
+</div>
+</td>
+</tr>
+<tr>
+<td><div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-comment hl-line hl-double-dot hl-restructuredtext"><span class="hl-punctuation hl-definition hl-comment hl-restructuredtext">..</span> A comment</span></span></span></pre></div>
+</div>
+</td>
+<td><div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">% A comment</span></span></pre></div>
+</div>
+</td>
+</tr>
+<tr>
+<td><div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-raw hl-block hl-restructuredtext">.. |fruit| replace<span class="hl-markup hl-raw hl-restructuredtext"><span class="hl-punctuation hl-definition hl-raw hl-restructuredtext">::</span></span><span class="hl-markup hl-raw hl-restructuredtext"> apple</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-raw hl-block hl-restructuredtext"></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-raw hl-block hl-restructuredtext"></span>An <span class="hl-markup hl-underline hl-substitution hl-restructuredtext"><span class="hl-punctuation hl-definition hl-substitution hl-restructuredtext">|</span>fruit|</span>.</span></span></pre></div>
+</div>
+</td>
+<td><p><a class="reference internal" href="extensions.html#substitution">Substitutions</a>, or <code>{eval-rst}</code></p>
+</td>
+</tr>
+<tr>
+<td><div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-markup hl-raw hl-restructuredtext"><span class="hl-punctuation hl-definition hl-raw hl-restructuredtext">``</span>code<span class="hl-punctuation hl-definition hl-raw hl-restructuredtext">``</span></span></span></span></pre></div>
+</div>
+</td>
+<td><div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-raw hl-begin hl-markdown">`</span>code<span class="hl-punctuation hl-definition hl-raw hl-end hl-markdown">`</span></span></span></span></pre></div>
+</div>
+</td>
+</tr>
+<tr>
+<td><div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-link hl-inline hl-restructuredtext"><span class="hl-punctuation hl-definition hl-link hl-restructuredtext">`</span><span class="hl-string hl-other hl-link hl-title hl-restructuredtext">apples</span> <span class="hl-punctuation hl-definition hl-location hl-restructuredtext">&lt;</span><span class="hl-markup hl-underline hl-link hl-restructuredtext">https://example.org</span><span class="hl-punctuation hl-definition hl-location hl-restructuredtext">&gt;</span><span class="hl-punctuation hl-definition hl-link hl-restructuredtext">`_</span></span></span></span></pre></div>
+</div>
+</td>
+<td><div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-begin hl-markdown">[</span></span><span class="hl-meta hl-link hl-inline hl-description hl-markdown">apples</span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-link hl-end hl-markdown">]</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-metadata hl-begin hl-markdown">(</span></span><span class="hl-meta hl-link hl-inline hl-markdown"><span class="hl-markup hl-underline hl-link hl-markdown">https://example.org</span><span class="hl-punctuation hl-definition hl-metadata hl-end hl-markdown">)</span></span></span></span></pre></div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+<h2 id="directives">Directives</h2>
+<p>A directive is a block of code whose language is a name in braces. What follows the name is
+the argument, and what stands between the fences is the content:</p>
+<div class="results docutils container">
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-code-fence hl-definition hl-begin hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-begin hl-markdown">```</span>{admonition} Before you *pick*</span><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">Look out for wasps.</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span><span class="hl-meta hl-code-fence hl-definition hl-end hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-end hl-markdown">```</span></span></span></span></pre></div>
+</div>
+<div class="result docutils container">
+<div class="admonition admonition">
+  <p class="admonition-title">Before you <em>pick</em></p>
+<p>Look out for wasps.</p>
+</div>
+</div>
+</div>
+<p>Options stand directly below the first line, each between colons:</p>
+<div class="results docutils container">
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-code-fence hl-definition hl-begin hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-begin hl-markdown">```</span>{image} ../data/apple.svg</span><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">:width: 60</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">:alt: A red apple</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span><span class="hl-meta hl-code-fence hl-definition hl-end hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-end hl-markdown">```</span></span></span></span></pre></div>
+</div>
+<div class="result docutils container">
+<img src="../../../_images/docs/features/data/apple.svg" alt="A red apple" style="width: 60px" />
+</div>
+</div>
+<p>Many options read better as YAML between two lines <code>---</code>:</p>
+<div class="results docutils container">
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-code-fence hl-definition hl-begin hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-begin hl-markdown">```</span>{list-table} When to pick</span><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">---</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">header-rows: 1</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">widths: 30 70</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">---</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">* - Fruit</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">  - Month</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">* - Apple</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">  - September</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span><span class="hl-meta hl-code-fence hl-definition hl-end hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-end hl-markdown">```</span></span></span></span></pre></div>
+</div>
+<div class="result docutils container">
+<table class="list-table">
+<caption><span class="caption-number">Table 9 </span>When to pick</caption>
+<colgroup>
+<col style="width: 30.00%" />
+<col style="width: 70.00%" />
+</colgroup>
+<thead>
+<tr>
+<th><p>Fruit</p>
+</th>
+<th><p>Month</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p>Apple</p>
+</td>
+<td><p>September</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>Text that starts with a colon, but is no option, needs a blank line above it.</p>
+<h3 id="a-directive-in-a-directive">A directive in a directive</h3>
+<p>The fence around it needs more backticks than the one within:</p>
+<div class="results docutils container">
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-code-fence hl-definition hl-begin hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-begin hl-markdown">````</span>{note}</span><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">Pick on dry days.</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">```{warning}</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">Never on Sundays.</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">```</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span><span class="hl-meta hl-code-fence hl-definition hl-end hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-end hl-markdown">````</span></span></span></span></pre></div>
+</div>
+<div class="result docutils container">
+<div class="admonition note">
+  <p class="admonition-title">Note</p>
+<p>Pick on dry days.</p>
+<div class="admonition warning">
+  <p class="admonition-title">Warning</p>
+<p>Never on Sundays.</p>
+</div>
+</div>
+</div>
+</div>
+<p>Fences of <code>~~~</code> work as well. With the extension
+<a class="reference internal" href="extensions.html#colon-fence"><code>colon_fence</code></a>, a directive can stand between colons.</p>
+<h3 id="without-braces">Without braces</h3>
+<p>Other tools that show Markdown do not know what <code>{uml}</code> means. With
+<code>fence_as_directive = ["uml"]</code> under <code>[myst]</code>, a fence with <code>uml</code> behind it is read like
+one with <code>{uml}</code>:</p>
+<div class="results docutils container">
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-meta hl-code-fence hl-definition hl-begin hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-begin hl-markdown">```</span><span class="hl-constant hl-other hl-language-name hl-markdown">tip</span></span><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm">Water the trees **before** noon.</span></span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown"><span class="hl-markup hl-raw hl-code-fence hl-markdown-gfm"></span><span class="hl-meta hl-code-fence hl-definition hl-end hl-text hl-markdown-gfm"><span class="hl-punctuation hl-definition hl-raw hl-code-fence hl-end hl-markdown">```</span></span></span></span></pre></div>
+</div>
+<div class="result docutils container">
+<div class="admonition tip">
+  <p class="admonition-title">Tip</p>
+<p>Water the trees <strong>before</strong> noon.</p>
+</div>
+</div>
+</div>
+<p>This page sets <code>fence_as_directive: [tip]</code> in its front matter.</p>
+<h2 id="roles">Roles</h2>
+<p>The name stands in braces, directly in front of the text in backquotes:</p>
+<div class="results docutils container">
+<div class="highlight-markdown notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">Stop {program}<span class="hl-markup hl-raw hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-raw hl-begin hl-markdown">`</span>press<span class="hl-punctuation hl-definition hl-raw hl-end hl-markdown">`</span></span> first. A tree of height {math}<span class="hl-markup hl-raw hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-raw hl-begin hl-markdown">`</span>h<span class="hl-punctuation hl-definition hl-raw hl-end hl-markdown">`</span></span> needs a ladder, see</span></span>
+<span class="hl-text hl-html hl-markdown"><span class="hl-meta hl-paragraph hl-markdown">{doc}<span class="hl-markup hl-raw hl-inline hl-markdown"><span class="hl-punctuation hl-definition hl-raw hl-begin hl-markdown">`</span>the math page &lt;../media/math&gt;<span class="hl-punctuation hl-definition hl-raw hl-end hl-markdown">`</span></span>.</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<p>Stop <strong class="program">press</strong> first. A tree of height <span class="math notranslate nohighlight"><math><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math></span> needs a ladder, see
+<a class="reference internal" href="../media/math.html"><span class="doc">the math page</span></a>.</p>
+</div>
+</div>
+<p>A role goes on in the next line, if the text does. In the text, a backslash is a sign like
+any other, so <span class="math notranslate nohighlight"><math><semantics><msqrt><mi>h</mi></msqrt><annotation encoding="application/x-tex">\sqrt{h}</annotation></semantics></math></span> needs no second one.</p>
+<h2 id="examples-and-their-results">Examples and their results</h2>
+<p><code>{myst-example}</code> shows Markdown as it is written, and as what it renders to. All examples of
+these pages are made with it. It has the options of
+<a class="reference internal" href="../code/rst_example.html"><span class="doc">rst-example</span></a>, and either one works in pages of both formats.</p>
+<h2 id="differences-from-sphinx">Differences from Sphinx</h2>
+<ul>
+<li><p>An unknown directive or role is shown as you wrote it.</p>
+</li>
+<li><p>In the options, a <code>#</code> starts a comment and is reported, because it is easily taken for a
+part of the value. Put the value in quotation marks to keep it.</p>
+</li>
+<li><p>An option that is on when it is there, such as <code>:hidden:</code>, stays on with the value
+<code>false</code>. This is reported.</p>
+</li>
+<li><p>The names of options may be in any case.</p>
+</li>
+<li><p>Lists of fields, such as <code>:param x:</code> in the description of a function, are shown as
+text. The same goes for reStructuredText.</p>
+</li>
+<li><p><code>&gt;&gt;&gt;</code> starts an example that is run as a test only in <code>{doctest}</code>, as in Sphinx.</p>
+</li>
+</ul>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="text.html">&larr; Text and blocks</a>
+        <a class="next" href="links.html">Links and targets &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>

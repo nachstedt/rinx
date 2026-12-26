@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ADR-003: Diagnostic Positions and Per-Block Suppression — rinx</title>
+  <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../version_switcher.js"></script>
+  <script defer src="../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">rinx</h2>
+        
+        <div class="version-switcher" data-json-url="https:&#x2f;&#x2f;nachstedt.github.io&#x2f;rinx&#x2f;versions.json" hidden></div>
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
+        <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <p class="caption"><span class="caption-text">Start</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../getting_started.html">Getting started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../showcase.html">Real projects</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Writing</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../features/index.html">Features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../entities/index.html">Entities</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Building with Bazel</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../rules.html">Bazel rules</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../intersphinx.html">Linking between documentation sites</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Editors</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../vscode.html">VS Code Extension</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../editors.html">Other editors</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../compatibility.html">Supported features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../diagnostics.html">Diagnostic codes</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Development</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1 ancestor has-children">
+            <a href="index.html">Decision records</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Decision records"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="001-template-system.html">1. HTML templates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="002-doctest-execution.html">2. Doctests</a>
+            
+          </li>
+        
+          <li class="toctree-l2 current has-children">
+            <a href="003-diagnostics.html">3. Diagnostics</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle 3. Diagnostics"></span></summary>
+              <ul>
+                
+          <li class="toctree-l3">
+            <a href="003-diagnostics.html#context">Context</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="003-diagnostics.html#decisions">Decisions</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="003-diagnostics.html#consequences">Consequences</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="003-diagnostics.html#not-decided-here">Not Decided Here</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="004-math-rendering.html">4. Math</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="005-toctree-model.html">5. Toctrees</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="006-syntax-highlighting.html">6. Syntax highlighting</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="007-image-assets.html">7. Images</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="008-source-transclusion.html">8. Included sources</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="009-entities.html">9. Entities</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="010-entity-export.html">10. Entity export</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="011-entity-listing.html">11. Entity tables</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="012-entity-diagrams.html">12. Entity diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="013-source-templating.html">13. Jinja templates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="014-entity-flow.html">14. Entity flowcharts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="015-builder-conditionals.html">15. Conditional content</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="016-needimport.html">16. Importing entities</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="017-entity-pie.html">17. Pie charts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="018-button-link.html">18. Button links</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="019-entity-update.html">19. Entity updates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="020-entity-sequence.html">20. Sequence diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="021-entity-bar.html">21. Bar charts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="022-value-patterns.html">22. Value patterns</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="023-inventories.html">23. Inventories</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="024-versioned-docs.html">24. Versioned documentation</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="025-any-role.html">25. any role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="026-doc-role.html">26. doc role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="027-download-role.html">27. download role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="028-numref-role.html">28. numref role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="029-code-role.html">29. code role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="030-pep-role.html">30. pep role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="031-collapsed-navigation.html">31. Collapsed navigation</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="032-python-module-index.html">32. Python module index</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="033-pep-reference-role.html">33. pep-reference role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="034-registry-roles.html">34. Registry roles</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="035-index-role.html">35. index role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="036-script-roles.html">36. Sub- and superscript</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="037-default-role.html">37. Default role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="038-language-server.html">38. Language server</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="039-duplicate-definitions.html">39. Duplicate definitions</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="040-rst-prolog.html">40. Prolog and epilog</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="041-dependency-quick-fix.html">41. Dependency quick fix</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="042-preview-diagrams.html">42. Diagrams in the preview</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="043-directive-table.html">43. Table of directives</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="044-role-table.html">44. Table of roles</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="045-definition-spans.html">45. Lines of definitions</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="046-rename.html">46. Rename</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="047-syntax-table.html">47. Syntax for editors</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="048-preview-scroll-sync.html">48. Scrolling the preview</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="049-init-from-sphinx.html">49. Migration from Sphinx</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="050-rules-rs.html">50. Building with rules_rs</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="051-case-sensitive-object-names.html">51. Case of object names</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="052-rst-example.html">52. Source and result</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="053-search.html">53. Site search</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="054-myst-markdown.html">54. MyST Markdown</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="002-doctest-execution.html">&larr; ADR-002: Doctest Execution</a>
+        <a class="next" href="004-math-rendering.html">ADR-004: Math Rendering &rarr;</a>
+      </nav>
+      
+      <h1 id="adr-003-diagnostic-positions-and-per-block-suppression">ADR-003: Diagnostic Positions and Per-Block Suppression</h1>
+<p><strong>Status:</strong> Accepted<br />
+<strong>Date:</strong> 2026-08-30</p>
+<h2 id="context">Context</h2>
+<p>rinx reported every problem it found without saying where. A warning read:</p>
+<div class="highlight-default notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">warning</span></span><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">broken</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">ref</span></span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">missing-section<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span> <span class="hl-keyword hl-operator hl-logical hl-python">in</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">guide</span></span><span class="hl-keyword hl-operator hl-arithmetic hl-python">/</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">intro</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">rst</span></span></span></pre></div>
+</div>
+<p>For CPython’s <code>library/stdtypes.rst</code> — 5,600 lines — that is close to unusable. Worse, the two families of warning had drifted into unrelated shapes:</p>
+<ul>
+<li><p><strong>Parse-time</strong> diagnostics were bare <code>String</code>s on <code>Document.diagnostics</code>, printed by <code>parse_with_ctx</code> from inside the parser crate and then never read again.</p>
+</li>
+<li><p><strong>Render-time</strong> diagnostics were the typed <code>BrokenLink</code> / <code>ObjectTypeMismatch</code>, printed by the worker.</p>
+</li>
+</ul>
+<p>Neither carried a position, and there was nothing they shared to hang one on. Three things stood in the way:</p>
+<ol class="arabic period">
+<li><p><strong>The parser knew the line and discarded it.</strong> Every block parser has the shape <code>try_parse_X(lines: &amp;[&amp;str], i: usize, …)</code>, so the index was in scope at every reporting site. Only the two table parsers used it, by formatting <code>start_i + offset + 1</code> into the message text by hand.</p>
+</li>
+<li><p><strong>Nesting destroyed the offset.</strong> Roughly two dozen sites call <code>parse_blocks</code> on a <em>freshly built</em> <code>Vec&lt;&amp;str&gt;</code> of body lines. Inside that recursion the index restarts at zero, and most of those sites also dedent, so the column moves too.</p>
+</li>
+<li><p><strong>The AST had no positions at all</strong>, so render-time diagnostics — the common ones — had nothing to recover a position from.</p>
+</li>
+</ol>
+<p>Separately, a document’s author had no way to say “yes, I know”. The only filter that existed was <code>scripts/domain_warnings_whitelist.json</code>: developer-owned, out-of-band, and keyed by <code>(doc_path, kind, target)</code> rather than by anything in the document.</p>
+<p><code>docs/dev/architecture.md</code> already promised better (“functions will return <code>(Output, Vec&lt;Diagnostic&gt;)</code> … so the LSP can underline multiple errors”), and <code>docs/dev/requirements.md</code> §4 lists LSP syntax diagnostics as a goal. Underlining needs a range, so this was an unmet requirement rather than a nicety.</p>
+<h2 id="decisions">Decisions</h2>
+<h3 id="a-span-is-a-range-not-a-point">1. A span is a range, not a point</h3>
+<p><code>Span</code> holds a <code>start</code> and an <code>end</code> <code>Position</code>, both 1-based.</p>
+<p>A point would have been cheaper to <em>use</em> but not cheaper to <em>produce</em>: the inline scan already computes both ends of every match it builds, and a block-level parser has the offending line’s text in hand, so <code>Span::whole_line</code> costs the same call a point would have. Deferring the end would have meant revisiting the identical ~60 reporting sites and ~180 node-construction sites a second time, once the language server needed it.</p>
+<p>The terminal still prints only the start (<code>guide/intro.rst:42:18</code>); a <code>42:18-42:35</code> form is noise to a human. The end exists for the LSP and for the <code>--warnings-output</code> sidecar.</p>
+<h3 id="columns-count-characters">2. Columns count characters</h3>
+<p><code>Position::column</code> counts Unicode scalar values. Bytes would make a column meaningless on any line containing <code>—</code>, <code>’</code> or <code>π</code>, which real documentation constantly does.</p>
+<p>LSP’s default <code>PositionEncodingKind</code> is UTF-16, so the future <code>rinx_lsp</code> crate converts at its own boundary. Do not “fix” one side to match the other in the middle.</p>
+<h3 id="positions-survive-nesting-by-riding-on-parsectx">3. Positions survive nesting by riding on <code>ParseCtx</code></h3>
+<p><code>ParseCtx</code> gained a private <code>origin</code>: where <code>lines[0]</code>, column 0, of the slice currently being parsed sits in the original document. <code>ctx.nested(line_offset, column_offset)</code> returns a rebased copy, and offsets compose, so a role inside a list item inside a directive body still resolves correctly.</p>
+<p><code>ParseCtx</code> was chosen over a new parameter because it was already threaded through <em>every</em> block-level parser and is already immutable and <code>&amp;</code>-shared. No signature outside <code>context.rs</code> changed.</p>
+<p>The consequence worth knowing: <strong>any code that dedents or re-slices lines before parsing them must rebase the context by the same amount.</strong> Every such site does — the directive dispatcher, all three list parsers, both table cell extractors, and the glossary. <code>normalize_cell_lines</code> and <code>collect_directive_body</code> were changed to <em>return</em> how much they trimmed rather than silently discarding it, precisely so their callers can.</p>
+<p>Content that corresponds to no source position at all — the rows a <code>.. csv-table::</code> builds out of CSV data, which may not even come from this file — parses under <code>ctx.synthetic()</code> and reports positionless diagnostics. Pointing at a line that does not contain the offending text would be worse than pointing nowhere.</p>
+<h3 id="inline-spans-land-in-one-place">4. Inline spans land in one place</h3>
+<p><code>parse_inline_text_mapped</code> attaches a span as each node is pushed, using the <code>start</code>/<code>end</code> the scan already has. <strong>No role parser under <code>inline/roles/</code> changed.</strong> The escape rewrite is length-preserving by design, so those offsets still address the original text.</p>
+<p>The reflow that block parsing performs (trim each line, join with <code>\n</code>) is undone by a <code>SourceMap</code> built <em>while</em> the joining happens — the one moment both forms exist.</p>
+<p>Only the six reference-bearing <code>InlineNode</code> variants carry a span, because only they can fail to resolve. Giving every variant one would roughly double a parsed document to record something nothing reads.</p>
+<p>This was deliberately <em>not</em> done as a wrapper variant (<code>Located { span, node }</code>). A wrapper is invisible to the <code>if let</code> and <code>matches!</code> checks scattered through the analyzer and renderer, which would silently stop matching. A field on the variant makes every construction site a compile error, which is the point.</p>
+<h3 id="diagnostic-codes-are-an-enum-generated-from-one-table">5. Diagnostic codes are an enum, generated from one table</h3>
+<p><code>DiagnosticCode</code> is a flat enum with a dotted id (<code>link.broken-ref</code>, <code>table.grid.no-body-rows</code>). The enum, its <code>as_str</code>, its <code>FromStr</code> and its <code>ALL</code> listing are generated by one macro from a single table, because the two directions must be exact inverses: an author writes an id in a <code>.. noqa:</code> and the parser maps it back to the variant the diagnostic was raised with. Three hand-written tables would let a half-finished edit compile and silently break suppression for one code.</p>
+<p>A string would have been simpler and worse: a typo in <em>our</em> code would be silent, where now it does not compile.</p>
+<p>Ids become documented surface the moment an author writes one into a document. Treat a rename as a breaking change.</p>
+<h3 id="suppression-is-a-comment-scoped-to-the-next-block">6. Suppression is a comment, scoped to the next block</h3>
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-comment hl-line hl-double-dot hl-restructuredtext"><span class="hl-punctuation hl-definition hl-comment hl-restructuredtext">..</span> noqa: link.broken-ref, link.broken-term</span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-comment hl-line hl-double-dot hl-restructuredtext"></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-comment hl-line hl-double-dot hl-restructuredtext"></span>See <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>ref<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span><span class="hl-markup hl-other hl-command hl-restructuredtext"><span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span>work-in-progress<span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span></span> for details.</span></span></pre></div>
+</div>
+<p><strong>Why a comment and not a directive.</strong> A directive (<code>.. rinx:allow::</code>) would give us option parsing for free, but real Sphinx errors on an unknown directive. A comment it ignores silently, so a document using suppression stays buildable by both tools. That dual-buildability is worth more than the parsing convenience.</p>
+<p><strong>Why the next block.</strong> It is the usual lint-pragma scope, it is local, and it expires by itself. Because <code>parse_blocks</code> recurses, a <code>.. noqa:</code> inside a directive body or list item resolves against <em>that</em> block, and one before a container covers everything nested in it — both of which read the way an author expects.</p>
+<p>A comment between the suppression and its block — including a second <code>.. noqa:</code> — does not consume it, so two written in a row both apply.</p>
+<p><strong>The editor writes a comment where the parser reads one.</strong> The language server’s quick fix (roadmap #35) does not re-derive this rule. The parser records each block a comment would cover, as a <code>SuppressionSite</code> in the editor-only <code>SourceMap</code>, at the very place it resolves a pending comment onto its block, and both build their <code>Suppression</code> through <code>SuppressionSite::suppression</code>. The fix takes the innermost site covering the diagnostic whose first line holds only its indentation before it — not a list item’s first block, which shares its line with the marker, nor a block quote, which a comment would take for its body — and table cells record none, since a line added there would be a row of the table.</p>
+<p><strong>Why a mistyped id is reported.</strong> <code>noqa.unknown-code</code> fires for any id that names no diagnostic. A suppression that silently matches nothing is exactly the “silently degrades valid-looking input” case <code>guidelines.md</code> says to diagnose. A bare <code>.. noqa</code> is supported but discouraged: it also hides the next problem to appear in that block, which nobody chose.</p>
+<h3 id="suppression-is-applied-at-the-reporting-boundary">7. Suppression is applied at the reporting boundary</h3>
+<p>The parser records <em>everything</em> and filters nothing. The worker filters, in <code>commands/suppression.rs</code>, immediately before printing.</p>
+<p>This is not a stylistic choice. A broken link is found while rendering, in a different process from the parse that read the comment excusing it — the two only meet through the <code>.ast</code>, which is why <code>Document.suppressions</code> is serialized. It also keeps the existing separation the project already relies on: a phase finds problems, the build step decides which a human sees.</p>
+<p>Filtering happens <em>inside</em> <code>process_render</code> and <code>process_preview</code> rather than in their callers, so a suppressed link is invisible to every consumer: the warning it would print, the <code>--strict-links</code> failure it would cause, and the <code>--warnings-output</code> sidecar it would appear in. Silencing the message while keeping the consequence would make the mechanism useless.</p>
+<p>A diagnostic with no span is never suppressed. There is nothing to match against, and silencing it on the strength of its code alone would reach across the whole document.</p>
+<h2 id="consequences">Consequences</h2>
+<ul>
+<li><p>Every warning now reads <code>path:line:column: code: message</code>, and the path is the <code>.rst</code> the document was parsed from — <code>render</code> previously named the site-relative <code>doc_path</code> (<code>examples/domains</code>), which does not open in an editor.</p>
+</li>
+<li><p><code>Document.diagnostics</code> changed from <code>Vec&lt;String&gt;</code> to <code>Vec&lt;Diagnostic&gt;</code>. <code>.ast</code> files are Bazel intermediates and never checked in, so there is no on-disk compatibility burden; <code>scripts/benchmark.py</code> now aggregates on <code>diag["code"]</code>, which is strictly better bucketing than the message-prefix heuristic it replaced.</p>
+</li>
+<li><p><code>examples/noqa.rst</code> demonstrates the mechanism and doubles as a test: the example site is built with <code>strict_links = True</code> and that page contains seven deliberately broken references, every one suppressed.</p>
+</li>
+</ul>
+<h2 id="not-decided-here">Not Decided Here</h2>
+<ul>
+<li><p><strong>Ranges on AST nodes.</strong> <code>Span</code> covers diagnostics, which is what <code>textDocument/publishDiagnostics</code> needs. Folding, document symbols and go-to-definition would need a range on every <code>Node</code> — a much larger change, and only once <code>rinx_lsp</code> exists.</p>
+</li>
+<li><p><strong>A <code>noqa.unused</code> warning.</strong> It cannot be decided in one phase: a document’s parse-time and render-time diagnostics are evaluated in different processes, so neither alone can tell that a suppression matched nothing.</p>
+</li>
+<li><p><strong>Retiring <code>scripts/domain_warnings_whitelist.json</code>.</strong> The benchmark corpus is third-party CPython source we do not edit, so an in-document mechanism cannot replace it.</p>
+</li>
+</ul>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="002-doctest-execution.html">&larr; ADR-002: Doctest Execution</a>
+        <a class="next" href="004-math-rendering.html">ADR-004: Math Rendering &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>

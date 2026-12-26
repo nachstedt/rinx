@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Updating entities — rinx</title>
+  <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../version_switcher.js"></script>
+  <script defer src="../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">rinx</h2>
+        
+        <div class="version-switcher" data-json-url="https:&#x2f;&#x2f;nachstedt.github.io&#x2f;rinx&#x2f;versions.json" hidden></div>
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
+        <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <p class="caption"><span class="caption-text">Start</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../getting_started.html">Getting started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../showcase.html">Real projects</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Writing</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../features/index.html">Features</a>
+            
+          </li>
+        
+          <li class="toctree-l1 ancestor has-children">
+            <a href="index.html">Entities</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Entities"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="writing.html">Writing entities</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="schema.html">Declaring entity types</a>
+            
+          </li>
+        
+          <li class="toctree-l2 current has-children">
+            <a href="updates.html">Updating entities</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Updating entities"></span></summary>
+              <ul>
+                
+          <li class="toctree-l3">
+            <a href="updates.html#what-to-change">What to change</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="updates.html#many-at-once">Many at once</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="updates.html#what-cannot-be-changed">What cannot be changed</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="updates.html#hiding-the-updates">Hiding the updates</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="updates.html#differences-from-sphinx-needs">Differences from sphinx-needs</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="updates.html#see-also">See also</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="appearance.html">How entities look</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="tables.html">Tables and filters</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="charts.html">Charts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="flowcharts.html">Flowcharts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="sequence_diagrams.html">Sequence diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="architecture.html">Architecture diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="sphinx_needs.html">Migrating from sphinx-needs</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="importing.html">Importing a needs.json</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Building with Bazel</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../rules.html">Bazel rules</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../intersphinx.html">Linking between documentation sites</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Editors</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../vscode.html">VS Code Extension</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../editors.html">Other editors</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../compatibility.html">Supported features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../diagnostics.html">Diagnostic codes</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Development</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../decisions/index.html">Decision records</a>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="schema.html">&larr; Declaring entity types</a>
+        <a class="next" href="appearance.html">How entities look &rarr;</a>
+      </nav>
+      
+      <a id="entity-updates"></a>
+<h1 id="updating-entities">Updating entities</h1>
+<p><code>.. entity-update::</code> changes entities that are written elsewhere, even in
+another document. The text says why. <code>.. needextend::</code> is the name of
+sphinx-needs for it.</p>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> req<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span> The press can be moved by one person</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>id<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> REQ_WHEELS</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>owner<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> workshop</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>tags<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> comfort, winter</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> entity-update<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span> REQ_WHEELS</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>status<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> closed</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   It has wheels since Tuesday.</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<div class="entity entity-req" id="entity-REQ_WHEELS"><p class="entity-header"><span class="entity-type">Requirement</span><span class="entity-title">The press can be moved by one person</span><span class="entity-id">REQ_WHEELS</span></p><details class="entity-more"><summary class="entity-more-toggle">Details</summary><table class="entity-attributes"><tbody><tr><th>Status</th><td>closed</td></tr><tr><th>Tags</th><td>comfort, garden</td></tr><tr><th>Owner</th><td>workshop</td></tr></tbody></table></details></div><div class="entity-update"><p class="entity-update-target"><code>entity-update</code> &rarr; <code>REQ_WHEELS</code></p><ul class="entity-update-fields"><li><code>status</code>: closed</li></ul><div class="entity-update-justification"><p>It has wheels since Tuesday.</p>
+</div></div></div>
+</div>
+<p>Everything on the site now sees the new value: the entity itself, tables,
+charts, diagrams and back-links. The old value is not lost: the entity shows
+what was changed and where.</p>
+<h2 id="what-to-change">What to change</h2>
+<table class="list-table">
+<colgroup>
+<col style="width: 30.00%" />
+<col style="width: 70.00%" />
+</colgroup>
+<thead>
+<tr>
+<th><p>Option</p>
+</th>
+<th><p>Effect</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p><code>:status: closed</code></p>
+</td>
+<td><p>Sets the field.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>:+tags: safety</code></p>
+</td>
+<td><p>Adds a value to a list.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>:-tags: winter</code></p>
+</td>
+<td><p>Removes a value from a list.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>:-owner:</code></p>
+</td>
+<td><p>Empties the field.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>:strict: false</code></p>
+</td>
+<td><p>No warning if there is no such entity.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<p>This works for attributes and for relations:</p>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> impl<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span> Lid watcher, second edition</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>id<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> IMPL_002</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>module<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> press.lid_two</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> entity-update<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span> REQ_WHEELS</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   :+tags: garden</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   :-tags: winter</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   We press in summer.</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> entity-update<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span> SPEC_LID</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   :+implemented_by: IMPL_002</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   The first edition believed every wasp.</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> entity-table<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>filter<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> id == &quot;REQ_WHEELS&quot; or id == &quot;SPEC_LID&quot;</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>columns<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> id, status, tags, implemented_by</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<div class="entity entity-impl" id="entity-IMPL_002"><p class="entity-header"><span class="entity-type">Implementation</span><span class="entity-title">Lid watcher, second edition</span><span class="entity-id">IMPL_002</span></p><details class="entity-more"><summary class="entity-more-toggle">Details</summary><table class="entity-attributes"><tbody><tr><th>Module</th><td>press.lid_two</td></tr></tbody></table><div class="entity-links"><p class="entity-link-label">Implements</p><ul class="entity-link-list"><li><a class="reference internal" href="writing.html#entity-SPEC_LID">SPEC_LID</a></li></ul></div></details></div><div class="entity-update"><p class="entity-update-target"><code>entity-update</code> &rarr; <code>REQ_WHEELS</code></p><ul class="entity-update-fields"><li><code>+tags</code>: garden</li><li><code>-tags</code>: winter</li></ul><div class="entity-update-justification"><p>We press in summer.</p>
+</div></div><div class="entity-update"><p class="entity-update-target"><code>entity-update</code> &rarr; <code>SPEC_LID</code></p><ul class="entity-update-fields"><li><code>+implemented_by</code>: IMPL_002</li></ul><div class="entity-update-justification"><p>The first edition believed every wasp.</p>
+</div></div><table class="entity-table">
+<thead>
+<tr>
+<th class="head">ID</th>
+<th class="head">Status</th>
+<th class="head">Tags</th>
+<th class="head">Implemented by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="reference internal" href="updates.html#entity-REQ_WHEELS">REQ_WHEELS</a></td>
+<td>closed</td>
+<td>comfort, garden</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="reference internal" href="writing.html#entity-SPEC_LID">SPEC_LID</a></td>
+<td>approved</td>
+<td></td>
+<td><a class="reference internal" href="writing.html#entity-IMPL_001">Lid watcher</a>, <a class="reference internal" href="updates.html#entity-IMPL_002">Lid watcher, second edition</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<h2 id="many-at-once">Many at once</h2>
+<p>Instead of an id, give a <a href="tables.html#entity-filters">filter</a>. All entities that it
+selects are changed.</p>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> spec<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span> Wheels with brakes</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>id<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> SPEC_BRAKES</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> entity-update<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span> type == &quot;spec&quot; and status == &quot;draft&quot;</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>status<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> approved</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   Everything was approved at the harvest festival.</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<div class="entity entity-spec" id="entity-SPEC_BRAKES"><p class="entity-header"><span class="entity-type">Specification</span><span class="entity-title">Wheels with brakes</span><span class="entity-id">SPEC_BRAKES</span></p><details class="entity-more"><summary class="entity-more-toggle">Details</summary><table class="entity-attributes"><tbody><tr><th>Status</th><td>approved</td></tr></tbody></table></details></div><div class="entity-update"><p class="entity-update-target"><code>entity-update</code> &rarr; <code>type == "spec" and status == "draft"</code></p><ul class="entity-update-fields"><li><code>status</code>: approved</li></ul><div class="entity-update-justification"><p>Everything was approved at the harvest festival.</p>
+</div></div></div>
+</div>
+<p>A filter that selects nothing gets a warning, unless you write
+<code>:strict: false</code>.</p>
+<h2 id="what-cannot-be-changed">What cannot be changed</h2>
+<ul>
+<li><p>The id, the type, the title and the document of an entity.</p>
+</li>
+<li><p>Its text and its sections.</p>
+</li>
+<li><p>One field in two ways: when two updates set the same field to different
+values, both get a warning, and the entity marks the value as disputed.</p>
+</li>
+</ul>
+<h2 id="hiding-the-updates">Hiding the updates</h2>
+<p>The site’s <code>rinx.toml</code> can hide the boxes that <code>.. entity-update::</code> draws.
+The changes are made all the same.</p>
+<div class="highlight-toml notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">show_entity_updates</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-constant hl-language hl-toml">false</span></span></pre></div>
+</div>
+<h2 id="differences-from-sphinx-needs">Differences from sphinx-needs</h2>
+<ul>
+<li><p>The update shows a box, and the entity shows its old values. sphinx-needs
+shows neither.</p>
+</li>
+<li><p>Updates that contradict each other get a warning.</p>
+</li>
+<li><p>The title cannot be changed.</p>
+</li>
+</ul>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><p><a href="../diagnostics.html#diagnostics">Diagnostic codes</a>: the codes that start with <code>entity-update.</code>.</p>
+</li>
+</ul>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="schema.html">&larr; Declaring entity types</a>
+        <a class="next" href="appearance.html">How entities look &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The tally module — Megacorp Documentation</title>
+  <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../version_switcher.js"></script>
+  <script defer src="../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">Megacorp Documentation</h2>
+        <p class="project-version">v2.0-beta</p>
+        <div class="version-switcher" data-json-url="https:&#x2f;&#x2f;nachstedt.github.io&#x2f;rinx&#x2f;versions.json" hidden></div>
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
+        
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../team_a/index.html">Team A: Logging in</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../team_b/index.html">Team B: Keeping it running</a>
+            
+          </li>
+        
+          <li class="toctree-l1 ancestor has-children">
+            <a href="index.html">Team C: Counting what happens</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Team C: Counting what happens"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="analytics.html">What we count</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="report.html">The weekly report</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="metrics.html">Our metrics</a>
+            
+          </li>
+        
+          <li class="toctree-l2 current has-children">
+            <a href="tally.html">The tally module</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle The tally module"></span></summary>
+              <ul>
+                
+          <li class="toctree-l3">
+            <a href="tally.html#functions">Functions</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="tally.html#try-it">Try it</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="tally.html#the-command">The command</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="glossary.html">Words we use</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="metrics.html">&larr; Our metrics</a>
+        <a class="next" href="glossary.html">Words we use &rarr;</a>
+      </nav>
+      
+      <h1 id="the-tally-module">The tally module</h1>
+<p>The <a class="reference internal" href="report.html">report</a> is made by a small module in Python and a command of the same
+name.</p>
+<dl class="py module">
+  <dt id="py:module:tally" data-pagefind-title="tally" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">tally</code></dt>
+  <dd></dd>
+</dl>
+<h2 id="functions">Functions</h2>
+<dl class="py function">
+  <dt id="py:function:tally.read" data-pagefind-title="tally.read" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">read(lines: Iterable[str]) -&gt; list[Login]</code></dt>
+  <dd><p>Reads a log.</p>
+<div class="versionchanged">
+  <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 2.0:</span></p>
+<p>The first line has to hold the headings.</p>
+</div>
+</dd>
+</dl>
+<dl class="py function">
+  <dt id="py:function:tally.people" data-pagefind-title="tally.people" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">people(logins: Iterable[Login], day: str) -&gt; int</code></dt>
+  <dd><p>How many <a class="reference internal" href="glossary.html#term-active-person"><span class="xref std std-term">active people</span></a> there were on a day.</p>
+</dd>
+</dl>
+<dl class="py function">
+  <dt id="py:function:tally.slow" data-pagefind-title="tally.slow" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">slow(logins: Iterable[Login], limit: float = 1.0) -&gt; float</code></dt>
+  <dd><p>The share of the logins that are <a class="reference internal" href="glossary.html#term-slow-login"><span class="xref std std-term">slow</span></a>, see <a class="reference internal" href="report.html#equation-share-of-slow"><span class="eqno">(1)</span></a>.</p>
+</dd>
+</dl>
+<dl class="py class">
+  <dt id="py:class:tally.Login" data-pagefind-title="tally.Login" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">Login</code></dt>
+  <dd><p>One line of the log, as <a class="reference internal" href="tally.html#py:function:tally.read"><code class="xref py function docutils literal">read()</code></a> returns it.</p>
+<dl class="py attribute">
+  <dt id="py:attribute:tally.Login.day" data-pagefind-title="tally.Login.day" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">day</code></dt>
+  <dd><p class="type">Type: str</p></dd>
+</dl>
+<dl class="py attribute">
+  <dt id="py:attribute:tally.Login.name" data-pagefind-title="tally.Login.name" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">name</code></dt>
+  <dd><p class="type">Type: str</p><p>Whoever called <a class="reference internal" href="../team_a/index.html#c:function:login"><code class="xref c function docutils literal">login()</code></a>.</p>
+</dd>
+</dl>
+<dl class="py attribute">
+  <dt id="py:attribute:tally.Login.seconds" data-pagefind-title="tally.Login.seconds" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">seconds</code></dt>
+  <dd><p class="type">Type: float</p></dd>
+</dl>
+</dd>
+</dl>
+<h2 id="try-it">Try it</h2>
+<p>These examples run as a test, so they show what the module really does:</p>
+<div class="highlight hl-code"><pre>
+&gt;&gt;&gt; logins = read(log)
+&gt;&gt;&gt; logins[0]
+Login(day='Monday', name='ada', seconds=0.4)
+&gt;&gt;&gt; people(logins, "Monday")
+2
+&gt;&gt;&gt; slow(logins)
+0.2</pre></div>
+<p>A stricter <a class="reference internal" href="tally.html#py:function:tally.slow"><code class="xref py function docutils literal">limit</code></a> finds more:</p>
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-storage hl-type hl-string hl-python">f</span><span class="hl-meta hl-string hl-interpolated hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-interpolated hl-python"><span class="hl-meta hl-interpolation hl-python"><span class="hl-punctuation hl-section hl-interpolation hl-begin hl-python">{</span><span class="hl-source hl-python hl-embedded"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">slow</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">read</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">log</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">limit</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-constant hl-numeric hl-float hl-decimal hl-python">0<span class="hl-punctuation hl-separator hl-decimal hl-python">.</span>5</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span><span class="hl-meta hl-format-spec hl-python"><span class="hl-constant hl-other hl-format-spec hl-python">:.0%</span></span></span><span class="hl-meta hl-interpolation hl-python"><span class="hl-punctuation hl-section hl-interpolation hl-end hl-python">}</span></span><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
+<div class="highlight hl-code"><pre>
+60%</pre></div>
+<h2 id="the-command">The command</h2>
+<dl class="std cmdoption">
+  <dt id="std:cmdoption:tally.--day" data-pagefind-title="tally.--day" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">--day &lt;day&gt;</code></dt>
+  <dd><p>Counts this day only. Without it, the whole log counts.</p>
+</dd>
+</dl>
+<dl class="std cmdoption">
+  <dt id="std:cmdoption:tally.-l" data-pagefind-title="tally.-l" data-pagefind-index-attrs="data-pagefind-title"><a id="std:cmdoption:tally.--limit"></a><code class="sig-name">-l &lt;seconds&gt;, --limit &lt;seconds&gt;</code></dt>
+  <dd><p>From how many seconds on a login is slow, one unless you say so. Goes together with
+<a class="reference internal" href="tally.html#std:cmdoption:tally.--day"><code class="xref std cmdoption docutils literal">--day</code></a>.</p>
+</dd>
+</dl>
+<p>What it prints is meant for people. For programs, there is an older interface in C, which
+<a class="reference internal" href="../team_a/index.html#team-a-index">Team A</a> still uses:</p>
+<dl class="c function">
+  <dt id="c:function:tally_people" data-pagefind-title="tally_people" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int tally_people(const char *path)</code></dt>
+  <dd><p>Returns the number of people in the log at <em>path</em>, or -1.</p>
+<div class="deprecated">
+  <p class="versionmodified deprecated"><span class="versionmodified-label">Deprecated since version 2.0:</span></p>
+<p>Use <a class="reference internal" href="tally.html#py:function:tally.people"><code class="xref py function docutils literal">tally.people()</code></a>.</p>
+</div>
+</dd>
+</dl>
+<dl class="c macro">
+  <dt id="c:macro:TALLY_MAX_PEOPLE" data-pagefind-title="TALLY_MAX_PEOPLE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">TALLY_MAX_PEOPLE</code></dt>
+  <dd><p>The most that <a class="reference internal" href="tally.html#c:function:tally_people"><code class="xref c function docutils literal">tally_people()</code></a> can count.</p>
+</dd>
+</dl>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="metrics.html">&larr; Our metrics</a>
+        <a class="next" href="glossary.html">Words we use &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>
