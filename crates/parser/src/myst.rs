@@ -34,7 +34,6 @@ mod substitutions;
 mod tables;
 mod targets;
 mod title_heading;
-mod transitions;
 
 #[cfg(test)]
 mod attribute_pipeline_tests;

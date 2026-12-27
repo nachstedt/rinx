@@ -237,9 +237,8 @@ diagnostic_codes! {
     HeadingLevelSkipped => "heading.level-skipped",
 
     // --- Transitions -------------------------------------------------------
-    /// A transition (horizontal rule) as the document's first element, which
-    /// docutils forbids. In Markdown also one as the first element of a
-    /// section, directly below its heading.
+    /// A transition (horizontal rule) as the first element of the document or of
+    /// a section, directly below its title, which docutils forbids.
     TransitionAtDocumentStart => "transition.at-document-start",
     /// A transition directly following another transition, with nothing between
     /// them.

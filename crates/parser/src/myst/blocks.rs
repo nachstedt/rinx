@@ -19,7 +19,6 @@ use super::page_head::{PageHead, read_page_head};
 use super::places::{SourceLines, span};
 use super::state::MarkdownState;
 use super::targets::target;
-use super::transitions::{MISPLACED_LAST, misplaced_after};
 use crate::blocks::{PendingNoqa, refuse_deep_source};
 use crate::context::{ParseCtx, SectionTitles};
 use crate::diagnostics::Diagnostics;
@@ -28,6 +27,7 @@ use crate::document_head::DocumentHead;
 use crate::front_matter::{YamlError, YamlNode};
 use crate::inline::shown_nodes;
 use crate::section_levels::SectionLevels;
+use crate::transitions::report_misplaced_transition;
 
 /// Parses `lines` as Markdown blocks, in document order: what
 /// [`parse_blocks`](crate::blocks::parse_blocks) does for a text in that
@@ -446,15 +446,7 @@ impl Lowering<'_, '_> {
             return;
         }
         let line = self.lines.rest_of_line(block.start(), ctx);
-        // docutils makes an element of the fields, which it is below then.
-        let is_below_fields =
-            before.is_none() && ctx.document_head().is_some_and(DocumentHead::has_fields);
-        let misplaced = misplaced_after(before)
-            .filter(|_| !is_below_fields)
-            .into_iter()
-            .chain(is_last.then_some(MISPLACED_LAST));
-        self.diagnostics
-            .extend(misplaced.map(|(code, message)| Diagnostic::at(code, message, line)));
+        report_misplaced_transition(before, is_last, line, self.diagnostics, ctx);
     }
 
     /// `text`, all that a container holds that nests too deeply to be read.

@@ -1,7 +1,8 @@
 use crate::diagnostics::Diagnostics;
-use rinx_ast::{Diagnostic, DiagnosticCode, Node};
+use rinx_ast::Node;
 
 use crate::context::ParseCtx;
+use crate::transitions::report_misplaced_transition;
 
 /// Tries to parse an RST transition (horizontal rule) starting at line `i`.
 ///
@@ -14,9 +15,10 @@ use crate::context::ParseCtx;
 /// without a blank line, such as the `=======` left behind when `- Title` over
 /// `=======` reads as a one-item bullet list.
 ///
-/// The RST spec also says a transition should not begin or end the document, nor
-/// immediately follow another transition; violations are reported as diagnostics
-/// rather than rejected, since rinx's parser is error-resilient.
+/// The RST spec also says a transition should not begin or end a section or
+/// document, nor immediately follow another transition; violations (but the end
+/// of a section, which docutils accepts) are reported as diagnostics rather
+/// than rejected, since rinx's parser is error-resilient.
 pub(super) fn try_parse_transition(
     lines: &[&str],
     i: usize,
@@ -36,27 +38,9 @@ pub(super) fn try_parse_transition(
         return None;
     }
 
-    let span = ctx.line_span(i, lines[i]);
-    if nodes.is_empty() {
-        diagnostics.push(Diagnostic::at(
-            DiagnosticCode::TransitionAtDocumentStart,
-            "transition (horizontal rule) may not begin the document",
-            span,
-        ));
-    } else if matches!(nodes.last(), Some(Node::Transition { .. })) {
-        diagnostics.push(Diagnostic::at(
-            DiagnosticCode::TransitionAdjacent,
-            "transition (horizontal rule) may not immediately follow another transition",
-            span,
-        ));
-    }
-    if lines[i + 1..].iter().all(|l| l.trim().is_empty()) {
-        diagnostics.push(Diagnostic::at(
-            DiagnosticCode::TransitionAtDocumentEnd,
-            "transition (horizontal rule) may not end the document",
-            span,
-        ));
-    }
+    let is_last = lines[i + 1..].iter().all(|l| l.trim().is_empty());
+    let line = ctx.line_span(i, lines[i]);
+    report_misplaced_transition(nodes.last(), is_last, line, diagnostics, ctx);
 
     Some((1, Node::Transition { block: None }))
 }
