@@ -5,8 +5,8 @@
 //! only once it is written although `[[0] * 10 ** 5] * 10 ** 5` is short, and
 //! the stack that an expression takes, which grows with each `+ 1` in it.
 
-use minijinja::value::{DynObject, Kwargs, StringInput, ValueKind};
-use minijinja::{Environment, Error, ErrorKind, State, Value, filters};
+use minijinja::value::{DynObject, ValueKind};
+use minijinja::{Error, ErrorKind, State, Value};
 
 /// How many bytes of text one unit of fuel is worth to `MiniJinja`.
 pub(crate) const BYTES_PER_FUEL: u64 = 64;
@@ -42,23 +42,29 @@ pub(crate) fn charge_contents(state: &State, value: &Value) -> Result<(), Error>
     charge_nested(state, value, MAX_VALUE_DEPTH)
 }
 
-/// Lets the filters that write out a value charge for its contents first.
-pub(crate) fn charge_for_written_values(environment: &mut Environment) {
-    environment.add_filter("string", |state: &State, value: Value| {
-        charge_contents(state, &value)?;
-        filters::string(state, &value)
-    });
-    environment.add_filter(
-        "join",
-        |state: &mut State,
-         value: Value,
-         joiner: Option<StringInput>,
-         attribute: Option<&str>,
-         kwargs: Kwargs| {
-            charge_contents(state, &value)?;
-            filters::join(state, &value, joiner, attribute, kwargs)
-        },
-    );
+/// Charges `state` for all that `values` hold, and then for the fuel that
+/// `further` gives for as much.
+pub(crate) fn charge_contents_times(
+    state: &State,
+    values: &[Value],
+    further: impl FnOnce(u64) -> u64,
+) -> Result<(), Error> {
+    let left = || state.fuel_levels().map_or(0, |(_, left)| left);
+    let before = left();
+    for value in values {
+        charge_contents(state, value)?;
+    }
+    state.consume_fuel(further(before - left()))
+}
+
+/// Lets `state` pay for `fields` of a text, each of which may be filled with
+/// all of `arguments`.
+pub(crate) fn charge_fields(
+    state: &State,
+    fields: usize,
+    arguments: &[Value],
+) -> Result<(), Error> {
+    charge_contents_times(state, arguments, |once| once.saturating_mul(fields as u64))
 }
 
 /// [`charge_contents`] of a value in which `depth_left` more may nest.
@@ -172,6 +178,7 @@ impl OpenBlocks {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use minijinja::Environment;
 
     /// The value of `expression`.
     fn value(expression: &str) -> Value {
@@ -224,32 +231,19 @@ mod tests {
     }
 
     #[test]
-    fn test_filters_that_write_a_value_charge_for_its_contents() {
+    fn test_charge_fields_pays_for_the_arguments_in_each_field() {
         // Given
         let mut environment = Environment::new();
-        environment.set_fuel(Some(100_000));
-        charge_for_written_values(&mut environment);
-        let evaluate = |expression: &str| {
-            let compiled = environment.compile_expression(expression)?;
-            compiled.eval(Value::UNDEFINED)
-        };
+        environment.set_fuel(Some(1_000));
+        let state = environment.empty_state();
 
-        for (expression, expected) in [
-            ("[1, 'a']|string", "[1, 'a']"),
-            ("[1, 'a']|join", "1a"),
-            ("[{'a': 1}, {'a': 2}]|join(', ', attribute='a')", "1, 2"),
-            ("[1, 2]|join(d='/')", "1/2"),
-        ] {
-            // When / Then
-            let value = evaluate(expression).expect(expression);
-            assert_eq!(value.as_str(), Some(expected), "{expression}");
-        }
-        for filter in ["string", "join"] {
-            // When / Then
-            let expression = format!("([[0] * 10 ** 5] * 10 ** 5)|{filter}");
-            let error = evaluate(&expression).expect_err("too much");
-            assert_eq!(error.kind(), ErrorKind::OutOfFuel, "{filter}");
-        }
+        // When — two values take one each, and so does the length of the text
+        let charged = charge_fields(&state, 3, &["a".repeat(64).into(), 1.into()]);
+
+        // Then
+        assert!(charged.is_ok());
+        assert_eq!(state.fuel_levels(), Some((3 + 3 * 3, 988)));
+        assert!(charge_fields(&state, usize::MAX, &[1.into()]).is_err());
     }
 
     #[test]

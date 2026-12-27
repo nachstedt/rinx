@@ -30,7 +30,7 @@
 use std::sync::{Arc, Mutex};
 
 use minijinja::{Environment, Error, ErrorKind, State, Value};
-use rinx_template::{describe_error, template_environment};
+use rinx_template::{describe_error, template_environment, written_text};
 
 use crate::error::UmlError;
 use crate::filter_budget::{FilterBudget, parse_fuel};
@@ -71,9 +71,6 @@ const TEMPLATE_BYTES_PER_FUEL: usize = 2;
 
 /// What `flow()` and `ref()` take, besides the text they give.
 const LINK_FUEL: u64 = 20;
-
-/// How many bytes of a text one unit of fuel copies, as `MiniJinja` has it.
-const COPIED_BYTES_PER_FUEL: usize = 64;
 
 /// Records `error` as the reason this expansion failed, keeping the first.
 ///
@@ -198,7 +195,8 @@ fn recorded_or_template(failure: &FirstFailure, error: &Error) -> UmlError {
 fn add_need(env: &mut Environment<'_>, snapshot: &Arc<Snapshot>, failure: &FirstFailure) {
     let snapshot = Arc::clone(snapshot);
     let failure = Arc::clone(failure);
-    env.add_function("need", move |id: String| {
+    env.add_function("need", move |state: &State, id: Value| {
+        let id = written_text(state, &id)?;
         snapshot
             .entity(&id)
             .ok_or_else(|| record(&failure, UmlError::UnknownEntity(id.clone())))
@@ -216,7 +214,8 @@ fn add_need(env: &mut Environment<'_>, snapshot: &Arc<Snapshot>, failure: &First
 fn add_filter(env: &mut Environment<'_>, snapshot: &Arc<Snapshot>, failure: &FirstFailure) {
     let snapshot = Arc::clone(snapshot);
     let failure = Arc::clone(failure);
-    env.add_function("filter", move |state: &State, expression: String| {
+    env.add_function("filter", move |state: &State, expression: Value| {
+        let expression = written_text(state, &expression)?;
         state.consume_fuel(parse_fuel(&expression))?;
         let parsed = rinx_filter::parse_filter(&expression).map_err(|error| {
             record(
@@ -239,7 +238,8 @@ fn add_filter(env: &mut Environment<'_>, snapshot: &Arc<Snapshot>, failure: &Fir
 fn add_flow(env: &mut Environment<'_>, snapshot: &Arc<Snapshot>, failure: &FirstFailure) {
     let snapshot = Arc::clone(snapshot);
     let failure = Arc::clone(failure);
-    env.add_function("flow", move |state: &State, id: String| {
+    env.add_function("flow", move |state: &State, id: Value| {
+        let id = written_text(state, &id)?;
         state.consume_fuel(LINK_FUEL)?;
         if !snapshot.contains(&id) {
             return Err(record(&failure, UmlError::UnknownEntity(id.clone())));
@@ -254,7 +254,9 @@ fn add_ref(env: &mut Environment<'_>, snapshot: &Arc<Snapshot>, failure: &FirstF
     let failure = Arc::clone(failure);
     env.add_function(
         "ref",
-        move |state: &State, id: String, text: Option<String>| {
+        move |state: &State, id: Value, text: Option<Value>| {
+            let id = written_text(state, &id)?;
+            let text = text.map(|text| written_text(state, &text)).transpose()?;
             state.consume_fuel(LINK_FUEL)?;
             let Some(href) = snapshot.href(&id) else {
                 return Err(record(&failure, UmlError::UnknownEntity(id.clone())));
@@ -282,8 +284,9 @@ fn add_uml(
     let chain = Arc::clone(chain);
     env.add_function(
         "uml",
-        move |state: &State, id: String, key: Option<String>| {
-            charge_copies(state, key.iter())?;
+        move |state: &State, id: Value, key: Option<Value>| {
+            let id = written_text(state, &id)?;
+            let key = key.map(|key| written_text(state, &key)).transpose()?;
             import_one(
                 state,
                 &snapshot,
@@ -313,10 +316,12 @@ fn add_imports(
     let chain = Arc::clone(chain);
     env.add_function(
         "imports",
-        move |state: &State, id: String, relations: minijinja::value::Rest<String>| {
-            charge_copies(state, relations.iter().chain([&id]))?;
+        move |state: &State, id: Value, relations: minijinja::value::Rest<Value>| {
+            let id = written_text(state, &id)?;
+            let relations = relations.iter().map(|it| written_text(state, it));
+            let relations = relations.collect::<Result<Vec<_>, _>>()?;
             let mut parts = Vec::new();
-            for relation in relations.iter() {
+            for relation in &relations {
                 for target in snapshot.targets(&id, relation) {
                     let text = import_one(state, &snapshot, &failure, &chain, &target, "")?;
                     let rendered = text.to_string();
@@ -328,15 +333,6 @@ fn add_imports(
             Ok::<Value, Error>(Value::from(parts.join("\n")))
         },
     );
-}
-
-/// Lets `state` pay for `arguments`, which were copied out of the template.
-fn charge_copies<'a>(
-    state: &State,
-    arguments: impl Iterator<Item = &'a String>,
-) -> Result<(), Error> {
-    let bytes = arguments.map(String::len).sum::<usize>();
-    state.consume_fuel((bytes / COPIED_BYTES_PER_FUEL) as u64)
 }
 
 /// Expands one entity's stored diagram, guarding against a cycle.

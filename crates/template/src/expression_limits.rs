@@ -15,8 +15,9 @@ use minijinja::value::{Rest, ValueKind, ValueOrKwargs};
 use minijinja::{Environment, Error, ErrorKind, State, UndefinedBehavior, Value, filters};
 use minijinja_contrib::pycompat;
 
-use crate::format_keys::{check_format_method, format_filter};
-use crate::limits::{BYTES_PER_FUEL, charge_contents};
+use crate::filters::charged_format;
+use crate::format_keys::check_format_method;
+use crate::limits::{BYTES_PER_FUEL, charge_contents, charge_fields};
 
 /// The most bytes that a value may have on the way to the page.
 pub(crate) const MAX_BYTES: usize = 4 * 1024 * 1024;
@@ -68,28 +69,8 @@ pub(crate) fn expression_environment() -> Environment<'static> {
             charged(state, filters::slice(state, value, count, fill)?)
         },
     );
-    environment.add_filter(
-        "format",
-        |state: &mut State, text: Value, arguments: Rest<ValueOrKwargs>| {
-            let fields = text.as_str().map_or(0, |text| text.matches('%').count());
-            let values = arguments.0.clone().into_iter().map(Value::from);
-            charge_fields(state, fields, &values.collect::<Vec<_>>())?;
-            format_filter(state, &text, arguments)
-        },
-    );
+    environment.add_filter("format", charged_format);
     environment
-}
-
-/// Lets `state` pay for `fields` of a text, each of which may be filled with
-/// all of `arguments`.
-fn charge_fields(state: &State, fields: usize, arguments: &[Value]) -> Result<(), Error> {
-    let left = || state.fuel_levels().map_or(0, |(_, left)| left);
-    let before = left();
-    for argument in arguments {
-        charge_contents(state, argument)?;
-    }
-    let once = before - left();
-    state.consume_fuel(once.saturating_mul(fields as u64))
 }
 
 /// The sum of the widths and precisions in `text`, such as `{:>20}`.
@@ -401,22 +382,6 @@ mod tests {
         assert_eq!(factor("a".into()).ok(), Some("a".into()));
         assert!(factor(Value::from(vec![1])).is_err());
         assert_eq!(charged(&state, 1.into()).ok(), Some(1.into()));
-    }
-
-    #[test]
-    fn test_charge_fields_pays_for_the_arguments_in_each_field() {
-        // Given
-        let mut environment = Environment::new();
-        environment.set_fuel(Some(1_000));
-        let state = environment.empty_state();
-
-        // When — two values take one each, and so does the length of the text
-        let charged = charge_fields(&state, 3, &["a".repeat(64).into(), 1.into()]);
-
-        // Then
-        assert!(charged.is_ok());
-        assert_eq!(state.fuel_levels(), Some((3 + 3 * 3, 988)));
-        assert!(charge_fields(&state, usize::MAX, &[1.into()]).is_err());
     }
 
     #[test]
