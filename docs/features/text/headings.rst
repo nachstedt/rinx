@@ -81,6 +81,19 @@ table or a quote. Use a :doc:`rubric <rubric>` there. In Markdown, a heading wit
 Python and C objects, :doc:`included files <../structure/includes>` and the content of
 the ``if-builder`` directive.
 
+.. _heading-ids:
+
+The address of a section
+------------------------
+
+Each section has an id made from its title, which a link can end with:
+``apples.html#in-winter``. When a title is used again on the page, a number
+follows: ``#in-winter-1``. A title without any Latin letter gives ``#section-1``.
+
+These numbers change when such headings are added, removed or moved. For an
+address that stays, put a :ref:`label <ref-role>` above the heading: ``.. _winter-care:``, or
+``(winter-care)=`` in Markdown, makes ``#winter-care`` lead there.
+
 A line between sections
 -----------------------
 
@@ -147,6 +160,10 @@ Differences from Sphinx
   without a warning.
 - Each page has levels of its own. Sphinx continues those of the page whose
   ``toctree`` lists it.
+- The second of two equal titles has the id ``in-winter-1``, and a title without
+  Latin letters ``section-1``, as in docutils. Sphinx writes ``id1``, ``id2`` and so
+  on, counting footnote references and other elements of the page as well. Links
+  from other sites to such an address need the new one.
 - A transition inside a list, a table or a quote is shown, mostly without a
   warning. Sphinx warns, and leaves it out in reStructuredText.
 
