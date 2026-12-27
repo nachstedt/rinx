@@ -268,8 +268,8 @@ fn test_a_page_that_reads_no_front_matter_shows_it() {
     assert_eq!(
         reported(source),
         [
-            ("transition.at-document-start", 1, 1),
-            ("heading.level-skipped", 2, 1)
+            ("heading.level-skipped", 2, 1),
+            ("transition.at-document-start", 1, 1)
         ]
     );
     assert!(matches!(

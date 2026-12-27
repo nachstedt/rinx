@@ -107,7 +107,8 @@ hyphens are enough:
       Half a year later, the trees are in bloom.
 
 It separates two pieces of text, so it cannot be the first or the last thing on
-a page, nor stand directly below a heading.
+a page, nor stand directly below a heading. One that starts or ends a file you
+include is fine if the page goes on around it.
 
 .. _headings-misplaced:
 

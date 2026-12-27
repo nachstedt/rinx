@@ -227,8 +227,11 @@ fn test_an_empty_quote_is_left_out_but_not_what_was_defined_in_it() {
     assert!(matches!(content[0], InlineNode::Hyperlink { .. }));
     assert_eq!(quoted, &[]);
     assert_eq!(reported(source), [("link.duplicate-definition", 4, 4)]);
-    // The quote was there when transitions were looked at.
-    assert_eq!(reported(">\n\n***\n\na\n"), []);
+    // Sphinx has left it out before it looks at the transitions.
+    assert_eq!(
+        reported(">\n\n***\n\na\n"),
+        [("transition.at-document-start", 3, 1)]
+    );
 }
 
 #[test]

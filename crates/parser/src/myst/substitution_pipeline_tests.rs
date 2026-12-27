@@ -521,3 +521,24 @@ fn test_a_value_that_could_not_be_read_is_shown_as_written_and_not_reported() {
     assert_eq!(set, ("p(x)".to_string(), vec![]));
     assert_eq!(beside.1, [("substitution.undefined", 6, 3)]);
 }
+
+#[test]
+fn test_the_page_decides_whether_a_transition_is_at_its_edge() {
+    // Given
+    let values = "hr = \"---\"\ntwice = \"***\\n***\\n***\"\n";
+
+    // When / Then
+    assert_eq!(reported(values, "a\n\n{{ hr }}\n\nb\n"), []);
+    assert_eq!(
+        reported(values, "{{ hr }}\n\na\n"),
+        [("transition.at-document-start", 1, 1)]
+    );
+    assert_eq!(
+        reported(values, "a\n\n{{ hr }}\n"),
+        [("transition.at-document-end", 3, 1)]
+    );
+    assert_eq!(
+        reported(values, "a\n\n{{ twice }}\n\nb\n"),
+        [("transition.adjacent", 3, 1)]
+    );
+}

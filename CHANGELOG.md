@@ -210,6 +210,10 @@ incompatible ways.
 - A transition (`----`) directly below a section title is reported as
   `transition.at-document-start`, as in docutils. One directly below the `:orphan:`
   or other fields at the top of a page no longer is.
+- A transition at the edge of an included file, a substitution, an `{eval-rst}`
+  block, the content of a `py:module` or a page with an `rst_prolog` or
+  `rst_epilog` is reported only where the page with all of these begins or ends
+  there, or where it stands below a title or another transition, as in docutils.
 - The tooltip of an entity's attribute that directives set differently names
   `entity-update` in no format's spelling. A page in Markdown showed that of
   reStructuredText.

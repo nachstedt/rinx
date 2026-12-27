@@ -15,6 +15,7 @@ use crate::nesting::MAX_NESTING;
 use crate::section_levels::SectionLevels;
 use crate::syntax_recorder::SyntaxRecorder;
 use crate::tab_expansion::{TabWidth, expand_tabs};
+use crate::transitions::report_misplaced_transitions;
 use crate::vertical_whitespace::vertical_whitespace_as_spaces;
 use rinx_ast::{
     BlockKind, Diagnostic, DiagnosticCode, Directive, Document, Node, SourceFormat, Span,
@@ -232,6 +233,9 @@ fn read_document(path: &str, input: &str, ctx: &ParseCtx<'_>, epilog: Epilog) ->
         SourceFormat::Markdown => read_markdown(input, &mut diagnostics, &whole_ctx),
     };
 
+    let mut source_map = syntax.into_source_map();
+    report_misplaced_transitions(&nodes, &head, &source_map, &mut diagnostics);
+
     let mut index_id_counter = 0;
     super::index_ids::assign_index_ids(&mut nodes, &mut index_id_counter);
     // Before the passes that recurse into inline content, this one included.
@@ -258,7 +262,6 @@ fn read_document(path: &str, input: &str, ctx: &ParseCtx<'_>, epilog: Epilog) ->
         doc.leave_out_of_search();
     }
     doc.source_files = source_files;
-    let mut source_map = syntax.into_source_map();
     source_map.include_sites = include_sites;
     // Last, on the finished document: it reads where each target was written,
     // which only the source map knows, and a target spliced in from an
