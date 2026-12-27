@@ -20,14 +20,13 @@ use super::places::{SourceLines, span};
 use super::state::MarkdownState;
 use super::targets::target;
 use crate::blocks::{PendingNoqa, refuse_deep_source};
-use crate::context::{ParseCtx, SectionTitles};
+use crate::context::ParseCtx;
 use crate::diagnostics::Diagnostics;
 use crate::directives::{FenceMarker, read_bare_fence_marker, read_fence_marker};
 use crate::document_head::DocumentHead;
 use crate::front_matter::{YamlError, YamlNode};
 use crate::inline::shown_nodes;
 use crate::section_levels::SectionLevels;
-use crate::transitions::report_misplaced_transition;
 
 /// Parses `lines` as Markdown blocks, in document order: what
 /// [`parse_blocks`](crate::blocks::parse_blocks) does for a text in that
@@ -115,10 +114,8 @@ pub(crate) fn parse_markdown_blocks(
 }
 
 /// Whether `node`, which `block` became, is a quote with nothing in it, such as
-/// one of a link definition alone or of an empty substitution. As with Sphinx (`HandleCodeBlocks`), the page has none; one
-/// that holds such a quote is drawn.
-///
-/// Sphinx removes it last, so a transition below it is not at the start.
+/// one of a link definition alone or of an empty substitution. As with Sphinx
+/// (`HandleCodeBlocks`), the page has none; one that holds such a quote is drawn.
 fn is_empty_quote(block: &Block, node: &Node) -> bool {
     let BlockKind::BlockQuote(blocks) = &block.kind else {
         return false;
@@ -252,10 +249,6 @@ impl Lowering<'_, '_> {
             {
                 let first = first_character(block, ctx);
                 noqa.resolve_from(first, block.lines.clone(), self.diagnostics, ctx);
-            }
-            if matches!(block.kind, BlockKind::ThematicBreak) {
-                let is_last = index + 1 == blocks.len();
-                self.check_transition(block, nodes.last(), is_last, ctx);
             }
             let directive = directive_of(block, ctx);
             if directive.is_none() && is_region(block) {
@@ -430,25 +423,6 @@ impl Lowering<'_, '_> {
         shown_nodes(self.lowered(text, markup, ctx), ctx)
     }
 
-    /// Reports a transition where docutils allows none, `before` being the
-    /// node above it.
-    ///
-    /// docutils also refuses one in a quote or a list, which neither format
-    /// reports here: the line is drawn as the author meant.
-    fn check_transition(
-        &mut self,
-        block: &Block,
-        before: Option<&Node>,
-        is_last: bool,
-        ctx: &ParseCtx<'_>,
-    ) {
-        if ctx.section_titles() == SectionTitles::Forbidden {
-            return;
-        }
-        let line = self.lines.rest_of_line(block.start(), ctx);
-        report_misplaced_transition(before, is_last, line, self.diagnostics, ctx);
-    }
-
     /// `text`, all that a container holds that nests too deeply to be read.
     fn too_deep(&mut self, block: &Block, text: &Text, ctx: &ParseCtx<'_>) -> Node {
         let first_line = self.lines.rest_of_line(block.start(), ctx);
@@ -532,7 +506,6 @@ mod tests {
         assert_eq!(
             codes,
             [
-                DiagnosticCode::TransitionAtDocumentStart,
                 DiagnosticCode::LinkRefusedDestination,
                 DiagnosticCode::HeadingLevelSkipped,
                 DiagnosticCode::LinkRefusedDestination,

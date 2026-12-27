@@ -1,8 +1,8 @@
 use crate::diagnostics::Diagnostics;
 use rinx_ast::Node;
 
-use crate::context::ParseCtx;
-use crate::transitions::report_misplaced_transition;
+use crate::context::{ParseCtx, SectionTitles};
+use crate::transitions::report_transition_in_container;
 
 /// Tries to parse an RST transition (horizontal rule) starting at line `i`.
 ///
@@ -18,7 +18,9 @@ use crate::transitions::report_misplaced_transition;
 /// The RST spec also says a transition should not begin or end a section or
 /// document, nor immediately follow another transition; violations (but the end
 /// of a section, which docutils accepts) are reported as diagnostics rather
-/// than rejected, since rinx's parser is error-resilient.
+/// than rejected, since rinx's parser is error-resilient. That is done here only
+/// in a container; [`crate::transitions::report_misplaced_transitions`] does it
+/// for the document's own transitions once all of it is read.
 pub(super) fn try_parse_transition(
     lines: &[&str],
     i: usize,
@@ -38,9 +40,11 @@ pub(super) fn try_parse_transition(
         return None;
     }
 
-    let is_last = lines[i + 1..].iter().all(|l| l.trim().is_empty());
-    let line = ctx.line_span(i, lines[i]);
-    report_misplaced_transition(nodes.last(), is_last, line, diagnostics, ctx);
+    if ctx.section_titles() == SectionTitles::Forbidden {
+        let is_last = lines[i + 1..].iter().all(|l| l.trim().is_empty());
+        let line = ctx.line_span(i, lines[i]);
+        report_transition_in_container(nodes.last(), is_last, line, diagnostics);
+    }
 
     Some((1, Node::Transition { block: None }))
 }
@@ -209,7 +213,7 @@ mod tests {
             0,
             &nodes,
             &mut diagnostics,
-            &ParseCtx::with_domain(Domain::Py),
+            &ParseCtx::with_domain(Domain::Py).without_section_titles(),
         );
         // Then
         assert!(
@@ -231,7 +235,7 @@ mod tests {
             2,
             &nodes,
             &mut diagnostics,
-            &ParseCtx::with_domain(Domain::Py),
+            &ParseCtx::with_domain(Domain::Py).without_section_titles(),
         );
         // Then
         assert!(
@@ -253,7 +257,7 @@ mod tests {
             1,
             &nodes,
             &mut diagnostics,
-            &ParseCtx::with_domain(Domain::Py),
+            &ParseCtx::with_domain(Domain::Py).without_section_titles(),
         );
         // Then
         assert!(
@@ -275,7 +279,7 @@ mod tests {
             2,
             &nodes,
             &mut diagnostics,
-            &ParseCtx::with_domain(Domain::Py),
+            &ParseCtx::with_domain(Domain::Py).without_section_titles(),
         );
         // Then
         assert!(diagnostics.is_empty());

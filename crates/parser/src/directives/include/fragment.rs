@@ -70,11 +70,17 @@ pub(super) fn parse_fragment(
     let file_ctx = file_ctx.with_tab_columns(&text.columns);
     // MyST-Parser reads Markdown as part of the page whatever it is told.
     let is_part = options.format.is_none() || (ctx.format(), format) == (Markdown, Markdown);
-    if is_part {
+    let mut nodes = if is_part {
         parse_as_part(&text.text, section_levels, diagnostics, &file_ctx)
     } else {
         parse_as_document(&text.text, section_levels, diagnostics, &file_ctx)
+    };
+    // docutils has an element for the fields left out here, which a transition
+    // may follow.
+    if ctx.format() != format && discarding.has_fields() {
+        nodes.insert(0, Node::Comment);
     }
+    nodes
 }
 
 /// The blocks of `text`, an included file, as if they were written in the page.

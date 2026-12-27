@@ -40,6 +40,8 @@ mod splice_tests;
 #[cfg(test)]
 mod test_support;
 #[cfg(test)]
+mod transition_tests;
+#[cfg(test)]
 mod whitespace_tests;
 
 pub(in crate::directives) use interpret::{SPEC, interpret_include};
