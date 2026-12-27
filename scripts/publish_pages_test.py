@@ -247,6 +247,18 @@ class TestWriteRedirectTree:
         assert redirect_target(root / "latest/genindex.html") == "../v1.0.0/genindex.html"
         assert redirect_target(root / "latest/search.html") == "../v1.0.0/search.html"
 
+    def test_encodes_the_names_of_the_pages(self, root: Path) -> None:
+        # Given
+        fake_site(root / "v1.0.0", "a#b/50% c?.html")
+
+        # When
+        publish_pages.write_redirect_tree(root / "v1.0.0", root / "latest")
+
+        # Then
+        assert redirect_target(root / "latest/a#b/50% c?.html") == (
+            "../../v1.0.0/a%23b/50%25%20c%3F.html"
+        )
+
     def test_copies_inventories_and_skips_assets(self, root: Path) -> None:
         # Given
         fake_site(root / "v1.0.0", "docs/index.html", "one")
@@ -379,6 +391,16 @@ class TestPlaceBenchmarks:
         assert 'href="../docs/showcase.html"' in landing
         assert 'href="sphinx-needs-demo/index.html"' in landing
         assert 'href="sphinx-needs-demo/report.txt"' not in landing
+
+    def test_encodes_the_entry_of_a_benchmark_on_the_landing_page(self, tmp_path: Path) -> None:
+        # Given
+        benchmark = BenchmarkSite("cpython", "a#b & c.html", tmp_path)
+
+        # When
+        page = publish_pages.benchmarks_page([benchmark])
+
+        # Then
+        assert '<a href="cpython/a%23b%20%26%20c.html">cpython</a>' in page
 
     def test_writes_no_benchmarks_directory_without_benchmarks(
         self, root: Path, builds: tuple[Path, Path]

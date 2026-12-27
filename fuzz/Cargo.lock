@@ -843,6 +843,7 @@ name = "rinx_index"
 version = "0.2.1"
 dependencies = [
  "pathdiff",
+ "percent-encoding",
  "rinx_ast",
  "rinx_entity",
  "rinx_filter",
@@ -871,6 +872,7 @@ dependencies = [
  "lsp-server",
  "lsp-types",
  "pathdiff",
+ "percent-encoding",
  "rayon",
  "rinx_analyzer",
  "rinx_ast",

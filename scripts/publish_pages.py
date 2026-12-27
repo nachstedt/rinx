@@ -53,6 +53,7 @@ from dataclasses import dataclass
 from enum import Enum
 from pathlib import Path, PurePosixPath
 from typing import NotRequired, TypedDict
+from urllib.parse import quote
 
 BRANCH = "gh-pages"
 # The local branch the checkout is moved to; never pushed under this name.
@@ -235,7 +236,7 @@ def versions_manifest(releases: list[str], *, has_main: bool, base_url: str) -> 
 
 
 def redirect_page(target: str) -> str:
-    """A page sending its reader to `target`, keeping the `?query` and `#fragment` they asked for.
+    """A page sending its reader to the URL `target`, keeping their `?query` and `#fragment`.
 
     A meta refresh alone would drop both, such as the `?q=` of a search page,
     so a script replaces the location first; the refresh and the link cover a
@@ -288,7 +289,7 @@ def write_redirect_tree(source: Path, dest: Path) -> None:
             page = dest / relative
             target = os.path.relpath(source / relative, page.parent)
             page.parent.mkdir(parents=True, exist_ok=True)
-            page.write_text(redirect_page(Path(target).as_posix()), encoding="utf-8")
+            page.write_text(redirect_page(quote(Path(target).as_posix())), encoding="utf-8")
         elif relative.name == "objects.inv":
             (dest / relative).parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(source / relative, dest / relative)
@@ -352,7 +353,7 @@ def benchmarks_page(benchmarks: Sequence[BenchmarkSite]) -> str:
     items = []
     for benchmark in benchmarks:
         name = html.escape(benchmark.name)
-        entry = html.escape(f"{benchmark.name}/{benchmark.entry}", quote=True)
+        entry = quote(f"{benchmark.name}/{benchmark.entry}")
         item = f'<li><a href="{entry}">{name}</a>'
         if (benchmark.path / BENCHMARK_REPORT).is_file():
             report = html.escape(f"{benchmark.name}/{BENCHMARK_REPORT}", quote=True)

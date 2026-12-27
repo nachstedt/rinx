@@ -228,6 +228,10 @@ incompatible ways.
 
 ### Fixed
 
+- A page, image or download whose path holds `#`, `?` or `%`, such as
+  `a#b 50%.rst`, is linked by an address that leads there, in the navigation,
+  diagrams, the general index and `objects.inv` too. The addresses are
+  percent-encoded as in Sphinx, which also writes a space as `%20` and `ü` as `%C3%BC`.
 - The default theme no longer makes a whole page scroll sideways over one long
   line. On a phone the text column keeps the width of the screen, and a long
   word, URL, literal, glossary term, button label or inline formula wraps or

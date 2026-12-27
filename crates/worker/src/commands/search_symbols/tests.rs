@@ -582,3 +582,15 @@ fn test_a_no_search_document_without_entries_is_no_page() {
         json!([["load", 0, 0, "py:function:load"]])
     );
 }
+
+#[test]
+fn test_pages_are_listed_by_their_paths_which_the_script_encodes() {
+    // Given
+    let index = index_of(&[("a#b/50% c.rst", None)]);
+
+    // When / Then
+    assert_eq!(
+        symbols(&index)["pages"],
+        json!([["a#b/50% c.html", "a#b/50% c"]])
+    );
+}

@@ -548,6 +548,8 @@ test("isSamePage sees through anchors, queries and shortened addresses", () => {
   assert.equal(search.isSamePage(`${base}index.html#x`, base), true);
   assert.equal(search.isSamePage(`${base}a.html`, `${base}a`), true);
   assert.equal(search.isSamePage(`${base}a.html`, `${base}b.html`), false);
+  assert.equal(search.isSamePage(`${base}c++.html#x`, `${base}c%2B%2B.html`), true);
+  assert.equal(search.isSamePage(`${base}50%25.html`, `${base}50%2525.html`), false);
   assert.equal(search.isSamePage("file:///s/a.html#x", "file:///s/a.html"), true);
   assert.equal(search.isSamePage("file:///s/a.html", "file:///t/a.html"), false);
 });

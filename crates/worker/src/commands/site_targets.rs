@@ -38,7 +38,7 @@ impl<'a> SiteTarget<'a> {
     }
 }
 
-/// A document's page, relative to the site root.
+/// The address of a document's page, relative to the site root.
 pub(super) fn page_uri(doc_path: &str) -> String {
     relative_doc_href(doc_path, "")
 }

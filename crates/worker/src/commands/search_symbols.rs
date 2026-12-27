@@ -11,14 +11,14 @@ use std::fs;
 use anyhow::{Context, Result};
 use rinx_ast::{Domain, ObjectType, Registry};
 use rinx_entity::EntitySchema;
-use rinx_index::{GenIndexEntry, OutlineSection, ProjectIndex};
+use rinx_index::{GenIndexEntry, OutlineSection, ProjectIndex, page_path};
 use serde::ser::SerializeSeq;
 use serde::{Serialize, Serializer};
 
 use super::artifact_json::read_artifact;
 use super::cli_args::flag_value;
 use super::entity_schema::load_entity_schema;
-use super::site_targets::{SiteTarget, document_paths, objects, page_uri, terms};
+use super::site_targets::{SiteTarget, document_paths, objects, terms};
 
 /// The format's version, which the script checks before reading the rest.
 const VERSION: u32 = 1;
@@ -234,7 +234,7 @@ impl<'a> SitePages<'a> {
     fn of(index: &'a ProjectIndex) -> Self {
         let mut documents: Vec<(String, &str)> = document_paths(index)
             .into_iter()
-            .map(|doc_path| (page_uri(doc_path), doc_path))
+            .map(|doc_path| (page_path(doc_path), doc_path))
             .collect();
         documents.sort_unstable();
         let positions = documents

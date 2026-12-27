@@ -42,23 +42,9 @@ impl AssetDir {
 /// `<hash>.svg`, or an authored file's source-root-relative path. `doc_path`
 /// is the source path of the page doing the linking.
 ///
-/// Falls back to the un-relativized path when no relative route exists, which
-/// keeps the link pointing somewhere plausible rather than dropping it —
-/// the same fallback `rinx_index::relative_doc_href` makes, for the same
-/// reason.
+/// The path is percent-encoded, as [`rinx_index::relative_href`] says.
 pub(crate) fn relative_asset_href(dir: AssetDir, asset_path: &Path, doc_path: &str) -> String {
-    let current_dir = Path::new(doc_path)
-        .parent()
-        .unwrap_or_else(|| Path::new(""));
-    let in_site = Path::new(dir.name()).join(asset_path);
-    let relative = pathdiff::diff_paths(&in_site, current_dir).unwrap_or(in_site);
-    // Always emit forward slashes: this is a URL, not a filesystem path, and a
-    // build on Windows must still produce a href a browser can follow.
-    relative
-        .components()
-        .map(|component| component.as_os_str().to_string_lossy())
-        .collect::<Vec<_>>()
-        .join("/")
+    rinx_index::relative_href(&Path::new(dir.name()).join(asset_path), doc_path)
 }
 
 #[cfg(test)]
@@ -125,5 +111,17 @@ mod tests {
 
         // Then
         assert_eq!(href, "../../_downloads/examples/data/sample.csv");
+    }
+
+    #[test]
+    fn test_encodes_the_name_of_the_file() {
+        // Given
+        let asset = PathBuf::from("a b/d#1 %41.txt");
+
+        // When
+        let href = relative_asset_href(AssetDir::Downloads, &asset, "index.rst");
+
+        // Then
+        assert_eq!(href, "_downloads/a%20b/d%231%20%2541.txt");
     }
 }

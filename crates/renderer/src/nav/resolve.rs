@@ -15,16 +15,16 @@ use rinx_index::ProjectIndex;
 ///
 /// `from_doc` is the site-relative logical path of the page being rendered
 /// (`guide/intro`), whose *directory* the result is relative to. The href is
-/// build-controlled rather than author-written, so it is safe to hand to
-/// `MiniJinja` as a safe string — which is what keeps its `/` separators from
-/// being entity-escaped into unreadability.
+/// percent-encoded, so it is safe to hand to `MiniJinja` as a safe string —
+/// which is what keeps its `/` separators from being entity-escaped into
+/// unreadability.
 #[must_use]
 pub(crate) fn document_href(
     doc_path: &str,
     anchor: Option<&SectionId>,
     from_doc: &str,
 ) -> minijinja::Value {
-    let relative = rinx_index::relative_doc_href(doc_path, from_doc).replace('\\', "/");
+    let relative = rinx_index::relative_doc_href(doc_path, from_doc);
     let href = match anchor {
         Some(anchor) => format!("{relative}#{}", anchor.as_str()),
         None => relative,
