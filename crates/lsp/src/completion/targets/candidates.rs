@@ -105,7 +105,7 @@ fn local_candidates(
             domain_objects(index, |defined| accepted.contains(&defined), found);
         }
         InlineNode::AnyReference { .. } => {
-            labels(index, found);
+            labels_beside_equations(index, found);
             documents(index, asking, found);
             terms(index, found);
             equations(index, found);
@@ -124,6 +124,16 @@ fn labels(index: &ProjectIndex, found: &mut Vec<Candidate>) {
         index
             .targets
             .keys()
+            .map(|label| single(label.as_str(), CompletionItemKind::REFERENCE)),
+    );
+}
+
+/// Every label but the `:name:`s that [`equations`] offers as well.
+fn labels_beside_equations(index: &ProjectIndex, found: &mut Vec<Candidate>) {
+    let labels = index.targets.keys();
+    found.extend(
+        labels
+            .filter(|label| index.named_equation(label).is_none())
             .map(|label| single(label.as_str(), CompletionItemKind::REFERENCE)),
     );
 }
@@ -157,7 +167,7 @@ fn link_targets(
     match target {
         MarkdownTarget::Name(_) => {
             slugs(index, asking.doc_path, "", found);
-            labels(index, found);
+            labels_beside_equations(index, found);
             terms(index, found);
             equations(index, found);
             domain_objects(index, |_| true, found);
@@ -690,6 +700,42 @@ mod tests {
 
         // Then
         assert_eq!(forms(&found), [vec!["euler"]]);
+    }
+
+    #[test]
+    fn test_labels_beside_equations_leaves_out_the_name_of_an_equation() {
+        // Given
+        let mut index = ProjectIndex::default();
+        for name in ["euler", "install"] {
+            let name = TargetName::new(name);
+            index.targets.insert(name, "a.rst".to_string());
+        }
+        let mut equation = rinx_index::EquationLocation::new("a.rst", 1, "equation-euler");
+        equation.is_labelled_by_name = true;
+        index.equations.insert(TargetName::new("euler"), equation);
+        let any = InlineNode::AnyReference {
+            display: None,
+            target: "x".to_string(),
+            link: true,
+            span: None,
+            inventory: InventorySelector::Any,
+        };
+
+        // When
+        let mut labels = Vec::new();
+        labels_beside_equations(&index, &mut labels);
+        let mut links = Vec::new();
+        let name = MarkdownTarget::Name("x".to_string());
+        link_targets(&name, &index, &asking(), &mut links);
+        let anything = candidates(&any, &index, &EntitySchema::empty(), &asking());
+
+        // Then — offered once where equations are offered too
+        assert_eq!(forms(&labels), [vec!["install"]]);
+        for found in [links, anything] {
+            let names = forms(&found);
+            let eulers = names.iter().filter(|forms| forms.contains(&"euler"));
+            assert_eq!(eulers.count(), 1, "{names:?}");
+        }
     }
 
     #[test]

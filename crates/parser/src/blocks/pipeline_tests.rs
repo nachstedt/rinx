@@ -871,10 +871,10 @@ fn written_name_spans(input: &str) -> Vec<Option<Span>> {
             spans.push(toctree.options.name.as_ref().and_then(span));
         }
         Node::Directive {
-            directive: Directive::Math { label, .. },
+            directive: directive @ Directive::Math { .. },
             ..
         } => {
-            spans.push(label.as_ref().and_then(span));
+            spans.push(directive.equation_label().and_then(span));
         }
         _ => {}
     });

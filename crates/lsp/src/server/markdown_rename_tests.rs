@@ -326,3 +326,37 @@ fn test_an_entity_is_hovered_and_renamed_at_every_place_it_is_written() {
         }
     }
 }
+
+#[test]
+fn test_rename_of_an_equation_s_name_rewrites_a_link_by_its_id() {
+    // Given
+    let text = "```{math}\n:name: The One\n\nx\n```\n\n[t](#the-one) {eq}`The One`\n";
+
+    // When
+    let after = renamed("math_name_id", &[("a.md", text)], "The One", "New");
+
+    // Then
+    let expected = "```{math}\n:name: New\n\nx\n```\n\n[t](#New) {eq}`New`\n";
+    assert_eq!(after, Ok(vec![expected.to_string()]));
+}
+
+#[test]
+fn test_rename_from_a_label_or_a_name_that_are_alike_changes_that_one() {
+    // Given
+    let text = |label: &str, name: &str| {
+        format!(
+            "```{{math}}\n:label: {label}\n:name: {name}\n\nx\n```\n\n\
+             {{eq}}`{label}` {{any}}`{label}` {{ref}}`t <{name}>`\n"
+        )
+    };
+    let before = text("same", "same");
+    let files = [("a.md", before.as_str())];
+
+    // When
+    let label = renamed("math_alike_label", &files, "same\n:name", "new");
+    let name = renamed("math_alike_name", &files, "same\n\nx", "new");
+
+    // Then — `any` shows the equation, which its label names
+    assert_eq!(label, Ok(vec![text("new", "same")]));
+    assert_eq!(name, Ok(vec![text("same", "new")]));
+}

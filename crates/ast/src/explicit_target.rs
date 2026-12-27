@@ -242,7 +242,9 @@ fn directive_target<'a>(
         Directive::DataTable { name, .. }
         | Directive::Table { name, .. }
         | Directive::Admonition { name, .. }
-        | Directive::SeeAlso { name, .. } => (name.as_ref(), TargetSite::Block(block)),
+        | Directive::SeeAlso { name, .. }
+        // Not its `:label:`, an equation's, in a namespace of its own.
+        | Directive::Math { name, .. } => (name.as_ref(), TargetSite::Block(block)),
         // Not `code.span`: that is the first line of code, where a
         // highlighting failure is reported, while the label is the
         // directive's.
@@ -266,9 +268,7 @@ fn directive_target<'a>(
             (example.name.as_ref(), TargetSite::Span(example.span))
         }
         Directive::Rubric(rubric) => (rubric.name.as_ref(), TargetSite::Span(rubric.span)),
-        // A `.. math::` label is an equation's, in a namespace of its own.
-        Directive::Math { .. }
-        | Directive::VersionChange { .. }
+        Directive::VersionChange { .. }
         | Directive::EntitySection { .. }
         | Directive::Container { .. }
         | Directive::EntityUpdate(_)
@@ -367,6 +367,27 @@ mod tests {
             header_rows: Vec::new(),
             body_rows: Vec::new(),
         })
+    }
+
+    #[test]
+    fn test_explicit_targets_holds_the_name_of_an_equation_and_not_its_label() {
+        // Given
+        let nodes = [Node::directive(Directive::Math {
+            parts: Vec::new(),
+            label: Some(TargetName::new("label").into()),
+            name: Some(TargetName::new("name").into()),
+            nowrap: false,
+            is_numbered: false,
+            classes: Vec::new(),
+            span: None,
+        })];
+
+        // When
+        let targets = explicit_targets(&nodes);
+
+        // Then
+        let names: Vec<_> = targets.iter().map(|target| target.name.as_str()).collect();
+        assert_eq!(names, ["name"]);
     }
 
     fn entity(id: &str) -> Node {

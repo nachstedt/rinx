@@ -120,7 +120,10 @@ pub(crate) fn analyze_with_definitions<'m>(
     // Once every label's own title, anchor and number subject is recorded.
     index_label_aliases(&doc.nodes, &anchors, &doc.path, &mut index);
     for (label, equation) in anchors.equations() {
-        let location = EquationLocation::new(doc.path.clone(), equation.number, &equation.id);
+        let location = EquationLocation {
+            is_labelled_by_name: equation.is_labelled_by_name,
+            ..EquationLocation::new(doc.path.clone(), equation.number, &equation.id)
+        };
         index.equations.insert(label.clone(), location);
     }
     contest_duplicates(&spans.duplicates(), &doc.path, &mut index);
@@ -364,11 +367,11 @@ fn index_node(
         // The equation itself is numbered with the ids of the document
         // (`DocumentAnchors::equations`); only where its label stands is
         // recorded here, with every other definition's.
-        Directive::Math {
-            label: Some(label),
-            span,
-            ..
-        } => spans.record_named(DefinitionKey::Equation(label.value().clone()), *span, label),
+        Directive::Math { span, .. } => {
+            if let Some(label) = directive.equation_label() {
+                spans.record_named(DefinitionKey::Equation(label.value().clone()), *span, label);
+            }
+        }
         // A `:name:` (a figure's, a table's, a dropdown's, …) is recorded
         // with every other target, by `index_internal_targets`, and a body by
         // `index_nodes`. An entity update waits for all of these, which its

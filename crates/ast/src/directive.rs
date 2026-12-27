@@ -333,10 +333,11 @@ pub enum Directive {
         /// visible in the AST. Under `:nowrap:` this always holds exactly one
         /// entry — the body verbatim, blank lines included.
         parts: Vec<String>,
-        /// `:label:` (or its `:name:` spelling) — reuses [`TargetName`] like
-        /// the table directives do, so an `:eq:` reference resolves against it
-        /// with no extra conversion.
+        /// `:label:` — what an `:eq:` reference names the equation by, which
+        /// without it is the `:name:`: ask [`Directive::equation_label`].
         label: Option<Named<TargetName>>,
+        /// `:name:` — a target of `:ref:`, as on any other directive.
+        name: Option<Named<TargetName>>,
         /// `:nowrap:` — the author supplies their own LaTeX environment, so
         /// nothing may be wrapped around the body.
         nowrap: bool,
@@ -496,12 +497,53 @@ pub enum Directive {
     },
 }
 
+impl Directive {
+    /// What an `:eq:` reference names this equation by: its `:label:`, else its
+    /// `:name:`, as in Sphinx's `MathDirective`. `None` for an equation without
+    /// either and for any other directive.
+    #[must_use]
+    pub fn equation_label(&self) -> Option<&Named<TargetName>> {
+        match self {
+            Self::Math { label, name, .. } => label.as_ref().or(name.as_ref()),
+            _ => None,
+        }
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
     use crate::glossary_entry::GlossaryTerm;
     use crate::inline_node::InlineNode;
     use crate::non_empty_vector::NonEmptyVector;
+
+    #[test]
+    fn test_equation_label_is_the_label_or_else_the_name() {
+        // Given
+        let math = |label: Option<&str>, name: Option<&str>| Directive::Math {
+            parts: Vec::new(),
+            label: label.map(|label| TargetName::new(label).into()),
+            name: name.map(|name| TargetName::new(name).into()),
+            nowrap: false,
+            is_numbered: false,
+            classes: Vec::new(),
+            span: None,
+        };
+        let cases = [
+            (math(Some("a"), Some("b")), Some("a")),
+            (math(None, Some("b")), Some("b")),
+            (math(None, None), None),
+            (Directive::CNamespacePop, None),
+        ];
+
+        for (directive, expected) in cases {
+            // When
+            let label = directive.equation_label();
+
+            // Then
+            assert_eq!(label.map(|label| label.value().as_str()), expected);
+        }
+    }
 
     #[test]
     fn test_glossary_directive_serialization_roundtrip() {

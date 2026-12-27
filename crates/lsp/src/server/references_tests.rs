@@ -363,6 +363,21 @@ fn test_references_of_a_math_label_line_are_its_eq_roles() {
 }
 
 #[test]
+fn test_references_of_an_equation_s_name_line_are_its_eq_and_ref_roles() {
+    // Given
+    let text = ".. math::\n   :name: pi\n\n   a\n\n:eq:`pi` :ref:`it <pi>`\n";
+    let (workspace, mut state) = server_over("references_math_name", &[], text);
+
+    // When — on `   :name: pi`
+    let found = references_at(&mut state, workspace.uri("notes.rst"), 1, 11, false);
+
+    // Then
+    let mut ranges: Vec<_> = found.expect("uses").iter().map(|it| it.range).collect();
+    ranges.sort_by_key(|range| range.start.character);
+    assert_eq!(ranges, [on_line(5, 0, 8), on_line(5, 9, 23)]);
+}
+
+#[test]
 fn test_references_of_a_toctree_s_name_line_are_found() {
     // Given — a toctree, which has no span of its own, named on its option line
     let index = "Index\n=====\n\n.. toctree::\n   :name: contents-tree\n\n   setup\n";

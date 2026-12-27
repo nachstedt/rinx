@@ -87,6 +87,9 @@ pub struct NumberedEquation {
     pub number: usize,
     /// The id it carries.
     pub id: String,
+    /// Whether its label is its `:name:` too, a target of `:ref:`: for want of a
+    /// `:label:`, or because both are written alike.
+    pub is_labelled_by_name: bool,
 }
 
 impl DocumentAnchors {
@@ -245,25 +248,30 @@ impl DocumentAnchors {
                     }
                 }
                 Directive::Math {
-                    label: Some(label), ..
+                    name, is_numbered, ..
                 } => {
-                    let label = label.value();
+                    let Some(written) = directive.equation_label() else {
+                        if *is_numbered {
+                            let equation = NumberedEquation {
+                                number: numbers.next().unwrap_or_default(),
+                                id: allocator.allocate_equation(""),
+                                is_labelled_by_name: false,
+                            };
+                            unlabelled_equations.insert(address::<Directive>(directive), equation);
+                        }
+                        return;
+                    };
+                    let written = written.value();
                     let number = numbers.next().unwrap_or_default();
                     equations
-                        .entry(label.clone())
+                        .entry(written.clone())
                         .or_insert_with(|| NumberedEquation {
                             number,
-                            id: allocator.allocate_equation(label.as_str()),
+                            id: allocator.allocate_equation(written.as_str()),
+                            is_labelled_by_name: name
+                                .as_ref()
+                                .is_some_and(|it| it.value() == written),
                         });
-                }
-                Directive::Math {
-                    is_numbered: true, ..
-                } => {
-                    let equation = NumberedEquation {
-                        number: numbers.next().unwrap_or_default(),
-                        id: allocator.allocate_equation(""),
-                    };
-                    unlabelled_equations.insert(address::<Directive>(directive), equation);
                 }
                 Directive::Entity(entity) => {
                     allocator.reserve(entity_anchor(entity.id.value().as_str()));

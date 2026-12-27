@@ -359,6 +359,37 @@ fn test_rename_of_an_equation_rewrites_its_label_and_its_references() {
 }
 
 #[test]
+fn test_rename_of_an_equation_s_name_rewrites_every_role_wherever_it_starts() {
+    // Given — `:name:`, by which both `eq` and `ref` find the equation
+    let text = |name: &str| {
+        format!(
+            ".. math::\n   :name: {name}\n\n   a\n\n\
+             :eq:`{name}`, :ref:`it <{name}>`, :any:`{name}` and `{name}`_.\n"
+        )
+    };
+    let (workspace, mut state) = server_over("rename_equation_name", &[], &text("euler"));
+
+    // When / Then — on the option, the `eq` role and the `ref` role
+    for (line, character) in [(1, 12), (5, 7), (5, 22)] {
+        let after = renamed(&workspace, &mut state, line, character, "identity");
+        assert_eq!(after, texts(&[("notes.rst", &text("identity"))]));
+    }
+}
+
+#[test]
+fn test_rename_of_an_equation_s_name_refuses_the_label_of_another() {
+    // Given
+    let text = ".. math::\n   :name: one\n\n   a\n\n.. math::\n   :label: two\n\n   b\n";
+    let (workspace, mut state) = server_over("rename_equation_taken", &[], text);
+
+    // When
+    let refused = rename_at(&mut state, workspace.uri("notes.rst"), 1, 12, "two");
+
+    // Then
+    assert!(refused.is_err(), "{refused:?}");
+}
+
+#[test]
 fn test_rename_of_a_directive_s_name_rewrites_the_option_value() {
     // Given — a toctree, which has no span of its own, named `tree`
     let text = ".. toctree::\n   :name: tree\n\nSee :ref:`the tree <tree>`.\n";

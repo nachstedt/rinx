@@ -29,6 +29,7 @@ const DIRECTIVE: &str = "math";
 /// The options `.. math::` recognizes.
 struct MathOptions {
     label: Option<Named<TargetName>>,
+    name: Option<Named<TargetName>>,
     nowrap: bool,
     classes: Vec<String>,
 }
@@ -37,6 +38,7 @@ impl MathOptions {
     fn empty() -> Self {
         Self {
             label: None,
+            name: None,
             nowrap: false,
             classes: Vec::new(),
         }
@@ -47,7 +49,9 @@ directive_options! {
     /// The options `.. math::` takes: Sphinx's five spellings.
     enum MathOption {
         /// `:label:`.
-        Label(Named<TargetName>) => (["label", "name"], "A label to reference the equation by, which numbers it."),
+        Label(Named<TargetName>) => (["label"], "A label for `eq` to reference the equation by, which numbers it."),
+        /// `:name:`.
+        Name(Named<TargetName>) => (["name"], "A name to reference the equation by, also its label if it has no other."),
         /// `:nowrap:`.
         NoWrap => (["nowrap", "no-wrap"], Flag, "Leaves the LaTeX unwrapped, its environment written by the author."),
         /// `:class:`.
@@ -57,11 +61,6 @@ directive_options! {
 
 /// Consumes the options `.. math::` knows, returning them with the lines it
 /// did not recognize, in source order.
-///
-/// `:name:` is accepted as a spelling of `:label:` — real Sphinx's
-/// `MathDirective` reads whichever is present and stores one label — so the two
-/// collapse here rather than surviving as separate AST fields. When both are
-/// given the last one wins, matching docutils' general option behaviour.
 ///
 /// `:nowrap:` is a flag, so any value at all counts as setting it; `:no-wrap:`
 /// is accepted alongside it because docutils normalizes option names that way
@@ -76,6 +75,7 @@ fn parse_math_options(
     for (option, _) in classify_options::<MathOption>(option_lines, DIRECTIVE, diagnostics, ctx) {
         match option {
             MathOption::Label(label) => options.label = Some(label),
+            MathOption::Name(name) => options.name = Some(name),
             MathOption::NoWrap => options.nowrap = true,
             MathOption::Class(classes) => options.classes = classes.0,
         }
@@ -156,6 +156,7 @@ pub(in crate::directives) fn parse_math_directive(
     Directive::Math {
         parts,
         label: options.label,
+        name: options.name,
         nowrap: options.nowrap,
         is_numbered: false,
         classes: options.classes,
@@ -300,19 +301,21 @@ mod tests {
     }
 
     #[test]
-    fn test_parse_math_directive_accepts_name_as_a_label_alias() {
-        // Given `:name:`, which Sphinx treats as a spelling of `:label:`
-        let (directive, diagnostics) = parse("", &["   :name: euler", "", "   a = b"]);
+    fn test_parse_math_directive_keeps_a_label_and_a_name_apart() {
+        // Given
+        let (directive, diagnostics) = parse(
+            "",
+            &["   :label: euler", "   :name: formula", "", "   a = b"],
+        );
 
         // Then
         assert!(diagnostics.is_empty());
-        let Directive::Math { label, .. } = &directive else {
+        let Directive::Math { label, name, .. } = &directive else {
             panic!("expected a math directive");
         };
-        assert_eq!(
-            label.as_ref().map(rinx_ast::Named::value),
-            Some(&TargetName::new("euler"))
-        );
+        let written = |name: &Option<Named<TargetName>>| name.as_ref().map(|it| it.value().clone());
+        assert_eq!(written(label), Some(TargetName::new("euler")));
+        assert_eq!(written(name), Some(TargetName::new("formula")));
     }
 
     #[test]

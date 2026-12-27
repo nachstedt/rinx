@@ -689,6 +689,9 @@ incompatible ways.
 - An `\eqref` in a formula to a `\label` of another formula, or to none, is
   reported as `link.broken-eq` and drawn as a broken link. It was a dead link
   without a warning.
+- `ref` finds the `:name:` of a `math` directive, as in Sphinx. An equation with
+  both `:label:` and `:name:` has both, `:label:` for `eq` and `:name:` for `ref`,
+  instead of the last one alone.
 
 ## [0.2.1] - 2026-12-14
 

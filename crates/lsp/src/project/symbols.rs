@@ -64,7 +64,11 @@ impl DocumentSymbols {
                 let (name, kind) = match key {
                     DefinitionKey::Section(id) => (section_title(&titles, id), SymbolKind::STRING),
                     DefinitionKey::Label(name) => {
-                        if entity_labels.get(name) == Some(&site.start) {
+                        let equation = sites.get(&DefinitionKey::Equation(name.clone()));
+                        // So is the `:name:` of an equation without a `:label:`.
+                        let names_equation =
+                            site.name.is_some() && equation.is_some_and(|it| it.name == site.name);
+                        if names_equation || entity_labels.get(name) == Some(&site.start) {
                             return None;
                         }
                         (name.as_str().to_string(), SymbolKind::KEY)
@@ -243,6 +247,25 @@ Guide
             .map(|entry| (entry.name.as_str(), entry.kind))
             .collect();
         assert_eq!(listed, [("REQ_1", SymbolKind::OBJECT)]);
+    }
+
+    #[test]
+    fn test_of_lists_the_name_of_an_equation_once_as_the_equation() {
+        // Given / When — a `:name:` that is the label, and one beside a label
+        let symbols = symbols_of(
+            ".. math::\n   :name: pi\n\n   a\n\n.. math::\n   :label: e\n   :name: euler\n\n   b\n",
+        );
+
+        // Then
+        let expected = [
+            ("euler", SymbolKind::KEY),
+            ("e", SymbolKind::NUMBER),
+            ("pi", SymbolKind::NUMBER),
+        ];
+        assert_eq!(
+            symbols,
+            expected.map(|(name, kind)| (name.to_string(), kind))
+        );
     }
 
     #[test]

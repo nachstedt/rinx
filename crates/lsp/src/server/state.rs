@@ -953,7 +953,11 @@ impl ServerState {
         let mut texts: HashMap<PathBuf, Option<Cow<'_, str>>> = HashMap::new();
         let mut locations = Vec::new();
         for target in &targets {
-            for site in project.uses_of(target) {
+            let mut uses = project.uses_of(target);
+            if let Some(also) = project.also_named(target) {
+                uses.extend(project.uses_of(&also));
+            }
+            for site in uses {
                 let Some(path) = &site.path else {
                     continue;
                 };

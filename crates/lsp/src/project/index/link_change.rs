@@ -42,13 +42,13 @@ pub struct ChangedLink {
 
 impl Project {
     /// The first link of the project that would lead somewhere else with
-    /// `changed` in place of its documents of these names, where `change` says
-    /// which definition has another name in them. The project itself stays as
+    /// `changed` in place of its documents of these names, where `renames`
+    /// say which definitions, all of one name, have another in them. The project itself stays as
     /// it is.
     pub fn link_changed_by(
         &mut self,
         changed: BTreeMap<String, IndexedDocument>,
-        change: LinkChange<'_>,
+        renames: &[LinkChange<'_>],
     ) -> Option<ChangedLink> {
         // Folded before the documents are exchanged.
         let external = self.project_index().external_inventories.clone();
@@ -58,7 +58,7 @@ impl Project {
                 originals.insert(doc_path, std::mem::replace(recorded, document));
             }
         }
-        let found = self.link_changed_since(&originals, change, external);
+        let found = self.link_changed_since(&originals, renames, external);
         self.documents.extend(originals);
         found
     }
@@ -68,7 +68,7 @@ impl Project {
     fn link_changed_since(
         &self,
         originals: &BTreeMap<String, IndexedDocument>,
-        change: LinkChange<'_>,
+        renames: &[LinkChange<'_>],
         mut external: Vec<ExternalInventory>,
     ) -> Option<ChangedLink> {
         let mut fold = None;
@@ -90,7 +90,7 @@ impl Project {
         let before = resolution(&self.fold.as_ref()?.index);
         let after = resolution(&after.index);
         let comparison = Comparison {
-            change,
+            renames,
             originals: Definitions {
                 documents: originals,
                 source_root,
@@ -116,7 +116,8 @@ impl Project {
 
 /// What tells whether two targets are the same, before and after a change.
 struct Comparison<'a> {
-    change: LinkChange<'a>,
+    /// The new names of what one name defines.
+    renames: &'a [LinkChange<'a>],
     /// Where the documents that changed defined things before.
     originals: Definitions<'a>,
     /// Where every document defines them now.
@@ -163,20 +164,19 @@ impl Comparison<'_> {
         let (Some(old_key), Some(new_key)) = (&old.definition, &new.definition) else {
             return old.definition == new.definition && before.destination == after.destination;
         };
-        let kept = if old_key == self.change.old {
-            self.change.new
-        } else {
-            old_key
-        };
-        if kept == new_key {
+        let is_new = |key| self.renames.iter().any(|rename| rename.new == key);
+        let is_renamed = self.renames.iter().any(|rename| rename.old == old_key);
+        // A link that wrote the id of a named equation finds its label, and one
+        // that writes the name the equation: one thing.
+        if old_key == new_key && !is_renamed || is_renamed && is_new(new_key) {
             return true;
         }
         let (section, label) = match (old_key, new_key) {
-            (DefinitionKey::Section(_), key) if key == self.change.new => (
+            (DefinitionKey::Section(_), key) if is_new(key) => (
                 self.site_before(&old),
                 self.current.site(&new.doc_path, key),
             ),
-            (key, DefinitionKey::Section(_)) if key == self.change.old => (
+            (_, DefinitionKey::Section(_)) if is_renamed => (
                 self.current.site(&new.doc_path, new_key),
                 self.site_before(&old),
             ),
@@ -260,7 +260,7 @@ mod tests {
             old: &old,
             new: &new,
         };
-        let found = project.link_changed_by(documents, change);
+        let found = project.link_changed_by(documents, &[change]);
         // The project is what it was.
         assert_eq!(project.documents["a.md"], document("a.md", before));
         found

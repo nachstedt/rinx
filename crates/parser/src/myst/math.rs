@@ -24,6 +24,7 @@ impl Lowering<'_, '_> {
         Node::directive(Directive::Math {
             parts: split_equations(&lines),
             label: math.label.map(|label| equation_label(label, ctx)),
+            name: None,
             nowrap: false,
             is_numbered: false,
             classes: Vec::new(),
@@ -45,6 +46,7 @@ impl Lowering<'_, '_> {
         Node::directive(Directive::Math {
             parts: vec![math.content.joined().into_owned()],
             label: None,
+            name: None,
             nowrap: true,
             is_numbered: math.is_numbered,
             classes: vec!["amsmath".to_string()],
@@ -283,6 +285,7 @@ mod tests {
                 Directive::Math {
                     parts,
                     label: None,
+                    name: None,
                     nowrap: true,
                     is_numbered: true,
                     classes,
