@@ -48,8 +48,8 @@ pub use entity_schema::load_entity_schema;
 pub use explicit_title::role_target_range;
 pub use indent::{indent_columns, strip_common_indent};
 pub use inline::{
-    ExternalPrefix, RoleSpec, can_precede_inline_markup, is_fixed_role_name,
-    is_simple_reference_name, read_role, role_specs, unsupported_role_names,
+    ExternalPrefix, RoleSpec, can_precede_inline_markup, is_fixed_role_name, read_role, role_specs,
+    unsupported_role_names,
 };
 pub use myst::{SlugPreset, front_matter_lines, front_matter_substitutions, written_link_target};
 pub use parser_config::{

@@ -2,6 +2,7 @@ use serde_json::json;
 
 use super::test_support::{attribute, convert, entity};
 use super::*;
+use crate::load::{NoReservedNames, load_raw_schema};
 
 #[test]
 fn test_need_type_becomes_an_entity_type_with_a_title_argument() {
@@ -109,6 +110,25 @@ fn test_one_role_per_type_plus_the_sphinx_needs_spelling() {
             ("need", Some(vec!["req".to_string(), "spec".to_string()])),
         ]
     );
+}
+
+#[test]
+fn test_a_type_whose_name_no_role_can_have_is_converted_without_one() {
+    // Given a type that a directive can be called, and a role cannot
+    let needs = json!({"types": [
+        {"directive": "req/sub", "title": "Sub"},
+        {"directive": "spec", "title": "Spec"},
+    ]});
+
+    // When
+    let (declarations, _) = convert(needs, None);
+    let schema = load_raw_schema(declarations, &NoReservedNames).expect("a valid schema");
+
+    // Then the type is there, reached by `:need:` alone
+    assert!(schema.entity_type("req/sub").is_some());
+    let roles: Vec<&str> = schema.roles().iter().map(|r| r.name.as_str()).collect();
+    assert_eq!(roles, ["spec", "need"]);
+    assert!(schema.role("need").unwrap().accepts("req/sub"));
 }
 
 #[test]

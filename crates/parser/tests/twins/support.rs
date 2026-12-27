@@ -65,7 +65,7 @@ pub(crate) fn for_each_role(
         visit(spec.names, spec.domains, spec.external);
     }
     for role in schema.roles() {
-        visit(&[&role.name], &[], ExternalPrefix::Unread);
+        visit(&[role.name.as_str()], &[], ExternalPrefix::Unread);
     }
 }
 

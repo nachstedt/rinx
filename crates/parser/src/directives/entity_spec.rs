@@ -65,7 +65,7 @@ impl<'s> EntitySpec<'s> {
             only_in: None,
         });
         Self {
-            name: &entity_type.name,
+            name: entity_type.name.as_str(),
             doc: entity_type.display_label(),
             options: std::iter::once(id)
                 .chain(attributes)
@@ -115,6 +115,7 @@ fn attribute_value(value_type: &AttributeType) -> OptionValue<'_> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use rinx_entity::DirectiveName;
     use rinx_entity::{AttributeSchema, IdSpec, RelationSpec};
 
     /// A `req` type labelled `Requirement`, with a `status` choice, a
@@ -128,7 +129,7 @@ mod tests {
             default: None,
         };
         EntityType {
-            name: "req".to_string(),
+            name: DirectiveName::new("req").unwrap(),
             label: Some("Requirement".to_string()),
             argument: rinx_entity::ArgumentSpec::default(),
             id: IdSpec::default(),

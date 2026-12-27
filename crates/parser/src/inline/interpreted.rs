@@ -11,7 +11,7 @@
 //! it: a role written before the text and a phrase reference close where bare
 //! text does.
 
-use rinx_ast::{Domain, InlineNode, RoleRefusal};
+use rinx_ast::{Domain, InlineNode, RoleRefusal, group_ends, group_starts_before};
 
 use super::dispatch::handle_resolved_role;
 use super::escapes::{MARKER, MarkedText, is_escaped_at};
@@ -20,7 +20,6 @@ use super::phrase_reference::{ReferenceSuffix, phrase_reference};
 use super::punctuation::{can_follow_end_string, may_open_markup_at};
 use super::role_invocation::{RoleInvocation, resolve_role};
 use super::roles::title_reference::handle_title_reference_role;
-use super::simple_name::{group_ends, group_starts_before};
 use crate::context::ParseCtx;
 
 /// A role written right after a closing backquote, at the start of `after`:

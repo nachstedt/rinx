@@ -1,5 +1,7 @@
 use serde::{Deserialize, Serialize};
 
+use crate::name::DirectiveName;
+
 use crate::argument::ArgumentSpec;
 use crate::attribute::AttributeSchema;
 use crate::id::IdSpec;
@@ -22,7 +24,7 @@ pub const ID_OPTION: &str = "id";
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct EntityType {
     /// The directive name, e.g. `req` for `.. req::`.
-    pub name: String,
+    pub name: DirectiveName,
     /// Human-readable label for the default rendering; falls back to `name`.
     pub label: Option<String>,
     /// How the directive's argument maps onto attributes.
@@ -41,7 +43,7 @@ impl EntityType {
     /// The label to display, falling back to the directive name.
     #[must_use]
     pub fn display_label(&self) -> &str {
-        self.label.as_deref().unwrap_or(&self.name)
+        self.label.as_deref().unwrap_or(self.name.as_str())
     }
 
     /// Looks up a declared attribute by its option spelling.
@@ -53,7 +55,7 @@ impl EntityType {
     /// Looks up a declared section by its sub-directive name.
     #[must_use]
     pub fn section(&self, name: &str) -> Option<&SectionSpec> {
-        self.sections.iter().find(|s| s.name == name)
+        self.sections.iter().find(|s| s.name.as_str() == name)
     }
 
     /// Looks up a declared relation by its option spelling.
@@ -90,7 +92,7 @@ mod tests {
 
     pub(crate) fn requirement_type() -> EntityType {
         EntityType {
-            name: "req".to_string(),
+            name: DirectiveName::new("req").unwrap(),
             label: Some("Requirement".to_string()),
             argument: ArgumentSpec {
                 fields: vec!["title".to_string()],
@@ -106,7 +108,7 @@ mod tests {
                 default: None,
             }],
             sections: vec![SectionSpec {
-                name: "verification-criteria".to_string(),
+                name: DirectiveName::new("verification-criteria").unwrap(),
                 label: None,
                 required: false,
                 multiple: false,

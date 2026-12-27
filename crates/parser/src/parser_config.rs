@@ -28,10 +28,10 @@ use std::sync::LazyLock;
 
 use serde::Deserialize;
 
-use rinx_ast::Domain;
+use rinx_ast::{Domain, is_simple_reference_name};
 
 use crate::ParseCtx;
-use crate::inline::{is_fixed_role_in, is_simple_reference_name};
+use crate::inline::is_fixed_role_in;
 
 /// A library's parse configuration.
 #[derive(Debug, Clone, PartialEq, Eq)]

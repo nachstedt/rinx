@@ -109,7 +109,7 @@ pub(in crate::directives) fn parse_entity(
     );
 
     Directive::Entity(Box::new(EntityBody {
-        type_name: entity_type.name.clone(),
+        type_name: entity_type.name.to_string(),
         id: Named::new(id, written_id),
         attributes,
         relations,
@@ -140,7 +140,7 @@ fn collect_argument_attributes(
         }
         Err(error) => diagnostics.push(Diagnostic::at(
             DiagnosticCode::EntityMalformedArgument,
-            format!("`{}`: {error}", ctx.directive(&entity_type.name)),
+            format!("`{}`: {error}", ctx.directive(entity_type.name.as_str())),
             span,
         )),
     }
@@ -187,7 +187,7 @@ fn collect_options(
                 DiagnosticCode::EntityUnknownAttribute,
                 format!(
                     "`{}` has no option `:{}:`; it accepts {}",
-                    ctx.directive(&entity_type.name),
+                    ctx.directive(entity_type.name.as_str()),
                     line.name,
                     describe_options(entity_type)
                 ),
@@ -221,7 +221,7 @@ fn determine_id(
     let context = IdContext {
         explicit,
         attributes,
-        type_name: &entity_type.name,
+        type_name: entity_type.name.as_str(),
         doc_path,
         discriminator,
     };
@@ -230,10 +230,10 @@ fn determine_id(
         Err(error) => {
             diagnostics.push(Diagnostic::at(
                 DiagnosticCode::EntityInvalidId,
-                format!("`{}`: {error}", ctx.directive(&entity_type.name)),
+                format!("`{}`: {error}", ctx.directive(entity_type.name.as_str())),
                 span,
             ));
-            fallback_id(&entity_type.name, doc_path, discriminator)
+            fallback_id(entity_type.name.as_str(), doc_path, discriminator)
         }
     }
 }
@@ -351,8 +351,8 @@ fn report_section_cardinality(
                 DiagnosticCode::EntityMissingRequiredSection,
                 format!(
                     "`{}` requires a `{}` section",
-                    ctx.directive(&entity_type.name),
-                    ctx.directive(&declared.name)
+                    ctx.directive(entity_type.name.as_str()),
+                    ctx.directive(declared.name.as_str())
                 ),
                 span,
             ));
@@ -362,8 +362,8 @@ fn report_section_cardinality(
                 DiagnosticCode::EntityDuplicateSection,
                 format!(
                     "`{}` was written {written} times, but `{}` declares it only once",
-                    ctx.directive(&declared.name),
-                    ctx.directive(&entity_type.name)
+                    ctx.directive(declared.name.as_str()),
+                    ctx.directive(entity_type.name.as_str())
                 ),
                 span,
             ));

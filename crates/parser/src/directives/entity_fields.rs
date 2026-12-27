@@ -98,7 +98,7 @@ pub(in crate::directives) fn report_missing_attributes(
                 DiagnosticCode::EntityMissingRequiredAttribute,
                 format!(
                     "`{}` requires `:{}:`",
-                    ctx.directive(&entity_type.name),
+                    ctx.directive(entity_type.name.as_str()),
                     schema.name
                 ),
                 span,
@@ -122,7 +122,7 @@ pub(in crate::directives) fn report_relation_cardinality(
                 DiagnosticCode::EntityMissingRequiredRelation,
                 format!(
                     "`{}` requires at least one target on `:{}:`",
-                    ctx.directive(&entity_type.name),
+                    ctx.directive(entity_type.name.as_str()),
                     relation.name
                 ),
                 span,
@@ -156,7 +156,7 @@ pub(in crate::directives) fn report_id_pattern(
     if let Err(mismatch) = entity_type.id.check_pattern(id) {
         diagnostics.push(Diagnostic::at(
             DiagnosticCode::EntityIdPatternMismatch,
-            format!("`{}`: {mismatch}", ctx.directive(&entity_type.name)),
+            format!("`{}`: {mismatch}", ctx.directive(entity_type.name.as_str())),
             span,
         ));
     }

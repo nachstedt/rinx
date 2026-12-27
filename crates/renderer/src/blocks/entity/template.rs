@@ -322,7 +322,7 @@ fn declared_labels(
     let sections: BTreeMap<String, String> = entity_type
         .sections
         .iter()
-        .map(|s| (template_key(&s.name), s.display_label().to_string()))
+        .map(|s| (template_key(s.name.as_str()), s.display_label().to_string()))
         .collect();
 
     // Both directions in one namespace, because a template reads

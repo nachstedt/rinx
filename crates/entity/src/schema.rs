@@ -142,7 +142,7 @@ impl EntitySchema {
     /// Looks up an entity type by its directive name.
     #[must_use]
     pub fn entity_type(&self, name: &str) -> Option<&EntityType> {
-        self.types.iter().find(|t| t.name == name)
+        self.types.iter().find(|t| t.name.as_str() == name)
     }
 
     /// The names of the directives this schema declares: its types' and their
@@ -164,7 +164,7 @@ impl EntitySchema {
         let spelled = find_spelling(name, declared.chain([BUILTIN_ROLE]))?;
         self.roles
             .iter()
-            .find(|role| role.name == spelled)
+            .find(|role| role.name.as_str() == spelled)
             .cloned()
             .or_else(|| Some(RoleSpec::builtin()))
     }
@@ -182,7 +182,7 @@ impl EntitySchema {
             || self
                 .roles
                 .iter()
-                .any(|role| role.name.eq_ignore_ascii_case(name))
+                .any(|role| role.name.as_str().eq_ignore_ascii_case(name))
     }
 
     /// The back-links an entity of `type_name` can receive.
@@ -226,10 +226,13 @@ fn declared_directive_names(types: &[EntityType]) -> NamesByLetters {
     types
         .iter()
         .flat_map(|entity_type| {
-            let sections = entity_type.sections.iter().map(|section| &section.name);
-            std::iter::once(&entity_type.name).chain(sections)
+            let sections = entity_type
+                .sections
+                .iter()
+                .map(|section| section.name.as_str());
+            std::iter::once(entity_type.name.as_str()).chain(sections)
         })
-        .cloned()
+        .map(ToString::to_string)
         .collect()
 }
 
@@ -252,12 +255,13 @@ mod tests {
     use super::*;
     use crate::argument::ArgumentSpec;
     use crate::id::IdSpec;
+    use crate::name::{DirectiveName, RoleName};
     use crate::relation::RelationSpec;
     use crate::section::SectionSpec;
 
     fn bare_type(name: &str) -> EntityType {
         EntityType {
-            name: name.to_string(),
+            name: DirectiveName::new(name).unwrap(),
             label: None,
             argument: ArgumentSpec::default(),
             id: IdSpec::default(),
@@ -312,7 +316,7 @@ mod tests {
         // Given
         let mut tool_req = bare_type("tool-req");
         tool_req.sections = vec![SectionSpec {
-            name: "how-to".to_string(),
+            name: DirectiveName::new("how-to").unwrap(),
             label: None,
             required: false,
             multiple: false,
@@ -344,7 +348,7 @@ mod tests {
     fn test_schema_lets_a_declared_role_narrow_the_builtin_name() {
         // Given
         let narrowed = RoleSpec {
-            name: "entity".to_string(),
+            name: RoleName::new("entity").unwrap(),
             types: Some(vec!["req".to_string()]),
         };
         let schema =
@@ -362,7 +366,7 @@ mod tests {
     fn test_has_role_ignoring_case_finds_a_declared_role_in_any_case() {
         // Given a role declared with a capital
         let declared = RoleSpec {
-            name: "Req".to_string(),
+            name: RoleName::new("Req").unwrap(),
             types: None,
         };
         let schema = EntitySchema::new(vec![bare_type("req")], vec![declared]).unwrap();
@@ -376,12 +380,12 @@ mod tests {
     fn test_role_answers_with_the_declared_role_in_any_case() {
         // Given
         let named = |name: &str| RoleSpec {
-            name: name.to_string(),
+            name: RoleName::new(name).unwrap(),
             types: None,
         };
         let roles = vec![named("Req"), named("SPEC"), named("Spec")];
         let schema = EntitySchema::new(vec![bare_type("req")], roles).unwrap();
-        let found = |written| schema.role(written).map(|role| role.name);
+        let found = |written| schema.role(written).map(|role| role.name.to_string());
 
         // When / Then — of two differing only in case, neither is picked
         assert_eq!(found("REQ").as_deref(), Some("Req"));
@@ -476,7 +480,7 @@ mod tests {
         let with_role = EntitySchema::new(
             vec![bare_type("req")],
             vec![RoleSpec {
-                name: "need".to_string(),
+                name: RoleName::new("need").unwrap(),
                 types: None,
             }],
         )
@@ -533,7 +537,7 @@ mod tests {
         let empty = EntitySchema::empty();
         let with_type = EntitySchema::new(
             vec![crate::entity_type::EntityType {
-                name: "req".to_string(),
+                name: DirectiveName::new("req").unwrap(),
                 label: None,
                 argument: crate::argument::ArgumentSpec::default(),
                 id: crate::id::IdSpec::default(),

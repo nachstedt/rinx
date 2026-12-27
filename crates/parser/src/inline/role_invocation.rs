@@ -5,12 +5,11 @@
 //! [`super::dispatch::handle_role`] does the rest. Nothing here or in
 //! [`super::roles`] looks at a role's markup again.
 
-use rinx_ast::{Domain, InventorySelector, SourceFormat};
+use rinx_ast::{Domain, InventorySelector, is_role_name};
 use rinx_entity::EntitySchema;
 
 use super::escapes::MarkedText;
 use super::role_table::{FixedRole, find_fixed_role};
-use super::simple_name::is_simple_reference_name;
 use crate::context::ParseCtx;
 use crate::document_roles::CustomRole;
 
@@ -56,6 +55,8 @@ impl ResolvedRole {
 /// document, so a custom role can never take over an entity role, a name
 /// `.. role::` refuses.
 pub(super) fn resolve_role(name: &str, default_domain: Domain, ctx: &ParseCtx<'_>) -> ResolvedRole {
+    // A schema may declare a name the other format alone can write, which a
+    // default role must not find.
     let may_be_declared = is_role_name(name, ctx.format());
     if may_be_declared && let Some(entity_role) = capitalized_entity_role(name, ctx.schema) {
         return ResolvedRole::Entity(entity_role);
@@ -65,7 +66,7 @@ pub(super) fn resolve_role(name: &str, default_domain: Domain, ctx: &ParseCtx<'_
     }
     if may_be_declared {
         if let Some(entity_role) = ctx.schema.role(name) {
-            return ResolvedRole::Entity(entity_role.name);
+            return ResolvedRole::Entity(entity_role.name.to_string());
         }
         if let Some(custom_role) = ctx.document_roles().and_then(|roles| roles.lookup(name)) {
             return ResolvedRole::Custom(custom_role);
@@ -78,29 +79,16 @@ pub(super) fn resolve_role(name: &str, default_domain: Domain, ctx: &ParseCtx<'_
     }
 }
 
-/// Whether a document of `format` can write the role `name`, which a schema may
-/// declare though none can. A default role must not find such a one.
-fn is_role_name(name: &str, format: SourceFormat) -> bool {
-    match format {
-        SourceFormat::Rst => is_simple_reference_name(name),
-        // `a__b` too, and all of it is ASCII.
-        SourceFormat::Markdown => {
-            let is_in_name = |byte: u8| byte.is_ascii_alphanumeric() || b"_-+:".contains(&byte);
-            !name.is_empty() && name.bytes().all(is_in_name)
-        }
-    }
-}
-
 /// The entity role `schema` declares with capitals, written exactly so. A
 /// `:Term:` the project declares is its own, though any other spelling of it
 /// is Sphinx's `:term:`.
 fn capitalized_entity_role(name: &str, schema: &EntitySchema) -> Option<String> {
-    let is_declared =
-        name.contains(char::is_uppercase) && schema.roles().iter().any(|role| role.name == name);
+    let is_declared = name.contains(char::is_uppercase)
+        && schema.roles().iter().any(|role| role.name.as_str() == name);
     is_declared
         .then(|| schema.role(name))
         .flatten()
-        .map(|role| role.name)
+        .map(|role| role.name.to_string())
 }
 
 /// Whether a role answers to `name` under `ctx`: one of the role table, of the
@@ -141,7 +129,7 @@ mod tests {
         ParseCtx::with_domain(Domain::Py)
     }
 
-    /// A schema declaring the roles `req`, `Term` and `a b`.
+    /// A schema declaring the roles `req`, `Term` and `a__b`.
     fn schema() -> EntitySchema {
         load_schema(
             r#"
@@ -155,7 +143,7 @@ mod tests {
             name = "Term"
 
             [[role]]
-            name = "a b"
+            name = "a__b"
             "#,
             &NoReservedNames,
         )
@@ -224,33 +212,14 @@ mod tests {
     }
 
     #[test]
-    fn test_resolve_role_finds_a_declared_role_by_a_name_a_document_can_write_only() {
-        // Given
+    fn test_resolve_role_finds_a_declared_role_by_a_name_the_format_can_write_only() {
+        // Given — a role with a name only Markdown can write
         let schema = schema();
 
         // When / Then
         assert_eq!(
-            resolve_role("a b", Domain::Py, &py().with_schema(&schema)),
+            resolve_role("a__b", Domain::Py, &py().with_schema(&schema)),
             ResolvedRole::Unknown
-        );
-    }
-
-    #[test]
-    fn test_is_role_name_is_what_the_format_can_write() {
-        // Given
-        let names = ["a-b", "a+c:d", "a__b", "-a", "a.b", "é", "a b", ""];
-
-        // When
-        let written = |format| names.map(|name| is_role_name(name, format));
-
-        // Then
-        assert_eq!(
-            written(SourceFormat::Rst),
-            [true, true, false, false, true, true, false, false]
-        );
-        assert_eq!(
-            written(SourceFormat::Markdown),
-            [true, true, true, true, false, false, false, false]
         );
     }
 

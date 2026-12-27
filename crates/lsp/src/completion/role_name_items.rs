@@ -86,7 +86,7 @@ fn role_names(vocabulary: &RoleVocabulary<'_>) -> Vec<(String, String)> {
                     .is_some()
                     .then_some(&builtin),
             )
-            .map(|role| (role.name.clone(), entity_role_doc(role))),
+            .map(|role| (role.name.to_string(), entity_role_doc(role))),
     );
     named.extend(vocabulary.in_force.defined.iter().map(|role| {
         (

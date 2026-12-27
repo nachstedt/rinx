@@ -70,7 +70,7 @@ pub fn derive_backlinks(types: &[EntityType]) -> Result<BacklinkTable, Vec<Schem
                 .unwrap_or(incoming)
                 .to_string();
             let source = BacklinkSource {
-                from_type: source_type.name.clone(),
+                from_type: source_type.name.to_string(),
                 relation: relation.name.clone(),
             };
 
@@ -103,7 +103,7 @@ pub fn derive_backlinks(types: &[EntityType]) -> Result<BacklinkTable, Vec<Schem
 fn targets_of(declared: Option<&[String]>, types: &[EntityType]) -> Vec<String> {
     match declared {
         Some(names) => names.to_vec(),
-        None => types.iter().map(|t| t.name.clone()).collect(),
+        None => types.iter().map(|t| t.name.to_string()).collect(),
     }
 }
 
@@ -142,13 +142,13 @@ fn collect_name_clashes(
     errors: &mut Vec<SchemaError>,
 ) {
     for entity_type in types {
-        let Some(backlinks) = table.get(&entity_type.name) else {
+        let Some(backlinks) = table.get(entity_type.name.as_str()) else {
             continue;
         };
         for backlink in backlinks {
             if let Some(kind) = declared_kind(entity_type, &backlink.name) {
                 errors.push(SchemaError::BacklinkNameClash {
-                    target_type: entity_type.name.clone(),
+                    target_type: entity_type.name.to_string(),
                     incoming: backlink.name.clone(),
                     clashes_with: kind,
                 });
@@ -177,12 +177,13 @@ mod tests {
     use crate::argument::ArgumentSpec;
     use crate::attribute::{AttributeSchema, AttributeType};
     use crate::id::IdSpec;
+    use crate::name::DirectiveName;
     use crate::relation::RelationSpec;
     use crate::section::SectionSpec;
 
     fn bare_type(name: &str) -> EntityType {
         EntityType {
-            name: name.to_string(),
+            name: DirectiveName::new(name).unwrap(),
             label: None,
             argument: ArgumentSpec::default(),
             id: IdSpec::default(),
@@ -390,7 +391,7 @@ mod tests {
         req.relations = vec![relation("links", Some(vec!["spec"]), "rationale", None)];
         let mut spec = bare_type("spec");
         spec.sections = vec![SectionSpec {
-            name: "rationale".to_string(),
+            name: DirectiveName::new("rationale").unwrap(),
             label: None,
             required: false,
             multiple: false,
@@ -484,7 +485,7 @@ mod tests {
             default: None,
         }];
         entity_type.sections = vec![SectionSpec {
-            name: "rationale".to_string(),
+            name: DirectiveName::new("rationale").unwrap(),
             label: None,
             required: false,
             multiple: false,

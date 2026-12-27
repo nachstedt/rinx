@@ -3,11 +3,9 @@
 
 use std::collections::{HashMap, HashSet};
 
-use rinx_ast::section_slug;
+use rinx_ast::{is_name_char, section_slug};
 use rinx_markdown::{Inline, InlineKind};
 use unicode_general_category::{GeneralCategory, get_general_category};
-
-use crate::inline::is_name_char;
 
 /// How a heading's text becomes its slug: MyST-Parser's `SLUG_PRESETS`.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]

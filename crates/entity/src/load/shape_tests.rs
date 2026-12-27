@@ -45,7 +45,7 @@ fn test_load_reads_a_minimal_entity_type() {
 
     // Then
     let entity_type = schema.entity_type("req").unwrap();
-    assert_eq!(entity_type.name, "req");
+    assert_eq!(entity_type.name.as_str(), "req");
     assert!(entity_type.attributes.is_empty());
     assert!(!entity_type.argument.takes_argument());
 }

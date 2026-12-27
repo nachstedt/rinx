@@ -89,7 +89,7 @@ fn column_label(column: &FieldName, ctx: &RenderCtx<'_>) -> String {
         }
         if let Some(backlink) = ctx
             .schema
-            .backlinks_for(&entity_type.name)
+            .backlinks_for(entity_type.name.as_str())
             .iter()
             .find(|backlink| backlink.name == name)
         {

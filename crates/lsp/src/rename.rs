@@ -185,7 +185,7 @@ impl NamePlace {
     #[must_use]
     pub fn replacement(&self, new: &str) -> String {
         match self.form {
-            NameForm::BareReference if !rinx_parser::is_simple_reference_name(new) => {
+            NameForm::BareReference if !rinx_ast::is_simple_reference_name(new) => {
                 format!("`{new}`")
             }
             NameForm::Plain | NameForm::BareReference => new.to_string(),

@@ -16,10 +16,8 @@
 //! role written after, or the default role, applies. It also decides which
 //! backquote closes any of these, a role's text included; [`phrase_reference`]
 //! builds a reference written `` `like this`_ ``.
-//! [`escapes`], [`punctuation`], [`simple_name`] and [`typography`] are the
-//! text-level primitives the rest is phrased in; [`simple_name`]'s predicate
-//! is re-exported for whatever else must have such a name — a role, a
-//! directive — and for an editor deciding whether one needs backquotes.
+//! [`escapes`], [`punctuation`] and [`typography`] are the text-level
+//! primitives the rest is phrased in, with the simple names of `rinx_ast`.
 //! [`link_destination`] reads what an embedded reference or a hyperlink
 //! target leads to, by [`uri`]'s reading of what a URI is, and is re-exported
 //! for the block-level target parser.
@@ -46,7 +44,6 @@ mod role_opening;
 mod role_table;
 mod roles;
 mod scan_ahead;
-mod simple_name;
 mod simple_reference;
 mod source_map;
 mod syntax;
@@ -84,8 +81,6 @@ pub use punctuation::can_precede_start_string as can_precede_inline_markup;
 pub(crate) use role_invocation::{is_fixed_role_in, is_known_role, is_title_reference_role};
 pub use role_table::{is_fixed_role_name, role_specs};
 pub use roles::spec::{ExternalPrefix, RoleSpec};
-pub(crate) use simple_name::is_name_char;
-pub use simple_name::is_simple_reference_name;
 pub(super) use source_map::SourceMap;
 pub(crate) use syntax::reference_range;
 pub(super) use text::{

@@ -10,6 +10,8 @@
 
 use unicode_general_category::{GeneralCategory, get_general_category};
 
+use crate::source_format::SourceFormat;
+
 /// Whether `c` is a word character of a simple name: Python's `str.isalnum`,
 /// which is what docutils' `\w` without `_` amounts to — a letter or a number
 /// by general category.
@@ -18,7 +20,8 @@ use unicode_general_category::{GeneralCategory, get_general_category};
 /// take combining marks (`café` written with U+0301, Devanagari vowel signs),
 /// and `\w` takes connector punctuation (`‿`), all of which end a docutils
 /// name.
-pub(crate) fn is_name_char(c: char) -> bool {
+#[must_use]
+pub fn is_name_char(c: char) -> bool {
     use GeneralCategory::{
         DecimalNumber, LetterNumber, LowercaseLetter, ModifierLetter, OtherLetter, OtherNumber,
         TitlecaseLetter, UppercaseLetter,
@@ -37,20 +40,20 @@ pub(crate) fn is_name_char(c: char) -> bool {
 }
 
 /// Whether `c` may join two groups of a simple name.
-pub(super) fn is_joiner(c: char) -> bool {
+fn is_joiner(c: char) -> bool {
     matches!(c, '-' | '.' | '_' | '+' | ':')
 }
 
 /// Where each word group of the simple name `text` starts with ends, as byte
 /// offsets into `text`, shortest name first — the ends a name read greedily
 /// could backtrack to. Empty when `text` starts with no word character.
-pub(super) fn group_ends(text: &str) -> impl Iterator<Item = usize> {
+pub fn group_ends(text: &str) -> impl Iterator<Item = usize> {
     group_edges(text.char_indices().map(|(i, c)| (c, i + c.len_utf8())))
 }
 
 /// Where each word group of the simple name `text` ends with starts, as byte
 /// offsets into `text`, shortest name first: [`group_ends`] read backwards.
-pub(super) fn group_starts_before(text: &str) -> impl Iterator<Item = usize> {
+pub fn group_starts_before(text: &str) -> impl Iterator<Item = usize> {
     group_edges(text.char_indices().rev().map(|(i, c)| (c, i)))
 }
 
@@ -82,6 +85,20 @@ fn group_edges(chars: impl Iterator<Item = (char, usize)>) -> impl Iterator<Item
 #[must_use]
 pub fn is_simple_reference_name(name: &str) -> bool {
     group_ends(name).last() == Some(name.len())
+}
+
+/// Whether a document of `format` can write `name` as a role's: a simple name
+/// in reStructuredText, and in Markdown what the plugin `myst_role` takes,
+/// `a__b` too, but ASCII alone and no period.
+#[must_use]
+pub fn is_role_name(name: &str, format: SourceFormat) -> bool {
+    match format {
+        SourceFormat::Rst => is_simple_reference_name(name),
+        SourceFormat::Markdown => {
+            let is_in_name = |byte: u8| byte.is_ascii_alphanumeric() || b"_-+:".contains(&byte);
+            !name.is_empty() && name.bytes().all(is_in_name)
+        }
+    }
 }
 
 #[cfg(test)]
@@ -175,6 +192,30 @@ mod tests {
             "café\u{301}",
         ] {
             assert!(!is_simple_reference_name(quoted), "{quoted}");
+        }
+    }
+
+    #[test]
+    fn test_is_role_name_depends_on_the_format() {
+        // Given
+        let cases = [
+            ("py:func", true, true),
+            ("a.b", true, false),
+            ("größe", true, false),
+            ("a__b", false, true),
+            ("-x", false, true),
+            ("a b", false, false),
+            ("", false, false),
+        ];
+
+        for (name, in_rst, in_markdown) in cases {
+            // When / Then
+            assert_eq!(is_role_name(name, SourceFormat::Rst), in_rst, "{name:?}");
+            assert_eq!(
+                is_role_name(name, SourceFormat::Markdown),
+                in_markdown,
+                "{name:?}"
+            );
         }
     }
 }

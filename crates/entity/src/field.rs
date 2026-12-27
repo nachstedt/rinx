@@ -49,7 +49,7 @@ impl EntitySchema {
             entity_type.attribute(name).is_some()
                 || entity_type.relation(name).is_some()
                 || self
-                    .backlinks_for(&entity_type.name)
+                    .backlinks_for(entity_type.name.as_str())
                     .iter()
                     .any(|backlink| backlink.name == name)
         })
@@ -70,7 +70,7 @@ impl EntitySchema {
             names.extend(entity_type.attributes.iter().map(|a| a.name.clone()));
             names.extend(entity_type.relations.iter().map(|r| r.name.clone()));
             names.extend(
-                self.backlinks_for(&entity_type.name)
+                self.backlinks_for(entity_type.name.as_str())
                     .iter()
                     .map(|backlink| backlink.name.clone()),
             );

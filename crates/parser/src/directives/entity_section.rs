@@ -34,7 +34,7 @@ pub(in crate::directives) fn parse_entity_section(
             DiagnosticCode::EntityUnknownSection,
             format!(
                 "`{written}` is not a section of `{}`",
-                invocation.ctx.directive(&entity_type.name)
+                invocation.ctx.directive(entity_type.name.as_str())
             ),
         )),
         // An argument on a section is a mistake worth naming: a section takes

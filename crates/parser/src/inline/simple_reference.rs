@@ -1,16 +1,16 @@
 //! Simple hyperlink references, `name_` and the anonymous `name__`: a
-//! [`super::simple_name`] followed by its suffix, recognized where docutils'
-//! start-string and end-string context rules allow inline markup.
+//! [simple name](rinx_ast::is_simple_reference_name) followed by its suffix,
+//! recognized where docutils' start-string and end-string context rules allow
+//! inline markup.
 //!
 //! Scanned here rather than matched by a pattern of the role table, because
 //! whether a name may start depends on the character before it, which a
 //! pattern cannot look behind at.
 
-use rinx_ast::{HyperlinkTarget, InlineNode, TargetName};
+use rinx_ast::{HyperlinkTarget, InlineNode, TargetName, group_ends, is_name_char};
 
 use super::markup::one_text;
 use super::punctuation::{can_follow_end_string, can_precede_start_string};
-use super::simple_name::{group_ends, is_name_char};
 
 /// The earliest simple reference in `text` at or after byte `from`, where
 /// the scan resumed, as its start and end offsets and its node. Nothing

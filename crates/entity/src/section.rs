@@ -1,5 +1,7 @@
 use serde::{Deserialize, Serialize};
 
+use crate::name::DirectiveName;
+
 /// A named prose section an entity type may contain.
 ///
 /// A section's content is fully-parsed RST — nested directives,
@@ -11,7 +13,7 @@ use serde::{Deserialize, Serialize};
 pub struct SectionSpec {
     /// The sub-directive name, e.g. `verification-criteria` for
     /// `.. verification-criteria::` written inside the entity's body.
-    pub name: String,
+    pub name: DirectiveName,
     /// Heading shown by the default rendering; falls back to `name`.
     pub label: Option<String>,
     /// Whether the sub-directive must appear at least once.
@@ -25,7 +27,7 @@ impl SectionSpec {
     /// The heading to display, falling back to the directive name.
     #[must_use]
     pub fn display_label(&self) -> &str {
-        self.label.as_deref().unwrap_or(&self.name)
+        self.label.as_deref().unwrap_or(self.name.as_str())
     }
 }
 
@@ -35,7 +37,7 @@ mod tests {
 
     fn spec(label: Option<&str>) -> SectionSpec {
         SectionSpec {
-            name: "verification-criteria".to_string(),
+            name: DirectiveName::new("verification-criteria").unwrap(),
             label: label.map(ToString::to_string),
             required: false,
             multiple: false,

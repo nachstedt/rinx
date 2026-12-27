@@ -238,6 +238,12 @@ it mirrors, with tests asserting that every enum-derived family — admonitions,
 version changes, doctest directives, domain objects — is covered, since those
 are where a one-line addition could otherwise leave it stale.
 
+The *shape* of a name needs no such trait: `RoleName` and `DirectiveName` hold
+only what a document of some format can write, so no schema has a role, type or
+section nobody can use. A name one format alone
+can write is accepted. Options have no such rule, since a quoted key in Markdown
+holds any text.
+
 ## Consequences
 
 - A new crate, `rinx_entity`, parallel to `rinx_scope` and
