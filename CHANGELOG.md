@@ -32,7 +32,8 @@ incompatible ways.
   in its front matter. `enable_extensions` turns on `alert` (`> [!NOTE]`),
   `colon_fence` (`:::{note}`, with `colon_fence_exact_match`), `deflist`,
   `strikethrough` (`~~old~~`, with `strikethrough_single_tilde`), `tasklist`
-  (`- [ ] todo`, with `enable_checkboxes`), `dollarmath` (`$x^2$` and
+  (`- [ ] todo`, with `enable_checkboxes`, the box named by the task's text for
+  screen readers), `dollarmath` (`$x^2$` and
   `$$x^2$$ (label)`, with the `dmath_*` settings), `amsmath`
   (`\begin{align}` without a fence), `replacements` (`(c)`, `+-`, `...`),
   `smartquotes`, and `linkify` (with `linkify_fuzzy_links`) and `gfm_autolink`,

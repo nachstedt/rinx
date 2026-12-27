@@ -29,6 +29,10 @@ the others were written for rinx.
 `(+deflist -code)` turns an extension on and a rule off, `-dmath_allow_space`
 and `-linkify_fuzzy_links` a setting.
 
+The HTML of `tasklists.md` is compared with what the test writes from the blocks,
+not with the page rinx renders. That page differs: the text of a task's first
+paragraph names its box (`aria-labelledby`, and a `<span>` around the text).
+
 After adding a case, with anything for its outline, save the script below
 outside the repository to write all outlines again:
 
