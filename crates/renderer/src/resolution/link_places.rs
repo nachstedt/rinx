@@ -12,8 +12,8 @@ use std::rc::Rc;
 
 use rinx_ast::{
     Directive, Document, DocumentAnchors, ExplicitTargetKind, Node, SectionId, SourceFormat,
-    TargetName, duplicate_explicit_targets, explicit_targets, for_each_target_title,
-    inline_plain_text, walk_nodes, walk_nodes_with_siblings,
+    TargetName, duplicate_explicit_targets, explicit_targets, for_each_target_title, title_text,
+    walk_nodes, walk_nodes_with_siblings,
 };
 use rinx_index::{DefinitionKey, LinkedHeading, OutlineSection, ProjectIndex};
 
@@ -64,7 +64,7 @@ impl OwnPlaces {
         let mut ids = TitlesById::new();
         for (heading, id) in anchors.section_headings(nodes) {
             if let Node::Heading { text, .. } = heading {
-                ids.insert(id.as_str().to_string(), Some(inline_plain_text(text)));
+                ids.insert(id.as_str().to_string(), Some(title_text(text, id.as_str())));
             }
         }
         walk_nodes(nodes, &mut |node| {
@@ -74,7 +74,7 @@ impl OwnPlaces {
             } = node
                 && let Some(id) = anchors.rubric(rubric)
             {
-                let title = inline_plain_text(&rubric.title);
+                let title = title_text(&rubric.title, id.as_str());
                 ids.insert(id.as_str().to_string(), Some(title));
             }
         });

@@ -174,7 +174,14 @@ fn resolve<'a>(
     let format = reference
         .title
         .unwrap_or_else(|| numbering.formats().for_kind(kind));
-    let name = index.target_titles.get(&label).map(String::as_str);
+    // What has a number has a title. Where it is missing it shows no text, and
+    // the label stands for it — or, of code, it is that of an example, which the
+    // index does not hold.
+    let name = index
+        .target_titles
+        .get(&label)
+        .map(String::as_str)
+        .or_else(|| (kind != EnumerableKind::CodeBlock).then_some(reference.target));
     if format.requires_name() && name.is_none() {
         return Err(BrokenLinkKind::UncaptionedReference);
     }
@@ -371,10 +378,32 @@ mod tests {
     }
 
     #[test]
-    fn test_a_name_field_without_a_caption_is_reported() {
-        // Given the numbered figure, with its caption taken away
+    fn test_a_name_field_shows_the_label_as_written_where_a_caption_shows_no_text() {
+        // Given
+        let mut index = index();
+        index.target_titles.clear();
+        let title = NumberFormat::parse("{number}: {name}").expect("valid");
+
+        for (label, shown) in [("Fig-A", "2.1: Fig-A"), ("Usage", "2.3: Usage")] {
+            // When
+            let (html, broken) = render_with(numref(Some(&title), label), &config(true), &index);
+
+            // Then
+            assert!(html.contains(&format!(">{shown}<")), "{html}");
+            assert_eq!(kinds(&broken), []);
+        }
+    }
+
+    #[test]
+    fn test_a_name_field_of_an_example_without_a_known_caption_is_reported() {
+        // Given
         let mut index = index();
         index.target_titles.remove(&TargetName::new("fig-a"));
+        let target = index.numref_targets.get_mut(&TargetName::new("fig-a"));
+        target.expect("the figure").subject = NumrefSubject::Element {
+            ordinal: 0,
+            kind: EnumerableKind::CodeBlock,
+        };
         let title = NumberFormat::parse("{name}").expect("valid");
 
         // When

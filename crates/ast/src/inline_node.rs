@@ -796,6 +796,30 @@ pub fn inline_plain_text(nodes: &[InlineNode]) -> String {
         .collect()
 }
 
+/// The plain text of `text`, a title, or `None` where a reader would see none:
+/// a title may be only an image without a description.
+#[must_use]
+pub fn visible_title(text: &[InlineNode]) -> Option<String> {
+    Some(inline_plain_text(text)).filter(|title| !title.chars().all(is_invisible))
+}
+
+/// The [`visible_title`] of `text`, or else `fallback`, so that no link showing
+/// it is empty.
+#[must_use]
+pub fn title_text(text: &[InlineNode], fallback: &str) -> String {
+    visible_title(text).unwrap_or_else(|| fallback.to_string())
+}
+
+/// Whether `c` draws nothing by itself: a space, a soft hyphen, a zero-width
+/// character or a mark of the writing direction.
+fn is_invisible(c: char) -> bool {
+    c.is_whitespace()
+        || matches!(
+            c,
+            '\u{ad}' | '\u{200b}'..='\u{200f}' | '\u{2060}' | '\u{feff}'
+        )
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -1758,6 +1782,32 @@ mod tests {
 
         // Then
         assert_eq!(text, "the env");
+    }
+
+    #[test]
+    fn test_is_invisible_holds_only_for_what_draws_nothing() {
+        // When / Then
+        assert!(
+            [' ', '\u{a0}', '\u{ad}', '\u{200b}']
+                .into_iter()
+                .all(is_invisible)
+        );
+        assert!(!['a', '-', '…', '🚀'].into_iter().any(is_invisible));
+    }
+
+    #[test]
+    fn test_title_text_falls_back_where_the_title_shows_no_text() {
+        // Given
+        let text = |text: &str| vec![InlineNode::Text(text.to_string())];
+        let image = vec![InlineNode::RawHtml("<img src=\"logo.svg\">".to_string())];
+
+        // When / Then
+        assert_eq!(title_text(&text("Guide"), "id"), "Guide");
+        let invisible = text("\u{ad}\u{200b}\u{feff}");
+        for without_text in [Vec::new(), text(" "), text("\u{a0}"), invisible, image] {
+            assert_eq!(visible_title(&without_text), None);
+            assert_eq!(title_text(&without_text, "id"), "id", "{without_text:?}");
+        }
     }
 
     #[test]

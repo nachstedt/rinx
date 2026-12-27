@@ -59,7 +59,7 @@ pub(crate) fn analyze_with_definitions<'m>(
     if doc.is_left_out_of_search() {
         index.no_search_documents.insert(doc.path.clone());
     }
-    if let Some(title) = page_title(&doc.nodes) {
+    if let Some(title) = page_title(doc) {
         index.document_titles.insert(doc.path.clone(), title);
     }
     let anchors = DocumentAnchors::of(&doc.nodes);

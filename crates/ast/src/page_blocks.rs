@@ -6,10 +6,12 @@
 //! stands in them goes over [`page_blocks`], so that all of them agree.
 
 use crate::directive::Directive;
+use crate::document::Document;
 use crate::domain_object_body::DomainObjectBody;
-use crate::inline_node::inline_plain_text;
+use crate::inline_node::title_text;
 use crate::node::Node;
 use crate::open_sections::OpenSections;
+use crate::source_format::SourceFormat;
 
 /// One block of a page.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -39,13 +41,16 @@ pub fn page_headings(nodes: &[Node]) -> Vec<&Node> {
         .collect()
 }
 
-/// The title of the page of `nodes` as plain text: its first level-1 heading.
+/// The title of the page of `document` as plain text: its first level-1 heading,
+/// or its docname where that heading shows no text. `None` without a heading.
 #[must_use]
-pub fn page_title(nodes: &[Node]) -> Option<String> {
-    page_headings(nodes)
+pub fn page_title(document: &Document) -> Option<String> {
+    page_headings(&document.nodes)
         .into_iter()
         .find_map(|node| match node {
-            Node::Heading { level: 1, text, .. } => Some(inline_plain_text(text)),
+            Node::Heading { level: 1, text, .. } => {
+                Some(title_text(text, SourceFormat::docname(&document.path)))
+            }
             _ => None,
         })
 }
@@ -79,7 +84,7 @@ fn add_blocks<'a>(nodes: &'a [Node], around: &[&'a Node], blocks: &mut Vec<PageB
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::inline_node::InlineNode;
+    use crate::inline_node::{InlineNode, inline_plain_text};
     use crate::module_options::ModuleOptions;
 
     fn heading(level: u8, title: &str) -> Node {
@@ -171,6 +176,18 @@ mod tests {
 
         // Then
         assert_eq!(titles, ["A", "B"]);
-        assert_eq!(page_title(&nodes).as_deref(), Some("A"));
+        let document = Document::new("page.rst".to_string(), nodes.to_vec());
+        assert_eq!(page_title(&document).as_deref(), Some("A"));
+    }
+
+    #[test]
+    fn test_page_title_is_the_docname_where_the_title_shows_no_text() {
+        // Given
+        let document = Document::new("guide/logo.md".to_string(), vec![heading(1, "")]);
+        let untitled = Document::new("guide/logo.md".to_string(), vec![heading(2, "")]);
+
+        // When / Then
+        assert_eq!(page_title(&document).as_deref(), Some("guide/logo"));
+        assert_eq!(page_title(&untitled), None);
     }
 }

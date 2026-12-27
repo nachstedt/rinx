@@ -2,7 +2,7 @@
 
 use std::rc::Rc;
 
-use rinx_ast::{DocumentAnchors, Node, OpenSections, SectionId, inline_plain_text, page_headings};
+use rinx_ast::{DocumentAnchors, Node, OpenSections, SectionId, page_headings, title_text};
 
 use super::render_nodes;
 use crate::RenderCtx;
@@ -110,8 +110,8 @@ fn heading_again(heading: &Node, id: Option<&SectionId>) -> String {
     };
     let tag = format!("h{}", level.clamp(&1, &6));
     let id = id.map_or("", SectionId::as_str);
+    let title = title_text(text, id);
     let id = html_escape::encode_double_quoted_attribute(id);
-    let title = inline_plain_text(text);
     let title = html_escape::encode_double_quoted_attribute(&title);
     format!("<{tag} id=\"{id}\" data-pagefind-title=\"{title}\"></{tag}>\n")
 }

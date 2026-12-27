@@ -1,7 +1,7 @@
 //! What a reference without a text of its own shows for a label.
 
 use crate::directive::Directive;
-use crate::inline_node::{InlineNode, inline_plain_text};
+use crate::inline_node::{InlineNode, visible_title};
 use crate::named::Named;
 use crate::node::Node;
 use crate::target_name::TargetName;
@@ -16,8 +16,8 @@ use crate::target_name::TargetName;
 /// ([`Node::hands_targets_on`]), and anything else in between — including a
 /// comment, which docutils counts as invisible and so will not move a target
 /// onto — ends the chain. A target with a URI names a URL rather than what
-/// follows it, so it ends the chain too. An element with no title leaves its
-/// targets without one. The lists nested in `nodes` are for the caller to go
+/// follows it, so it ends the chain too. An element with no title, or one that
+/// shows no text, leaves its targets without one. The lists nested in `nodes` are for the caller to go
 /// over.
 pub fn for_each_target_title<'a>(nodes: &'a [Node], found: &mut impl FnMut(&'a TargetName, &str)) {
     let mut pending: Vec<&TargetName> = Vec::new();
@@ -29,7 +29,7 @@ pub fn for_each_target_title<'a>(nodes: &'a [Node], found: &mut impl FnMut(&'a T
             continue;
         }
         let (own_name, title) = element_title(node);
-        if let Some(title) = title.map(inline_plain_text) {
+        if let Some(title) = title.and_then(visible_title) {
             for name in pending.drain(..).chain(own_name) {
                 found(name, &title);
             }
@@ -122,6 +122,21 @@ mod tests {
 
         // Then
         assert_eq!(titles, ["a: Title", "b: Title", "c: Rubric", "own: Rubric"]);
+    }
+
+    #[test]
+    fn test_for_each_target_title_leaves_out_a_title_that_shows_no_text() {
+        // Given
+        let nodes = [target("a"), heading(""), target("b"), rubric(" ", "own")];
+
+        // When
+        let mut titles = Vec::new();
+        for_each_target_title(&nodes, &mut |name, title| {
+            titles.push(format!("{}: {title}", name.as_str()));
+        });
+
+        // Then
+        assert_eq!(titles, [""; 0]);
     }
 
     #[test]

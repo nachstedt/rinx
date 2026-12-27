@@ -16,7 +16,7 @@ use std::collections::BTreeMap;
 
 use rinx_ast::{
     Directive, DocumentAnchors, DomainObjectBody, InlineNode, Node, PageBlock, SectionId,
-    collect_toctrees, inline_plain_text, page_blocks, page_headings, walk_nodes,
+    collect_toctrees, page_blocks, page_headings, title_text, walk_nodes,
 };
 use rinx_index::{DocumentOutline, LinkedHeading, OutlineSection, ToctreeParent, ToctreePlace};
 
@@ -148,7 +148,7 @@ fn attach(section: OutlineSection, depth: usize, roots: &mut Vec<OutlineSection>
 /// The section `id`, headed `text`, with nothing below it yet.
 fn outline_section(text: &[InlineNode], id: &SectionId) -> OutlineSection {
     OutlineSection {
-        title: inline_plain_text(text),
+        title: title_text(text, id.as_str()),
         id: id.clone(),
         children: Vec::new(),
     }
@@ -159,9 +159,10 @@ fn linked_heading(heading: &Node, anchors: &DocumentAnchors) -> Option<LinkedHea
     let Node::Heading { text, .. } = heading else {
         return None;
     };
+    let id = anchors.section(heading)?.as_str();
     Some(LinkedHeading {
-        id: anchors.section(heading)?.as_str().to_string(),
-        title: inline_plain_text(text),
+        id: id.to_string(),
+        title: title_text(text, id),
     })
 }
 
@@ -606,6 +607,21 @@ mod tests {
 
         // Then — the title is not repeated as a section of itself.
         assert_eq!(shape(&outline.sections), "Install");
+    }
+
+    #[test]
+    fn test_build_document_outline_names_what_shows_no_text_by_its_id() {
+        // Given
+        let nodes = [heading(1, ""), heading(2, " ")];
+
+        // When
+        let analysis = build_document_outline(&nodes, &DocumentAnchors::of(&nodes));
+
+        // Then
+        let title = analysis.title.expect("a lone title");
+        assert_eq!(title.title, title.id);
+        let section = &analysis.outline.sections[0];
+        assert_eq!(section.title, section.id.as_str());
     }
 
     #[test]

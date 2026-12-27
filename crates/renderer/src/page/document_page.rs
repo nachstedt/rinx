@@ -13,11 +13,10 @@ use super::layout::{PageMeta, render_page};
 use crate::RenderOutput;
 use crate::config::SiteConfig;
 
-/// The title of `document`'s page: its first level-1 heading as plain text,
-/// or empty when it has none.
+/// The title of `document`'s page, or empty without a level-1 heading.
 #[must_use]
 pub fn page_title(document: &Document) -> String {
-    rinx_ast::page_title(&document.nodes).unwrap_or_default()
+    rinx_ast::page_title(document).unwrap_or_default()
 }
 
 /// The page of `document`, which rendered to `output`, as the page at

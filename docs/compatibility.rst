@@ -284,6 +284,9 @@ Directives
          replaces the first of them; Sphinx ignores it.
        - A page too deep for ``:numbered: 2`` in one toctree gets its number
          from another that lists it higher up; Sphinx may leave it without one.
+       - A page or section whose title shows no text, such as only an image
+         without ``:alt:``, is listed by its document name or ``id``; Sphinx
+         gives an empty link.
    * - :doc:`Code blocks <features/code/code_blocks>` (``.. code-block::``)
      - ✅ ℹ️
      - - Other grammars than Pygments'; sessions and tracebacks are not
