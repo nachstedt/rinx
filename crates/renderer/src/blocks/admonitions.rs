@@ -116,7 +116,8 @@ fn render_admonition_title(
     }
 }
 
-/// Renders a versionadded / versionchanged / deprecated directive as HTML.
+/// Renders a versionadded / versionchanged / deprecated directive as HTML,
+/// with the wording and markup of Sphinx.
 fn render_version_change(
     html: &mut String,
     kind: rinx_ast::VersionChangeKind,
@@ -124,37 +125,20 @@ fn render_version_change(
     body: &[Node],
     ctx: &mut RenderCtx<'_>,
 ) {
-    let kind_str = kind.as_str();
-    let version_escaped = html_escape::encode_text(version);
-
-    let label = match kind {
-        rinx_ast::VersionChangeKind::Added => format!("New in version {version_escaped}:"),
-        rinx_ast::VersionChangeKind::Changed => {
-            format!("Changed in version {version_escaped}:")
-        }
-        rinx_ast::VersionChangeKind::Deprecated => {
-            format!("Deprecated since version {version_escaped}:")
-        }
+    let (label, class) = match kind {
+        rinx_ast::VersionChangeKind::Added => ("Added in version", "added"),
+        rinx_ast::VersionChangeKind::Changed => ("Changed in version", "changed"),
+        rinx_ast::VersionChangeKind::Deprecated => ("Deprecated since version", "deprecated"),
     };
+    // The label leads into the text, or is a sentence where there is none.
+    let end = if body.is_empty() { "." } else { ": " };
+    let lead = format!(
+        "<span class=\"versionmodified {class}\">{label} {}{end}</span>",
+        html_escape::encode_text(version)
+    );
 
-    let inner_class = match kind {
-        rinx_ast::VersionChangeKind::Added => "added",
-        rinx_ast::VersionChangeKind::Changed => "changed",
-        rinx_ast::VersionChangeKind::Deprecated => "deprecated",
-    };
-
-    let _ = writeln!(html, "<div class=\"{kind_str}\">");
-    let _ = write!(html, "  <p class=\"versionmodified {inner_class}\">");
-    let _ = write!(html, "<span class=\"versionmodified-label\">{label}</span>");
-
-    if body.is_empty() {
-        let _ = writeln!(html, "</p>");
-        let _ = writeln!(html, "</div>");
-        return;
-    }
-
-    let _ = writeln!(html, "</p>");
-    super::render_nodes(html, body, ctx);
+    let _ = writeln!(html, "<div class=\"{}\">", kind.as_str());
+    super::dispatch::render_nodes_with_lead(html, body, &lead, ctx);
     let _ = writeln!(html, "</div>");
 }
 
@@ -317,7 +301,7 @@ mod tests {
         let result = render_doc(&doc);
 
         // Then
-        let expected = "<div class=\"versionadded\">\n  <p class=\"versionmodified added\"><span class=\"versionmodified-label\">New in version 1.0:</span></p>\n<p>Initial release.</p>\n</div>\n";
+        let expected = "<div class=\"versionadded\">\n<p><span class=\"versionmodified added\">Added in version 1.0: </span>Initial release.</p>\n</div>\n";
         assert_eq!(result, expected);
     }
     #[test]
@@ -338,7 +322,7 @@ mod tests {
         let result = render_doc(&doc);
 
         // Then
-        let expected = "<div class=\"deprecated\">\n  <p class=\"versionmodified deprecated\"><span class=\"versionmodified-label\">Deprecated since version 3.0:</span></p>\n<p>Use new API.</p>\n</div>\n";
+        let expected = "<div class=\"deprecated\">\n<p><span class=\"versionmodified deprecated\">Deprecated since version 3.0: </span>Use new API.</p>\n</div>\n";
         assert_eq!(result, expected);
     }
     #[test]
@@ -357,8 +341,108 @@ mod tests {
         let result = render_doc(&doc);
 
         // Then
-        let expected = "<div class=\"versionchanged\">\n  <p class=\"versionmodified changed\"><span class=\"versionmodified-label\">Changed in version 2.0:</span></p>\n</div>\n";
+        let expected = "<div class=\"versionchanged\">\n<p><span class=\"versionmodified changed\">Changed in version 2.0.</span></p>\n</div>\n";
         assert_eq!(result, expected);
+    }
+    #[test]
+    fn test_render_version_change_label_stands_alone_before_other_content_than_a_paragraph() {
+        // Given
+        let doc = Document::new(
+            "test.rst".to_string(),
+            vec![Node::directive(Directive::VersionChange {
+                kind: rinx_ast::VersionChangeKind::Added,
+                version: "1.0".to_string(),
+                body: vec![
+                    Node::Transition { block: None },
+                    Node::paragraph(vec![InlineNode::Text("After.".to_string())]),
+                ],
+            })],
+        );
+
+        // When
+        let result = render_doc(&doc);
+
+        // Then
+        let label = "<p><span class=\"versionmodified added\">Added in version 1.0: </span></p>\n";
+        assert!(
+            result.starts_with(&format!("<div class=\"versionadded\">\n{label}")),
+            "{result}"
+        );
+        assert!(result.ends_with("<p>After.</p>\n</div>\n"), "{result}");
+    }
+    #[test]
+    fn test_render_version_change_label_passes_over_comments() {
+        // Given — as a quick fix writes `.. noqa:` above the text.
+        let doc = Document::new(
+            "test.rst".to_string(),
+            vec![Node::directive(Directive::VersionChange {
+                kind: rinx_ast::VersionChangeKind::Added,
+                version: "1.0".to_string(),
+                body: vec![
+                    Node::Comment,
+                    Node::Comment,
+                    Node::paragraph(vec![InlineNode::Text("After.".to_string())]),
+                ],
+            })],
+        );
+
+        // When
+        let result = render_doc(&doc);
+
+        // Then
+        let expected = "<div class=\"versionadded\">\n<p><span class=\"versionmodified added\">Added in version 1.0: </span>After.</p>\n</div>\n";
+        assert_eq!(result, expected);
+    }
+    #[test]
+    fn test_render_version_change_keeps_the_classes_of_the_paragraph_it_starts() {
+        // Given
+        let doc = Document::new(
+            "test.rst".to_string(),
+            vec![Node::directive(Directive::VersionChange {
+                kind: rinx_ast::VersionChangeKind::Changed,
+                version: "<2>".to_string(),
+                body: vec![
+                    Node::Paragraph {
+                        content: vec![InlineNode::Text("One.".to_string())],
+                        classes: vec!["wide".to_string()],
+                        block: None,
+                    },
+                    Node::paragraph(vec![InlineNode::Text("Two.".to_string())]),
+                ],
+            })],
+        );
+
+        // When
+        let result = render_doc(&doc);
+
+        // Then
+        let expected = "<div class=\"versionchanged\">\n<p class=\"wide\"><span class=\"versionmodified changed\">Changed in version &lt;2&gt;: </span>One.</p>\n<p>Two.</p>\n</div>\n";
+        assert_eq!(result, expected);
+    }
+    #[test]
+    fn test_render_version_change_marks_the_source_line_of_the_paragraph_it_starts() {
+        // Given
+        let mut map = rinx_ast::SourceMap::default();
+        let at = rinx_ast::Position::new(3, 4);
+        let block = map.record_block_lines(rinx_ast::Span::new(at, at));
+        // Outlives the context, whose lifetime the helper chooses.
+        let map = Box::leak(Box::new(map));
+        let body = vec![Node::Paragraph {
+            content: vec![InlineNode::Text("One.".to_string())],
+            classes: Vec::new(),
+            block: Some(block),
+        }];
+        let kind = rinx_ast::VersionChangeKind::Added;
+        let mut html = String::new();
+
+        // When
+        with_ctx(|ctx| {
+            ctx.source_lines = Some(map);
+            render_version_change(&mut html, kind, "1.0", &body, ctx);
+        });
+
+        // Then
+        assert!(html.contains("<p data-source-line=\"2\"><span"), "{html}");
     }
     #[test]
     fn test_render_formats_seealso_with_title_and_body() {
