@@ -721,6 +721,7 @@ mod tests {
             link: true,
             span: None,
             inventory: InventorySelector::Any,
+            format: rinx_ast::SourceFormat::Rst,
         };
 
         // When
@@ -754,6 +755,7 @@ mod tests {
             link: true,
             span: None,
             inventory: InventorySelector::Any,
+            format: rinx_ast::SourceFormat::Rst,
         };
 
         // When

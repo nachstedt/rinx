@@ -7,7 +7,6 @@
 
 use rinx_ast::{Domain, InlineNode, InventorySelector};
 
-use crate::ParserConfig;
 use crate::context::ParseCtx;
 
 use super::escapes::MarkedText;
@@ -75,7 +74,7 @@ pub(super) fn handle_resolved_role(
 ) -> InlineNode {
     match resolved {
         ResolvedRole::Fixed(fixed, inventory) => {
-            let node = handle_fixed_role(fixed, role, &inventory, ctx.parser_config());
+            let node = handle_fixed_role(fixed, role, &inventory, ctx);
             apply_inventory_selector(node, inventory)
         }
         ResolvedRole::Entity(name) => handle_entity_role(name, &role.text),
@@ -91,12 +90,12 @@ fn handle_fixed_role(
     fixed: FixedRole,
     role: &RoleInvocation<'_>,
     inventory: &InventorySelector,
-    config: &ParserConfig,
+    ctx: &ParseCtx<'_>,
 ) -> InlineNode {
     let text = &role.text;
     match fixed {
         FixedRole::Ref => handle_ref_role(text),
-        FixedRole::Any => handle_any_role(text),
+        FixedRole::Any => handle_any_role(text, ctx.format()),
         FixedRole::Doc => handle_doc_role(text),
         FixedRole::Download => handle_download_role(text),
         FixedRole::Numref => handle_numref_role(text, inventory),
@@ -114,7 +113,7 @@ fn handle_fixed_role(
         FixedRole::Option => handle_option_role(text),
         FixedRole::Object(object_type) => {
             let target = if object_type.is_callable() {
-                parse_callable_target(text, object_type.domain(), config)
+                parse_callable_target(text, object_type.domain(), ctx.parser_config())
             } else {
                 parse_domain_object_target(text, object_type.domain())
             };
@@ -145,6 +144,7 @@ fn apply_inventory_selector(node: InlineNode, selector: InventorySelector) -> In
             target,
             link,
             span,
+            format,
             ..
         } => InlineNode::AnyReference {
             display,
@@ -152,6 +152,7 @@ fn apply_inventory_selector(node: InlineNode, selector: InventorySelector) -> In
             link,
             span,
             inventory: selector,
+            format,
         },
         InlineNode::DocReference {
             display,
@@ -216,12 +217,12 @@ fn apply_inventory_selector(node: InlineNode, selector: InventorySelector) -> In
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::IgnoredRoles;
     use crate::document_roles::{CustomRole, DocumentRoles};
     use crate::inline::escapes::MarkedText;
     use crate::inline::role_table::role_specs;
     use crate::inline::test_support::role_node;
     use crate::inline::text::unescape_node;
+    use crate::{IgnoredRoles, ParserConfig};
     use rinx_ast::{IndexEntry, InventoryName, ScriptPosition};
     use rinx_entity::{NoReservedNames, load_schema};
 

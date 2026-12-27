@@ -425,6 +425,7 @@ fn render_cross_reference(
             link,
             span,
             inventory,
+            format,
         } => {
             render_inline_any_reference(
                 &mut ctx.links.writer(html),
@@ -435,6 +436,7 @@ fn render_cross_reference(
                     span: *span,
                     inventory,
                     written_in: ctx.places.indexed_path(ctx.written_in()),
+                    format: *format,
                 },
                 &AnyResolver {
                     index: ctx.index,

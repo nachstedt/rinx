@@ -5,6 +5,7 @@
 
 use rinx_analyzer as analyzer;
 use rinx_ast as ast;
+use rinx_entity::EntitySchema;
 use rinx_parser as parser;
 use rinx_renderer as renderer;
 
@@ -185,4 +186,78 @@ fn test_e2e_any_reports_an_unknown_target_and_takes_a_noqa() {
             ast::DiagnosticCode::LinkBrokenAny
         ]
     );
+}
+
+/// A file at hand beside each page.
+struct Part(&'static str);
+
+impl parser::ParseFileLoader for Part {
+    fn load(&self, path: &str, _relative_to: Option<&str>) -> Result<parser::LoadedFile, String> {
+        Ok(parser::LoadedFile {
+            id: path.to_string(),
+            text: self.0.to_string(),
+        })
+    }
+}
+
+#[test]
+fn test_e2e_any_suggests_roles_in_the_format_it_is_written_in() {
+    // Given an ambiguous name, asked for in a text of either format, in a page
+    // of either format
+    let rst = [":std:ref:`shared`", ":py:func:`shared`"];
+    let markdown = ["{std:ref}`shared`", "{py:func}`shared`"];
+    let definitions = "\
+.. _shared:
+
+Shared
+======
+
+.. py:function:: shared()
+";
+    for (page, text, part, expected) in [
+        ("a.rst", ":any:`shared`\n", "", rst),
+        ("a.md", "{any}`shared`\n", "", markdown),
+        (
+            "a.md",
+            "```{include} part.rst\n:parser: rst\n```\n",
+            ":any:`shared`\n",
+            rst,
+        ),
+        (
+            "a.rst",
+            ".. include:: part.md\n   :parser: myst\n",
+            "{any}`shared`\n",
+            markdown,
+        ),
+        // Without `:parser:` a file is read in the format of the page.
+        ("a.rst", ".. include:: part.md\n", ":any:`shared`\n", rst),
+        ("a.md", "```{eval-rst}\n:any:`shared`\n```\n", "", rst),
+        (
+            "a.md",
+            "```{eval-rst}\n.. default-role:: any\n\n`shared`\n```\n",
+            "",
+            rst,
+        ),
+    ] {
+        let files = Part(part);
+        let ctx = parser::ParseCtx::new(ast::Domain::Py, &files);
+
+        // When the page is read back from its `.ast`, as the build does
+        let parsed = parser::parse(page, text, &ctx).document;
+        assert!(parsed.diagnostics.is_empty(), "{:?}", parsed.diagnostics);
+        let parsed = serde_json::to_string(&parsed).expect("the document serializes");
+        let documents: [ast::Document; 2] = [
+            serde_json::from_str(&parsed).expect("it deserializes"),
+            parser::parse("api.rst", definitions, &ctx).document,
+        ];
+        let index = analyzer::build_project_index(&documents, "a", &EntitySchema::empty());
+        let output = renderer::render(&documents[0], &index, page);
+
+        // Then
+        let kinds: Vec<_> = output.broken_links.iter().map(|link| &link.kind).collect();
+        let expected = renderer::BrokenLinkKind::AmbiguousAnyReference {
+            candidates: expected.map(str::to_string).into(),
+        };
+        assert_eq!(kinds, [&expected], "{page}: {text}");
+    }
 }

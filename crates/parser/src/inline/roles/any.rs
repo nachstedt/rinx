@@ -6,7 +6,7 @@
 //! resolves to is decided while rendering, against the merged project index;
 //! this handler only reads the markup.
 
-use rinx_ast::{InlineNode, InventorySelector};
+use rinx_ast::{InlineNode, InventorySelector, SourceFormat};
 
 use crate::explicit_title::split_optional_title;
 use crate::inline::escapes::MarkedText;
@@ -20,14 +20,14 @@ pub(crate) const SPEC: RoleSpec = RoleSpec {
     doc: "Reference whatever one target names: a label, a document, a term, an option or a domain object.",
 };
 
-/// Builds the `InlineNode` for an `:any:` role.
+/// Builds the `InlineNode` for an `:any:` role written in `format`.
 ///
 /// A leading `!` turns the reference into a literal that is never looked up,
 /// and — as Sphinx's `XRefRole` does it — that literal is everything after the
 /// `!`, an angle-bracketed target included. A `~` gets no such treatment:
 /// Sphinx's `:any:` does not shorten (it looks `~pkg.run` up verbatim, and
 /// finds nothing), so neither does this.
-pub(crate) fn handle_any_role(text: &MarkedText<'_>) -> InlineNode {
+pub(crate) fn handle_any_role(text: &MarkedText<'_>, format: SourceFormat) -> InlineNode {
     let content = text.marked();
     let (link, (display, target)) = match content.strip_prefix('!') {
         Some(text) => (false, (None, text.to_string())),
@@ -39,6 +39,7 @@ pub(crate) fn handle_any_role(text: &MarkedText<'_>) -> InlineNode {
         link,
         span: None,
         inventory: InventorySelector::Any,
+        format,
     }
 }
 
@@ -55,6 +56,7 @@ mod tests {
             link,
             span: None,
             inventory: InventorySelector::Any,
+            format: SourceFormat::Rst,
         }
     }
 
@@ -104,6 +106,20 @@ mod tests {
         // Then
         assert_eq!(tilde, any(None, "~pkg.run", true));
         assert_eq!(parens, any(None, "run()", true));
+    }
+
+    #[test]
+    fn test_handle_any_role_records_the_format_it_is_written_in() {
+        for format in SourceFormat::ALL {
+            // Given / When
+            let node = handle_any_role(&MarkedText::verbatim("a"), format);
+
+            // Then
+            let InlineNode::AnyReference { format: found, .. } = node else {
+                panic!("an any reference: {node:?}");
+            };
+            assert_eq!(found, format);
+        }
     }
 
     /// The single inline node `input` parses to, through the whole pipeline.

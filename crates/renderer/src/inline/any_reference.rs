@@ -41,6 +41,8 @@ pub(super) struct AnyRef<'a> {
     /// The document the role is written in, which a relative name is resolved
     /// from — another one than the page's in copied content.
     pub written_in: &'a str,
+    /// The markup the role is written in, which a suggested one is spelled in.
+    pub format: SourceFormat,
 }
 
 /// Renders an `:any:` cross-reference written inside `scope`.
@@ -64,6 +66,7 @@ pub(super) fn render_inline_any_reference(
         span,
         inventory,
         written_in,
+        format,
     } = reference;
     let literal = any_literal(title.unwrap_or(target));
     if !link {
@@ -89,7 +92,6 @@ pub(super) fn render_inline_any_reference(
             if let [hit] = &hits[..] {
                 write_hit(html, hit, title, target, resolver.index, doc_path);
             } else {
-                let format = SourceFormat::of_path(written_in).unwrap_or(SourceFormat::Rst);
                 report(
                     html,
                     BrokenLinkKind::AmbiguousAnyReference {
@@ -364,6 +366,7 @@ mod tests {
             span: None,
             inventory: &InventorySelector::Any,
             written_in: "index.rst",
+            format: SourceFormat::Rst,
         }
     }
 

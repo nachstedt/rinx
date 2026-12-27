@@ -2,8 +2,8 @@
 //! Markdown.
 //!
 //! The same content gives the same nodes in either format, but for where it is
-//! written and for how an error block quotes it. [`comparable_nodes`] takes
-//! those out, so that two texts with the same mistake are equal too.
+//! written, for how an error block quotes it and for the format a node names.
+//! [`comparable_nodes`] takes those out, so that two texts with the same mistake are equal too.
 
 use std::fmt::Write as _;
 
@@ -31,8 +31,8 @@ pub fn comparable_nodes<T: Serialize + ?Sized>(nodes: &T, format: SourceFormat) 
 }
 
 /// Takes out of `value` what differs between the formats: where something is
-/// written, how an error block quotes it, options included, and what the block
-/// says about it, and the ids of entities that have none in the source, which are
+/// written and in which format, how an error block quotes it, options included,
+/// and what the block says about it, and the ids of entities that have none in the source, which are
 /// made from the place in the document.
 ///
 /// `generated_id` is such an id of the entity that `value` stands in.
@@ -63,13 +63,14 @@ fn strip(value: &mut Value, generated_id: Option<&str>) {
                 matches!(name, "block" | "id") && (field.is_number() || field.is_null())
             };
             fields.retain(|name, field| !is_position(field) && !is_number(name, field));
-            for (node, texts) in [
+            for (node, different) in [
                 ("Unknown", &["source"][..]),
                 ("Malformed", &["source", "message", "body"]),
                 ("RefusedSource", &["source", "message"]),
+                ("AnyReference", &["format"]),
             ] {
-                if let Some(Value::Object(quoted)) = fields.get_mut(node) {
-                    quoted.retain(|name, _| !texts.contains(&name.as_str()));
+                if let Some(Value::Object(node)) = fields.get_mut(node) {
+                    node.retain(|name, _| !different.contains(&name.as_str()));
                 }
             }
             if let Some(Value::String(body)) = fields.get_mut("body") {
@@ -190,6 +191,22 @@ mod tests {
             {"Unknown": {"name": "x"}},
             {"Malformed": {"name": "y"}},
             {"RefusedSource": {"name": "z"}},
+        ]);
+        assert_eq!(rst(&nodes), expected);
+    }
+
+    #[test]
+    fn test_the_format_an_any_reference_names_does_not_count() {
+        // Given
+        let nodes = json!([
+            {"AnyReference": {"target": "a", "format": "markdown"}},
+            {"NumberReference": {"format": "x"}},
+        ]);
+
+        // When / Then
+        let expected = json!([
+            {"AnyReference": {"target": "a"}},
+            {"NumberReference": {"format": "x"}},
         ]);
         assert_eq!(rst(&nodes), expected);
     }

@@ -82,8 +82,8 @@ impl AnyHit<'_> {
     /// The role that names this hit and nothing else, written out with
     /// `target` — what an ambiguous reference's diagnostic suggests instead.
     /// Spelled domain-qualified, as Sphinx's own "more than one target"
-    /// warning spells it, and as the referencing document's `format` writes
-    /// a role.
+    /// warning spells it, and as the `format` the reference is written in
+    /// writes a role.
     pub(crate) fn disambiguating_role(&self, target: &str, format: SourceFormat) -> String {
         match self {
             Self::Label { .. } | Self::SpecialPage { .. } => format.role("std:ref", target),
