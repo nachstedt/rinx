@@ -278,6 +278,19 @@ fn test_time_grows_with_the_number_of_attributes_of_one_element() {
 }
 
 #[test]
+fn test_time_grows_with_the_classes_and_the_parts_of_a_paragraph() {
+    // Given — both make up half the text, so their product grows as its square
+    let part = "a {{ n }} ";
+
+    // When / Then
+    assert_linear("classes of a split paragraph", |count| {
+        let classes = numbered(".a# ", count / 2 / ".a# ".len());
+        let parts = part.repeat(count / 2 / part.len());
+        format!("{{{classes}}}\n{parts}\n")
+    });
+}
+
+#[test]
 fn test_time_grows_with_the_length_of_directives() {
     // Given — what is repeated, `a#` numbered, and what stands once before it
     let cases = [

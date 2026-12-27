@@ -1135,7 +1135,8 @@ MyST-Parser's ``myst_enable_extensions``:
          ``metadata``, the latter for the page itself.
        - What cannot be put in place is shown as written. Sphinx leaves it out.
        - A directive that a substitution puts into a sentence ends the paragraph, as it
-         does in a browser with Sphinx' page. In a heading or in emphasis it is refused.
+         does in a browser with Sphinx' page. Classes of ``attrs_block`` are set on each
+         part of it. In a heading or in emphasis such a directive is refused.
        - The description of an image shows the text of a substitution in it. Sphinx
          leaves it out.
    * - ``tasklist``

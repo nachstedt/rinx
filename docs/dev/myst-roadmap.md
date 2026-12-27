@@ -45,8 +45,8 @@ one 🔶. No marker means the step has not started.
 
 - **Done:** #1 to #24. All phases are complete.
 
-Known gaps are GitHub issues. Those only Markdown has are small: #764, #817,
-#819, #838, #852, #853, #863, #864, #867, #868, #871 and #881.
+Known gaps are GitHub issues. Those only Markdown has are small: #764, #819,
+#838, #852, #853, #863, #864, #867, #868, #871 and #881.
 
 ---
 

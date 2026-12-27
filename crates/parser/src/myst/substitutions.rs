@@ -28,6 +28,10 @@ use crate::nesting::MAX_NESTING;
 /// node of it takes in the `.ast`. A value may be empty.
 const COST: usize = 64;
 
+/// What each class set on a further part of a paragraph counts for besides its
+/// text, in bytes: about what a string takes in memory.
+const COST_OF_CLASS: usize = 32;
+
 /// What each expression that is evaluated counts for besides its text, and what
 /// one without a value does: it may have taken all the work that is allowed
 /// before it gave little or nothing.
@@ -240,6 +244,53 @@ fn starts_directive(text: &str) -> bool {
     whitespace.chars().count() <= 3 && (3..=10).contains(&length) && behind.starts_with('{')
 }
 
+/// What a text became that a paragraph or a cell holds.
+#[derive(Default)]
+pub(super) struct SplitParagraph {
+    /// The parts of the paragraph, and the blocks that substitutions between
+    /// them stand for.
+    pub(super) nodes: Vec<Node>,
+    /// Which of `nodes` are parts of the paragraph.
+    parts: Vec<usize>,
+}
+
+impl SplitParagraph {
+    /// A paragraph that nothing splits, of `content`.
+    fn whole(content: Vec<InlineNode>) -> Self {
+        let mut paragraph = Self::default();
+        paragraph.push_part(content);
+        paragraph
+    }
+
+    /// Adds a part of `content`.
+    fn push_part(&mut self, content: Vec<InlineNode>) {
+        self.parts.push(self.nodes.len());
+        self.nodes.push(Node::paragraph(content));
+    }
+
+    /// Whether anything but the blocks of substitutions is left of the paragraph.
+    pub(super) const fn has_parts(&self) -> bool {
+        !self.parts.is_empty()
+    }
+
+    /// Gives each part the classes `given`, or returns `false` when `spend`
+    /// refuses what those of a part add to the document. That part and the ones
+    /// below it then have none; the first costs nothing, as it has them alone
+    /// where nothing splits the paragraph.
+    fn set_classes(&mut self, given: &[String], spend: impl Fn(usize) -> bool) -> bool {
+        let cost = given.iter().map(|class| class.len() + COST_OF_CLASS).sum();
+        for (index, &part) in self.parts.iter().enumerate() {
+            if index > 0 && !spend(cost) {
+                return false;
+            }
+            if let Node::Paragraph { classes, .. } = &mut self.nodes[part] {
+                classes.extend_from_slice(given);
+            }
+        }
+        true
+    }
+}
+
 impl Lowering<'_, '_> {
     /// The blocks that `content` stands for, the expression alone on the line
     /// of `block`.
@@ -299,7 +350,7 @@ impl Lowering<'_, '_> {
     ///
     /// The paragraph of MyST-Parser holds the directive, which HTML does not
     /// allow: a browser ends the paragraph there as well.
-    pub(super) fn paragraphs(&mut self, text: &Text, ctx: &ParseCtx<'_>) -> Vec<Node> {
+    pub(super) fn paragraphs(&mut self, text: &Text, ctx: &ParseCtx<'_>) -> SplitParagraph {
         let markup = self.markup(text, ctx);
         let substitutions = &self.state.substitutions;
         let is_directive = |inline: &Inline| match &inline.kind {
@@ -307,7 +358,7 @@ impl Lowering<'_, '_> {
             _ => false,
         };
         if !markup.nodes.iter().any(is_directive) {
-            return vec![Node::paragraph(self.typeset(text, markup, ctx))];
+            return SplitParagraph::whole(self.typeset(text, markup, ctx));
         }
         let Inlines {
             nodes: inlines,
@@ -316,37 +367,62 @@ impl Lowering<'_, '_> {
         } = markup;
         let whole = InlineText::new(text, None, self.state, ctx);
         whole.report(too_deep, refused_destinations, &self.reported_destinations);
-        let mut nodes = Vec::new();
+        let mut paragraph = SplitParagraph::default();
         let mut line = Vec::new();
         for inline in inlines {
             match &inline.kind {
                 InlineKind::Substitution(expression) if is_directive(&inline) => {
-                    nodes.extend(self.part_of_paragraph(&whole, &mut line));
-                    let blocks = self.substituted(expression, inline.span, ctx);
-                    nodes.extend(blocks.unwrap_or_else(|refused| {
-                        self.report_refused(refused, inline.span, ctx);
-                        let source = InlineNode::Text(whole.source(inline.span));
-                        vec![Node::paragraph(vec![source])]
-                    }));
+                    self.end_part(&whole, &mut line, &mut paragraph);
+                    match self.substituted(expression, inline.span, ctx) {
+                        Ok(blocks) => paragraph.nodes.extend(blocks),
+                        Err(refused) => {
+                            self.report_refused(refused, inline.span, ctx);
+                            let source = whole.source(inline.span);
+                            paragraph.push_part(vec![InlineNode::Text(source)]);
+                        }
+                    }
                 }
                 _ => line.push(inline),
             }
         }
-        nodes.extend(self.part_of_paragraph(&whole, &mut line));
-        nodes
+        self.end_part(&whole, &mut line, &mut paragraph);
+        paragraph
     }
 
-    /// The paragraph of `inlines`, which are taken out of `whole`, unless there
-    /// is nothing but space.
-    fn part_of_paragraph(
+    /// Gives each part of `paragraph` the `classes` written at `written`, as far
+    /// as the document has room for them. They count as what substitutions put
+    /// there, since these split the paragraph.
+    pub(super) fn set_classes(
+        &mut self,
+        paragraph: &mut SplitParagraph,
+        classes: &[String],
+        written: Option<Span>,
+    ) {
+        let budget = &self.state.substitutions.budget;
+        if !paragraph.set_classes(classes, |cost| budget.borrow_mut().spend(cost)) {
+            self.diagnostics.push(Diagnostic::at(
+                DiagnosticCode::SubstitutionTotalExceeded,
+                "substitutions add up to too much content; the classes are left off the \
+                 remaining parts of the paragraph they split",
+                written,
+            ));
+        }
+    }
+
+    /// Adds the part of `inlines` to `paragraph`, which are taken out of `whole`,
+    /// unless there is nothing but space.
+    fn end_part(
         &mut self,
         whole: &InlineText<'_>,
         inlines: &mut Vec<Inline>,
-    ) -> Option<Node> {
+        paragraph: &mut SplitParagraph,
+    ) {
         let content = shown_nodes(whole.nodes(&std::mem::take(inlines)), whole.ctx);
         self.diagnostics.extend(self.state.take_reports());
         let content = without_space_around(content);
-        (!content.is_empty()).then(|| Node::paragraph(content))
+        if !content.is_empty() {
+            paragraph.push_part(content);
+        }
     }
 
     /// Reports `refused`, which is written at `written`, if it is a mistake.
@@ -440,6 +516,52 @@ mod tests {
         found
             .map(|evaluated| evaluated.text.clone())
             .map_err(|refused| told(&refused).0.to_string())
+    }
+
+    #[test]
+    fn test_set_classes_reaches_the_parts_of_a_paragraph_only() {
+        // Given
+        let mut split = SplitParagraph::whole(vec![text("a")]);
+        split.nodes.push(Node::paragraph(vec![text("b")]));
+        split.push_part(vec![text("c")]);
+        let mut blocks_alone = SplitParagraph::default();
+        blocks_alone.nodes.push(Node::Comment);
+
+        // When
+        let is_set = split.set_classes(&["x".to_string()], |_| true);
+
+        // Then
+        let classes = split.nodes.iter().map(|node| match node {
+            Node::Paragraph { classes, .. } => classes.join(" "),
+            node => panic!("a paragraph: {node:?}"),
+        });
+        assert_eq!(classes.collect::<Vec<_>>(), ["x", "", "x"]);
+        assert!(is_set && split.has_parts() && !blocks_alone.has_parts());
+    }
+
+    #[test]
+    fn test_set_classes_stops_where_the_budget_is_spent() {
+        // Given
+        let mut split = SplitParagraph::default();
+        for part in ["a", "b", "c", "d"] {
+            split.push_part(vec![text(part)]);
+        }
+        let left = Cell::new(2 * (COST_OF_CLASS + 1) - 1);
+        let spend = |cost: usize| {
+            let rest = left.get().checked_sub(cost);
+            left.set(rest.unwrap_or(left.get()));
+            rest.is_some()
+        };
+
+        // When
+        let is_set = split.set_classes(&["x".to_string()], spend);
+
+        // Then — the first part is free, and there is room for one more
+        let has_class =
+            |node: &Node| matches!(node, Node::Paragraph { classes, .. } if !classes.is_empty());
+        let set: Vec<_> = split.nodes.iter().map(has_class).collect();
+        assert_eq!(set, [true, true, false, false]);
+        assert!(!is_set);
     }
 
     #[test]

@@ -261,6 +261,54 @@ fn test_a_directive_stands_in_a_paragraph_or_cell_only() {
     }
 }
 
+/// `source` with the attributes of blocks, `{{ n }}` being a note above a
+/// paragraph and `{{ c }}` code: the classes of the nodes that have some, `#`
+/// and the name of each target and `-` for any other node, and what is reported.
+fn attributed(source: &str) -> (String, Vec<(&'static str, u32, u32)>) {
+    let settings = "enable_extensions = [\"substitution\", \"attrs_block\"]
+                    [myst.substitutions]
+                    n = \"```{note}\\nx\\n```\\n\\ny\"
+                    c = \"```{code-block} c\\nx\\n```\"\n";
+    let parsed = parse_with(settings, source);
+    let nodes = unplaced(&parsed.document).nodes;
+    let shown = nodes.iter().map(|node| match node {
+        Node::Target { name, .. } => format!("#{}", name.value().as_str()),
+        Node::Paragraph { classes, .. } if !classes.is_empty() => classes.join("."),
+        Node::Directive {
+            directive: Directive::CodeBlock(code),
+            ..
+        } if !code.classes.is_empty() => code.classes.join("."),
+        _ => "-".to_string(),
+    });
+    let shown: Vec<_> = shown.collect();
+    (shown.join(" "), places(&parsed.document.diagnostics))
+}
+
+#[test]
+fn test_each_part_of_a_paragraph_has_its_classes_and_no_block_between_them() {
+    for (source, expected) in [
+        ("{.a .b}\nc {{ n }}\n", "a.b - -"),
+        ("{.a}\nc {{ n }} d {{ c }} e\n", "a - - a - a"),
+        ("{.a}\n{{ c }} d\n", "- a"),
+        ("{#i .a}\n{{ n }} d\n", "#i - - a"),
+        ("- c\n\n{.a}\nc {{ c }} d\n", "- a - a"),
+    ] {
+        // Given / When / Then
+        let expected = (expected.to_string(), vec![]);
+        assert_eq!(attributed(source), expected, "{source}");
+    }
+}
+
+#[test]
+fn test_a_paragraph_of_directives_alone_keeps_its_name_but_no_class() {
+    // Given
+    let source = "{#i .a}\n{{ c }} {{ n }}\n";
+
+    // When / Then — MyST-Parser sets the class on a paragraph around both
+    let unused = vec![("attribute.unused", 1, 5)];
+    assert_eq!(attributed(source), ("#i - - -".to_string(), unused));
+}
+
 #[test]
 fn test_a_refused_substitution_beside_a_directive_stands_as_written() {
     // Given — a value that uses itself once the note is read
@@ -416,6 +464,23 @@ fn test_substitutions_that_multiply_are_stopped() {
 
     // Then
     assert_eq!(found, [("substitution.total-exceeded", 1, 1)]);
+}
+
+#[test]
+fn test_classes_that_multiply_by_the_parts_of_a_paragraph_are_stopped() {
+    // Given — half the budget for each part behind the first
+    let class = "a".repeat(8 * 1024 * 1024 - 1024);
+    let source =
+        format!("{{.{class}}}\nb {{{{ c }}}} d {{{{ c }}}} e {{{{ c }}}} f {{{{ c }}}} g\n");
+
+    // When
+    let (shown, reported) = attributed(&source);
+
+    // Then
+    let has_class: Vec<_> = shown.split(' ').map(|it| it.starts_with('a')).collect();
+    let expected = [true, false, true, false, true, false, false, false, false];
+    assert_eq!(has_class, expected);
+    assert_eq!(reported, [("substitution.total-exceeded", 1, 2)]);
 }
 
 /// Files by their paths.

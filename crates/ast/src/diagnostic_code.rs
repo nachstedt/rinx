@@ -966,7 +966,9 @@ diagnostic_codes! {
     /// up to more than 16 MiB, counted as it is stored in the `.ast` file and
     /// including references inside definitions. Definitions that each use the
     /// next one several times over multiply with every level. A reference that
-    /// does not fit is shown as written.
+    /// does not fit is shown as written. In Markdown the classes above a
+    /// paragraph count as well for each further part that directives split it
+    /// into; the parts they do not fit on have none.
     SubstitutionTotalExceeded => "substitution.total-exceeded",
     /// A number in a `unicode` substitution that is the code of no
     /// character text can hold, such as `U+110000` or `0`; shown as written.
