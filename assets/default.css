@@ -754,16 +754,19 @@ tbody.modindex-group:has(.modindex-toggle:not(:checked)) tr.modindex-submodule {
   margin-left: -1.35em;
 }
 
-/* The definition list of a Markdown page. */
-.document dl.myst {
+/* Definition lists, of reStructuredText and Markdown alike. Glossaries, option
+   lists and Python and C objects are lists too, styled by their own rules.
+   `:where` keeps a list's own class from raising these above them. */
+.document dl:where(:not(.glossary, .option-list, .py, .c, .std)) {
   margin-bottom: 1.5rem;
 }
 
-.document dl.myst > dt {
+.document dl:where(:not(.glossary, .option-list, .py, .c, .std)) > dt {
   font-weight: 600;
 }
 
-.document dl.myst > dd {
+/* A `.. option::` has no rules of its own, and is indented as these are. */
+.document dl:where(:not(.glossary, .option-list, .py, .c)) > dd {
   margin-left: 2rem;
 }
 
