@@ -305,6 +305,8 @@ incompatible ways.
 - A formula whose LaTeX nests thousands of levels deep, or defines a macro that
   does, no longer crashes the build or the language server. Past 32 levels it is
   reported as `math.invalid-latex` and shown as written.
+- `\LaTeX` and `\TeX` in a formula draw the logos, as in MathJax, instead of being
+  reported as `math.invalid-latex`.
 - Substitutions that each use the next one several times no longer fill the
   memory: past 16 MiB of inserted content a document's references are reported
   as `substitution.total-exceeded` and shown as written.

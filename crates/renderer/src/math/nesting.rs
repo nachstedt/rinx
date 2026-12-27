@@ -470,6 +470,7 @@ mod tests {
             r"\def\a{(x\a}\a",
             r"\def\a{\mathchoice\hat\hat\hat\hat\a}\a",
             r"\def\right{}\def\a{\Bra{\uparrow}[\a}\a",
+            r"\def\kern{\hat{\LaTeX}}\LaTeX",
         ] {
             // Given
             let latex = latex.to_string();
@@ -486,6 +487,7 @@ mod tests {
         let formulas = [
             ("a + b", 0),
             (r"\frac{x^{2}}{y}", 4),
+            (r"\TeX", 3),
             (r"\frac x y \frac{x}{y}", 2),
             (r"\hat\alpha\hat\beta\hat\gamma", 1),
             (r"x_\alpha^2x_\beta^2x_\gamma^2", 2),

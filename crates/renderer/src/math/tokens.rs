@@ -1,5 +1,5 @@
-//! The tokens of LaTeX as `math-core` reads them, with the macros that a formula
-//! defines written out.
+//! The tokens of LaTeX as `math-core` reads them, with the macros of rinx and those
+//! that a formula defines written out.
 //!
 //! It exists only for [`super::nesting`], which has to know how deeply a formula
 //! nests before `math-core` sees it: a macro can nest what is not nested as it is
@@ -8,6 +8,7 @@
 
 use std::collections::{BTreeMap, VecDeque};
 
+use super::macros::MACROS;
 use super::meaning::Meaning;
 
 /// A piece of LaTeX. Whitespace separates tokens and is none itself.
@@ -52,11 +53,32 @@ const MAX_EXPANSIONS: usize = 1000;
 /// double them each time, and would take all memory.
 const MAX_EXPANDED_TOKENS: usize = 100_000;
 
-/// What a macro of the formula stands for.
+/// What a macro stands for.
 #[derive(Debug, Clone)]
 struct Macro<'a> {
     parameters: usize,
     body: Vec<Token<'a>>,
+}
+
+impl<'a> Macro<'a> {
+    /// The macro that stands for `latex`.
+    fn of(latex: &'a str) -> Self {
+        let mut rest = latex;
+        let body: Vec<_> = std::iter::from_fn(|| {
+            let (token, behind) = first_token(rest)?;
+            rest = behind;
+            Some(token)
+        })
+        .collect();
+        let parameters = body.iter().map(|token| match token {
+            Token::Parameter(number) => number + 1,
+            _ => 0,
+        });
+        Self {
+            parameters: parameters.max().unwrap_or(0),
+            body,
+        }
+    }
 }
 
 /// The tokens of a formula, one after the other, with its macros written out.
@@ -76,7 +98,8 @@ impl<'a> Tokens<'a> {
         Self {
             rest: latex,
             written: VecDeque::new(),
-            macros: BTreeMap::new(),
+            // A formula may define the commands in these to be others.
+            macros: MACROS.map(|(name, latex)| (name, Macro::of(latex))).into(),
             expansions: 0,
             written_by_macros: 0,
             has_choice: false,
@@ -308,24 +331,13 @@ const PREDEFINED: [(&str, &str); 13] = [
 /// defines the commands in it to be.
 fn predefined(name: &str) -> Option<Macro<'static>> {
     let (_, latex) = PREDEFINED.iter().find(|(known, _)| *known == name)?;
-    let next = |rest: &mut &'static str| {
-        let (token, behind) = first_token(rest)?;
-        *rest = behind;
-        Some(match token {
-            Token::Command(name) => Token::BuiltIn(name),
-            token => token,
-        })
-    };
-    let mut rest = *latex;
-    let body: Vec<_> = std::iter::from_fn(|| next(&mut rest)).collect();
-    let parameters = body.iter().map(|token| match token {
-        Token::Parameter(number) => number + 1,
-        _ => 0,
-    });
-    Some(Macro {
-        parameters: parameters.max().unwrap_or(0),
-        body,
-    })
+    let mut found = Macro::of(latex);
+    for token in &mut found.body {
+        if let Token::Command(name) = *token {
+            *token = Token::BuiltIn(name);
+        }
+    }
+    Some(found)
 }
 
 /// The commands that define a macro.
@@ -471,6 +483,29 @@ mod tests {
         assert!(!tokens.have_choice());
         assert_eq!(tokens.next(), Some(Token::BuiltIn("displaystyle")));
         assert!(tokens.have_choice());
+    }
+
+    #[test]
+    fn test_the_macros_of_rinx_are_written_out() {
+        // Given
+        let logo = r"{ \text { T } \kern - . 1 6 6 7 e m \raisebox { - . 5 e x } { E } \kern - . 1 2 5 e m \text { X } }";
+
+        // When / Then
+        assert_eq!(written_out(r"\TeX"), logo);
+        assert!(written_out(r"\LaTeX").ends_with(&format!("{logo} }}")));
+        assert_eq!(written_out(r"\providecommand\TeX{x}\TeX"), logo);
+        assert_eq!(written_out(r"\renewcommand\TeX{x}\TeX"), "x");
+    }
+
+    #[test]
+    fn test_macro_of_counts_its_parameters() {
+        // When
+        let found = Macro::of(r"\hat #2");
+
+        // Then
+        assert_eq!(found.parameters, 2);
+        assert_eq!(found.body, [Token::Command("hat"), Token::Parameter(1)]);
+        assert_eq!(Macro::of("x").parameters, 0);
     }
 
     #[test]

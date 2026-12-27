@@ -11,6 +11,7 @@
 //! rinx diagnostic instead of a silent failure in someone's browser.
 //! See `docs/decisions/004-math-rendering.md`.
 
+mod macros;
 mod meaning;
 mod nesting;
 mod tokens;
@@ -58,7 +59,7 @@ pub(crate) struct MathFailure {
 /// Converts LaTeX to `MathML`.
 ///
 /// Holds a configured converter rather than exposing a free function because
-/// building one parses the (currently empty) macro table, which is per-render
+/// building one parses the table of [`macros::MACROS`], which is per-render
 /// work, not per-equation work.
 pub(crate) struct MathRenderer {
     converter: LatexToMathML,
@@ -75,10 +76,10 @@ fn converter(tags: TaggingStrategy) -> LatexToMathML {
         tags,
         ..MathCoreConfig::default()
     };
-    // The only fallible part of building a converter is parsing custom
-    // macros, and none are passed.
-    LatexToMathML::new(config, Vec::new())
-        .expect("a converter with no custom macros cannot fail to build")
+    let macros = macros::MACROS.map(|(name, latex)| (name.to_string(), latex.to_string()));
+    // The only fallible part of building a converter is parsing the macros,
+    // which are always the same.
+    LatexToMathML::new(config, macros.to_vec()).expect("the macros of rinx are valid")
 }
 
 impl MathRenderer {
@@ -348,6 +349,42 @@ mod tests {
         let without = without.expect("align is supported");
         assert!(!without.contains("(1)"), "{without}");
         assert!(renderer.to_html_without_numbers(r"\nonesuch").is_err());
+    }
+
+    #[test]
+    fn test_to_html_draws_the_logos_of_tex_and_latex() {
+        // Given
+        let renderer = MathRenderer::new();
+
+        for (latex, letters) in [(r"\TeX", "TEX"), (r"x_\LaTeX", "LATEX")] {
+            // When
+            let drawn = [
+                renderer.to_html(latex, MathDisplay::Inline),
+                renderer.to_html_without_numbers(latex),
+            ];
+
+            // Then
+            for html in drawn {
+                let html = html.expect("the logos are known");
+                let texts = html.split("<mtext").skip(1);
+                let texts = texts.filter_map(|text| text.split(['>', '<']).nth(1));
+                assert_eq!(texts.collect::<String>(), letters, "{html}");
+            }
+        }
+    }
+
+    #[test]
+    fn test_a_formula_may_define_a_logo_itself() {
+        // Given
+        let renderer = MathRenderer::new();
+
+        // When
+        let html = renderer.to_html(r"\renewcommand{\TeX}{y}\TeX", MathDisplay::Inline);
+
+        // Then
+        let html = html.expect("a macro may be redefined");
+        assert!(html.contains("<mi>y</mi>"), "{html}");
+        assert!(!html.contains("<mtext>"), "{html}");
     }
 
     #[test]
