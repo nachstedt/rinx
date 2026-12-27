@@ -50,4 +50,5 @@ mod search;
 mod smart_typography;
 mod sorted_glossary;
 mod title_markup;
+mod title_without_text;
 mod unlinked_roles;

@@ -18,7 +18,7 @@ use lsp_types::{Location, Range, SymbolKind, Uri};
 use rinx_ast::{
     BlockId, BlockKind, CObjectType, Child, Directive, Document, DocumentAnchors, DomainObjectBody,
     Node, ObjectType, OpenSections, Position, PyObjectType, SourceMap, Span, StdObjectType,
-    for_each_child, inline_plain_text,
+    for_each_child, title_text,
 };
 use rinx_scope::{DefinitionNames, DocumentScopes};
 use serde::{Deserialize, Serialize};
@@ -179,12 +179,11 @@ impl Outline<'_> {
         let mut open: OpenSections<OutlineSymbol> = OpenSections::default();
         let mut roots: Vec<OutlineSymbol> = Vec::new();
         for node in nodes {
+            let section = self.anchors.section(node);
             let written = self
                 .placed(self.block_lines(node.block()))
                 .map(|span| self.range_of(span));
-            if matches!(node, Node::Heading { .. })
-                && (written.is_none() || self.anchors.section(node).is_none())
-            {
+            if matches!(node, Node::Heading { .. }) && (written.is_none() || section.is_none()) {
                 continue;
             }
             if let Some(kept) = node.sections_kept_open() {
@@ -193,11 +192,13 @@ impl Outline<'_> {
                     attach(section, end, parent, &mut roots);
                 });
             }
-            if let (Node::Heading { level, text, .. }, Some(title)) = (node, written) {
+            if let (Node::Heading { level, text, .. }, Some(title), Some(id)) =
+                (node, written, section)
+            {
                 open.open(
                     *level,
                     OutlineSymbol {
-                        name: non_empty(inline_plain_text(text), "(untitled)"),
+                        name: title_text(text, id.as_str()),
                         detail: None,
                         kind: SymbolKind::STRING,
                         range: title,
@@ -381,7 +382,7 @@ fn attach(
 
 /// `name`, or `fallback` when it is empty: a client refuses a symbol with no
 /// name.
-pub(crate) fn non_empty(name: String, fallback: &str) -> String {
+fn non_empty(name: String, fallback: &str) -> String {
     if name.trim().is_empty() {
         fallback.to_string()
     } else {
@@ -562,7 +563,7 @@ mod tests {
     }
 
     #[test]
-    fn test_document_outline_names_a_section_without_raw_html_on_one_line() {
+    fn test_document_outline_names_a_section_by_its_text_on_one_line_or_its_id() {
         // Given
         let mut source_map = SourceMap::default();
         let mut titled = |text: Vec<InlineNode>, line| Node::Heading {
@@ -593,7 +594,7 @@ mod tests {
 
         // Then
         let names: Vec<&str> = outline.iter().map(|symbol| symbol.name.as_str()).collect();
-        assert_eq!(names, ["one two", "(untitled)"]);
+        assert_eq!(names, ["one two", "section-1"]);
     }
 
     #[test]

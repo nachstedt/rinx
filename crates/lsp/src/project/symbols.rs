@@ -14,14 +14,12 @@ use std::path::{Path, PathBuf};
 
 use lsp_types::SymbolKind;
 use rinx_analyzer::DocumentAnalysis;
-use rinx_ast::{
-    Document, DocumentAnchors, Node, Position, SectionId, TargetName, inline_plain_text,
-};
+use rinx_ast::{Document, DocumentAnchors, Node, Position, SectionId, TargetName, title_text};
 use rinx_index::{DefinitionKey, DefinitionSite};
 
 use super::index::site_path;
 use crate::diagnostics::{RST_EPILOG, RST_PROLOG};
-use crate::document_symbol::{non_empty, symbol_kind};
+use crate::document_symbol::symbol_kind;
 
 /// One definition of a document, as a workspace search lists it.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -138,16 +136,18 @@ fn section_titles(document: &Document) -> BTreeMap<SectionId, String> {
         .section_headings(&document.nodes)
         .into_iter()
         .filter_map(|(heading, id)| match heading {
-            Node::Heading { text, .. } => Some((id.clone(), inline_plain_text(text))),
+            Node::Heading { text, .. } => Some((id.clone(), title_text(text, id.as_str()))),
             _ => None,
         })
         .collect()
 }
 
-/// The title of the section `id`, or its id when it has none to show.
+/// The title of the section `id`, or its id when `titles` do not hold it.
 fn section_title(titles: &BTreeMap<SectionId, String>, id: &SectionId) -> String {
-    let title = titles.get(id).cloned().unwrap_or_default();
-    non_empty(title, id.as_str())
+    titles
+        .get(id)
+        .cloned()
+        .unwrap_or_else(|| id.as_str().to_string())
 }
 
 #[cfg(test)]
@@ -294,7 +294,7 @@ Guide
         // Given
         let document = rinx_parser::parse(
             "guide.rst",
-            "Guide\n=====\n\nUsage\n-----\n",
+            "Guide\n=====\n\nUsage\n-----\n\n|logo|\n------\n\n.. |logo| image:: a.png\n   :alt:\n",
             &rinx_parser::ParseCtx::default(),
         )
         .document;
@@ -309,18 +309,20 @@ Guide
                 .map(String::as_str),
             Some("Usage")
         );
-        assert_eq!(titles.len(), 2);
+        let logo = titles.get(&SectionId::from_title("logo"));
+        assert_eq!(logo.map(String::as_str), Some("logo"));
+        assert_eq!(titles.len(), 3);
     }
 
     #[test]
     fn test_section_title_falls_back_to_the_id() {
         // Given
-        let titles = BTreeMap::from([(SectionId::from_title("Usage"), "  ".to_string())]);
+        let titles = BTreeMap::from([(SectionId::from_title("Usage"), "Usage".to_string())]);
 
         // When / Then
         assert_eq!(
             section_title(&titles, &SectionId::from_title("Usage")),
-            "usage"
+            "Usage"
         );
         assert_eq!(
             section_title(&titles, &SectionId::from_title("Other")),

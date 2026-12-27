@@ -207,6 +207,10 @@ incompatible ways.
 
 ### Fixed
 
+- A page or section whose title shows no text, such as only an image without
+  `:alt:`, no longer gives empty links in the sidebar, toctrees, the contents and
+  references. A page goes by its document name (`guide/logo`), a section by its
+  `id`, and a `:ref:` shows the label.
 - The pages of a `.. toctree::` are listed and numbered where it stands among the
   sections of its page, as in Sphinx: those in section 1.1 count from 1.1.1, not
   after the last section. Several top-level titles of a page stand side by side, a

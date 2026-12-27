@@ -2,7 +2,7 @@
 
 use std::collections::BTreeMap;
 
-use rinx_ast::{Directive, DocumentAnchors, Node, inline_plain_text, walk_nodes};
+use rinx_ast::{Directive, DocumentAnchors, Node, title_text, walk_nodes};
 use rinx_index::LinkedHeading;
 
 /// Each heading of `nodes`, a document's, that has a slug, by that slug. Its
@@ -29,9 +29,10 @@ pub(super) fn headings_by_slug(
             },
             _ => return,
         };
+        let id = id.map_or(slug.as_str(), |id| id.as_str());
         let heading = LinkedHeading {
-            id: id.map_or(slug.as_str(), |id| id.as_str()).to_string(),
-            title: inline_plain_text(text),
+            id: id.to_string(),
+            title: title_text(text, id),
         };
         found.insert(slug.as_str().to_string(), heading);
     });

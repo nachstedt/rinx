@@ -11,7 +11,7 @@ use std::collections::{BTreeMap, BTreeSet};
 
 use rinx_ast::{
     DocumentAnchors, ExplicitTargetKind, LinkDestination, Node, SectionId, TargetName,
-    WrittenDestinations, explicit_targets, inline_plain_text,
+    WrittenDestinations, explicit_targets, visible_title,
 };
 use rinx_index::{AliasedTarget, NumrefSubject, NumrefTarget, ProjectIndex};
 
@@ -109,7 +109,7 @@ fn record_alias(
     index.target_aliases.insert(alias.clone(), aliased);
 }
 
-/// The title of each section of `nodes`, a document's, by its id.
+/// The title of each section of `nodes`, a document's, that shows one, by its id.
 fn section_titles<'a>(
     nodes: &'a [Node],
     anchors: &'a DocumentAnchors,
@@ -117,7 +117,7 @@ fn section_titles<'a>(
     let headings = anchors.section_headings(nodes).into_iter();
     headings
         .filter_map(|(heading, id)| match heading {
-            Node::Heading { text, .. } => Some((id, inline_plain_text(text))),
+            Node::Heading { text, .. } => visible_title(text).map(|title| (id, title)),
             _ => None,
         })
         .collect()
@@ -215,6 +215,21 @@ mod tests {
         // When / Then
         assert!(!index.targets.contains_key(&name("docs")));
         assert!(index.ambiguous_definitions.targets[&name("docs")].contains("page.rst"));
+    }
+
+    #[test]
+    fn test_section_titles_leave_out_a_section_whose_title_shows_no_text() {
+        // Given
+        let source = ".. |logo| image:: a.png\n   :alt:\n\n|logo|\n======\n";
+        let ctx = rinx_parser::ParseCtx::default();
+        let nodes = rinx_parser::parse("page.rst", source, &ctx).document.nodes;
+        let anchors = DocumentAnchors::of(&nodes);
+
+        // When
+        let titles = section_titles(&nodes, &anchors);
+
+        // Then
+        assert!(titles.is_empty(), "{titles:?}");
     }
 
     #[test]
