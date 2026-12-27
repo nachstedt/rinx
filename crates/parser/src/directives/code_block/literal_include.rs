@@ -14,6 +14,7 @@
 
 use crate::directives::invocation::{DirectiveInvocation, ParseState, single};
 use crate::directives::spec::{Arguments, DirectiveSpec};
+use std::borrow::Cow;
 use std::num::NonZeroU32;
 
 use rinx_ast::{
@@ -320,8 +321,8 @@ fn read_content(
         };
         // Sphinx diffs *from* the `:diff:` file *to* the argument, so the
         // argument reads as "what the file looks like now".
-        let old = with_tab_width(other.text, options.tab_width);
-        let new = with_tab_width(file.text, options.tab_width);
+        let old = with_tab_width(&other.text, options.tab_width);
+        let new = with_tab_width(&file.text, options.tab_width);
         return Some(ReadContent {
             text: without_final_newline(unified_diff(&other.id, &old, &file.id, &new)),
             first_line: None,
@@ -331,10 +332,10 @@ fn read_content(
     // Expanded before anything is selected, so a `:start-after:` is compared
     // with the expanded text: Sphinx expands while reading the file, where
     // docutils' `.. include::` expands what it selected.
-    let text = with_tab_width(file.text, options.tab_width);
+    let text = with_tab_width(&file.text, options.tab_width);
     if options.selection.is_empty() {
         return Some(ReadContent {
-            text: without_final_newline(text),
+            text: without_final_newline(text.into_owned()),
             first_line: NonZeroU32::new(1),
         });
     }
@@ -357,12 +358,10 @@ fn without_final_newline(mut text: String) -> String {
 
 /// A file's text with its tabs expanded to a `:tab-width:`, or as it is when
 /// none was written.
-fn with_tab_width(text: String, tab_width: Option<i32>) -> String {
+fn with_tab_width(text: &str, tab_width: Option<i32>) -> Cow<'_, str> {
     match tab_width {
-        Some(width) => expand_tabs(&text, TabWidth::from_option(width))
-            .text
-            .into_owned(),
-        None => text,
+        Some(width) => expand_tabs(text, TabWidth::from_option(width)).text,
+        None => Cow::Borrowed(text),
     }
 }
 
@@ -908,15 +907,15 @@ mod tests {
     #[test]
     fn test_with_tab_width_expands_only_when_a_width_was_written() {
         // Given / When / Then
-        assert_eq!(with_tab_width("a\tb".to_string(), Some(4)), "a   b");
-        assert_eq!(with_tab_width("a\tb".to_string(), None), "a\tb");
+        assert_eq!(with_tab_width("a\tb", Some(4)), "a   b");
+        assert_eq!(with_tab_width("a\tb", None), "a\tb");
     }
 
     #[test]
     fn test_with_tab_width_of_zero_or_less_drops_the_tabs() {
         // Given / When / Then — as Sphinx, for a negative width too
-        assert_eq!(with_tab_width("a\tb".to_string(), Some(0)), "ab");
-        assert_eq!(with_tab_width("a\tb".to_string(), Some(-1)), "ab");
+        assert_eq!(with_tab_width("a\tb", Some(0)), "ab");
+        assert_eq!(with_tab_width("a\tb", Some(-1)), "ab");
     }
 
     #[test]

@@ -16,6 +16,7 @@
 //! filesystem-backed loader.
 
 use std::collections::BTreeMap;
+use std::rc::Rc;
 
 use rinx_ast::{
     BlockId, BlockKind, Domain, EntityId, FileId, NameId, Position, SourceFormat, Span,
@@ -35,6 +36,7 @@ use crate::markdown_inclusion::MarkdownInclusion;
 use crate::myst::{MarkdownState, OpenSubstitution};
 use crate::nesting::MAX_NESTING;
 use crate::parser_config::{MystConfig, ParserConfig};
+use crate::read_files::ReadFiles;
 use crate::syntax_recorder::SyntaxRecorder;
 use crate::tab_expansion::TabColumns;
 use crate::templating::TemplateMap;
@@ -199,6 +201,9 @@ pub struct ParseCtx<'a> {
     /// How to read a file named by a directive — only ever through
     /// [`ParseCtx::load_file`], which reads its line endings as the document's.
     files: &'a dyn ParseFileLoader,
+    /// The files read so far, set by [`crate::parse`]; without it, each is
+    /// read whenever it is asked for.
+    read_files: Option<&'a ReadFiles>,
     /// The project's entity meta-model, which is what tells this parse that
     /// `.. req::` is a directive at all.
     ///
@@ -402,6 +407,7 @@ impl<'a> ParseCtx<'a> {
         Self {
             default_domain,
             files,
+            read_files: None,
             schema: EntitySchema::empty_ref(),
             doc_path: "",
             format: SourceFormat::Rst,
@@ -576,6 +582,16 @@ impl<'a> ParseCtx<'a> {
     pub(crate) fn with_document_roles<'b>(&'b self, roles: &'b DocumentRoles) -> ParseCtx<'b> {
         ParseCtx {
             document_roles: Some(roles),
+            ..*self
+        }
+    }
+
+    /// The same context, reading a file only if it is not among `files` yet.
+    /// Borrows as [`Self::with_document_roles`] does.
+    #[must_use]
+    pub(crate) fn with_read_files<'b>(&'b self, files: &'b ReadFiles) -> ParseCtx<'b> {
+        ParseCtx {
+            read_files: Some(files),
             ..*self
         }
     }
@@ -1197,6 +1213,7 @@ impl<'a> ParseCtx<'a> {
         ParseCtx {
             default_domain: self.default_domain,
             files: self.files,
+            read_files: self.read_files,
             schema: self.schema,
             doc_path: self.doc_path,
             // The text of a file is read as that of the page naming it, unless
@@ -1258,7 +1275,20 @@ impl<'a> ParseCtx<'a> {
     /// # Errors
     ///
     /// The loader's explanation when the file cannot be read.
-    pub fn load_file(&self, path: &str, relative_to: Option<&str>) -> Result<LoadedFile, String> {
+    pub fn load_file(
+        &self,
+        path: &str,
+        relative_to: Option<&str>,
+    ) -> Result<Rc<LoadedFile>, String> {
+        let read = || self.read_file(path, relative_to);
+        match self.read_files {
+            Some(files) => files.get_or_read(path, relative_to, read),
+            None => read().map(Rc::new),
+        }
+    }
+
+    /// Reads what [`Self::load_file`] gives.
+    fn read_file(&self, path: &str, relative_to: Option<&str>) -> Result<LoadedFile, String> {
         let LoadedFile { id, text } = self.files.load(path, relative_to)?;
         let text = match crate::source_text(&text) {
             std::borrow::Cow::Borrowed(read) if read.len() == text.len() => text,

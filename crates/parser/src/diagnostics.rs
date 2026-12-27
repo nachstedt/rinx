@@ -1,7 +1,7 @@
 //! What a parse records on the side: the problems it found, the `.. noqa:`
 //! comments excusing some of them, and the files it spliced text in from.
 
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 
 use rinx_ast::{Diagnostic, FileId, IncludeSite, Suppression};
 
@@ -30,6 +30,8 @@ pub(crate) struct Diagnostics {
     entries: Vec<Diagnostic>,
     suppressions: Vec<Suppression>,
     source_files: Vec<String>,
+    /// Where each path stands in `source_files`.
+    source_file_ids: BTreeMap<String, FileId>,
     include_sites: Vec<IncludeSite>,
     include_budget: ExpansionBudget,
 }
@@ -77,15 +79,13 @@ impl Diagnostics {
     /// [`rinx_ast::Document::intern_source_file`], whose contract this
     /// mirrors for the parse that builds one.
     pub(crate) fn intern_source_file(&mut self, path: &str) -> FileId {
-        let index = self
-            .source_files
-            .iter()
-            .position(|known| known == path)
-            .unwrap_or_else(|| {
-                self.source_files.push(path.to_string());
-                self.source_files.len() - 1
-            });
-        FileId::new(u32::try_from(index).unwrap_or(u32::MAX))
+        if let Some(id) = self.source_file_ids.get(path) {
+            return *id;
+        }
+        let id = FileId::new(u32::try_from(self.source_files.len()).unwrap_or(u32::MAX));
+        self.source_files.push(path.to_string());
+        self.source_file_ids.insert(path.to_string(), id);
+        id
     }
 
     /// Records an `.. include::` whose file is about to be parsed in.
@@ -98,7 +98,7 @@ impl Diagnostics {
     /// include of a file, before [`Self::intern_source_file`] records it,
     /// always fits.
     pub(crate) fn spend_include_budget(&mut self, file: &str, length: usize) -> bool {
-        let repeated = self.source_files.iter().any(|known| known == file);
+        let repeated = self.source_file_ids.contains_key(file);
         !repeated || self.include_budget.spend(length.max(MIN_INCLUDE_COST))
     }
 
@@ -341,6 +341,41 @@ mod tests {
         // Then — one entry, so spans in it compare equal on their file
         assert_eq!(again, first);
         assert_eq!(diagnostics.source_files().len(), 1);
+    }
+
+    #[test]
+    fn test_intern_source_file_is_as_fast_among_many_files() {
+        // Given — a collector of some files, and one of 64 times as many
+        let mut collectors = [100, 6400].map(|count| {
+            let mut diagnostics = Diagnostics::default();
+            for number in 0..count {
+                diagnostics.intern_source_file(&format!("{number}.rst"));
+            }
+            (diagnostics, format!("{}.rst", count - 1))
+        });
+        let mut shortest = [std::time::Duration::MAX; 2];
+
+        // When — the last file is asked for often in each, in turn, so that a load
+        // on the machine meets both. There are more rounds while a load may be to
+        // blame.
+        for round in 0..50 {
+            if round >= 3 && shortest[1] < shortest[0] * 16 {
+                break;
+            }
+            for ((diagnostics, last), shortest) in collectors.iter_mut().zip(&mut shortest) {
+                let start = std::time::Instant::now();
+                for _ in 0..500 {
+                    std::hint::black_box(diagnostics.intern_source_file(last));
+                    std::hint::black_box(diagnostics.spend_include_budget(last, 0));
+                }
+                *shortest = start.elapsed().min(*shortest);
+            }
+        }
+
+        // Then — a search in a sorted map takes about twice as long, and going
+        // through all of them 64 times
+        let [few, many] = shortest;
+        assert!(many < few * 16, "{few:?} and {many:?}");
     }
 
     #[test]

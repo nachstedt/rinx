@@ -112,6 +112,21 @@ fn parse_include(
         }
     };
 
+    // Asked before anything looks at the file's text, which may be as long as
+    // the include is repeated in it.
+    let part = IncludedPart {
+        file: file.id.clone(),
+        clip: options.clip.clone(),
+    };
+    if !shown && let Some(problem) = refuse_open_part(&part, path, ctx) {
+        return vec![malformed(
+            invocation,
+            DiagnosticCode::IncludeCycle,
+            format!("{DIRECTIVE}: {problem}"),
+            diagnostics,
+        )];
+    }
+
     // The file is searched as it was written and only the selected part's tabs
     // are expanded, in docutils' order: a marker is compared with the file's
     // own tabs. Sphinx's `.. literalinclude::` does it the other way round.
@@ -144,16 +159,14 @@ fn parse_include(
         return vec![Node::directive(block)];
     }
 
-    let part = IncludedPart {
-        file: file.id,
-        clip: options.clip.clone(),
-    };
-    if let Some((code, problem)) = refuse_repetition(&part, path, selected.len(), ctx, diagnostics)
-    {
+    if !diagnostics.spend_include_budget(&part.file, selected.len()) {
         return vec![malformed(
             invocation,
-            code,
-            format!("{DIRECTIVE}: {problem}"),
+            DiagnosticCode::IncludeTotalExceeded,
+            format!(
+                "{DIRECTIVE}: files included repeatedly add up to too much text; \
+                 '{path}' was not included"
+            ),
             diagnostics,
         )];
     }
@@ -167,30 +180,16 @@ fn parse_include(
     parse_fragment(&fragment, &options, section_levels, diagnostics, ctx)
 }
 
-/// Why `part`, whose `length` bytes would be parsed, must not be included:
-/// it repeats an include it is written in, or files are repeated without
-/// end in sight. `None` when it may be, having counted it.
-pub(super) fn refuse_repetition(
+/// Why `part`, which the include of `path` names, must not be parsed: the
+/// include is written in that very part. `None` when it is not.
+pub(super) fn refuse_open_part(
     part: &IncludedPart,
     path: &str,
-    length: usize,
     ctx: &ParseCtx<'_>,
-    diagnostics: &mut Diagnostics,
-) -> Option<(DiagnosticCode, String)> {
+) -> Option<String> {
     let document = ctx.document_id();
-    if let Some(chain) = find_include_cycle(document.as_deref(), ctx.include_stack(), part) {
-        return Some((
-            DiagnosticCode::IncludeCycle,
-            format!("'{path}' includes itself: {chain}"),
-        ));
-    }
-    if diagnostics.spend_include_budget(&part.file, length) {
-        return None;
-    }
-    Some((
-        DiagnosticCode::IncludeTotalExceeded,
-        format!("files included repeatedly add up to too much text; '{path}' was not included"),
-    ))
+    let chain = find_include_cycle(document.as_deref(), ctx.include_stack(), part)?;
+    Some(format!("'{path}' includes itself: {chain}"))
 }
 
 /// The node a `:literal:` or `:code:` include produces: the file's text shown

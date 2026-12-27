@@ -240,7 +240,7 @@ fn resolve_csv_data(
         (Some(path), false) => {
             check_encoding(source.encoding.as_deref(), diagnostics, span)?;
             match ctx.load_file(path, ctx.current_file()) {
-                Ok(loaded) => Some(loaded.text),
+                Ok(loaded) => Some(loaded.text.clone()),
                 Err(message) => {
                     diagnostics.push(Diagnostic::at(
                         DiagnosticCode::CsvFileUnreadable,

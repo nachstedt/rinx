@@ -12,6 +12,7 @@ use crate::headings::try_parse_heading;
 use crate::indent::strip_common_indent;
 use crate::myst::{MarkdownState, parse_markdown_blocks};
 use crate::nesting::MAX_NESTING;
+use crate::read_files::ReadFiles;
 use crate::section_levels::SectionLevels;
 use crate::syntax_recorder::SyntaxRecorder;
 use crate::tab_expansion::{TabWidth, expand_tabs};
@@ -216,6 +217,8 @@ fn read_document(path: &str, input: &str, ctx: &ParseCtx<'_>, epilog: Epilog) ->
     let ctx = templated_ctx.as_ref().unwrap_or(ctx);
 
     let document_ctx = ctx.for_document(path);
+    let read_files = ReadFiles::default();
+    let document_ctx = document_ctx.with_read_files(&read_files);
     // One table per document: Sphinx forgets a `.. role::` when the document
     // ends, and it applies only from its definition onwards, which the
     // sequential block parse below gives for free.

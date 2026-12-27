@@ -24,6 +24,7 @@ pub(crate) mod markdown_inclusion;
 pub(crate) mod myst;
 pub(crate) mod nesting;
 mod parser_config;
+mod read_files;
 pub(crate) mod section_levels;
 pub(crate) mod source_text;
 pub(crate) mod syntax_recorder;
