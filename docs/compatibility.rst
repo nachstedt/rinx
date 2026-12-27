@@ -877,7 +877,7 @@ Document structure
      - - Sections are not nested in the document tree.
    * - :doc:`Transitions <features/text/headings>`
      - ✅ ℹ️
-     - - Not validated against section boundaries.
+     - - One inside a list, a table or a quote is still shown.
    * - :doc:`features/text/comments`
      - ✅ ℹ️
      - - A mistyped directive is reported, not hidden as a comment.

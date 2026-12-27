@@ -339,9 +339,8 @@ transition
 transition.at-document-start
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-A transition (horizontal rule) as the document's first element, which docutils
-forbids. In Markdown also one as the first element of a section, directly below
-its heading.
+A transition (horizontal rule) as the first element of the document or of a
+section, directly below its title, which docutils forbids.
 
 transition.adjacent
 ~~~~~~~~~~~~~~~~~~~

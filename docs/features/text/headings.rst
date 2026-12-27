@@ -107,7 +107,7 @@ hyphens are enough:
       Half a year later, the trees are in bloom.
 
 It separates two pieces of text, so it cannot be the first or the last thing on
-a page.
+a page, nor stand directly below a heading.
 
 .. _headings-misplaced:
 
@@ -146,8 +146,8 @@ Differences from Sphinx
   without a warning.
 - Each page has levels of its own. Sphinx continues those of the page whose
   ``toctree`` lists it.
-- A transition at an odd place, such as directly before a heading, is not
-  reported.
+- A transition inside a list, a table or a quote is shown, mostly without a
+  warning. Sphinx warns, and leaves it out in reStructuredText.
 
 See also
 --------

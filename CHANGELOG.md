@@ -207,6 +207,9 @@ incompatible ways.
 
 ### Fixed
 
+- A transition (`----`) directly below a section title is reported as
+  `transition.at-document-start`, as in docutils. One directly below the `:orphan:`
+  or other fields at the top of a page no longer is.
 - The tooltip of an entity's attribute that directives set differently names
   `entity-update` in no format's spelling. A page in Markdown showed that of
   reStructuredText.

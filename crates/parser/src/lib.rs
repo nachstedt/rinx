@@ -29,6 +29,7 @@ pub(crate) mod source_text;
 pub(crate) mod syntax_recorder;
 pub(crate) mod tab_expansion;
 pub(crate) mod templating;
+pub(crate) mod transitions;
 pub(crate) mod vertical_whitespace;
 pub(crate) mod width;
 
