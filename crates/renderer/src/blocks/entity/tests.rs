@@ -1231,6 +1231,10 @@ fn test_the_flat_rendering_can_be_asked_for() {
         html.contains("entity-attributes"),
         "attributes lost: {html}"
     );
+    assert!(
+        html.contains("<div class=\"table-wrapper\">\n<table class=\"entity-attributes\">"),
+        "attributes not in a scrolling box: {html}"
+    );
 }
 
 #[test]

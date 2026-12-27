@@ -39,6 +39,7 @@ mod registry_base_url;
 mod reported;
 mod resolution;
 mod site_language;
+mod table_wrapper;
 #[cfg(test)]
 mod test_support;
 mod uml_error;

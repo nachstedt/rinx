@@ -1,5 +1,6 @@
 //! The table markup, over the same shell every other table directive uses.
 
+use crate::table_wrapper::render_in_table_wrapper;
 use rinx_ast::Named;
 use std::fmt::Write as _;
 
@@ -40,17 +41,19 @@ pub(in crate::blocks) fn render_entity_table(
 
     let mut classes = vec![TABLE_CLASS.to_string()];
     classes.extend(table.classes.iter().cloned());
-    render_table_open_tag(html, &classes, table.align, table.width.as_deref());
-    render_table_colgroup(html, table.widths.as_ref());
+    render_in_table_wrapper(html, |html| {
+        render_table_open_tag(html, &classes, table.align, table.width.as_deref());
+        render_table_colgroup(html, table.widths.as_ref());
 
-    render_header(html, &table.columns, ctx);
+        render_header(html, &table.columns, ctx);
 
-    let _ = writeln!(html, "<tbody>");
-    for (_, row) in &rows {
-        render_row(html, row, ctx);
-    }
-    let _ = writeln!(html, "</tbody>");
-    let _ = writeln!(html, "</table>");
+        let _ = writeln!(html, "<tbody>");
+        for (_, row) in &rows {
+            render_row(html, row, ctx);
+        }
+        let _ = writeln!(html, "</tbody>");
+        let _ = writeln!(html, "</table>");
+    });
 }
 
 /// The heading row, labelled the way the schema declares.

@@ -120,7 +120,7 @@ fn test_the_table_carries_one_class_for_both_spellings() {
     let other = html_of(&needtable);
 
     // Then
-    assert!(entity_table.contains("<table class=\"entity-table\">"));
+    assert!(entity_table.contains("<div class=\"table-wrapper\">\n<table class=\"entity-table\">"));
     assert_eq!(entity_table, other);
 }
 

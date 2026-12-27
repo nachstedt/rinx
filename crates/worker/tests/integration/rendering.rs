@@ -69,6 +69,7 @@ a span
 
     // Then
     let expected_html = "\
+<div class=\"table-wrapper\">
 <table>
 <thead>
 <tr>
@@ -97,6 +98,7 @@ a span
 </tr>
 </tbody>
 </table>
+</div>
 ";
     assert_eq!(result, expected_html);
 }
@@ -119,6 +121,7 @@ fn test_e2e_list_table_basic_renders_as_table() {
 
     // Then
     let expected_html = "\
+<div class=\"table-wrapper\">
 <table class=\"list-table\">
 <thead>
 <tr>
@@ -137,6 +140,7 @@ fn test_e2e_list_table_basic_renders_as_table() {
 </tr>
 </tbody>
 </table>
+</div>
 ";
     assert_eq!(result, expected_html);
 }
@@ -158,6 +162,7 @@ fn test_e2e_csv_table_basic_renders_as_table() {
     // Then — identical chrome to the list-table above apart from the class,
     // since both directives render through one code path.
     let expected_html = "\
+<div class=\"table-wrapper\">
 <table class=\"csv-table\">
 <thead>
 <tr>
@@ -176,6 +181,7 @@ fn test_e2e_csv_table_basic_renders_as_table() {
 </tr>
 </tbody>
 </table>
+</div>
 ";
     assert_eq!(result, expected_html);
 }

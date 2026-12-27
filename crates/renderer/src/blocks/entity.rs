@@ -9,6 +9,7 @@
 //! the whole point of the attribute/section split is that this one goes
 //! through `render_nodes` and an attribute never can.
 
+use crate::table_wrapper::render_in_table_wrapper;
 use std::fmt::Write as _;
 
 use rinx_ast::{EntityBody, EntityId, EntitySection, entity_anchor};
@@ -233,16 +234,18 @@ fn render_attributes(html: &mut String, fields: &EntityFields<'_>) {
     if fields.attributes.is_empty() {
         return;
     }
-    html.push_str("<table class=\"entity-attributes\"><tbody>");
-    for attribute in &fields.attributes {
-        let _ = write!(
-            html,
-            "<tr><th>{}</th><td>{}</td></tr>",
-            html_escape::encode_text(attribute.label),
-            mark_if_conflicting(&attribute.value.to_string(), attribute.conflict)
-        );
-    }
-    html.push_str("</tbody></table>");
+    render_in_table_wrapper(html, |html| {
+        html.push_str("<table class=\"entity-attributes\"><tbody>");
+        for attribute in &fields.attributes {
+            let _ = write!(
+                html,
+                "<tr><th>{}</th><td>{}</td></tr>",
+                html_escape::encode_text(attribute.label),
+                mark_if_conflicting(&attribute.value.to_string(), attribute.conflict)
+            );
+        }
+        html.push_str("</tbody></table>");
+    });
 }
 
 /// Every section, in the order it was written.

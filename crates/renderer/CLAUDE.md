@@ -7,5 +7,6 @@
 - Inline content writes its links through `link.rs` only, which leaves out an `<a>` inside another. RST never nests them, so no RST test notices a writer that forgets; a test in `link.rs` does. A reference that leads nowhere goes through `write_broken_link`, which marks it inside a link too. An `<a>` in raw HTML is the author's and stays.
 - External (intersphinx) lookup: a local definition always wins, then Sphinx's order. Inventories are pruned to the targets documents write, which is exact only because an external lookup never scope-qualifies a name — keep it that way, or widen the pruning with it.
 - The index stores the toctree *graph*, not a flattened navigation tree; the renderer expands it per directive (`docs/decisions/005-toctree-model.md`).
+- Every `<table>` the renderer writes goes through `render_in_table_wrapper` (`table_wrapper.rs`): the default theme scrolls a wide table in that box, and keeps the whole page still.
 - `highlight.rs` returns one HTML string per line and rebalances `<span>`s per line, because `:linenos:` and `:emphasize-lines:` address single lines.
 - What a full-text search must not read (a list of links, a number the navigation gives) is passed to `RenderCtx::leave_unsearched` where it is written. Text that changes with the navigation and is not, runs Pagefind over the whole site again (`tests/test_search_cache_firewall.sh`).
