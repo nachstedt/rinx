@@ -14,7 +14,7 @@
 //! language server keeps no closed document's AST, so this is the one place
 //! a definition's line survives for it.
 
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 
 use rinx_ast::{Document, SourceFormat, SourceMap};
 use rinx_index::{DefinitionSites, ProjectIndex};
@@ -96,6 +96,22 @@ impl DocumentAnalysis {
             && self.entity_schema_hash == other.entity_schema_hash
             && self.markdown_links == other.markdown_links
     }
+}
+
+/// The documents that no toctree has to list: those marked `:orphan:`, and those
+/// whose text another one includes.
+pub(crate) fn documents_needing_no_toctree(
+    analyses: &BTreeMap<String, DocumentAnalysis>,
+) -> BTreeSet<&str> {
+    let orphans = analyses.iter().filter(|(_, analysis)| analysis.orphan);
+    let included = analyses
+        .values()
+        .flat_map(|analysis| &analysis.included_pages);
+    orphans
+        .map(|(path, _)| path)
+        .chain(included)
+        .map(String::as_str)
+        .collect()
 }
 
 /// The files that `doc` includes, directly or not, and that may be pages of
@@ -217,6 +233,27 @@ mod tests {
         let expected = ["a.rst", "b.md"].map(str::to_string);
         assert_eq!(analysis.included_pages, BTreeSet::from(expected));
         assert!(!analysis.folds_like(&DocumentAnalysis::of(&plain, None)));
+    }
+
+    #[test]
+    fn test_documents_needing_no_toctree_are_orphans_and_included_ones() {
+        // Given
+        let mut orphan = Document::new("orphan.rst".to_string(), vec![]);
+        orphan
+            .metadata
+            .insert(ORPHAN_FIELD.to_string(), String::new());
+        let mut including = Document::new("a.rst".to_string(), vec![]);
+        including.source_files = vec!["part.md".to_string()];
+        let part = Document::new("part.md".to_string(), vec![]);
+        let analyses = [orphan, including, part]
+            .map(|doc| (doc.path.clone(), DocumentAnalysis::of(&doc, None)))
+            .into();
+
+        // When
+        let exempt = documents_needing_no_toctree(&analyses);
+
+        // Then
+        assert_eq!(exempt, BTreeSet::from(["orphan.rst", "part.md"]));
     }
 
     #[test]

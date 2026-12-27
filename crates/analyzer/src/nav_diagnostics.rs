@@ -16,7 +16,7 @@ use std::collections::{BTreeMap, BTreeSet};
 use rinx_ast::{Diagnostic, DiagnosticCode, SourceFormat};
 use rinx_index::ProjectIndex;
 
-use super::document_analysis::DocumentAnalysis;
+use super::document_analysis::{DocumentAnalysis, documents_needing_no_toctree};
 use rinx_toctree::{TocTarget, UnmatchedEntry, UnmatchedKind, expand_toctree};
 
 /// One document's project-wide diagnostics.
@@ -85,11 +85,8 @@ pub(super) fn collect_nav_diagnostics(
         }
     }
 
-    let included: BTreeSet<&String> = analyses
-        .values()
-        .flat_map(|analysis| &analysis.included_pages)
-        .collect();
-    let unlisted = |path: &String| !included.contains(path) && !analyses[path].orphan;
+    let exempt = documents_needing_no_toctree(analyses);
+    let unlisted = |path: &String| !exempt.contains(path.as_str());
     let unreachable = analyses
         .keys()
         .filter(|path| unlisted(path) && is_unreachable(path, index))
@@ -156,8 +153,8 @@ fn unmatched_diagnostic(entry: &UnmatchedEntry) -> Diagnostic {
 fn orphan_message(path: &str) -> String {
     let remedy = orphan_remedy(path);
     format!(
-        "Document '{path}' is not included in any toctree, so it is unreachable from the \
-         navigation. Add it to one, or write {remedy} of the file."
+        "Document '{path}' is in no toctree that the navigation reaches. Add it to one that is \
+         reached, or write {remedy} of the file."
     )
 }
 
@@ -413,6 +410,42 @@ mod tests {
 
         // Then
         assert!(!codes(&reported).contains(&DiagnosticCode::ToctreeOrphanDocument));
+    }
+
+    #[test]
+    fn test_reports_documents_listed_only_where_the_navigation_does_not_reach() {
+        // Given — two documents listing each other, and one an orphan lists.
+        let listing = |path: &str, listed: &str| {
+            Document::new(
+                path.to_string(),
+                vec![toctree_node(vec![document(listed)], false)],
+            )
+        };
+        let mut orphan = listing("orphan.rst", "child");
+        orphan.metadata.insert("orphan".to_string(), String::new());
+        let docs = vec![
+            Document::new("index.rst".to_string(), vec![]),
+            listing("a.rst", "b"),
+            listing("b.rst", "a"),
+            orphan,
+            Document::new("child.rst".to_string(), vec![]),
+        ];
+
+        // When
+        let reported = diagnose(&docs);
+
+        // Then — of none is it said that no toctree lists it.
+        let messages: Vec<&str> = reported
+            .iter()
+            .flat_map(|entry| entry.diagnostics.iter().map(|d| d.message.as_str()))
+            .collect();
+        let expected = ["a.rst", "b.rst", "child.rst"].map(|path| {
+            format!(
+                "Document '{path}' is in no toctree that the navigation reaches. Add it to one \
+                 that is reached, or write ':orphan:' at the top of the file."
+            )
+        });
+        assert_eq!(messages, expected);
     }
 
     #[test]
