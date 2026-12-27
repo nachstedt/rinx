@@ -28,11 +28,16 @@ pub(super) fn render_inline_option_reference(
     let RefText {
         display,
         target,
+        link,
         span,
     } = reference;
     let display_escaped = html_escape::encode_text(display);
     let literal =
         format!("<code class=\"xref std cmdoption docutils literal\">{display_escaped}</code>");
+    if !link {
+        html.push_str(&literal);
+        return;
+    }
 
     match resolver.resolve(ambient_program, target, inventory) {
         OptionResolution::Resolved {

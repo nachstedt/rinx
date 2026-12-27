@@ -1179,6 +1179,7 @@ Para.
             vec![Node::paragraph(vec![rinx_ast::InlineNode::Reference {
                 display: None,
                 target: "other-section".to_string(),
+                link: true,
                 span: None,
                 inventory: rinx_ast::InventorySelector::Any,
             }])],
@@ -1206,6 +1207,7 @@ Para.
             vec![Node::paragraph(vec![rinx_ast::InlineNode::Reference {
                 display: None,
                 target: "other-section".to_string(),
+                link: true,
                 span: None,
                 inventory: rinx_ast::InventorySelector::Any,
             }])],
@@ -1231,12 +1233,14 @@ Para.
                 rinx_ast::InlineNode::Reference {
                     display: None,
                     target: "missing-ref".to_string(),
+                    link: true,
                     span: None,
                     inventory: rinx_ast::InventorySelector::Any,
                 },
                 rinx_ast::InlineNode::TermReference {
                     display: "missing term".to_string(),
                     term: "missing-term".to_string(),
+                    link: true,
                     span: None,
                     inventory: rinx_ast::InventorySelector::Any,
                 },
@@ -1272,6 +1276,7 @@ Para.
             vec![Node::paragraph(vec![rinx_ast::InlineNode::Reference {
                 display: None,
                 target: "target-in-a".to_string(),
+                link: true,
                 span: None,
                 inventory: rinx_ast::InventorySelector::Any,
             }])],

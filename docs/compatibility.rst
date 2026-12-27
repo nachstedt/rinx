@@ -76,7 +76,6 @@ Inline markup
    * - :ref:`Links to sections <ref-role>` (``:ref:``)
      - ✅ ℹ️
      - - A label without a title shows its name; Sphinx warns.
-       - A leading ``!`` has no special meaning.
    * - :doc:`features/text/roles`: ``:program:``
      - ✅
      -

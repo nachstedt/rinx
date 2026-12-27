@@ -541,6 +541,7 @@ mod tests {
         InlineNode::Reference {
             display: None,
             target: "x".to_string(),
+            link: true,
             span: None,
             inventory: InventorySelector::Any,
         }
@@ -692,6 +693,7 @@ mod tests {
         );
         let reference = InlineNode::EquationReference {
             label: "x".to_string(),
+            link: true,
             span: None,
         };
 

@@ -100,7 +100,7 @@ fn test_use_name_place_finds_a_role_s_target() {
         Some("install".to_string())
     );
     assert_eq!(
-        name_in(&UseForm::Role, ":numref:`!fig-a`"),
+        name_in(&UseForm::Role, ":any:`~fig-a`"),
         Some("fig-a".to_string())
     );
     let wrapped = "See :ref:`the\n   guide <install>` now.\n";

@@ -207,6 +207,11 @@ incompatible ways.
 
 ### Fixed
 
+- A `!` in front of the text of `ref`, `term`, `option`, `eq` and entity roles shows
+  that text without a link, as in Sphinx: `` :ref:`!later` ``. The link was reported as
+  broken or, with a `<target>` that exists, led there and showed the `!`. `any` shows
+  all of `` :any:`!text <target>` ``, not `text` only, and an escaped `\!` no longer
+  has this effect in the roles of Python and C.
 - An entity schema declaring a role, type or section whose name no document can
   write, such as a role `a b`, is refused. It was accepted, and the role showed
   as text wherever it was used.

@@ -130,11 +130,13 @@ fn apply_inventory_selector(node: InlineNode, selector: InventorySelector) -> In
         InlineNode::Reference {
             display,
             target,
+            link,
             span,
             ..
         } => InlineNode::Reference {
             display,
             target,
+            link,
             span,
             inventory: selector,
         },
@@ -167,22 +169,26 @@ fn apply_inventory_selector(node: InlineNode, selector: InventorySelector) -> In
         InlineNode::TermReference {
             display,
             term,
+            link,
             span,
             ..
         } => InlineNode::TermReference {
             display,
             term,
+            link,
             span,
             inventory: selector,
         },
         InlineNode::OptionReference {
             display,
             target,
+            link,
             span,
             ..
         } => InlineNode::OptionReference {
             display,
             target,
+            link,
             span,
             inventory: selector,
         },
@@ -340,6 +346,47 @@ mod tests {
         assert_eq!(target(suppressed), ("a".to_string(), false));
     }
 
+    /// One name of every kind of role that names something to link.
+    const REFERENCES: &[&str] = &[
+        "ref",
+        "external:ref",
+        "term",
+        "option",
+        "eq",
+        "doc",
+        "any",
+        "numref",
+        "download",
+        "entity",
+        "py:class",
+        "c:macro",
+    ];
+
+    #[test]
+    fn test_handle_role_links_no_reference_that_starts_with_a_bang() {
+        for name in REFERENCES {
+            for text in ["x", "x  y", "Title <x>", "~a.x", ""] {
+                // Given / When
+                let node = verbatim_node(name, &format!("!{text}"));
+
+                // Then — all of the text is shown
+                assert!(!node.renders_as_link(), "{name}: {node:?}");
+                assert_eq!(rinx_ast::inline_plain_text(&[node]), text, "{name}");
+            }
+        }
+    }
+
+    #[test]
+    fn test_handle_role_links_a_reference_whose_bang_is_escaped_or_within() {
+        for name in REFERENCES {
+            // Given / When / Then
+            for text in [r"\!x", "x!", "%s <!x>"] {
+                let node = role_node(&format!(":{name}:`{text}`"), Domain::Py);
+                assert!(node.renders_as_link(), "{name} {text}: {node:?}");
+            }
+        }
+    }
+
     #[test]
     fn test_handle_role_quotes_the_source_it_is_given() {
         // Given / When / Then — for an unknown role and a refused text
@@ -409,6 +456,7 @@ mod tests {
         let node = InlineNode::Reference {
             display: None,
             target: "x".to_string(),
+            link: true,
             span: None,
             inventory: InventorySelector::Any,
         };
@@ -446,6 +494,7 @@ mod tests {
             InlineNode::Reference {
                 display: None,
                 target: "target".to_string(),
+                link: true,
                 span: None,
                 inventory: InventorySelector::Any,
             }
@@ -459,6 +508,7 @@ mod tests {
             InlineNode::Reference {
                 display: Some("GenericAlias".to_string()),
                 target: "types-genericalias".to_string(),
+                link: true,
                 span: None,
                 inventory: InventorySelector::Any,
             }

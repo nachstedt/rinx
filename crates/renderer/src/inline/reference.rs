@@ -1,5 +1,7 @@
 //! Named `:ref:` reference rendering.
 
+use std::fmt::Write as _;
+
 use rinx_ast::{EntityId, InventorySelector, Span, TargetName};
 use rinx_index::relative_doc_href;
 use rinx_index::{ProjectIndex, SpecialPage};
@@ -21,6 +23,8 @@ pub(super) struct LabelRef<'a> {
     pub title: Option<&'a str>,
     /// The label to look up in the project index.
     pub target: &'a str,
+    /// `false` for the `!` form, which shows `target` and is not looked up.
+    pub link: bool,
     /// Where the role was written, when the parser could place it.
     pub span: Option<Span>,
     /// Which sites may define the label — see [`InventorySelector`].
@@ -100,6 +104,8 @@ fn resolve_label<'a>(
 /// A label no document of this site defines is looked up in the other sites'
 /// inventories before it is reported broken; one found there shows the
 /// title that inventory gives it.
+///
+/// The `!` form shows its text as Sphinx's `xref std std-ref` span.
 pub(super) fn render_inline_reference(
     html: &mut LinkWriter<'_>,
     reference: LabelRef<'_>,
@@ -110,9 +116,18 @@ pub(super) fn render_inline_reference(
     let LabelRef {
         title,
         target,
+        link,
         span,
         inventory,
     } = reference;
+    if !link {
+        let _ = write!(
+            html,
+            "<span class=\"xref std std-ref\">{}</span>",
+            html_escape::encode_text(target)
+        );
+        return;
+    }
     match resolve_label(index, target, inventory) {
         LabelResolution::Local {
             name,
@@ -286,6 +301,7 @@ mod tests {
             LabelRef {
                 title: None,
                 target: "install",
+                link: true,
                 span: None,
                 inventory: &rinx_ast::InventorySelector::Any,
             },
@@ -317,6 +333,7 @@ mod tests {
             LabelRef {
                 title: Some("the setup"),
                 target: "install",
+                link: true,
                 span: None,
                 inventory: &rinx_ast::InventorySelector::Any,
             },
@@ -348,6 +365,7 @@ mod tests {
             LabelRef {
                 title: None,
                 target: "REQ_001",
+                link: true,
                 span: None,
                 inventory: &rinx_ast::InventorySelector::Any,
             },
@@ -381,6 +399,7 @@ mod tests {
             LabelRef {
                 title,
                 target,
+                link: true,
                 span: None,
                 inventory,
             },
@@ -531,6 +550,7 @@ mod tests {
             LabelRef {
                 title: None,
                 target: "cmp",
+                link: true,
                 span: None,
                 inventory: &rinx_ast::InventorySelector::Any,
             },
@@ -559,6 +579,7 @@ mod tests {
             LabelRef {
                 title: None,
                 target: "my-section",
+                link: true,
                 span: None,
                 inventory: &rinx_ast::InventorySelector::Any,
             },
@@ -585,6 +606,7 @@ mod tests {
             LabelRef {
                 title: None,
                 target: "missing",
+                link: true,
                 span: None,
                 inventory: &rinx_ast::InventorySelector::Any,
             },
@@ -624,6 +646,7 @@ mod tests {
             LabelRef {
                 title: None,
                 target: "target-a",
+                link: true,
                 span: None,
                 inventory: &rinx_ast::InventorySelector::Any,
             },
@@ -657,6 +680,7 @@ mod tests {
             LabelRef {
                 title: Some("GenericAlias"),
                 target: "types-genericalias",
+                link: true,
                 span: None,
                 inventory: &rinx_ast::InventorySelector::Any,
             },
@@ -687,6 +711,7 @@ mod tests {
             LabelRef {
                 title: Some("GenericAlias"),
                 target: "types-genericalias",
+                link: true,
                 span: None,
                 inventory: &rinx_ast::InventorySelector::Any,
             },
@@ -725,6 +750,7 @@ mod tests {
             LabelRef {
                 title,
                 target,
+                link: true,
                 span: None,
                 inventory: &rinx_ast::InventorySelector::Any,
             },

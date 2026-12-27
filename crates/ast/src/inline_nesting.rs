@@ -154,6 +154,7 @@ mod tests {
         let at = Span::new(Position::new(3, 1), Position::new(3, 9));
         let reference = InlineNode::EquationReference {
             label: "euler".to_string(),
+            link: true,
             span: Some(at),
         };
         let mut inlines = nested(vec![reference.clone()], MAX_INLINE_NESTING + 1);

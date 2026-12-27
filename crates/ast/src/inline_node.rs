@@ -105,10 +105,14 @@ pub enum InlineNode {
     /// than defaulting `display` to `target` while parsing, because the text a
     /// bare `:ref:` shows is the *section title* the label points at — which
     /// only the project index knows, so only the renderer can supply it.
+    ///
+    /// `link: false` is the `!` form: the reference is never looked up, and
+    /// `target` holds the text shown instead, everything after the `!`.
     Reference {
         #[serde(default, skip_serializing_if = "Option::is_none")]
         display: Option<String>,
         target: String,
+        link: bool,
         #[serde(default, skip_serializing_if = "Option::is_none")]
         span: Option<Span>,
         /// Which inventories the target may come from — see
@@ -193,9 +197,13 @@ pub enum InlineNode {
     /// They differ when the role is written with an explicit display-text override,
     /// i.e. the angle-bracket form where the text before the angle bracket is shown
     /// and the text inside the angle brackets is looked up in the glossary index.
+    ///
+    /// `link: false` is the `!` form, as on [`Self::Reference`]: `display` and
+    /// `term` are both the text after the `!`.
     TermReference {
         display: String,
         term: String,
+        link: bool,
         #[serde(default, skip_serializing_if = "Option::is_none")]
         span: Option<Span>,
         /// Which inventories the target may come from — see
@@ -261,9 +269,12 @@ pub enum InlineNode {
     /// happens at parse time, because the rest of the algorithm depends on
     /// the *merged* project index, not on anything knowable from one file's
     /// parse.
+    ///
+    /// `link: false` is the `!` form, as on [`Self::TermReference`].
     OptionReference {
         display: String,
         target: String,
+        link: bool,
         #[serde(default, skip_serializing_if = "Option::is_none")]
         span: Option<Span>,
         /// Which inventories the target may come from — see
@@ -456,10 +467,13 @@ pub enum InlineNode {
     /// survive into a `.ast` file that outlives the process which parsed it.
     /// Resolution, and the type check the role exists for, happen where the
     /// merged project index is available.
+    ///
+    /// `link: false` is the `!` form, as on [`Self::TermReference`].
     EntityReference {
         role: String,
         target: String,
         display: String,
+        link: bool,
         #[serde(default, skip_serializing_if = "Option::is_none")]
         span: Option<Span>,
     },
@@ -511,8 +525,12 @@ pub enum InlineNode {
     /// Carries no `display` field, unlike every other cross-reference role:
     /// `:eq:` has no explicit-title form, because the visible text is the
     /// equation number, which is not known until the project index exists.
+    ///
+    /// `link: false` is the `!` form: `label` holds the text after the `!`,
+    /// which is shown and never looked up.
     EquationReference {
         label: String,
+        link: bool,
         #[serde(default, skip_serializing_if = "Option::is_none")]
         span: Option<Span>,
     },
@@ -638,25 +656,24 @@ impl InlineNode {
     /// The text of a [`Self::Hyperlink`] or [`Self::MarkdownLink`] does not ask: what stands there is drawn
     /// as anywhere else, and the renderer writes no `<a>` while inside one.
     ///
-    /// A [`Self::DomainObjectReference`] written with a `!` prefix has
-    /// `link: false` and is deliberately *not* a link: its target is never
-    /// looked up, so it nests nothing.
+    /// A role written with a `!` prefix has `link: false` and is deliberately
+    /// *not* a link: its target is never looked up, so it nests nothing.
     #[must_use]
     pub const fn renders_as_link(&self) -> bool {
         match self {
-            Self::Reference { .. }
-            | Self::Hyperlink { .. }
+            Self::Hyperlink { .. }
             | Self::MarkdownLink(_)
             | Self::AnonymousReference { .. }
             | Self::AnonymousHyperlink { .. }
-            | Self::TermReference { .. }
-            | Self::OptionReference { .. }
-            | Self::EntityReference { .. }
-            | Self::EquationReference { .. }
             | Self::RegistryReference { .. }
             | Self::DocutilsPepReference { .. }
             | Self::DocutilsRfcReference { .. } => true,
-            Self::DomainObjectReference { link, .. }
+            Self::Reference { link, .. }
+            | Self::TermReference { link, .. }
+            | Self::OptionReference { link, .. }
+            | Self::EntityReference { link, .. }
+            | Self::EquationReference { link, .. }
+            | Self::DomainObjectReference { link, .. }
             | Self::AnyReference { link, .. }
             | Self::DocReference { link, .. }
             | Self::DownloadReference { link, .. }
@@ -823,6 +840,7 @@ mod tests {
             InlineNode::Reference {
                 display: Some("d".to_string()),
                 target: "t".to_string(),
+                link: true,
                 span: None,
                 inventory: crate::InventorySelector::Any,
             },
@@ -844,12 +862,14 @@ mod tests {
             InlineNode::TermReference {
                 display: "d".to_string(),
                 term: "t".to_string(),
+                link: true,
                 span: None,
                 inventory: crate::InventorySelector::Any,
             },
             InlineNode::OptionReference {
                 display: "d".to_string(),
                 target: "t".to_string(),
+                link: true,
                 span: None,
                 inventory: crate::InventorySelector::Any,
             },
@@ -857,6 +877,7 @@ mod tests {
                 role: "req".to_string(),
                 target: "REQ_1".to_string(),
                 display: "REQ_1".to_string(),
+                link: true,
                 span: None,
             },
         ];
@@ -1466,6 +1487,7 @@ mod tests {
         let node = InlineNode::OptionReference {
             display: "-O <dis --show-offsets>".to_string(),
             target: "dis --show-offsets".to_string(),
+            link: true,
             span: None,
             inventory: crate::InventorySelector::Any,
         };
@@ -1484,6 +1506,7 @@ mod tests {
         let node = InlineNode::Reference {
             display: Some("GenericAlias".to_string()),
             target: "types-genericalias".to_string(),
+            link: true,
             span: None,
             inventory: crate::InventorySelector::Any,
         };
@@ -1502,6 +1525,7 @@ mod tests {
         let node = InlineNode::Reference {
             display: None,
             target: "home-index".to_string(),
+            link: true,
             span: None,
             inventory: crate::InventorySelector::Any,
         };
@@ -1521,6 +1545,7 @@ mod tests {
         let node = InlineNode::TermReference {
             display: "the environment".to_string(),
             term: "environment".to_string(),
+            link: true,
             span: None,
             inventory: crate::InventorySelector::Any,
         };
@@ -1542,6 +1567,7 @@ mod tests {
         let node = InlineNode::TermReference {
             display: term_text.to_string(),
             term: term_text.to_string(),
+            link: true,
             span: None,
             inventory: crate::InventorySelector::Any,
         };
@@ -1654,6 +1680,7 @@ mod tests {
         let nodes = vec![InlineNode::Reference {
             display: Some("GenericAlias".to_string()),
             target: "types-genericalias".to_string(),
+            link: true,
             span: None,
             inventory: crate::InventorySelector::Any,
         }];
@@ -1671,6 +1698,7 @@ mod tests {
         let nodes = vec![InlineNode::Reference {
             display: None,
             target: "types-genericalias".to_string(),
+            link: true,
             span: None,
             inventory: crate::InventorySelector::Any,
         }];
@@ -1708,6 +1736,7 @@ mod tests {
         let nodes = vec![InlineNode::TermReference {
             display: "the env".to_string(),
             term: "environment".to_string(),
+            link: true,
             span: None,
             inventory: crate::InventorySelector::Any,
         }];

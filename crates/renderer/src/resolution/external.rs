@@ -220,6 +220,7 @@ mod tests {
         let reference = InlineNode::Reference {
             display: None,
             target: "intro".to_string(),
+            link: true,
             span: None,
             inventory: InventorySelector::Any,
         };
@@ -254,6 +255,7 @@ mod tests {
         // Given
         let reference = InlineNode::EquationReference {
             label: "euler".to_string(),
+            link: true,
             span: None,
         };
 

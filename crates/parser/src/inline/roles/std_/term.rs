@@ -2,7 +2,7 @@
 
 use rinx_ast::{Domain, InlineNode, InventorySelector};
 
-use crate::explicit_title::split_display_and_target;
+use crate::explicit_title::split_unless_unlinked;
 use crate::inline::escapes::MarkedText;
 use crate::inline::roles::spec::{ExternalPrefix, RoleSpec};
 
@@ -14,13 +14,15 @@ pub(crate) const SPEC: RoleSpec = RoleSpec {
     doc: "Link a term of a glossary.",
 };
 
-/// Builds the `InlineNode` for a `:term:` (or `:std:term:`) role. Whether a glossary
-/// defines the term is decided while rendering.
+/// Builds the `InlineNode` for a `:term:` (or `:std:term:`) role. A leading `!`
+/// is read by [`split_unless_unlinked`]. Whether a glossary defines the term is
+/// decided while rendering.
 pub(crate) fn handle_term_role(text: &MarkedText<'_>) -> InlineNode {
-    let (display, term) = split_display_and_target(text.marked());
+    let (display, term, link) = split_unless_unlinked(text.marked());
     InlineNode::TermReference {
         display,
         term,
+        link,
         span: None,
         inventory: InventorySelector::Any,
     }
@@ -44,6 +46,7 @@ mod tests {
                 InlineNode::TermReference {
                     display: display.to_string(),
                     term: term.to_string(),
+                    link: true,
                     span: None,
                     inventory: InventorySelector::Any,
                 }

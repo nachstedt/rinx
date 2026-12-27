@@ -129,6 +129,36 @@ fn test_rename_rewrites_a_label_and_its_uses_in_both_formats() {
 }
 
 #[test]
+fn test_a_role_with_a_bang_is_no_use_and_keeps_its_text() {
+    // Given — one use in each format, beside texts that look like one
+    let files = [
+        (
+            "guide.md",
+            "(install)=\n# Guide\n\n{ref}`install` {ref}`!install` {ref}`!a <install>`\n",
+        ),
+        (
+            "index.rst",
+            "Home\n====\n\n.. toctree::\n\n   guide\n\n:ref:`install` :ref:`!install` :any:`!install`\n",
+        ),
+    ];
+
+    // When
+    let (uses, _) = uses_and_problems("bang_uses", &files, "install");
+    let texts = renamed("bang_rename", &files, "install", "set-up").expect("a rename");
+
+    // Then — the definition counts as well
+    assert_eq!(uses, 3);
+    assert!(
+        texts[0].ends_with("{ref}`set-up` {ref}`!install` {ref}`!a <install>`\n"),
+        "{texts:?}"
+    );
+    assert!(
+        texts[1].ends_with(":ref:`set-up` :ref:`!install` :any:`!install`\n"),
+        "{texts:?}"
+    );
+}
+
+#[test]
 fn test_rename_writes_a_name_as_each_link_needs_it() {
     // Given
     let guide = "(install)=\n# Guide\n";

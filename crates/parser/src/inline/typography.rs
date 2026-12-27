@@ -64,11 +64,26 @@ fn typeset_node(node: &mut InlineNode, before: char) {
         | InlineNode::RegistryReference {
             display: Some(text),
             ..
+        }
+        // Written with `!`, it shows this and looks nothing up.
+        | InlineNode::Reference {
+            target: text,
+            link: false,
+            ..
+        }
+        | InlineNode::DocReference {
+            target: text,
+            link: false,
+            ..
         } => typeset(text, before),
-        // Without a title of its own it shows the entity's id.
+        // Without a title of its own it shows the entity's id, unless a `!`
+        // makes it text.
         InlineNode::EntityReference {
-            display, target, ..
-        } if display != target => typeset(display, before),
+            display,
+            target,
+            link,
+            ..
+        } if !*link || display != target => typeset(display, before),
         InlineNode::Hyperlink { text, target, .. } => match target {
             HyperlinkTarget::Reference(_) | HyperlinkTarget::Uri { .. } => {
                 typeset_nodes_after(text, before);
@@ -321,7 +336,7 @@ fn is_punctuation(glyph: Glyph) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use rinx_ast::{AdvisoryTitle, ScriptPosition};
+    use rinx_ast::{AdvisoryTitle, InventorySelector, ScriptPosition};
 
     #[test]
     fn test_apply_smart_typography_converts_triple_hyphen_to_em_dash() {
@@ -551,6 +566,47 @@ mod tests {
 
         // Then
         assert_eq!(nodes, [text("“"), literal(), text("” and ‘")]);
+    }
+
+    #[test]
+    fn test_typeset_node_typesets_a_target_only_where_it_is_shown_as_text() {
+        // Given
+        let label = |target: &str, link| InlineNode::Reference {
+            display: None,
+            target: target.to_string(),
+            link,
+            span: None,
+            inventory: InventorySelector::Any,
+        };
+        let document = |target: &str, link| InlineNode::DocReference {
+            display: None,
+            target: target.to_string(),
+            link,
+            span: None,
+            inventory: InventorySelector::Any,
+        };
+        let entity = |display: &str, link| InlineNode::EntityReference {
+            role: "req".to_string(),
+            target: "it's".to_string(),
+            display: display.to_string(),
+            link,
+            span: None,
+        };
+
+        for (mut node, expected) in [
+            (entity("it's", true), entity("it's", true)),
+            (entity("it's", false), entity("it’s", false)),
+            (label("it's", true), label("it's", true)),
+            (label("it's", false), label("it’s", false)),
+            (document("it's", true), document("it's", true)),
+            (document("it's", false), document("it’s", false)),
+        ] {
+            // When
+            typeset_node(&mut node, ' ');
+
+            // Then
+            assert_eq!(node, expected);
+        }
     }
 
     #[test]

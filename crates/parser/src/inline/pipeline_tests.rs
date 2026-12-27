@@ -29,6 +29,7 @@ fn test_parse_creates_inline_text_and_reference_nodes_for_paragraph() {
             InlineNode::Reference {
                 display: None,
                 target: "my-target".to_string(),
+                link: true,
                 span: Some(at(1, 11, 27)),
                 inventory: rinx_ast::InventorySelector::Any,
             },
@@ -1032,6 +1033,7 @@ fn test_parse_leaves_no_stray_domain_before_a_std_ref() {
             InlineNode::Reference {
                 display: None,
                 target: "install".to_string(),
+                link: true,
                 span: Some(at(1, 5, 23)),
                 inventory: rinx_ast::InventorySelector::Any,
             },

@@ -198,6 +198,7 @@ fn test_a_reference_in_the_label_is_flattened_to_its_text() {
         InlineNode::Reference {
             display: Some("the guide".to_string()),
             target: "the-guide".to_string(),
+            link: true,
             span: None,
             inventory: rinx_ast::InventorySelector::Any,
         },

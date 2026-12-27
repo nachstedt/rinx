@@ -291,6 +291,7 @@ mod tests {
         Node::paragraph(vec![InlineNode::Reference {
             display: None,
             target: "nope".to_string(),
+            link: true,
             span: Some(rinx_ast::Span::whole_line(9, "nope")),
             inventory: InventorySelector::Any,
         }])

@@ -50,10 +50,17 @@ pub(crate) fn handle_math_role(text: &MarkedText<'_>) -> InlineNode {
 ///
 /// The label *is* trimmed, unlike `:math:`'s LaTeX: it is an identifier being
 /// looked up, not content, and surrounding whitespace would silently break the
-/// lookup.
+/// lookup. A leading `!` makes the rest text that is shown as written and never
+/// looked up, as in Sphinx's `XRefRole`.
 pub(crate) fn handle_eq_role(text: &MarkedText<'_>) -> InlineNode {
+    let content = text.marked();
+    let (label, link) = match content.strip_prefix('!') {
+        Some(text) => (text, false),
+        None => (content.trim(), true),
+    };
     InlineNode::EquationReference {
-        label: text.marked().trim().to_string(),
+        label: label.to_string(),
+        link,
         span: None,
     }
 }
@@ -136,6 +143,7 @@ mod tests {
             result,
             InlineNode::EquationReference {
                 label: "euler".to_string(),
+                link: true,
                 span: None,
             }
         );
@@ -151,6 +159,23 @@ mod tests {
             result,
             InlineNode::EquationReference {
                 label: "euler".to_string(),
+                link: true,
+                span: None,
+            }
+        );
+    }
+
+    #[test]
+    fn test_handle_eq_role_keeps_an_unlinked_text_as_written() {
+        // Given a `!`, and what looks like a title
+        let result = role_node(":eq:`! Energy <euler>`", Domain::Py);
+
+        // Then nothing is trimmed or split, since it is shown
+        assert_eq!(
+            result,
+            InlineNode::EquationReference {
+                label: " Energy <euler>".to_string(),
+                link: false,
                 span: None,
             }
         );

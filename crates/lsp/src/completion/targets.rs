@@ -217,6 +217,7 @@ mod tests {
         };
         let equation = InlineNode::EquationReference {
             label: "x".to_string(),
+            link: true,
             span: None,
         };
 
