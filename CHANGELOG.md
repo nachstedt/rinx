@@ -235,6 +235,9 @@ incompatible ways.
 - The template of a diagram, an entity or a page that needs too much work or memory
   is reported, such as nested loops over `range(9999)` or `'%9999999999999s'|format(1)`.
   Before, the build or the language server ran without end or ended.
+- So is a filter in a template that would write out or compare far too much, such as
+  `([[0] * 10**5] * 10**5)|upper`, or `sort` on a list that holds a long text many
+  times. `sum` no longer adds up texts, as in Python; use `join`.
 - On a page with `jinja = True`, `{% include %}` and its relatives find a file whose
   name stands on the next line or right behind the keyword.
 - A `.. toctree::` inside another block, such as an admonition or a grid card,

@@ -137,7 +137,7 @@ goes beyond is reported as `jinja.render-error`.
 
 The templates of diagrams, entities and pages have the same limits, from
 `template_environment`, but for two: `scan` does not count the depth of their
-expressions, and they get 16,000,000 of fuel. That is up to two seconds in a
+expressions, and they get 16,000,000 of fuel. That is a few seconds in a
 release build, or 1 GB. What they write is not parsed again, and a diagram that
 compares each of 1,000 entities with all others takes 10,000,000. The page
 template belongs to the project, but a page needs far less than that, and one
@@ -152,12 +152,18 @@ nothing extra, as it copies nothing. A diagram that runs out is reported as
 `uml.template-error`, an entity's template as any other failure of it, and a
 page's template fails the build.
 
-Fuel leaves some things open, and rinx bounds two of them:
+Fuel leaves some things open, and rinx bounds three of them:
 
 - **Writing out a value on the page.** It is charged once it is written, though
   `[[0] * 10**5] * 10**5` is short. So a formatter charges for the contents first,
-  and refuses more than 100 levels or a namespace that holds itself. The filters
-  `string` and `join` do the same.
+  and refuses more than 100 levels or a namespace that holds itself. So do the
+  filters and tests that take a text, such as `upper`, `replace`, `startingwith` or
+  `select` with the name of a test, the function `debug`, and those of a diagram.
+- **Comparing long values.** `sort`, `unique`, `groupby` and their like are charged
+  for each comparison, but not for its length, which counts in a list that holds one
+  long text many times. The replaced filters pay for what the compared keys hold.
+  `sum` pays for the lists it copies, and refuses to start with a text, as Python
+  does.
 - **The stack that a long expression takes.** `a|e|e|e…` is parsed in a loop, but
   walked by recursion, and MiniJinja counts only brackets and blocks. `scan` counts
   the tokens since the last comma in all brackets that are open. This is at least
@@ -168,17 +174,26 @@ Fuel leaves some things open, and rinx bounds two of them:
   two names, `1if` is two tokens, `}}` may close two mappings, and nothing but
   `{% endraw %}` counts in a raw block.
 
-Two things stay open, and a short template is enough for either:
+Four things stay open, and a short template is enough for any of them:
 
-- **Writing out a value elsewhere.** `~`, and any other filter that takes a text,
-  such as `upper`, `e` or `format`, writes out a list without paying first, and `==`
-  compares one so. `'x' ~ [[0] * 10**5] * 10**5` had not ended after 90 seconds. With
-  a namespace that holds itself, `~` and `==` overflow the stack.
+- **Operators that write out or compare a value.** `'x' ~ [[0] * 10**5] * 10**5` had
+  not ended after 90 seconds. The same holds for `==`, `<` and the like, `in`, the
+  tests named after them (`eq`, `lt`, …), and a mapping with such a key. With a
+  namespace that holds itself, `~`, `in` and `==` overflow the stack.
+- **Doubling a list with `+`.** Forty times `ns.l = ns.l + ns.l` takes any amount of
+  time and memory.
 - **Dropping a value.** A list in a list, 20,000 times, which a loop can build in a
   `namespace()`, overflows the stack when it is dropped.
+- **A long name of an attribute.** `map(attribute=…)` and its like read the name once
+  for each item, and do not pay for its length.
 
-MiniJinja has no hook for its operators or for the drop. A filter can be replaced,
-but only one by one.
+MiniJinja 3.1 has no hook for its operators, for `{% set ns.x = … %}` or for the drop;
+its issues 1029, 1074 and 1108 ask for limits. Two ways around it cost more than they
+give. The operators could be rewritten into calls of our own filters: MiniJinja's
+parser is available as `unstable_machinery`, but without a stable interface, and the
+line markers would have to stay right. Or a page could be rendered in a process of its
+own with a time limit. Nobody writes such a template by accident, so this waits for
+MiniJinja.
 
 ## Consequences
 

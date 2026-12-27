@@ -555,6 +555,34 @@ fn project_with_large_entities() -> ProjectIndex {
 }
 
 #[test]
+fn test_a_huge_argument_is_refused_before_it_is_written() {
+    // Given
+    let index = project_with_large_entities();
+    for call in [
+        "need(huge)",
+        "filter(huge)",
+        "flow(huge)",
+        "ref(huge)",
+        "ref('REQ_1', huge)",
+        "uml(huge)",
+        "uml('REQ_1', huge)",
+        "imports(huge)",
+        "imports('REQ_1', huge)",
+    ] {
+        let template =
+            format!("{{% set huge = [[0] * 10 ** 5] * 10 ** 5 %}}{{% set x = {call} %}}");
+        let snapshot = Snapshot::build(&index, EntitySchema::empty_ref(), "index.rst");
+
+        // When
+        let result = render(&template, snapshot, &BTreeMap::new(), None);
+
+        // Then
+        let message = result.expect_err("too much work").to_string();
+        assert!(message.contains("too much work"), "{call}: {message}");
+    }
+}
+
+#[test]
 fn test_no_call_of_a_function_is_free() {
     // Given — calls whose work does not show in what they give
     let index = project_with_large_entities();

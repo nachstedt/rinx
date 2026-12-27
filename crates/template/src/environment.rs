@@ -1,17 +1,16 @@
 //! The environment that every template of rinx starts from. Expressions in
-//! Markdown have one of their own, whose `format` also charges for its work.
+//! Markdown have one of their own.
 
-use minijinja::value::{Rest, ValueOrKwargs};
-use minijinja::{Environment, Error, ErrorKind, State, Value, escape_formatter};
+use minijinja::{Environment, Error, ErrorKind, escape_formatter};
 
-use crate::format_keys::format_filter;
-use crate::limits::{charge_contents, charge_for_written_values};
+use crate::filters::add_charged_filters;
+use crate::limits::charge_contents;
 
 /// How much one rendering may take, in `MiniJinja`'s unit: an instruction, or
 /// 64 bytes of what it makes.
 ///
 /// A diagram that compares each of 1,000 entities with all others takes
-/// 10,000,000. All of it is spent within two seconds in a release build, or on
+/// 10,000,000. All of it is spent within a few seconds in a release build, or on
 /// 1 GB. The source of a document gets less, see `render`.
 const FUEL: u64 = 16_000_000;
 
@@ -23,8 +22,8 @@ const MAX_RECURSION: usize = 300;
 /// What an author reads of a template that ran out of [`FUEL`].
 pub(crate) const OUT_OF_FUEL: &str = "it takes too much work or memory";
 
-/// `MiniJinja`'s environment, with limits to the work of a template, and with a
-/// filter `format` that refuses the keys on which its own panics.
+/// `MiniJinja`'s environment, with limits to the work of a template, and with
+/// filters that pay for theirs before they do it.
 ///
 /// Every template is rendered in one of these, whether it is a source, a page
 /// template, a diagram or an entity, so that what `MiniJinja` lacks is made up
@@ -32,15 +31,9 @@ pub(crate) const OUT_OF_FUEL: &str = "it takes too much work or memory";
 #[must_use]
 pub fn template_environment<'source>() -> Environment<'source> {
     let mut environment = Environment::new();
-    environment.add_filter(
-        "format",
-        |state: &mut State, text: Value, arguments: Rest<ValueOrKwargs>| {
-            format_filter(state, &text, arguments)
-        },
-    );
     environment.set_fuel(Some(FUEL));
     environment.set_recursion_limit(MAX_RECURSION);
-    charge_for_written_values(&mut environment);
+    add_charged_filters(&mut environment);
     environment.set_formatter(|output, state, value| {
         charge_contents(state, value)?;
         escape_formatter(output, state, value)
@@ -84,7 +77,8 @@ mod tests {
             "{{ '%9999999999999999s'|format(1) }}",
             "{{ '%9223372036854775808s'|format(1) }}",
             "{{ [[0] * 10 ** 5] * 10 ** 5 }}",
-            "{{ ([[0] * 10 ** 5] * 10 ** 5)|string }}",
+            "{{ ([[0] * 10 ** 5] * 10 ** 5)|upper }}",
+            "{% set l = ['abcdefgh' * 200000] * 100000 %}{{ l|sort|length }}",
             "{% macro m() %}{{ m() }}{% endmacro %}{{ m() }}",
         ] {
             // Given
