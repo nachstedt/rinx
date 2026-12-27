@@ -321,8 +321,8 @@ Directives
          fold the text.
    * - :doc:`Version changes <features/boxes/version_changes>`
        (``.. versionadded::``, ``.. versionchanged::``, ``.. deprecated::``)
-     - ✅
-     -
+     - ✅ ℹ️
+     - A comment above the text does not move the label to a line of its own.
    * - .. _compatibility-versionremoved:
 
        ``.. versionremoved::``

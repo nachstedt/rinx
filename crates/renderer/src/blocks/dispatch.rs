@@ -52,7 +52,8 @@ pub(super) fn render_inlines(html: &mut String, inlines: &[InlineNode], ctx: &mu
     }
 }
 
-/// Renders one paragraph, optionally carrying a class.
+/// Renders one paragraph, optionally carrying a class, with `lead` (markup)
+/// before its text.
 ///
 /// Only `.. dropdown::` asks for a class here; see
 /// [`render_nodes_with_paragraph_class`].
@@ -61,16 +62,54 @@ fn render_paragraph(
     inlines: &[InlineNode],
     class: Option<&str>,
     classes: &[String],
+    lead: &str,
     ctx: &mut RenderCtx<'_>,
 ) {
     let classes = class.into_iter().chain(classes.iter().map(String::as_str));
-    let _ = write!(html, "<p{}>", class_attribute(classes));
+    let _ = write!(html, "<p{}>{lead}", class_attribute(classes));
     render_inlines(html, inlines, ctx);
     let _ = writeln!(html, "</p>");
 }
 
 pub(crate) fn render_nodes(html: &mut String, nodes: &[Node], ctx: &mut RenderCtx<'_>) {
     render_nodes_with_paragraph_class(html, nodes, None, ctx);
+}
+
+/// [`render_nodes`], with `lead` (markup) at the start of the first paragraph,
+/// or in a paragraph of its own where `nodes` do not start with one — how
+/// Sphinx places the label of a version change. Comments above the paragraph
+/// are passed over, unlike in Sphinx: a `noqa` one must not change the page.
+pub(super) fn render_nodes_with_lead(
+    html: &mut String,
+    nodes: &[Node],
+    lead: &str,
+    ctx: &mut RenderCtx<'_>,
+) {
+    let comments = nodes
+        .iter()
+        .take_while(|node| matches!(node, Node::Comment));
+    let nodes = &nodes[comments.count()..];
+    let Some((
+        first @ Node::Paragraph {
+            content, classes, ..
+        },
+        rest,
+    )) = nodes.split_first()
+    else {
+        let _ = writeln!(html, "<p>{lead}</p>");
+        render_nodes(html, nodes, ctx);
+        return;
+    };
+    let from = html.len();
+    render_paragraph(html, content, None, classes, lead, ctx);
+    mark_source_lines(
+        html,
+        from,
+        first.block(),
+        line_extent(first),
+        ctx.source_lines,
+    );
+    render_nodes(html, rest, ctx);
 }
 
 /// [`render_nodes`], with a class stamped on the paragraphs of *this* list.
@@ -116,7 +155,7 @@ pub(crate) fn render_nodes_with_paragraph_class(
                 classes,
                 ..
             } => {
-                render_paragraph(html, inlines, paragraph_class, classes, ctx);
+                render_paragraph(html, inlines, paragraph_class, classes, "", ctx);
             }
             Node::Target { .. } | Node::AnonymousTarget { .. } => {
                 render_target(html, node, ctx);

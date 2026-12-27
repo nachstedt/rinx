@@ -4,7 +4,10 @@ Version changes
 ===============
 
 Three directives record when a feature came, changed or is about to go. The
-first word is the version; the description follows.
+first word is the version; the description follows. As in Sphinx, the label
+("Added in version 1.2: ") starts the first paragraph of the description. It
+stands on a line of its own before a list or another block, and ends with a
+full stop where there is no description.
 
 .. markup-example::
 
@@ -71,6 +74,8 @@ Differences from Sphinx
 -----------------------
 
 - The ``versionremoved`` directive is not supported.
+- A comment above the description, such as ``.. noqa:``, changes nothing. Sphinx
+  then puts the label on a line of its own.
 
 See also
 --------

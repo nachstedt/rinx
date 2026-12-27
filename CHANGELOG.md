@@ -144,6 +144,11 @@ incompatible ways.
 
 ### Changed
 
+- A `.. versionadded::` and its siblings are labelled as Sphinx does: "Added
+  in version 1.2: " (it was "New in version 1.2:") starts the first paragraph
+  of the text, and without text ends with a full stop. The label is a
+  `span.versionmodified`, so a stylesheet for `.versionmodified-label` or
+  `p.versionmodified` needs updating.
 - As every site now has a search, some need a change. A site built on a platform
   other than Linux and macOS needs `search = False`, and so does one whose
   workspace has a `search.rst` or a directory `_search` of documents in its
