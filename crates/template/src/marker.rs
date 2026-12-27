@@ -87,13 +87,15 @@ impl ColumnMap {
     /// answer there is.
     #[must_use]
     pub fn written_column(&self, rendered: u32) -> u32 {
-        self.anchors
-            .iter()
-            .rev()
-            .find(|(anchor, _)| *anchor <= rendered)
-            .map_or(rendered, |(anchor, written)| {
-                written.saturating_add(rendered - anchor)
-            })
+        // Searched by halves, for a long line of many tags asks once per
+        // construct.
+        let behind = self
+            .anchors
+            .partition_point(|(anchor, _)| *anchor <= rendered);
+        behind.checked_sub(1).map_or(rendered, |index| {
+            let (anchor, written) = self.anchors[index];
+            written.saturating_add(rendered - anchor)
+        })
     }
 }
 
@@ -487,6 +489,34 @@ mod tests {
         assert_eq!(map.written_column(0), 0, "the value sits where `{{` was");
         assert_eq!(map.written_column(1), 7);
         assert_eq!(map.written_column(3), 9);
+    }
+
+    #[test]
+    fn test_written_column_is_found_as_fast_before_many_tags() {
+        // Given — a line with tags, and one with 64 times as many
+        let lines =
+            [100, 6400].map(|tags| columns(&(0..tags).map(|tag| (tag, tag)).collect::<Vec<_>>()));
+        let mut shortest = [std::time::Duration::MAX; 2];
+
+        // When — many lookups at the start of each, in turn, so that a load on the
+        // machine meets both. There are more rounds while a load may be to blame.
+        for round in 0..50 {
+            if round >= 3 && shortest[1] < shortest[0] * 16 {
+                break;
+            }
+            for (line, shortest) in lines.iter().zip(&mut shortest) {
+                let start = std::time::Instant::now();
+                for _ in 0..500 {
+                    std::hint::black_box(line.written_column(0));
+                }
+                *shortest = start.elapsed().min(*shortest);
+            }
+        }
+
+        // Then — searching by halves takes about twice as long, and going through
+        // all of them 64 times
+        let [few, many] = shortest;
+        assert!(many < few * 16, "{few:?} and {many:?}");
     }
 
     #[test]

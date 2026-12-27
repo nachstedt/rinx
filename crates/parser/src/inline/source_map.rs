@@ -15,7 +15,12 @@ use rinx_ast::Span;
 
 use crate::context::{ParseCtx, SourcePoint};
 
-/// One contiguous run of text that came from a single source line.
+/// How many bytes one [`Segment`] holds at most, so that a lookup, which counts
+/// the characters of one, costs as much in a line of any length.
+const LONGEST_SEGMENT: usize = 256;
+
+/// One contiguous run of text that came from a single source line: all that was
+/// pushed of it, or a part of at most [`LONGEST_SEGMENT`] bytes.
 struct Segment {
     /// Byte offset at which this run begins in the joined text.
     text_offset: usize,
@@ -53,20 +58,33 @@ impl SourceMap {
     /// Used for headings and definition-list terms, which are single lines
     /// and so need no accumulation.
     pub(crate) fn single_line(text: &str, source_line: usize, source_column: usize) -> Self {
-        Self {
-            segments: vec![Segment {
-                text_offset: 0,
-                text: text.to_string(),
-                source_line,
-                source_column,
-            }],
-        }
+        let mut map = Self::none();
+        map.push(0, text, source_line, source_column);
+        map
     }
 
     /// Records that the text now at byte offset `text_offset` in the joined
     /// string is `text`, taken from `source_line` starting at
     /// `source_column`. Segments are pushed in the order of the text.
     pub(crate) fn push(
+        &mut self,
+        mut text_offset: usize,
+        mut text: &str,
+        source_line: usize,
+        mut source_column: usize,
+    ) {
+        while text.len() > LONGEST_SEGMENT {
+            let (part, rest) = text.split_at(text.floor_char_boundary(LONGEST_SEGMENT));
+            self.push_segment(text_offset, part, source_line, source_column);
+            text_offset += part.len();
+            source_column += part.chars().count();
+            text = rest;
+        }
+        self.push_segment(text_offset, text, source_line, source_column);
+    }
+
+    /// Records one segment as it is.
+    fn push_segment(
         &mut self,
         text_offset: usize,
         text: &str,
@@ -97,8 +115,7 @@ impl SourceMap {
         let within = offset - segment.text_offset;
         // Characters, not bytes — and clamped, since `within` may land past
         // this segment's text or inside a multi-byte character, which then
-        // counts. Counted over a slice rather than char by char: a long line
-        // holding many constructs asks once per construct.
+        // counts.
         let text = &segment.text;
         let characters = text[..text.ceil_char_boundary(within.min(text.len()))]
             .chars()
@@ -211,6 +228,45 @@ mod tests {
 
         // Then
         assert_eq!(position.position, Position::new(1, 2));
+    }
+
+    #[test]
+    fn test_push_splits_a_long_line_without_moving_a_column() {
+        // Given a line in which a character stands across each place where it
+        // would be split
+        let line = "x".to_string() + &"\u{3c0}".repeat(LONGEST_SEGMENT);
+        let mut map = SourceMap::none();
+
+        // When
+        map.push(0, &line, 0, 2);
+
+        // Then no part is longer than allowed, and every offset has the column
+        // that counting from the start of the line gives
+        assert_eq!(map.segments.len(), 3);
+        assert!(
+            map.segments
+                .iter()
+                .all(|segment| segment.text.len() <= LONGEST_SEGMENT)
+        );
+        for offset in 0..=line.len() {
+            let characters = line[..line.ceil_char_boundary(offset)].chars().count();
+            let position = map.position(offset, &ctx()).expect("mapped").position;
+            let column = u32::try_from(3 + characters).expect("small");
+            assert_eq!(position, Position::new(1, column), "byte {offset}");
+        }
+    }
+
+    #[test]
+    fn test_push_keeps_an_empty_line() {
+        // Given
+        let mut map = SourceMap::none();
+
+        // When
+        map.push(0, "", 1, 2);
+
+        // Then
+        let position = map.position(0, &ctx()).expect("mapped");
+        assert_eq!(position.position, Position::new(2, 3));
     }
 
     #[test]
