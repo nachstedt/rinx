@@ -15,11 +15,10 @@
 //!   sits under, cut to `numfig_secnum_depth` components. With no numbered
 //!   sections that key is empty for every element, so the count runs on across
 //!   documents; with `:numbered:` it restarts in each chapter (`1.1`, `2.1`).
-//! - The section number an element sits under is its innermost enclosing
-//!   section's — or, for one too deep to be numbered, the document's own
-//!   ([`rinx_index::DocumentNumbers::number_at`]). A document with no
-//!   number at all inherits the number of the toctree position it was reached
-//!   from.
+//! - The section number an element sits under is that of the innermost
+//!   enclosing section with one, the title of the document having the
+//!   document's own. A document with no number at all inherits the number of the
+//!   toctree position it was reached from.
 
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 
@@ -129,8 +128,10 @@ impl Walk<'_> {
     }
 }
 
-/// The section number an element or toctree inside `sections` sits under:
-/// the innermost section that has one, else what the walk `inherited`.
+/// The section number an element or toctree inside `sections` sits under: that
+/// of the innermost section that has one, else the document's, which is that of
+/// its title, else what the walk `inherited`. Outside all sections, even
+/// above the title, it is what the walk `inherited`.
 fn section_number_under<'a>(
     inherited: &'a [usize],
     sections: &[SectionId],
@@ -139,11 +140,10 @@ fn section_number_under<'a>(
     let Some(doc_numbers) = doc_numbers else {
         return inherited;
     };
-    sections
-        .iter()
-        .rev()
-        .find_map(|id| doc_numbers.number_at(Some(id)))
-        .filter(|number| !number.is_empty())
+    let mut around = sections.iter().rev();
+    around
+        .find_map(|id| doc_numbers.section(id))
+        .or_else(|| doc_numbers.document().filter(|_| !sections.is_empty()))
         .unwrap_or(inherited)
 }
 
@@ -151,7 +151,7 @@ fn section_number_under<'a>(
 mod tests {
     use super::*;
     use rinx_ast::{TocEntry, Toctree, ToctreeOptions};
-    use rinx_index::DocumentToctree;
+    use rinx_index::{DocumentToctree, ToctreePlace};
 
     fn element(sections: &[&str]) -> NumberingStep {
         NumberingStep::Element {
@@ -183,7 +183,7 @@ mod tests {
                     .collect(),
                 options: ToctreeOptions::default(),
             },
-            section: None,
+            place: ToctreePlace::default(),
         }
     }
 
@@ -359,6 +359,25 @@ mod tests {
         // Then
         assert_eq!(number_of(&numbers, "index.rst", 1), vec![1]);
         assert_eq!(number_of(&numbers, "index.rst", 2), vec![2]);
+    }
+
+    #[test]
+    fn test_section_number_under_goes_outwards_from_a_section_too_deep() {
+        // Given sections One and, in it, Deep, below a title; Deep has no number
+        let mut numbers = DocumentNumbers::default();
+        numbers.set_document(vec![1]);
+        numbers.set_section(&SectionId::from_title("One"), vec![1, 1]);
+        let sections = ["Title", "One", "Deep"].map(SectionId::from_title);
+
+        // When
+        let deep = section_number_under(&[7], &sections, Some(&numbers));
+        let title = section_number_under(&[7], &sections[..1], Some(&numbers));
+        let outside = section_number_under(&[7], &[], Some(&numbers));
+
+        // Then
+        assert_eq!(deep, &[1, 1]);
+        assert_eq!(title, &[1]);
+        assert_eq!(outside, &[7]);
     }
 
     #[test]

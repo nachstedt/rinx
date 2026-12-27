@@ -490,12 +490,20 @@ mod tests {
         // Given
         let mut toctree = toctree_of(&["guide"]);
         toctree.options.numbered = Some(rinx_ast::NumberedDepth::Unlimited);
+        let guide_title = Node::Heading {
+            level: 1,
+            text: vec![rinx_ast::InlineNode::Text("Guide".to_string())],
+            slug: None,
+            name: None,
+            block: None,
+            classes: Vec::new(),
+        };
         let docs = vec![
             Document::new(
                 "index.rst".to_string(),
                 vec![Node::directive(Directive::Toctree(toctree))],
             ),
-            Document::new("guide.rst".to_string(), vec![]),
+            Document::new("guide.rst".to_string(), vec![guide_title]),
         ];
 
         // When

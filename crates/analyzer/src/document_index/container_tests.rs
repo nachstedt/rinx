@@ -182,7 +182,10 @@ fn test_analyze_records_a_toctree_inside_a_block_quote() {
         index.toctrees["index.rst"],
         vec![rinx_index::DocumentToctree {
             toctree,
-            section: None
+            place: rinx_index::ToctreePlace {
+                parent: rinx_index::ToctreeParent::Page,
+                sections_before: 0,
+            },
         }]
     );
 }

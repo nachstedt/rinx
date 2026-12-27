@@ -116,7 +116,20 @@ position of the directive, so a toctree written under "Advanced" lists its
 documents *under* Advanced rather than beside it. Reproducing that needs to know
 which section encloses each directive, which is only knowable during the same
 walk that builds the outline — so `build_document_outline` returns both, and
-`DocumentToctree` carries the enclosing `SectionId`.
+`DocumentToctree` carries a `ToctreePlace`: what the directive stands directly
+in, and how many of the sections there stand above it.
+
+`ProjectIndex::toc_of_page` and `toc_below` put the two together again. Section
+numbers and every navigation list walk a page through them, so a number always
+counts what is listed. As in Sphinx, a page contributes what stands at its top:
+each of its titles, if it has several, the entries of a toctree beside them, and
+only the entries of its toctrees if it has no title. Two deviations:
+
+- A title written on the toctree entry (`Name <page>`) replaces the first of
+  several titles, where Sphinx ignores it.
+- A page that stands too deep for `:numbered: 2` in one toctree gets its number
+  from another that lists it higher up. Sphinx leaves it to the other toctree
+  only directly at the limit; deeper, the page stays without a number.
 
 The alternative (always appending a document's toctree entries after its
 sections) would have been simpler and wrong in a way authors would notice.

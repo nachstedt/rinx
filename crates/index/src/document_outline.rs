@@ -157,18 +157,35 @@ mod tests {
 }
 
 /// One `.. toctree::` directive, with where in its document it was written.
-///
-/// Sphinx splices a toctree's entries into the document's own section tree at
-/// the position of the directive, so a toctree written under "Advanced" lists
-/// its documents *under* Advanced rather than beside it. `section` is what
-/// lets the renderer reproduce that; `None` means the directive was written
-/// before any section, which is where the overwhelmingly common
-/// `index.rst`-with-a-toctree puts it.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct DocumentToctree {
     pub toctree: Toctree,
-    #[serde(default)]
-    pub section: Option<SectionId>,
+    pub place: ToctreePlace,
+}
+
+/// Where in its document's outline a toctree was written.
+///
+/// Sphinx lists a toctree's entries among the document's sections at the
+/// position of the directive: under the section around it, behind those of its
+/// subsections that stand above it.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct ToctreePlace {
+    pub parent: ToctreeParent,
+    /// How many of the sections directly in `parent` start above the toctree.
+    pub sections_before: usize,
+}
+
+/// What a toctree was written directly in.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub enum ToctreeParent {
+    /// The page, in none of its sections. A lone title counts as one of the
+    /// sections in it.
+    Page,
+    /// The lone title of the page, which is no section of the
+    /// [`DocumentOutline`].
+    #[default]
+    Title,
+    Section(SectionId),
 }
 
 #[cfg(test)]
@@ -180,7 +197,10 @@ mod document_toctree_tests {
         // Given
         let placed = DocumentToctree {
             toctree: Toctree::default(),
-            section: Some(SectionId::from_title("Advanced")),
+            place: ToctreePlace {
+                parent: ToctreeParent::Section(SectionId::from_title("Advanced")),
+                sections_before: 2,
+            },
         };
 
         // When
@@ -189,17 +209,5 @@ mod document_toctree_tests {
 
         // Then
         assert_eq!(restored, placed);
-    }
-
-    #[test]
-    fn test_document_toctree_defaults_its_section_when_absent() {
-        // Given — an index written before placement was recorded.
-        let json = r#"{"toctree":{"entries":[]}}"#;
-
-        // When
-        let restored: DocumentToctree = serde_json::from_str(json).expect("deserializes");
-
-        // Then
-        assert_eq!(restored.section, None);
     }
 }

@@ -565,7 +565,7 @@ mod tests {
             "index.rst".to_string(),
             vec![crate::DocumentToctree {
                 toctree: rinx_ast::Toctree::default(),
-                section: None,
+                place: crate::ToctreePlace::default(),
             }],
         );
 
@@ -574,7 +574,7 @@ mod tests {
             "guide.rst".to_string(),
             vec![crate::DocumentToctree {
                 toctree: rinx_ast::Toctree::default(),
-                section: None,
+                place: crate::ToctreePlace::default(),
             }],
         );
         fresh.document_outlines.insert(
@@ -1361,7 +1361,7 @@ mod tests {
             "api.rst".to_string(),
             vec![DocumentToctree {
                 toctree: rinx_ast::Toctree::default(),
-                section: None,
+                place: crate::ToctreePlace::default(),
             }],
         );
         index.glossary_terms.insert(
