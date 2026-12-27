@@ -1,6 +1,7 @@
 //! Grid-table row/cell rendering, shared with `list_table` for the
 //! actual `<td>`/`<th>` output.
 
+use crate::table_wrapper::render_in_table_wrapper;
 use rinx_ast::TableRow;
 use std::fmt::Write as _;
 
@@ -19,24 +20,26 @@ pub(crate) fn render_table(
     classes: &[String],
     ctx: &mut RenderCtx<'_>,
 ) {
-    let _ = writeln!(
-        html,
-        "<table{}>",
-        class_attribute(classes.iter().map(String::as_str))
-    );
-    if !header_rows.is_empty() {
-        let _ = writeln!(html, "<thead>");
-        for row in header_rows {
-            render_table_row(html, row, "th", ctx);
+    render_in_table_wrapper(html, |html| {
+        let _ = writeln!(
+            html,
+            "<table{}>",
+            class_attribute(classes.iter().map(String::as_str))
+        );
+        if !header_rows.is_empty() {
+            let _ = writeln!(html, "<thead>");
+            for row in header_rows {
+                render_table_row(html, row, "th", ctx);
+            }
+            let _ = writeln!(html, "</thead>");
         }
-        let _ = writeln!(html, "</thead>");
-    }
-    let _ = writeln!(html, "<tbody>");
-    for row in body_rows {
-        render_table_row(html, row, "td", ctx);
-    }
-    let _ = writeln!(html, "</tbody>");
-    let _ = writeln!(html, "</table>");
+        let _ = writeln!(html, "<tbody>");
+        for row in body_rows {
+            render_table_row(html, row, "td", ctx);
+        }
+        let _ = writeln!(html, "</tbody>");
+        let _ = writeln!(html, "</table>");
+    });
 }
 
 /// Renders a single grid-table row, emitting each cell with the given tag
@@ -148,10 +151,12 @@ mod tests {
         // Then
         assert_eq!(
             result,
-            "<table>\n\
+            "<div class=\"table-wrapper\">\n\
+             <table>\n\
              <thead>\n<tr>\n<th><p>A</p>\n</th>\n<th><p>B</p>\n</th>\n</tr>\n</thead>\n\
              <tbody>\n<tr>\n<td><p>a1</p>\n</td>\n<td><p>b1</p>\n</td>\n</tr>\n</tbody>\n\
-             </table>\n"
+             </table>\n\
+             </div>\n"
         );
     }
     #[test]
@@ -182,7 +187,8 @@ mod tests {
         assert!(!result.contains("<thead>"));
         assert_eq!(
             result,
-            "<table>\n<tbody>\n<tr>\n<td><p>only</p>\n</td>\n</tr>\n</tbody>\n</table>\n"
+            "<div class=\"table-wrapper\">\n<table>\n<tbody>\n<tr>\n<td><p>only</p>\n</td>\n</tr>\n\
+             </tbody>\n</table>\n</div>\n"
         );
     }
     #[test]

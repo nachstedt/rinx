@@ -2301,8 +2301,14 @@ dl.py dd > p.canonical {
    table styling: no grid, no zebra stripes, no full-bleed width. */
 .document table.entity-attributes {
   width: auto;
-  margin: 1rem 1.25rem;
+  margin: 0;
   font-size: 0.9rem;
+}
+
+/* The box of a card's attributes, as opposed to that of a table in its text. */
+.entity > .table-wrapper,
+.entity-more > .table-wrapper {
+  margin: 1rem 1.25rem;
 }
 
 .document table.entity-attributes tbody tr:nth-child(even) {
@@ -2492,10 +2498,6 @@ dl.py dd > p.canonical {
   border-bottom: 1px solid var(--border);
 }
 
-.entity-more > .entity-attributes {
-  margin-top: 0.875rem;
-}
-
 .entity-more > .entity-section:first-of-type,
 .entity-more > .entity-links {
   border-top: none;
@@ -2624,6 +2626,19 @@ dl.option-list dd > :first-child { margin-top: 0; }
 dl.option-list dd > :last-child { margin-bottom: 0; }
 
 /* ── Tables ────────────────────────────────────────────────────────── */
+
+/* The box every table is written in: a table wider than the text scrolls in
+   it, and remains a table. It takes the table's margins, which would no longer
+   meet those of the blocks around it from inside a scrolling box. */
+.table-wrapper {
+  overflow-x: auto;
+  margin: 1.75rem 0;
+}
+
+.table-wrapper > table {
+  margin-top: 0;
+  margin-bottom: 0;
+}
 
 table {
   border-collapse: collapse;
@@ -2873,5 +2888,21 @@ p.math-error code {
     /* In the column, `margin: 0 auto` keeps the box from stretching, which
        left it as wide as its longest code line. */
     width: 100%;
+  }
+}
+
+/* Paper cannot be scrolled: code lines wrap, and nothing that scrolls on screen
+   gets a scroll bar or is cut at the edge of its box. What is wider than the
+   paper is still cut there. */
+@media print {
+  .document pre {
+    white-space: pre-wrap;
+  }
+
+  .document pre,
+  .document div.highlight.hl-code,
+  .table-wrapper,
+  .math {
+    overflow: visible;
   }
 }

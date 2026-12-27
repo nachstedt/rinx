@@ -9,6 +9,7 @@
 //! its JavaScript adds to a package's rows.
 
 use crate::config::SiteConfig;
+use crate::table_wrapper::render_in_table_wrapper;
 use anyhow::Result;
 use rinx_ast::{ObjectName, ObjectType, PyObjectType};
 use rinx_index::{DomainIndex, ModuleEntry, ProjectIndex};
@@ -253,11 +254,13 @@ fn render_modindex_body(index: &ProjectIndex, prefixes: &[String]) -> String {
     let _ = writeln!(html, "<h1>{MODINDEX_TITLE}</h1>");
     let letters: Vec<&String> = content.keys().collect();
     render_jumpbox(&mut html, &letters);
-    let _ = writeln!(html, "<table class=\"indextable modindextable\">");
-    for (letter, rows) in &content {
-        render_letter(&mut html, letter, rows, collapsed);
-    }
-    let _ = writeln!(html, "</table>");
+    render_in_table_wrapper(&mut html, |html| {
+        let _ = writeln!(html, "<table class=\"indextable modindextable\">");
+        for (letter, rows) in &content {
+            render_letter(html, letter, rows, collapsed);
+        }
+        let _ = writeln!(html, "</table>");
+    });
     html
 }
 
@@ -637,7 +640,11 @@ mod tests {
         // Then
         assert!(html.starts_with("<h1>Python Module Index</h1>\n"));
         assert!(html.contains("<tr class=\"cap\" id=\"cap-a\"><td><strong>a</strong></td>"));
-        assert!(html.contains("<table class=\"indextable modindextable\">"));
+        assert!(
+            html.contains(
+                "<div class=\"table-wrapper\">\n<table class=\"indextable modindextable\">"
+            )
+        );
     }
 
     #[test]

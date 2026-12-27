@@ -3,6 +3,7 @@
 //! Both parse into one `Directive::DataTable`, so both render through this
 //! module; `source` decides only which CSS class the `<table>` carries.
 
+use crate::table_wrapper::render_in_table_wrapper;
 use rinx_ast::{InlineNode, TableAlign, TableRow, TableSource, TableWidths, TargetName};
 use std::fmt::Write as _;
 
@@ -61,38 +62,40 @@ pub(super) fn render_data_table(
     // render identically otherwise.
     let mut class_list = vec![source.as_str().to_string()];
     class_list.extend(classes.iter().cloned());
-    render_table_open_tag(html, &class_list, align, width);
+    render_in_table_wrapper(html, |html| {
+        render_table_open_tag(html, &class_list, align, width);
 
-    render_table_caption(html, title, number, ctx);
-    render_table_colgroup(html, widths);
+        render_table_caption(html, title, number, ctx);
+        render_table_colgroup(html, widths);
 
-    // Defensively re-clamp: `header_rows` is already clamped to `rows.len()`
-    // at parse time, but nothing at the type level stops a directly
-    // constructed `Directive::DataTable` (e.g. loaded from a hand-edited
-    // `.ast` file) from violating that, and slicing `rows[..header_rows]`
-    // below would otherwise panic.
-    let header_rows = header_rows.min(rows.len());
+        // Defensively re-clamp: `header_rows` is already clamped to `rows.len()`
+        // at parse time, but nothing at the type level stops a directly
+        // constructed `Directive::DataTable` (e.g. loaded from a hand-edited
+        // `.ast` file) from violating that, and slicing `rows[..header_rows]`
+        // below would otherwise panic.
+        let header_rows = header_rows.min(rows.len());
 
-    if header_rows > 0 {
-        let _ = writeln!(html, "<thead>");
-        for (row_idx, row) in rows[..header_rows].iter().enumerate() {
-            render_data_table_row(html, row, row_idx, header_rows, stub_columns, ctx);
+        if header_rows > 0 {
+            let _ = writeln!(html, "<thead>");
+            for (row_idx, row) in rows[..header_rows].iter().enumerate() {
+                render_data_table_row(html, row, row_idx, header_rows, stub_columns, ctx);
+            }
+            let _ = writeln!(html, "</thead>");
         }
-        let _ = writeln!(html, "</thead>");
-    }
-    let _ = writeln!(html, "<tbody>");
-    for (offset, row) in rows[header_rows..].iter().enumerate() {
-        render_data_table_row(
-            html,
-            row,
-            header_rows + offset,
-            header_rows,
-            stub_columns,
-            ctx,
-        );
-    }
-    let _ = writeln!(html, "</tbody>");
-    let _ = writeln!(html, "</table>");
+        let _ = writeln!(html, "<tbody>");
+        for (offset, row) in rows[header_rows..].iter().enumerate() {
+            render_data_table_row(
+                html,
+                row,
+                header_rows + offset,
+                header_rows,
+                stub_columns,
+                ctx,
+            );
+        }
+        let _ = writeln!(html, "</tbody>");
+        let _ = writeln!(html, "</table>");
+    });
 }
 
 /// Renders one data-table row, picking `th`/`td` per cell rather than
@@ -460,10 +463,12 @@ mod tests {
         // Then
         assert_eq!(
             result,
-            "<table>\n\
+            "<div class=\"table-wrapper\">\n\
+             <table>\n\
              <thead>\n<tr>\n<th><p>Fruit</p>\n</th>\n<th><p>Colour</p>\n</th>\n</tr>\n</thead>\n\
              <tbody>\n<tr>\n<td><p>Apple</p>\n</td>\n<td><p>Red</p>\n</td>\n</tr>\n</tbody>\n\
-             </table>\n"
+             </table>\n\
+             </div>\n"
         );
     }
 }

@@ -4,6 +4,7 @@
 //! helpers with [`super::data_table`] and cell rendering with
 //! [`super::tables`].
 
+use crate::table_wrapper::render_in_table_wrapper;
 use rinx_ast::{InlineNode, TableAlign, TableRow, TableWidths, TargetName};
 use std::fmt::Write as _;
 
@@ -54,23 +55,25 @@ pub(super) fn render_table_directive(
     } = params;
 
     render_table_name_anchor(html, ctx.claim_target_id(name));
-    render_table_open_tag(html, classes, align, width);
-    render_table_caption(html, title, number, ctx);
-    render_table_colgroup(html, widths);
+    render_in_table_wrapper(html, |html| {
+        render_table_open_tag(html, classes, align, width);
+        render_table_caption(html, title, number, ctx);
+        render_table_colgroup(html, widths);
 
-    if !header_rows.is_empty() {
-        let _ = writeln!(html, "<thead>");
-        for row in header_rows {
-            super::tables::render_table_row(html, row, "th", ctx);
+        if !header_rows.is_empty() {
+            let _ = writeln!(html, "<thead>");
+            for row in header_rows {
+                super::tables::render_table_row(html, row, "th", ctx);
+            }
+            let _ = writeln!(html, "</thead>");
         }
-        let _ = writeln!(html, "</thead>");
-    }
-    let _ = writeln!(html, "<tbody>");
-    for row in body_rows {
-        super::tables::render_table_row(html, row, "td", ctx);
-    }
-    let _ = writeln!(html, "</tbody>");
-    let _ = writeln!(html, "</table>");
+        let _ = writeln!(html, "<tbody>");
+        for row in body_rows {
+            super::tables::render_table_row(html, row, "td", ctx);
+        }
+        let _ = writeln!(html, "</tbody>");
+        let _ = writeln!(html, "</table>");
+    });
 }
 
 #[cfg(test)]
@@ -109,10 +112,12 @@ mod tests {
         // Then
         assert_eq!(
             result,
-            "<table>\n\
+            "<div class=\"table-wrapper\">\n\
+             <table>\n\
              <thead>\n<tr>\n<th><p>Fruit</p>\n</th>\n<th><p>Colour</p>\n</th>\n</tr>\n</thead>\n\
              <tbody>\n<tr>\n<td><p>Apple</p>\n</td>\n<td><p>Red</p>\n</td>\n</tr>\n</tbody>\n\
-             </table>\n"
+             </table>\n\
+             </div>\n"
         );
     }
 

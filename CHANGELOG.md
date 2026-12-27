@@ -232,6 +232,12 @@ incompatible ways.
   line. On a phone the text column keeps the width of the screen, and a long
   word, URL, literal, glossary term, button label or inline formula wraps or
   scrolls on its own, and a figure or chart with a set width shrinks to fit.
+- A table wider than the text column scrolls sideways on its own instead of
+  taking the page with it. The default theme does so with a
+  `<div class="table-wrapper">` around every table. With a `css =` of your own,
+  add `.table-wrapper { overflow-x: auto; }`; a selector such as
+  `.document > table` no longer matches. Printing wraps long code lines instead
+  of cutting them off.
 - The label of a `.. button-link::` no longer holds a link where a `|name|` in it
   stands for an image with a `:target:` or for text with a reference; both warn as
   `button-link.nested-reference`. A reference in a label shows the title it resolves
