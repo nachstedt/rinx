@@ -61,6 +61,15 @@ impl DocumentAnalysis {
         }
     }
 
+    /// The analysis with `pages` as the documents whose text it includes, for a
+    /// parse whose loader names a file otherwise than the project names its
+    /// documents.
+    #[must_use]
+    pub fn with_included_pages(mut self, pages: BTreeSet<String>) -> Self {
+        self.included_pages = pages;
+        self
+    }
+
     /// Where each definition of the document was written, by what the index
     /// names it.
     #[must_use]
@@ -208,6 +217,20 @@ mod tests {
         let expected = ["a.rst", "b.md"].map(str::to_string);
         assert_eq!(analysis.included_pages, BTreeSet::from(expected));
         assert!(!analysis.folds_like(&DocumentAnalysis::of(&plain, None)));
+    }
+
+    #[test]
+    fn test_with_included_pages_replaces_the_files_the_parse_named() {
+        // Given
+        let (mut including, _) = noted(1);
+        including.source_files = vec!["/work/a.rst".to_string()];
+        let pages = BTreeSet::from(["a.rst".to_string()]);
+
+        // When
+        let analysis = DocumentAnalysis::of(&including, None).with_included_pages(pages.clone());
+
+        // Then
+        assert_eq!(analysis.included_pages, pages);
     }
 
     #[test]

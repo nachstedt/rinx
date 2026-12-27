@@ -237,7 +237,13 @@ mod tests {
     fn document(doc_path: &str, text: &str) -> IndexedDocument {
         let parsed = rinx_parser::parse(doc_path, text, &rinx_parser::ParseCtx::default());
         let path = PathBuf::from("/work/docs").join(doc_path);
-        IndexedDocument::of(path, &parsed.document, &parsed.source_map, BTreeSet::new())
+        IndexedDocument::of(
+            path,
+            &parsed.document,
+            &parsed.source_map,
+            BTreeSet::new(),
+            &crate::project::ProjectModel::folder(PathBuf::from("/work/docs")),
+        )
     }
 
     /// The link that changes when `after` takes the place of `before` in a

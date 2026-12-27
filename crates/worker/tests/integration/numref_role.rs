@@ -113,8 +113,8 @@ fn build(numbered: bool, depth: usize) -> Vec<renderer::RenderOutput> {
         assert!(doc.diagnostics.is_empty(), "{:?}", doc.diagnostics);
     }
     let settings = analyzer::IndexSettings {
-        root_doc: "index",
         numfig_secnum_depth: depth,
+        ..analyzer::IndexSettings::new("index")
     };
     let index =
         analyzer::build_project_index_reporting(&docs, &settings, &EntitySchema::empty()).index;

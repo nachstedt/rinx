@@ -413,7 +413,9 @@ freely.
      - The version shown in the sidebar.
    * - ``root_doc``
      - The document every other one hangs off, without ``.rst`` or ``.md``.
-       Defaults to ``index``.
+       Defaults to ``index``, so a site whose front page is ``docs/index.rst``
+       sets ``docs/index``. If no page has this name and several are in no
+       toctree, each of them is reported as ``toctree.orphan-document``.
    * - ``language``
      - The language the pages are written in, as a code such as ``de``,
        ``pt-BR`` or, in Sphinx's spelling, ``pt_BR``. Browsers, screen readers

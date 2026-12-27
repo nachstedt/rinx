@@ -32,10 +32,13 @@ pub struct DocumentDiagnostics {
 ///
 /// Returns one entry per document that has at least one, so the caller can
 /// filter each against that document's own `.. noqa:` suppressions.
+///
+/// `asks_for_root_doc` is [`super::IndexSettings::asks_for_root_doc`].
 #[must_use]
 pub(super) fn collect_nav_diagnostics(
     analyses: &BTreeMap<String, DocumentAnalysis>,
     index: &ProjectIndex,
+    asks_for_root_doc: bool,
 ) -> Vec<DocumentDiagnostics> {
     let universe: BTreeSet<String> = analyses.keys().cloned().collect();
     let mut by_document: BTreeMap<String, Vec<Diagnostic>> = BTreeMap::new();
@@ -86,20 +89,36 @@ pub(super) fn collect_nav_diagnostics(
         .values()
         .flat_map(|analysis| &analysis.included_pages)
         .collect();
-    for (path, analysis) in analyses {
-        if !included.contains(path) && is_orphan_warning_warranted(path, analysis, index) {
-            by_document
-                .entry(path.clone())
-                .or_default()
-                .push(Diagnostic::at(
-                    DiagnosticCode::ToctreeOrphanDocument,
-                    orphan_message(path),
-                    // The problem is the *absence* of a line, in a different
-                    // file, so there is no position to point at. Reporting none
-                    // is better than inventing one.
-                    None,
-                ));
-        }
+    let unlisted = |path: &String| !included.contains(path) && !analyses[path].orphan;
+    let unreachable = analyses
+        .keys()
+        .filter(|path| unlisted(path) && is_unreachable(path, index))
+        .map(|path| (path, orphan_message(path)));
+    // Several roots were inferred, so nothing tells the front page from the
+    // orphans: each is reported, and none is picked.
+    let mut front_pages: Vec<&String> = index
+        .root_documents
+        .iter()
+        .filter(|path| unlisted(path))
+        .collect();
+    if !asks_for_root_doc || front_pages.len() == 1 {
+        front_pages.clear();
+    }
+    let ambiguous = front_pages
+        .into_iter()
+        .map(|path| (path, ambiguous_front_page_message(path)));
+    for (path, message) in unreachable.chain(ambiguous) {
+        by_document
+            .entry(path.clone())
+            .or_default()
+            .push(Diagnostic::at(
+                DiagnosticCode::ToctreeOrphanDocument,
+                message,
+                // The problem is the *absence* of a line, in a different
+                // file, so there is no position to point at. Reporting none
+                // is better than inventing one.
+                None,
+            ));
     }
 
     by_document
@@ -135,26 +154,37 @@ fn unmatched_diagnostic(entry: &UnmatchedEntry) -> Diagnostic {
 
 /// What is said about the unreachable document at `path`, in terms of its format.
 fn orphan_message(path: &str) -> String {
-    let remedy = match SourceFormat::of_path(path) {
-        Some(SourceFormat::Markdown) => "'orphan: true' in the front matter",
-        _ => "':orphan:' at the top",
-    };
+    let remedy = orphan_remedy(path);
     format!(
         "Document '{path}' is not included in any toctree, so it is unreachable from the \
          navigation. Add it to one, or write {remedy} of the file."
     )
 }
 
-/// Whether `doc` should be reported as unreachable.
-///
-/// A root document is reachable by definition, and an author who wrote
-/// `:orphan:` has already said the omission is deliberate.
-fn is_orphan_warning_warranted(
-    path: &String,
-    analysis: &DocumentAnalysis,
-    index: &ProjectIndex,
-) -> bool {
-    !analysis.orphan && !index.root_documents.contains(path) && !index.page_order.contains(path)
+/// What is said about the document at `path` when it is one of several that
+/// could be the front page.
+fn ambiguous_front_page_message(path: &str) -> String {
+    let docname = SourceFormat::docname(path);
+    let remedy = orphan_remedy(path);
+    format!(
+        "Document '{path}' is not included in any toctree, and the site's 'root_doc' names no \
+         document. If this is the front page, set 'root_doc' to '{docname}'. Otherwise add it \
+         to a toctree, or write {remedy} of the file."
+    )
+}
+
+/// How the document at `path` says that no toctree is to list it.
+fn orphan_remedy(path: &str) -> &'static str {
+    match SourceFormat::of_path(path) {
+        Some(SourceFormat::Markdown) => "'orphan: true' in the front matter",
+        _ => "':orphan:' at the top",
+    }
+}
+
+/// Whether the navigation leads to the document at `path` from no root. A root
+/// document is reachable by definition.
+fn is_unreachable(path: &String, index: &ProjectIndex) -> bool {
+    !index.root_documents.contains(path) && !index.page_order.contains(path)
 }
 
 #[cfg(test)]
@@ -187,7 +217,7 @@ mod tests {
             .iter()
             .map(|doc| (doc.path.clone(), DocumentAnalysis::of(doc, None)))
             .collect();
-        collect_nav_diagnostics(&analyses, &index)
+        collect_nav_diagnostics(&analyses, &index, true)
     }
 
     fn codes(reported: &[DocumentDiagnostics]) -> Vec<DiagnosticCode> {
@@ -422,6 +452,95 @@ mod tests {
 
         // Then
         assert!(!codes(&reported).contains(&DiagnosticCode::ToctreeOrphanDocument));
+    }
+
+    /// A site whose front page, `docs/index.md`, no `root_doc` names, with
+    /// `others` beside the page it lists.
+    fn site_without_root_page(others: Vec<Document>) -> Vec<Document> {
+        let home = toctree_node(vec![document("a")], false);
+        let mut docs = vec![
+            Document::new("docs/index.md".to_string(), vec![home]),
+            Document::new("docs/a.md".to_string(), vec![]),
+        ];
+        docs.extend(others);
+        docs
+    }
+
+    #[test]
+    fn test_reports_each_document_that_could_be_the_front_page() {
+        // Given
+        let stray = Document::new("docs/stray.rst".to_string(), vec![]);
+
+        // When
+        let reported = diagnose(&site_without_root_page(vec![stray]));
+
+        // Then
+        assert_eq!(codes(&reported), [DiagnosticCode::ToctreeOrphanDocument; 2]);
+        let [home, stray] = &reported[..] else {
+            panic!("{reported:?}");
+        };
+        assert_eq!(home.source_path, "docs/index.md");
+        assert!(home.diagnostics[0].message.contains("to 'docs/index'"));
+        assert_eq!(stray.source_path, "docs/stray.rst");
+    }
+
+    #[test]
+    fn test_a_single_possible_front_page_is_not_reported() {
+        // Given a page marked as an orphan and one that another includes
+        let mut marked = Document::new("docs/marked.md".to_string(), vec![]);
+        marked
+            .metadata
+            .insert("orphan".to_string(), "True".to_string());
+        let part = Document::new("docs/part.md".to_string(), vec![]);
+        let mut docs = site_without_root_page(vec![marked, part]);
+        docs[0].source_files = vec!["docs/part.md".to_string()];
+
+        // When
+        let reported = diagnose(&docs);
+
+        // Then
+        assert!(reported.is_empty(), "{reported:?}");
+    }
+
+    #[test]
+    fn test_no_front_page_is_asked_for_where_none_can_be_set() {
+        // Given
+        let stray = Document::new("docs/stray.md".to_string(), vec![]);
+        let docs = site_without_root_page(vec![stray]);
+        let index =
+            super::super::build_project_index(&docs, "index", &rinx_entity::EntitySchema::empty());
+        let analyses = docs
+            .iter()
+            .map(|doc| (doc.path.clone(), DocumentAnalysis::of(doc, None)))
+            .collect();
+
+        // When
+        let reported = collect_nav_diagnostics(&analyses, &index, false);
+
+        // Then
+        assert!(reported.is_empty(), "{reported:?}");
+    }
+
+    #[test]
+    fn test_ambiguous_front_page_message_gives_the_remedy_of_the_format() {
+        // When / Then
+        assert!(ambiguous_front_page_message("d/a.rst").contains("':orphan:' at the top"));
+        assert!(ambiguous_front_page_message("d/a.md").contains("in the front matter"));
+    }
+
+    #[test]
+    fn test_is_unreachable_spares_roots_and_what_they_lead_to() {
+        // Given
+        let index = ProjectIndex {
+            root_documents: vec!["index.rst".to_string()],
+            page_order: vec!["index.rst".to_string(), "a.rst".to_string()],
+            ..ProjectIndex::default()
+        };
+
+        // When / Then
+        assert!(!is_unreachable(&"index.rst".to_string(), &index));
+        assert!(!is_unreachable(&"a.rst".to_string(), &index));
+        assert!(is_unreachable(&"b.rst".to_string(), &index));
     }
 
     #[test]

@@ -746,6 +746,11 @@ diagnostic_codes! {
     /// A document no toctree reaches, so a reader can only arrive at it by
     /// following a cross-reference. One that another document includes is not
     /// reported. Suppress with a leading `:orphan:` field.
+    ///
+    /// When the site's `root_doc` names no document, every document that no
+    /// toctree lists could be the front page. If there are several, each is
+    /// reported: set `root_doc` in `rinx.toml` (`conf.py` in a Sphinx project)
+    /// to the one that is.
     ToctreeOrphanDocument => "toctree.orphan-document",
     /// An entry naming a document of no library in its own library's `deps`.
     /// In a Bazel build a toctree is a dependency, so this fails the build

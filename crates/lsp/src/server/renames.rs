@@ -442,6 +442,7 @@ fn documents_with(
             &parsed.document,
             &parsed.source_map,
             parsed.reads.paths,
+            model,
         );
         Some((doc_path, indexed))
     };

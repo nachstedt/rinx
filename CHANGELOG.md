@@ -261,6 +261,9 @@ incompatible ways.
   that starts with a byte order mark.
 - A page that another page includes is no longer reported as
   `toctree.orphan-document`, as in Sphinx.
+- Pages in no toctree are reported when `root_doc` names no page, such as when the
+  front page is `docs/index.rst` and `rinx.toml` does not say so. The front page is
+  reported with them until `root_doc` names it.
 - A pattern in a `.. toctree::` with `:glob:` no longer lists a page a second time
   that stands above it in the same toctree.
 - A figure with `:align: center` has its picture in the middle, not only its caption.

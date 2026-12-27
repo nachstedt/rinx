@@ -93,6 +93,7 @@ fn test_symbols_place_an_included_definition_in_its_fragment() {
             &document,
             &source_map,
             BTreeSet::new(),
+            &ProjectModel::folder(PathBuf::from("/work/docs")),
         ),
     );
 

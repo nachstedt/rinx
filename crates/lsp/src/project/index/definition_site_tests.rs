@@ -13,6 +13,7 @@ fn indexed(doc_path: &str, source: &str) -> IndexedDocument {
         &parsed.document,
         &parsed.source_map,
         BTreeSet::new(),
+        &ProjectModel::folder(PathBuf::from("/work/docs")),
     )
 }
 
@@ -160,6 +161,7 @@ fn with_fragment() -> Project {
             &document,
             &source_map,
             BTreeSet::new(),
+            &ProjectModel::folder(PathBuf::from("/work/docs")),
         ),
     );
     folder
