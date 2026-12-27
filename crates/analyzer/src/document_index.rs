@@ -78,19 +78,11 @@ pub(crate) fn analyze_with_definitions<'m>(
         index.heading_slugs.insert(doc.path.clone(), slugs);
     }
 
-    // Each toctree is paired with the section it was written inside, which the
-    // outline pass computed in the same walk — the renderer needs both to put
-    // a toctree's entries where the author wrote the directive.
     let toctrees: Vec<rinx_index::DocumentToctree> = collect_toctrees(&doc.nodes)
         .into_iter()
         .cloned()
-        .zip(
-            analysis
-                .toctree_sections
-                .into_iter()
-                .chain(std::iter::repeat(None)),
-        )
-        .map(|(toctree, section)| rinx_index::DocumentToctree { toctree, section })
+        .zip(analysis.toctree_places)
+        .map(|(toctree, place)| rinx_index::DocumentToctree { toctree, place })
         .collect();
     if !toctrees.is_empty() {
         index.toctrees.insert(doc.path.clone(), toctrees);

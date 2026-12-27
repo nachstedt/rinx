@@ -12,11 +12,13 @@
 //! ([`DocumentOutline::object_sections`]), but for a `.. py:module::`: in Sphinx
 //! its content stands on the page itself, so its sections are listed like any.
 
+use std::collections::BTreeMap;
+
 use rinx_ast::{
     Directive, DocumentAnchors, DomainObjectBody, InlineNode, Node, PageBlock, SectionId,
     collect_toctrees, inline_plain_text, page_blocks, page_headings, walk_nodes,
 };
-use rinx_index::{DocumentOutline, LinkedHeading, OutlineSection};
+use rinx_index::{DocumentOutline, LinkedHeading, OutlineSection, ToctreeParent, ToctreePlace};
 
 /// Builds the outline of `nodes`, a document's top-level node list.
 ///
@@ -41,18 +43,6 @@ pub(super) fn build_document_outline(
     anchors: &DocumentAnchors,
 ) -> DocumentAnalysis {
     let blocks = page_blocks(nodes);
-    // A toctree's entries belong where the directive was written — under the
-    // section enclosing it — because that is where Sphinx splices them into the
-    // document's own section tree. Recording the enclosing section here is what
-    // lets the renderer reproduce that without a second traversal. One inside a
-    // box belongs to the section the box is in.
-    let mut toctree_sections: Vec<Option<SectionId>> = Vec::new();
-    for block in &blocks {
-        let enclosing = block.sections.last().and_then(|it| anchors.section(it));
-        let toctrees = collect_toctrees(std::slice::from_ref(block.node));
-        toctree_sections.extend(toctrees.iter().map(|_| enclosing.cloned()));
-    }
-
     let sections = unwrap_single_title(section_tree(&blocks, anchors));
     let headings = page_headings(nodes);
     // The title was unwrapped exactly when it is no longer among the sections.
@@ -60,13 +50,8 @@ pub(super) fn build_document_outline(
     let title_heading = headings
         .first()
         .filter(|heading| anchors.section(heading).is_some_and(|id| !is_section(id)));
-    // A toctree written under the lone title heading is written under the
-    // *document*, since that heading is not itself a section here.
-    if let Some(title) = title_heading {
-        for placement in &mut toctree_sections {
-            placement.take_if(|section| anchors.section(title) == Some(section));
-        }
-    }
+    let lone_title = title_heading.and_then(|heading| anchors.section(heading));
+    let toctree_places = toctree_places(&blocks, lone_title, anchors);
     let title = title_heading.and_then(|heading| linked_heading(heading, anchors));
 
     let title_section = headings
@@ -81,9 +66,43 @@ pub(super) fn build_document_outline(
             title_section,
             object_sections: object_sections(nodes, anchors),
         },
-        toctree_sections,
+        toctree_places,
         title,
     }
+}
+
+/// Where each toctree in `blocks`, a page's, stands. One inside a box is in the
+/// section the box is in. `lone_title` is the title that is no section of the
+/// outline.
+fn toctree_places(
+    blocks: &[PageBlock<'_>],
+    lone_title: Option<&SectionId>,
+    anchors: &DocumentAnchors,
+) -> Vec<ToctreePlace> {
+    let mut places = Vec::new();
+    // How many sections started so far directly in each, and on the page.
+    let mut started: BTreeMap<Option<&SectionId>, usize> = BTreeMap::new();
+    for block in blocks {
+        let mut around = block.sections.iter().rev();
+        if matches!(block.node, Node::Heading { .. }) {
+            around.next();
+            let parent = around.next().and_then(|it| anchors.section(it));
+            *started.entry(parent).or_default() += 1;
+            continue;
+        }
+        let section = around.next().and_then(|it| anchors.section(it));
+        let place = ToctreePlace {
+            parent: match section {
+                None => ToctreeParent::Page,
+                Some(id) if lone_title == Some(id) => ToctreeParent::Title,
+                Some(id) => ToctreeParent::Section(id.clone()),
+            },
+            sections_before: started.get(&section).copied().unwrap_or_default(),
+        };
+        let toctrees = collect_toctrees(std::slice::from_ref(block.node));
+        places.extend(toctrees.iter().map(|_| place.clone()));
+    }
+    places
 }
 
 /// The sections in the content of each domain object in `nodes`, wherever it
@@ -149,15 +168,11 @@ fn linked_heading(heading: &Node, anchors: &DocumentAnchors) -> Option<LinkedHea
 /// One document's structural analysis: its section outline, and where each of
 /// its `.. toctree::` directives sits within it.
 ///
-/// The two travel together because they come from one walk — a toctree's
-/// placement is the section stack's state at the moment the directive is
-/// reached, which only this pass knows.
+/// The two travel together because they come from one list of blocks.
 pub(super) struct DocumentAnalysis {
     pub outline: DocumentOutline,
-    /// For each toctree in the document, in document order, the section it was
-    /// written inside — `None` when it was written before the first section,
-    /// or directly under a lone title heading.
-    pub toctree_sections: Vec<Option<SectionId>>,
+    /// Where each toctree of the document stands, in document order.
+    pub toctree_places: Vec<ToctreePlace>,
     /// The lone title heading, which is no section of `outline`.
     pub title: Option<LinkedHeading>,
 }
@@ -216,6 +231,79 @@ mod tests {
         Node::directive(rinx_ast::Directive::Toctree(rinx_ast::Toctree::default()))
     }
 
+    /// What each toctree is in, `*` for the lone title, and how many sections
+    /// there stand above it.
+    fn places(analysis: &DocumentAnalysis) -> Vec<String> {
+        let places = analysis.toctree_places.iter().map(|place| {
+            let parent = match &place.parent {
+                ToctreeParent::Page => "page",
+                ToctreeParent::Title => "*",
+                ToctreeParent::Section(id) => id.as_str(),
+            };
+            format!("{parent} {}", place.sections_before)
+        });
+        places.collect()
+    }
+
+    #[test]
+    fn test_toctree_places_count_the_sections_above_in_the_same_parent() {
+        // Given
+        let nodes = [
+            heading(1, "Guide"),
+            heading(2, "One"),
+            heading(3, "Sub"),
+            heading(3, "Below"),
+            toctree_node(),
+            heading(2, "Two"),
+            Node::SectionEnd {
+                level: 1,
+                block: None,
+            },
+            toctree_node(),
+        ];
+        let anchors = DocumentAnchors::of(&nodes);
+        let guide = SectionId::from_title("Guide");
+
+        // When
+        let places = toctree_places(&page_blocks(&nodes), Some(&guide), &anchors);
+
+        // Then
+        let below = ToctreePlace {
+            parent: ToctreeParent::Section(SectionId::from_title("Below")),
+            sections_before: 0,
+        };
+        let last = ToctreePlace {
+            parent: ToctreeParent::Title,
+            sections_before: 2,
+        };
+        assert_eq!(places, [below, last]);
+    }
+
+    #[test]
+    fn test_toctrees_outside_the_titles_are_placed_on_the_page() {
+        // Given
+        let lone = [toctree_node(), heading(1, "Guide"), toctree_node()];
+        let several = [
+            toctree_node(),
+            heading(1, "One"),
+            toctree_node(),
+            heading(1, "Two"),
+        ];
+        let cases: [(&[Node], &[&str]); 3] = [
+            (&lone, &["page 0", "* 0"]),
+            (&several, &["page 0", "one 0"]),
+            (&lone[..1], &["page 0"]),
+        ];
+
+        for (nodes, expected) in cases {
+            // When
+            let analysis = build_document_outline(nodes, &DocumentAnchors::of(nodes));
+
+            // Then
+            assert_eq!(places(&analysis), expected);
+        }
+    }
+
     #[test]
     fn test_toctree_before_any_section_is_placed_at_the_document_level() {
         // Given — the overwhelmingly common `index.rst` shape.
@@ -225,7 +313,7 @@ mod tests {
         let analysis = build_document_outline(&nodes, &DocumentAnchors::of(&nodes));
 
         // Then
-        assert_eq!(analysis.toctree_sections, vec![None]);
+        assert_eq!(places(&analysis), ["* 0"]);
     }
 
     #[test]
@@ -238,10 +326,7 @@ mod tests {
         let analysis = build_document_outline(&nodes, &DocumentAnchors::of(&nodes));
 
         // Then
-        assert_eq!(
-            analysis.toctree_sections,
-            vec![Some(rinx_ast::SectionId::from_title("Advanced"))]
-        );
+        assert_eq!(places(&analysis), ["advanced 0"]);
     }
 
     #[test]
@@ -258,10 +343,7 @@ mod tests {
         let analysis = build_document_outline(&nodes, &DocumentAnchors::of(&nodes));
 
         // Then
-        assert_eq!(
-            analysis.toctree_sections,
-            vec![Some(rinx_ast::SectionId::from_title("Advanced"))]
-        );
+        assert_eq!(places(&analysis), ["advanced 0"]);
     }
 
     #[test]
@@ -278,10 +360,7 @@ mod tests {
         let analysis = build_document_outline(&nodes, &DocumentAnchors::of(&nodes));
 
         // Then
-        assert_eq!(
-            analysis.toctree_sections,
-            vec![Some(rinx_ast::SectionId::from_title("Tuning"))]
-        );
+        assert_eq!(places(&analysis), ["tuning 0"]);
     }
 
     #[test]
@@ -333,7 +412,7 @@ mod tests {
         let analysis = build_document_outline(&nodes, &DocumentAnchors::of(&nodes));
 
         // Then
-        assert_eq!(analysis.toctree_sections, vec![None]);
+        assert_eq!(places(&analysis), ["* 0"]);
     }
 
     #[test]
@@ -350,10 +429,7 @@ mod tests {
         let analysis = build_document_outline(&nodes, &DocumentAnchors::of(&nodes));
 
         // Then
-        assert_eq!(
-            analysis.toctree_sections,
-            vec![None, Some(rinx_ast::SectionId::from_title("Advanced"))]
-        );
+        assert_eq!(places(&analysis), ["* 0", "advanced 0"]);
     }
 
     #[test]
@@ -499,8 +575,7 @@ mod tests {
             shape(&analysis.outline.sections),
             "Around(Embedded(Deeper),Below)"
         );
-        let around = Some(SectionId::from_title("Around"));
-        assert_eq!(analysis.toctree_sections, [around, None]);
+        assert_eq!(places(&analysis), ["around 1", "* 1"]);
     }
 
     #[test]
@@ -518,7 +593,7 @@ mod tests {
 
         // Then
         assert_eq!(shape(&analysis.outline.sections), "Embedded,Page");
-        assert_eq!(analysis.toctree_sections, [None]);
+        assert_eq!(places(&analysis), ["page 1"]);
     }
 
     #[test]
@@ -732,8 +807,7 @@ mod tests {
         let analysis = build_document_outline(&nodes, &DocumentAnchors::of(&nodes));
 
         // Then
-        let b = Some(SectionId::from_title("B"));
-        assert_eq!(analysis.toctree_sections, [None, b, None]);
+        assert_eq!(places(&analysis), ["* 0", "b 0", "page 1"]);
         assert_eq!(
             analysis.title.map(|title| title.title).as_deref(),
             Some("Title")

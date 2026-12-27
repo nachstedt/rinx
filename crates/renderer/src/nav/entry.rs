@@ -24,8 +24,9 @@ pub enum ResolvedNavEntry {
         secnumber: Option<Vec<usize>>,
         /// Whether this entry is the page currently being rendered.
         is_current: bool,
-        /// Whether this entry is an ancestor of the page being rendered, so a
-        /// template can keep the path to the current page expanded.
+        /// Whether this entry is an ancestor of the page being rendered, or a
+        /// further title of it, so a template can keep what is around and in
+        /// the current page expanded.
         is_ancestor: bool,
         children: Vec<Self>,
     },

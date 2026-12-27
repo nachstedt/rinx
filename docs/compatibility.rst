@@ -280,6 +280,10 @@ Directives
        (``.. toctree::``)
      - 🔶
      - - ``:class:`` is not supported.
+       - The title an entry gives to a page with several top-level titles
+         replaces the first of them; Sphinx ignores it.
+       - A page too deep for ``:numbered: 2`` in one toctree gets its number
+         from another that lists it higher up; Sphinx may leave it without one.
    * - :doc:`Code blocks <features/code/code_blocks>` (``.. code-block::``)
      - ✅ ℹ️
      - - Other grammars than Pygments'; sessions and tracebacks are not

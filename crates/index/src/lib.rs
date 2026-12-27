@@ -5,7 +5,8 @@
 //! it links into. Pure data, no indexing/traversal logic — see
 //! `rinx_analyzer` for how a `ProjectIndex` gets built. The exceptions are how a
 //! document's own hyperlink targets answer its references (`hyperlink_target`,
-//! `anonymous_links`), which the analyzer and the renderer must agree on.
+//! `anonymous_links`) and in which order a toctree lists what a page holds
+//! (`page_toc`), which the analyzer and the renderer must agree on.
 
 mod aliased_target;
 mod ambiguous_definitions;
@@ -25,6 +26,7 @@ mod href;
 mod hyperlink_target;
 mod linked_heading;
 mod module_entry;
+mod page_toc;
 mod project_index;
 mod section_numbers;
 mod special_page;
@@ -34,7 +36,9 @@ mod term_lookup;
 pub use aliased_target::AliasedTarget;
 pub use ambiguous_definitions::AmbiguousDefinitions;
 pub use definition_sites::{DefinitionKey, DefinitionSite, DefinitionSites, NameRange};
-pub use document_outline::{DocumentOutline, DocumentToctree, OutlineSection};
+pub use document_outline::{
+    DocumentOutline, DocumentToctree, OutlineSection, ToctreeParent, ToctreePlace,
+};
 pub use domain_index::{DomainIndex, UnknownDomainIndex};
 pub use element_numbering::{
     DEFAULT_NUMFIG_SECNUM_DEPTH, ElementNumbers, NumberingStep, NumrefSubject, NumrefTarget,
@@ -55,6 +59,7 @@ pub use href::{page_path, relative_doc_href, relocated_uri};
 pub use hyperlink_target::DocumentHyperlinkTargets;
 pub use linked_heading::LinkedHeading;
 pub use module_entry::ModuleEntry;
+pub use page_toc::TocItem;
 pub use project_index::ProjectIndex;
 pub use section_numbers::DocumentNumbers;
 pub use special_page::{SEARCH_PAGE, SpecialPage};

@@ -432,6 +432,68 @@ fn test_toctrees_lead_through_pages_of_both_formats_alike() {
 }
 
 #[test]
+fn test_toctrees_list_and_number_a_page_in_the_order_it_is_written() {
+    // Given a page with a page above its title, one above its first section and
+    // one in it, a page with two titles, and one with a toctree alone
+    let rst = [
+        (
+            "index.rst",
+            "I\n=\n\n.. toctree::\n   :numbered:\n\n   a\n   two\n   none\n",
+        ),
+        (
+            "a.rst",
+            ".. toctree::\n\n   p\n\nA\n=\n\n.. toctree::\n\n   q\n\nOne\n---\n\n\
+             .. toctree::\n\n   r\n\nTwo\n---\n",
+        ),
+        ("two.rst", "First\n=====\n\nSecond\n======\n"),
+        ("none.rst", ".. toctree::\n\n   s\n"),
+        ("p.rst", "P\n=\n"),
+        ("q.rst", "Q\n=\n"),
+        ("r.rst", "R\n=\n"),
+        ("s.rst", "S\n=\n"),
+    ];
+    let markdown = [
+        (
+            "index.md",
+            "# I\n\n```{toctree}\n:numbered:\n\na\ntwo\nnone\n```\n",
+        ),
+        (
+            "a.md",
+            "```{toctree}\np\n```\n\n# A\n\n```{toctree}\nq\n```\n\n## One\n\n\
+             ```{toctree}\nr\n```\n\n## Two\n",
+        ),
+        ("two.md", "# First\n\n# Second\n"),
+        ("none.md", "```{toctree}\ns\n```\n"),
+        ("p.md", "# P\n"),
+        ("q.md", "# Q\n"),
+        ("r.md", "# R\n"),
+        ("s.md", "# S\n"),
+    ];
+
+    // When
+    let (from_rst, _) = build("page_order_rst", &rst, &[]);
+    let (from_markdown, _) = build("page_order_markdown", &markdown, &[]);
+
+    // Then — as in Sphinx 9.0.4
+    let expected = [
+        "1. P",
+        "2. A",
+        "2.1. Q",
+        "2.2. One",
+        "2.2.1. R",
+        "2.3. Two",
+        "3. First",
+        "4. Second",
+        "5. S",
+    ];
+    for html in [&from_rst, &from_markdown] {
+        let (_, body) = html[0].split_once("</nav>").expect("a sidebar");
+        assert_eq!(links(body), expected);
+        assert!(html[6].contains("2.2.1. </span>R</h1>"), "{}", html[6]);
+    }
+}
+
+#[test]
 fn test_a_page_that_another_includes_is_no_orphan() {
     // Given: each format includes a page of the other, and one is only shown
     let home =

@@ -58,14 +58,8 @@ impl DocumentNumbers {
         self.numbers.get(id.as_str()).map(Vec::as_slice)
     }
 
-    /// The number Sphinx gives whatever is inside `section`: that section's
-    /// own number, or — for a section too deep to be numbered, for the title,
-    /// and for content outside every section — the document's.
-    ///
-    /// Sphinx's own fallback, which it applies both while numbering figures
-    /// and while resolving a `:numref:` to a section label. It is not the
-    /// enclosing section's number: a section below `:numbered:`'s depth shows
-    /// the document's, however deep it is.
+    /// The number a `:numref:` to `section` shows: that section's own, or the
+    /// document's for its title and for a section too deep to be numbered.
     #[must_use]
     pub fn number_at(&self, section: Option<&SectionId>) -> Option<&[usize]> {
         section

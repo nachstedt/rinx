@@ -207,6 +207,15 @@ incompatible ways.
 
 ### Fixed
 
+- The pages of a `.. toctree::` are listed and numbered where it stands among the
+  sections of its page, as in Sphinx: those in section 1.1 count from 1.1.1, not
+  after the last section. Several top-level titles of a page stand side by side, a
+  page without a title leaves its place to the pages it lists, which were missing,
+  and `:titlesonly:` keeps pages listed inside a section. `:numbered: 2` numbers no
+  page below the second level, and `self` takes no number.
+- With `numfig_secnum_depth` above 1, a figure in a section too deep for
+  `:numbered:` takes its number from the section around it, as in Sphinx, not from
+  the page.
 - A heading in the content of a domain object, such as `.. py:class::`, has an `id`
   like any other, so references, links and the search lead to it. A later heading
   of the same title gets a number: `usage-1`. Toctrees and `.. contents::` list

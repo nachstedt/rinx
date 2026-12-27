@@ -21,6 +21,9 @@ the previous page.
       tools
       ```
 
+Pages are listed where the directive stands: those in a section go below that
+section, in the sidebar and in the numbers too.
+
 An entry is the path of a page without ``.rst`` or ``.md``, relative to the page you write
 on. One that starts with ``/`` is relative to the root of the workspace.
 
@@ -209,6 +212,10 @@ Differences from Sphinx
 - An entry without a page fails the build, and so does a pattern that fits
   nothing.
 - The ``class`` option is not supported.
+- The title an entry gives to a page with several top-level titles replaces the
+  first of them. Sphinx ignores it.
+- A page that stands too deep for ``:numbered: 2`` in one list gets its number from
+  another that lists it higher up. Sphinx may leave it without one.
 - Of the fields at the top of a page, only ``orphan`` and ``no-search``, which
   leaves the page out of the :ref:`search <no-search>`, have a meaning. In
   Markdown, ``myst`` has one too: it holds :ref:`settings of the page <front-matter>`.

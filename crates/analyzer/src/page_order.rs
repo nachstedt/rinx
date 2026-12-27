@@ -66,7 +66,7 @@ fn visit(
 mod tests {
     use super::*;
     use rinx_ast::{TocEntry, Toctree, ToctreeFlag, ToctreeOptions};
-    use rinx_index::DocumentToctree;
+    use rinx_index::{DocumentToctree, ToctreePlace};
 
     fn toctree(docnames: &[&str]) -> Toctree {
         Toctree {
@@ -85,7 +85,7 @@ mod tests {
     fn placed(toctree: Toctree) -> DocumentToctree {
         DocumentToctree {
             toctree,
-            section: None,
+            place: ToctreePlace::default(),
         }
     }
 
