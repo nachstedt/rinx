@@ -25,6 +25,10 @@ pub enum BrokenLinkKind {
     OptionReference { case_variants: Vec<String> },
     /// An `:eq:` role (`InlineNode::EquationReference`).
     EquationReference,
+    /// An `\eqref` in a formula to a `\label` that is on no line of that same
+    /// formula with a number of its own. rinx converts each formula on its own, and
+    /// one that it numbers as a whole has no numbered lines but by `\tag`.
+    LatexEquationReference,
     /// A domain-object role (`:func:`, `:py:func:`, etc.). Carries the object
     /// type the role asked for (e.g. `py:function`) — the "missed type", known
     /// at the point resolution failed and worth surfacing in diagnostics even
@@ -154,7 +158,9 @@ impl BrokenLinkKind {
             Self::AnonymousReference => DiagnosticCode::LinkBrokenAnonymous,
             Self::TermReference => DiagnosticCode::LinkBrokenTerm,
             Self::OptionReference { .. } => DiagnosticCode::LinkBrokenOption,
-            Self::EquationReference => DiagnosticCode::LinkBrokenEquation,
+            Self::EquationReference | Self::LatexEquationReference => {
+                DiagnosticCode::LinkBrokenEquation
+            }
             Self::EntityReference(_) => DiagnosticCode::EntityUnknownTarget,
             Self::EntityTypeMismatch { .. } => DiagnosticCode::EntityRoleTypeMismatch,
             Self::DomainObjectReference { .. } => DiagnosticCode::LinkBrokenObject,
@@ -212,7 +218,7 @@ impl BrokenLinkKind {
             Self::AnonymousReference => "anonymous reference",
             Self::TermReference => "term",
             Self::OptionReference { .. } => "option",
-            Self::EquationReference => "equation",
+            Self::EquationReference | Self::LatexEquationReference => "equation",
             Self::EntityReference(_) => "entity",
             Self::EntityTypeMismatch { .. } => "entity type mismatch",
             Self::DomainObjectReference { .. } => "domain object",
@@ -297,6 +303,11 @@ impl BrokenLinkKind {
                 object_type.domain_qualified_str(),
                 candidates.join(", ")
             ),
+            Self::LatexEquationReference => {
+                " (\\eqref finds only a \\label of the same formula, on a line with a \\tag or a \
+                 number of its own; an equation that rinx numbers has none)"
+                    .to_string()
+            }
             Self::Link => " (no label, heading or anything else has this name)".to_string(),
             Self::LinkToPath => " (there is no such document or name; a file has to be in the \
                                  library's downloads)"
@@ -569,6 +580,20 @@ mod tests {
         assert_eq!(
             link(target, "setup").message(),
             "broken ambiguous target 'setup' (defined more than once in a.rst)"
+        );
+    }
+
+    #[test]
+    fn test_a_broken_eqref_says_what_it_finds() {
+        // Given
+        let eqref = link(BrokenLinkKind::LatexEquationReference, "x");
+
+        // When / Then
+        assert_eq!(eqref.code(), DiagnosticCode::LinkBrokenEquation);
+        assert_eq!(
+            eqref.message(),
+            "broken equation 'x' (\\eqref finds only a \\label of the same formula, on a line \
+             with a \\tag or a number of its own; an equation that rinx numbers has none)"
         );
     }
 

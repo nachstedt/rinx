@@ -79,14 +79,14 @@ pub(crate) fn render_inline(
         rinx_ast::InlineNode::InternalTarget { text, name } => {
             render_internal_target(html, text, ctx.claim_target_id(Some(name.value())));
         }
-        // Self-contained despite carrying a span: rendering an equation needs
-        // the math backend, not the index.
+        // Self-contained although it can report a broken link: a formula refers
+        // to its own equations only, which the math backend knows, not the index.
         rinx_ast::InlineNode::Math {
             latex,
             display,
             span,
         } => {
-            render_inline_math(html, latex, *display, *span, ctx.math, ctx.math_errors);
+            render_inline_math(html, latex, *display, *span, ctx);
         }
         // Self-contained like `:math:`: highlighting needs the backend, not
         // the index.

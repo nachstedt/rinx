@@ -98,13 +98,15 @@ pub(super) fn render_math(html: &mut String, directive: &Directive, ctx: &mut Re
         ctx.leave_unsearched(&html[from..]);
     }
 
-    let mathml = if numbered.is_some() {
+    let formula = if numbered.is_some() {
         ctx.math.to_html_without_numbers(&latex)
     } else {
         ctx.math.to_html(&latex, MathDisplay::Block)
     };
-    match mathml {
-        Ok(mathml) => html.push_str(&mathml),
+    match formula {
+        Ok(formula) => {
+            formula.write(&mut ctx.links.writer(html), *span, ctx.broken_links);
+        }
         Err(message) => {
             // Not `latex`, which may have an environment the author did not write.
             let written = parts.join("\n\n");

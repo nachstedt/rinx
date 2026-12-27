@@ -191,6 +191,11 @@ Differences from Sphinx
   same.
 - An equation with ``label`` and ``nowrap`` shows its number. In Sphinx only
   ``eq`` does.
+- ``\eqref`` finds only a ``\label`` of the same formula, on a line with a ``\tag`` or
+  a number of its own. An equation that rinx numbers has a single number and no
+  numbered lines, so its lines need a ``\tag``. Any other ``\eqref`` is a warning,
+  while MathJax can be set up to link it. To refer to another equation, give it a
+  ``label`` and use ``eq``.
 - ``math_number_all`` and ``math_numfig`` are not supported.
 - The role ``math:numref`` is not supported. ``eq`` does the same.
 - Two labels that differ only in punctuation, such as ``a_b`` and ``a b``, get

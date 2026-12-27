@@ -84,7 +84,9 @@ diagnostic_codes! {
     LinkBrokenTerm => "link.broken-term",
     /// An `:option:` naming no `.. option::` definition.
     LinkBrokenOption => "link.broken-option",
-    /// An `:eq:` naming no labeled `.. math::`.
+    /// An `:eq:` naming no labeled `.. math::`, or an `\eqref` in a formula naming
+    /// no `\label` of the same formula, on a line with a `\tag` or a number of its
+    /// own. An equation that rinx numbers has no such line without a `\tag`.
     LinkBrokenEquation => "link.broken-eq",
     /// A domain-object role (`:func:`, `:py:class:`, …) that resolved to nothing.
     LinkBrokenObject => "link.broken-object",

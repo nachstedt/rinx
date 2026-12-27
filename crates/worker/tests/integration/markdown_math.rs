@@ -301,3 +301,37 @@ fn test_a_faulty_formula_is_shown_as_written_in_either_format() {
     );
     assert!(pages[1].contains(a), "{}", pages[1]);
 }
+
+#[test]
+fn test_a_reference_to_a_label_of_another_formula_is_reported_in_either_format() {
+    // Given — `x` has its label in another formula, `y` in none, `z` in its own
+    let align = "\\begin{align}\na \\label{x} \\\\\nb\n\\end{align}";
+    let own = "\\begin{align}\nc \\tag{7} \\label{z} \\\\\n\\eqref{z}\n\\end{align}";
+    let markdown = format!(
+        "{align}\n\n{own}\n\na $\\eqref{{x}}$ and $$b \\eqref{{y}}$$\n\n\
+         ```{{math}}\n\\eqref{{x}}\n```\n\n% noqa: link.broken-eq\n{{math}}`\\eqref{{x}}`\n"
+    );
+    let directive = |body: &str| {
+        let body = body.replace('\n', "\n   ");
+        format!(".. math::\n   :nowrap:\n\n   {body}\n\n")
+    };
+    let rst = format!(
+        ":orphan:\n\n{}{}a :math:`\\eqref{{x}}`\n\n.. math:: \\eqref{{y}}\n\n\
+         .. noqa: link.broken-eq\n\n:math:`\\eqref{{x}}`\n",
+        directive(align),
+        directive(own)
+    );
+
+    // When
+    let (pages, found) = site(&[("a.md", &markdown), ("b.rst", &rst)]);
+
+    // Then
+    let places = ["11:3", "11:19", "14:1", "19:3", "21:11"];
+    assert_eq!(found, places.map(|at| format!("link.broken-eq {at}")));
+    let broken = "<mtext><a href=\"#\" class=\"broken-link\">(??)</a></mtext>";
+    for (page, count) in pages.iter().zip([4, 3]) {
+        assert_eq!(page.matches(broken).count(), count, "{page}");
+        assert_eq!(page.matches("(??)").count(), count, "{page}");
+        assert!(page.contains("<a href=\"#z\">(7)</a>"), "{page}");
+    }
+}

@@ -1197,6 +1197,7 @@ dependencies = [
  "minijinja",
  "octicons-pack",
  "pathdiff",
+ "percent-encoding",
  "plotters",
  "rinx_ast",
  "rinx_entity",

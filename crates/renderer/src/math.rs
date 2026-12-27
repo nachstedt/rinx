@@ -14,6 +14,7 @@
 mod macros;
 mod meaning;
 mod nesting;
+mod references;
 mod stretch;
 mod tokens;
 
@@ -22,6 +23,9 @@ use std::cell::OnceCell;
 
 use math_core::{LatexToMathML, MathCoreConfig, MathDisplay, TaggingStrategy};
 use rinx_ast::{DiagnosticCode, Span};
+
+use crate::BrokenLink;
+use crate::link::LinkWriter;
 
 /// LaTeX the math backend rejected, reported while rendering.
 ///
@@ -43,6 +47,31 @@ impl MathError {
     #[must_use]
     pub const fn code(&self) -> DiagnosticCode {
         DiagnosticCode::MathInvalidLatex
+    }
+}
+
+/// A formula that `math-core` converted.
+#[derive(Debug, PartialEq, Eq)]
+pub(crate) struct Formula {
+    /// As `math-core` draws it, with a dead link for a reference it cannot resolve.
+    mathml: String,
+    has_broken_references: bool,
+}
+
+impl Formula {
+    /// Writes the formula, which stands at `span`. An `\eqref` in it that leads
+    /// nowhere is drawn as a broken link and reported.
+    pub(crate) fn write(
+        &self,
+        html: &mut LinkWriter<'_>,
+        span: Option<Span>,
+        broken_links: &mut Vec<BrokenLink>,
+    ) {
+        if self.has_broken_references {
+            references::write_with_broken_references(html, &self.mathml, span, broken_links);
+        } else {
+            html.push_str(&self.mathml);
+        }
     }
 }
 
@@ -80,7 +109,7 @@ impl MathRenderer {
         }
     }
 
-    /// Renders one equation, returning `MathML` on success and the message to
+    /// Converts one equation, returning the formula on success and the message to
     /// warn with on failure: [`refused_latex`] is what the page then shows.
     ///
     /// Uses `math-core`'s *local* state deliberately: its global state exists
@@ -88,13 +117,13 @@ impl MathRenderer {
     /// numbers equations itself, per document (see
     /// [`rinx_ast::DocumentAnchors`]). Letting both count would
     /// produce two disagreeing sets of numbers on one page.
-    pub(crate) fn to_html(&self, latex: &str, display: MathDisplay) -> Result<String, String> {
+    pub(crate) fn to_html(&self, latex: &str, display: MathDisplay) -> Result<Formula, String> {
         convert(&self.converter, latex, display)
     }
 
     /// The same as [`Self::to_html`] for a block of which rinx writes the
     /// number, so that a `\begin{align}` in it writes none.
-    pub(crate) fn to_html_without_numbers(&self, latex: &str) -> Result<String, String> {
+    pub(crate) fn to_html_without_numbers(&self, latex: &str) -> Result<Formula, String> {
         let converter = self
             .without_numbers
             .get_or_init(|| converter(TaggingStrategy::None));
@@ -104,10 +133,17 @@ impl MathRenderer {
 
 /// What `converter` makes of `latex`, drawn as `display` says, or why it rejects
 /// it.
-fn convert(converter: &LatexToMathML, latex: &str, display: MathDisplay) -> Result<String, String> {
+fn convert(
+    converter: &LatexToMathML,
+    latex: &str,
+    display: MathDisplay,
+) -> Result<Formula, String> {
     nesting::levels(latex).map_err(nesting::TooMuch::message)?;
     match converter.convert_with_local_state(latex, display) {
-        Ok(result) => Ok(stretch::stretch_sized_operators(&result.mathml)),
+        Ok(result) => Ok(Formula {
+            mathml: stretch::stretch_sized_operators(&result.mathml),
+            has_broken_references: result.warnings.has_undefined_references(),
+        }),
         Err(error) => Err(on_one_line(&error.error_message())),
     }
 }
@@ -189,6 +225,7 @@ fn ready_to_append(latex: &str) -> Cow<'_, str> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::link::LinkState;
 
     #[test]
     fn test_assemble_latex_leaves_a_single_plain_equation_alone() {
@@ -297,7 +334,7 @@ mod tests {
             let drawn = renderer.to_html(&assemble_latex(&parts), MathDisplay::Block);
 
             // Then
-            let drawn = drawn.expect("a comment is valid LaTeX");
+            let drawn = drawn.expect("a comment is valid LaTeX").mathml;
             assert_eq!(drawn.matches("<mtr").count(), 2, "{body:?}: {drawn}");
         }
     }
@@ -310,7 +347,8 @@ mod tests {
         // When
         let html = renderer
             .to_html("a + b", MathDisplay::Inline)
-            .expect("valid LaTeX should convert");
+            .expect("valid LaTeX should convert")
+            .mathml;
 
         // Then
         assert!(html.starts_with("<math>"), "{html}");
@@ -323,7 +361,8 @@ mod tests {
         let renderer = MathRenderer::new();
         let html = renderer
             .to_html("x^2", MathDisplay::Inline)
-            .expect("valid LaTeX should convert");
+            .expect("valid LaTeX should convert")
+            .mathml;
 
         // When
         let searched = crate::page::searched_markup(html.clone());
@@ -342,7 +381,8 @@ mod tests {
         // When
         let html = renderer
             .to_html("a + b", MathDisplay::Block)
-            .expect("valid LaTeX should convert");
+            .expect("valid LaTeX should convert")
+            .mathml;
 
         // Then
         assert!(html.starts_with("<math display=\"block\">"), "{html}");
@@ -356,7 +396,8 @@ mod tests {
         // When
         let html = renderer
             .to_html("x^2", MathDisplay::Inline)
-            .expect("valid LaTeX should convert");
+            .expect("valid LaTeX should convert")
+            .mathml;
 
         // Then the original markup survives in the output
         assert!(
@@ -376,7 +417,8 @@ mod tests {
                 r"\begin{aligned}a &= b \\ c &= d\end{aligned}",
                 MathDisplay::Block,
             )
-            .expect("aligned is supported");
+            .expect("aligned is supported")
+            .mathml;
 
         // Then
         assert!(html.contains("<mtable"), "{html}");
@@ -393,8 +435,8 @@ mod tests {
         let without = renderer.to_html_without_numbers(latex);
 
         // Then
-        assert!(numbered.expect("align is supported").contains("(2)"));
-        let without = without.expect("align is supported");
+        assert!(numbered.expect("align is supported").mathml.contains("(2)"));
+        let without = without.expect("align is supported").mathml;
         assert!(!without.contains("(1)"), "{without}");
         assert!(renderer.to_html_without_numbers(r"\nonesuch").is_err());
     }
@@ -413,7 +455,7 @@ mod tests {
 
             // Then
             for html in drawn {
-                let html = html.expect("the logos are known");
+                let html = html.expect("the logos are known").mathml;
                 let texts = html.split("<mtext").skip(1);
                 let texts = texts.filter_map(|text| text.split(['>', '<']).nth(1));
                 assert_eq!(texts.collect::<String>(), letters, "{html}");
@@ -441,7 +483,7 @@ mod tests {
                 let in_braces = format!(r"a \math{class}{{{delimiter}}} b");
                 let html = [direct, by_macro, in_braces].map(|latex| {
                     let html = renderer.to_html(&latex, MathDisplay::Inline);
-                    html.expect("it is valid LaTeX")
+                    html.expect("it is valid LaTeX").mathml
                 });
 
                 // Then it has its size and may grow to it. In braces,
@@ -465,7 +507,7 @@ mod tests {
         let html = renderer.to_html(latex, MathDisplay::Inline);
 
         // Then
-        let html = html.expect("it is valid LaTeX");
+        let html = html.expect("it is valid LaTeX").mathml;
         assert_eq!(html.matches("stretchy=").count(), 1, "{html}");
         assert!(html.contains("<mo stretchy=\"true\""), "{html}");
     }
@@ -479,7 +521,7 @@ mod tests {
         let html = renderer.to_html(r"\renewcommand{\TeX}{y}\TeX", MathDisplay::Inline);
 
         // Then
-        let html = html.expect("a macro may be redefined");
+        let html = html.expect("a macro may be redefined").mathml;
         assert!(html.contains("<mi>y</mi>"), "{html}");
         assert!(!html.contains("<mtext>"), "{html}");
     }
@@ -578,5 +620,32 @@ mod tests {
 
         // When / Then
         assert_eq!(error.code(), DiagnosticCode::MathInvalidLatex);
+    }
+
+    #[test]
+    fn test_a_formula_is_written_with_its_broken_references_reported() {
+        // Given a label of the formula itself, one without a number, and none
+        let renderer = MathRenderer::new();
+        let own = r"\begin{align}a \label{x} \\ \eqref{x}\end{align}";
+        let unnumbered = r"\begin{align*}a \label{x} \\ \eqref{x}\end{align*}";
+        let formulas = [
+            (renderer.to_html(own, MathDisplay::Block), 0),
+            (renderer.to_html(unnumbered, MathDisplay::Block), 1),
+            (renderer.to_html_without_numbers(own), 1),
+            (renderer.to_html(r"\eqref{x}", MathDisplay::Inline), 1),
+        ];
+
+        for (formula, count) in formulas {
+            // When
+            let formula = formula.expect("it is valid LaTeX");
+            let (mut html, mut broken) = (String::new(), Vec::new());
+            let mut writer = LinkWriter::new(&mut html, LinkState::Outside);
+            formula.write(&mut writer, None, &mut broken);
+
+            // Then
+            assert_eq!(broken.len(), count, "{html}");
+            assert_eq!(html.matches("broken-link").count(), count, "{html}");
+            assert_eq!(html == formula.mathml, count == 0, "{html}");
+        }
     }
 }
