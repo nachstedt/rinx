@@ -142,6 +142,37 @@ fn test_plan_ignores_presentation_only_differences() {
 }
 
 #[test]
+fn test_code_runs_without_the_indentation_its_lines_share() {
+    // Given — indented further than the options, which the page shows
+    let indented = concat!(
+        ".. testsetup::\n   :skipif: a\n\n     import re\n\n",
+        ".. doctest::\n   :hide:\n\n     >>> 1\n     1\n\n",
+        ".. testcode::\n   :hide:\n\n     if a:\n         b\n\n",
+        ".. testcleanup::\n   :skipif: a\n\n     del re\n",
+    );
+    let flush = indented.replace("\n     ", "\n   ");
+
+    // When / Then
+    assert_eq!(plan_of(indented), plan_of(&flush));
+}
+
+#[test]
+fn test_expected_output_keeps_the_indentation_its_lines_share() {
+    // Given — what the code prints is indented
+    let rst = concat!(
+        ".. testcode::\n\n   print('  a')\n\n",
+        ".. testoutput::\n   :hide:\n\n     a\n",
+    );
+
+    // When
+    let plan = plan_of(rst);
+
+    // Then
+    let (_, expected) = code_pair(&plan.groups[0].cases[0]);
+    assert_eq!(expected.map(|it| it.text.as_str()), Some("  a"));
+}
+
+#[test]
 fn test_plan_changes_when_the_test_code_changes() {
     // Given — the other half of the firewall: a real change must not be
     // cached away.

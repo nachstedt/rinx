@@ -1,14 +1,12 @@
 //! A directive's content, for an interpreter to parse as blocks or, flattened
 //! to plain text, to read as data — `.. csv-table::`'s inline rows. A body kept
-//! to be shown back as *source* goes through
-//! `crate::indent::strip_common_indent` instead, which preserves the relative
-//! indentation the flattening does not.
+//! to be shown back as *source* goes through [`DirectiveContent::literal_text`]
+//! instead, which keeps the indentation the flattening does not.
 
 use crate::blocks::{parse_blocks, parse_embedded_rst};
 use crate::context::ParseCtx;
 use crate::diagnostics::Diagnostics;
 use crate::embedded_text::EmbeddedText;
-use crate::indent::strip_common_indent;
 use crate::section_levels::SectionLevels;
 use rinx_ast::{Node, SourceFormat};
 
@@ -95,15 +93,11 @@ impl DirectiveContent<'_> {
 
     /// The content as the text of a literal block.
     ///
-    /// In reStructuredText the indentation all of it has in common belongs to
-    /// the directive. A fence has its own lines, so any indentation there is
-    /// the text's.
+    /// Whatever indentation its lines still share is the text's, as in docutils:
+    /// a reader has already taken off what belongs to the directive, which in
+    /// reStructuredText is the least of its options and content together.
     pub(in crate::directives) fn literal_text(&self) -> String {
-        let lines: Vec<&str> = self.lines.iter().map(String::as_str).collect();
-        match self.ctx.format() {
-            SourceFormat::Rst => strip_common_indent(&lines),
-            SourceFormat::Markdown => lines.join("\n"),
-        }
+        self.lines.join("\n")
     }
 }
 
@@ -123,6 +117,7 @@ pub(super) fn join_body_lines(body_lines: &[&str]) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use rinx_ast::Directive;
 
     /// `lines` as the content of a directive in a document at `path`.
     fn content(path: &'static str, lines: &[&str]) -> DirectiveContent<'static> {
@@ -155,14 +150,53 @@ mod tests {
         }
     }
 
-    #[test]
-    fn test_literal_text_keeps_the_indentation_a_fence_has() {
-        // Given
-        let lines = ["  a", "", "    b"];
+    /// The text a page at `path` shows for the literal directive it holds.
+    fn shown_text(path: &str, source: &str) -> String {
+        let parsed = crate::parse(path, source, &ParseCtx::default());
+        match parsed.document.nodes.first() {
+            Some(Node::Directive { directive, .. }) => match directive {
+                Directive::CodeBlock(block) => block.content.clone(),
+                Directive::RstExample(example) => example.code.content.clone(),
+                Directive::DocTest(block) => block.content().body().to_string(),
+                other => panic!("a literal directive: {other:?}"),
+            },
+            other => panic!("a directive: {other:?}"),
+        }
+    }
 
-        // When / Then
-        assert_eq!(content("a.rst", &lines).literal_text(), "a\n\n  b");
-        assert_eq!(content("a.md", &lines).literal_text(), "  a\n\n    b");
+    #[test]
+    fn test_content_indented_further_than_the_options_keeps_the_rest() {
+        for (name, option) in [
+            ("code-block", ":caption: C"),
+            ("code", ":number-lines:"),
+            ("rst-example", ":class: c"),
+            ("doctest", ":hide:"),
+            ("testcode", ":hide:"),
+            ("testoutput", ":hide:"),
+            ("testsetup", ":skipif: a"),
+            ("testcleanup", ":skipif: a"),
+        ] {
+            // Given
+            let rst = format!(".. {name}::\n   {option}\n\n     a\n\n       b\n");
+            let markdown = format!("```{{{name}}}\n{option}\n\n  a\n\n    b\n```\n");
+
+            // When / Then
+            assert_eq!(shown_text("a.rst", &rst), "  a\n\n    b", "{name}");
+            assert_eq!(shown_text("a.md", &markdown), "  a\n\n    b", "{name}");
+        }
+    }
+
+    #[test]
+    fn test_only_a_fence_keeps_an_indentation_without_options() {
+        for name in ["code-block", "rst-example", "testcode"] {
+            // Given — in reStructuredText nothing else tells the directive's
+            let rst = format!(".. {name}::\n\n     a\n       b\n");
+            let markdown = format!("```{{{name}}}\n  a\n    b\n```\n");
+
+            // When / Then
+            assert_eq!(shown_text("a.rst", &rst), "a\n  b", "{name}");
+            assert_eq!(shown_text("a.md", &markdown), "  a\n    b", "{name}");
+        }
     }
 
     #[test]
