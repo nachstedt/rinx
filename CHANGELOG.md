@@ -221,6 +221,9 @@ incompatible ways.
 
 ### Fixed
 
+- The default theme indents the definitions of reStructuredText definition lists
+  and the descriptions of `.. option::`, as it does the definition lists of
+  Markdown pages.
 - A page or section whose title shows no text, such as only an image without
   `:alt:`, no longer gives empty links in the sidebar, toctrees, the contents and
   references. A page goes by its document name (`guide/logo`), a section by its
