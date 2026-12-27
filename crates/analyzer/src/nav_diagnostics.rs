@@ -17,7 +17,7 @@ use rinx_ast::{Diagnostic, DiagnosticCode, SourceFormat};
 use rinx_index::ProjectIndex;
 
 use super::document_analysis::DocumentAnalysis;
-use rinx_toctree::{TocTarget, UnmatchedKind, expand_toctree};
+use rinx_toctree::{TocTarget, UnmatchedEntry, UnmatchedKind, expand_toctree};
 
 /// One document's project-wide diagnostics.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -48,23 +48,10 @@ pub(super) fn collect_nav_diagnostics(
             let (targets, unmatched) = expand_toctree(&placed.toctree, owner, &universe);
 
             for entry in unmatched {
-                let (code, message) = match entry.kind {
-                    UnmatchedKind::MissingDocument => (
-                        DiagnosticCode::ToctreeMissingDocument,
-                        format!(
-                            "Toctree entry '{}' names no document in this project.",
-                            entry.text
-                        ),
-                    ),
-                    UnmatchedKind::GlobMatchedNothing => (
-                        DiagnosticCode::ToctreeGlobNoMatch,
-                        format!("Toctree glob '{}' matched no document.", entry.text),
-                    ),
-                };
                 by_document
                     .entry(owner.clone())
                     .or_default()
-                    .push(Diagnostic::at(code, message, entry.span));
+                    .push(unmatched_diagnostic(&entry));
             }
 
             for target in targets {
@@ -122,6 +109,28 @@ pub(super) fn collect_nav_diagnostics(
             diagnostics,
         })
         .collect()
+}
+
+/// The warning for a toctree entry that named nothing.
+fn unmatched_diagnostic(entry: &UnmatchedEntry) -> Diagnostic {
+    let (code, what) = match entry.kind {
+        UnmatchedKind::MissingDocument => (
+            DiagnosticCode::ToctreeMissingDocument,
+            format!(
+                "Toctree entry '{}' names no document in this project",
+                entry.text
+            ),
+        ),
+        UnmatchedKind::GlobMatchedNothing => (
+            DiagnosticCode::ToctreeGlobNoMatch,
+            format!("Toctree glob '{}' matched no document", entry.text),
+        ),
+    };
+    let message = match &entry.other_format {
+        Some(other) => format!("{what}: {}.", other.advice()),
+        None => format!("{what}."),
+    };
+    Diagnostic::at(code, message, entry.span)
 }
 
 /// What is said about the unreachable document at `path`, in terms of its format.
@@ -199,6 +208,27 @@ mod tests {
     }
 
     #[test]
+    fn test_unmatched_diagnostic_of_an_entry_without_another_format_ends_at_the_name() {
+        // Given
+        let entry = UnmatchedEntry {
+            kind: UnmatchedKind::MissingDocument,
+            text: "gone".to_string(),
+            resolved: "gone".to_string(),
+            other_format: None,
+            span: None,
+        };
+
+        // When
+        let diagnostic = unmatched_diagnostic(&entry);
+
+        // Then
+        assert_eq!(
+            diagnostic.message,
+            "Toctree entry 'gone' names no document in this project."
+        );
+    }
+
+    #[test]
     fn test_reports_an_entry_naming_no_document() {
         // Given
         let docs = vec![Document::new(
@@ -212,6 +242,46 @@ mod tests {
         // Then
         assert!(codes(&reported).contains(&DiagnosticCode::ToctreeMissingDocument));
         assert_eq!(reported[0].source_path, "index.rst");
+    }
+
+    #[test]
+    fn test_names_the_document_of_the_other_format_and_the_entry_to_write() {
+        // Given
+        let docs = vec![
+            Document::new(
+                "index.rst".to_string(),
+                vec![toctree_node(
+                    vec![
+                        document("page.md"),
+                        TocEntry::Glob {
+                            pattern: "pa*.md".to_string(),
+                            span: None,
+                        },
+                    ],
+                    true,
+                )],
+            ),
+            Document::new("page.rst".to_string(), vec![]),
+        ];
+
+        // When
+        let reported = diagnose(&docs);
+
+        // Then
+        let messages: Vec<&str> = reported[0]
+            .diagnostics
+            .iter()
+            .map(|diagnostic| diagnostic.message.as_str())
+            .collect();
+        assert_eq!(
+            messages,
+            [
+                "Toctree entry 'page.md' names no document in this project: there is \
+                 'page.rst', which the entry 'page' names.",
+                "Toctree glob 'pa*.md' matched no document: there is 'page.rst', which the \
+                 entry 'pa*' names."
+            ]
+        );
     }
 
     #[test]

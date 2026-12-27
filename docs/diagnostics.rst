@@ -1284,7 +1284,9 @@ toctree.undeclared-dependency
 An entry naming a document of no library in its own library's ``deps``. In a
 Bazel build a toctree is a dependency, so this fails the build even when
 another library of the site holds the document; ``.. noqa:`` cannot silence it,
-being a fault of the build file, not the document.
+being a fault of the build file, not the document. Also given for an entry
+ending in the other format's suffix (``page.md`` where the document is
+``page.rst``); there the entry is what to correct.
 
 toctree.glob-matches-no-dependency
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

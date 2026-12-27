@@ -13,7 +13,10 @@
 //! it once, early, would leave the strict-deps check either reimplementing the
 //! matcher against its narrower list, or not checking globs at all.
 
-use rinx_ast::{Span, TocEntry, Toctree, ToctreeFlag, find_named_document, resolve_from_document};
+use rinx_ast::{
+    SourceFormat, Span, TocEntry, Toctree, ToctreeFlag, find_docname, find_named_document,
+    resolve_from_document,
+};
 use std::collections::BTreeSet;
 
 use super::glob::matching_documents;
@@ -47,7 +50,42 @@ pub struct UnmatchedEntry {
     /// What it was resolved to against the document writing it: a name or a
     /// pattern from the source root, with a suffix only where one was written.
     pub resolved: String,
+    /// Set when only the suffix the entry was written with keeps it from
+    /// naming a document.
+    pub other_format: Option<OtherFormat>,
     pub span: Option<Span>,
+}
+
+/// The document an entry would name without the suffix it was written with,
+/// which is that of another format.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct OtherFormat {
+    /// The path of that document; a glob's first match.
+    pub doc_path: String,
+    /// The entry without its suffix.
+    pub write: String,
+}
+
+impl OtherFormat {
+    /// What a message about the entry says to do instead.
+    #[must_use]
+    pub fn advice(&self) -> String {
+        format!(
+            "there is '{}', which the entry '{}' names",
+            self.doc_path, self.write
+        )
+    }
+
+    /// What `find` knows about `resolved` without its format's suffix, for
+    /// the entry `written` that matched nothing with it. `None` when it has
+    /// no such suffix, or names nothing without it either.
+    fn of(written: &str, resolved: &str, find: impl Fn(&str) -> Option<String>) -> Option<Self> {
+        SourceFormat::of_path(resolved)?;
+        Some(Self {
+            doc_path: find(SourceFormat::docname(resolved))?,
+            write: SourceFormat::docname(written).to_string(),
+        })
+    }
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -139,10 +177,15 @@ pub fn expand_toctree(
                         span: *span,
                     });
                 } else {
+                    let resolved = name_from_root(owner, docname);
+                    let other_format = OtherFormat::of(docname, &resolved, |name| {
+                        find_docname(name, |path| universe.get(path).cloned())
+                    });
                     unmatched.push(UnmatchedEntry {
                         kind: UnmatchedKind::MissingDocument,
                         text: docname.clone(),
-                        resolved: name_from_root(owner, docname),
+                        resolved,
+                        other_format,
                         span: *span,
                     });
                 }
@@ -155,9 +198,15 @@ pub fn expand_toctree(
                 let matched =
                     matching_documents(&resolved, universe.iter().map(String::as_str), owner);
                 if matched.is_empty() {
+                    let other_format = OtherFormat::of(pattern, &resolved, |stripped| {
+                        matching_documents(stripped, universe.iter().map(String::as_str), owner)
+                            .first()
+                            .map(ToString::to_string)
+                    });
                     unmatched.push(UnmatchedEntry {
                         kind: UnmatchedKind::GlobMatchedNothing,
                         text: pattern.clone(),
+                        other_format,
                         resolved,
                         span: *span,
                     });
@@ -202,6 +251,13 @@ mod tests {
         TocEntry::Document {
             title: None,
             docname: docname.to_string(),
+            span: None,
+        }
+    }
+
+    fn glob(pattern: &str) -> TocEntry {
+        TocEntry::Glob {
+            pattern: pattern.to_string(),
             span: None,
         }
     }
@@ -531,6 +587,87 @@ mod tests {
                 title: Some("Getting started".to_string()),
                 span: None,
             }
+        );
+    }
+
+    #[test]
+    fn test_an_entry_with_the_other_suffix_gets_the_document_and_the_entry_to_write() {
+        // Given
+        let tree = toctree(vec![document("page.md"), document("/sub/other.rst")]);
+
+        // When
+        let (_, unmatched) =
+            expand_toctree(&tree, "index.rst", &universe(&["page.rst", "sub/other.md"]));
+
+        // Then
+        let found: Vec<_> = unmatched
+            .iter()
+            .map(|entry| entry.other_format.clone())
+            .collect();
+        assert_eq!(
+            found,
+            [
+                Some(OtherFormat {
+                    doc_path: "page.rst".to_string(),
+                    write: "page".to_string(),
+                }),
+                Some(OtherFormat {
+                    doc_path: "sub/other.md".to_string(),
+                    write: "/sub/other".to_string(),
+                }),
+            ]
+        );
+    }
+
+    #[test]
+    fn test_an_entry_naming_no_document_of_either_format_gets_no_other_one() {
+        // Given
+        let tree = toctree(vec![
+            document("gone.md"),
+            document("gone"),
+            glob("gone*.md"),
+            glob("gone*"),
+        ]);
+
+        // When
+        let (_, unmatched) = expand_toctree(&tree, "index.rst", &universe(&["page.rst"]));
+
+        // Then
+        assert_eq!(unmatched.len(), 4);
+        assert!(unmatched.iter().all(|entry| entry.other_format.is_none()));
+    }
+
+    #[test]
+    fn test_a_glob_with_the_other_suffix_gets_the_first_document_and_the_glob_to_write() {
+        // Given
+        let tree = toctree(vec![glob("sub/*.md")]);
+
+        // When
+        let (_, unmatched) =
+            expand_toctree(&tree, "index.rst", &universe(&["sub/b.rst", "sub/a.rst"]));
+
+        // Then
+        assert_eq!(
+            unmatched[0].other_format,
+            Some(OtherFormat {
+                doc_path: "sub/a.rst".to_string(),
+                write: "sub/*".to_string(),
+            })
+        );
+    }
+
+    #[test]
+    fn test_other_format_advice_says_what_is_there_and_what_to_write() {
+        // Given
+        let other = OtherFormat {
+            doc_path: "page.rst".to_string(),
+            write: "page".to_string(),
+        };
+
+        // When / Then
+        assert_eq!(
+            other.advice(),
+            "there is 'page.rst', which the entry 'page' names"
         );
     }
 }
