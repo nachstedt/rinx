@@ -1,3 +1,4 @@
+use std::borrow::Cow;
 use std::fmt;
 
 use serde::{Deserialize, Serialize};
@@ -68,11 +69,11 @@ impl FieldValue {
     /// handled by [`contains`](Self::contains) rather than flattened to a
     /// string here. Missing has none either.
     #[must_use]
-    pub fn as_text(&self) -> Option<String> {
+    pub fn as_text(&self) -> Option<Cow<'_, str>> {
         match self {
-            Self::Text(text) => Some(text.clone()),
-            Self::Int(number) => Some(number.to_string()),
-            Self::Bool(flag) => Some(if *flag { "True" } else { "False" }.to_string()),
+            Self::Text(text) => Some(Cow::Borrowed(text)),
+            Self::Int(number) => Some(Cow::Owned(number.to_string())),
+            Self::Bool(flag) => Some(Cow::Borrowed(if *flag { "True" } else { "False" })),
             Self::Missing | Self::List(_) => None,
         }
     }
@@ -205,16 +206,12 @@ mod tests {
         ];
 
         // When
-        let rendered: Vec<Option<String>> = values.iter().map(FieldValue::as_text).collect();
+        let rendered: Vec<Option<Cow<str>>> = values.iter().map(FieldValue::as_text).collect();
 
         // Then
         assert_eq!(
             rendered,
-            [
-                Some("boot".to_string()),
-                Some("7".to_string()),
-                Some("False".to_string())
-            ]
+            [Some("boot".into()), Some("7".into()), Some("False".into())]
         );
     }
 
@@ -224,7 +221,7 @@ mod tests {
         let values = [FieldValue::Missing, FieldValue::List(Vec::new())];
 
         // When
-        let rendered: Vec<Option<String>> = values.iter().map(FieldValue::as_text).collect();
+        let rendered: Vec<Option<Cow<str>>> = values.iter().map(FieldValue::as_text).collect();
 
         // Then
         assert_eq!(rendered, [None, None]);

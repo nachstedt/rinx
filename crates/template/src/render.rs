@@ -3,11 +3,10 @@
 use std::collections::BTreeMap;
 
 use minijinja::syntax::SyntaxConfig;
-use minijinja::{ErrorKind, UndefinedBehavior, Value, escape_formatter};
+use minijinja::{ErrorKind, UndefinedBehavior, Value};
 
-use crate::environment::template_environment;
+use crate::environment::{OUT_OF_FUEL, template_environment};
 use crate::error::{TemplateError, TemplateErrorKind};
-use crate::limits::{charge_contents, charge_for_written_values};
 use crate::loader::TemplateLoader;
 use crate::marker::{SourceLine, inject, strip};
 use crate::scan::{Scan, scan};
@@ -25,7 +24,8 @@ const DOCUMENT: &str = "<document>";
 const MAX_DEPTH: usize = 16;
 
 /// How much the rendering of a document may take, in `MiniJinja`'s unit: an
-/// instruction, or 64 bytes of what it makes.
+/// instruction, or 64 bytes of what it makes. That is less than other templates
+/// get, since all that a document becomes is parsed afterwards.
 ///
 /// A page of 1 MB with a tag in it takes 20,000, and a loop that writes a table
 /// of 10,000 rows and 10 columns 1,300,000. All of it is spent in half a
@@ -34,11 +34,6 @@ const FUEL: u64 = 4_000_000;
 
 /// The most bytes that a document may become. Parsing takes many times that.
 const MAX_BYTES: usize = 8 * 1024 * 1024;
-
-/// How deep macros, recursive loops and blocks may call each other, in
-/// `MiniJinja`'s unit. Its own 500 needs more than a thread's stack in a debug
-/// build.
-const MAX_RECURSION: usize = 300;
 
 /// A document's source after the Jinja pass, and where each line came from.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -176,9 +171,9 @@ fn render_marked(
     context: &[(String, String)],
 ) -> Result<String, TemplateError> {
     let mut environment = template_environment();
+    environment.set_fuel(Some(FUEL));
     // Strict rather than Jinja2's silent default: see `TemplateErrorKind::Undefined`.
     environment.set_undefined_behavior(UndefinedBehavior::Strict);
-    charge_for_written_values(&mut environment);
     // MiniJinja drops a template's final newline unless told not to. Here that
     // would delete a blank line — which in reStructuredText ends a block — both
     // at the end of the document and at the end of every included fragment.
@@ -192,12 +187,6 @@ fn render_marked(
     environment
         .add_template_owned(DOCUMENT, marked.to_string())
         .map_err(|error| translate(&error, templates))?;
-    environment.set_fuel(Some(FUEL));
-    environment.set_recursion_limit(MAX_RECURSION);
-    environment.set_formatter(|output, state, value| {
-        charge_contents(state, value)?;
-        escape_formatter(output, state, value)
-    });
     let values: BTreeMap<String, Value> = context
         .iter()
         .map(|(name, value)| (name.clone(), Value::from(value.as_str())))
@@ -253,9 +242,7 @@ pub(crate) fn kind_of(error: &minijinja::Error) -> TemplateErrorKind {
     match error.kind() {
         ErrorKind::SyntaxError => TemplateErrorKind::Syntax(message),
         ErrorKind::UndefinedError => TemplateErrorKind::Undefined(message),
-        ErrorKind::OutOfFuel => {
-            TemplateErrorKind::Render("it takes too much work or memory".to_string())
-        }
+        ErrorKind::OutOfFuel => TemplateErrorKind::Render(OUT_OF_FUEL.to_string()),
         _ => TemplateErrorKind::Render(message),
     }
 }

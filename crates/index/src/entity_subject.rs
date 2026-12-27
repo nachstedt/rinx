@@ -18,6 +18,7 @@ use crate::{EntityRecord, ProjectIndex};
 use rinx_ast::EntityId;
 use rinx_entity::EntitySchema;
 use rinx_filter::{FieldName, FieldValue, FilterSubject};
+use std::borrow::Cow;
 
 /// One entity, as a filter and a table cell see it.
 pub struct EntitySubject<'a> {
@@ -52,8 +53,8 @@ impl EntitySubject<'_> {
 }
 
 impl FilterSubject for EntitySubject<'_> {
-    fn field(&self, name: &FieldName) -> FieldValue {
-        match name.as_str() {
+    fn field(&self, name: &FieldName) -> Cow<'_, FieldValue> {
+        Cow::Owned(match name.as_str() {
             "id" => FieldValue::Text(self.id.to_string()),
             "type" => FieldValue::Text(self.record.type_name.clone()),
             "type_name" => FieldValue::Text(self.type_label()),
@@ -66,7 +67,7 @@ impl FilterSubject for EntitySubject<'_> {
                 .clone()
                 .map_or(FieldValue::Missing, FieldValue::Text),
             other => self.declared_field(other),
-        }
+        })
     }
 }
 

@@ -5,7 +5,7 @@ use crate::nav::{PageLink, ResolvedNavEntry, SidebarGroup, page_neighbors};
 use anyhow::{Context, Result};
 use minijinja::value::Serde;
 use rinx_index::ProjectIndex;
-use rinx_template::template_environment;
+use rinx_template::{describe_error, template_environment};
 
 /// Computes the relative path from a document at `doc_path` to a file
 /// at the site output root (e.g., `default.css`).
@@ -156,7 +156,9 @@ pub fn render_page(
         search => search,
         tabs => tabs,
     };
-    tmpl.render(ctx).context("Failed to render template")
+    tmpl.render(ctx)
+        .map_err(|error| anyhow::Error::msg(describe_error(&error)))
+        .context("Failed to render template")
 }
 
 /// The name `rinx_site` copies the search script under, at the site root.

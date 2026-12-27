@@ -1,3 +1,4 @@
+use std::borrow::Cow;
 use std::collections::BTreeMap;
 
 use super::*;
@@ -18,11 +19,10 @@ impl TestSubject {
 }
 
 impl FilterSubject for TestSubject {
-    fn field(&self, name: &FieldName) -> FieldValue {
+    fn field(&self, name: &FieldName) -> Cow<'_, FieldValue> {
         self.0
             .get(name.as_str())
-            .cloned()
-            .unwrap_or(FieldValue::Missing)
+            .map_or(Cow::Owned(FieldValue::Missing), Cow::Borrowed)
     }
 }
 

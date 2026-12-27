@@ -1,3 +1,5 @@
+use std::borrow::Cow;
+
 use crate::expr::{Affix, CompareOp, Expr, Operand};
 use crate::field_name::FieldName;
 use crate::value::{FieldValue, Literal};
@@ -11,8 +13,8 @@ use crate::value::{FieldValue, Literal};
 /// declare different attributes, so a filter naming one of them must simply
 /// not match the others.
 pub trait FilterSubject {
-    /// What `name` is worth on this subject.
-    fn field(&self, name: &FieldName) -> FieldValue;
+    /// What `name` is worth on this subject, borrowed if the subject holds it.
+    fn field(&self, name: &FieldName) -> Cow<'_, FieldValue>;
 }
 
 impl Expr {
@@ -45,7 +47,7 @@ impl Expr {
                 has_affix(&subject.field(field), *affix, text)
             }
             Self::IsNone { field, negated } => {
-                let missing = subject.field(field) == FieldValue::Missing;
+                let missing = *subject.field(field) == FieldValue::Missing;
                 missing != *negated
             }
             Self::Truthy(operand) => resolve(operand, subject).is_truthy(),
@@ -54,12 +56,14 @@ impl Expr {
 }
 
 /// An operand's value: a field's, or the constant itself lifted into one.
-fn resolve(operand: &Operand, subject: &impl FilterSubject) -> FieldValue {
+fn resolve<'a>(operand: &Operand, subject: &'a impl FilterSubject) -> Cow<'a, FieldValue> {
     match operand {
         Operand::Field(name) => subject.field(name),
-        Operand::Literal(Literal::Text(text)) => FieldValue::Text(text.clone()),
-        Operand::Literal(Literal::Int(number)) => FieldValue::Int(*number),
-        Operand::Literal(Literal::Bool(flag)) => FieldValue::Bool(*flag),
+        Operand::Literal(literal) => Cow::Owned(match literal {
+            Literal::Text(text) => FieldValue::Text(text.clone()),
+            Literal::Int(number) => FieldValue::Int(*number),
+            Literal::Bool(flag) => FieldValue::Bool(*flag),
+        }),
     }
 }
 
@@ -71,15 +75,15 @@ fn resolve(operand: &Operand, subject: &impl FilterSubject) -> FieldValue {
 /// is a value; here it is an absence, and `status == owner` should not match
 /// every entity that has neither.
 fn operands_are_equal(left: &Operand, right: &Operand, subject: &impl FilterSubject) -> bool {
-    let left_value = resolve(left, subject);
-    let right_value = resolve(right, subject);
-    match (&left_value, &right_value) {
-        (FieldValue::Missing, _) | (_, FieldValue::Missing) => false,
-        (_, FieldValue::Text(text)) => left_value.equals(&Literal::Text(text.clone())),
-        (_, FieldValue::Int(number)) => left_value.equals(&Literal::Int(*number)),
-        (_, FieldValue::Bool(flag)) => left_value.equals(&Literal::Bool(*flag)),
-        (_, FieldValue::List(items)) => {
-            matches!(&left_value, FieldValue::List(left_items) if left_items == items)
+    match (left, right) {
+        (Operand::Field(field), Operand::Literal(literal))
+        | (Operand::Literal(literal), Operand::Field(field)) => {
+            subject.field(field).equals(literal)
+        }
+        (Operand::Literal(left), Operand::Literal(right)) => left == right,
+        (Operand::Field(left), Operand::Field(right)) => {
+            let left = subject.field(left);
+            *left != FieldValue::Missing && left == subject.field(right)
         }
     }
 }
@@ -100,10 +104,13 @@ fn has_affix(value: &FieldValue, affix: Affix, text: &str) -> bool {
 
 /// Whether `haystack` contains `needle`.
 fn haystack_contains(needle: &Operand, haystack: &Operand, subject: &impl FilterSubject) -> bool {
-    let Some(text) = resolve(needle, subject).as_text() else {
-        return false;
-    };
-    resolve(haystack, subject).contains(&text)
+    // The usual needle, read where it stands: this runs once for every entity.
+    if let Operand::Literal(Literal::Text(text)) = needle {
+        return resolve(haystack, subject).contains(text);
+    }
+    resolve(needle, subject)
+        .as_text()
+        .is_some_and(|text| resolve(haystack, subject).contains(&text))
 }
 
 #[cfg(test)]

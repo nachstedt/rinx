@@ -317,3 +317,38 @@ fn test_render_page_returns_error_for_invalid_template() {
     // Then
     assert!(result.is_err());
 }
+
+#[test]
+fn test_render_page_reports_a_template_that_takes_too_much() {
+    for source in [
+        "<p>\n{{ '%9223372036854775808s'|format(1) }}</p>",
+        "<p>\n{% for a in range(9999) %}{% for b in range(9999) %}{% endfor %}{% endfor %}</p>",
+    ] {
+        // Given / When
+        let result = render_page("", source, &SiteConfig::default(), &PageMeta::default());
+
+        // Then
+        let message = format!("{:#}", result.expect_err("too much work"));
+        assert_eq!(
+            message,
+            "Failed to render template: it takes too much work or memory (in page.html:2)"
+        );
+    }
+}
+
+#[test]
+fn test_render_page_has_room_for_a_page_of_many_megabytes() {
+    // Given
+    let body = "<p>A long page.</p>\n".repeat(2_000_000);
+
+    // When
+    let page = render_page(
+        &body,
+        "<body>{{ body|safe }}</body>",
+        &SiteConfig::default(),
+        &PageMeta::default(),
+    );
+
+    // Then
+    assert!(page.is_ok_and(|page| page.len() > body.len()));
+}

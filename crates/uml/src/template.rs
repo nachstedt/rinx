@@ -29,10 +29,11 @@
 
 use std::sync::{Arc, Mutex};
 
-use minijinja::{Environment, Error, ErrorKind, Value};
-use rinx_template::template_environment;
+use minijinja::{Environment, Error, ErrorKind, State, Value};
+use rinx_template::{describe_error, template_environment};
 
 use crate::error::UmlError;
+use crate::filter_budget::{FilterBudget, parse_fuel};
 use crate::node::{node_for, quote_safe};
 use crate::snapshot::Snapshot;
 
@@ -60,6 +61,19 @@ type ImportChain = Arc<Mutex<Vec<String>>>;
 /// which no real architecture is, and which would otherwise expand
 /// exponentially before anyone noticed.
 const MAX_IMPORT_DEPTH: usize = 32;
+
+/// What an import takes of the diagram's fuel before its template runs: the
+/// environment made for it is as much work as some hundred instructions.
+const IMPORT_FUEL: u64 = 200;
+
+/// How many bytes of an imported template are read for one unit of fuel.
+const TEMPLATE_BYTES_PER_FUEL: usize = 2;
+
+/// What `flow()` and `ref()` take, besides the text they give.
+const LINK_FUEL: u64 = 20;
+
+/// How many bytes of a text one unit of fuel copies, as `MiniJinja` has it.
+const COPIED_BYTES_PER_FUEL: usize = 64;
 
 /// Records `error` as the reason this expansion failed, keeping the first.
 ///
@@ -100,7 +114,9 @@ pub(crate) fn render(
         return Err(UmlError::UnknownEntity(id.to_string()));
     }
 
-    render_with(template, &snapshot, &failure, &chain, extra, enclosing)
+    render_with(
+        template, &snapshot, &failure, &chain, extra, enclosing, None,
+    )
 }
 
 /// Renders one template in an environment sharing `failure` and `chain`.
@@ -109,6 +125,10 @@ pub(crate) fn render(
 /// why the failure slot and the import chain are parameters rather than
 /// locals: an unknown entity three imports deep must still surface as itself,
 /// and a cycle is only visible to something that outlives one render.
+///
+/// `importer` is the template that calls `uml()`. An import runs on what that
+/// one has left of its fuel, or a chain of entities that each import the next
+/// one twice would double the work at every step.
 fn render_with(
     template: &str,
     snapshot: &Arc<Snapshot>,
@@ -116,8 +136,12 @@ fn render_with(
     chain: &ImportChain,
     extra: &std::collections::BTreeMap<String, String>,
     enclosing: Option<&str>,
+    importer: Option<&State>,
 ) -> Result<String, UmlError> {
     let mut env = template_environment();
+    if let Some((_, left)) = importer.and_then(State::fuel_levels) {
+        env.set_fuel(Some(left));
+    }
     add_need(&mut env, snapshot, failure);
     add_filter(&mut env, snapshot, failure);
     add_flow(&mut env, snapshot, failure);
@@ -139,10 +163,22 @@ fn render_with(
         context.insert("need".to_string(), entity);
     }
 
-    match env.render_str(template, Value::from(context)) {
-        Ok(text) => Ok(text),
-        Err(error) => Err(recorded_or_template(failure, &error)),
+    expand_in(&env, template, Value::from(context), importer)
+        .map_err(|error| recorded_or_template(failure, &error))
+}
+
+/// The text of `template` in `env`, whose fuel `importer` pays for.
+fn expand_in(
+    env: &Environment<'_>,
+    template: &str,
+    context: Value,
+    importer: Option<&State>,
+) -> Result<String, Error> {
+    let captured = env.template_from_str(template)?.render_captured(context)?;
+    if let (Some(importer), Some((used, _))) = (importer, captured.state().fuel_levels()) {
+        importer.consume_fuel(used)?;
     }
+    Ok(captured.into_output())
 }
 
 /// The structured failure a function recorded, or `MiniJinja`'s own.
@@ -153,7 +189,7 @@ fn recorded_or_template(failure: &FirstFailure, error: &Error) -> UmlError {
         return recorded;
     }
     UmlError::Template {
-        message: error.to_string(),
+        message: describe_error(error),
         line: error.line(),
     }
 }
@@ -180,7 +216,8 @@ fn add_need(env: &mut Environment<'_>, snapshot: &Arc<Snapshot>, failure: &First
 fn add_filter(env: &mut Environment<'_>, snapshot: &Arc<Snapshot>, failure: &FirstFailure) {
     let snapshot = Arc::clone(snapshot);
     let failure = Arc::clone(failure);
-    env.add_function("filter", move |expression: String| {
+    env.add_function("filter", move |state: &State, expression: String| {
+        state.consume_fuel(parse_fuel(&expression))?;
         let parsed = rinx_filter::parse_filter(&expression).map_err(|error| {
             record(
                 &failure,
@@ -190,13 +227,11 @@ fn add_filter(env: &mut Environment<'_>, snapshot: &Arc<Snapshot>, failure: &Fir
                 },
             )
         })?;
-        Ok::<Value, Error>(Value::from(
-            snapshot
-                .matching(&parsed)
-                .into_iter()
-                .cloned()
-                .collect::<Vec<_>>(),
-        ))
+        let left = state.fuel_levels().map_or(u64::MAX, |(_, left)| left);
+        let budget = FilterBudget::new(left, &expression);
+        let ids = snapshot.matching_within(&parsed, &budget);
+        state.consume_fuel(budget.fuel_used())?;
+        Ok(Value::from(ids.into_iter().cloned().collect::<Vec<_>>()))
     });
 }
 
@@ -204,7 +239,8 @@ fn add_filter(env: &mut Environment<'_>, snapshot: &Arc<Snapshot>, failure: &Fir
 fn add_flow(env: &mut Environment<'_>, snapshot: &Arc<Snapshot>, failure: &FirstFailure) {
     let snapshot = Arc::clone(snapshot);
     let failure = Arc::clone(failure);
-    env.add_function("flow", move |id: String| {
+    env.add_function("flow", move |state: &State, id: String| {
+        state.consume_fuel(LINK_FUEL)?;
         if !snapshot.contains(&id) {
             return Err(record(&failure, UmlError::UnknownEntity(id.clone())));
         }
@@ -216,13 +252,17 @@ fn add_flow(env: &mut Environment<'_>, snapshot: &Arc<Snapshot>, failure: &First
 fn add_ref(env: &mut Environment<'_>, snapshot: &Arc<Snapshot>, failure: &FirstFailure) {
     let snapshot = Arc::clone(snapshot);
     let failure = Arc::clone(failure);
-    env.add_function("ref", move |id: String, text: Option<String>| {
-        let Some(href) = snapshot.href(&id) else {
-            return Err(record(&failure, UmlError::UnknownEntity(id.clone())));
-        };
-        let label = text.unwrap_or_else(|| snapshot.title(&id).to_string());
-        Ok(Value::from(format!("[[{href} {}]]", quote_safe(&label))))
-    });
+    env.add_function(
+        "ref",
+        move |state: &State, id: String, text: Option<String>| {
+            state.consume_fuel(LINK_FUEL)?;
+            let Some(href) = snapshot.href(&id) else {
+                return Err(record(&failure, UmlError::UnknownEntity(id.clone())));
+            };
+            let label = text.unwrap_or_else(|| snapshot.title(&id).to_string());
+            Ok(Value::from(format!("[[{href} {}]]", quote_safe(&label))))
+        },
+    );
 }
 
 /// `uml(id, key)` — the diagram another entity wrote, expanded here.
@@ -240,15 +280,20 @@ fn add_uml(
     let snapshot = Arc::clone(snapshot);
     let failure = Arc::clone(failure);
     let chain = Arc::clone(chain);
-    env.add_function("uml", move |id: String, key: Option<String>| {
-        import_one(
-            &snapshot,
-            &failure,
-            &chain,
-            &id,
-            key.as_deref().unwrap_or(""),
-        )
-    });
+    env.add_function(
+        "uml",
+        move |state: &State, id: String, key: Option<String>| {
+            charge_copies(state, key.iter())?;
+            import_one(
+                state,
+                &snapshot,
+                &failure,
+                &chain,
+                &id,
+                key.as_deref().unwrap_or(""),
+            )
+        },
+    );
 }
 
 /// `imports(relation, ...)` — the diagrams of everything this entity points at.
@@ -268,11 +313,12 @@ fn add_imports(
     let chain = Arc::clone(chain);
     env.add_function(
         "imports",
-        move |id: String, relations: minijinja::value::Rest<String>| {
+        move |state: &State, id: String, relations: minijinja::value::Rest<String>| {
+            charge_copies(state, relations.iter().chain([&id]))?;
             let mut parts = Vec::new();
             for relation in relations.iter() {
                 for target in snapshot.targets(&id, relation) {
-                    let text = import_one(&snapshot, &failure, &chain, &target, "")?;
+                    let text = import_one(state, &snapshot, &failure, &chain, &target, "")?;
                     let rendered = text.to_string();
                     if !rendered.is_empty() {
                         parts.push(rendered);
@@ -284,12 +330,22 @@ fn add_imports(
     );
 }
 
+/// Lets `state` pay for `arguments`, which were copied out of the template.
+fn charge_copies<'a>(
+    state: &State,
+    arguments: impl Iterator<Item = &'a String>,
+) -> Result<(), Error> {
+    let bytes = arguments.map(String::len).sum::<usize>();
+    state.consume_fuel((bytes / COPIED_BYTES_PER_FUEL) as u64)
+}
+
 /// Expands one entity's stored diagram, guarding against a cycle.
 ///
 /// An entity that stored no diagram under this key contributes nothing rather
 /// than failing: that is what lets `imports('links')` pull in a relation whose
 /// targets do not all carry a diagram.
 fn import_one(
+    state: &State,
     snapshot: &Arc<Snapshot>,
     failure: &FirstFailure,
     chain: &ImportChain,
@@ -300,11 +356,14 @@ fn import_one(
         return Err(record(failure, UmlError::UnknownEntity(id.to_string())));
     }
 
+    let template = snapshot.uml_template(id, key).map(str::to_string);
+    let bytes = template.as_ref().map_or(0, String::len);
+    state.consume_fuel(IMPORT_FUEL + (bytes / TEMPLATE_BYTES_PER_FUEL) as u64)?;
+
     if let Some(cycle) = entered(chain, id) {
         return Err(record(failure, UmlError::RecursiveImport { chain: cycle }));
     }
 
-    let template = snapshot.uml_template(id, key).map(str::to_string);
     let expanded = match template {
         Some(template) => render_with(
             &template,
@@ -313,6 +372,7 @@ fn import_one(
             chain,
             &std::collections::BTreeMap::new(),
             Some(id),
+            Some(state),
         )
         .map_err(|error| record(failure, imported(error, id))),
         None => Ok(String::new()),

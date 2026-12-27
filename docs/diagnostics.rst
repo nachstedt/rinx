@@ -2341,7 +2341,10 @@ uml.template-error
 
 A template that is not valid Jinja, or whose evaluation failed. The diagram is
 left out rather than compiled from half-expanded text, which would fail in
-``PlantUML`` with a message about a construct the author never wrote.
+``PlantUML`` with a message about a construct the author never wrote. A
+template that takes too much work or memory fails too. If it calls ``filter()``
+in a loop, call it once before the loop, or read the links of an entity from
+``need(id)``.
 
 uml.unknown-entity
 ~~~~~~~~~~~~~~~~~~

@@ -15,7 +15,7 @@ use std::path::{Path, PathBuf};
 use minijinja::{Value, context};
 use rinx_ast::{EntityBody, EntityId, FieldMutationMode};
 use rinx_index::{AppliedFieldUpdate, AppliedRelationUpdate};
-use rinx_template::template_environment;
+use rinx_template::{describe_error, template_environment};
 
 use crate::RenderCtx;
 use crate::copied_content::render_justification;
@@ -83,9 +83,10 @@ fn render_source(name: &str, source: &str, value: &Value) -> Result<String, Stri
     let template = env
         .get_template(name)
         .map_err(|error| format!("entity template '{name}' could not be loaded: {error}"))?;
-    template
-        .render(value)
-        .map_err(|error| format!("entity template '{name}' failed to render: {error}"))
+    template.render(value).map_err(|error| {
+        let message = describe_error(&error);
+        format!("entity template '{name}' failed to render: {message}")
+    })
 }
 
 /// Builds the values a template may read.
@@ -483,6 +484,22 @@ mod tests {
         // Then
         assert!(error.contains("t.html"), "{error}");
         assert!(error.contains("the key 'é'"), "{error}");
+    }
+
+    #[test]
+    fn test_render_source_reports_a_template_that_takes_too_much() {
+        // Given — a width there is no memory for
+        let source = "<p>\n{{ '%9999999999999999s'|format(1) }}</p>";
+
+        // When
+        let error = render_source("t.html", source, &context! {}).unwrap_err();
+
+        // Then
+        assert_eq!(
+            error,
+            "entity template 't.html' failed to render: it takes too much work or memory \
+             (in t.html:2)"
+        );
     }
 
     #[test]

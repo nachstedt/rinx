@@ -489,3 +489,160 @@ fn test_imports_of_a_relation_nothing_points_along_is_empty() {
     // Then
     assert_eq!(text, "[]");
 }
+
+/// The message and line of the template error that `template` ends with.
+fn template_error(index: &ProjectIndex, template: &str) -> (String, Option<usize>) {
+    match expand_against(index, template) {
+        Err(UmlError::Template { message, line }) => (message, line),
+        other => panic!("expected a template error, found {other:?}"),
+    }
+}
+
+#[test]
+fn test_a_template_that_takes_too_much_is_reported_with_its_line() {
+    for line in [
+        "{% for a in range(9999) %}{% for b in range(9999) %}{% endfor %}{% endfor %}",
+        "{{ '%9999999999999999s'|format(1) }}",
+    ] {
+        // Given
+        let template = format!("A -> B\n{line}");
+
+        // When
+        let (message, line) = template_error(&ProjectIndex::default(), &template);
+
+        // Then
+        assert!(message.contains("too much work or memory"), "{message}");
+        assert_eq!(line, Some(2));
+    }
+}
+
+#[test]
+fn test_imports_that_double_at_every_step_are_stopped() {
+    // Given — thirty entities, each importing the next one twice
+    let names: Vec<_> = (0..=30).map(|number| format!("COMP_{number:02}")).collect();
+    let imports = |next: &String| format!("{{{{ uml('{next}') }}}}{{{{ uml('{next}') }}}}");
+    let records = names.iter().enumerate().map(|(number, name)| {
+        let uml = names.get(number + 1).map_or("A".to_string(), imports);
+        (
+            name.as_str(),
+            requirement_drawing("arch.rst", "C", "", &uml),
+        )
+    });
+    let index = index_with(records.collect());
+
+    // When
+    let (message, _) = template_error(&index, "{{ uml('COMP_00') }}");
+
+    // Then
+    assert!(message.contains("too much work or memory"), "{message}");
+}
+
+/// A project in which one entity has a long list, and one a long diagram.
+fn project_with_large_entities() -> ProjectIndex {
+    let mut large = requirement("reqs.rst", None);
+    let tags = AttributeValue::List(vec!["a".to_string(); 50_000]);
+    large.attributes.insert("tags".to_string(), tags);
+    let unused = format!("{{% if false %}}{}{{% endif %}}A", "{{a}}".repeat(40_000));
+    let names: Vec<_> = (0..500).map(|number| format!("REQ_{number}")).collect();
+    let records = names
+        .iter()
+        .map(|name| (name.as_str(), requirement("reqs.rst", None)));
+    let special = [
+        ("LARGE", large),
+        ("LONG", requirement_drawing("reqs.rst", "Long", "", &unused)),
+    ];
+    index_with(records.chain(special).collect())
+}
+
+#[test]
+fn test_no_call_of_a_function_is_free() {
+    // Given — calls whose work does not show in what they give
+    let index = project_with_large_entities();
+    let snapshot = Snapshot::build(&index, EntitySchema::empty_ref(), "index.rst");
+    let snapshot = Arc::new(snapshot);
+    // A sixteenth of a diagram's fuel, which is soon spent in a debug build too.
+    let mut importer = Environment::new();
+    importer.set_fuel(Some(1_000_000));
+    let importer = importer.empty_state();
+    let many = "{% for a in range(9999) %}{% for b in range(9999) %}";
+    for (long, call) in [
+        ("''", "need('LARGE')"),
+        ("''", "need('LARGE').tags|length"),
+        ("''", "filter('id == 1')"),
+        ("''", "filter('\"z\" in tags')"),
+        ("'id == 1 or ' * 20000 ~ 'id == 1'", "filter(long)"),
+        ("'1 == 2 or ' * 20000 ~ '1 == 2'", "filter(long)"),
+        ("'\"z\" in tags or ' * 20000 ~ 'id == 1'", "filter(long)"),
+        ("''", "uml('REQ_1')"),
+        ("''", "uml('LONG')"),
+        ("'abcdefgh' * 200000", "uml('REQ_1', long)"),
+        ("'abcdefgh' * 200000", "imports(long, 'links')"),
+        ("'abcdefgh' * 200000", "imports('REQ_1', long)"),
+        ("''", "flow('REQ_1')"),
+        ("''", "ref('REQ_1', '')"),
+    ] {
+        // When
+        let template = format!(
+            "{{% set long = {long} %}}{many}{{% set x = {call} %}}{{% endfor %}}{{% endfor %}}"
+        );
+        let result = render_with(
+            &template,
+            &snapshot,
+            &FirstFailure::default(),
+            &ImportChain::default(),
+            &BTreeMap::new(),
+            None,
+            Some(&importer),
+        );
+
+        // Then
+        let message = result.expect_err("too much work").to_string();
+        assert!(
+            message.contains("too much work or memory"),
+            "{call}: {message}"
+        );
+    }
+}
+
+#[test]
+fn test_a_diagram_may_ask_a_filter_for_each_of_its_many_entities() {
+    // Given
+    let names: Vec<_> = (0..10_000)
+        .map(|number| format!("REQ_{number:05}"))
+        .collect();
+    let records = names
+        .iter()
+        .map(|name| (name.as_str(), requirement("reqs.rst", None)));
+    let index = index_with(records.collect());
+    let template = "{% for id in (needs|list)[:2000] %}\
+                    {{ filter('id == \"' ~ id ~ '\"')|join }}\n{% endfor %}";
+
+    // When
+    let text = expand_against(&index, template).expect("expansion succeeds");
+
+    // Then
+    assert_eq!(text.lines().count(), 2_000);
+}
+
+#[test]
+fn test_a_diagram_of_a_large_project_stays_within_the_limits() {
+    // Given — three thousand entities, each with a diagram of its own
+    let names: Vec<_> = (0..3000).map(|number| format!("COMP_{number}")).collect();
+    let uml = "component \"{{ need.title }}\" as {{ need.id }}\n";
+    let records = names.iter().map(|name| {
+        let record = requirement_drawing("arch.rst", "Component", "", uml);
+        (name.as_str(), record)
+    });
+    let index = index_with(records.collect());
+    let template = "{% for id in needs %}{{ flow(id) }}\n{{ uml(id) }}\n{% endfor %}\
+                    {% for id in filter('type == \"req\"')[:1000] %}\
+                    {% for other in filter(\"id == '\" ~ id ~ \"'\") %}\
+                    {{ id }} --> {{ other }}\n{% endfor %}{% endfor %}";
+
+    // When
+    let text = expand_against(&index, template).expect("expansion succeeds");
+
+    // Then
+    assert_eq!(text.matches("component ").count(), 3000);
+    assert_eq!(text.matches(" --> ").count(), 1000);
+}

@@ -66,7 +66,7 @@
 //! # Other templates
 //!
 //! Those of pages, diagrams and entities are rendered by the crates they belong
-//! to, in a [`template_environment`].
+//! to, in a [`template_environment`], which has the same limits.
 
 mod environment;
 mod error;
@@ -81,7 +81,7 @@ mod python_text;
 mod render;
 mod scan;
 
-pub use environment::template_environment;
+pub use environment::{describe_error, template_environment};
 pub use error::{TemplateError, TemplateErrorKind};
 pub use expression::{EvaluatedExpression, ExpressionEvaluator, PageFacts, TemplateValue};
 pub use loader::{LoadedTemplate, RejectTemplates, TemplateLoader};
