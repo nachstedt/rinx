@@ -1,7 +1,7 @@
 //! MyST-Parser's own tests of option blocks and of what a fence is split into
 //! (`tests/myst/README.md` says where they are from).
 
-use rinx_ast::Domain;
+use rinx_ast::{DiagnosticCode, Domain};
 use rinx_markdown::{BlockKind, Options, parse};
 
 use super::marker::read_fence_marker;
@@ -200,7 +200,11 @@ impl Split {
                 .collect(),
             body,
             options,
-            warnings: diagnostics.iter().count(),
+            // Missing content is `run`'s to report, not the split's.
+            warnings: diagnostics
+                .iter()
+                .filter(|found| found.code != DiagnosticCode::DirectiveMissingContent)
+                .count(),
         }
     }
 }

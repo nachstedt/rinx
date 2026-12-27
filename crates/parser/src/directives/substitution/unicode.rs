@@ -5,7 +5,7 @@ use rinx_ast::{Diagnostic, DiagnosticCode, Span, SubstitutionKind, TrimSides};
 use crate::diagnostics::Diagnostics;
 use crate::directives::invocation::DirectiveInvocation;
 use crate::directives::options::report_unknown_options;
-use crate::directives::spec::{Arguments, DirectiveSpec, OptionSet};
+use crate::directives::spec::{Arguments, ContentRule, DirectiveSpec, OptionSet};
 
 use super::definition::Lacking;
 
@@ -14,7 +14,7 @@ pub(super) const UNICODE_SPEC: DirectiveSpec = DirectiveSpec {
     names: &["unicode"],
     doc: "The characters a substitution reference is replaced with.",
     arguments: Arguments::ONE_TEXT,
-    takes_content: false,
+    content: ContentRule::Refused,
     content_hint: None,
     options: OptionSet::NONE,
     accepts_further: true,
@@ -41,13 +41,13 @@ pub(super) fn parse_unicode_kind(
 
     let argument = invocation.argument(0);
     if argument.is_empty() {
-        return Err(Lacking::Argument(
-            "unicode: the directive needs character codes as its argument",
+        return Err(Lacking::Reported(
+            "unicode: the directive needs character codes as its argument".to_string(),
         ));
     }
     let codes = without_comment(argument);
     if codes.is_empty() {
-        return Err(Lacking::Content(
+        return Err(Lacking::Unreported(
             "unicode: the directive holds nothing but a comment, so it defines no text",
         ));
     }

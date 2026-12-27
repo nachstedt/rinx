@@ -3,7 +3,7 @@
 use crate::diagnostics::Diagnostics;
 use crate::directives::invocation::{DirectiveInvocation, ParseState, single};
 use crate::directives::options::{DirectiveOptions, classify_options, directive_options};
-use crate::directives::spec::{Arguments, DirectiveSpec};
+use crate::directives::spec::{Arguments, ContentRule, DirectiveSpec};
 use crate::section_levels::SectionLevels;
 
 use super::admonition::{Callout, CalloutOption};
@@ -23,7 +23,7 @@ pub(in crate::directives) const SEEALSO_SPEC: DirectiveSpec = DirectiveSpec {
     names: &["seealso"],
     doc: "A callout pointing the reader to related material.",
     arguments: Arguments::NONE,
-    takes_content: true,
+    content: ContentRule::Required,
     content_hint: None,
     options: <SeeAlsoOption as DirectiveOptions>::OPTIONS,
     accepts_further: false,

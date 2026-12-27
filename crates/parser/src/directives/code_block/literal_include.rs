@@ -13,7 +13,7 @@
 //! `:prepend:`/`:append:`, and `:lineno-match:`.
 
 use crate::directives::invocation::{DirectiveInvocation, ParseState, single};
-use crate::directives::spec::{Arguments, DirectiveSpec};
+use crate::directives::spec::{Arguments, ContentRule, DirectiveSpec};
 use std::borrow::Cow;
 use std::num::NonZeroU32;
 
@@ -96,7 +96,7 @@ pub(in crate::directives) const LITERAL_INCLUDE_SPEC: DirectiveSpec = DirectiveS
     names: &["literalinclude"],
     doc: "A code block read from a file.",
     arguments: Arguments::ONE_TEXT,
-    takes_content: false,
+    content: ContentRule::Refused,
     content_hint: None,
     options: <LiteralIncludeOption as DirectiveOptions>::OPTIONS,
     accepts_further: false,

@@ -18,7 +18,7 @@
 //! itself survives — the error-resilience every directive here follows.
 
 use crate::directives::invocation::{DirectiveInvocation, ParseState, single, unknown};
-use crate::directives::spec::{Arguments, DirectiveSpec};
+use crate::directives::spec::{Arguments, ContentRule, DirectiveSpec};
 use std::num::NonZeroU32;
 
 use rinx_ast::{
@@ -118,7 +118,7 @@ pub(in crate::directives) const SPEC: DirectiveSpec = DirectiveSpec {
     names: &["entity-sequence", "needsequence"],
     doc: "A sequence diagram walked along the entities' relations.",
     arguments: Arguments::OPTIONAL_TEXT,
-    takes_content: false,
+    content: ContentRule::Refused,
     content_hint: Some(
         "its picture is generated from the entity graph; write an `entity-diagram` to draw a diagram of your own",
     ),

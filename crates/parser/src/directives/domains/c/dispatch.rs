@@ -2,7 +2,7 @@
 
 use crate::diagnostics::Diagnostics;
 use crate::directives::invocation::DirectiveInvocation;
-use crate::directives::spec::{Arguments, DirectiveSpec};
+use crate::directives::spec::{Arguments, ContentRule, DirectiveSpec};
 use rinx_ast::{
     CSignature, DescriptionFlags, Diagnostic, DiagnosticCode, DomainObjectBody, NameSource,
     NonEmptyVector, Span,
@@ -143,7 +143,7 @@ pub(in crate::directives) const FUNCTION_SPEC: DirectiveSpec = DirectiveSpec {
     names: &["function"],
     doc: "Describes a C function.",
     arguments: Arguments::ONE_TEXT,
-    takes_content: true,
+    content: ContentRule::Optional,
     content_hint: None,
     options: <CObjectOption as DirectiveOptions>::OPTIONS,
     accepts_further: false,
@@ -154,7 +154,7 @@ pub(in crate::directives) const MACRO_SPEC: DirectiveSpec = DirectiveSpec {
     names: &["macro"],
     doc: "Describes a C preprocessor macro.",
     arguments: Arguments::ONE_TEXT,
-    takes_content: true,
+    content: ContentRule::Optional,
     content_hint: None,
     options: <CObjectOption as DirectiveOptions>::OPTIONS,
     accepts_further: false,

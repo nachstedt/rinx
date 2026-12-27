@@ -9,7 +9,7 @@
 //! unregisters the document's default role, leaving docutils' own.
 
 use crate::directives::invocation::{DirectiveInvocation, ParseState};
-use crate::directives::spec::{Arguments, DirectiveSpec, OptionSet};
+use crate::directives::spec::{Arguments, ContentRule, DirectiveSpec, OptionSet};
 use rinx_ast::{Diagnostic, DiagnosticCode, Node, Span};
 
 use crate::context::ParseCtx;
@@ -23,7 +23,7 @@ pub(in crate::directives) const SPEC: DirectiveSpec = DirectiveSpec {
     names: &["default-role"],
     doc: "Sets the role interpreted text without one is read as.",
     arguments: Arguments::OPTIONAL_WORD,
-    takes_content: false,
+    content: ContentRule::Refused,
     content_hint: None,
     options: OptionSet::NONE,
     accepts_further: false,

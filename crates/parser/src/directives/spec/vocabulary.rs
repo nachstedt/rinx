@@ -19,6 +19,19 @@
 
 use rinx_ast::{SourceFormat, find_spelling};
 
+/// What a directive makes of content: docutils' `has_content`, and the
+/// `assert_has_content` of those that have nothing to show without any.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum ContentRule {
+    /// It takes none; what is written is refused.
+    Refused,
+    /// It takes content, and is complete without.
+    Optional,
+    /// It takes content and needs some. Any written line counts, a comment
+    /// among them.
+    Required,
+}
+
 /// One directive this build implements.
 ///
 /// A built-in directive's spec is a `DirectiveSpec<'static>` constant beside
@@ -34,8 +47,8 @@ pub struct DirectiveSpec<'a> {
     pub doc: &'a str,
     /// The arguments it takes.
     pub arguments: Arguments,
-    /// Whether it takes content: docutils' `has_content`.
-    pub takes_content: bool,
+    /// Whether it takes content, and whether it needs some.
+    pub content: ContentRule,
     /// What to write instead, when content is refused — said beside the
     /// refusal, since a directive taking none is often one letter away from
     /// one that takes some.

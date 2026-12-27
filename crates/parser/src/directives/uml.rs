@@ -19,7 +19,7 @@
 
 use crate::directives::invocation::{DirectiveInvocation, ParseState, single, unknown};
 use crate::directives::option_value::{Classes, NonEmptyText, Percentage};
-use crate::directives::spec::{Arguments, DirectiveSpec};
+use crate::directives::spec::{Arguments, ContentRule, DirectiveSpec};
 use rinx_ast::{
     Diagnostic, DiagnosticCode, Directive, ImageAlign, InlineNode, LengthOrPercentage, Named, Span,
     TargetName, Uml, UmlSource,
@@ -37,7 +37,7 @@ pub(in crate::directives) const SPEC: DirectiveSpec = DirectiveSpec {
     names: &["plantuml", "uml"],
     doc: "A PlantUML diagram.",
     arguments: Arguments::OPTIONAL_TEXT,
-    takes_content: true,
+    content: ContentRule::Optional,
     content_hint: None,
     options: <PlantUmlOption as DirectiveOptions>::OPTIONS,
     accepts_further: false,
@@ -49,7 +49,7 @@ pub(in crate::directives) const TEMPLATED_SPEC: DirectiveSpec = DirectiveSpec {
     names: &["entity-diagram", "needuml", "entity-arch", "needarch"],
     doc: "A PlantUML diagram written as a template over the entity graph.",
     arguments: Arguments::OPTIONAL_TEXT,
-    takes_content: true,
+    content: ContentRule::Optional,
     content_hint: None,
     options: <TemplatedUmlOption as DirectiveOptions>::OPTIONS,
     accepts_further: false,

@@ -2,7 +2,7 @@ use super::super::body::{PlainObjectOption, parse_object_body};
 use crate::diagnostics::Diagnostics;
 use crate::directives::invocation::DirectiveInvocation;
 use crate::directives::options::DirectiveOptions;
-use crate::directives::spec::{Arguments, DirectiveSpec};
+use crate::directives::spec::{Arguments, ContentRule, DirectiveSpec};
 use crate::section_levels::SectionLevels;
 use rinx_ast::{Diagnostic, DiagnosticCode, DomainObjectBody, NonEmptyVector, Span};
 
@@ -78,7 +78,7 @@ pub(in crate::directives) const SPEC: DirectiveSpec = DirectiveSpec {
     names: &["option", "cmdoption"],
     doc: "Describes a command-line option of the current program.",
     arguments: Arguments::ONE_TEXT,
-    takes_content: true,
+    content: ContentRule::Optional,
     content_hint: None,
     options: <PlainObjectOption as DirectiveOptions>::OPTIONS,
     accepts_further: false,

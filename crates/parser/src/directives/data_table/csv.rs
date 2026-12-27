@@ -3,7 +3,7 @@
 use crate::diagnostics::Diagnostics;
 use crate::directives::inline_text::parse_title_argument;
 use crate::directives::invocation::{DirectiveInvocation, ParseState, single};
-use crate::directives::spec::{Arguments, DirectiveSpec};
+use crate::directives::spec::{Arguments, ContentRule, DirectiveSpec};
 use rinx_ast::{
     Diagnostic, DiagnosticCode, Directive, InlineNode, Node, Span, TableCell, TableRow, TableSource,
 };
@@ -79,7 +79,7 @@ pub(in crate::directives) const CSV_TABLE_SPEC: DirectiveSpec = DirectiveSpec {
     names: &["csv-table"],
     doc: "A table written as comma-separated values, inline or in a file.",
     arguments: Arguments::OPTIONAL_TEXT,
-    takes_content: true,
+    content: ContentRule::Optional,
     content_hint: None,
     options: <CsvTableOption as DirectiveOptions>::OPTIONS,
     accepts_further: false,

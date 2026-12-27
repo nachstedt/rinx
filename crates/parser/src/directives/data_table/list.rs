@@ -3,15 +3,16 @@
 use crate::diagnostics::Diagnostics;
 use crate::directives::inline_text::parse_title_argument;
 use crate::directives::invocation::{DirectiveInvocation, ParseState, single};
-use crate::directives::spec::{Arguments, DirectiveSpec};
+use crate::directives::spec::{Arguments, ContentRule, DirectiveSpec};
 use rinx_ast::{
     Diagnostic, DiagnosticCode, Directive, InlineNode, ListItem, Node, Span, TableCell, TableRow,
     TableSource, TableWidths,
 };
 
 use super::options::{ListTableOption, SharedTableOptions, parse_list_table_options};
-use crate::directives::error_node::malformed_directive;
+use crate::directives::error_node::{malformed_directive, malformed_node};
 use crate::directives::options::DirectiveOptions;
+use crate::directives::shape::missing_content_message;
 use crate::directives::table_widths::widths_for_columns;
 use crate::section_levels::SectionLevels;
 
@@ -20,7 +21,7 @@ pub(in crate::directives) const LIST_TABLE_SPEC: DirectiveSpec = DirectiveSpec {
     names: &["list-table"],
     doc: "A table written as a two-level bullet list.",
     arguments: Arguments::OPTIONAL_TEXT,
-    takes_content: true,
+    content: ContentRule::Required,
     content_hint: None,
     options: <ListTableOption as DirectiveOptions>::OPTIONS,
     accepts_further: false,
@@ -165,6 +166,10 @@ fn malformed_list_table(
     invocation: &DirectiveInvocation<'_, '_>,
     diagnostics: &mut Diagnostics,
 ) -> Directive {
+    // The reader has reported a body that is not there at all.
+    if !invocation.has_content() {
+        return malformed_node(invocation, missing_content_message(invocation.name));
+    }
     malformed_directive(
         invocation,
         DiagnosticCode::TableDataNotABulletList,

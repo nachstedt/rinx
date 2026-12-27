@@ -22,7 +22,8 @@ use crate::directives::image::{
 };
 use crate::directives::invocation::DirectiveInvocation;
 use crate::directives::options::{DirectiveOptions, OptionLine, report_unknown_options};
-use crate::directives::spec::{Arguments, DirectiveSpec, OptionSet};
+use crate::directives::shape::missing_content_message;
+use crate::directives::spec::{Arguments, ContentRule, DirectiveSpec, OptionSet};
 use crate::inline::{SourceMap, parse_inline_text_mapped};
 use crate::nesting::limit_inlines;
 
@@ -84,10 +85,11 @@ pub(in crate::directives) fn interpret_definition(
 /// message saying so.
 #[derive(Debug, PartialEq, Eq)]
 pub(in crate::directives) enum Lacking {
-    /// Its argument, which the reader has reported.
-    Argument(&'static str),
-    /// Its content, not reported yet.
-    Content(&'static str),
+    /// What its shape requires, an argument or content, which the reader has
+    /// reported.
+    Reported(String),
+    /// Content of the kind it defines, not reported yet.
+    Unreported(&'static str),
 }
 
 impl Lacking {
@@ -99,8 +101,8 @@ impl Lacking {
         diagnostics: &mut Diagnostics,
     ) -> Directive {
         match self {
-            Self::Argument(message) => malformed_node(definition, message.to_string()),
-            Self::Content(message) => malformed_directive(
+            Self::Reported(message) => malformed_node(definition, message),
+            Self::Unreported(message) => malformed_directive(
                 definition,
                 DiagnosticCode::SubstitutionMalformed,
                 message.to_string(),
@@ -114,7 +116,7 @@ const REPLACE_SPEC: DirectiveSpec = DirectiveSpec {
     names: &["replace"],
     doc: "The text a substitution reference is replaced with.",
     arguments: Arguments::NONE,
-    takes_content: true,
+    content: ContentRule::Required,
     content_hint: None,
     options: OptionSet::NONE,
     accepts_further: false,
@@ -138,9 +140,7 @@ fn parse_replace_kind(
     let content = invocation.content();
     let text = joined_lines(&content.lines);
     if text.is_empty() {
-        return Err(Lacking::Content(
-            "replace: the directive needs the text to show as its content",
-        ));
+        return Err(Lacking::Reported(missing_content_message(invocation.name)));
     }
     if let Some(second) = second_paragraph(&content.lines) {
         diagnostics.push(Diagnostic::at(
@@ -201,7 +201,7 @@ pub(in crate::directives) const SUBSTITUTION_IMAGE_SPEC: DirectiveSpec = Directi
     names: &["image"],
     doc: "A picture a substitution reference shows inline.",
     arguments: Arguments::ONE_TEXT,
-    takes_content: false,
+    content: ContentRule::Refused,
     content_hint: None,
     options: <SubstitutionImageOption as DirectiveOptions>::OPTIONS,
     accepts_further: false,
@@ -220,9 +220,11 @@ fn parse_image_kind(
     let (common, unrecognized) = parse_substitution_image_options(&options, name, diagnostics, ctx);
     report_unknown_options(&unrecognized, name, diagnostics, ctx);
 
-    let uri = image_uri(invocation).ok_or(Lacking::Argument(
-        "image: the directive needs an image path or URL as its argument",
-    ))?;
+    let uri = image_uri(invocation).ok_or_else(|| {
+        Lacking::Reported(
+            "image: the directive needs an image path or URL as its argument".to_string(),
+        )
+    })?;
     let mut image = common.with_uri(uri);
     image.span = invocation.span;
     image.alt.get_or_insert_with(|| defined.to_string());

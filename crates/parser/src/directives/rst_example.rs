@@ -28,7 +28,7 @@ use super::inline_text::{parse_option_text, parse_title_argument};
 use super::invocation::{DirectiveInvocation, ParseState, single, unknown};
 use super::option_value::{Classes, Located};
 use super::options::{DirectiveOptions, OptionLine, classify_options, directive_options};
-use super::spec::{Arguments, DirectiveSpec};
+use super::spec::{Arguments, ContentRule, DirectiveSpec};
 
 /// What an `:output-prefix:` without a value says, in sphinx-immaterial's
 /// words.
@@ -67,7 +67,7 @@ pub(in crate::directives) const SPEC: DirectiveSpec = DirectiveSpec {
     names: &["rst-example", "rest-example"],
     doc: "reStructuredText shown as its source and as what it renders to.",
     arguments: Arguments::OPTIONAL_TEXT,
-    takes_content: true,
+    content: ContentRule::Optional,
     content_hint: None,
     options: <RstExampleOption as DirectiveOptions>::OPTIONS,
     accepts_further: false,

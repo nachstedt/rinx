@@ -40,9 +40,9 @@ pub(crate) use blocks::{parse_document, parse_placed, placed_heading, unplaced, 
 pub use context::{LoadedFile, ParseCtx, ParseFileLoader, RejectParseFiles, SplicedText};
 pub use default_role::{DefaultRole, UnknownRole};
 pub use directives::{
-    Arguments, DirectiveSpec, EntitySpec, OptionSet, OptionSpec, OptionSupport, OptionValue,
-    RelationTargets, directive_spec, directive_specs, directive_spelling, domain_directive_specs,
-    is_builtin_directive_name, substitution_directive_spec,
+    Arguments, ContentRule, DirectiveSpec, EntitySpec, OptionSet, OptionSpec, OptionSupport,
+    OptionValue, RelationTargets, directive_spec, directive_specs, directive_spelling,
+    domain_directive_specs, is_builtin_directive_name, substitution_directive_spec,
 };
 pub use document_roles::{DefinedRole, RolesInForce};
 pub use entity_schema::load_entity_schema;

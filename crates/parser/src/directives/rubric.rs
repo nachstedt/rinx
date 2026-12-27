@@ -13,7 +13,7 @@ use super::inline_text::parse_title_argument;
 use super::invocation::{DirectiveInvocation, ParseState, single};
 use super::option_value::Classes;
 use super::options::{DirectiveOptions, classify_options, directive_options};
-use super::spec::{Arguments, DirectiveSpec};
+use super::spec::{Arguments, ContentRule, DirectiveSpec};
 
 const DIRECTIVE: &str = "rubric";
 
@@ -34,7 +34,7 @@ pub(in crate::directives) const SPEC: DirectiveSpec = DirectiveSpec {
     names: &[DIRECTIVE],
     doc: "A heading that is no section, so it may stand anywhere.",
     arguments: Arguments::ONE_TEXT,
-    takes_content: false,
+    content: ContentRule::Refused,
     content_hint: None,
     options: <RubricOption as DirectiveOptions>::OPTIONS,
     accepts_further: false,

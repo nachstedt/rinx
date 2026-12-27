@@ -262,9 +262,9 @@ Directives
      - Notes
    * - A directive's block: arguments, options and content
      - ✅ ℹ️
-     - - Missing or surplus arguments, and content for a directive that
-         takes none, are reported and the directive is read anyway, where
-         docutils discards it.
+     - - Missing or surplus arguments, content for a directive that takes
+         none, and no content for one that needs some are reported and the
+         directive is read anyway, where docutils discards it.
        - Text directly below the options, before a blank line, starts the
          content; docutils refuses it as an invalid option block.
        - An option the directive does not take warns as

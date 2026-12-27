@@ -1,7 +1,7 @@
 use crate::diagnostics::Diagnostics;
 use crate::directives::invocation::DirectiveInvocation;
 use crate::directives::options::{DirectiveOptions, classify_options, directive_options};
-use crate::directives::spec::{Arguments, DirectiveSpec};
+use crate::directives::spec::{Arguments, ContentRule, DirectiveSpec};
 use crate::section_levels::SectionLevels;
 use rinx_ast::{DomainObjectBody, ModuleFlag, ModuleOptions};
 
@@ -78,7 +78,7 @@ pub(in crate::directives) const SPEC: DirectiveSpec = DirectiveSpec {
     names: &["module"],
     doc: "Describes a Python module and makes it the current one.",
     arguments: Arguments::ONE_WORD,
-    takes_content: true,
+    content: ContentRule::Optional,
     content_hint: None,
     options: <ModuleOption as DirectiveOptions>::OPTIONS,
     accepts_further: false,

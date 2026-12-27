@@ -15,7 +15,7 @@
 use super::error_node::malformed_directive;
 use crate::diagnostics::Diagnostics;
 use crate::directives::invocation::{DirectiveInvocation, ParseState, single};
-use crate::directives::spec::{Arguments, DirectiveSpec, OptionSet};
+use crate::directives::spec::{Arguments, ContentRule, DirectiveSpec, OptionSet};
 use rinx_ast::{DiagnosticCode, Directive};
 
 /// Why `.. needservice::` is refused, and what to write instead — stored on the
@@ -30,7 +30,7 @@ pub(in crate::directives) const SPEC: DirectiveSpec = DirectiveSpec {
     names: &["needservice"],
     doc: "sphinx-needs' import from an external service, refused by name.",
     arguments: Arguments::ONE_TEXT,
-    takes_content: true,
+    content: ContentRule::Optional,
     content_hint: None,
     options: OptionSet::NONE,
     // Its options are whatever the external service defines; the directive

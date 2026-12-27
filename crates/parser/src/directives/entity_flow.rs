@@ -19,7 +19,7 @@
 use crate::directives::invocation::{DirectiveInvocation, ParseState, single, unknown};
 use crate::directives::option_value::{Classes, NonEmptyText, OptionValueType, Percentage};
 use crate::directives::spec::OptionValue;
-use crate::directives::spec::{Arguments, DirectiveSpec};
+use crate::directives::spec::{Arguments, ContentRule, DirectiveSpec};
 use rinx_ast::{
     Diagnostic, DiagnosticCode, Directive, EntityFlow, EntityFlowSource, FlowDirection, ImageAlign,
     LengthOrPercentage, Named, TargetName,
@@ -97,7 +97,7 @@ pub(in crate::directives) const SPEC: DirectiveSpec = DirectiveSpec {
     names: &["entity-flow", "needflow"],
     doc: "A flowchart of the entities a filter selects and their relations.",
     arguments: Arguments::NONE,
-    takes_content: false,
+    content: ContentRule::Refused,
     content_hint: Some(
         "its picture is generated from the entity graph: select the entities with :filter:, or write an `entity-diagram` to draw a diagram of your own",
     ),

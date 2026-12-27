@@ -4,7 +4,7 @@ use crate::diagnostics::Diagnostics;
 use crate::directives::inline_text::parse_inline_lines;
 use crate::directives::invocation::{DirectiveInvocation, ParseState, single, unknown};
 use crate::directives::placed_text::PlacedText;
-use crate::directives::spec::{Arguments, DirectiveSpec, OptionSet};
+use crate::directives::spec::{Arguments, ContentRule, DirectiveSpec, OptionSet};
 use crate::section_levels::SectionLevels;
 use rinx_ast::{Directive, Node, VersionChangeKind};
 
@@ -17,7 +17,7 @@ pub(in crate::directives) const VERSION_CHANGE_SPEC: DirectiveSpec = DirectiveSp
         optional: 1,
         final_whitespace: true,
     },
-    takes_content: true,
+    content: ContentRule::Optional,
     content_hint: None,
     options: OptionSet::NONE,
     accepts_further: false,

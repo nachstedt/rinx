@@ -16,7 +16,7 @@
 //! directive here follows.
 
 use crate::directives::invocation::{DirectiveInvocation, ParseState, single};
-use crate::directives::spec::{Arguments, DirectiveSpec};
+use crate::directives::spec::{Arguments, ContentRule, DirectiveSpec};
 use rinx_ast::{
     ButtonFlag, ButtonLink, ButtonTarget, Diagnostic, DiagnosticCode, Directive, InlineNode,
     SemanticColor, TextAlign, inline_nodes,
@@ -40,7 +40,7 @@ pub(in crate::directives) const SPEC: DirectiveSpec = DirectiveSpec {
     names: &["button-link"],
     doc: "A link drawn as a button.",
     arguments: Arguments::ONE_TEXT,
-    takes_content: true,
+    content: ContentRule::Optional,
     content_hint: None,
     options: <ButtonLinkOption as DirectiveOptions>::OPTIONS,
     accepts_further: false,

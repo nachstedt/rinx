@@ -145,6 +145,12 @@ incompatible ways.
 
 ### Changed
 
+- A directive that needs content and is written without any warns as
+  `directive.missing-content`, as Sphinx refuses it: the admonitions, `..
+  seealso::`, `.. grid::`, `.. code::`, `.. table::`, `.. list-table::` and a
+  `replace` substitution. Most of them were drawn empty without a report. The code
+  replaces `table.directive.no-content`, and `table.data.not-a-bullet-list` for
+  an empty `.. list-table::`, so change a `.. noqa:` naming one of these.
 - A `.. versionadded::` and its siblings are labelled as Sphinx does: "Added
   in version 1.2: " (it was "New in version 1.2:") starts the first paragraph
   of the text, and without text ends with a full stop. The label is a

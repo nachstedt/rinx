@@ -15,7 +15,7 @@ use crate::directives::error_node::malformed_directive;
 use crate::directives::invocation::{DirectiveInvocation, ParseState};
 use crate::directives::option_value::Classes;
 use crate::directives::options::{DirectiveOptions, classify_options, directive_options};
-use crate::directives::spec::{Arguments, DirectiveSpec};
+use crate::directives::spec::{Arguments, ContentRule, DirectiveSpec};
 
 use super::figure::report_caption_classes;
 use super::options::{BlockOnlyImageOption, CommonImageOptions, read_block_only_image_option};
@@ -43,7 +43,7 @@ pub(in crate::directives) const FIGURE_MD_SPEC: DirectiveSpec = DirectiveSpec {
     names: &[DIRECTIVE],
     doc: "A picture written in Markdown, and its caption. The argument is a label to reference it by.",
     arguments: Arguments::OPTIONAL_TEXT,
-    takes_content: true,
+    content: ContentRule::Optional,
     content_hint: None,
     options: <FigureMdOption as DirectiveOptions>::OPTIONS,
     accepts_further: false,

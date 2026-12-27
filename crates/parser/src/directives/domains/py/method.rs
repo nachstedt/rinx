@@ -4,7 +4,7 @@ use crate::diagnostics::Diagnostics;
 use crate::directives::domains::object_type::DirectiveObjectType;
 use crate::directives::invocation::DirectiveInvocation;
 use crate::directives::options::{DirectiveOptions, directive_options};
-use crate::directives::spec::{Arguments, DirectiveSpec};
+use crate::directives::spec::{Arguments, ContentRule, DirectiveSpec};
 use crate::section_levels::SectionLevels;
 use rinx_ast::{DescriptionFlags, DomainObjectBody, NonEmptyVector};
 use std::collections::BTreeSet;
@@ -159,7 +159,7 @@ pub(in crate::directives) const METHOD_SPEC: DirectiveSpec = DirectiveSpec {
     names: &["method"],
     doc: "Describes a method of a Python class.",
     arguments: Arguments::ONE_TEXT,
-    takes_content: true,
+    content: ContentRule::Optional,
     content_hint: None,
     options: <MethodOption as DirectiveOptions>::OPTIONS,
     accepts_further: false,
@@ -170,7 +170,7 @@ pub(in crate::directives) const CLASSMETHOD_SPEC: DirectiveSpec = DirectiveSpec 
     names: &["classmethod"],
     doc: "Describes a class method of a Python class.",
     arguments: Arguments::ONE_TEXT,
-    takes_content: true,
+    content: ContentRule::Optional,
     content_hint: None,
     options: <MethodOption as DirectiveOptions>::OPTIONS,
     accepts_further: false,
@@ -181,7 +181,7 @@ pub(in crate::directives) const STATICMETHOD_SPEC: DirectiveSpec = DirectiveSpec
     names: &["staticmethod"],
     doc: "Describes a static method of a Python class.",
     arguments: Arguments::ONE_TEXT,
-    takes_content: true,
+    content: ContentRule::Optional,
     content_hint: None,
     options: <MethodOption as DirectiveOptions>::OPTIONS,
     accepts_further: false,
@@ -192,7 +192,7 @@ pub(in crate::directives) const DECORATOR_METHOD_SPEC: DirectiveSpec = Directive
     names: &["decoratormethod"],
     doc: "Describes a method of a Python class used as a decorator.",
     arguments: Arguments::ONE_TEXT,
-    takes_content: true,
+    content: ContentRule::Optional,
     content_hint: None,
     options: <MethodOption as DirectiveOptions>::OPTIONS,
     accepts_further: false,

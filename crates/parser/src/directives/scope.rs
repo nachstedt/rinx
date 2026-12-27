@@ -1,6 +1,6 @@
 use super::error_node::malformed_node;
 use super::invocation::DirectiveInvocation;
-use super::spec::{Arguments, DirectiveSpec, OptionSet};
+use super::spec::{Arguments, ContentRule, DirectiveSpec, OptionSet};
 use rinx_ast::{Directive, Domain};
 
 /// Interprets one of the *scope* directives, read by its
@@ -77,7 +77,7 @@ const fn scope_spec(
         names,
         doc,
         arguments,
-        takes_content: false,
+        content: ContentRule::Refused,
         content_hint: None,
         options: OptionSet::NONE,
         accepts_further: false,

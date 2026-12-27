@@ -97,7 +97,7 @@ mod tests {
     use super::*;
     use crate::context::ParseCtx;
     use crate::directives::rst_block::test_invocation;
-    use crate::directives::spec::{Arguments, DirectiveSpec, OptionSet};
+    use crate::directives::spec::{Arguments, ContentRule, DirectiveSpec, OptionSet};
     use rinx_ast::Domain;
 
     /// The invocation of a directive taking anything.
@@ -110,7 +110,7 @@ mod tests {
             names: &[],
             doc: "A test directive.",
             arguments: Arguments::OPTIONAL_TEXT,
-            takes_content: true,
+            content: ContentRule::Optional,
             content_hint: None,
             options: OptionSet::NONE,
             accepts_further: true,

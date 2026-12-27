@@ -5,7 +5,7 @@
 //! is no body.
 
 use crate::directives::invocation::{DirectiveInvocation, ParseState, single};
-use crate::directives::spec::{Arguments, DirectiveSpec};
+use crate::directives::spec::{Arguments, ContentRule, DirectiveSpec};
 use rinx_ast::{AssetUri, Diagnostic, DiagnosticCode, Directive, ImageLoading, ImageOptions, Span};
 
 use crate::context::ParseCtx;
@@ -24,7 +24,7 @@ pub(in crate::directives) const IMAGE_SPEC: DirectiveSpec = DirectiveSpec {
     names: &["image"],
     doc: "A picture.",
     arguments: Arguments::ONE_TEXT,
-    takes_content: false,
+    content: ContentRule::Refused,
     content_hint: Some("use figure for a caption or legend"),
     options: <BlockImageOption as DirectiveOptions>::OPTIONS,
     accepts_further: false,

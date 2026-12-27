@@ -1,5 +1,5 @@
 use crate::directives::invocation::{DirectiveInvocation, ParseState, single};
-use crate::directives::spec::{Arguments, DirectiveSpec};
+use crate::directives::spec::{Arguments, ContentRule, DirectiveSpec};
 use std::num::NonZeroUsize;
 
 use rinx_ast::{
@@ -156,7 +156,7 @@ pub(in crate::directives) const SPEC: DirectiveSpec = DirectiveSpec {
     names: &["toctree"],
     doc: "A table of contents linking other documents into the navigation.",
     arguments: Arguments::NONE,
-    takes_content: true,
+    content: ContentRule::Optional,
     content_hint: None,
     options: <ToctreeOption as DirectiveOptions>::OPTIONS,
     accepts_further: false,

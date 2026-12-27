@@ -15,7 +15,7 @@
 
 use crate::directives::invocation::{DirectiveInvocation, ParseState, single};
 use crate::directives::option_value::Classes;
-use crate::directives::spec::{Arguments, DirectiveSpec};
+use crate::directives::spec::{Arguments, ContentRule, DirectiveSpec};
 use rinx_ast::{Directive, Named, Span, TargetName};
 
 use crate::context::ParseCtx;
@@ -102,7 +102,7 @@ pub(in crate::directives) const SPEC: DirectiveSpec = DirectiveSpec {
     names: &["math"],
     doc: "A displayed equation, written in LaTeX.",
     arguments: Arguments::OPTIONAL_TEXT,
-    takes_content: true,
+    content: ContentRule::Optional,
     content_hint: None,
     options: <MathOption as DirectiveOptions>::OPTIONS,
     accepts_further: false,

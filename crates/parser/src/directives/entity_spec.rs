@@ -15,7 +15,8 @@ use rinx_entity::{AttributeType, EntityType, ID_OPTION};
 
 use super::entity_update::PROTECTED_FIELDS;
 use super::spec::{
-    Arguments, DirectiveSpec, OptionSet, OptionSpec, OptionSupport, OptionValue, RelationTargets,
+    Arguments, ContentRule, DirectiveSpec, OptionSet, OptionSpec, OptionSupport, OptionValue,
+    RelationTargets,
 };
 
 /// The spec of one entity type the schema declares.
@@ -89,7 +90,7 @@ impl<'s> EntitySpec<'s> {
             names: std::slice::from_ref(&self.name),
             doc: self.doc,
             arguments: Arguments::OPTIONAL_TEXT,
-            takes_content: true,
+            content: ContentRule::Optional,
             content_hint: None,
             options: OptionSet {
                 own: &self.options,
@@ -174,7 +175,7 @@ mod tests {
         assert_eq!(spec.names, ["req"]);
         assert_eq!(spec.doc, "Requirement");
         assert_eq!(spec.arguments, Arguments::OPTIONAL_TEXT);
-        assert!(spec.takes_content);
+        assert_eq!(spec.content, ContentRule::Optional);
         assert!(spec.takes_options());
     }
 

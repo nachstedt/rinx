@@ -3,7 +3,7 @@
 
 use crate::diagnostics::Diagnostics;
 use crate::directives::invocation::{DirectiveInvocation, ParseState, single};
-use crate::directives::spec::{Arguments, DirectiveSpec};
+use crate::directives::spec::{Arguments, ContentRule, DirectiveSpec};
 use rinx_ast::{Diagnostic, DiagnosticCode, IndexEntry, IndexEntryType, InvalidIndexEntry};
 
 use super::super::options::{DirectiveOptions, classify_options, directive_options};
@@ -117,7 +117,7 @@ pub(in crate::directives) const INDEX_SPEC: DirectiveSpec = DirectiveSpec {
     names: &["index"],
     doc: "Entries for the general index.",
     arguments: Arguments::ONE_TEXT,
-    takes_content: false,
+    content: ContentRule::Refused,
     content_hint: None,
     options: <IndexOption as DirectiveOptions>::OPTIONS,
     accepts_further: false,

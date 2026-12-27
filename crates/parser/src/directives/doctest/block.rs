@@ -4,7 +4,7 @@
 
 use crate::diagnostics::Diagnostics;
 use crate::directives::invocation::{DirectiveInvocation, ParseState, single, unknown};
-use crate::directives::spec::{Arguments, DirectiveSpec};
+use crate::directives::spec::{Arguments, ContentRule, DirectiveSpec};
 use rinx_ast::{
     Diagnostic, DiagnosticCode, Directive, DocTestBlock, DocTestGroupSelector, HashedContent,
     NonEmptyVector, Span,
@@ -23,7 +23,7 @@ pub(in crate::directives) const DOCTEST_SPEC: DirectiveSpec = DirectiveSpec {
     names: &["doctest", "testoutput"],
     doc: "Code a doctest run executes, or the output it expects.",
     arguments: Arguments::OPTIONAL_TEXT,
-    takes_content: true,
+    content: ContentRule::Optional,
     content_hint: None,
     options: <DocTestOption as DirectiveOptions>::OPTIONS,
     accepts_further: false,
@@ -34,7 +34,7 @@ pub(in crate::directives) const TESTCODE_SPEC: DirectiveSpec = DirectiveSpec {
     names: &["testcode"],
     doc: "Code a doctest run executes, its output stated by a `testoutput`.",
     arguments: Arguments::OPTIONAL_TEXT,
-    takes_content: true,
+    content: ContentRule::Optional,
     content_hint: None,
     options: <TestCodeOption as DirectiveOptions>::OPTIONS,
     accepts_further: false,
@@ -45,7 +45,7 @@ pub(in crate::directives) const TEST_SETUP_SPEC: DirectiveSpec = DirectiveSpec {
     names: &["testsetup", "testcleanup"],
     doc: "Code a doctest run executes before or after its group, never shown.",
     arguments: Arguments::OPTIONAL_TEXT,
-    takes_content: true,
+    content: ContentRule::Optional,
     content_hint: None,
     options: <TestSetupOption as DirectiveOptions>::OPTIONS,
     accepts_further: false,

@@ -119,8 +119,8 @@ pub(super) use fence_block::{
 pub(crate) use math::split_equations;
 pub(super) use rst_block::{collect_directive_body, opens_directive, try_parse_directive};
 pub use spec::{
-    Arguments, DirectiveSpec, OptionSet, OptionSpec, OptionSupport, OptionValue, RelationTargets,
-    directive_spec, directive_specs, domain_directive_specs, is_builtin_directive_name,
-    substitution_directive_spec,
+    Arguments, ContentRule, DirectiveSpec, OptionSet, OptionSpec, OptionSupport, OptionValue,
+    RelationTargets, directive_spec, directive_specs, domain_directive_specs,
+    is_builtin_directive_name, substitution_directive_spec,
 };
 pub(super) use substitution::normalized_substitution_name;

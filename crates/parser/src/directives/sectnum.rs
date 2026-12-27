@@ -1,5 +1,5 @@
 use crate::directives::invocation::{DirectiveInvocation, ParseState, single};
-use crate::directives::spec::{Arguments, DirectiveSpec};
+use crate::directives::spec::{Arguments, ContentRule, DirectiveSpec};
 use std::num::NonZeroU32;
 
 use rinx_ast::{Directive, SectnumOptions};
@@ -58,7 +58,7 @@ pub(in crate::directives) const SPEC: DirectiveSpec = DirectiveSpec {
     names: &["sectnum", "section-numbering"],
     doc: "Numbers this document's sections.",
     arguments: Arguments::NONE,
-    takes_content: false,
+    content: ContentRule::Refused,
     content_hint: None,
     options: <SectnumOption as DirectiveOptions>::OPTIONS,
     accepts_further: false,

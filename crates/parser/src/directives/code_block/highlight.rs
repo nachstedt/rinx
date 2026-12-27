@@ -8,7 +8,7 @@
 //! last in force.
 
 use crate::directives::invocation::{DirectiveInvocation, ParseState, single};
-use crate::directives::spec::{Arguments, DirectiveSpec};
+use crate::directives::spec::{Arguments, ContentRule, DirectiveSpec};
 use rinx_ast::{Directive, ResolvedLanguage};
 
 use crate::diagnostics::Diagnostics;
@@ -31,7 +31,7 @@ pub(in crate::directives) const HIGHLIGHT_SPEC: DirectiveSpec = DirectiveSpec {
     names: &["highlight"],
     doc: "Sets the language the code blocks below it are highlighted in.",
     arguments: Arguments::ONE_WORD,
-    takes_content: false,
+    content: ContentRule::Refused,
     content_hint: None,
     options: <HighlightOption as DirectiveOptions>::OPTIONS,
     accepts_further: false,

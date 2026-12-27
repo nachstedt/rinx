@@ -23,10 +23,6 @@ const DIFFERENT: &[(&str, &str)] = &[
         "duplicate footnote definition",
         "#708, so that each footnote is reported",
     ),
-    (
-        "directive bad-option-value",
-        "#792, that an empty admonition is not reported",
-    ),
 ];
 
 const FRONT_MATTER: &str = "reported on its own line, not the first of the page";

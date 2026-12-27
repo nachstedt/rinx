@@ -261,6 +261,7 @@ pub(in crate::directives) fn written_after_blank<'a>(body: &[&'a str]) -> Vec<&'
 mod tests {
     use super::*;
     use crate::directives::spec::Arguments;
+    use crate::directives::spec::ContentRule;
     use rinx_ast::{DiagnosticCode, Domain, Position};
 
     /// A directive taking one argument keeping the rest of its line, options
@@ -269,7 +270,7 @@ mod tests {
         names: &["x"],
         doc: "A test directive.",
         arguments: Arguments::ONE_TEXT,
-        takes_content: true,
+        content: ContentRule::Optional,
         content_hint: None,
         options: crate::directives::spec::OptionSet::NONE,
         accepts_further: true,
@@ -418,7 +419,7 @@ mod tests {
     fn test_content_is_reported_for_a_directive_taking_none() {
         // Given
         let spec = DirectiveSpec {
-            takes_content: false,
+            content: ContentRule::Refused,
             content_hint: Some("use figure for a caption"),
             ..TEXT_ARGUMENT
         };
@@ -444,7 +445,7 @@ mod tests {
         // Given
         let spec = DirectiveSpec {
             arguments: Arguments::NONE,
-            takes_content: false,
+            content: ContentRule::Refused,
             ..TEXT_ARGUMENT
         };
         let mut diagnostics = Diagnostics::default();

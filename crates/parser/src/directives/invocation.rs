@@ -125,6 +125,13 @@ impl<'c> DirectiveInvocation<'_, 'c> {
         }
     }
 
+    /// Whether any line of the content has something written on it, as
+    /// docutils' `assert_has_content` asks. A comment counts.
+    pub(in crate::directives) fn has_content(&self) -> bool {
+        let mut lines = self.lines.iter().enumerate().skip(self.content_start);
+        lines.any(|(index, line)| !self.option_lines.contains(&index) && !line.trim().is_empty())
+    }
+
     /// The argument at `index`, or the empty string when it was not written.
     pub(in crate::directives) fn argument(&self, index: usize) -> &str {
         self.arguments.get(index).map_or("", String::as_str)
@@ -257,7 +264,7 @@ pub(in crate::directives) fn unknown(
 mod tests {
     use super::*;
     use crate::directives::rst_block::test_invocation;
-    use crate::directives::spec::{Arguments, DirectiveSpec, OptionSet};
+    use crate::directives::spec::{Arguments, ContentRule, DirectiveSpec, OptionSet};
     use rinx_ast::Domain;
 
     #[test]
@@ -313,7 +320,7 @@ mod tests {
             names: &["x"],
             doc: "A test directive.",
             arguments: Arguments::OPTIONAL_TEXT,
-            takes_content: true,
+            content: ContentRule::Optional,
             content_hint: None,
             options: OptionSet::NONE,
             accepts_further: true,
