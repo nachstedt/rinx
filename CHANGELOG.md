@@ -725,6 +725,9 @@ incompatible ways.
   that is indented further than their options with the rest of its indentation, as
   in Sphinx. In Markdown, the doctest directives keep all of it. A `testoutput`
   written so expects its output indented; code is still run without it.
+- A very long line is read in time proportional to its length. One of 320 kB with
+  many roles, links or tabs took up to five seconds, and now takes 0.2 at most. The
+  same goes for a line of many expressions on a page with `jinja = True`.
 
 ## [0.2.1] - 2026-12-14
 

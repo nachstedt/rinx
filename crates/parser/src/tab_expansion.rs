@@ -87,6 +87,8 @@ impl<'t> TabExpansion<'t> {
 struct ExpandedTab {
     start: u32,
     end: u32,
+    /// How many columns the tabs before it on its line became.
+    padding_before: u32,
 }
 
 /// Where the tabs of an expanded text stood, keyed by 1-based line — of the
@@ -126,18 +128,16 @@ impl TabColumns {
         };
         let expanded = column.saturating_sub(1);
         // The characters of the file before the column: the tabs passed, and
-        // what is left of the expanded text without their padding.
-        let mut tabs_passed = 0;
-        let mut padding = 0;
-        for tab in tabs {
-            if expanded < tab.end {
-                // At or before this tab: inside its padding means the tab.
-                return expanded.min(tab.start) - padding + tabs_passed + 1;
-            }
-            tabs_passed += 1;
-            padding += tab.end - tab.start;
-        }
-        expanded - padding + tabs_passed + 1
+        // what is left of the expanded text without their padding. Searched by
+        // halves, for a long line of many tabs asks once per construct.
+        let passed = tabs.partition_point(|tab| tab.end <= expanded);
+        let (up_to, padding) = match (tabs.get(passed), tabs.last()) {
+            // At or before this tab: inside its padding means the tab.
+            (Some(next), _) => (expanded.min(next.start), next.padding_before),
+            (None, Some(last)) => (expanded, last.padding_before + last.end - last.start),
+            (None, None) => (expanded, 0),
+        };
+        up_to - padding + u32::try_from(passed).unwrap_or(u32::MAX) + 1
     }
 
     /// `text`, which starts at the 1-based `column` of the expanded `line`,
@@ -150,7 +150,8 @@ impl TabColumns {
             return text.to_string();
         };
         let start = column.saturating_sub(1);
-        let mut tabs = tabs.iter().skip_while(|tab| tab.start < start).peekable();
+        let first = tabs.partition_point(|tab| tab.start < start);
+        let mut tabs = tabs[first..].iter().peekable();
         let mut written = String::with_capacity(text.len());
         let mut skip_to = start;
         for (at, character) in (start..).zip(text.chars()) {
@@ -176,6 +177,7 @@ pub(crate) fn expand_tabs(text: &str, width: TabWidth) -> TabExpansion<'_> {
     let mut out = String::with_capacity(text.len());
     for (line, content) in (1..).zip(text.lines()) {
         let mut column = 0;
+        let mut padding_before = 0;
         for character in content.chars() {
             if character == '\t' {
                 let spaces = width.spaces_at(column);
@@ -183,7 +185,9 @@ pub(crate) fn expand_tabs(text: &str, width: TabWidth) -> TabExpansion<'_> {
                 columns.lines.entry(line).or_default().push(ExpandedTab {
                     start: column,
                     end: column + spaces,
+                    padding_before,
                 });
+                padding_before += spaces;
                 column += spaces;
             } else {
                 out.push(character);
@@ -271,6 +275,48 @@ mod tests {
         assert_eq!(TabWidth(4).spaces_at(3), 1);
         assert_eq!(TabWidth(4).spaces_at(4), 4);
         assert_eq!(TabWidth(0).spaces_at(3), 0);
+    }
+
+    #[test]
+    fn test_file_column_finds_each_of_several_tabs_and_what_follows() {
+        // Given tabs at the columns 2, 6 and 9 of the expanded "a   b       c"
+        let columns = expand_tabs("a\tb\t\tc", TabWidth(4)).columns;
+
+        // When — every column, up to the end of the line
+        let written: Vec<u32> = (1..=14)
+            .map(|column| columns.file_column(1, column))
+            .collect();
+
+        // Then
+        assert_eq!(written, [1, 2, 2, 2, 3, 4, 4, 4, 5, 5, 5, 5, 6, 7]);
+    }
+
+    #[test]
+    fn test_file_column_is_found_as_fast_behind_many_tabs() {
+        // Given — a line with tabs, and one with 64 times as many
+        let lines =
+            [100, 6400].map(|tabs| expand_tabs(&"\t".repeat(tabs), TabWidth::DEFAULT).columns);
+        let mut shortest = [std::time::Duration::MAX; 2];
+
+        // When — many lookups at the end of each, in turn, so that a load on the
+        // machine meets both. There are more rounds while a load may be to blame.
+        for round in 0..50 {
+            if round >= 3 && shortest[1] < shortest[0] * 16 {
+                break;
+            }
+            for (line, shortest) in lines.iter().zip(&mut shortest) {
+                let start = std::time::Instant::now();
+                for _ in 0..500 {
+                    std::hint::black_box(line.file_column(1, u32::MAX));
+                }
+                *shortest = start.elapsed().min(*shortest);
+            }
+        }
+
+        // Then — searching by halves takes about twice as long, and going through
+        // all of them 64 times
+        let [few, many] = shortest;
+        assert!(many < few * 16, "{few:?} and {many:?}");
     }
 
     #[test]
