@@ -214,6 +214,7 @@ mod tests {
             link: true,
             span: None,
             inventory: rinx_ast::InventorySelector::Any,
+            format: rinx_ast::SourceFormat::Rst,
         };
         let equation = InlineNode::EquationReference {
             label: "x".to_string(),

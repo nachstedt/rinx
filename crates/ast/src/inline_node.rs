@@ -17,6 +17,7 @@ use crate::named::Named;
 use crate::number_format::NumberFormat;
 use crate::registry_target::{Registry, RegistryTarget};
 use crate::script_position::ScriptPosition;
+use crate::source_format::SourceFormat;
 use crate::start_string::StartString;
 
 /// Why the parser refused a role, or other inline markup — see [`InlineNode::RefusedRole`].
@@ -300,6 +301,11 @@ pub enum InlineNode {
     /// renderer strips it for those alone. A `!` prefix is markup for every
     /// kind, so it is consumed here and recorded as `link: false`: the target
     /// is then never looked up and shown as a literal.
+    ///
+    /// `format` is what the role is written in, for the roles suggested where
+    /// `target` is ambiguous. The document's path does not say it: a file can
+    /// be included in a page of the other format, and an `{eval-rst}` holds
+    /// reStructuredText.
     AnyReference {
         #[serde(default, skip_serializing_if = "Option::is_none")]
         display: Option<String>,
@@ -311,6 +317,7 @@ pub enum InlineNode {
         /// [`InventorySelector`]. Left out of a `.ast` file when ordinary.
         #[serde(default, skip_serializing_if = "InventorySelector::is_any")]
         inventory: InventorySelector,
+        format: SourceFormat,
     },
     /// A whole-document cross-reference produced by the `:doc:` (or
     /// `:std:doc:`) role.
@@ -970,6 +977,7 @@ mod tests {
             link,
             span: None,
             inventory: crate::InventorySelector::Any,
+            format: SourceFormat::Rst,
         };
 
         // When / Then
@@ -990,6 +998,7 @@ mod tests {
             link: true,
             span: None,
             inventory: crate::InventorySelector::Any,
+            format: SourceFormat::Rst,
         };
 
         // When
@@ -1008,6 +1017,7 @@ mod tests {
             link: true,
             span: None,
             inventory: crate::InventorySelector::Any,
+            format: SourceFormat::Rst,
         };
 
         // When
@@ -1029,6 +1039,7 @@ mod tests {
             link: true,
             span: None,
             inventory: crate::InventorySelector::Any,
+            format: SourceFormat::Rst,
         };
         let bare = InlineNode::AnyReference {
             display: None,
@@ -1036,6 +1047,7 @@ mod tests {
             link: true,
             span: None,
             inventory: crate::InventorySelector::Any,
+            format: SourceFormat::Rst,
         };
 
         // When

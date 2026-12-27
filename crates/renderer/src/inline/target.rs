@@ -162,6 +162,7 @@ pub(crate) fn scoped_reference_target(
             link,
             span,
             inventory,
+            format,
         } => any_target(
             AnyRef {
                 title: display.as_deref(),
@@ -170,6 +171,7 @@ pub(crate) fn scoped_reference_target(
                 span: *span,
                 inventory,
                 written_in: doc_path,
+                format: *format,
             },
             &AnyResolver {
                 index,
@@ -553,6 +555,7 @@ mod tests {
             link: true,
             span: None,
             inventory: InventorySelector::Any,
+            format: rinx_ast::SourceFormat::Rst,
         };
 
         // When
@@ -585,6 +588,7 @@ mod tests {
             link: true,
             span: None,
             inventory: InventorySelector::Any,
+            format: rinx_ast::SourceFormat::Rst,
         };
 
         // When / Then

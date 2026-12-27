@@ -1,5 +1,7 @@
 use std::path::Path;
 
+use serde::{Deserialize, Serialize};
+
 /// The markup a document is written in, which its path's suffix says.
 ///
 /// The only code that knows the suffixes: what a path is a document of, and
@@ -12,7 +14,8 @@ use std::path::Path;
 ///
 /// Suffixes are matched case-sensitively, as Bazel's `srcs` and Sphinx's
 /// `source_suffix` match them.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
 pub enum SourceFormat {
     /// reStructuredText.
     Rst,

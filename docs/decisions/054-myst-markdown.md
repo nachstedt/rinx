@@ -274,9 +274,9 @@ and reported after the block it stands in.
 **Messages** name a construct in the format of the text: `{rubric}`, not
 `.. rubric::`. One helper on `ParseCtx` spells it, through `SourceFormat`, and
 fixed texts such as an option's advice name a directive by its bare name. The
-renderer, which suggests
-a role for an ambiguous reference, makes the same choice by the document's
-format.
+renderer, which suggests a role for an ambiguous `{any}`, takes the format from
+the node: the document's path does not tell that of an included file or of an
+`{eval-rst}`.
 
 **Link definitions** are state of the document, in a table on `ParseCtx` like
 `DocumentRoles`. The document's own are all entered before anything is
