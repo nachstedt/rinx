@@ -206,6 +206,7 @@ mod tests {
         let reference = InlineNode::Reference {
             display: None,
             target: "x".to_string(),
+            link: true,
             span: on_line(8, 16),
             inventory: rinx_ast::InventorySelector::Any,
         };

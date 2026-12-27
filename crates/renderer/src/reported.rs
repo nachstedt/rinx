@@ -161,6 +161,7 @@ mod tests {
                 rinx_ast::Node::paragraph(vec![rinx_ast::InlineNode::Reference {
                     display: None,
                     target: "missing".to_string(),
+                    link: true,
                     span: on_line(3),
                     inventory: rinx_ast::InventorySelector::Any,
                 }]),

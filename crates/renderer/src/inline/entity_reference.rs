@@ -1,11 +1,44 @@
 //! Entity role (`:req:`, `:need:`, `:entity:`) reference rendering.
 
 use super::RefText;
+use rinx_ast::InlineNode;
 use rinx_index::EntityRecord;
 
 use crate::link::LinkWriter;
 use crate::resolution::{EntityResolution, EntityResolver};
-use crate::{BrokenLink, BrokenLinkKind, ReferenceTarget};
+use crate::{BrokenLink, BrokenLinkKind, ReferenceTarget, RenderCtx};
+
+/// [`render_inline_entity_reference`] for `inline`, an
+/// [`InlineNode::EntityReference`], with everything it needs from `ctx`.
+pub(super) fn render_entity_reference_node(
+    html: &mut String,
+    inline: &InlineNode,
+    ctx: &mut RenderCtx<'_>,
+) {
+    let InlineNode::EntityReference {
+        role,
+        target,
+        display,
+        link,
+        span,
+    } = inline
+    else {
+        unreachable!("render_indexed_cross_reference routes only entity roles here")
+    };
+    render_inline_entity_reference(
+        &mut ctx.links.writer(html),
+        role,
+        RefText {
+            display,
+            target,
+            link: *link,
+            span: *span,
+        },
+        ctx.entity_resolver,
+        ctx.doc_path,
+        ctx.broken_links,
+    );
+}
 
 /// Renders an entity reference, linking to the entity's anchor in its document.
 ///
@@ -13,7 +46,7 @@ use crate::{BrokenLink, BrokenLinkKind, ReferenceTarget};
 /// served by reaching it than by a dead link. What the mismatch buys is the
 /// diagnostic — which is the whole reason a project declares typed roles
 /// rather than relying on `:ref:`.
-pub(super) fn render_inline_entity_reference(
+fn render_inline_entity_reference(
     html: &mut LinkWriter<'_>,
     role: &str,
     reference: RefText<'_>,
@@ -24,8 +57,19 @@ pub(super) fn render_inline_entity_reference(
     let RefText {
         display,
         target,
+        link,
         span,
     } = reference;
+    let unresolved_text = || {
+        format!(
+            "<span class=\"xref entity\">{}</span>",
+            html_escape::encode_text(display)
+        )
+    };
+    if !link {
+        html.push_str(&unresolved_text());
+        return;
+    }
 
     let resolution = resolver.resolve(role, target);
     let record = match resolution {
@@ -42,11 +86,7 @@ pub(super) fn render_inline_entity_reference(
             record
         }
         unresolved @ (EntityResolution::NotFound | EntityResolution::Contested(_)) => {
-            let display_escaped = html_escape::encode_text(display);
-            html.write_broken_link(
-                "#",
-                format_args!("<span class=\"xref entity\">{display_escaped}</span>"),
-            );
+            html.write_broken_link("#", unresolved_text());
             let kind = match unresolved {
                 EntityResolution::Contested(documents) => {
                     BrokenLinkKind::AmbiguousTarget { documents }
@@ -200,6 +240,7 @@ mod tests {
             RefText {
                 display,
                 target,
+                link: true,
                 span: None,
             },
             &resolver,

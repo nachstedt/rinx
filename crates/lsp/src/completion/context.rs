@@ -56,8 +56,8 @@ impl RoleContext {
 /// or `None` when it is in none.
 ///
 /// In the `Title <target>` form only the target completes, once its `<` is
-/// written. Nothing completes inside a `!`-prefixed target, which is never
-/// looked up.
+/// written. Nothing completes behind a `!` in front of the target or of the title:
+/// neither is looked up.
 #[must_use]
 pub fn role_at(line: &str, cursor: usize) -> Option<RoleContext> {
     let chars: Vec<char> = line.chars().collect();
@@ -101,7 +101,8 @@ pub(super) fn target_in(
         Some(at) => (content_start + at + 1, true),
         None => (content_start, false),
     };
-    if chars.get(target_start) == Some(&'!') && target_start < cursor {
+    let is_unlinked = |start: usize| start < cursor && chars[start] == '!';
+    if is_unlinked(content_start) || is_unlinked(target_start) {
         return None;
     }
     let sigil_count = chars[target_start..cursor]
@@ -326,6 +327,7 @@ mod tests {
     fn test_role_at_offers_nothing_for_a_target_never_looked_up() {
         // When / Then
         assert_eq!(at_marker(":ref:`!ins|"), None);
+        assert_eq!(at_marker(":ref:`!Install <ins|"), None);
     }
 
     #[test]

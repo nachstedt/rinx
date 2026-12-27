@@ -338,6 +338,7 @@ mod tests {
         let reference = InlineNode::Reference {
             display: None,
             target: "x".to_string(),
+            link: true,
             span: None,
             inventory: InventorySelector::Any,
         };

@@ -24,6 +24,10 @@ pub(crate) fn reference_target(
     inline: &InlineNode,
     resolver: &ReferenceResolver<'_>,
 ) -> Option<ReferenceTarget> {
+    // Written with `!`, it is text.
+    if !inline.renders_as_link() {
+        return None;
+    }
     let index = resolver.index;
     let doc_path = resolver.doc_path;
     match inline {
@@ -31,13 +35,8 @@ pub(crate) fn reference_target(
             target, inventory, ..
         } => label_target(index, target, inventory, doc_path),
         InlineNode::DocReference {
-            target,
-            link,
-            inventory,
-            ..
-        } => link
-            .then(|| doc_target(index, target, inventory, doc_path))
-            .flatten(),
+            target, inventory, ..
+        } => doc_target(index, target, inventory, doc_path),
         InlineNode::TermReference {
             term, inventory, ..
         } => term_target(index, term, inventory, doc_path),
@@ -120,6 +119,9 @@ pub(crate) fn scoped_reference_target(
     scope: &Scope,
     resolver: &ReferenceResolver<'_>,
 ) -> Option<ReferenceTarget> {
+    if !inline.renders_as_link() {
+        return None;
+    }
     let index = resolver.index;
     let doc_path = resolver.doc_path;
     match inline {
@@ -235,6 +237,7 @@ mod tests {
         rinx_ast::InlineNode::Reference {
             display: Some("written title".to_string()),
             target: target.to_string(),
+            link: true,
             span: None,
             inventory: InventorySelector::Any,
         }
@@ -360,6 +363,26 @@ mod tests {
     }
 
     #[test]
+    fn test_reference_target_has_none_for_a_reference_written_unlinked() {
+        // Given — a label, which the `!` form does not look up
+        let mut index = ProjectIndex::default();
+        index
+            .targets
+            .insert(TargetName::new("setup"), "setup.rst".to_string());
+        let reference = |link| rinx_ast::InlineNode::Reference {
+            display: None,
+            target: "setup".to_string(),
+            link,
+            span: None,
+            inventory: InventorySelector::Any,
+        };
+
+        // When / Then
+        assert!(target_of(&index, Vec::new(), reference(true)).is_some());
+        assert_eq!(target_of(&index, Vec::new(), reference(false)), None);
+    }
+
+    #[test]
     fn test_reference_target_leads_a_term_to_its_glossary_entry() {
         // Given
         let mut index = ProjectIndex::default();
@@ -370,6 +393,7 @@ mod tests {
         let reference = rinx_ast::InlineNode::TermReference {
             display: "widgets".to_string(),
             term: "widget".to_string(),
+            link: true,
             span: None,
             inventory: InventorySelector::Any,
         };
@@ -434,6 +458,7 @@ mod tests {
         );
         let reference = rinx_ast::InlineNode::EquationReference {
             label: "euler".to_string(),
+            link: true,
             span: None,
         };
 
@@ -495,6 +520,7 @@ mod tests {
         let reference = rinx_ast::InlineNode::OptionReference {
             display: "-v".to_string(),
             target: "-v".to_string(),
+            link: true,
             span: None,
             inventory: InventorySelector::Any,
         };
@@ -607,6 +633,7 @@ mod tests {
             role: "entity".to_string(),
             target: "REQ_001".to_string(),
             display: "REQ_001".to_string(),
+            link: true,
             span: None,
         };
 

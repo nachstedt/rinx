@@ -84,8 +84,22 @@ fn trimmed_between(content: &str, brackets: Option<(usize, usize)>) -> Range<usi
 ///
 /// This is the form a role wants, where an absent title simply means the
 /// target is also the link text.
-pub(crate) fn split_display_and_target(content: &str) -> (String, String) {
+fn split_display_and_target(content: &str) -> (String, String) {
     split_explicit_title(content).unwrap_or_else(|| (content.to_string(), content.to_string()))
+}
+
+/// Reads the text of a cross-reference role that shows its bare target, as
+/// `(display, target, link)`.
+///
+/// A leading `!` makes `link` `false`: the reference is shown and never looked
+/// up. What is shown is then everything after the `!`, an angle-bracketed
+/// target included, since Sphinx's `XRefRole` splits no title off it.
+pub(crate) fn split_unless_unlinked(content: &str) -> (String, String, bool) {
+    if let Some(text) = content.strip_prefix('!') {
+        return (text.to_string(), text.to_string(), false);
+    }
+    let (display, target) = split_display_and_target(content);
+    (display, target, true)
 }
 
 /// Splits content on the optional explicit-title syntax, returning
@@ -310,5 +324,25 @@ mod tests {
         // Then
         assert_eq!(display, "Getting started");
         assert_eq!(target, "intro");
+    }
+
+    #[test]
+    fn test_split_unless_unlinked_splits_no_title_after_a_bang() {
+        for (content, display, target, link) in [
+            ("intro", "intro", "intro", true),
+            ("Start <intro>", "Start", "intro", true),
+            ("Start <!intro>", "Start", "!intro", true),
+            ("!intro", "intro", "intro", false),
+            ("!Start <intro>", "Start <intro>", "Start <intro>", false),
+            ("! a", " a", " a", false),
+            ("!", "", "", false),
+        ] {
+            // Given / When
+            let split = split_unless_unlinked(content);
+
+            // Then
+            let expected = (display.to_string(), target.to_string(), link);
+            assert_eq!(split, expected, "{content:?}");
+        }
     }
 }

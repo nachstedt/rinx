@@ -159,6 +159,7 @@ fn reference(target: &str) -> InlineNode {
     InlineNode::Reference {
         display: None,
         target: target.to_string(),
+        link: true,
         span: Some(on_line(5, 8, 20)),
         inventory: InventorySelector::Any,
     }

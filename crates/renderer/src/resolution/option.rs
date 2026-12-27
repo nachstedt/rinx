@@ -517,6 +517,7 @@ mod pipeline_tests {
                 Node::paragraph(vec![InlineNode::OptionReference {
                     display: "-O".to_string(),
                     target: "-O".to_string(),
+                    link: true,
                     span: None,
                     inventory: rinx_ast::InventorySelector::Any,
                 }]),
@@ -546,6 +547,7 @@ mod pipeline_tests {
             vec![Node::paragraph(vec![InlineNode::OptionReference {
                 display: "-Z".to_string(),
                 target: "-Z".to_string(),
+                link: true,
                 span: None,
                 inventory: rinx_ast::InventorySelector::Any,
             }])],
@@ -575,6 +577,7 @@ mod pipeline_tests {
             vec![Node::paragraph(vec![InlineNode::OptionReference {
                 display: "-x".to_string(),
                 target: "-x".to_string(),
+                link: true,
                 span: None,
                 inventory: rinx_ast::InventorySelector::Any,
             }])],

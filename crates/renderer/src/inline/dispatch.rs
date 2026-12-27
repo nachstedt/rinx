@@ -17,6 +17,7 @@ use super::domain_object_reference::{
     DomainObjectDiagnostics, DomainObjectRef, render_inline_domain_object_reference,
 };
 use super::download_reference::{DownloadRef, render_inline_download_reference};
+use super::entity_reference::render_entity_reference_node;
 use super::hyperlink::hyperlink_attributes;
 use super::index_reference::render_inline_index_reference;
 use super::internal_target::render_internal_target;
@@ -392,6 +393,7 @@ fn render_cross_reference(
         rinx_ast::InlineNode::Reference {
             display,
             target,
+            link,
             span,
             inventory,
         } => {
@@ -400,6 +402,7 @@ fn render_cross_reference(
                 LabelRef {
                     title: display.as_deref(),
                     target,
+                    link: *link,
                     span: *span,
                     inventory,
                 },
@@ -517,6 +520,7 @@ fn render_indexed_cross_reference(
         rinx_ast::InlineNode::TermReference {
             display,
             term,
+            link,
             span,
             inventory,
         } => {
@@ -525,6 +529,7 @@ fn render_indexed_cross_reference(
                 RefText {
                     display,
                     target: term,
+                    link: *link,
                     span: *span,
                 },
                 inventory,
@@ -536,6 +541,7 @@ fn render_indexed_cross_reference(
         rinx_ast::InlineNode::OptionReference {
             display,
             target,
+            link,
             span,
             inventory,
         } => {
@@ -544,6 +550,7 @@ fn render_indexed_cross_reference(
                 RefText {
                     display,
                     target,
+                    link: *link,
                     span: *span,
                 },
                 inventory,
@@ -553,33 +560,21 @@ fn render_indexed_cross_reference(
                 ctx.broken_links,
             );
         }
-        rinx_ast::InlineNode::EntityReference {
-            role,
-            target,
-            display,
-            span,
-        } => {
-            super::entity_reference::render_inline_entity_reference(
-                &mut ctx.links.writer(html),
-                role,
-                RefText {
-                    display,
-                    target,
-                    span: *span,
-                },
-                ctx.entity_resolver,
-                ctx.doc_path,
-                ctx.broken_links,
-            );
+        rinx_ast::InlineNode::EntityReference { .. } => {
+            render_entity_reference_node(html, inline, ctx);
         }
         rinx_ast::InlineNode::NumberReference { .. } => {
             render_number_reference_node(html, inline, ctx);
         }
-        rinx_ast::InlineNode::EquationReference { label, span } => {
+        rinx_ast::InlineNode::EquationReference { label, link, span } => {
             render_equation_reference(
                 &mut ctx.links.writer(html),
-                label,
-                *span,
+                RefText {
+                    display: label,
+                    target: label,
+                    link: *link,
+                    span: *span,
+                },
                 ctx.index,
                 ctx.doc_path,
                 ctx.broken_links,

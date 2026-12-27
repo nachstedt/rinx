@@ -1,6 +1,6 @@
 use rinx_ast::{Domain, InlineNode};
 
-use crate::explicit_title::split_display_and_target;
+use crate::explicit_title::split_unless_unlinked;
 use crate::inline::escapes::MarkedText;
 use crate::inline::roles::spec::{ExternalPrefix, RoleSpec};
 
@@ -15,11 +15,13 @@ pub(crate) const SPEC: RoleSpec = RoleSpec {
 /// Builds the `InlineNode` for an `:option:` (or `:std:option:`)
 /// role. Unlike the `py`/`c` domain-object roles, `:option:` does no per-domain resolution —
 /// there is only one `std`-domain object type it can mean.
+/// A leading `!` is read by [`split_unless_unlinked`].
 pub(crate) fn handle_option_role(text: &MarkedText<'_>) -> InlineNode {
-    let (display, target) = split_display_and_target(text.marked());
+    let (display, target, link) = split_unless_unlinked(text.marked());
     InlineNode::OptionReference {
         display,
         target,
+        link,
         span: None,
         inventory: rinx_ast::InventorySelector::Any,
     }
@@ -38,6 +40,7 @@ mod tests {
             InlineNode::OptionReference {
                 display: "-m".to_string(),
                 target: "-m".to_string(),
+                link: true,
                 span: None,
                 inventory: rinx_ast::InventorySelector::Any,
             }
@@ -51,6 +54,7 @@ mod tests {
             InlineNode::OptionReference {
                 display: "the module flag".to_string(),
                 target: "-m".to_string(),
+                link: true,
                 span: None,
                 inventory: rinx_ast::InventorySelector::Any,
             }

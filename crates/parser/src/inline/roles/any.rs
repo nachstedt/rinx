@@ -22,17 +22,17 @@ pub(crate) const SPEC: RoleSpec = RoleSpec {
 
 /// Builds the `InlineNode` for an `:any:` role.
 ///
-/// A leading `!` is consumed before the explicit title is split, as Sphinx's
-/// `XRefRole` does it, and turns the reference into a literal that is never
-/// looked up. A `~` gets no such treatment: Sphinx's `:any:` does not shorten
-/// (it looks `~pkg.run` up verbatim, and finds nothing), so neither does this.
+/// A leading `!` turns the reference into a literal that is never looked up,
+/// and — as Sphinx's `XRefRole` does it — that literal is everything after the
+/// `!`, an angle-bracketed target included. A `~` gets no such treatment:
+/// Sphinx's `:any:` does not shorten (it looks `~pkg.run` up verbatim, and
+/// finds nothing), so neither does this.
 pub(crate) fn handle_any_role(text: &MarkedText<'_>) -> InlineNode {
     let content = text.marked();
-    let (link, content) = match content.strip_prefix('!') {
-        Some(rest) => (false, rest),
-        None => (true, content),
+    let (link, (display, target)) = match content.strip_prefix('!') {
+        Some(text) => (false, (None, text.to_string())),
+        None => (true, split_optional_title(content)),
     };
-    let (display, target) = split_optional_title(content);
     InlineNode::AnyReference {
         display,
         target,
@@ -86,12 +86,12 @@ mod tests {
     }
 
     #[test]
-    fn test_handle_any_role_strips_the_bang_before_splitting_a_title() {
+    fn test_handle_any_role_splits_no_title_off_an_unlinked_text() {
         // Given / When
         let node = role_node(":any:`!Run it <pkg.run>`", Domain::Py);
 
         // Then
-        assert_eq!(node, any(Some("Run it"), "pkg.run", false));
+        assert_eq!(node, any(None, "Run it <pkg.run>", false));
     }
 
     #[test]

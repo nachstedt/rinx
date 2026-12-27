@@ -419,6 +419,7 @@ mod tests {
                             term: vec![InlineNode::Reference {
                                 display: None,
                                 target: "curses-howto".to_string(),
+                                link: true,
                                 span: None,
                                 inventory: rinx_ast::InventorySelector::Any,
                             }],

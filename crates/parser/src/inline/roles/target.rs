@@ -103,17 +103,20 @@ fn parse_target_titled_with(
     // target, and a `\~` genuinely does act as the shorten sigil. Matching on
     // the escaped form and un-escaping here (rather than earlier) is what
     // keeps an escaped backtick from ending the role's content too soon.
-    let unescaped = text.unescaped();
-    let raw = unescaped.as_str();
-
-    if let Some(name) = raw.strip_prefix('!') {
+    //
+    // The `!` is the exception: Sphinx looks for it before un-escaping, so
+    // `\!foo` is a target that starts with one.
+    if let Some(name) = text.marked().strip_prefix('!') {
+        let name = unescape(name);
         return DomainObjectTarget {
-            name: name.to_string(),
-            display: title_of(name),
+            display: title_of(&name),
+            name,
             link: false,
             search_order: TargetSearchOrder::default(),
         };
     }
+    let unescaped = text.unescaped();
+    let raw = unescaped.as_str();
 
     // An escaped `<` starts no target, so this looks at the markers.
     let (explicit_title, target_raw) = match split_explicit_title(text.marked()) {

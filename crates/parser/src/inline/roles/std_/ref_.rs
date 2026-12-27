@@ -16,13 +16,27 @@ pub(crate) const SPEC: RoleSpec = RoleSpec {
 };
 
 /// Builds the `InlineNode` for a `:ref:` (or `:std:ref:`) role.
-/// Whether the label exists, and the title it shows when no explicit title is written, are
-/// decided while rendering.
+///
+/// A leading `!` turns the reference into text that is never looked up, and
+/// — as Sphinx's `XRefRole` does it — that text is everything after the `!`,
+/// an angle-bracketed target included. Whether the label exists, and the title
+/// it shows when no explicit title is written, are decided while rendering.
 pub(crate) fn handle_ref_role(text: &MarkedText<'_>) -> InlineNode {
-    let (display, target) = split_optional_title(text.marked());
+    let content = text.marked();
+    if let Some(text) = content.strip_prefix('!') {
+        return InlineNode::Reference {
+            display: None,
+            target: text.to_string(),
+            link: false,
+            span: None,
+            inventory: InventorySelector::Any,
+        };
+    }
+    let (display, target) = split_optional_title(content);
     InlineNode::Reference {
         display,
         target,
+        link: true,
         span: None,
         inventory: InventorySelector::Any,
     }
@@ -37,6 +51,7 @@ mod tests {
         InlineNode::Reference {
             display: display.map(ToString::to_string),
             target: target.to_string(),
+            link: true,
             span: None,
             inventory: InventorySelector::Any,
         }

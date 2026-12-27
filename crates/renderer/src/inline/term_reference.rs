@@ -24,12 +24,17 @@ pub(super) fn render_inline_term_reference(
     let RefText {
         display,
         target: term,
+        link,
         span,
     } = reference;
     let inner = format!(
         "<span class=\"xref std std-term\">{}</span>",
         html_escape::encode_text(display)
     );
+    if !link {
+        html.push_str(&inner);
+        return;
+    }
     match resolve_term(index, term, inventory) {
         TermResolution::Local(_, location) => {
             let href = term_href(location, doc_path);
@@ -166,6 +171,7 @@ mod tests {
             RefText {
                 display: "bytecode",
                 target: "bytecode",
+                link: true,
                 span: None,
             },
             &rinx_ast::InventorySelector::Any,
@@ -201,6 +207,7 @@ mod tests {
             RefText {
                 display: "widget",
                 target: "widget",
+                link: true,
                 span: None,
             },
             &rinx_ast::InventorySelector::Any,
@@ -229,6 +236,7 @@ mod tests {
             RefText {
                 display: "unknown term",
                 target: "unknown",
+                link: true,
                 span: None,
             },
             &rinx_ast::InventorySelector::Any,
@@ -268,6 +276,7 @@ mod tests {
             RefText {
                 display: "API",
                 target: "api",
+                link: true,
                 span: None,
             },
             &rinx_ast::InventorySelector::Any,
@@ -298,6 +307,7 @@ mod tests {
             RefText {
                 display: "the env",
                 target: "environment",
+                link: true,
                 span: None,
             },
             &rinx_ast::InventorySelector::Any,

@@ -142,8 +142,9 @@ reStructuredText, make ``any`` the role for text in :doc:`single backquotes
 Text that only looks like a link
 --------------------------------
 
-With ``!`` in front of the target, ``doc``, ``any``, ``numref``, ``download`` and the
-roles of Python and C show the text and link nowhere:
+With ``!`` in front, a role shows its text and links nowhere. This works for every role
+on this page, for ``term``, ``option``, ``eq``, ``numref`` and ``download``, and for the
+roles of Python, C and your entities:
 
 .. markup-example::
 
@@ -159,7 +160,6 @@ Differences from Sphinx
 -----------------------
 
 ``ref``
-   - ``!`` has no special meaning, nor has it in ``term``, ``option`` and ``eq``.
    - A label without a title shows its name if the link has no text. Sphinx
      warns.
    - A label that a page defines twice is linked to neither place. Sphinx links

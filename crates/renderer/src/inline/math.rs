@@ -5,10 +5,13 @@
 //! dispatched differently: `:math:` needs nothing but the LaTeX, while `:eq:`
 //! must resolve against the project index like any other cross-reference.
 
+use std::fmt::Write as _;
+
 use math_core::MathDisplay;
 use rinx_ast::Span;
 use rinx_index::{EquationLocation, ProjectIndex};
 
+use super::RefText;
 use crate::link::LinkWriter;
 use crate::math::{MathError, assemble_latex, refused_latex};
 use crate::{BrokenLink, BrokenLinkKind, ReferenceTarget, RenderCtx};
@@ -51,12 +54,25 @@ pub(super) fn render_inline_math(
 /// doesn't exist, so `(?)` stands in and a [`BrokenLink`] is reported.
 pub(super) fn render_equation_reference(
     html: &mut LinkWriter<'_>,
-    label: &str,
-    span: Option<Span>,
+    reference: RefText<'_>,
     index: &ProjectIndex,
     doc_path: &str,
     broken_links: &mut Vec<BrokenLink>,
 ) {
+    let RefText {
+        display,
+        target: label,
+        link,
+        span,
+    } = reference;
+    if !link {
+        let _ = write!(
+            html,
+            "<code class=\"xref eq docutils literal notranslate\">{}</code>",
+            html_escape::encode_text(display)
+        );
+        return;
+    }
     let target_name = rinx_ast::TargetName::new(label);
     if let Some(location) = index.equations.get(&target_name) {
         write_equation_link(html, location, doc_path);
@@ -235,8 +251,12 @@ mod tests {
         // When
         render_equation_reference(
             &mut LinkWriter::new(&mut html, LinkState::Outside),
-            "euler",
-            None,
+            RefText {
+                display: "euler",
+                target: "euler",
+                link: true,
+                span: None,
+            },
             &index,
             "math.rst",
             &mut broken,
@@ -285,8 +305,12 @@ mod tests {
         // When referenced from a nested page
         render_equation_reference(
             &mut LinkWriter::new(&mut html, LinkState::Outside),
-            "euler",
-            None,
+            RefText {
+                display: "euler",
+                target: "euler",
+                link: true,
+                span: None,
+            },
             &index,
             "team_a/index.rst",
             &mut broken,
@@ -310,8 +334,12 @@ mod tests {
         // When
         render_equation_reference(
             &mut LinkWriter::new(&mut html, LinkState::Outside),
-            "missing",
-            span,
+            RefText {
+                display: "missing",
+                target: "missing",
+                link: true,
+                span,
+            },
             &index,
             "math.rst",
             &mut broken,

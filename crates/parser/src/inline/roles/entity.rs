@@ -12,20 +12,22 @@
 
 use rinx_ast::InlineNode;
 
-use crate::explicit_title::split_display_and_target;
+use crate::explicit_title::split_unless_unlinked;
 use crate::inline::escapes::MarkedText;
 
 /// Builds the entity reference of the role the schema declares as `role`,
 /// whatever letter case it was written in.
 ///
 /// Whether the entity exists, and is of a type the role accepts, is a
-/// render-time question.
+/// render-time question. A leading `!` is read by [`split_unless_unlinked`], as
+/// sphinx-needs' roles, which are `XRefRole`s, read it.
 pub(in crate::inline) fn handle_entity_role(role: String, text: &MarkedText<'_>) -> InlineNode {
-    let (display, target) = split_display_and_target(text.marked());
+    let (display, target, link) = split_unless_unlinked(text.marked());
     InlineNode::EntityReference {
         role,
         target,
         display,
+        link,
         span: None,
     }
 }
@@ -39,6 +41,7 @@ mod tests {
             role: "req".to_string(),
             target: target.to_string(),
             display: display.to_string(),
+            link: true,
             span: None,
         }
     }

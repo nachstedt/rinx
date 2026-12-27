@@ -314,7 +314,8 @@ fn whole(chars: &[(Position, char)]) -> Option<NamePlace> {
 }
 
 /// The target of the role `chars` hold: inside its backquotes, after any
-/// explicit title, past a `!` or `~` marking how it is shown.
+/// explicit title, past a `~` marking how it is shown. A role that starts with `!`
+/// names nothing, so it is no use.
 fn role_target(chars: &[(Position, char)]) -> Option<NamePlace> {
     let open = chars.iter().position(|(_, c)| *c == '`')?;
     let close = chars.iter().rposition(|(_, c)| *c == '`')?;
@@ -325,7 +326,7 @@ fn role_target(chars: &[(Position, char)]) -> Option<NamePlace> {
     let range = rinx_parser::role_target_range(&content);
     let mut start = open + 1 + range.start;
     let end = open + 1 + range.end;
-    if start < end && matches!(chars[start].1, '!' | '~') {
+    if start < end && chars[start].1 == '~' {
         start += 1;
     }
     place(chars, start..end, NameForm::Plain)
