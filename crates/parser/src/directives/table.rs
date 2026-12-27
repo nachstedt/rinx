@@ -9,11 +9,12 @@
 //! simple-table parsing every other table in the document goes through.
 
 use crate::diagnostics::Diagnostics;
-use crate::directives::error_node::malformed_directive;
+use crate::directives::error_node::{malformed_directive, malformed_node};
 use crate::directives::inline_text::parse_title_argument;
 use crate::directives::invocation::{DirectiveInvocation, ParseState};
 use crate::directives::options::{DirectiveOptions, classify_options};
-use crate::directives::spec::{Arguments, DirectiveSpec};
+use crate::directives::shape::missing_content_message;
+use crate::directives::spec::{Arguments, ContentRule, DirectiveSpec};
 use crate::directives::table_options::{CommonTableOptions, TableOption, read_table_option};
 use crate::directives::table_widths::widths_for_columns;
 use crate::directives::targets_above::take_targets_above;
@@ -28,7 +29,7 @@ pub(in crate::directives) const SPEC: DirectiveSpec = DirectiveSpec {
     names: &["table"],
     doc: "A title and options for the table in its body.",
     arguments: Arguments::OPTIONAL_TEXT,
-    takes_content: true,
+    content: ContentRule::Required,
     content_hint: None,
     options: <TableOption as DirectiveOptions>::OPTIONS,
     accepts_further: false,
@@ -167,8 +168,8 @@ const fn is_text(node: &InlineNode) -> bool {
 }
 
 /// Degrades the directive, saying why its content wasn't exactly one wrapped
-/// table: no content at all, content that isn't a table, or more than one
-/// block.
+/// table: no content at all, which the reader has reported, content that isn't
+/// a table, or more than one block.
 ///
 /// The diagnostic and the node are built from one message so the build log and
 /// the rendered error block cannot disagree about the reason.
@@ -177,16 +178,16 @@ fn malformed_table_directive(
     invocation: &DirectiveInvocation<'_, '_>,
     diagnostics: &mut Diagnostics,
 ) -> Directive {
+    if node_count == 0 && !invocation.has_content() {
+        return malformed_node(invocation, missing_content_message(invocation.name));
+    }
     let table = match invocation.ctx.format() {
         SourceFormat::Rst => "grid or simple table",
         SourceFormat::Markdown => "table",
     };
     let (code, message) = match node_count {
-        0 => (
-            DiagnosticCode::TableDirectiveNoContent,
-            format!("{DIRECTIVE}: directive requires content — a single {table}"),
-        ),
-        1 => (
+        // A block of suppression comments alone leaves no node.
+        0 | 1 => (
             DiagnosticCode::TableDirectiveNotATable,
             format!("{DIRECTIVE}: directive content must be a single {table}"),
         ),
@@ -505,7 +506,7 @@ mod tests {
         // Then
         assert_eq!(diagnostics.len(), 1);
         assert!(
-            diagnostics[0].message.contains("requires content"),
+            diagnostics[0].message.contains("content required"),
             "{}",
             diagnostics[0].message
         );
@@ -686,7 +687,7 @@ mod tests {
 
         // When / Then — not on the line after the directive
         assert_eq!(
-            crate::diagnostics::lines_reported(input, DiagnosticCode::TableDirectiveNoContent),
+            crate::diagnostics::lines_reported(input, DiagnosticCode::DirectiveMissingContent),
             [3]
         );
     }

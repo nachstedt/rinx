@@ -6,7 +6,7 @@ use crate::directives::inline_text::parse_title_argument;
 use crate::directives::invocation::{DirectiveInvocation, ParseState, single, unknown};
 use crate::directives::option_value::Classes;
 use crate::directives::options::{DirectiveOptions, classify_options, directive_options};
-use crate::directives::spec::{Arguments, DirectiveSpec};
+use crate::directives::spec::{Arguments, ContentRule, DirectiveSpec};
 use crate::section_levels::SectionLevels;
 use rinx_ast::{AdmonitionKind, Directive, InlineNode, Named, TargetName};
 
@@ -77,7 +77,7 @@ pub(in crate::directives) const ADMONITION_SPEC: DirectiveSpec = DirectiveSpec {
     ],
     doc: "A callout of one of docutils' nine kinds, titled by its kind.",
     arguments: Arguments::NONE,
-    takes_content: true,
+    content: ContentRule::Required,
     content_hint: None,
     options: <AdmonitionOption as DirectiveOptions>::OPTIONS,
     accepts_further: false,
@@ -88,7 +88,7 @@ pub(in crate::directives) const GENERIC_ADMONITION_SPEC: DirectiveSpec = Directi
     names: &["admonition"],
     doc: "A callout titled by its argument.",
     arguments: Arguments::ONE_TEXT,
-    takes_content: true,
+    content: ContentRule::Required,
     content_hint: None,
     options: <AdmonitionOption as DirectiveOptions>::OPTIONS,
     accepts_further: false,

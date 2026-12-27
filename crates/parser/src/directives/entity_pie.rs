@@ -22,7 +22,7 @@
 //! for exploded wedges and silently got none has no way to find out why.
 
 use crate::directives::invocation::{DirectiveInvocation, ParseState, single, unknown};
-use crate::directives::spec::{Arguments, DirectiveSpec};
+use crate::directives::spec::{Arguments, ContentRule, DirectiveSpec};
 use rinx_ast::{
     ChartColor, Diagnostic, DiagnosticCode, Directive, EntityPie, EntityPieSource, PieSlice, Span,
 };
@@ -72,7 +72,7 @@ pub(in crate::directives) const SPEC: DirectiveSpec = DirectiveSpec {
     names: &["entity-pie", "needpie"],
     doc: "A pie chart of how many entities each filter selects.",
     arguments: Arguments::OPTIONAL_TEXT,
-    takes_content: true,
+    content: ContentRule::Optional,
     content_hint: None,
     options: <EntityPieOption as DirectiveOptions>::OPTIONS,
     accepts_further: false,

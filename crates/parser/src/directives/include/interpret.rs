@@ -10,7 +10,7 @@ use crate::directives::code_block::{ClippedText, check_encoding};
 use crate::directives::error_node::{malformed_directive, malformed_node};
 use crate::directives::invocation::{DirectiveInvocation, ParseState};
 use crate::directives::options::DirectiveOptions;
-use crate::directives::spec::{Arguments, DirectiveSpec};
+use crate::directives::spec::{Arguments, ContentRule, DirectiveSpec};
 use crate::include_stack::{IncludedPart, find_include_cycle};
 use crate::section_levels::SectionLevels;
 use crate::tab_expansion::{TabExpansion, TabWidth, expand_tabs};
@@ -36,7 +36,7 @@ pub(in crate::directives) const SPEC: DirectiveSpec = DirectiveSpec {
     names: &["include"],
     doc: "Splices the text of another file in where it stands.",
     arguments: Arguments::ONE_TEXT,
-    takes_content: false,
+    content: ContentRule::Refused,
     content_hint: None,
     options: <IncludeOption as DirectiveOptions>::OPTIONS,
     accepts_further: false,

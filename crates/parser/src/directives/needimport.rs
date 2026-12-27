@@ -47,7 +47,7 @@
 //! are.
 
 use crate::directives::invocation::{DirectiveInvocation, ParseState};
-use crate::directives::spec::{Arguments, DirectiveSpec};
+use crate::directives::spec::{Arguments, ContentRule, DirectiveSpec};
 use std::borrow::Cow;
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -118,7 +118,7 @@ pub(in crate::directives) const SPEC: DirectiveSpec = DirectiveSpec {
     names: &["needimport"],
     doc: "Imports the needs of a sphinx-needs `needs.json` as entities.",
     arguments: Arguments::ONE_TEXT,
-    takes_content: false,
+    content: ContentRule::Refused,
     content_hint: None,
     options: <NeedImportOption as DirectiveOptions>::OPTIONS,
     accepts_further: false,

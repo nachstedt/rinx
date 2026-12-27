@@ -3,7 +3,7 @@ use super::dispatch::{CObjectOption, CObjectOptions};
 use crate::diagnostics::Diagnostics;
 use crate::directives::invocation::DirectiveInvocation;
 use crate::directives::options::DirectiveOptions;
-use crate::directives::spec::{Arguments, DirectiveSpec};
+use crate::directives::spec::{Arguments, ContentRule, DirectiveSpec};
 use crate::section_levels::SectionLevels;
 use rinx_ast::{CSignature, DomainObjectBody, NonEmptyVector};
 
@@ -35,7 +35,7 @@ pub(in crate::directives) const SPEC: DirectiveSpec = DirectiveSpec {
     names: &["type"],
     doc: "Describes a C type, a typedef among them.",
     arguments: Arguments::ONE_TEXT,
-    takes_content: true,
+    content: ContentRule::Optional,
     content_hint: None,
     options: <CObjectOption as DirectiveOptions>::OPTIONS,
     accepts_further: false,

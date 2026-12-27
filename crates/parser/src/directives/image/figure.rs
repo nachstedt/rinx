@@ -9,7 +9,7 @@
 
 use crate::directives::invocation::{DirectiveInvocation, ParseState};
 use crate::directives::option_value::Classes;
-use crate::directives::spec::{Arguments, DirectiveSpec};
+use crate::directives::spec::{Arguments, ContentRule, DirectiveSpec};
 use rinx_ast::{
     Diagnostic, DiagnosticCode, Directive, Figure, FigureWidth, InlineNode, Node, Span,
 };
@@ -179,7 +179,7 @@ pub(in crate::directives) const FIGURE_SPEC: DirectiveSpec = DirectiveSpec {
     names: &["figure"],
     doc: "A picture with a caption and a legend.",
     arguments: Arguments::ONE_TEXT,
-    takes_content: true,
+    content: ContentRule::Optional,
     content_hint: None,
     options: <FigureOption as DirectiveOptions>::OPTIONS,
     accepts_further: false,

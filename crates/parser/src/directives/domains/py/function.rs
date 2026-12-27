@@ -3,7 +3,7 @@ use super::dispatch::PyObjectOption;
 use crate::diagnostics::Diagnostics;
 use crate::directives::invocation::DirectiveInvocation;
 use crate::directives::options::{DirectiveOptions, directive_options};
-use crate::directives::spec::{Arguments, DirectiveSpec};
+use crate::directives::spec::{Arguments, ContentRule, DirectiveSpec};
 use crate::section_levels::SectionLevels;
 use rinx_ast::{DescriptionFlags, DomainObjectBody, NonEmptyVector};
 
@@ -74,7 +74,7 @@ pub(in crate::directives) const FUNCTION_SPEC: DirectiveSpec = DirectiveSpec {
     names: &["function"],
     doc: "Describes a Python function.",
     arguments: Arguments::ONE_TEXT,
-    takes_content: true,
+    content: ContentRule::Optional,
     content_hint: None,
     options: <FunctionOption as DirectiveOptions>::OPTIONS,
     accepts_further: false,
@@ -85,7 +85,7 @@ pub(in crate::directives) const DECORATOR_SPEC: DirectiveSpec = DirectiveSpec {
     names: &["decorator"],
     doc: "Describes a Python function used as a decorator.",
     arguments: Arguments::ONE_TEXT,
-    takes_content: true,
+    content: ContentRule::Optional,
     content_hint: None,
     options: <FunctionOption as DirectiveOptions>::OPTIONS,
     accepts_further: false,

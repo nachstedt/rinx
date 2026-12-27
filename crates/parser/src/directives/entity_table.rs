@@ -14,7 +14,7 @@
 use crate::directives::invocation::{DirectiveInvocation, ParseState, single, unknown};
 use crate::directives::option_value::OptionValueType;
 use crate::directives::spec::OptionValue;
-use crate::directives::spec::{Arguments, DirectiveSpec};
+use crate::directives::spec::{Arguments, ContentRule, DirectiveSpec};
 use rinx_ast::{
     Diagnostic, DiagnosticCode, Directive, EntityTable, EntityTableSource, TableWidths,
 };
@@ -80,7 +80,7 @@ pub(in crate::directives) const SPEC: DirectiveSpec = DirectiveSpec {
     names: &["entity-table", "needtable"],
     doc: "A table of the entities a filter selects.",
     arguments: Arguments::NONE,
-    takes_content: false,
+    content: ContentRule::Refused,
     content_hint: Some("write the selection as :filter:"),
     options: <EntityTableOption as DirectiveOptions>::OPTIONS,
     accepts_further: false,

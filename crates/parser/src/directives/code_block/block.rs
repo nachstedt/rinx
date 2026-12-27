@@ -13,7 +13,7 @@
 //! highlighting backend.
 
 use crate::directives::invocation::{DirectiveInvocation, ParseState, single, unknown};
-use crate::directives::spec::{Arguments, DirectiveSpec};
+use crate::directives::spec::{Arguments, ContentRule, DirectiveSpec};
 use rinx_ast::{CodeBlock, CodeBlockSource, Directive};
 
 use crate::diagnostics::Diagnostics;
@@ -30,7 +30,7 @@ pub(in crate::directives) const CODE_BLOCK_SPEC: DirectiveSpec = DirectiveSpec {
     names: &["code-block"],
     doc: "A block of source code, highlighted.",
     arguments: Arguments::OPTIONAL_WORD,
-    takes_content: true,
+    content: ContentRule::Optional,
     content_hint: None,
     options: <CodeBlockOption as DirectiveOptions>::OPTIONS,
     accepts_further: false,
@@ -42,7 +42,7 @@ pub(in crate::directives) const CODE_SPEC: DirectiveSpec = DirectiveSpec {
     names: &["code"],
     doc: "A block of source code, highlighted, in docutils' spelling.",
     arguments: Arguments::OPTIONAL_WORD,
-    takes_content: true,
+    content: ContentRule::Required,
     content_hint: None,
     options: <CodeOption as DirectiveOptions>::OPTIONS,
     accepts_further: false,

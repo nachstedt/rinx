@@ -30,7 +30,7 @@
 //! Bazel `deps` entry for documents only the PDF build would reach.
 
 use crate::directives::invocation::{DirectiveInvocation, ParseState};
-use crate::directives::spec::{Arguments, DirectiveSpec, OptionSet};
+use crate::directives::spec::{Arguments, ContentRule, DirectiveSpec, OptionSet};
 use rinx_ast::{Diagnostic, DiagnosticCode, Node};
 
 use crate::diagnostics::Diagnostics;
@@ -86,7 +86,7 @@ pub(in crate::directives) const SPEC: DirectiveSpec = DirectiveSpec {
     names: &["if-builder"],
     doc: "Content kept only when building with the named builder.",
     arguments: Arguments::ONE_TEXT,
-    takes_content: true,
+    content: ContentRule::Optional,
     content_hint: None,
     options: OptionSet::NONE,
     accepts_further: false,

@@ -1,5 +1,5 @@
 use crate::directives::invocation::{DirectiveInvocation, ParseState, single};
-use crate::directives::spec::{Arguments, DirectiveSpec};
+use crate::directives::spec::{Arguments, ContentRule, DirectiveSpec};
 use rinx_ast::{Contents, ContentsBacklinks, ContentsOptions, Directive, Named, TargetName};
 
 use crate::context::ParseCtx;
@@ -71,7 +71,7 @@ pub(in crate::directives) const SPEC: DirectiveSpec = DirectiveSpec {
     names: &["contents"],
     doc: "A table of contents of this document's sections.",
     arguments: Arguments::OPTIONAL_TEXT,
-    takes_content: false,
+    content: ContentRule::Refused,
     content_hint: None,
     options: <ContentsOption as DirectiveOptions>::OPTIONS,
     accepts_further: false,

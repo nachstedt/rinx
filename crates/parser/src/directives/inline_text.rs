@@ -126,7 +126,7 @@ mod tests {
     use crate::directives::options::ValueJump;
     use crate::directives::rst_block::scan_option_lines;
     use crate::directives::rst_block::test_invocation;
-    use crate::directives::spec::{Arguments, DirectiveSpec, OptionSet};
+    use crate::directives::spec::{Arguments, ContentRule, DirectiveSpec, OptionSet};
     use rinx_ast::Position;
 
     /// A directive taking a title and content.
@@ -134,7 +134,7 @@ mod tests {
         names: &["x"],
         doc: "A test directive.",
         arguments: Arguments::OPTIONAL_TEXT,
-        takes_content: true,
+        content: ContentRule::Optional,
         content_hint: None,
         options: OptionSet::NONE,
         accepts_further: true,

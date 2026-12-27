@@ -731,6 +731,13 @@ directive.content-not-permitted
 Content written for a directive that takes none — below an ``.. image::``, or
 text after a ``.. sectnum::``'s ``::``. The content is ignored.
 
+directive.missing-content
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+No content written for a directive that needs some — a ``.. note::`` or a
+``.. table::`` with nothing below it but its options. The directive is still
+read, and drawn empty or as an error block.
+
 table
 -----
 
@@ -767,11 +774,6 @@ table.data.not-a-bullet-list
 
 A ``list-table`` whose body is not a single bullet list of rows, each itself a
 bullet list of cells.
-
-table.directive.no-content
-~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-The directive's content is empty (after its option lines).
 
 table.directive.not-a-table
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~

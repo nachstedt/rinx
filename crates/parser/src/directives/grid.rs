@@ -21,7 +21,7 @@
 
 use crate::directives::invocation::{DirectiveInvocation, ParseState, single};
 use crate::directives::option_value::{Margin, Padding};
-use crate::directives::spec::{Arguments, DirectiveSpec};
+use crate::directives::spec::{Arguments, ContentRule, DirectiveSpec};
 use rinx_ast::{
     ChildAlign, ChildDirection, ColumnSpec, Diagnostic, DiagnosticCode, Directive, Grid, GridItem,
     Gutter, Node, Span,
@@ -43,7 +43,7 @@ pub(in crate::directives) const GRID_SPEC: DirectiveSpec = DirectiveSpec {
     names: &["grid"],
     doc: "A responsive row of grid items.",
     arguments: Arguments::OPTIONAL_TEXT,
-    takes_content: true,
+    content: ContentRule::Required,
     content_hint: None,
     options: <GridOption as DirectiveOptions>::OPTIONS,
     accepts_further: false,
@@ -80,7 +80,7 @@ pub(in crate::directives) const GRID_ITEM_SPEC: DirectiveSpec = DirectiveSpec {
     names: &["grid-item"],
     doc: "One cell of a grid.",
     arguments: Arguments::NONE,
-    takes_content: true,
+    content: ContentRule::Optional,
     content_hint: None,
     options: <GridItemOption as DirectiveOptions>::OPTIONS,
     accepts_further: false,

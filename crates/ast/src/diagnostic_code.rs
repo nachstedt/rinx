@@ -453,6 +453,10 @@ diagnostic_codes! {
     /// `.. image::`, or text after a `.. sectnum::`'s `::`. The content is
     /// ignored.
     DirectiveContentNotPermitted => "directive.content-not-permitted",
+    /// No content written for a directive that needs some — a `.. note::` or a
+    /// `.. table::` with nothing below it but its options. The directive is
+    /// still read, and drawn empty or as an error block.
+    DirectiveMissingContent => "directive.missing-content",
 
     // --- `list-table` / `csv-table` shared options -------------------------
     /// A `list-table` or `csv-table` whose `:widths:` gives a different number of
@@ -473,8 +477,6 @@ diagnostic_codes! {
     TableDataNotABulletList => "table.data.not-a-bullet-list",
 
     // --- `.. table::` directive ----------------------------------------------
-    /// The directive's content is empty (after its option lines).
-    TableDirectiveNoContent => "table.directive.no-content",
     /// The directive's content parses, but isn't a table.
     TableDirectiveNotATable => "table.directive.not-a-table",
     /// The directive's content is more than just the one wrapped table.

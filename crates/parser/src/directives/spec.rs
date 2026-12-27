@@ -29,5 +29,6 @@ pub use registry::{
     substitution_directive_spec,
 };
 pub use vocabulary::{
-    Arguments, DirectiveSpec, OptionSet, OptionSpec, OptionSupport, OptionValue, RelationTargets,
+    Arguments, ContentRule, DirectiveSpec, OptionSet, OptionSpec, OptionSupport, OptionValue,
+    RelationTargets,
 };

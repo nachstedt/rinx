@@ -246,7 +246,7 @@ mod tests {
     fn test_try_parse_substitution_definition_refuses_a_directive_without_its_text() {
         // Given / When / Then
         for (inner, code) in [
-            ("replace", DiagnosticCode::SubstitutionMalformed),
+            ("replace", DiagnosticCode::DirectiveMissingContent),
             ("unicode", DiagnosticCode::DirectiveMissingArgument),
             ("image", DiagnosticCode::DirectiveMissingArgument),
         ] {

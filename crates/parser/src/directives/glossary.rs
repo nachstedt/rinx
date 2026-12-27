@@ -6,7 +6,7 @@ use crate::blocks::{PendingNoqa, is_empty_comment, opens_comment, parse_blocks, 
 use crate::context::ParseCtx;
 use crate::diagnostics::Diagnostics;
 use crate::directives::invocation::{DirectiveInvocation, ParseState, single};
-use crate::directives::spec::{Arguments, DirectiveSpec};
+use crate::directives::spec::{Arguments, ContentRule, DirectiveSpec};
 use crate::indent::{common_indent, unindent_body_lines};
 use crate::inline::{SourceMap, has_substitution, parse_named_inline_text};
 use crate::section_levels::SectionLevels;
@@ -255,7 +255,7 @@ pub(in crate::directives) const SPEC: DirectiveSpec = DirectiveSpec {
     names: &["glossary"],
     doc: "Terms and their definitions, for `:term:` to link to.",
     arguments: Arguments::NONE,
-    takes_content: true,
+    content: ContentRule::Optional,
     content_hint: None,
     options: <GlossaryOption as DirectiveOptions>::OPTIONS,
     accepts_further: false,

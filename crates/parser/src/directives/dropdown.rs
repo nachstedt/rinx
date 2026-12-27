@@ -14,7 +14,7 @@
 use crate::directives::invocation::{DirectiveInvocation, ParseState, single};
 use crate::directives::option_value::OptionValueType;
 use crate::directives::spec::OptionValue;
-use crate::directives::spec::{Arguments, DirectiveSpec};
+use crate::directives::spec::{Arguments, ContentRule, DirectiveSpec};
 use rinx_ast::{
     Animation, Chevron, Directive, Dropdown, Named, OcticonName, SemanticColor, TargetName,
 };
@@ -34,7 +34,7 @@ pub(in crate::directives) const SPEC: DirectiveSpec = DirectiveSpec {
     names: &["dropdown"],
     doc: "A collapsible container.",
     arguments: Arguments::OPTIONAL_TEXT,
-    takes_content: true,
+    content: ContentRule::Optional,
     content_hint: None,
     options: <DropdownOption as DirectiveOptions>::OPTIONS,
     accepts_further: false,

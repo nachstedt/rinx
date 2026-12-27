@@ -13,7 +13,7 @@
 
 use crate::directives::invocation::{DirectiveInvocation, ParseState};
 use crate::directives::option_value::{Classes, report_missing_value};
-use crate::directives::spec::{Arguments, DirectiveSpec};
+use crate::directives::spec::{Arguments, ContentRule, DirectiveSpec};
 use rinx_ast::{
     Diagnostic, DiagnosticCode, Node, ResolvedLanguage, ScriptPosition, Span,
     is_simple_reference_name,
@@ -93,7 +93,7 @@ pub(in crate::directives) const SPEC: DirectiveSpec = DirectiveSpec {
     names: &["role"],
     doc: "Defines a role for the rest of the document.",
     arguments: Arguments::ONE_TEXT,
-    takes_content: false,
+    content: ContentRule::Refused,
     content_hint: None,
     options: <RoleOption as DirectiveOptions>::OPTIONS,
     accepts_further: false,

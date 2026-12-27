@@ -24,7 +24,7 @@ use super::invocation::{DirectiveInvocation, ParseState, single};
 use super::option_value::Classes;
 use super::options::{DirectiveOptions, classify_options, directive_options};
 use super::rst_example::parse_output_prefix;
-use super::spec::{Arguments, DirectiveSpec};
+use super::spec::{Arguments, ContentRule, DirectiveSpec};
 
 #[cfg(test)]
 mod comparison_tests;
@@ -64,7 +64,7 @@ pub(in crate::directives) const SPEC: DirectiveSpec = DirectiveSpec {
     names: &["markup-example"],
     doc: "One example in reStructuredText and in Markdown, with what both render to.",
     arguments: Arguments::OPTIONAL_TEXT,
-    takes_content: true,
+    content: ContentRule::Optional,
     content_hint: None,
     options: <MarkupExampleOption as DirectiveOptions>::OPTIONS,
     accepts_further: false,

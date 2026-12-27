@@ -382,7 +382,13 @@ mod tests {
             ("```{note}\n```", &[]),
         ] {
             // Given / When
-            with_invocation("note", text, |invocation, reported| {
+            // A callout without content is reported; a `dropdown` is complete.
+            let name = if content.is_empty() {
+                "dropdown"
+            } else {
+                "note"
+            };
+            with_invocation(name, text, |invocation, reported| {
                 // Then
                 assert_eq!(invocation.content().lines, content, "{text}");
                 assert_eq!(reported, [], "{text}");
@@ -447,7 +453,7 @@ mod tests {
     #[test]
     fn test_a_comment_among_the_options_is_reported_once() {
         // Given
-        let text = "```{note}\n:name: x # y\n:class: z # y\n```";
+        let text = "```{note}\n:name: x # y\n:class: z # y\ntext\n```";
 
         // When
         with_invocation("note", text, |invocation, reported| {

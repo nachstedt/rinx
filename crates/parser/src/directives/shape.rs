@@ -4,8 +4,9 @@
 //! (`parse_directive_arguments`, `parse_directive_block`).
 //!
 //! Where docutils refuses the whole directive — a missing argument, surplus
-//! words, content it takes none of — this build reports the mistake under one
-//! shared code and reads the directive anyway, from what was written.
+//! words, content it takes none of, no content where it needs some — this
+//! build reports the mistake under one code shared by all directives and reads
+//! the directive anyway, from what was written.
 
 use std::ops::Range;
 
@@ -16,7 +17,7 @@ use crate::diagnostics::Diagnostics;
 
 use super::invocation::{DirectiveInvocation, DirectiveSource};
 use super::options::{OptionLine, record_option_names};
-use super::spec::{Arguments, DirectiveSpec};
+use super::spec::{Arguments, ContentRule, DirectiveSpec};
 
 /// A directive's block as the reader of its syntax split it, before anything
 /// is checked: what a [`DirectiveInvocation`] is made of.
@@ -69,19 +70,22 @@ pub(in crate::directives) fn invoke_directive<'a, 'c>(
             }
         }
         let arguments = read_arguments(&argument, spec.arguments, name, block.span, diagnostics);
-        if !spec.takes_content {
-            let refused = RefusedContent {
-                directive: name,
-                hint: spec.content_hint,
-            };
-            report_content(
-                &block.lines,
-                block.argument_lines.start,
-                block.content_start,
-                &refused,
-                &block_ctx,
-                diagnostics,
-            );
+        match spec.content {
+            ContentRule::Refused => {
+                let refused = RefusedContent {
+                    directive: name,
+                    hint: spec.content_hint,
+                };
+                report_content(
+                    &block.lines,
+                    block.argument_lines.start,
+                    block.content_start,
+                    &refused,
+                    &block_ctx,
+                    diagnostics,
+                );
+            }
+            ContentRule::Required | ContentRule::Optional => {}
         }
         arguments
     } else if argument.is_empty() {
@@ -89,7 +93,7 @@ pub(in crate::directives) fn invoke_directive<'a, 'c>(
     } else {
         vec![argument]
     };
-    DirectiveInvocation {
+    let invocation = DirectiveInvocation {
         name,
         span: block.span,
         arguments,
@@ -103,7 +107,22 @@ pub(in crate::directives) fn invoke_directive<'a, 'c>(
         enclosing_head: ctx.document_head(),
         enclosing_pair: ctx.example_pair(),
         source: block.source,
+    };
+    let needs_content = spec.is_some_and(|spec| spec.content == ContentRule::Required);
+    if needs_content && !invocation.has_content() {
+        diagnostics.push(Diagnostic::at(
+            DiagnosticCode::DirectiveMissingContent,
+            missing_content_message(name),
+            invocation.span,
+        ));
     }
+    invocation
+}
+
+/// What is said of the directive `name` written without the content it needs,
+/// by the report and by an error block standing for it.
+pub(in crate::directives) fn missing_content_message(name: &str) -> String {
+    format!("{name}: content required, none supplied")
 }
 
 /// Splits `text` into `shape`'s arguments, as `parse_directive_arguments`
@@ -252,7 +271,7 @@ mod tests {
             names: &["x"],
             doc: "A test directive.",
             arguments: Arguments::ONE_WORD,
-            takes_content: false,
+            content: ContentRule::Refused,
             content_hint: None,
             options: OptionSet {
                 own: &options,
@@ -326,5 +345,89 @@ mod tests {
             assert_eq!(position(0, 0), Position::new(5, 9));
             assert_eq!(position(1, 0), Position::new(6, 3));
         }
+    }
+
+    #[test]
+    fn test_a_directive_needing_content_is_reported_without_any() {
+        // Given — in both syntaxes, every directive the reference refuses empty
+        let admonitions = [
+            "attention",
+            "caution",
+            "danger",
+            "error",
+            "hint",
+            "important",
+            "note",
+            "tip",
+            "warning",
+        ];
+        let others = [
+            "seealso",
+            "admonition",
+            "grid",
+            "code",
+            "table",
+            "list-table",
+        ];
+        for name in admonitions.iter().chain(&others) {
+            let argument = if *name == "admonition" { " T" } else { "" };
+            let rst = format!("Intro.\n\n.. {name}::{argument}\n   :class: x\n\nAfter.\n");
+            let markdown = format!("Intro.\n\n```{{{name}}}{argument}\n:class: x\n\n```\n");
+            for (path, input) in [("a.rst", rst), ("a.md", markdown)] {
+                // When
+                let found = crate::parse_document(path, &input).diagnostics;
+
+                // Then — once, on the directive's line
+                let reported: Vec<_> = found
+                    .iter()
+                    .filter(|d| d.code != DiagnosticCode::DirectiveUnknownOption)
+                    .map(|d| (d.code, d.span.map(|span| span.start.line)))
+                    .collect();
+                assert_eq!(
+                    reported,
+                    [(DiagnosticCode::DirectiveMissingContent, Some(3))],
+                    "{path} {name}"
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn test_any_written_line_is_content() {
+        // Given — a comment, text beside the name, and a directive needing none
+        for (path, input) in [
+            ("a.rst", ".. note::\n\n   .. just a comment\n"),
+            ("a.rst", ".. note:: Beside the name.\n"),
+            ("a.rst", ".. seealso::\n   Below it.\n"),
+            ("a.rst", ".. |x| replace:: y\n"),
+            ("a.rst", ".. code-block:: python\n"),
+            ("a.rst", ".. dropdown:: T\n"),
+            ("a.md", "```{note}\n% a comment\n```\n"),
+            ("a.md", "```{note} Beside the name.\n:class: x\n```\n"),
+        ] {
+            // When
+            let found = crate::parse_document(path, input).diagnostics;
+
+            // Then
+            assert!(
+                !found
+                    .iter()
+                    .any(|d| d.code == DiagnosticCode::DirectiveMissingContent),
+                "{input}: {found:?}"
+            );
+        }
+    }
+
+    #[test]
+    fn test_a_substitution_without_its_text_is_reported_once() {
+        // Given
+        let input = "Intro.\n\n.. |x| replace::\n";
+
+        // When
+        let found = crate::parse_document("a.rst", input).diagnostics;
+
+        // Then
+        let codes: Vec<_> = found.iter().map(|d| d.code).collect();
+        assert_eq!(codes, [DiagnosticCode::DirectiveMissingContent]);
     }
 }

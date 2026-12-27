@@ -24,8 +24,8 @@ use rinx_ast::{Domain, EntityId, EntityUpdateSource, SourceFormat, UpdateTarget,
 use rinx_entity::EntitySchema;
 use rinx_index::ProjectIndex;
 use rinx_parser::{
-    DirectiveSpec, EntitySpec, OptionSpec, OptionSupport, OptionValue, ParseCtx, RelationTargets,
-    directive_spec, directive_specs, directive_spelling, domain_directive_specs,
+    ContentRule, DirectiveSpec, EntitySpec, OptionSpec, OptionSupport, OptionValue, ParseCtx,
+    RelationTargets, directive_spec, directive_specs, directive_spelling, domain_directive_specs,
     substitution_directive_spec,
 };
 
@@ -302,7 +302,8 @@ fn fence_name_items(
 ) -> Vec<CompletionItem> {
     let mut items = name_items(domain, entity_specs, range, &|name, spec| {
         let takes_argument = spec.arguments.takes_any();
-        fence_insertion(name, takes_argument, spec.takes_content, context, format)
+        let takes_content = spec.content != ContentRule::Refused;
+        fence_insertion(name, takes_argument, takes_content, context, format)
     });
     if !context.fence.starts_with(':') {
         let insertion = fence_insertion(EVAL_RST, false, true, context, format);
@@ -374,10 +375,10 @@ fn name_insertion(
         );
     }
     let argument = if takes_argument { " $1" } else { "" };
-    let body = if spec.takes_content {
-        "\n\n   $0"
-    } else {
+    let body = if spec.content == ContentRule::Refused {
         "$0"
+    } else {
+        "\n\n   $0"
     };
     (
         format!("{space}{name}::{argument}{body}"),

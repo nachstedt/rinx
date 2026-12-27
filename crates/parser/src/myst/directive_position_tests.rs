@@ -28,7 +28,10 @@ fn test_problems_in_a_directive_are_reported_where_they_stand() {
         (
             "a block that is no YAML",
             "- ```{note}\n  ---\n  a: b\n  c\n  ---\n  ```\n",
-            &[("directive.invalid-options", 4, 3)],
+            &[
+                ("directive.invalid-options", 4, 3),
+                ("directive.missing-content", 1, 3),
+            ],
         ),
         (
             "a comment in the options",
