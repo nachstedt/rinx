@@ -707,6 +707,10 @@ incompatible ways.
 - `ref` finds the `:name:` of a `math` directive, as in Sphinx. An equation with
   both `:label:` and `:name:` has both, `:label:` for `eq` and `:name:` for `ref`,
   instead of the last one alone.
+- `.. code-block::`, `.. rst-example::` and the doctest directives show content
+  that is indented further than their options with the rest of its indentation, as
+  in Sphinx. In Markdown, the doctest directives keep all of it. A `testoutput`
+  written so expects its output indented; code is still run without it.
 
 ## [0.2.1] - 2026-12-14
 

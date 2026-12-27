@@ -338,6 +338,8 @@ Directives
        ``.. testoutput::``, ``.. testsetup::``, ``.. testcleanup::``)
      - ✅ ℹ️
      - - Run by a Bazel test, not by the site build.
+       - Code whose lines are all indented is run without that indentation;
+         Sphinx fails it.
    * - :doc:`Doctest blocks <features/code/doctests>` (``>>>`` without a
        directive)
      - ✅

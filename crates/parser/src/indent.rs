@@ -66,8 +66,10 @@ pub(crate) fn unindent_body_lines<'a>(body_lines: &[&'a str]) -> Vec<&'a str> {
         .collect()
 }
 
-/// [`unindent_body_lines`], joined into one string.
-pub(crate) fn strip_common_indent(body_lines: &[&str]) -> String {
+/// `body_lines` as one text, without the indentation they share. A blank line
+/// becomes empty.
+#[must_use]
+pub fn strip_common_indent(body_lines: &[&str]) -> String {
     unindent_body_lines(body_lines).join("\n")
 }
 

@@ -18,6 +18,7 @@
 //! asserts byte equality rather than merely structural equality.
 
 use rinx_ast::{self as ast, DocTestBlock, DocTestGroupSelector};
+use rinx_parser::strip_common_indent;
 use serde::{Deserialize, Serialize};
 
 /// One document's doctest groups, in the order they first appear.
@@ -234,7 +235,7 @@ fn add_block(group: &mut DocTestGroupPlan, block: &DocTestBlock) -> Result<(), S
         DocTestBlock::Setup { .. } => group.setup.push(snippet_of(block)),
         DocTestBlock::Cleanup { .. } => group.cleanup.push(snippet_of(block)),
         DocTestBlock::Interactive { flags, .. } => group.cases.push(DocTestCase::Interactive {
-            source: block.content().body().to_string(),
+            source: runnable_source(block),
             conditions: conditions_of(block),
             flags: flag_specs(flags),
         }),
@@ -289,9 +290,19 @@ fn attach_output(
 /// The source and run conditions of any block.
 fn snippet_of(block: &DocTestBlock) -> DocTestSnippet {
     DocTestSnippet {
-        source: block.content().body().to_string(),
+        source: runnable_source(block),
         conditions: conditions_of(block),
     }
+}
+
+/// The code of `block` without the indentation all its lines share, which the
+/// page shows but Python refuses. Sphinx runs code without prompts as written,
+/// and so fails; Python's doctest strips `>>>` examples itself.
+///
+/// An expected output is not code: there the indentation is what is printed.
+fn runnable_source(block: &DocTestBlock) -> String {
+    let lines: Vec<&str> = block.content().body().split('\n').collect();
+    strip_common_indent(&lines)
 }
 
 /// Extracts the conditions under which `block` runs, rendering `pyversion`

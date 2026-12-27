@@ -48,8 +48,9 @@ impl DocTestTrim {
 ///
 /// # Content is stored raw, exactly once
 ///
-/// [`HashedContent`] holds the block body **verbatim**, with only the common
-/// leading indentation removed. Sphinx keeps a raw test source and separately
+/// [`HashedContent`] holds the block body **verbatim**, with only the
+/// directive's own indentation removed; what the lines still share is shown,
+/// and the doctest plan takes it off the code it runs. Sphinx keeps a raw test source and separately
 /// derives a display form by stripping `<BLANKLINE>` markers and
 /// `# doctest: +FLAG` comments; storing that derived form here instead would
 /// lose the source the runner needs. The renderer derives the display form and
