@@ -116,6 +116,7 @@ mod rubric;
 mod script_position;
 mod section_id;
 mod sectnum;
+mod simple_name;
 mod source_format;
 mod source_map;
 mod spacing;
@@ -244,6 +245,9 @@ pub use rubric::{Rubric, RubricLevel};
 pub use script_position::ScriptPosition;
 pub use section_id::{AnchorIdAllocator, SectionId, section_slug};
 pub use sectnum::SectnumOptions;
+pub use simple_name::{
+    group_ends, group_starts_before, is_name_char, is_role_name, is_simple_reference_name,
+};
 pub use source_format::{SourceFormat, find_docname, find_named_document};
 pub use source_map::{IgnoredRoleUse, SourceMap};
 pub use spacing::{InvalidSpacing, Spacing, SpacingKind, SpacingValue};

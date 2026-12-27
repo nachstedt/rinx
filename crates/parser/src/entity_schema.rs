@@ -26,6 +26,9 @@ pub fn load_entity_schema(text: &str) -> Result<EntitySchema, SchemaErrors> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::ParseCtx;
+    use crate::parse;
+    use rinx_ast::{Directive, Domain, InlineNode, Node, SourceFormat};
 
     #[test]
     fn test_load_entity_schema_loads_a_valid_schema() {
@@ -49,5 +52,74 @@ mod tests {
 
         // Then
         assert!(errors.to_string().contains("note"), "{errors}");
+    }
+
+    /// The type names of the entities, and the roles of the references, that
+    /// `source` holds.
+    fn names_read(path: &str, source: &str, schema: &EntitySchema) -> Vec<String> {
+        let ctx = ParseCtx::with_domain(Domain::Py).with_schema(schema);
+        let nodes = parse(path, source, &ctx).document.nodes;
+        let name = |node: &Node| match node {
+            Node::Directive {
+                directive: Directive::Entity(entity),
+                ..
+            } => Some(entity.type_name.clone()),
+            Node::Paragraph { content, .. } => content.iter().find_map(|inline| match inline {
+                InlineNode::EntityReference { role, .. } => Some(role.clone()),
+                _ => None,
+            }),
+            _ => None,
+        };
+        nodes.iter().filter_map(name).collect()
+    }
+
+    /// Whether a document of either format, as `write` writes it, is read as
+    /// naming `name`.
+    fn is_read(name: &str, schema: &EntitySchema, write: impl Fn(SourceFormat) -> String) -> bool {
+        SourceFormat::ALL.into_iter().any(|format| {
+            let path = format!("a{}", format.suffix());
+            names_read(&path, &write(format), schema) == [name]
+        })
+    }
+
+    #[test]
+    fn test_load_entity_schema_takes_exactly_the_role_names_a_document_can_write() {
+        // Given
+        for name in [
+            "req", "a.b", "größe", "a__b", "-x", "a b", "", "a..b", "a`b",
+        ] {
+            // When
+            let schema = load_entity_schema(&format!("[[role]]\nname = {name:?}\n"));
+
+            // Then
+            let Ok(schema) = schema else {
+                assert!(["a b", "", "a..b", "a`b"].contains(&name), "{name:?}");
+                continue;
+            };
+            let write = |format: SourceFormat| format.role(name, "R1");
+            assert!(is_read(name, &schema, write), "{name:?}");
+        }
+    }
+
+    #[test]
+    fn test_load_entity_schema_takes_exactly_the_type_names_a_document_can_write() {
+        // Given
+        for name in [
+            "req", "how to", "a::b", "a:", "-x-", "a b::c", "a b:", " a", "",
+        ] {
+            // When
+            let schema = load_entity_schema(&format!("[[entity_type]]\nname = {name:?}\n"));
+
+            // Then
+            let Ok(schema) = schema else {
+                assert!(["a b::c", "a b:", " a", ""].contains(&name), "{name:?}");
+                continue;
+            };
+            let write = |format: SourceFormat| match format {
+                SourceFormat::Rst => format!(".. {name}::\n   :id: R1\n"),
+                SourceFormat::Markdown => format!("```{{{name}}}\n:id: R1\n```\n"),
+            };
+            assert!(is_read(name, &schema, write), "{name:?}");
+        }
     }
 }

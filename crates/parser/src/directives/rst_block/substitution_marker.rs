@@ -11,9 +11,11 @@
 
 use std::ops::Range;
 
+use rinx_ast::is_simple_reference_name;
+
 use crate::blocks::explicit_markup_text;
 use crate::directives::substitution::{EmbeddableDirective, normalized_substitution_name};
-use crate::inline::{EscapedText, is_escaped_at, is_simple_reference_name};
+use crate::inline::{EscapedText, is_escaped_at};
 
 use super::marker::is_blank_or_end;
 

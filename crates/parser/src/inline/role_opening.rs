@@ -1,8 +1,9 @@
 //! ``:name:` `` with any name: the opening of a role written before its text.
 //!
-//! Names are docutils' [`super::simple_name`]s, whether or not a role answers
-//! to them: what a name means is asked once the role is read (see
-//! [`super::role_invocation`]), so a role nothing gives a meaning is reported.
+//! Names are docutils' [simple names](rinx_ast::is_simple_reference_name),
+//! whether or not a role answers to them: what a name means is asked once the
+//! role is read (see [`super::role_invocation`]), so a role nothing gives a
+//! meaning is reported.
 //! The one name of another shape is that of a fixed role behind an
 //! `external+name:` prefix, whose inventory may hold what no role's name can.
 //!
@@ -14,10 +15,11 @@
 //! Unicode classes of a simple name in every process that parses a document,
 //! and could still not match quite the characters Python calls alphanumeric.
 
+use rinx_ast::group_ends;
+
 use super::interpreted::{opens_role_text, prefix_role_start};
 use super::punctuation::may_open_markup_at;
 use super::role_table::is_fixed_role_name;
-use super::simple_name::group_ends;
 
 /// What the prefix of a role naming an inventory starts with.
 const INVENTORY_PREFIX: &str = "external+";

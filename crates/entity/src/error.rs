@@ -21,6 +21,27 @@ impl fmt::Display for DeclarationKind {
     }
 }
 
+/// What a name that no document can write was declared for.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum NameOwner {
+    EntityType,
+    /// A section of the entity type `type_name`.
+    Section {
+        type_name: String,
+    },
+    Role,
+}
+
+impl fmt::Display for NameOwner {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Self::EntityType => f.write_str("an entity type"),
+            Self::Section { type_name } => write!(f, "a section of entity type `{type_name}`"),
+            Self::Role => f.write_str("a role"),
+        }
+    }
+}
+
 /// A fault in a schema file.
 ///
 /// Every one of these is a hard error that refuses the schema, never a
@@ -40,6 +61,9 @@ pub enum SchemaError {
         kind: DeclarationKind,
         name: String,
     },
+    /// No document can write a declared name, neither one in reStructuredText nor
+    /// one in Markdown.
+    UnwritableName { of: NameOwner, name: String },
     /// An attribute and a relation on one type share an option spelling.
     OptionNameClash { type_name: String, name: String },
     /// A section name would shadow a directive the parser already knows.
@@ -115,6 +139,10 @@ impl fmt::Display for SchemaError {
             } => write!(
                 f,
                 "entity type `{type_name}` declares {kind} named `{name}` more than once"
+            ),
+            Self::UnwritableName { of, name } => write!(
+                f,
+                "no document can write {name:?}, the name of {of}; use letters and digits, with single `-`, `_`, `.`, `+` or `:` between them"
             ),
             Self::OptionNameClash { type_name, name } => write!(
                 f,
@@ -252,6 +280,34 @@ mod tests {
             message,
             "entity type `req` declares a section named `safety` more than once"
         );
+    }
+
+    #[test]
+    fn test_an_unwritable_name_is_quoted_with_what_it_was_declared_for() {
+        // Given
+        let section = NameOwner::Section {
+            type_name: "req".to_string(),
+        };
+        let cases = [
+            (
+                NameOwner::EntityType,
+                "\"a\\n\", the name of an entity type;",
+            ),
+            (
+                section,
+                "\"a\\n\", the name of a section of entity type `req`;",
+            ),
+            (NameOwner::Role, "\"a\\n\", the name of a role;"),
+        ];
+
+        for (of, expected) in cases {
+            // When
+            let name = "a\n".to_string();
+            let message = SchemaError::UnwritableName { of, name }.to_string();
+
+            // Then
+            assert!(message.contains(expected), "{message}");
+        }
     }
 
     #[test]

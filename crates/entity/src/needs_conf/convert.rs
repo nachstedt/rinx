@@ -12,6 +12,7 @@ use crate::load::{
     RawArgument, RawAttribute, RawAttributeType, RawEntityType, RawId, RawRelation, RawRole,
     RawSchema, RawSplit,
 };
+use crate::name::RoleName;
 
 use super::config::{NeedField, NeedLink, NeedType, NeedsConfig};
 use super::ordered_table::OrderedTable;
@@ -356,10 +357,12 @@ fn relations_from_links(
 ///
 /// Roles are sugar — every entity is a `:ref:` target regardless — so the
 /// point of declaring them is the type check and the spelling a migrating
-/// project already writes.
+/// project already writes. A type whose name is no role's (`req/sub`), which
+/// a directive may have, gets none of its own; `:need:` still reaches it.
 fn roles(names: &[String]) -> Vec<RawRole> {
     let mut declared: Vec<RawRole> = names
         .iter()
+        .filter(|name| RoleName::new(name).is_some())
         .map(|name| RawRole {
             name: name.clone(),
             types: Some(vec![name.clone()]),

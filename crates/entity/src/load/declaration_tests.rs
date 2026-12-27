@@ -498,6 +498,80 @@ fn test_load_surfaces_a_backlink_fault_from_the_derivation() {
 }
 
 #[test]
+fn test_load_refuses_every_name_no_document_can_write() {
+    // Given
+    let text = r#"
+        [[entity_type]]
+        name = ""
+
+        [[entity_type]]
+        name = "req"
+
+        [[entity_type.section]]
+        name = "a b::c"
+
+        [[role]]
+        name = "a b"
+        types = ["reqq"]
+    "#;
+
+    // When
+    let errors = load_errors(text);
+
+    // Then — and what else is wrong with the declarations
+    assert_eq!(
+        errors,
+        [
+            SchemaError::UnwritableName {
+                of: NameOwner::EntityType,
+                name: String::new()
+            },
+            SchemaError::UnwritableName {
+                of: NameOwner::Section {
+                    type_name: "req".to_string()
+                },
+                name: "a b::c".to_string()
+            },
+            SchemaError::UnknownType {
+                referenced_by: "role `a b`".to_string(),
+                name: "reqq".to_string()
+            },
+            SchemaError::UnwritableName {
+                of: NameOwner::Role,
+                name: "a b".to_string()
+            },
+        ]
+    );
+}
+
+#[test]
+fn test_load_takes_names_a_single_format_can_write() {
+    // Given — Markdown, reStructuredText, and Markdown with a quoted key
+    let text = r#"
+        [[entity_type]]
+        name = "a::b"
+
+        [[entity_type.attribute]]
+        name = "a: b"
+        type = "string"
+
+        [[role]]
+        name = "a__b"
+
+        [[role]]
+        name = "größe"
+    "#;
+
+    // When
+    let schema = load(text);
+
+    // Then
+    assert!(schema.entity_type("a::b").is_some());
+    assert!(schema.role("a__b").is_some());
+    assert!(schema.role("größe").is_some());
+}
+
+#[test]
 fn test_collect_duplicates_reports_each_repeated_name_once() {
     // Given
     let names = ["a", "b", "a", "c", "a", "b"];

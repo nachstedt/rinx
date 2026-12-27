@@ -280,6 +280,11 @@ what kind of entity you mean, and to be warned when it is another kind:
 
 Without ``types``, the role accepts every entity.
 
+Give a role, a type and a section a name of letters and digits, with single
+``-``, ``_``, ``.``, ``+`` or ``:`` between them. In Markdown, a role's name
+can only have ASCII letters and no ``.``. The build refuses a name that neither
+reStructuredText nor Markdown can write.
+
 Mistakes in the schema
 ----------------------
 

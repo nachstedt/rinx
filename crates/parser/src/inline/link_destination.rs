@@ -11,10 +11,9 @@
 //! recorded as a [`LinkDestination`] rather than left in a string for the
 //! renderer to guess at.
 
-use rinx_ast::{LinkDestination, TargetName};
+use rinx_ast::{LinkDestination, TargetName, is_simple_reference_name};
 
 use super::escapes::{EscapedText, MARKER, is_escaped_at, unescape};
-use super::simple_name::is_simple_reference_name;
 use super::uri::{is_email_address, starts_with_uri};
 
 /// The destination written in an embedded `<…>`, `escaped` as the inline scan

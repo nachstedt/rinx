@@ -14,7 +14,10 @@
 use crate::directives::invocation::{DirectiveInvocation, ParseState};
 use crate::directives::option_value::report_missing_value;
 use crate::directives::spec::{Arguments, DirectiveSpec};
-use rinx_ast::{Diagnostic, DiagnosticCode, Node, ResolvedLanguage, ScriptPosition, Span};
+use rinx_ast::{
+    Diagnostic, DiagnosticCode, Node, ResolvedLanguage, ScriptPosition, Span,
+    is_simple_reference_name,
+};
 use std::sync::LazyLock;
 
 use regex::Regex;
@@ -22,7 +25,7 @@ use regex::Regex;
 use crate::context::ParseCtx;
 use crate::diagnostics::Diagnostics;
 use crate::document_roles::{CodeRole, CustomRole};
-use crate::inline::{is_fixed_role_in, is_simple_reference_name};
+use crate::inline::is_fixed_role_in;
 
 use super::classes::normalize_class_name;
 use super::options::{

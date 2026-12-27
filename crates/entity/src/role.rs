@@ -1,5 +1,7 @@
 use serde::{Deserialize, Serialize};
 
+use crate::name::RoleName;
+
 /// The role name every schema understands, accepting an entity of any type.
 ///
 /// It exists so a schema that declares no roles at all can still be linked
@@ -21,7 +23,7 @@ pub const BUILTIN_ROLE: &str = "entity";
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct RoleSpec {
     /// The role spelling, e.g. `req` for ``:req:`REQ_001` ``.
-    pub name: String,
+    pub name: RoleName,
     /// Entity types the role may resolve to. `None` accepts any type.
     pub types: Option<Vec<String>>,
 }
@@ -31,7 +33,7 @@ impl RoleSpec {
     #[must_use]
     pub fn builtin() -> Self {
         Self {
-            name: BUILTIN_ROLE.to_string(),
+            name: RoleName::builtin(),
             types: None,
         }
     }
@@ -62,7 +64,7 @@ mod tests {
         let role = RoleSpec::builtin();
 
         // When / Then
-        assert_eq!(role.name, "entity");
+        assert_eq!(role.name.as_str(), "entity");
         assert!(role.accepts("req"));
         assert!(role.accepts("audit-event"));
     }
@@ -71,7 +73,7 @@ mod tests {
     fn test_role_accepts_only_its_declared_types() {
         // Given
         let role = RoleSpec {
-            name: "need".to_string(),
+            name: RoleName::new("need").unwrap(),
             types: Some(vec!["req".to_string(), "spec".to_string()]),
         };
 
@@ -85,7 +87,7 @@ mod tests {
     fn test_role_reports_its_accepted_types_for_a_diagnostic() {
         // Given
         let constrained = RoleSpec {
-            name: "req".to_string(),
+            name: RoleName::new("req").unwrap(),
             types: Some(vec!["req".to_string()]),
         };
         let unconstrained = RoleSpec::builtin();

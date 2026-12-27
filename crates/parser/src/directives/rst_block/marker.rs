@@ -12,9 +12,10 @@
 //! line whose name was evidently meant for a directive — `.. code block::`,
 //! see [`crate::directives::mistyped`] — which is reported as an unknown one.
 
+use rinx_ast::is_simple_reference_name;
+
 use crate::blocks::explicit_markup_text;
 use crate::context::ParseCtx;
-use crate::inline::is_simple_reference_name;
 
 use crate::directives::dispatch::directive_spelling;
 use crate::directives::mistyped::probably_meant;

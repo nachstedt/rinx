@@ -4,8 +4,9 @@ use serde::{Deserialize, Serialize};
 use crate::argument::{ArgumentSpec, ArgumentSplit};
 use crate::attribute::{AttributeSchema, AttributeType};
 use crate::entity_type::EntityType;
-use crate::error::{DeclarationKind, SchemaError, SchemaErrors};
+use crate::error::{DeclarationKind, NameOwner, SchemaError, SchemaErrors};
 use crate::id::IdSpec;
+use crate::name::{DirectiveName, RoleName};
 use crate::pattern::ValuePattern;
 use crate::relation::RelationSpec;
 use crate::role::RoleSpec;
@@ -85,12 +86,12 @@ pub fn load_raw_schema(
     let types: Vec<EntityType> = raw
         .entity_type
         .into_iter()
-        .map(|raw_type| convert_type(raw_type, &declared_types, reserved, &mut errors))
+        .filter_map(|raw_type| convert_type(raw_type, &declared_types, reserved, &mut errors))
         .collect();
     let roles: Vec<RoleSpec> = raw
         .role
         .into_iter()
-        .map(|raw_role| convert_role(raw_role, &declared_types, &mut errors))
+        .filter_map(|raw_role| convert_role(raw_role, &declared_types, &mut errors))
         .collect();
 
     collect_duplicates(
@@ -132,20 +133,32 @@ fn collect_duplicates<'a>(
     }
 }
 
-/// Converts one raw entity type, recording every fault it carries.
+/// Converts one raw entity type, recording every fault it carries. `None` when
+/// no document can write its name.
 fn convert_type(
     raw: RawEntityType,
     declared_types: &[String],
     reserved: &dyn ReservedDirectiveNames,
     errors: &mut Vec<SchemaError>,
-) -> EntityType {
-    let type_name = raw.name.clone();
+) -> Option<EntityType> {
+    let type_name = raw.name;
+    let name = DirectiveName::new(&type_name);
+    if name.is_none() {
+        errors.push(SchemaError::UnwritableName {
+            of: NameOwner::EntityType,
+            name: type_name.clone(),
+        });
+    }
     let attributes: Vec<AttributeSchema> = raw
         .attribute
         .into_iter()
         .map(|attr| convert_attribute(attr, &type_name, errors))
         .collect();
-    let sections: Vec<SectionSpec> = raw.section.into_iter().map(RawSection::into_spec).collect();
+    let sections: Vec<SectionSpec> = raw
+        .section
+        .into_iter()
+        .filter_map(|section| convert_section(section, &type_name, errors))
+        .collect();
     let relations: Vec<RelationSpec> = raw
         .relation
         .into_iter()
@@ -196,10 +209,10 @@ fn convert_type(
     }
 
     for section in &sections {
-        if reserved.is_reserved(&section.name) {
+        if reserved.is_reserved(section.name.as_str()) {
             errors.push(SchemaError::SectionShadowsDirective {
                 type_name: type_name.clone(),
-                name: section.name.clone(),
+                name: section.name.to_string(),
             });
         }
     }
@@ -219,8 +232,8 @@ fn convert_type(
         }
     }
 
-    EntityType {
-        name: raw.name,
+    Some(EntityType {
+        name: name?,
         label: raw.label,
         argument,
         id,
@@ -228,7 +241,7 @@ fn convert_type(
         attributes,
         sections,
         relations,
-    }
+    })
 }
 
 /// Checks an argument mapping against the attributes it fills.
@@ -370,22 +383,54 @@ fn resolve_attribute_type(
     }
 }
 
-/// Converts one raw role and checks the types it names.
+/// Converts one raw section. `None`, and an error, when no document can write
+/// its name.
+fn convert_section(
+    raw: RawSection,
+    type_name: &str,
+    errors: &mut Vec<SchemaError>,
+) -> Option<SectionSpec> {
+    let Some(name) = DirectiveName::new(&raw.name) else {
+        errors.push(SchemaError::UnwritableName {
+            of: NameOwner::Section {
+                type_name: type_name.to_string(),
+            },
+            name: raw.name,
+        });
+        return None;
+    };
+    Some(SectionSpec {
+        name,
+        label: raw.label,
+        required: raw.required,
+        multiple: raw.multiple,
+    })
+}
+
+/// Converts one raw role and checks the types it names. `None`, and an error,
+/// when no document can write its name.
 fn convert_role(
     raw: RawRole,
     declared_types: &[String],
     errors: &mut Vec<SchemaError>,
-) -> RoleSpec {
+) -> Option<RoleSpec> {
     check_declared_types(
         raw.types.as_deref(),
         &format!("role `{}`", raw.name),
         declared_types,
         errors,
     );
-    RoleSpec {
-        name: raw.name,
+    let Some(name) = RoleName::new(&raw.name) else {
+        errors.push(SchemaError::UnwritableName {
+            of: NameOwner::Role,
+            name: raw.name,
+        });
+        return None;
+    };
+    Some(RoleSpec {
+        name,
         types: raw.types,
-    }
+    })
 }
 
 /// Reports every named type that no `[[entity_type]]` declares.
@@ -640,17 +685,6 @@ pub(crate) struct RawSection {
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     #[schemars(extend("default" = false))]
     pub(crate) multiple: bool,
-}
-
-impl RawSection {
-    fn into_spec(self) -> SectionSpec {
-        SectionSpec {
-            name: self.name,
-            label: self.label,
-            required: self.required,
-            multiple: self.multiple,
-        }
-    }
 }
 
 /// A typed edge to other entities, declared on the type that carries it.

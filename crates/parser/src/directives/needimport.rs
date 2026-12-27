@@ -512,7 +512,7 @@ fn build_entity(
 
     Some(EntityBody {
         relation_spans: BTreeMap::new(),
-        type_name: entity_type.name.clone(),
+        type_name: entity_type.name.to_string(),
         id: id.into(),
         attributes,
         relations,
@@ -607,7 +607,7 @@ fn collect_fields(
                     "{DIRECTIVE}: {} has a field {name:?} that `{}` does not \
                      declare; it accepts {}",
                     need_label(import, key),
-                    ctx.directive(&entity_type.name),
+                    ctx.directive(entity_type.name.as_str()),
                     describe_options(entity_type)
                 ),
                 span,
@@ -669,7 +669,7 @@ fn collect_fields(
 fn is_derived_backlink(entity_type: &EntityType, name: &str, import: &Import<'_>) -> bool {
     import
         .schema
-        .backlinks_for(&entity_type.name)
+        .backlinks_for(entity_type.name.as_str())
         .iter()
         .any(|backlink| backlink.name == name)
 }
@@ -700,7 +700,7 @@ fn apply_tags(
             format!(
                 "{DIRECTIVE}: :tags: was written, but `{}` ({}) declares no list \
                  attribute `tags` to add them to",
-                ctx.directive(&entity_type.name),
+                ctx.directive(entity_type.name.as_str()),
                 need_label(import, key)
             ),
             span,
