@@ -8,7 +8,7 @@ use std::num::NonZeroU32;
 use std::ops::Range;
 
 use rinx_ast::{CodeBlock, Directive, Enumerator, EnumeratorSequence, Named, Node, TargetName};
-use rinx_markdown::{Attribute, Block, BlockKind, ZeroBasedSpan};
+use rinx_markdown::{Attribute, AttributeName, Block, BlockKind, Text, ZeroBasedSpan};
 
 use super::attributes::{Attributes, refuse_attributes};
 use super::blocks::Lowering;
@@ -35,6 +35,7 @@ pub(super) fn lines_with_attributes(blocks: &[Block]) -> Range<usize> {
 /// that takes some.
 fn refusing(block: &Block) -> Option<&'static str> {
     Some(match &block.kind {
+        // Not asked for: a paragraph has its own `attributed_paragraph`.
         BlockKind::Paragraph(_)
         | BlockKind::Heading { .. }
         | BlockKind::IndentedCode(_)
@@ -62,7 +63,41 @@ fn refusing(block: &Block) -> Option<&'static str> {
 }
 
 impl Lowering<'_, '_> {
-    /// Gives `nodes`, which `block` became, the `attributes` written above it.
+    /// The nodes that `block`, a paragraph of `text`, becomes with the
+    /// `attributes` written above it. A directive that a substitution stands for
+    /// splits it: each part has the classes, and the name leads to the first
+    /// node, whichever that is.
+    pub(super) fn attributed_paragraph(
+        &mut self,
+        block: &Block,
+        text: &Text,
+        attributes: &[&Attribute],
+        ctx: &ParseCtx<'_>,
+    ) -> Vec<Node> {
+        let mut paragraph = self.paragraphs(text, ctx);
+        let place = |written: ZeroBasedSpan| span(written, ctx);
+        let given = attributes.iter().copied();
+        let own = Attributes::new(given.clone(), &place, self.state);
+        let mut classes = given.filter(|it| matches!(it.name, AttributeName::Class));
+        let element = if paragraph.has_parts() {
+            let written = classes.next().and_then(|first| place(first.span));
+            self.set_classes(&mut paragraph, &own.classes, written);
+            "a paragraph"
+        } else {
+            let element = "a paragraph of directives alone";
+            refuse_attributes(classes, element, &place, self.state);
+            element
+        };
+        let mut nodes = paragraph.nodes;
+        self.place_block(block, &mut nodes, ctx);
+        if let Some(name) = own.target(ctx) {
+            nodes.insert(0, target_at(name, attributes, ctx));
+        }
+        own.finish(element);
+        nodes
+    }
+
+    /// Gives `nodes`, which `block`, no paragraph, became, the `attributes` written above it.
     pub(super) fn attribute_block(
         &mut self,
         block: &Block,
@@ -76,9 +111,8 @@ impl Lowering<'_, '_> {
             refuse_attributes(given, element, &place, self.state);
             return;
         }
-        // A paragraph may have become others by a substitution in it.
         let Some(node) = nodes.iter_mut().find(|node| takes_attributes(node)) else {
-            refuse_attributes(given, "what became of this paragraph", &place, self.state);
+            refuse_attributes(given, "what became of this block", &place, self.state);
             return;
         };
         let mut own = Attributes::new(given.clone(), &place, self.state);
@@ -127,8 +161,7 @@ fn target_at(name: Named<TargetName>, attributes: &[&Attribute], ctx: &ParseCtx<
 const fn takes_attributes(node: &Node) -> bool {
     matches!(
         node,
-        Node::Paragraph { .. }
-            | Node::Heading { .. }
+        Node::Heading { .. }
             | Node::BlockQuote { .. }
             | Node::BulletList { .. }
             | Node::EnumeratedList { .. }
@@ -148,7 +181,6 @@ const fn takes_attributes(node: &Node) -> bool {
 fn set_attributes(node: &mut Node, own: &mut Attributes<'_>, ctx: &ParseCtx<'_>) -> &'static str {
     let new = std::mem::take(&mut own.classes);
     let (classes, element) = match node {
-        Node::Paragraph { classes, .. } => (classes, "a paragraph"),
         Node::Heading { classes, .. } => (classes, "a heading"),
         Node::BulletList { classes, .. } => (classes, "a list with bullets"),
         Node::DefinitionList { classes, .. } => (classes, "a list of definitions"),

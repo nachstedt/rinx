@@ -64,7 +64,7 @@ impl Lowering<'_, '_> {
 
     /// What a cell holding `text` contains: a paragraph, or nothing.
     fn cell_content(&mut self, text: &Text, ctx: &ParseCtx<'_>) -> Vec<Node> {
-        let mut nodes = self.paragraphs(text, ctx);
+        let mut nodes = self.paragraphs(text, ctx).nodes;
         nodes.retain(|node| !matches!(node, Node::Paragraph { content, .. } if content.is_empty()));
         let written = extent_of(text).and_then(|written| span(written, ctx));
         place_all(&mut nodes, written, ctx);

@@ -266,6 +266,10 @@ impl Lowering<'_, '_> {
                 && let Some(head) = ctx.document_head()
             {
                 self.read_front_matter(block, front_matter, head, ctx)
+            } else if let BlockKind::Paragraph(text) = &block.kind
+                && !attributes.is_empty()
+            {
+                self.attributed_paragraph(block, text, &std::mem::take(&mut attributes), ctx)
             } else {
                 self.placed_block(block, ctx)
             };
@@ -325,16 +329,22 @@ impl Lowering<'_, '_> {
     /// already.
     fn placed_block(&mut self, block: &Block, ctx: &ParseCtx<'_>) -> Vec<Node> {
         let mut nodes = self.block(block, ctx);
-        let extent = self.lines.extent(block.start(), block.lines.end, ctx);
-        place_all(&mut nodes, extent, ctx);
+        self.place_block(block, &mut nodes, ctx);
         nodes
+    }
+
+    /// Places `nodes`, which `block` became, at its lines unless they are placed
+    /// already.
+    pub(super) fn place_block(&self, block: &Block, nodes: &mut [Node], ctx: &ParseCtx<'_>) {
+        let extent = self.lines.extent(block.start(), block.lines.end, ctx);
+        place_all(nodes, extent, ctx);
     }
 
     /// The nodes `block`, which is no directive, becomes: one, or any number
     /// where a substitution stands for blocks.
     fn block(&mut self, block: &Block, ctx: &ParseCtx<'_>) -> Vec<Node> {
         let node = match &block.kind {
-            BlockKind::Paragraph(text) => return self.paragraphs(text, ctx),
+            BlockKind::Paragraph(text) => return self.paragraphs(text, ctx).nodes,
             BlockKind::Substitution(content) => return self.substitution(block, content, ctx),
             BlockKind::Heading { level, text } => self.heading(block, *level, text, ctx),
             BlockKind::ThematicBreak => Node::Transition { block: None },
