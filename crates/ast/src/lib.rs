@@ -107,6 +107,7 @@ mod object_naming;
 mod object_type;
 mod open_sections;
 mod option_list_item;
+mod page_blocks;
 mod path_normalization;
 mod py_version_spec;
 mod raw_html;
@@ -232,6 +233,7 @@ pub use object_naming::{
 pub use object_type::{CObjectType, ObjectType, PyObjectType, StdObjectType};
 pub use open_sections::OpenSections;
 pub use option_list_item::{OptionArgument, OptionArgumentDelimiter, OptionListItem, OptionSpec};
+pub use page_blocks::{PageBlock, page_blocks, page_headings, page_title};
 pub use path_normalization::{normalize_path, resolve_from_document};
 pub use py_version_spec::{PyVersionClause, PyVersionSpec, PythonVersion, VersionComparison};
 pub use raw_html::is_start_tag;

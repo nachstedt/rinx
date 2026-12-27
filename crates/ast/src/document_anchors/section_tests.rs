@@ -1,6 +1,6 @@
 //! Tests for the ids of sections and rubrics, and for slugs.
 
-use super::test_support::{heading, paragraph, section_ids};
+use super::test_support::{heading, label, paragraph, section_ids};
 use super::*;
 
 #[test]
@@ -163,7 +163,70 @@ fn test_a_slug_is_an_anchor_unless_something_has_its_id() {
     };
     assert_eq!(
         ["one", "2", "four", "3", "in"].map(needs),
-        [false, true, false, false, true]
+        [false, true, false, false, false]
     );
     assert_eq!(anchors.allocator().allocate("2"), "2-1");
+}
+
+/// A module whose content is `body`.
+fn module(body: Vec<Node>) -> Node {
+    Node::directive(Directive::DomainObject {
+        object: crate::DomainObjectBody::PyModule {
+            name: "pkg".to_string(),
+            options: crate::ModuleOptions::default(),
+            body,
+        },
+    })
+}
+
+#[test]
+fn test_a_heading_in_a_domain_object_takes_its_id_in_document_order() {
+    // Given — one in a module, one deeper, and one after both of the same title
+    let nodes = vec![
+        heading("Guide"),
+        module(vec![
+            label("usage"),
+            heading("Usage"),
+            module(vec![heading("Usage")]),
+        ]),
+        heading("Usage"),
+    ];
+
+    // When
+    let anchors = DocumentAnchors::of(&nodes);
+
+    // Then
+    let ids: Vec<&str> = anchors
+        .section_headings(&nodes)
+        .iter()
+        .map(|(_, id)| id.as_str())
+        .collect();
+    assert_eq!(ids, ["guide", "usage", "usage-1", "usage-2"]);
+    assert!(!anchors.needs_anchor(&TargetName::new("usage")));
+    assert_eq!(anchors.sections().len(), 2, "only those at the top level");
+    assert_eq!(anchors.section(&nodes[2]), anchors.sections().get(&2));
+    assert_eq!(
+        anchors.sections_by_title(&nodes)[&TargetName::new("usage")].len(),
+        3
+    );
+}
+
+#[test]
+fn test_a_heading_where_none_may_stand_has_no_id() {
+    // Given
+    let quote = Node::BlockQuote {
+        content: vec![heading("Lost"), module(vec![heading("Lost too")])],
+        attribution: None,
+        block: None,
+        classes: Vec::new(),
+    };
+    let nodes = vec![quote, heading("Lost")];
+
+    // When
+    let anchors = DocumentAnchors::of(&nodes);
+
+    // Then
+    let headings = anchors.section_headings(&nodes);
+    assert_eq!(headings.len(), 1);
+    assert_eq!(headings[0].1.as_str(), "lost");
 }

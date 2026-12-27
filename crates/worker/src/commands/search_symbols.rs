@@ -356,6 +356,7 @@ impl<'a> Collector<'_, 'a> {
                     self.add_section_list(doc_path, std::slice::from_ref(section));
                 }
             }
+            self.add_section_list(doc_path, &outline.object_sections);
         }
     }
 

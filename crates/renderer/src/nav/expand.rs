@@ -488,6 +488,7 @@ mod tests {
             DocumentOutline {
                 sections: vec![section("Install", vec![])],
                 title_section: None,
+                object_sections: Vec::new(),
             },
         );
         let globbed = Toctree {
@@ -514,6 +515,7 @@ mod tests {
             "guide.rst".to_string(),
             DocumentOutline {
                 title_section: None,
+                object_sections: Vec::new(),
                 sections: vec![section("Install", vec![section("From Source", vec![])])],
             },
         );
@@ -533,6 +535,7 @@ mod tests {
             "guide.rst".to_string(),
             DocumentOutline {
                 title_section: None,
+                object_sections: Vec::new(),
                 sections: vec![section("Install", vec![])],
             },
         );
@@ -555,6 +558,7 @@ mod tests {
             "guide.rst".to_string(),
             DocumentOutline {
                 title_section: None,
+                object_sections: Vec::new(),
                 sections: vec![section("Install", vec![section("From Source", vec![])])],
             },
         );
@@ -576,6 +580,7 @@ mod tests {
             "guide.rst".to_string(),
             DocumentOutline {
                 title_section: None,
+                object_sections: Vec::new(),
                 sections: vec![section("Install", vec![])],
             },
         );
@@ -600,6 +605,7 @@ mod tests {
             "guide.rst".to_string(),
             DocumentOutline {
                 title_section: None,
+                object_sections: Vec::new(),
                 sections: vec![section("Install", vec![])],
             },
         );
@@ -662,6 +668,7 @@ mod tests {
             "guide.rst".to_string(),
             DocumentOutline {
                 title_section: None,
+                object_sections: Vec::new(),
                 sections: vec![section("Advanced", vec![])],
             },
         );

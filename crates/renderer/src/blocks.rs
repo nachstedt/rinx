@@ -70,6 +70,7 @@ mod uml;
 pub(crate) use dispatch::render_nodes;
 pub use entity::{EntityTemplates, load_entity_templates};
 pub(crate) use entity_update::EntityUpdateVisibility;
+pub(crate) use page_sections::{CurrentSection, render_object_content, title_section};
 // Reused by `crate::inline::image` for an `InlineImage` node, whose `<img>`
 // element is built exactly the same way as a standalone `.. image::`'s.
 pub(crate) use image::render_linked_image;

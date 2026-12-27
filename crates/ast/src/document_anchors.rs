@@ -37,6 +37,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::anchor_naming::entity_anchor;
 use crate::chained_targets::ChainedTargets;
+use crate::children::{Child, for_each_child};
 use crate::directive::Directive;
 use crate::explicit_target::{ExplicitTarget, ExplicitTargetKind, targets_of_node};
 use crate::heading_slug::HeadingSlug;
@@ -57,6 +58,9 @@ pub struct DocumentAnchors {
     /// The id of every top-level heading, keyed by its index in the
     /// document's node list.
     sections: BTreeMap<usize, SectionId>,
+    /// The id of every heading that starts a section, those in the content of
+    /// domain objects included, keyed by the address of its node.
+    section_ids: BTreeMap<usize, SectionId>,
     /// The id of every label, `:name:` and inline target.
     targets: BTreeMap<TargetName, String>,
     /// The id of every rubric that is a heading of Markdown, keyed by its
@@ -109,31 +113,19 @@ impl DocumentAnchors {
     /// name defined twice keeps the id of its first definition; the later
     /// ones get none (`docs/decisions/039-duplicate-definitions.md`).
     ///
-    /// Only *top-level* headings are sections. A heading nested inside a
-    /// directive body is not one — reStructuredText has no such construct —
-    /// so it receives no id and never appears in a document outline.
+    /// A heading starts a section at the top level and in the content of a
+    /// domain object there. One anywhere else, such as in a note, is misplaced:
+    /// it gets no id. So does one in a domain object in a note, which the parser
+    /// reports as well, while Sphinx makes it a section.
     #[must_use]
     pub fn of(nodes: &[Node]) -> Self {
         let mut anchors = Self::default();
         anchors.take_definition_ids(nodes);
-        let chained = ChainedTargets::of(nodes);
-        // The labels standing directly above the node at hand.
-        let mut labels_above: Vec<TargetName> = Vec::new();
-        for (index, node) in nodes.iter().enumerate() {
-            // Before the section itself: docutils names the inline targets
-            // of a title while it reads it.
-            let named = anchors.name_targets(node, &chained);
-            if let Node::Heading { name, text, .. } = node {
-                let title = written_name(name.as_deref(), text);
-                let id = anchors.name_section(&title, &labels_above);
-                anchors.sections.insert(index, id);
-            }
-            if node.hands_targets_on() {
-                labels_above.extend(named);
-            } else {
-                labels_above.clear();
-            }
-        }
+        anchors.name_blocks(nodes, &ChainedTargets::of(nodes));
+        let top_level = nodes.iter().enumerate();
+        anchors.sections = top_level
+            .filter_map(|(index, node)| Some((index, anchors.section(node)?.clone())))
+            .collect();
         anchors.take_slugs(nodes);
         anchors
     }
@@ -146,14 +138,33 @@ impl DocumentAnchors {
         &self.sections
     }
 
+    /// The id of the section that `heading`, one of the document's own nodes and
+    /// no copy, starts. `None` for a heading where none may stand, and for any
+    /// other node.
+    #[must_use]
+    pub fn section(&self, heading: &Node) -> Option<&SectionId> {
+        self.section_ids.get(&address::<Node>(heading))
+    }
+
+    /// Every heading among `nodes`, the document's, that starts a section, with
+    /// its id, in document order: those in the content of domain objects too.
+    #[must_use]
+    pub fn section_headings<'a>(&'a self, nodes: &'a [Node]) -> Vec<(&'a Node, &'a SectionId)> {
+        let mut headings = Vec::new();
+        walk_nodes(nodes, &mut |node| {
+            headings.extend(self.section(node).map(|id| (node, id)));
+        });
+        headings
+    }
+
     /// The ids of the sections of each title among `nodes`, the document's —
     /// every title being an implicit target, which stands for nothing when
     /// two sections have it.
     #[must_use]
     pub fn sections_by_title(&self, nodes: &[Node]) -> BTreeMap<TargetName, Vec<SectionId>> {
         let mut by_title: BTreeMap<TargetName, Vec<SectionId>> = BTreeMap::new();
-        for (index, id) in &self.sections {
-            if let Some(Node::Heading { name, text, .. }) = nodes.get(*index) {
+        for (heading, id) in self.section_headings(nodes) {
+            if let Node::Heading { name, text, .. } = heading {
                 by_title
                     .entry(TargetName::new(&written_name(name.as_deref(), text)))
                     .or_default()
@@ -313,27 +324,42 @@ impl DocumentAnchors {
 
     /// Takes the slugs of the headings in `nodes` that are no id yet: last, as
     /// MyST-Parser's `AddSlugIds`, so that every other id is what it is without
-    /// them. A heading in the content of a domain object has no other id, so its
-    /// slug is one whatever the library sets.
+    /// them.
     fn take_slugs(&mut self, nodes: &[Node]) {
         let mut wanted = Vec::new();
-        for node in nodes {
-            if let Node::Heading { slug, .. } = node {
-                wanted.extend(slug.as_ref().filter(|slug| slug.is_in_page()));
-                continue;
-            }
-            walk_nodes(std::slice::from_ref(node), &mut |node| match node {
-                Node::Heading { slug, .. } => wanted.extend(slug),
-                Node::Directive {
-                    directive: Directive::Rubric(rubric),
-                    ..
-                } => wanted.extend(rubric.slug.as_ref().filter(|slug| slug.is_in_page())),
-                _ => {}
-            });
-        }
-        for slug in wanted {
+        walk_nodes(nodes, &mut |node| match node {
+            Node::Heading { slug, .. } => wanted.extend(slug),
+            Node::Directive {
+                directive: Directive::Rubric(rubric),
+                ..
+            } => wanted.extend(&rubric.slug),
+            _ => {}
+        });
+        for slug in wanted.into_iter().filter(|slug| slug.is_in_page()) {
             if self.allocator.take(slug.as_str()) {
                 self.slugs.insert(slug.as_str().to_string());
+            }
+        }
+    }
+
+    /// Hands out the ids of `nodes`, a list whose headings start sections, and
+    /// of everything nested in it.
+    fn name_blocks(&mut self, nodes: &[Node], chained: &ChainedTargets<'_>) {
+        // The labels standing directly above the node at hand.
+        let mut labels_above: Vec<TargetName> = Vec::new();
+        for node in nodes {
+            // Before the section itself: docutils names the inline targets
+            // of a title while it reads it.
+            let named = self.name_targets(node, chained);
+            if let Node::Heading { name, text, .. } = node {
+                let title = written_name(name.as_deref(), text);
+                let id = self.name_section(&title, &labels_above);
+                self.section_ids.insert(address::<Node>(node), id);
+            }
+            if node.hands_targets_on() {
+                labels_above.extend(named);
+            } else {
+                labels_above.clear();
             }
         }
     }
@@ -358,25 +384,44 @@ impl DocumentAnchors {
         }
     }
 
-    /// Hands out the ids of the labels, `:name:`s, inline targets and rubrics
-    /// `node` and everything nested in it define, returning the names given one
-    /// now.
+    /// Hands out the ids of what `node`, of a list whose headings start
+    /// sections, and everything nested in it define, but for the section `node`
+    /// may start itself. Returns the names that `node` was given one for now.
     fn name_targets(&mut self, node: &Node, chained: &ChainedTargets<'_>) -> Vec<TargetName> {
-        let mut named = Vec::new();
-        walk_nodes(std::slice::from_ref(node), &mut |node| {
-            let mut targets = Vec::new();
-            targets_of_node(node, chained, &mut targets);
-            named.extend(self.name_explicit_targets(targets));
-            if let Node::Directive {
-                directive: Directive::Rubric(rubric),
-                ..
-            } = node
-                && let Some(name) = &rubric.implicit_name
-            {
-                let id = self.allocator.allocate_rubric(name);
-                self.rubrics.insert(address::<Rubric>(rubric), id);
+        let named = self.name_own_targets(node, chained);
+        if let Node::Directive {
+            directive: Directive::DomainObject { object },
+            ..
+        } = node
+        {
+            self.name_blocks(object.body(), chained);
+            return named;
+        }
+        for_each_child(node, &mut |child| {
+            if let Child::Nodes(nodes) = child {
+                walk_nodes(nodes, &mut |node| {
+                    self.name_own_targets(node, chained);
+                });
             }
         });
+        named
+    }
+
+    /// Hands out the ids of the labels, `:name:`s, inline targets and the rubric
+    /// that `node` itself defines, returning the names given one now.
+    fn name_own_targets(&mut self, node: &Node, chained: &ChainedTargets<'_>) -> Vec<TargetName> {
+        let mut targets = Vec::new();
+        targets_of_node(node, chained, &mut targets);
+        let named = self.name_explicit_targets(targets);
+        if let Node::Directive {
+            directive: Directive::Rubric(rubric),
+            ..
+        } = node
+            && let Some(name) = &rubric.implicit_name
+        {
+            let id = self.allocator.allocate_rubric(name);
+            self.rubrics.insert(address::<Rubric>(rubric), id);
+        }
         named
     }
 

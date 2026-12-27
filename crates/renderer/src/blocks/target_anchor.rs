@@ -188,19 +188,17 @@ mod tests {
     }
 
     #[test]
-    fn test_render_slug_anchor_is_left_out_but_where_a_heading_has_no_other() {
+    fn test_render_slug_anchor_is_left_out_of_a_page_that_is_to_have_none() {
         // Given
-        let source = "# 1.0\n\n```{py:function} f()\n## In it\n```\n";
+        let source = "# 1.0\n\n```{py:function} f()\n## 2.0\n```\n";
 
         // When
         let html = markdown_page(source, "heading_anchors_html_ids = false\n");
 
         // Then
         assert!(html.starts_with("<h1 id=\"section-1\">1.0</h1>"), "{html}");
-        assert!(
-            html.contains("<a id=\"in-it\"></a>\n<h2>In it</h2>"),
-            "{html}"
-        );
+        assert!(!html.contains("<a id="), "{html}");
+        assert!(html.contains("<h2 id=\"section-2\">2.0</h2>"), "{html}");
     }
 
     #[test]

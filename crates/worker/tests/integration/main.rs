@@ -41,6 +41,7 @@ mod nested_inline;
 mod nesting_depth;
 mod noqa_quick_fix;
 mod numref_role;
+mod object_sections;
 mod pipeline_basics;
 mod reference_matching;
 mod registry_roles;

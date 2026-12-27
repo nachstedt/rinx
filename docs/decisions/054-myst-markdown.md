@@ -566,8 +566,7 @@ image or HTML; a line ending gives nothing, not even a space. A slug is an
 additional id beside the section's own, unless the page already has an element
 with that id.
 `heading_anchors_html_ids = false` leaves the slug out of the page, and links
-go to the section's id, or to that of a rubric. A heading in the content of a
-domain object has neither in rinx, so its slug stays an id even then.
+go to the section's id, or to that of a rubric.
 
 ### 10. Configuration
 
@@ -715,7 +714,8 @@ the MiniJinja that renders templates, and the parser does the rest
    ones. MyST-Parser reports it as undefined even in the block defining it.
 3. A heading in a domain object's content stays there, as in RST. MyST-Parser
    takes the section out of the object and puts it where its count of `#`
-   belongs among the sections open around it.
+   belongs among the sections open around it. So toctrees and `{contents}` list
+   it there, but not in rinx, as in RST.
 4. A fragment naming a section id that exists (`page.rst#section`, or a heading
    below the `heading_anchors` depth) resolves. MyST-Parser links it but warns,
    as it knows slugs only.

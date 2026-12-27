@@ -13,8 +13,8 @@
 use std::collections::BTreeMap;
 
 use rinx_ast::{
-    Document, DocumentAnchors, Node, OpenSections, SectionId, TargetName, collect_toctrees,
-    enumerable_elements, preceding_labels,
+    Document, DocumentAnchors, Node, SectionId, TargetName, collect_toctrees, enumerable_elements,
+    page_blocks, preceding_labels, walk_nodes_with_siblings,
 };
 use rinx_index::{NumberingStep, NumrefSubject, NumrefTarget};
 
@@ -27,7 +27,6 @@ pub(super) struct DocumentNumbering {
 
 /// Records `doc`'s numbering steps and the labels a `:numref:` may name.
 pub(super) fn collect_numbering(doc: &Document, anchors: &DocumentAnchors) -> DocumentNumbering {
-    let sections = enclosing_sections(&doc.nodes, anchors);
     let elements = enumerable_elements(&doc.nodes);
     let mut targets = BTreeMap::new();
 
@@ -45,8 +44,11 @@ pub(super) fn collect_numbering(doc: &Document, anchors: &DocumentAnchors) -> Do
             );
         }
     }
-    for (index, id) in anchors.sections() {
-        for label in preceding_labels(&doc.nodes, *index) {
+    walk_nodes_with_siblings(&doc.nodes, &mut |siblings, index| {
+        let Some(id) = anchors.section(&siblings[index]) else {
+            return;
+        };
+        for label in preceding_labels(siblings, index) {
             targets.insert(
                 label.clone(),
                 NumrefTarget {
@@ -55,24 +57,25 @@ pub(super) fn collect_numbering(doc: &Document, anchors: &DocumentAnchors) -> Do
                 },
             );
         }
-    }
+    });
 
-    // One pass over the top-level nodes interleaves the toctrees with the
-    // elements. Of the two inside one node, the elements come first.
+    // One pass over the page's blocks interleaves the toctrees with the
+    // elements. Of the two inside one block, the elements come first.
     let mut steps = Vec::new();
-    let mut pending = elements.iter().peekable();
     let mut toctree_position = 0;
-    for (index, node) in doc.nodes.iter().enumerate() {
-        while let Some(element) = pending.next_if(|element| element.top_level_index == index) {
+    for block in page_blocks(&doc.nodes) {
+        let sections = section_ids(&block.sections, anchors);
+        let node = std::slice::from_ref(block.node);
+        for element in enumerable_elements(node) {
             steps.push(NumberingStep::Element {
                 kind: element.kind,
-                sections: sections[index].clone(),
+                sections: sections.clone(),
             });
         }
-        for _ in collect_toctrees(std::slice::from_ref(node)) {
+        for _ in collect_toctrees(node) {
             steps.push(NumberingStep::Toctree {
                 position: toctree_position,
-                sections: sections[index].clone(),
+                sections: sections.clone(),
             });
             toctree_position += 1;
         }
@@ -81,25 +84,12 @@ pub(super) fn collect_numbering(doc: &Document, anchors: &DocumentAnchors) -> Do
     DocumentNumbering { steps, targets }
 }
 
-/// For each top-level node, the sections it is inside, outermost first.
-///
-/// A heading is inside its own section — it opens it.
-fn enclosing_sections(nodes: &[Node], anchors: &DocumentAnchors) -> Vec<Vec<SectionId>> {
-    let ids = anchors.sections();
-    let mut open = OpenSections::default();
-    nodes
+/// The ids of the sections that `headings` start.
+fn section_ids(headings: &[&Node], anchors: &DocumentAnchors) -> Vec<SectionId> {
+    let ids = headings
         .iter()
-        .enumerate()
-        .map(|(index, node)| {
-            if let Some(kept) = node.sections_kept_open() {
-                open.close_deeper_than(kept, |_, _| {});
-            }
-            if let (Node::Heading { level, .. }, Some(id)) = (node, ids.get(&index)) {
-                open.open(*level, id.clone());
-            }
-            open.iter().cloned().collect()
-        })
-        .collect()
+        .filter_map(|heading| anchors.section(heading));
+    ids.cloned().collect()
 }
 
 #[cfg(test)]
@@ -272,43 +262,60 @@ mod tests {
     }
 
     #[test]
-    fn test_enclosing_sections_close_at_the_same_or_a_shallower_level() {
+    fn test_section_ids_are_those_of_the_headings() {
         // Given
-        let nodes = vec![
-            heading(1, "A"),
-            heading(2, "B"),
-            Node::Comment,
-            heading(2, "C"),
-            heading(1, "D"),
-        ];
+        let nodes = [heading(1, "A"), heading(2, "A"), Node::Comment];
+        let anchors = DocumentAnchors::of(&nodes);
 
         // When
-        let sections = enclosing_sections(&nodes, &DocumentAnchors::of(&nodes));
+        let ids = section_ids(&[&nodes[0], &nodes[1]], &anchors);
 
         // Then
-        assert_eq!(sections[2], vec![id("A"), id("B")]);
-        assert_eq!(sections[3], vec![id("A"), id("C")]);
-        assert_eq!(sections[4], vec![id("D")]);
+        let ids: Vec<&str> = ids.iter().map(SectionId::as_str).collect();
+        assert_eq!(ids, ["a", "a-1"]);
     }
 
     #[test]
-    fn test_enclosing_sections_go_back_behind_an_embedded_text() {
-        // Given
-        let nodes = vec![
-            heading(1, "A"),
-            heading(2, "Embedded"),
-            Node::SectionEnd {
-                level: 1,
-                block: None,
-            },
-            figure("In A"),
-        ];
+    fn test_what_is_in_a_module_is_a_step_in_the_modules_sections() {
+        // Given a module in a module
+        let source = "A\n=\n\n.. py:module:: m\n\n   B\n   -\n\n   .. figure:: a.png\n\n      One\n\n   \
+                      .. toctree::\n\n      sub\n\n   .. py:module:: n\n\n      C\n      ~\n\n      \
+                      .. figure:: a.png\n\n         Two\n\n.. figure:: a.png\n\n   Three\n";
+        let ctx = rinx_parser::ParseCtx::default();
+        let doc = rinx_parser::parse("page.rst", source, &ctx).document;
 
         // When
-        let sections = enclosing_sections(&nodes, &DocumentAnchors::of(&nodes));
+        let numbering = collect_numbering(&doc, &DocumentAnchors::of(&doc.nodes));
 
         // Then
-        assert_eq!(sections[1], [id("A"), id("Embedded")]);
-        assert_eq!(sections[3], [id("A")]);
+        let sections: Vec<String> = numbering
+            .steps
+            .iter()
+            .map(|step| match step {
+                NumberingStep::Element { sections, .. }
+                | NumberingStep::Toctree { sections, .. } => {
+                    let ids: Vec<&str> = sections.iter().map(SectionId::as_str).collect();
+                    ids.join(">")
+                }
+            })
+            .collect();
+        assert_eq!(sections, ["a>b", "a>b", "a>b>c", "a"]);
+    }
+
+    #[test]
+    fn test_a_label_above_a_heading_in_an_object_is_that_of_a_section() {
+        // Given
+        let source = ".. py:class:: K\n\n   .. _lab:\n\n   Usage\n   -----\n";
+        let ctx = rinx_parser::ParseCtx::default();
+        let doc = rinx_parser::parse("page.rst", source, &ctx).document;
+
+        // When
+        let numbering = collect_numbering(&doc, &DocumentAnchors::of(&doc.nodes));
+
+        // Then
+        assert_eq!(
+            numbering.targets[&TargetName::new("lab")].subject,
+            NumrefSubject::Section(id("Usage"))
+        );
     }
 }

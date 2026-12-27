@@ -63,10 +63,6 @@ pub struct EnumerableElement<'a> {
     pub labels: Vec<&'a TargetName>,
     /// The caption as plain text — what a `{name}` in a format shows.
     pub caption: String,
-    /// The index, in the document's top-level node list, of the node holding
-    /// this element (the element itself, when it is written at the top level).
-    /// Sections are top-level only, so this is what places it in one.
-    pub top_level_index: usize,
 }
 
 /// Every numbered element of the document whose top-level nodes are `nodes`,
@@ -74,11 +70,7 @@ pub struct EnumerableElement<'a> {
 #[must_use]
 pub fn enumerable_elements(nodes: &[Node]) -> Vec<EnumerableElement<'_>> {
     let mut found = Vec::new();
-    let mut top_level_index = 0;
     walk_nodes_with_siblings(nodes, &mut |siblings, index| {
-        if std::ptr::eq(siblings, nodes) {
-            top_level_index = index;
-        }
         let Node::Directive { directive, .. } = &siblings[index] else {
             return;
         };
@@ -92,7 +84,6 @@ pub fn enumerable_elements(nodes: &[Node]) -> Vec<EnumerableElement<'_>> {
             kind,
             labels,
             caption,
-            top_level_index,
         });
     });
     found
@@ -218,10 +209,10 @@ mod tests {
         }
     }
 
-    fn kinds(nodes: &[Node]) -> Vec<(EnumerableKind, String, usize)> {
+    fn kinds(nodes: &[Node]) -> Vec<(EnumerableKind, String)> {
         enumerable_elements(nodes)
             .into_iter()
-            .map(|element| (element.kind, element.caption, element.top_level_index))
+            .map(|element| (element.kind, element.caption))
             .collect()
     }
 
@@ -238,9 +229,9 @@ mod tests {
         assert_eq!(
             kinds(&nodes),
             vec![
-                (EnumerableKind::Figure, "A figure".to_string(), 0),
-                (EnumerableKind::Table, "A table".to_string(), 1),
-                (EnumerableKind::CodeBlock, "A listing".to_string(), 2),
+                (EnumerableKind::Figure, "A figure".to_string()),
+                (EnumerableKind::Table, "A table".to_string()),
+                (EnumerableKind::CodeBlock, "A listing".to_string()),
             ]
         );
     }
@@ -293,8 +284,8 @@ mod tests {
         assert_eq!(
             kinds(&nodes),
             vec![
-                (EnumerableKind::Figure, "Nested".to_string(), 1),
-                (EnumerableKind::Figure, "After".to_string(), 2),
+                (EnumerableKind::Figure, "Nested".to_string()),
+                (EnumerableKind::Figure, "After".to_string()),
             ]
         );
     }

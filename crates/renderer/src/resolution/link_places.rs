@@ -50,7 +50,7 @@ pub(crate) struct LinkPlaces<'a> {
 /// What the index does not know about the page being rendered.
 #[derive(Debug, Default)]
 struct OwnPlaces {
-    /// The ids of its sections and of its headings that are none.
+    /// The ids of its sections and of its headings that start none.
     ids: TitlesById,
     /// The labels it defines, once each, with their ids and titles.
     labels: BTreeMap<TargetName, (String, Option<String>)>,
@@ -62,8 +62,8 @@ impl OwnPlaces {
         let nodes = &document.nodes;
         let anchors = DocumentAnchors::of(nodes);
         let mut ids = TitlesById::new();
-        for (index, id) in anchors.sections() {
-            if let Some(Node::Heading { text, .. }) = nodes.get(*index) {
+        for (heading, id) in anchors.section_headings(nodes) {
+            if let Node::Heading { text, .. } = heading {
                 ids.insert(id.as_str().to_string(), Some(inline_plain_text(text)));
             }
         }
@@ -236,7 +236,7 @@ fn indexed_ids(index: &ProjectIndex, doc_path: &str, labels: &[&TargetName]) -> 
     let outline = index.document_outlines.get(doc_path);
     let mut waiting: Vec<&OutlineSection> = outline
         .into_iter()
-        .flat_map(|outline| &outline.sections)
+        .flat_map(|outline| outline.sections.iter().chain(&outline.object_sections))
         .collect();
     while let Some(section) = waiting.pop() {
         ids.insert(section.id.as_str().to_string(), Some(section.title.clone()));
@@ -290,6 +290,7 @@ mod tests {
             "b.md".to_string(),
             DocumentOutline {
                 title_section: None,
+                object_sections: Vec::new(),
                 sections: vec![section("s-1", "S 1", vec![nested])],
             },
         );

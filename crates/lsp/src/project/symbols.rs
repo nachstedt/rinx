@@ -15,7 +15,7 @@ use std::path::{Path, PathBuf};
 use lsp_types::SymbolKind;
 use rinx_analyzer::DocumentAnalysis;
 use rinx_ast::{
-    Document, Node, Position, SectionId, TargetName, allocate_section_ids, inline_plain_text,
+    Document, DocumentAnchors, Node, Position, SectionId, TargetName, inline_plain_text,
 };
 use rinx_index::{DefinitionKey, DefinitionSite};
 
@@ -132,12 +132,13 @@ fn in_no_file(site: &DefinitionSite) -> bool {
 }
 
 /// Each section of `document` by the id its anchor is, with its title — from
-/// the same [`allocate_section_ids`] call the analyzer records the sites by.
+/// the [`DocumentAnchors`] the analyzer records the sites by too.
 fn section_titles(document: &Document) -> BTreeMap<SectionId, String> {
-    allocate_section_ids(&document.nodes)
+    DocumentAnchors::of(&document.nodes)
+        .section_headings(&document.nodes)
         .into_iter()
-        .filter_map(|(position, id)| match document.nodes.get(position) {
-            Some(Node::Heading { text, .. }) => Some((id, inline_plain_text(text))),
+        .filter_map(|(heading, id)| match heading {
+            Node::Heading { text, .. } => Some((id.clone(), inline_plain_text(text))),
             _ => None,
         })
         .collect()

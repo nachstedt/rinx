@@ -7,12 +7,14 @@
 //! it in would mean threading a level stack through that recursive walk for
 //! this one node kind.
 //!
-//! Only *top-level* headings are sections. reStructuredText has no notion of a
-//! section inside a directive body, so a heading nested in one is ordinary
-//! content — it is neither given an id nor listed in an outline.
+//! Of the headings nested in other blocks, only those in the content of a
+//! domain object start sections. They are kept apart from the document's own
+//! ([`DocumentOutline::object_sections`]), but for a `.. py:module::`: in Sphinx
+//! its content stands on the page itself, so its sections are listed like any.
 
 use rinx_ast::{
-    DocumentAnchors, Node, OpenSections, SectionId, collect_toctrees, inline_plain_text,
+    Directive, DocumentAnchors, DomainObjectBody, InlineNode, Node, PageBlock, SectionId,
+    collect_toctrees, inline_plain_text, page_blocks, page_headings, walk_nodes,
 };
 use rinx_index::{DocumentOutline, LinkedHeading, OutlineSection};
 
@@ -38,78 +40,109 @@ pub(super) fn build_document_outline(
     nodes: &[Node],
     anchors: &DocumentAnchors,
 ) -> DocumentAnalysis {
-    let ids = anchors.sections();
-
-    // For each open section, what is accumulated of it.
-    let mut open: OpenSections<OutlineSection> = OpenSections::default();
-    let mut roots: Vec<OutlineSection> = Vec::new();
+    let blocks = page_blocks(nodes);
+    // A toctree's entries belong where the directive was written — under the
+    // section enclosing it — because that is where Sphinx splices them into the
+    // document's own section tree. Recording the enclosing section here is what
+    // lets the renderer reproduce that without a second traversal. One inside a
+    // box belongs to the section the box is in.
     let mut toctree_sections: Vec<Option<SectionId>> = Vec::new();
-
-    for (index, node) in nodes.iter().enumerate() {
-        if let Some(kept) = node.sections_kept_open() {
-            open.close_deeper_than(kept, |section, parent| {
-                attach(section, parent, &mut roots);
-            });
-        }
-        if let (Node::Heading { level, text, .. }, Some(id)) = (node, ids.get(&index)) {
-            open.open(
-                *level,
-                OutlineSection {
-                    title: inline_plain_text(text),
-                    id: id.clone(),
-                    children: Vec::new(),
-                },
-            );
-            continue;
-        }
-
-        // A toctree's entries belong where the directive was written —
-        // under the section enclosing it — because that is where Sphinx
-        // splices them into the document's own section tree. Recording the
-        // enclosing section here is what lets the renderer reproduce that
-        // without a second traversal. One inside a box belongs to the section
-        // the box is in.
-        let enclosing = open.innermost().map(|section| section.id.clone());
-        let toctrees = collect_toctrees(std::slice::from_ref(node));
-        toctree_sections.extend(toctrees.iter().map(|_| enclosing.clone()));
+    for block in &blocks {
+        let enclosing = block.sections.last().and_then(|it| anchors.section(it));
+        let toctrees = collect_toctrees(std::slice::from_ref(block.node));
+        toctree_sections.extend(toctrees.iter().map(|_| enclosing.cloned()));
     }
 
-    open.close_deeper_than(0, |section, parent| attach(section, parent, &mut roots));
-
-    let sections = unwrap_single_title(roots);
+    let sections = unwrap_single_title(section_tree(&blocks, anchors));
+    let headings = page_headings(nodes);
+    // The title was unwrapped exactly when it is no longer among the sections.
+    let is_section = |id: &SectionId| sections.iter().any(|section| section.id == *id);
+    let title_heading = headings
+        .first()
+        .filter(|heading| anchors.section(heading).is_some_and(|id| !is_section(id)));
     // A toctree written under the lone title heading is written under the
     // *document*, since that heading is not itself a section here.
-    let title_id = lone_title_id(&sections, ids, nodes);
-    if let Some(title_id) = &title_id {
+    if let Some(title) = title_heading {
         for placement in &mut toctree_sections {
-            if placement.as_ref() == Some(title_id) {
-                *placement = None;
-            }
+            placement.take_if(|section| anchors.section(title) == Some(section));
         }
     }
-    let title = title_id.and_then(|id| title_heading(nodes, &id));
+    let title = title_heading.and_then(|heading| linked_heading(heading, anchors));
 
-    let title_section = first_level_one_id(nodes, ids)
-        .filter(|id| sections.iter().any(|section| section.id == **id))
+    let title_section = headings
+        .iter()
+        .find(|heading| matches!(heading, Node::Heading { level: 1, .. }))
+        .and_then(|heading| anchors.section(heading))
+        .filter(|id| is_section(id))
         .cloned();
     DocumentAnalysis {
         outline: DocumentOutline {
             sections,
             title_section,
+            object_sections: object_sections(nodes, anchors),
         },
         toctree_sections,
         title,
     }
 }
 
-/// The first heading of `nodes`, which has the id `id`, as a link reaches it.
-fn title_heading(nodes: &[Node], id: &SectionId) -> Option<LinkedHeading> {
-    nodes.iter().find_map(|node| match node {
-        Node::Heading { text, .. } => Some(LinkedHeading {
-            id: id.as_str().to_string(),
-            title: inline_plain_text(text),
-        }),
-        _ => None,
+/// The sections in the content of each domain object in `nodes`, wherever it
+/// stands. A module's belong to the content the module is in.
+fn object_sections(nodes: &[Node], anchors: &DocumentAnchors) -> Vec<OutlineSection> {
+    let mut found = Vec::new();
+    walk_nodes(nodes, &mut |node| {
+        if let Node::Directive {
+            directive: Directive::DomainObject { object },
+            ..
+        } = node
+            && !matches!(object, DomainObjectBody::PyModule { .. })
+        {
+            found.extend(section_tree(&page_blocks(object.body()), anchors));
+        }
+    });
+    found
+}
+
+/// The sections that the headings among `blocks` start, nested as they are.
+fn section_tree(blocks: &[PageBlock<'_>], anchors: &DocumentAnchors) -> Vec<OutlineSection> {
+    let mut roots = Vec::new();
+    for block in blocks {
+        if let Node::Heading { text, .. } = block.node
+            && let Some(id) = anchors.section(block.node)
+        {
+            let depth = block.sections.len() - 1;
+            attach(outline_section(text, id), depth, &mut roots);
+        }
+    }
+    roots
+}
+
+/// Adds `section`, which has `depth` sections around it, behind those of `roots`:
+/// each of them is the last one of its level so far.
+fn attach(section: OutlineSection, depth: usize, roots: &mut Vec<OutlineSection>) {
+    match roots.last_mut() {
+        Some(around) if depth > 0 => attach(section, depth - 1, &mut around.children),
+        _ => roots.push(section),
+    }
+}
+
+/// The section `id`, headed `text`, with nothing below it yet.
+fn outline_section(text: &[InlineNode], id: &SectionId) -> OutlineSection {
+    OutlineSection {
+        title: inline_plain_text(text),
+        id: id.clone(),
+        children: Vec::new(),
+    }
+}
+
+/// `heading`, a section's, as a link reaches it.
+fn linked_heading(heading: &Node, anchors: &DocumentAnchors) -> Option<LinkedHeading> {
+    let Node::Heading { text, .. } = heading else {
+        return None;
+    };
+    Some(LinkedHeading {
+        id: anchors.section(heading)?.as_str().to_string(),
+        title: inline_plain_text(text),
     })
 }
 
@@ -127,52 +160,6 @@ pub(super) struct DocumentAnalysis {
     pub toctree_sections: Vec<Option<SectionId>>,
     /// The lone title heading, which is no section of `outline`.
     pub title: Option<LinkedHeading>,
-}
-
-/// The id of the first level-1 heading, whose text is the document's title.
-fn first_level_one_id<'a>(
-    nodes: &[Node],
-    ids: &'a std::collections::BTreeMap<usize, SectionId>,
-) -> Option<&'a SectionId> {
-    let position = nodes
-        .iter()
-        .position(|node| matches!(node, Node::Heading { level: 1, .. }))?;
-    ids.get(&position)
-}
-
-/// The id of the document's title heading, when [`unwrap_single_title`]
-/// removed one.
-///
-/// A toctree written under that heading is not "inside a section" from the
-/// outline's point of view, since the heading is the document itself.
-fn lone_title_id(
-    sections: &[OutlineSection],
-    ids: &std::collections::BTreeMap<usize, SectionId>,
-    nodes: &[Node],
-) -> Option<SectionId> {
-    let first_heading = nodes
-        .iter()
-        .enumerate()
-        .find(|(_, node)| matches!(node, Node::Heading { .. }))?;
-    let first_id = ids.get(&first_heading.0)?;
-    // The title was unwrapped exactly when it is no longer among the sections.
-    if sections.iter().any(|section| section.id == *first_id) {
-        None
-    } else {
-        Some(first_id.clone())
-    }
-}
-
-/// Adds the `finished` section to its `parent`, or to `roots` when it has none.
-fn attach(
-    finished: OutlineSection,
-    parent: Option<&mut OutlineSection>,
-    roots: &mut Vec<OutlineSection>,
-) {
-    match parent {
-        Some(parent) => parent.children.push(finished),
-        None => roots.push(finished),
-    }
 }
 
 /// Replaces a lone root with its children.
@@ -323,17 +310,17 @@ mod tests {
     }
 
     #[test]
-    fn test_title_heading_is_the_first_heading() {
+    fn test_linked_heading_has_the_id_and_title_of_a_section() {
         // Given
         let nodes = [paragraph("Before"), heading(2, "One"), heading(1, "Two")];
-        let id = SectionId::from_title("One");
+        let anchors = DocumentAnchors::of(&nodes);
 
         // When
-        let title = title_heading(&nodes, &id);
+        let title = linked_heading(&nodes[1], &anchors).expect("a heading");
 
         // Then
-        assert_eq!(title.map(|title| title.title), Some("One".to_string()));
-        assert_eq!(title_heading(&nodes[..1], &id), None);
+        assert_eq!((title.id.as_str(), title.title.as_str()), ("one", "One"));
+        assert_eq!(linked_heading(&nodes[0], &anchors), None);
     }
 
     #[test]
@@ -535,17 +522,6 @@ mod tests {
     }
 
     #[test]
-    fn test_first_level_one_id_passes_over_a_deeper_heading() {
-        // Given
-        let nodes = vec![heading(2, "Preface"), heading(1, "Guide")];
-        let anchors = DocumentAnchors::of(&nodes);
-
-        // When / Then
-        let id = first_level_one_id(&nodes, anchors.sections()).map(SectionId::as_str);
-        assert_eq!(id, Some("guide"));
-    }
-
-    #[test]
     fn test_build_document_outline_unwraps_a_lone_title_heading() {
         // Given — the common shape: one H1 title with sections beneath it.
         let nodes = vec![heading(1, "Guide"), heading(2, "Install")];
@@ -691,5 +667,76 @@ mod tests {
 
         // Then
         assert_eq!(shape(&outline.sections), "Install");
+    }
+
+    /// The outline of the page written as `source`: the titles of its sections
+    /// and those in domain objects, each with what is below it in parentheses.
+    fn outlines_of(source: &str) -> [String; 2] {
+        fn show(sections: &[OutlineSection]) -> String {
+            let shown = sections.iter().map(|section| {
+                let below = show(&section.children);
+                match below.as_str() {
+                    "" => section.title.clone(),
+                    _ => format!("{}({below})", section.title),
+                }
+            });
+            shown.collect::<Vec<_>>().join(" ")
+        }
+        let ctx = rinx_parser::ParseCtx::default();
+        let nodes = rinx_parser::parse("page.rst", source, &ctx).document.nodes;
+        let outline = build_document_outline(&nodes, &DocumentAnchors::of(&nodes)).outline;
+        [show(&outline.sections), show(&outline.object_sections)]
+    }
+
+    #[test]
+    fn test_build_document_outline_keeps_the_sections_of_objects_apart() {
+        // Given a class with a method, and a note with a misplaced title
+        let source = "Page\n====\n\nA\n-\n\n.. py:class:: K\n\n   B\n   ~\n\n   C\n   ^\n\n   \
+                      .. py:method:: m()\n\n      D\n      ^\n\n   E\n   ~\n\n.. note::\n\n   F\n   ~\n\n\
+                      G\n-\n";
+
+        // When / Then
+        assert_eq!(outlines_of(source), ["A G", "B(C) E D"]);
+    }
+
+    #[test]
+    fn test_build_document_outline_lists_the_sections_of_a_module() {
+        // Given
+        let module = ".. py:module:: m\n\n   B\n   ~\n\n   .. py:module:: n\n\n      C\n      ^\n";
+        let class = ".. py:class:: K\n\n   .. py:module:: m\n\n      D\n      ~\n";
+
+        // When / Then
+        let page = format!("Page\n====\n\nA\n-\n\n{module}\nE\n-\n");
+        assert_eq!(outlines_of(&page), ["A(B(C)) E", ""]);
+        assert_eq!(outlines_of(module), ["C", ""], "its first is the title");
+        assert_eq!(outlines_of(class), ["", "D"]);
+        let before = format!("{module}\nPage\n~~~~\n\nA\n^\n");
+        assert_eq!(outlines_of(&before), ["B(C) Page(A)", ""]);
+    }
+
+    #[test]
+    fn test_a_toctree_in_a_module_is_in_the_modules_section() {
+        // Given a toctree below the title of the page, one in a section of the
+        // module and one behind it
+        let toctree = |indent: &str| format!("{indent}.. toctree::\n\n{indent}   sub\n\n");
+        let source = format!(
+            ".. py:module:: m\n\n   Title\n   =====\n\n{}   B\n   -\n\n{}{}",
+            toctree("   "),
+            toctree("   "),
+            toctree("")
+        );
+        let ctx = rinx_parser::ParseCtx::default();
+        let nodes = rinx_parser::parse("page.rst", &source, &ctx).document.nodes;
+
+        // When
+        let analysis = build_document_outline(&nodes, &DocumentAnchors::of(&nodes));
+
+        // Then
+        let b = Some(SectionId::from_title("B"));
+        assert_eq!(analysis.toctree_sections, [None, b, None]);
+        assert_eq!(
+            analysis.title.map(|title| title.title).as_deref(),
+            Some("Title")
+        );
     }
 }

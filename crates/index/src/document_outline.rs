@@ -32,6 +32,14 @@ pub struct DocumentOutline {
     /// repeat it, and an id is not the slug of the text a reader sees.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub title_section: Option<SectionId>,
+    /// The sections in the content of domain objects other than modules, those of
+    /// each content by themselves, in document order.
+    ///
+    /// They can be linked to and searched for, but no toctree or
+    /// `.. contents::` around the object lists them, and they have no number: as
+    /// in Sphinx, which looks for sections directly in sections.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub object_sections: Vec<OutlineSection>,
 }
 
 /// One section within a document, and the sections nested under it.
@@ -47,11 +55,11 @@ pub struct OutlineSection {
 }
 
 impl DocumentOutline {
-    /// Whether the document has no sections at all, so a toctree entry for it
-    /// can skip descending.
+    /// Whether the document has no sections at all, so that there is nothing to
+    /// record.
     #[must_use]
     pub fn is_empty(&self) -> bool {
-        self.sections.is_empty()
+        self.sections.is_empty() && self.object_sections.is_empty()
     }
 }
 
@@ -81,6 +89,7 @@ mod tests {
         // Given
         let outline = DocumentOutline {
             title_section: None,
+            object_sections: Vec::new(),
             sections: vec![section("Overview", vec![])],
         };
 
@@ -93,6 +102,7 @@ mod tests {
         // Given — a nested outline, since the recursion is what serializes.
         let outline = DocumentOutline {
             title_section: None,
+            object_sections: Vec::new(),
             sections: vec![
                 section("Overview", vec![section("Details", vec![])]),
                 section("Reference", vec![]),
@@ -114,6 +124,7 @@ mod tests {
         let titled = DocumentOutline {
             sections: vec![section("Overview", vec![])],
             title_section: Some(SectionId::from_title("Overview")),
+            object_sections: Vec::new(),
         };
 
         // When

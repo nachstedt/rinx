@@ -81,6 +81,10 @@ table or a quote. Use a :doc:`rubric <rubric>` there. In Markdown, a heading wit
 Python and C objects, :doc:`included files <../structure/includes>` and the content of
 the ``if-builder`` directive.
 
+A section in the description of an object can be linked to like any other, and the
+search finds it. The lists of ``toctree`` and ``contents`` leave it out, unless
+the object is a Python module.
+
 .. _heading-ids:
 
 The address of a section

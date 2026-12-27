@@ -7,52 +7,34 @@ use rinx_index::LinkedHeading;
 
 /// Each heading of `nodes`, a document's, that has a slug, by that slug. Its
 /// id is what `anchors` gives it, so that a link and the page agree.
-///
-/// A heading in the content of a domain object has no other id than its slug.
 #[must_use]
 pub(super) fn headings_by_slug(
     nodes: &[Node],
     anchors: &DocumentAnchors,
 ) -> BTreeMap<String, LinkedHeading> {
     let mut found = BTreeMap::new();
-    for (index, node) in nodes.iter().enumerate() {
-        if let Node::Heading {
-            slug: Some(slug),
-            text,
-            ..
-        } = node
-            && let Some(id) = anchors.sections().get(&index)
-        {
-            let heading = LinkedHeading {
-                id: id.as_str().to_string(),
-                title: inline_plain_text(text),
-            };
-            found.insert(slug.as_str().to_string(), heading);
-            continue;
-        }
-        walk_nodes(std::slice::from_ref(node), &mut |node| {
-            let (slug, id, text) = match node {
-                Node::Heading {
-                    slug: Some(slug),
-                    text,
-                    ..
-                } => (slug, None, text),
-                Node::Directive {
-                    directive: Directive::Rubric(rubric),
-                    ..
-                } => match &rubric.slug {
-                    Some(slug) => (slug, anchors.rubric(rubric), &rubric.title),
-                    None => return,
-                },
-                _ => return,
-            };
-            let heading = LinkedHeading {
-                id: id.map_or(slug.as_str(), |id| id.as_str()).to_string(),
-                title: inline_plain_text(text),
-            };
-            found.insert(slug.as_str().to_string(), heading);
-        });
-    }
+    walk_nodes(nodes, &mut |node| {
+        let (slug, id, text) = match node {
+            Node::Heading {
+                slug: Some(slug),
+                text,
+                ..
+            } => (slug, anchors.section(node), text),
+            Node::Directive {
+                directive: Directive::Rubric(rubric),
+                ..
+            } => match &rubric.slug {
+                Some(slug) => (slug, anchors.rubric(rubric), &rubric.title),
+                None => return,
+            },
+            _ => return,
+        };
+        let heading = LinkedHeading {
+            id: id.map_or(slug.as_str(), |id| id.as_str()).to_string(),
+            title: inline_plain_text(text),
+        };
+        found.insert(slug.as_str().to_string(), heading);
+    });
     found
 }
 
@@ -92,19 +74,19 @@ mod tests {
     }
 
     #[test]
-    fn test_headings_by_slug_finds_those_that_are_no_sections() {
+    fn test_headings_by_slug_finds_those_nested_in_other_blocks() {
         // Given
         let source = "# Top\n\n> ## Ü quoted\n\n```{py:function} f\n## Ü inside\n```\n";
 
         // When
         let slugs = slugs_of(source);
 
-        // Then — only the first of them has an id of its own
+        // Then
         assert_eq!(
             slugs,
             [
                 "top -> top: Top",
-                "ü-inside -> ü-inside: Ü inside",
+                "ü-inside -> u-inside: Ü inside",
                 "ü-quoted -> u-quoted: Ü quoted",
             ]
         );
