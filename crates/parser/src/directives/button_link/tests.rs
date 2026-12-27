@@ -339,7 +339,7 @@ fn test_a_reference_in_the_label_is_reported_and_kept() {
     // When
     let (button, diagnostics) = parse_document(input);
 
-    // Then — the reference survives in the node; the renderer flattens it
+    // Then — the reference survives in the node; the renderer leaves out its link
     assert!(matches!(
         button.label.last(),
         Some(InlineNode::Reference { .. })
@@ -348,6 +348,39 @@ fn test_a_reference_in_the_label_is_reported_and_kept() {
         codes(&diagnostics),
         vec![DiagnosticCode::ButtonLinkNestedReference]
     );
+}
+
+#[test]
+fn test_a_substitution_holding_a_link_is_reported_where_the_label_uses_it() {
+    for (definition, is_link) in [
+        ("image:: a.png\n   :target: https://example.org", true),
+        ("image:: a.png\n   :target: nowhere_", true),
+        ("image:: a.png", false),
+        ("replace:: *see* :ref:`the guide`", true),
+        ("replace:: |inner|", true),
+        ("replace:: *see*", false),
+    ] {
+        // Given — the substitution used in a label, on the seventh line, and
+        // in a paragraph
+        let input = format!(
+            ".. note::\n\n   .. button-link:: https://example.com\n      :shadow:\n\n      \
+             Read\n      |used|\n\nText with |used|.\n\n\
+             .. |used| {definition}\n\n\
+             .. |inner| image:: b.png\n   :target: https://example.org\n"
+        );
+
+        // When
+        let (_button, diagnostics) = parse_document(&input);
+
+        // Then
+        let lines: Vec<_> = diagnostics
+            .iter()
+            .filter(|reported| reported.code == DiagnosticCode::ButtonLinkNestedReference)
+            .map(|reported| reported.span.map(|span| span.start.line))
+            .collect();
+        let expected = if is_link { vec![Some(7)] } else { Vec::new() };
+        assert_eq!(lines, expected, "{definition}");
+    }
 }
 
 #[test]

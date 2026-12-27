@@ -184,9 +184,9 @@ fn test_markup_in_the_label_is_rendered() {
 }
 
 #[test]
-fn test_a_reference_in_the_label_is_flattened_to_its_text() {
-    // Given — a resolvable target, so the flattening is this renderer's doing
-    // and not a broken link
+fn test_a_reference_in_the_label_is_drawn_without_its_link() {
+    // Given — a resolvable target, so the missing link is this renderer's
+    // doing and not a broken one
     let mut index = ProjectIndex::default();
     index.targets.insert(
         rinx_ast::TargetName::new("the-guide"),

@@ -911,8 +911,9 @@ diagnostic_codes! {
     /// class at all for that pair, so the option silently does nothing —
     /// reported for the reason `uml.unusable-scale` is.
     ButtonLinkUnusableOutline => "button-link.unusable-outline",
-    /// A reference role written inside a button's label, which would nest one
-    /// link inside another. The reference is rendered as its text alone.
+    /// A reference, another link or an image with a `:target:` in a button's
+    /// label, which would nest one link inside another. It is drawn without
+    /// its link.
     ButtonLinkNestedReference => "button-link.nested-reference",
 
     // --- `.. sectnum::` / `.. section-numbering::` --------------------------

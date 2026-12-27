@@ -107,8 +107,10 @@ the parser reading names, the node answering `has()`, and the renderer drawing.
    `uml.unusable-scale` precedent: an option that provably draws nothing gets a
    name, since the author cannot otherwise tell it apart from a styling problem.
 
-4. **A reference role in the label is reported** as
-   `button-link.nested-reference` and rendered as its text alone. The label is
+4. **A link in the label is reported** as `button-link.nested-reference` and
+   drawn as one in the text of any other link is: without its `<a>`, but with
+   the title it resolves to. An image with a `:target:` counts, also where a
+   substitution puts it there. The label is
    already inside the button's `<a>`, and nesting a second one is invalid HTML.
    sphinx-design hits the same wall from the other side — `ButtonRefContentStash`
    declines to stash content holding an xref, with the comment that "a link

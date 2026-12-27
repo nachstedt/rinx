@@ -29,10 +29,10 @@
 
 use std::fmt::Write as _;
 
-use rinx_ast::{ButtonFlag, ButtonLink, ButtonTarget, inline_plain_text};
+use rinx_ast::{ButtonFlag, ButtonLink, ButtonTarget};
 
 use crate::RenderCtx;
-use crate::inline::render_inline;
+use crate::inline::render_inlines;
 use crate::link::render_inside_link;
 
 /// Renders a `.. button-link::` directive.
@@ -74,12 +74,9 @@ fn href(target: &ButtonTarget) -> &str {
 
 /// Renders the button's label, or the target when none was written.
 ///
-/// A reference role inside the label is written as its text alone: the label
-/// is already inside an `<a>`, and nesting a second one is invalid HTML. The
-/// parser reports that as `button-link.nested-reference`, so this is the
-/// quiet half of a diagnostic the author has already been given — which is
-/// why it flattens rather than dropping the words. One inside emphasis, which
-/// only Markdown can write, loses its link alone.
+/// A link in the label is drawn as one in the text of any other link: without
+/// its `<a>`, since the label stands in the button's own. The parser reports it
+/// as `button-link.nested-reference`.
 fn render_label(html: &mut String, button: &ButtonLink, ctx: &mut RenderCtx<'_>) {
     if !button.has_label() {
         let _ = write!(
@@ -89,19 +86,9 @@ fn render_label(html: &mut String, button: &ButtonLink, ctx: &mut RenderCtx<'_>)
         );
         return;
     }
-    for node in &button.label {
-        if node.renders_as_link() {
-            let _ = write!(
-                html,
-                "{}",
-                html_escape::encode_text(&inline_plain_text(std::slice::from_ref(node)))
-            );
-        } else if node.children().is_some() {
-            render_inside_link(html, ctx, |html, ctx| render_inline(html, node, ctx));
-        } else {
-            render_inline(html, node, ctx);
-        }
-    }
+    render_inside_link(html, ctx, |html, ctx| {
+        render_inlines(html, &button.label, ctx);
+    });
 }
 
 /// The `<a>`'s classes, in sphinx-design's own order: the fixed three, the

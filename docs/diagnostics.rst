@@ -1540,8 +1540,8 @@ the reason ``uml.unusable-scale`` is.
 button-link.nested-reference
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-A reference role written inside a button's label, which would nest one link
-inside another. The reference is rendered as its text alone.
+A reference, another link or an image with a ``:target:`` in a button's label,
+which would nest one link inside another. It is drawn without its link.
 
 sectnum
 -------

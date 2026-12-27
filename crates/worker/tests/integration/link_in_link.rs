@@ -10,8 +10,9 @@ use std::collections::BTreeSet;
 
 use rinx_analyzer::{IndexSettings, build_project_index_reporting};
 use rinx_ast::{
-    ChildMut, Document, Domain, FragmentedPath, HyperlinkTarget, InlineNode, MarkdownLink,
-    MarkdownTarget, Node, NumberReferenceRefusal, RoleRefusal, for_each_child_mut, inline_nodes,
+    ChildMut, DiagnosticCode, Document, Domain, FragmentedPath, HyperlinkTarget, InlineNode,
+    MarkdownLink, MarkdownTarget, Node, NumberReferenceRefusal, RoleRefusal, for_each_child_mut,
+    inline_nodes,
 };
 use rinx_entity::{EntitySchema, NoReservedNames, load_schema};
 use rinx_parser::ParseCtx;
@@ -381,6 +382,84 @@ fn test_every_kind_of_inline_node_in_a_markdown_link_leaves_the_one_link() {
             html.contains("<a class=\"reference internal\" href=\"page.html\"><strong>"),
             "{html}"
         );
+    }
+}
+
+/// The content of the one link of `paragraph`.
+fn link_content(paragraph: &str) -> &str {
+    let (_, link) = paragraph.split_once("<a ").expect("a link");
+    let (_, content) = link.split_once('>').expect("the end of its tag");
+    content.rsplit_once("</a>").expect("the end of the link").0
+}
+
+/// How often `document` reports a link in the label of a button.
+fn nested_references(document: &Document) -> usize {
+    let code = DiagnosticCode::ButtonLinkNestedReference;
+    let reported = document.diagnostics.iter();
+    reported.filter(|reported| reported.code == code).count()
+}
+
+#[test]
+fn test_a_button_label_is_drawn_as_the_text_of_any_other_link() {
+    let schema = schema();
+    let ctx = ParseCtx::with_domain(Domain::Py).with_schema(&schema);
+    let parse = |source: &str| rinx_parser::parse("page.rst", source, &ctx).document;
+
+    for (markup, is_link) in SAMPLES {
+        // Given
+        let button = format!(".. button-link:: https://outer.example\n\n   {markup}{DEFINITIONS}");
+        let button = parse(&button);
+        let mut in_link = parse(&format!("{markup}{DEFINITIONS}"));
+        let Node::Paragraph { content, .. } = &mut in_link.nodes[0] else {
+            panic!("{markup}: a paragraph");
+        };
+        *content = linked(std::mem::take(content));
+
+        // When
+        let reported = nested_references(&button);
+        let (button, in_link) = (page(button), page(in_link));
+
+        // Then
+        let (button, in_link) = (first_paragraph(&button), first_paragraph(&in_link));
+        assert_eq!(links(button), Some(1), "{button}");
+        let label = link_content(button)
+            .strip_prefix("<span>")
+            .and_then(|label| label.strip_suffix("</span>"));
+        let text = link_content(in_link)
+            .strip_prefix("<strong>")
+            .and_then(|text| text.strip_suffix("</strong>"));
+        assert!(label.is_some(), "{button}");
+        assert_eq!(label, text, "{markup}");
+        // A `:numref:` to what has no number is known as unlinked only here.
+        let expected = *is_link || *markup == ":numref:`setup`";
+        assert_eq!(reported, usize::from(expected), "{markup}");
+    }
+}
+
+#[test]
+fn test_a_markdown_link_in_a_button_label_is_reported_and_nests_no_link() {
+    let schema = schema();
+    let ctx = ParseCtx::with_domain(Domain::Py).with_schema(&schema);
+
+    for (markup, _, leads_nowhere) in MARKDOWN_LINKS {
+        // Given
+        let source = format!(
+            "```{{button-link}} https://outer.example\n**{markup}**\n```\n\n\
+             ```{{eval-rst}}\n{DEFINITIONS}```\n"
+        );
+
+        // When
+        let document = rinx_parser::parse("page.md", &source, &ctx).document;
+        let reported = nested_references(&document);
+        let html = page(document);
+
+        // Then
+        let html = first_paragraph(&html);
+        assert_eq!(links(html), Some(1), "{html}");
+        assert_eq!(reported, 1, "{markup}");
+        if *leads_nowhere {
+            assert!(html.contains("broken-link"), "{html}");
+        }
     }
 }
 

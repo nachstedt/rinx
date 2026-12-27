@@ -655,13 +655,9 @@ impl InlineNode {
     /// Whether this node renders as a hyperlink — an `<a>` element.
     ///
     /// Exists for a [`crate::ButtonLink`]'s label, which is itself inside an
-    /// `<a>`, where a second one would be invalid HTML. The parser reports
-    /// such a label and the renderer flattens it, and both ask this rather
-    /// than keeping a list of variants each — two lists that a new linking
-    /// role would silently leave disagreeing.
-    ///
-    /// The text of a [`Self::Hyperlink`] or [`Self::MarkdownLink`] does not ask: what stands there is drawn
-    /// as anywhere else, and the renderer writes no `<a>` while inside one.
+    /// `<a>`, where a second one would be invalid HTML: the parser reports a
+    /// label holding such a node. Drawing the label does not ask, since the
+    /// renderer writes no `<a>` while inside one, whatever stands there.
     ///
     /// A role written with a `!` prefix has `link: false` and is deliberately
     /// *not* a link: its target is never looked up, so it nests nothing.
@@ -685,6 +681,7 @@ impl InlineNode {
             | Self::DocReference { link, .. }
             | Self::DownloadReference { link, .. }
             | Self::NumberReference { link, .. } => *link,
+            Self::InlineImage(options) => options.target.is_some(),
             _ => false,
         }
     }
@@ -963,6 +960,20 @@ mod tests {
         for node in plain {
             assert!(!node.renders_as_link(), "{node:?} should not be a link");
         }
+    }
+
+    #[test]
+    fn test_an_image_is_a_link_when_it_has_a_target() {
+        // Given
+        let image = crate::ImageOptions::new(crate::AssetUri::new("a.png"));
+        let linked = crate::ImageOptions {
+            target: Some(crate::ImageTarget::Uri("https://example.org".to_string())),
+            ..image.clone()
+        };
+
+        // When / Then
+        assert!(!InlineNode::InlineImage(Box::new(image)).renders_as_link());
+        assert!(InlineNode::InlineImage(Box::new(linked)).renders_as_link());
     }
 
     #[test]
