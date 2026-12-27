@@ -10,7 +10,7 @@ use rinx_ast::Span;
 use rinx_index::{EquationLocation, ProjectIndex};
 
 use crate::link::LinkWriter;
-use crate::math::{MathError, MathRenderer, assemble_latex};
+use crate::math::{MathError, MathRenderer, assemble_latex, refused_latex};
 use crate::{BrokenLink, BrokenLinkKind, ReferenceTarget};
 use rinx_index::relative_doc_href;
 
@@ -28,19 +28,15 @@ pub(super) fn render_inline_math(
 ) {
     html.push_str("<span class=\"math notranslate nohighlight\">");
     let html_of_math = if is_display {
-        let latex = assemble_latex(&[latex.to_string()]);
-        math.to_html_within_text(&latex, MathDisplay::Block)
+        math.to_html(&assemble_latex(&[latex.to_string()]), MathDisplay::Block)
     } else {
-        math.to_html_within_text(latex, MathDisplay::Inline)
+        math.to_html(latex, MathDisplay::Inline)
     };
     match html_of_math {
         Ok(mathml) => html.push_str(&mathml),
-        Err(failure) => {
-            html.push_str(&failure.html);
-            math_errors.push(MathError {
-                message: failure.message,
-                span,
-            });
+        Err(message) => {
+            html.push_str(&refused_latex(latex, MathDisplay::Inline, &message));
+            math_errors.push(MathError { message, span });
         }
     }
     html.push_str("</span>");
@@ -184,11 +180,12 @@ mod tests {
         let mut html = String::new();
 
         // When
-        render_inline_math(&mut html, r"\nonesuch", true, None, &math, &mut errors);
+        render_inline_math(&mut html, r"a \\ \nonesuch", true, None, &math, &mut errors);
 
         // Then
         assert_eq!(errors.len(), 1);
         assert!(html.contains("<span class=\"math-error\""), "{html}");
+        assert!(html.contains(r"<code>a \\ \nonesuch</code>"), "{html}");
         assert!(!html.contains("<p"), "{html}");
     }
 

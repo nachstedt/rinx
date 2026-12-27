@@ -272,3 +272,32 @@ fn test_every_environment_is_drawn_or_reported_where_it_is_written() {
                     vmatrix* Vmatrix* eqnarray eqnarray*";
     assert_eq!(lacking.join(" "), expected);
 }
+
+#[test]
+fn test_a_faulty_formula_is_shown_as_written_in_either_format() {
+    // Given formulas that rinx aligns
+    let sources = [
+        (
+            "a.md",
+            "$$\na \\\\ \\nonesuch\n$$\n\nx $$b \\\\ \\nonesuch$$\n",
+        ),
+        ("b.rst", ".. math::\n\n   a \\\\ \\nonesuch\n"),
+    ];
+
+    // When
+    let (pages, found) = site(&sources);
+
+    // Then
+    let invalid = found
+        .iter()
+        .filter(|found| found.starts_with("math.invalid-latex"));
+    assert_eq!(invalid.count(), 3, "{found:?}");
+    let a = r"<code>a \\ \nonesuch</code>";
+    assert!(pages[0].contains(a), "{}", pages[0]);
+    assert!(
+        pages[0].contains(r"<code>b \\ \nonesuch</code>"),
+        "{}",
+        pages[0]
+    );
+    assert!(pages[1].contains(a), "{}", pages[1]);
+}

@@ -2759,6 +2759,12 @@ a .eqno {
   font-size: 0.95em;
 }
 
+/* Keep the lines of a displayed formula, in one box around all of them. */
+p.math-error code {
+  display: block;
+  white-space: pre-wrap;
+}
+
 /* A directive this build could not turn into content — an unrecognized name,
    or a recognized one whose content it had to refuse. Loud on purpose: the
    directive's body never reaches the page any other way, so a quiet style

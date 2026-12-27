@@ -17,6 +17,7 @@ mod nesting;
 mod stretch;
 mod tokens;
 
+use std::borrow::Cow;
 use std::cell::OnceCell;
 
 use math_core::{LatexToMathML, MathCoreConfig, MathDisplay, TaggingStrategy};
@@ -43,18 +44,6 @@ impl MathError {
     pub const fn code(&self) -> DiagnosticCode {
         DiagnosticCode::MathInvalidLatex
     }
-}
-
-/// What a failed conversion produces: the fallback HTML to put on the page,
-/// and the message to warn with.
-#[derive(Debug)]
-pub(crate) struct MathFailure {
-    /// `math-core`'s own error rendering — the source LaTeX with the message
-    /// as a tooltip, in a `<span>` for inline math and a `<p>` for a block.
-    /// Shown so a page with a broken equation still says what its author
-    /// wrote, rather than dropping the content silently.
-    pub html: String,
-    pub message: String,
 }
 
 /// Converts LaTeX to `MathML`.
@@ -91,65 +80,55 @@ impl MathRenderer {
         }
     }
 
-    /// Renders one equation, returning `MathML` on success and the fallback
-    /// rendering plus a message on failure.
+    /// Renders one equation, returning `MathML` on success and the message to
+    /// warn with on failure: [`refused_latex`] is what the page then shows.
     ///
     /// Uses `math-core`'s *local* state deliberately: its global state exists
     /// to number `\begin{equation}` environments across calls, but rinx
     /// numbers equations itself, per document (see
     /// [`rinx_ast::DocumentAnchors`]). Letting both count would
     /// produce two disagreeing sets of numbers on one page.
-    pub(crate) fn to_html(&self, latex: &str, display: MathDisplay) -> Result<String, MathFailure> {
-        convert(&self.converter, latex, display, display)
-    }
-
-    /// The same for a formula that stands within a text, whatever its size.
-    pub(crate) fn to_html_within_text(
-        &self,
-        latex: &str,
-        display: MathDisplay,
-    ) -> Result<String, MathFailure> {
-        convert(&self.converter, latex, display, MathDisplay::Inline)
+    pub(crate) fn to_html(&self, latex: &str, display: MathDisplay) -> Result<String, String> {
+        convert(&self.converter, latex, display)
     }
 
     /// The same as [`Self::to_html`] for a block of which rinx writes the
     /// number, so that a `\begin{align}` in it writes none.
-    pub(crate) fn to_html_without_numbers(&self, latex: &str) -> Result<String, MathFailure> {
+    pub(crate) fn to_html_without_numbers(&self, latex: &str) -> Result<String, String> {
         let converter = self
             .without_numbers
             .get_or_init(|| converter(TaggingStrategy::None));
-        convert(converter, latex, MathDisplay::Block, MathDisplay::Block)
+        convert(converter, latex, MathDisplay::Block)
     }
 }
 
-/// What `converter` makes of `latex`, drawn as `display` says. What it rejects
-/// is shown in an element that may stand at `place`: a `<p>` may not within a
-/// text.
-fn convert(
-    converter: &LatexToMathML,
-    latex: &str,
-    display: MathDisplay,
-    place: MathDisplay,
-) -> Result<String, MathFailure> {
-    if let Err(too_much) = nesting::levels(latex) {
-        let message = too_much.message();
-        return Err(MathFailure {
-            html: refused_latex(latex, place, &message),
-            message,
-        });
-    }
+/// What `converter` makes of `latex`, drawn as `display` says, or why it rejects
+/// it.
+fn convert(converter: &LatexToMathML, latex: &str, display: MathDisplay) -> Result<String, String> {
+    nesting::levels(latex).map_err(nesting::TooMuch::message)?;
     match converter.convert_with_local_state(latex, display) {
         Ok(result) => Ok(stretch::stretch_sized_operators(&result.mathml)),
-        Err(error) => Err(MathFailure {
-            html: error.to_html(latex, place, Some("math-error")),
-            message: error.error_message(),
-        }),
+        Err(error) => Err(on_one_line(&error.error_message())),
     }
 }
 
-/// `latex` as it is written with `message` as a tooltip, as `math-core` shows
-/// what it rejects.
-fn refused_latex(latex: &str, place: MathDisplay, message: &str) -> String {
+/// A message of `math-core` without the line breaks of the LaTeX it quotes.
+///
+/// To `math-core`, a backslash that ends a line is a command whose name is the
+/// line break.
+fn on_one_line(message: &str) -> String {
+    message
+        .replace("\"\\\n\"", "\"\\\" at the end of a line")
+        .replace('\n', " ")
+}
+
+/// The LaTeX of a formula as its author wrote it, with `message` as a tooltip: what
+/// a page shows for a formula that cannot be converted, so that its content is not
+/// dropped silently.
+///
+/// It is drawn in an element that may stand at `place`: a `<p>` may not within a
+/// text.
+pub(crate) fn refused_latex(latex: &str, place: MathDisplay, message: &str) -> String {
     let tag = match place {
         MathDisplay::Block => "p",
         MathDisplay::Inline => "span",
@@ -174,6 +153,7 @@ fn refused_latex(latex: &str, place: MathDisplay, message: &str) -> String {
 pub(crate) fn assemble_latex(parts: &[String]) -> String {
     let aligned = |part: &String| {
         if part.contains("\\\\") {
+            let part = ready_to_append(part);
             format!("\\begin{{aligned}}{part}\\end{{aligned}}")
         } else {
             part.clone()
@@ -181,10 +161,28 @@ pub(crate) fn assemble_latex(parts: &[String]) -> String {
     };
 
     if parts.len() > 1 {
-        let joined = parts.iter().map(aligned).collect::<Vec<_>>().join("\\\\");
+        let parts = parts.iter().map(aligned);
+        let parts: Vec<_> = parts
+            .map(|part| ready_to_append(&part).into_owned())
+            .collect();
+        let joined = parts.join("\\\\");
         format!("\\begin{{aligned}}{joined}\\end{{aligned}}")
     } else {
         parts.first().map(aligned).unwrap_or_default()
+    }
+}
+
+/// `latex` with a line break at its end if what is appended to it would otherwise
+/// belong to a comment or to a backslash there.
+///
+/// Any other LaTeX stays as it is, since the page keeps it as an annotation.
+fn ready_to_append(latex: &str) -> Cow<'_, str> {
+    let backslashes = latex.len() - latex.trim_end_matches('\\').len();
+    let last_line = latex.rsplit('\n').next().unwrap_or_default();
+    if backslashes % 2 == 1 || last_line.contains('%') {
+        Cow::Owned(format!("{latex}\n"))
+    } else {
+        Cow::Borrowed(latex)
     }
 }
 
@@ -253,6 +251,55 @@ mod tests {
 
         // Then
         assert_eq!(latex, "");
+    }
+
+    #[test]
+    fn test_ready_to_append_ends_the_line_of_a_comment_or_a_backslash() {
+        // Given
+        let open = [r"a \", r"a \\\", "a % note", "a\nb % note"];
+        let closed = ["", "a", r"a \\", "a % note\nb", "a \\\nb"];
+
+        // When
+        let ended = open.map(|latex| ready_to_append(latex).into_owned());
+        let kept = closed.map(|latex| ready_to_append(latex).into_owned());
+
+        // Then
+        assert_eq!(ended, open.map(|latex| format!("{latex}\n")));
+        assert_eq!(kept, closed);
+    }
+
+    #[test]
+    fn test_a_backslash_at_the_end_of_an_equation_is_reported() {
+        // Given equations to which rinx appends LaTeX
+        let renderer = MathRenderer::new();
+        let bodies: [&[&str]; 3] = [&[r"a \", "b"], &[r"a \", "beta"], &[r"a \\ b \"]];
+
+        for body in bodies {
+            // When
+            let parts: Vec<_> = body.iter().map(ToString::to_string).collect();
+            let drawn = renderer.to_html(&assemble_latex(&parts), MathDisplay::Block);
+
+            // Then
+            let message = r#"Unknown command "\" at the end of a line."#;
+            assert_eq!(drawn, Err(message.to_string()), "{body:?}");
+        }
+    }
+
+    #[test]
+    fn test_an_equation_may_end_in_a_comment() {
+        // Given equations to which rinx appends LaTeX
+        let renderer = MathRenderer::new();
+        let bodies: [&[&str]; 2] = [&[r"a \\ b % note"], &["a % note", "b"]];
+
+        for body in bodies {
+            // When
+            let parts: Vec<_> = body.iter().map(ToString::to_string).collect();
+            let drawn = renderer.to_html(&assemble_latex(&parts), MathDisplay::Block);
+
+            // Then
+            let drawn = drawn.expect("a comment is valid LaTeX");
+            assert_eq!(drawn.matches("<mtr").count(), 2, "{body:?}: {drawn}");
+        }
     }
 
     #[test]
@@ -438,50 +485,59 @@ mod tests {
     }
 
     #[test]
-    fn test_to_html_reports_unbalanced_braces_with_the_source_kept() {
+    fn test_to_html_reports_unbalanced_braces() {
         // Given
         let renderer = MathRenderer::new();
 
         // When
-        let failure = renderer
+        let message = renderer
             .to_html(r"\frac{1}{2", MathDisplay::Inline)
             .expect_err("unbalanced braces should fail");
 
-        // Then the author is told what is wrong and still shown what they wrote
-        assert!(
-            failure.message.contains("Expected closing token"),
-            "{}",
-            failure.message
-        );
-        assert!(failure.html.contains(r"\frac{1}{2"), "{}", failure.html);
-        assert!(failure.html.contains("math-error"), "{}", failure.html);
+        // Then
+        assert!(message.contains("Expected closing token"), "{message}");
     }
 
     #[test]
-    fn test_a_faulty_formula_is_shown_in_an_element_that_may_stand_there() {
+    fn test_refused_latex_is_an_element_that_may_stand_there() {
         // Given
-        let renderer = MathRenderer::new();
-        let (inline, block) = (MathDisplay::Inline, MathDisplay::Block);
+        let (latex, message) = ("a < \"b\"", "Unknown \"<\".");
 
         // When
-        let faulty = [
-            renderer.to_html(r"\bogus", inline),
-            renderer.to_html(r"\bogus", block),
-            renderer.to_html_within_text(r"\bogus", inline),
-            renderer.to_html_within_text(r"\bogus", block),
-        ];
+        let block = refused_latex(latex, MathDisplay::Block, message);
+        let inline = refused_latex(latex, MathDisplay::Inline, message);
 
         // Then
-        let elements = faulty.map(|shown| {
-            let html = shown.expect_err("an unknown command should fail").html;
-            html.split(' ').next().map(str::to_string)
-        });
-        let elements = elements.each_ref().map(Option::as_deref);
-        let span = Some("<span");
-        assert_eq!(elements, [span, Some("<p"), span, span]);
-        let large = renderer.to_html_within_text("x", block);
-        let large = large.expect("valid LaTeX should convert");
-        assert!(large.starts_with("<math display=\"block\">"), "{large}");
+        let shown = "class=\"math-error\" title=\"Unknown &quot;&lt;&quot;.\">\
+                     <code>a &lt; \"b\"</code>";
+        assert_eq!(block, format!("<p {shown}</p>"));
+        assert_eq!(inline, format!("<span {shown}</span>"));
+    }
+
+    #[test]
+    fn test_a_backslash_at_the_end_of_a_line_is_named_on_one_line() {
+        // Given
+        let renderer = MathRenderer::new();
+
+        // When
+        let message = renderer
+            .to_html("a \\\nb", MathDisplay::Block)
+            .expect_err("no command has a line break as its name");
+
+        // Then
+        assert_eq!(message, r#"Unknown command "\" at the end of a line."#);
+    }
+
+    #[test]
+    fn test_on_one_line_replaces_every_line_break() {
+        // Given
+        let message = "Unknown environment \"a\nb\".";
+
+        // When
+        let line = on_one_line(message);
+
+        // Then
+        assert_eq!(line, "Unknown environment \"a b\".");
     }
 
     #[test]
@@ -490,38 +546,26 @@ mod tests {
         let renderer = MathRenderer::new();
 
         // When
-        let failure = renderer
+        let message = renderer
             .to_html(r"\bogus{x}", MathDisplay::Block)
             .expect_err("an unknown command should fail");
 
         // Then
-        assert!(
-            failure.message.contains(r"Unknown command"),
-            "{}",
-            failure.message
-        );
+        assert!(message.contains("Unknown command"), "{message}");
     }
 
     #[test]
-    fn test_a_formula_that_nests_too_deeply_is_shown_as_it_is_written() {
+    fn test_a_formula_that_nests_too_deeply_is_refused() {
         // Given
         let renderer = MathRenderer::new();
-        let latex = "{".repeat(20_000) + "\"<";
+        let latex = "{".repeat(20_000);
 
         // When
-        let block = renderer.to_html(&latex, MathDisplay::Block);
-        let inline = renderer.to_html_within_text(&latex, MathDisplay::Block);
+        let message = renderer.to_html(&latex, MathDisplay::Block);
 
         // Then
-        let block = block.expect_err("it nests too deeply");
-        assert!(block.message.contains("32 levels"), "{}", block.message);
-        let title = format!("title=\"{}\"", block.message);
-        let start = format!("<p class=\"math-error\" {title}><code>{{{{");
-        assert!(block.html.starts_with(&start));
-        assert!(block.html.ends_with("{\"&lt;</code></p>"));
-        let inline = inline.expect_err("it nests too deeply").html;
-        assert!(inline.starts_with("<span class=\"math-error\""));
-        assert!(inline.ends_with("</code></span>"));
+        let message = message.expect_err("it nests too deeply");
+        assert!(message.contains("32 levels"), "{message}");
     }
 
     #[test]

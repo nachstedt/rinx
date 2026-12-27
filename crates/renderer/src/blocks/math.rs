@@ -17,7 +17,7 @@ use math_core::MathDisplay;
 use rinx_ast::{Directive, Named};
 
 use crate::RenderCtx;
-use crate::math::{MathError, assemble_latex};
+use crate::math::{MathError, assemble_latex, refused_latex};
 
 /// Renders the `<span class="eqno">` an equation's number lives in, with the
 /// permalink to `href` beside it.
@@ -105,10 +105,12 @@ pub(super) fn render_math(html: &mut String, directive: &Directive, ctx: &mut Re
     };
     match mathml {
         Ok(mathml) => html.push_str(&mathml),
-        Err(failure) => {
-            html.push_str(&failure.html);
+        Err(message) => {
+            // Not `latex`, which may have an environment the author did not write.
+            let written = parts.join("\n\n");
+            html.push_str(&refused_latex(&written, MathDisplay::Block, &message));
             ctx.math_errors.push(MathError {
-                message: failure.message,
+                message,
                 span: *span,
             });
         }
@@ -332,6 +334,23 @@ mod render_tests {
         // Then
         assert!(!output.html.contains("eqno"), "{}", output.html);
         assert!(output.html.contains("(1)"), "{}", output.html);
+    }
+
+    #[test]
+    fn test_a_faulty_equation_is_shown_without_the_alignment_added_to_it() {
+        // Given
+        let parts = [r"a \\ \nonesuch", "b"];
+
+        // When
+        let output = render_with(
+            &ProjectIndex::default(),
+            math_node(None, false, vec![], &parts),
+        );
+
+        // Then
+        let shown = "<code>a \\\\ \\nonesuch\n\nb</code>";
+        assert!(output.html.contains(shown), "{}", output.html);
+        assert_eq!(output.math_errors.len(), 1);
     }
 
     #[test]
