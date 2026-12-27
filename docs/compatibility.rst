@@ -276,6 +276,9 @@ Directives
          ``directive.duplicate-option`` and a flag written with a value as
          ``directive.flag-with-value``; both are read, where docutils
          discards the directive.
+       - A value an option does not take is reported and the option ignored;
+         of a list of classes, only the names nothing is left of are. docutils
+         discards the directive.
    * - :doc:`Table of contents <features/structure/toctree/index>`
        (``.. toctree::``)
      - 🔶

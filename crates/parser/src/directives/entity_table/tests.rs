@@ -360,6 +360,19 @@ fn test_the_shared_presentation_options_are_read() {
 }
 
 #[test]
+fn test_classes_are_taken_as_written_as_sphinx_needs_does() {
+    // Given
+    let rst = ".. entity-table::\n   :class: Foo_Bar, [1]; x Y_z\n";
+
+    // When
+    let (table, reported) = (parse_table(rst), codes(rst));
+
+    // Then
+    assert_eq!(table.classes, ["Foo_Bar", "[1]", "x", "Y_z"]);
+    assert!(reported.is_empty());
+}
+
+#[test]
 fn test_an_option_sphinx_needs_has_and_this_build_lacks_is_unsupported() {
     // Given
     let rst = ".. entity-table::\n   :show_filters:\n";

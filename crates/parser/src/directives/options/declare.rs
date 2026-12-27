@@ -97,19 +97,15 @@ macro_rules! directive_options {
         $crate::directives::options::OptionRead::Read(Self::$variant)
     };
     (@read $variant:ident [$ty:ty] [$($code:ident)?] $line:ident $directive:ident $diagnostics:ident $ctx:ident) => {
-        match <$ty as $crate::directives::option_value::OptionValueType>::read($line, $ctx) {
-            Ok(value) => $crate::directives::options::OptionRead::Read(Self::$variant(value)),
-            Err(problem) => {
-                $crate::directives::option_value::report_unread_value(
-                    $line,
-                    $directive,
-                    directive_options!(@code $($code)?),
-                    &problem,
-                    $diagnostics,
-                    $ctx,
-                );
-                $crate::directives::options::OptionRead::Refused
-            }
+        match $crate::directives::option_value::read_option_value::<$ty>(
+            $line,
+            $directive,
+            directive_options!(@code $($code)?),
+            $diagnostics,
+            $ctx,
+        ) {
+            Some(value) => $crate::directives::options::OptionRead::Read(Self::$variant(value)),
+            None => $crate::directives::options::OptionRead::Refused,
         }
     };
     (

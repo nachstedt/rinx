@@ -258,3 +258,50 @@ fn test_an_image_is_placed_at_its_tag() {
     let start = options.span.map(|span| span.start);
     assert_eq!(start, Some(Position { line: 3, column: 3 }));
 }
+
+#[test]
+fn test_classes_are_named_as_an_option_names_them() {
+    // Given — MyST-Parser hands them to the directives `admonition` and `image`
+    let page = "<div class=\"admonition Foo_Bar\">a</div>\n\n<img src=a.png class=\"Foo_Bar 12a\">\n\n\
+                b <img src=a.png class=Foo_Bar>\n";
+
+    // When
+    let nodes = extended(page);
+
+    // Then
+    let [
+        Node::Directive {
+            directive: Directive::Admonition { classes: boxed, .. },
+            ..
+        },
+        Node::Directive {
+            directive: Directive::Image(block),
+            ..
+        },
+        Node::Paragraph { content, .. },
+    ] = nodes.as_slice()
+    else {
+        panic!("three blocks: {nodes:?}");
+    };
+    let [_, InlineNode::InlineImage(inline)] = content.as_slice() else {
+        panic!("an image within text: {content:?}");
+    };
+    assert_eq!(*boxed, ["foo-bar"]);
+    assert_eq!(block.classes, ["foo-bar", "a"]);
+    assert_eq!(inline.classes, ["foo-bar"]);
+}
+
+#[test]
+fn test_a_class_that_no_name_is_left_of_is_reported() {
+    for (html, column) in [
+        ("<div class=\"admonition [1]\">a</div>\n", 6),
+        ("<img src=a.png class=\"[1]\">\n", 16),
+        ("a <img src=a.png class=\"[1]\">\n", 18),
+    ] {
+        // When
+        let reported = extended_reported(html);
+
+        // Then
+        assert_eq!(reported, [("attribute.invalid-value", 1, column)], "{html}");
+    }
+}

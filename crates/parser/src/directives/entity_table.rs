@@ -23,6 +23,7 @@ use rinx_filter::FieldName;
 use crate::context::ParseCtx;
 use crate::diagnostics::Diagnostics;
 
+use super::classes::split_needtable_classes;
 use super::filter_option::{
     FilterCodes, ShorthandFilterOption, read_filter_option, report_unknown_field,
 };
@@ -132,6 +133,9 @@ pub(super) fn parse_entity_table(
             // Only `table` reads, and it is what is drawn anyway.
             EntityTableOption::Style(StaticStyle) => {}
             EntityTableOption::Shorthand(option) => match option {},
+            EntityTableOption::Table(TableOption::Class) => {
+                common.classes = split_needtable_classes(&line.value);
+            }
             EntityTableOption::Table(option) => {
                 read_table_option(option, line, &mut common, directive, diagnostics, ctx);
             }

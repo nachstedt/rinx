@@ -1,6 +1,7 @@
 use rinx_ast::{Diagnostic, DiagnosticCode, Domain, ImageAlign};
 
 use super::*;
+use crate::directives::options::{DirectiveOptions, OptionRead};
 
 /// Distinct codes per failure, so each test can tell which one fired.
 const CODES: ChartCodes = ChartCodes {
@@ -44,22 +45,21 @@ fn test_a_figure_option_is_read_into_its_value() {
 }
 
 #[test]
-fn test_classes_are_split_on_whitespace() {
+fn test_classes_are_handed_over_as_read() {
     // Given
-    let line = option("class", "wide  framed");
+    let line = option("class", "Wide  framed");
 
     // When
-    let (read, _) =
-        run(|d, ctx| read_figure_option(&ChartFigureOption::Class, &line, OWNER, d, ctx));
+    let (read, _) = run(
+        |d, ctx| match ChartFigureOption::read(&line, "needbar", d, ctx) {
+            OptionRead::Read(option) => read_figure_option(&option, &line, OWNER, d, ctx),
+            _ => None,
+        },
+    );
 
     // Then
-    assert_eq!(
-        read,
-        Some(FigureOption::Classes(vec![
-            "wide".to_string(),
-            "framed".to_string()
-        ]))
-    );
+    let classes = ["wide", "framed"].map(str::to_string).to_vec();
+    assert_eq!(read, Some(FigureOption::Classes(classes)));
 }
 
 #[test]

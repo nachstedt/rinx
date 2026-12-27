@@ -419,7 +419,8 @@ diagnostic_codes! {
     /// build does not implement. The option is ignored.
     DirectiveUnsupportedOption => "directive.unsupported-option",
     /// An option value that is not one the option takes, on an option with no
-    /// code of its own for it. The option is ignored.
+    /// code of its own for it. The option is ignored. Of a list of classes, only
+    /// the names that no class can have, such as `123`, are left out.
     DirectiveInvalidOptionValue => "directive.invalid-option-value",
     /// An option written without the value it needs — a `:name:` with no
     /// label, a `:width:` with no length. The option is ignored.

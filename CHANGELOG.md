@@ -157,6 +157,15 @@ incompatible ways.
   typography too, dashes and ellipses included. The new `smartquotes = false`
   in a library's `rinx_parser.toml` turns all of it off, as in Sphinx; the
   language server and `rinx init` take it over from `conf.py`.
+- The classes in `:class:` and options like it are spelled as docutils and
+  sphinx-design spell them: in lower case, without accents, with one hyphen for each
+  run of characters other than letters and digits, and with no digit or hyphen in
+  front. `Foo_Bar` becomes `foo-bar`, `block--mod` becomes `block-mod`, `12a` becomes
+  `a` and `é` becomes `e`, the last now also in `.. role::`. The same goes for `<img>` and `<div class="admonition">` in Markdown,
+  while a class in braces stays as written. A stylesheet that names such a class as it
+  was written has to change. A name with nothing left, such as `123`, is left out and
+  reported. `.. needtable::` keeps its classes as written, as in sphinx-needs, and now
+  takes commas and semicolons between them.
 - MiniJinja 3.1 renders pages with `jinja = True` and the templates of pages,
   diagrams and entities. Its results are closer to Jinja2's: `2.5|round` is `2.0`
   (was `3.0`), `["b", "P"]|max` is `P` (was `b`), `"don't"|title` is `Don't` (was

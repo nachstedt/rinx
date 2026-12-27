@@ -12,7 +12,7 @@
 //! later phase has anything to learn about it.
 
 use crate::directives::invocation::{DirectiveInvocation, ParseState};
-use crate::directives::option_value::report_missing_value;
+use crate::directives::option_value::{Classes, report_missing_value};
 use crate::directives::spec::{Arguments, DirectiveSpec};
 use rinx_ast::{
     Diagnostic, DiagnosticCode, Node, ResolvedLanguage, ScriptPosition, Span,
@@ -82,7 +82,7 @@ directive_options! {
     /// role's `:language:`.
     enum RoleOption {
         /// `:class:`.
-        Class => (["class"], Classes, "The classes the role's text is drawn with; its name by default."),
+        Class(Classes) => (["class"], RoleInvalidClass, "The classes the role's text is drawn with; its name by default."),
         /// `:language:`.
         Language => (["language"], Text, "The language a role derived from `code` highlights."),
     }
@@ -222,7 +222,7 @@ fn read_custom_role(
                 language = read_language(line, diagnostics, ctx);
             }
             (RoleOption::Language, BaseRole::Script(_)) => misplaced.push(line),
-            (RoleOption::Class, _) => classes = Some(read_classes(line, diagnostics, ctx)),
+            (RoleOption::Class(written), _) => classes = Some(written.0),
         }
     }
     report_unknown_options(&misplaced, DIRECTIVE, diagnostics, ctx);
@@ -245,29 +245,6 @@ fn read_language(
         report_missing_value(line, DIRECTIVE, diagnostics, ctx);
         ResolvedLanguage::None
     })
-}
-
-/// Normalizes each name of a `:class:` value, reporting and dropping any that
-/// normalizes to nothing.
-fn read_classes(
-    line: &OptionLine,
-    diagnostics: &mut Diagnostics,
-    ctx: &ParseCtx<'_>,
-) -> Vec<String> {
-    line.value
-        .split_whitespace()
-        .filter_map(|written| {
-            let normalized = normalize_class_name(written);
-            if normalized.is_none() {
-                diagnostics.push(Diagnostic::at(
-                    DiagnosticCode::RoleInvalidClass,
-                    format!("{DIRECTIVE}: '{written}' cannot be made into a class name"),
-                    line.span(ctx),
-                ));
-            }
-            normalized
-        })
-        .collect()
 }
 
 #[cfg(test)]
@@ -625,18 +602,5 @@ mod tests {
         // Then — still defined
         assert_eq!(codes, vec![DiagnosticCode::DirectiveUnknownOption]);
         assert!(roles.lookup("py").is_some());
-    }
-
-    #[test]
-    fn test_read_classes_normalizes_each_name() {
-        // Given
-        let line = crate::directives::rst_block::option_line("class", "A_b  C");
-        let mut diagnostics = Diagnostics::default();
-
-        // When
-        let classes = read_classes(&line, &mut diagnostics, &ParseCtx::with_domain(Domain::Py));
-
-        // Then
-        assert_eq!(classes, vec!["a-b", "c"]);
     }
 }

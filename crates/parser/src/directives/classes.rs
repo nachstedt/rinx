@@ -1,39 +1,45 @@
-//! Reading a directive's class option: the whitespace-separated list of names
-//! every `:class:`-like option holds.
+//! Reading the names of a class option, which every `:class:`-like option
+//! holds, `.. role::` gives and an element of HTML in Markdown has.
 //!
-//! Shared rather than one copy per directive because four directives read the
-//! same list, and three of them once carried identical private copies.
+//! Classes that `MyST-Parser` takes from attributes in braces do not come here:
+//! it keeps those as written.
 
-/// Splits a class option's value into its names.
-///
-/// Takes the names as written. docutils' own `class_option` would normalize
-/// them as [`normalize_class_name`] does; the sphinx-design directives that
-/// use this have always passed them through, so that is left to them.
-pub(in crate::directives) fn split_classes(value: &str) -> Vec<String> {
-    value.split_whitespace().map(str::to_string).collect()
+use rinx_ast::section_slug;
+
+/// One class name as docutils' `make_id` spells it, so that `Foo_Bar` becomes
+/// `foo-bar`, or `None` when nothing is left, which docutils refuses.
+pub(in crate::directives) fn normalize_class_name(name: &str) -> Option<String> {
+    Some(section_slug(name)).filter(|normalized| !normalized.is_empty())
 }
 
-/// Normalizes one class name as docutils' `make_id` does: lowercased, every
-/// run of characters other than ASCII letters and digits turned into one
-/// hyphen, and leading digits and hyphens and trailing hyphens dropped — so
-/// `Foo_Bar` becomes `foo-bar`.
+/// The names in `value` as docutils' `class_option` spells them, and what is
+/// wrong with those that no class name can be made of, if there are any.
 ///
-/// Returns `None` when nothing is left, which docutils refuses as a class
-/// name. Unlike docutils, a non-ASCII letter is not first decomposed to its
-/// ASCII base (`é` to `e`); it separates, like any other punctuation.
-pub(in crate::directives) fn normalize_class_name(name: &str) -> Option<String> {
-    let mut normalized = String::with_capacity(name.len());
-    for character in name.chars() {
-        if character.is_ascii_alphanumeric() {
-            normalized.push(character.to_ascii_lowercase());
-        } else if !normalized.ends_with('-') {
-            normalized.push('-');
+/// docutils refuses the whole directive for one such name. Here only that name
+/// is lost.
+pub(crate) fn read_class_names(value: &str) -> (Vec<String>, Option<String>) {
+    let mut names = Vec::new();
+    let mut refused = Vec::new();
+    for written in value.split_whitespace() {
+        match normalize_class_name(written) {
+            Some(name) => names.push(name),
+            None => refused.push(format!("'{written}'")),
         }
     }
-    let normalized = normalized
-        .trim_start_matches(|character: char| character == '-' || character.is_ascii_digit())
-        .trim_end_matches('-');
-    (!normalized.is_empty()).then(|| normalized.to_string())
+    let problem = (!refused.is_empty())
+        .then(|| format!("no class name can be made of {}", refused.join(", ")));
+    (names, problem)
+}
+
+/// The names in the `:class:` of sphinx-needs' `needtable`, which keeps them as
+/// written and lets commas and semicolons stand between them
+/// (`get_option_list`).
+pub(in crate::directives) fn split_needtable_classes(value: &str) -> Vec<String> {
+    value
+        .split([',', ';'])
+        .flat_map(str::split_whitespace)
+        .map(str::to_string)
+        .collect()
 }
 
 #[cfg(test)]
@@ -41,45 +47,50 @@ mod tests {
     use super::*;
 
     #[test]
-    fn test_split_classes_splits_on_any_whitespace() {
-        // Given
-        let value = "  one\ttwo   three ";
+    fn test_normalize_class_name_is_docutils_make_id() {
+        for (written, expected) in [
+            ("Foo_Bar", Some("foo-bar")),
+            ("a..__b", Some("a-b")),
+            ("-12abc-", Some("abc")),
+            ("Café", Some("cafe")),
+            ("straße", Some("strasze")),
+            ("123", None),
+            ("--", None),
+            ("漢字", None),
+        ] {
+            // When
+            let normalized = normalize_class_name(written);
 
-        // When
-        let classes = split_classes(value);
+            // Then
+            assert_eq!(normalized.as_deref(), expected, "{written}");
+        }
+    }
+
+    #[test]
+    fn test_read_class_names_names_every_one_it_refuses() {
+        // Given / When
+        let (names, problem) = read_class_names(" A_b [1]\tC  12 ");
 
         // Then
-        assert_eq!(classes, vec!["one", "two", "three"]);
+        assert_eq!(names, ["a-b", "c"]);
+        assert_eq!(
+            problem.as_deref(),
+            Some("no class name can be made of '[1]', '12'")
+        );
     }
 
     #[test]
-    fn test_split_classes_keeps_names_as_written() {
+    fn test_read_class_names_of_nothing_has_no_problem() {
         // Given / When / Then
-        assert_eq!(split_classes("Foo_Bar"), vec!["Foo_Bar"]);
+        assert_eq!(read_class_names(" "), (Vec::new(), None));
     }
 
     #[test]
-    fn test_normalize_class_name_lowercases_and_hyphenates() {
-        // Given / When / Then — the case Sphinx was measured on
-        assert_eq!(normalize_class_name("Foo_Bar").as_deref(), Some("foo-bar"));
-    }
-
-    #[test]
-    fn test_normalize_class_name_collapses_runs_of_punctuation() {
+    fn test_split_needtable_classes_keeps_names_as_written() {
         // Given / When / Then
-        assert_eq!(normalize_class_name("a..__b").as_deref(), Some("a-b"));
-    }
-
-    #[test]
-    fn test_normalize_class_name_drops_leading_digits_and_trailing_hyphens() {
-        // Given / When / Then
-        assert_eq!(normalize_class_name("-12abc-").as_deref(), Some("abc"));
-    }
-
-    #[test]
-    fn test_normalize_class_name_refuses_a_name_with_nothing_left() {
-        // Given / When / Then
-        assert_eq!(normalize_class_name("123"), None);
-        assert_eq!(normalize_class_name("--"), None);
+        assert_eq!(
+            split_needtable_classes("Foo_Bar,[1]; x  Y"),
+            ["Foo_Bar", "[1]", "x", "Y"]
+        );
     }
 }

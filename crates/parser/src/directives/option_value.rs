@@ -25,7 +25,7 @@ use rinx_entity::{AttributeType, parse_attribute_value};
 use crate::context::ParseCtx;
 use crate::diagnostics::Diagnostics;
 
-use super::classes::split_classes;
+use super::classes::read_class_names;
 use super::options::{OptionLine, parse_percentage};
 use super::spec::OptionValue;
 
@@ -35,12 +35,35 @@ pub(in crate::directives) trait OptionValueType: Sized {
     const VALUE: OptionValue<'static>;
     /// The value written on `line`, or why it is none.
     fn read(line: &OptionLine, ctx: &ParseCtx<'_>) -> Result<Self, String>;
+    /// What still counts of a value that [`read`](Self::read) refuses: of most
+    /// types nothing.
+    fn readable_part(_line: &OptionLine) -> Option<Self> {
+        None
+    }
+}
+
+/// The value written on `line`. One that does not read is reported, under
+/// `code`, and only its readable part is left, if it has one.
+pub(in crate::directives) fn read_option_value<T: OptionValueType>(
+    line: &OptionLine,
+    directive: &str,
+    code: DiagnosticCode,
+    diagnostics: &mut Diagnostics,
+    ctx: &ParseCtx<'_>,
+) -> Option<T> {
+    T::read(line, ctx).map_or_else(
+        |problem| {
+            report_unread_value(line, directive, code, &problem, diagnostics, ctx);
+            T::readable_part(line)
+        },
+        Some,
+    )
 }
 
 /// Reports a value that failed to read, on its line: as a missing value when
 /// nothing was written — one mistake, one code, whichever option it is —
 /// and otherwise under `code`, saying `problem`.
-pub(in crate::directives) fn report_unread_value(
+fn report_unread_value(
     line: &OptionLine,
     directive: &str,
     code: DiagnosticCode,
@@ -228,7 +251,7 @@ impl OptionValueType for NonEmptyText {
     }
 }
 
-/// Space-separated class names.
+/// Space-separated class names, spelled as docutils spells them.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub(in crate::directives) struct Classes(pub(in crate::directives) Vec<String>);
 
@@ -236,7 +259,14 @@ impl OptionValueType for Classes {
     const VALUE: OptionValue<'static> = OptionValue::Classes;
 
     fn read(line: &OptionLine, _ctx: &ParseCtx<'_>) -> Result<Self, String> {
-        Ok(Self(split_classes(&line.value)))
+        match read_class_names(&line.value) {
+            (names, None) => Ok(Self(names)),
+            (_, Some(problem)) => Err(problem),
+        }
+    }
+
+    fn readable_part(line: &OptionLine) -> Option<Self> {
+        Some(Self(read_class_names(&line.value).0))
     }
 }
 
@@ -505,6 +535,40 @@ mod tests {
         assert_eq!(
             read::<Classes>("wide  framed"),
             Ok(Classes(vec!["wide".to_string(), "framed".to_string()]))
+        );
+    }
+
+    #[test]
+    fn test_classes_are_named_as_docutils_names_them() {
+        // Given / When / Then — what docutils' `class_option` returns
+        let expected = ["foo-bar", "a", "e", "ox"].map(str::to_string).to_vec();
+        assert_eq!(read::<Classes>("Foo_Bar 12a é øx"), Ok(Classes(expected)));
+        assert!(read::<Classes>("[1] ok").is_err());
+    }
+
+    #[test]
+    fn test_read_option_value_reports_and_keeps_the_readable_part() {
+        // Given
+        let code = DiagnosticCode::DirectiveInvalidOptionValue;
+        let ctx = ParseCtx::default();
+        let mut diagnostics = Diagnostics::default();
+        let classes = crate::directives::rst_block::option_line("class", "[1] ok");
+        let width = crate::directives::rst_block::option_line("width", "[1]");
+
+        // When
+        let part = read_option_value::<Classes>(&classes, "note", code, &mut diagnostics, &ctx);
+        let nothing = read_option_value::<usize>(&width, "note", code, &mut diagnostics, &ctx);
+
+        // Then
+        assert_eq!(part, Some(Classes(vec!["ok".to_string()])));
+        assert_eq!(nothing, None);
+        let messages: Vec<_> = diagnostics.iter().map(|it| it.message.as_str()).collect();
+        assert_eq!(
+            messages,
+            [
+                "note: :class: no class name can be made of '[1]'",
+                "note: :width: value '[1]' is not a nonnegative integer"
+            ]
         );
     }
 
