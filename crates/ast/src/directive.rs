@@ -508,6 +508,19 @@ impl Directive {
             _ => None,
         }
     }
+
+    /// Whether this is an equation that has a number although no `:eq:`
+    /// reference can name it.
+    #[must_use]
+    pub fn is_numbered_without_label(&self) -> bool {
+        matches!(
+            self,
+            Self::Math {
+                is_numbered: true,
+                ..
+            }
+        ) && self.equation_label().is_none()
+    }
 }
 
 #[cfg(test)]
@@ -516,6 +529,31 @@ mod tests {
     use crate::glossary_entry::GlossaryTerm;
     use crate::inline_node::InlineNode;
     use crate::non_empty_vector::NonEmptyVector;
+
+    #[test]
+    fn test_is_numbered_without_label_needs_a_number_and_no_label() {
+        let named = || Some(TargetName::new("a").into());
+        for (label, name, is_numbered, expected) in [
+            (None, None, true, true),
+            (None, None, false, false),
+            (named(), None, true, false),
+            (None, named(), true, false),
+        ] {
+            // Given
+            let directive = Directive::Math {
+                parts: vec!["x".to_string()],
+                label,
+                name,
+                nowrap: false,
+                is_numbered,
+                classes: Vec::new(),
+                span: None,
+            };
+
+            // When / Then
+            assert_eq!(directive.is_numbered_without_label(), expected);
+        }
+    }
 
     #[test]
     fn test_equation_label_is_the_label_or_else_the_name() {

@@ -1395,6 +1395,7 @@ mod tests {
             ),
             scope: rinx_scope::Scope::default(),
             captions_before: 0,
+            unlabelled_equations: Vec::new(),
         });
 
         // When — serialize and deserialize
@@ -1589,6 +1590,7 @@ mod tests {
             ),
             scope: rinx_scope::Scope::default(),
             captions_before: 0,
+            unlabelled_equations: Vec::new(),
         });
         let mut fresh = ProjectIndex::default();
         fresh.entity_updates.push(crate::EntityUpdateRecord {
@@ -1603,6 +1605,7 @@ mod tests {
             ),
             scope: rinx_scope::Scope::default(),
             captions_before: 0,
+            unlabelled_equations: Vec::new(),
         });
 
         // When

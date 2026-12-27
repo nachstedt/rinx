@@ -33,6 +33,8 @@ mod test_support;
 
 use std::collections::{BTreeMap, BTreeSet};
 
+use serde::{Deserialize, Serialize};
+
 use crate::anchor_naming::entity_anchor;
 use crate::chained_targets::ChainedTargets;
 use crate::directive::Directive;
@@ -65,7 +67,7 @@ pub struct DocumentAnchors {
     /// The id of every glossary term.
     terms: BTreeMap<TermName, String>,
     /// Every labelled equation.
-    equations: BTreeMap<TargetName, NumberedEquation>,
+    equations: BTreeMap<TargetName, LabelledEquation>,
     /// Every equation with a number and no label, keyed by the address of its
     /// directive.
     unlabelled_equations: BTreeMap<usize, NumberedEquation>,
@@ -79,7 +81,7 @@ pub struct DocumentAnchors {
 }
 
 /// An equation with a number.
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct NumberedEquation {
     /// Counted from 1 in each document, over all that have one — Sphinx's
     /// behaviour with `math_number_all` and `math_numfig` both off, which are
@@ -87,6 +89,13 @@ pub struct NumberedEquation {
     pub number: usize,
     /// The id it carries.
     pub id: String,
+}
+
+/// An equation with a number and a label.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct LabelledEquation {
+    /// Its number and id.
+    pub numbered: NumberedEquation,
     /// Whether its label is its `:name:` too, a target of `:ref:`: for want of a
     /// `:label:`, or because both are written alike.
     pub is_labelled_by_name: bool,
@@ -190,12 +199,12 @@ impl DocumentAnchors {
     /// An unlabelled equation does not count, so that `(1)` and `(2)` stay
     /// adjacent to the reader, unless it has a number all the same.
     #[must_use]
-    pub fn equation(&self, label: &TargetName) -> Option<&NumberedEquation> {
+    pub fn equation(&self, label: &TargetName) -> Option<&LabelledEquation> {
         self.equations.get(label)
     }
 
     /// Every equation with a label and a number.
-    pub fn equations(&self) -> impl Iterator<Item = (&TargetName, &NumberedEquation)> {
+    pub fn equations(&self) -> impl Iterator<Item = (&TargetName, &LabelledEquation)> {
         self.equations.iter()
     }
 
@@ -205,6 +214,18 @@ impl DocumentAnchors {
     pub fn unlabelled_equation(&self, directive: &Directive) -> Option<&NumberedEquation> {
         self.unlabelled_equations
             .get(&address::<Directive>(directive))
+    }
+
+    /// The number and id of every equation in `nodes`, a part of the document
+    /// and no copy, that has these without a label: one for each of
+    /// [`equations_numbered_without_label`], in its order.
+    #[must_use]
+    pub fn unlabelled_equations_in(&self, nodes: &[Node]) -> Vec<NumberedEquation> {
+        equations_numbered_without_label(nodes)
+            .into_iter()
+            .filter_map(|directive| self.unlabelled_equation(directive))
+            .cloned()
+            .collect()
     }
 
     /// Whether the label `name` needs an anchor of its own: not when the
@@ -247,27 +268,26 @@ impl DocumentAnchors {
                         }
                     }
                 }
-                Directive::Math {
-                    name, is_numbered, ..
-                } => {
+                Directive::Math { .. } if directive.is_numbered_without_label() => {
+                    let equation = NumberedEquation {
+                        number: numbers.next().unwrap_or_default(),
+                        id: allocator.allocate_equation(""),
+                    };
+                    unlabelled_equations.insert(address::<Directive>(directive), equation);
+                }
+                Directive::Math { name, .. } => {
                     let Some(written) = directive.equation_label() else {
-                        if *is_numbered {
-                            let equation = NumberedEquation {
-                                number: numbers.next().unwrap_or_default(),
-                                id: allocator.allocate_equation(""),
-                                is_labelled_by_name: false,
-                            };
-                            unlabelled_equations.insert(address::<Directive>(directive), equation);
-                        }
                         return;
                     };
                     let written = written.value();
                     let number = numbers.next().unwrap_or_default();
                     equations
                         .entry(written.clone())
-                        .or_insert_with(|| NumberedEquation {
-                            number,
-                            id: allocator.allocate_equation(written.as_str()),
+                        .or_insert_with(|| LabelledEquation {
+                            numbered: NumberedEquation {
+                                number,
+                                id: allocator.allocate_equation(written.as_str()),
+                            },
                             is_labelled_by_name: name
                                 .as_ref()
                                 .is_some_and(|it| it.value() == written),
@@ -384,6 +404,21 @@ impl DocumentAnchors {
         }
         named
     }
+}
+
+/// Every equation in `nodes` that has a number without a label, in document
+/// order.
+#[must_use]
+pub fn equations_numbered_without_label(nodes: &[Node]) -> Vec<&Directive> {
+    let mut equations = Vec::new();
+    walk_nodes(nodes, &mut |node| {
+        if let Node::Directive { directive, .. } = node
+            && directive.is_numbered_without_label()
+        {
+            equations.push(directive);
+        }
+    });
+    equations
 }
 
 /// The key that a part of the document without a name is looked up by.

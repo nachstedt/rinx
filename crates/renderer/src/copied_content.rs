@@ -9,10 +9,11 @@
 //! mended — on the page of its document, even when the site hides it there
 //! ([`report_unshown`]).
 
+use std::collections::HashMap;
 use std::rc::Rc;
 use std::sync::LazyLock;
 
-use rinx_ast::Node;
+use rinx_ast::{Directive, Node, NumberedEquation, equations_numbered_without_label};
 use rinx_index::{DocumentHyperlinkTargets, EntityUpdateRecord};
 use rinx_scope::DocumentScopes;
 
@@ -36,16 +37,20 @@ pub(crate) struct CopiedContent<'a> {
     /// The positions in `ProjectIndex::entity_updates` of the updates whose
     /// justification is being shown, outermost first.
     updates: Vec<usize>,
+    /// The equations of the content that have a number without a label, keyed
+    /// by the address of the copied directive.
+    unlabelled_equations: HashMap<*const Directive, &'a NumberedEquation>,
 }
 
 impl<'a> CopiedContent<'a> {
     /// Some content of another document, on the page of `page_source`.
     #[cfg(test)]
-    pub(crate) const fn on_page_of(page_source: &'a str) -> Self {
+    pub(crate) fn on_page_of(page_source: &'a str) -> Self {
         Self {
             page_source,
             withholds_ids: true,
             updates: Vec::new(),
+            unlabelled_equations: HashMap::new(),
         }
     }
 
@@ -58,6 +63,28 @@ impl<'a> CopiedContent<'a> {
     pub(crate) fn withholds_ids(&self) -> bool {
         self.withholds_ids
     }
+
+    /// The number and id that the original of `directive`, an equation of the
+    /// content, has without a label.
+    pub(crate) fn unlabelled_equation(
+        &self,
+        directive: &Directive,
+    ) -> Option<&'a NumberedEquation> {
+        self.unlabelled_equations
+            .get(&std::ptr::from_ref(directive))
+            .copied()
+    }
+}
+
+/// What [`CopiedContent::unlabelled_equations`] holds for the body of `record`.
+fn unlabelled_equations(
+    record: &EntityUpdateRecord,
+) -> HashMap<*const Directive, &NumberedEquation> {
+    equations_numbered_without_label(&record.update.body)
+        .into_iter()
+        .map(std::ptr::from_ref)
+        .zip(&record.unlabelled_equations)
+        .collect()
 }
 
 /// Reports what is wrong with `nodes`, content of the page the site hides,
@@ -74,6 +101,8 @@ pub(crate) fn report_unshown(nodes: &[Node], ctx: &mut RenderCtx<'_>) {
         updates: outer
             .as_ref()
             .map_or_else(Vec::new, |copied| copied.updates.clone()),
+        // No number is seen.
+        unlabelled_equations: HashMap::new(),
     });
     let page_ids = std::mem::take(ctx.id_allocator);
     let page_diagrams = ctx.diagram_sources.len();
@@ -133,6 +162,7 @@ pub(crate) fn render_justification(update_index: usize, ctx: &mut RenderCtx<'_>)
             || record.doc_path != page_source
             || outer.as_ref().is_some_and(CopiedContent::withholds_ids),
         updates,
+        unlabelled_equations: unlabelled_equations(record),
     };
 
     let reported = Reported::so_far(ctx);
@@ -214,7 +244,7 @@ reported!(
 #[cfg(test)]
 mod tests {
     use rinx_ast::{
-        AdvisoryTitle, Directive, EntityUpdate, EntityUpdateSource, HyperlinkTarget, InlineNode,
+        AdvisoryTitle, EntityUpdate, EntityUpdateSource, HyperlinkTarget, InlineNode,
         InventorySelector, LinkDestination, ResolvedLanguage, TargetName, UpdateTarget,
     };
     use rinx_index::ProjectIndex;
@@ -241,6 +271,7 @@ mod tests {
             update,
             scope: rinx_scope::Scope::default(),
             captions_before: 0,
+            unlabelled_equations: Vec::new(),
         });
         index
     }
@@ -385,6 +416,49 @@ mod tests {
     }
 
     #[test]
+    fn test_a_copy_finds_the_number_of_its_equations_without_a_label() {
+        // Given
+        let equation = |is_numbered| {
+            Node::directive(Directive::Math {
+                parts: vec!["a".to_string()],
+                label: None,
+                name: None,
+                nowrap: true,
+                is_numbered,
+                classes: Vec::new(),
+                span: None,
+            })
+        };
+        let body = vec![equation(false), equation(true)];
+        let mut index = index_with("specs/updates.md", body);
+        let record = &mut index.entity_updates[0];
+        record.unlabelled_equations = vec![NumberedEquation {
+            number: 3,
+            id: "equation-1".to_string(),
+        }];
+        let record = &index.entity_updates[0];
+        let copied = CopiedContent {
+            unlabelled_equations: unlabelled_equations(record),
+            ..CopiedContent::on_page_of("reqs.rst")
+        };
+
+        // When
+        let numbers: Vec<_> = record
+            .update
+            .body
+            .iter()
+            .map(|node| match node {
+                Node::Directive { directive, .. } => copied.unlabelled_equation(directive),
+                _ => None,
+            })
+            .map(|equation| equation.map(|it| it.number))
+            .collect();
+
+        // Then
+        assert_eq!(numbers, [None, Some(3)]);
+    }
+
+    #[test]
     fn test_report_unshown_reports_an_error_at_its_place() {
         // Given
         let index = ProjectIndex::default();
@@ -481,6 +555,7 @@ mod tests {
                 page_source: "reqs.rst",
                 withholds_ids: true,
                 updates: vec![0],
+                unlabelled_equations: HashMap::new(),
             });
 
             // When
@@ -513,6 +588,7 @@ mod tests {
                 page_source: "reqs.rst",
                 withholds_ids: true,
                 updates: vec![0],
+                unlabelled_equations: HashMap::new(),
             });
             ctx.original_doc_path = "specs/updates.rst";
 

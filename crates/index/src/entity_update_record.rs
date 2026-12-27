@@ -25,10 +25,16 @@ pub struct EntityUpdateRecord {
     /// [`crate::ProjectIndex::element_numbers`].
     #[serde(default, skip_serializing_if = "is_default")]
     pub captions_before: usize,
+    /// The number and id of each equation in the body that has these without a
+    /// label, in the order of [`rinx_ast::equations_numbered_without_label`].
+    /// Those with one are in [`crate::ProjectIndex::equations`].
+    #[serde(default, skip_serializing_if = "is_default")]
+    pub unlabelled_equations: Vec<rinx_ast::NumberedEquation>,
 }
 
 /// Whether `value` is what most updates have, which is left out of the index:
-/// the scope every document starts in, or no caption before the body.
+/// the scope every document starts in, no caption before the body, or no such
+/// equation in it.
 fn is_default<T: Default + PartialEq>(value: &T) -> bool {
     *value == T::default()
 }
@@ -50,6 +56,7 @@ mod tests {
             ),
             scope: Scope::default(),
             captions_before: 0,
+            unlabelled_equations: Vec::new(),
         }
     }
 

@@ -122,7 +122,11 @@ pub(crate) fn analyze_with_definitions<'m>(
     for (label, equation) in anchors.equations() {
         let location = EquationLocation {
             is_labelled_by_name: equation.is_labelled_by_name,
-            ..EquationLocation::new(doc.path.clone(), equation.number, &equation.id)
+            ..EquationLocation::new(
+                doc.path.clone(),
+                equation.numbered.number,
+                &equation.numbered.id,
+            )
         };
         index.equations.insert(label.clone(), location);
     }

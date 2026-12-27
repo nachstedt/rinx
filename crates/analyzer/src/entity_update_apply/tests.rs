@@ -105,6 +105,7 @@ fn update_record(
         update,
         scope: rinx_scope::Scope::default(),
         captions_before: 0,
+        unlabelled_equations: Vec::new(),
     }
 }
 
