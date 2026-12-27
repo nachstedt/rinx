@@ -173,12 +173,13 @@ fn group_by_heading(groups: &BTreeMap<String, PrimaryGroup>) -> Vec<Section<'_>>
     sections
 }
 
-/// Converts a `doc_path` + `anchor` into the href genindex.html — at
-/// the site root — uses to link there. No relative-path computation is
-/// needed beyond the extension swap, since genindex.html always lives at the
-/// site root, so every document's path relative to the root *is* its href.
+/// The href by which genindex.html links the `anchor` on the page of
+/// `doc_path`.
 fn location_href(doc_path: &str, anchor: &str) -> String {
-    format!("{}#{anchor}", rinx_index::page_path(doc_path))
+    format!(
+        "{}#{anchor}",
+        rinx_index::relative_doc_href(doc_path, "genindex.html")
+    )
 }
 
 /// Renders one comma-separated run of location links. Link text is the

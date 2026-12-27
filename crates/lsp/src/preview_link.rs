@@ -7,11 +7,12 @@
 //! as written back with a `rinx/previewLink` request, and the server reads it
 //! as the inverse of the two functions that wrote it:
 //! `rinx_index::relative_doc_href` for a document, and the renderer's
-//! `relative_asset_href` for a `:download:` file. Neither encodes a path, so
-//! neither is decoded here. A page the build writes on its own (`genindex`,
+//! `relative_asset_href` for a `:download:` file. Both percent-encode the
+//! path, so it is decoded here. A page the build writes on its own (`genindex`,
 //! the domain indices) has no source, and is followed nowhere.
 
 use lsp_types::{TextDocumentIdentifier, Uri};
+use percent_encoding::percent_decode_str;
 use rinx_ast::SourceFormat;
 use serde::{Deserialize, Serialize};
 
@@ -67,6 +68,7 @@ pub enum PageHref {
 /// Where `href`, written on the page of the document `doc_path`, leads in
 /// the site, or `None` for a link with a scheme, one climbing above the
 /// site's root, or one to a file that is neither a page nor a download.
+/// What is encoded in its path is decoded, not in the fragment.
 #[must_use]
 pub fn resolve_page_href(doc_path: &str, href: &str) -> Option<PageHref> {
     if has_scheme(href) {
@@ -83,7 +85,8 @@ pub fn resolve_page_href(doc_path: &str, href: &str) -> Option<PageHref> {
     if address.is_empty() {
         return Some(PageHref::SamePage { fragment });
     }
-    let path = join_normalized(doc_path, address)?;
+    let address = percent_decode_str(address).decode_utf8().ok()?;
+    let path = join_normalized(doc_path, &address)?;
     if let Some(source_relative) = path.strip_prefix("_downloads/") {
         return Some(PageHref::Download {
             source_relative: source_relative.to_string(),
@@ -202,6 +205,26 @@ mod tests {
 
         // Then
         assert_eq!(resolved, Some(document("library/os", Some("os.getcwd"))));
+    }
+
+    #[test]
+    fn test_resolve_page_href_decodes_what_the_renderer_encodes() {
+        // Given
+        let docname = "a#b 50% c?/m:ü";
+        let href = rinx_index::relative_doc_href(&format!("{docname}.rst"), "index.rst");
+
+        // When
+        let page = resolve_page_href("index.rst", &format!("{href}#top"));
+        let same = resolve_page_href(&format!("{docname}.rst"), "m%3A%C3%BC.html");
+        let download = resolve_page_href("index.rst", "_downloads/d%231%20%2541.txt");
+        let unreadable = resolve_page_href("index.rst", "%FF.html");
+
+        // Then
+        assert_eq!(page, Some(document(docname, Some("top"))));
+        assert_eq!(same, Some(same_page(None)));
+        let source_relative = "d#1 %41.txt".to_string();
+        assert_eq!(download, Some(PageHref::Download { source_relative }));
+        assert_eq!(unreadable, None);
     }
 
     #[test]

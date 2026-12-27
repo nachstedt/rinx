@@ -13,10 +13,24 @@
 //! a reader somewhere else. Both callers already depend on this crate, and
 //! [`ProjectIndex`](crate::ProjectIndex) is what either one resolves against.
 
+use std::path::{MAIN_SEPARATOR_STR, Path};
+
+use percent_encoding::{AsciiSet, NON_ALPHANUMERIC, utf8_percent_encode};
 use rinx_ast::SourceFormat;
 
+/// What a path has encoded in a URL: all but `/` and the characters that never
+/// have a meaning there. Sphinx encodes the same ones (Python's `quote`), so
+/// both write one address for one page.
+const ENCODED_IN_PATH: &AsciiSet = &NON_ALPHANUMERIC
+    .remove(b'/')
+    .remove(b'-')
+    .remove(b'.')
+    .remove(b'_')
+    .remove(b'~');
+
 /// The page the document at `doc_path` is written to, from the site's root:
-/// `guide/math.html` for `guide/math.rst`, and for `guide/math.md`.
+/// `guide/math.html` for `guide/math.rst`, and for `guide/math.md`. It is the
+/// path of a file, not an address: [`relative_href`] makes one of it.
 #[must_use]
 pub fn page_path(doc_path: &str) -> String {
     format!("{}.html", SourceFormat::docname(doc_path))
@@ -29,23 +43,39 @@ pub fn page_path(doc_path: &str) -> String {
 /// `.html` happens here, because the caller is always linking to a rendered
 /// page rather than to the source.
 ///
-/// Falls back to the target's own path when no relative route exists, which
-/// keeps the link pointing somewhere plausible rather than dropping it.
+/// It is percent-encoded, as [`relative_href`] says.
 #[must_use]
 pub fn relative_doc_href(target_doc: &str, doc_path: &str) -> String {
-    let current_dir = std::path::Path::new(doc_path)
-        .parent()
-        .unwrap_or_else(|| std::path::Path::new(""));
-    let target_html_path = std::path::PathBuf::from(page_path(target_doc));
-    let relative_path =
-        pathdiff::diff_paths(&target_html_path, current_dir).unwrap_or(target_html_path);
-    relative_path.display().to_string()
+    relative_href(Path::new(&page_path(target_doc)), doc_path)
+}
+
+/// The href by which the page of `doc_path` links the site's file at
+/// `site_path`, a path from the site's root.
+///
+/// The one place where a path of the site becomes a URL, so the result is
+/// percent-encoded and nothing after it may encode it again. Both arguments are
+/// paths as the file system has them.
+///
+/// Falls back to the path from the root when no relative route exists, which
+/// keeps the link pointing somewhere plausible rather than dropping it.
+#[must_use]
+pub fn relative_href(site_path: &Path, doc_path: &str) -> String {
+    let current_dir = Path::new(doc_path).parent().unwrap_or(Path::new(""));
+    let route = pathdiff::diff_paths(site_path, current_dir);
+    encoded_path(route.as_deref().unwrap_or(site_path))
+}
+
+/// `path` as a URL has it: percent-encoded, with `/` between its components on
+/// every platform.
+fn encoded_path(path: &Path) -> String {
+    let path = path.to_string_lossy().replace(MAIN_SEPARATOR_STR, "/");
+    utf8_percent_encode(&path, ENCODED_IN_PATH).to_string()
 }
 
 /// `uri`, as written in the document `written_in`, for content of it shown on
 /// the page of `doc_path`: a relative one is led back to where it was
 /// written, a `#fragment` to the page it is written on, and one that is not
-/// relative stays as it is.
+/// relative stays as it is. Only the way back is encoded, `uri` being a URL.
 #[must_use]
 pub fn relocated_uri(uri: &str, written_in: &str, doc_path: &str) -> String {
     if uri.starts_with('#') {
@@ -56,13 +86,13 @@ pub fn relocated_uri(uri: &str, written_in: &str, doc_path: &str) -> String {
         return uri.to_string();
     }
     let directory = |path: &str| {
-        std::path::Path::new(path)
+        Path::new(path)
             .parent()
-            .map(std::path::Path::to_path_buf)
+            .map(Path::to_path_buf)
             .unwrap_or_default()
     };
     match pathdiff::diff_paths(directory(written_in), directory(doc_path)) {
-        Some(route) if !route.as_os_str().is_empty() => format!("{}/{uri}", route.display()),
+        Some(route) if !route.as_os_str().is_empty() => format!("{}/{uri}", encoded_path(&route)),
         _ => uri.to_string(),
     }
 }
@@ -95,6 +125,8 @@ mod tests {
                 "https://e.org/x",
             ),
             ("mailto:a@b.c", "specs/a.rst", "reqs.rst", "mailto:a@b.c"),
+            ("#a b", "x y/a#.rst", "r.rst", "x%20y/a%23.html#a b"),
+            ("b%20c.html", "x y/a.rst", "r.rst", "x%20y/b%20c.html"),
         ] {
             // Given / When
             let relocated = relocated_uri(uri, written_in, doc_path);
@@ -142,5 +174,42 @@ mod tests {
 
         // Then
         assert_eq!(href, "team_a/index.html");
+    }
+
+    #[test]
+    fn test_relative_doc_href_encodes_as_sphinx_does() {
+        // Given what Sphinx 9.0.4 links these pages by
+        for (target, expected) in [
+            ("a#b 50% c?.rst", "a%23b%2050%25%20c%3F.html"),
+            (
+                "x/+&=,;:@!$~(ü)'.md",
+                "x/%2B%26%3D%2C%3B%3A%40%21%24~%28%C3%BC%29%27.html",
+            ),
+            ("a%20b.rst", "a%2520b.html"),
+            ("3.12-a_b~c.rst", "3.12-a_b~c.html"),
+        ] {
+            // When
+            let href = relative_doc_href(target, "index.rst");
+
+            // Then
+            assert_eq!(href, expected);
+        }
+    }
+
+    #[test]
+    fn test_relative_href_encodes_the_folders_it_leads_through() {
+        // Given / When
+        let within = relative_href(Path::new("a b/c.txt"), "a b/index.rst");
+        let across = relative_href(Path::new("a b/c.txt"), "d#/index.rst");
+
+        // Then
+        assert_eq!(within, "c.txt");
+        assert_eq!(across, "../a%20b/c.txt");
+    }
+
+    #[test]
+    fn test_encoded_path_keeps_the_slashes() {
+        // When / Then
+        assert_eq!(encoded_path(Path::new("../a b/c")), "../a%20b/c");
     }
 }

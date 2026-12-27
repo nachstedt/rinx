@@ -14,6 +14,7 @@ mod domain_directives;
 mod domain_scoping;
 mod download_role;
 mod duplicate_definitions;
+mod encoded_links;
 mod entity_import;
 mod entity_update;
 mod entity_update_justification;

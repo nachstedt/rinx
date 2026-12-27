@@ -350,7 +350,7 @@ mod tests {
         assert_eq!(
             found,
             "<a class=\"reference download internal\" download=\"\" \
-             href=\"../_downloads/x y.txt\">\
+             href=\"../_downloads/x%20y.txt\">\
              <code class=\"xref download docutils literal notranslate\">\
              <span class=\"pre\">../x</span> <span class=\"pre\">y.txt</span></code></a>"
         );

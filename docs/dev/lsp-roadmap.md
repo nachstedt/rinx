@@ -833,7 +833,7 @@ leads to, and the preview follows.
 The server reads an `href` as the inverse of what wrote it:
 `rinx_index::relative_doc_href` for a page, and the renderer's
 `relative_asset_href` for a `:download:` file, which the editor then opens.
-Neither encodes a path, so `rinx_lsp`'s `preview_link.rs` decodes none. A
+Both percent-encode the path, so `rinx_lsp`'s `preview_link.rs` decodes it. A
 page leads to its document's file, `.txt` suffix and all, only when the
 project's fold holds the document, which is what leaves `genindex` and the
 domain indices unfollowed. A document in no project leads only to itself.

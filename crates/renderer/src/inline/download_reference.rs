@@ -202,13 +202,13 @@ mod tests {
     }
 
     #[test]
-    fn test_escapes_the_text_and_the_href() {
+    fn test_escapes_the_text_and_encodes_the_href() {
         // Given / When
         let html = render(Some("<a&b>"), "x\"y.txt", true, "index.rst");
 
         // Then
         assert!(html.contains("&lt;a&amp;b&gt;"), "{html}");
-        assert!(html.contains("href=\"_downloads/x&quot;y.txt\""), "{html}");
+        assert!(html.contains("href=\"_downloads/x%22y.txt\""), "{html}");
     }
 
     #[test]

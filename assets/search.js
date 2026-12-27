@@ -273,11 +273,13 @@
   }
 
   // Whether two addresses are of one page, which a server may also deliver
-  // without the `index.html` or the `.html`.
+  // without the `index.html` or the `.html`, and whose name may be written with
+  // more or fewer characters encoded.
   function isSamePage(href, otherHref) {
     const [page, otherPage] = [href, otherHref].map((address) => {
       const url = new URL(address);
-      return url.origin + url.pathname.replace(/\/index\.html$/, "/").replace(/\.html$/, "");
+      const path = decoded(url.pathname);
+      return url.origin + path.replace(/\/index\.html$/, "/").replace(/\.html$/, "");
     });
     return page === otherPage;
   }

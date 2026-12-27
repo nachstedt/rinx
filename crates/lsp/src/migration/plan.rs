@@ -12,7 +12,7 @@ use std::fs;
 use std::path::{Path, PathBuf};
 
 use rinx_ast::{Domain, SourceFormat};
-use rinx_index::{SEARCH_PAGE, relative_doc_href};
+use rinx_index::{SEARCH_PAGE, page_path};
 use rinx_parser::ParserConfig;
 use rinx_pyconf::{ModuleReading, read_module};
 use toml::{Table, Value};
@@ -151,7 +151,7 @@ fn document_on_the_search_page<'a>(
     documents
         .iter()
         .filter(|_| package.is_empty())
-        .find(|document| relative_doc_href(document, "") == SEARCH_PAGE.path)
+        .find(|document| page_path(document) == SEARCH_PAGE.path)
         .map(String::as_str)
 }
 
