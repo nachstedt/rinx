@@ -36,6 +36,13 @@ rinx_template = { path = "crates/template", version = "0.2.1" }
 rinx_toctree = { path = "crates/toctree", version = "0.2.1" }
 rinx_uml = { path = "crates/uml", version = "0.2.1" }
 
+# `math-core` asserts that no operator is both kept from stretching and free to,
+# and breaks that itself for `\mathrel\Big|`, which would end a debug build of
+# rinx. `crates/renderer/src/math/stretch.rs` corrects what it writes instead.
+# MODULE.bazel says the same for Bazel.
+[profile.dev.package.math-core-renderer-internal]
+debug-assertions = false
+
 [workspace.lints.clippy]
 pedantic = "warn"
 

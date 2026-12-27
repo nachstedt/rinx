@@ -14,6 +14,7 @@
 mod macros;
 mod meaning;
 mod nesting;
+mod stretch;
 mod tokens;
 
 use std::cell::OnceCell;
@@ -138,7 +139,7 @@ fn convert(
         });
     }
     match converter.convert_with_local_state(latex, display) {
-        Ok(result) => Ok(result.mathml),
+        Ok(result) => Ok(stretch::stretch_sized_operators(&result.mathml)),
         Err(error) => Err(MathFailure {
             html: error.to_html(latex, place, Some("math-error")),
             message: error.error_message(),
@@ -371,6 +372,55 @@ mod tests {
                 assert_eq!(texts.collect::<String>(), letters, "{html}");
             }
         }
+    }
+
+    #[test]
+    fn test_a_delimiter_of_a_given_size_may_be_given_a_class() {
+        // Given
+        let renderer = MathRenderer::new();
+        let sized = [
+            r"\Big|",
+            r"\bigl/",
+            r"\biggr\|",
+            r"\Bigm\backslash",
+            r"\Big(",
+        ];
+
+        for class in ["rel", "bin", "op", "open", "close", "ord", "punct", "inner"] {
+            for delimiter in sized {
+                // When
+                let direct = format!(r"a \math{class}{delimiter} b");
+                let by_macro = format!(r"\newcommand{{\x}}{{\math{class}}} a \x{delimiter} b");
+                let in_braces = format!(r"a \math{class}{{{delimiter}}} b");
+                let html = [direct, by_macro, in_braces].map(|latex| {
+                    let html = renderer.to_html(&latex, MathDisplay::Inline);
+                    html.expect("it is valid LaTeX")
+                });
+
+                // Then it has its size and may grow to it. In braces,
+                // `math-core` loses the size.
+                for html in &html[..2] {
+                    assert!(html.contains(" minsize="), "{html}");
+                    assert!(!html.contains("stretchy=\"false\""), "{html}");
+                }
+                assert!(html[2].matches("stretchy=").count() <= 1, "{}", html[2]);
+            }
+        }
+    }
+
+    #[test]
+    fn test_a_middle_delimiter_with_a_class_may_stretch() {
+        // Given
+        let renderer = MathRenderer::new();
+        let latex = r"\left(a \mathrel\middle| b\right)";
+
+        // When
+        let html = renderer.to_html(latex, MathDisplay::Inline);
+
+        // Then
+        let html = html.expect("it is valid LaTeX");
+        assert_eq!(html.matches("stretchy=").count(), 1, "{html}");
+        assert!(html.contains("<mo stretchy=\"true\""), "{html}");
     }
 
     #[test]
