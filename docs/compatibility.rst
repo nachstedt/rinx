@@ -42,6 +42,10 @@ Heading adornments
    * - :doc:`Headings <features/text/headings>`, with a line above **and** below
      - ✅ ℹ️
      - - A title whose lines differ is reported, and still a heading.
+   * - :ref:`Ids of headings <heading-ids>`, the ``#pruning`` in an address
+     - ✅ ℹ️
+     - - A repeated title gets ``pruning-1`` and one without Latin letters
+         ``section-1``, as in docutils. Sphinx counts both as ``id1``, ``id2``.
    * - Section titles inside nested content (block quotes, lists, tables,
        directive content)
      - ✅ ℹ️
