@@ -462,6 +462,39 @@ fn test_parse_reads_bare_text_with_an_entity_role() {
 }
 
 #[test]
+fn test_parse_reads_bare_text_with_an_entity_role_named_like_title_reference() {
+    // Given
+    let schema = rinx_entity::load_schema(
+        "[[entity_type]]\nname = \"req\"\n\n[[role]]\nname = \"Title\"\n",
+        &rinx_entity::NoReservedNames,
+    )
+    .unwrap();
+    let ctx = crate::ParseCtx::with_domain(rinx_ast::Domain::Py).with_schema(&schema);
+
+    for (name, input) in [
+        ("rst.rst", ".. default-role:: Title\n\n`R_1`\n"),
+        (
+            "myst.md",
+            "```{eval-rst}\n.. default-role:: Title\n\n`R_1`\n```\n",
+        ),
+    ] {
+        // When
+        let doc = crate::parse(name, input, &ctx).document;
+
+        // Then
+        assert!(
+            matches!(
+                &crate::unplaced(&doc).nodes[..],
+                [Node::Paragraph { content, .. }]
+                    if matches!(&content[..], [InlineNode::EntityReference { target, .. }] if target == "R_1")
+            ),
+            "{name}: {:?}",
+            doc.nodes
+        );
+    }
+}
+
+#[test]
 fn test_parse_reads_bare_text_with_the_configured_default_role() {
     // Given
     let base = crate::ParseCtx::with_domain(rinx_ast::Domain::Py);
