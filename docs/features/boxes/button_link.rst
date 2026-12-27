@@ -316,7 +316,8 @@ The button is drawn in every case but the first:
      - ``button-link.invalid-color``, ``button-link.invalid-align``
    * - The option ``outline`` without a ``color``, which draws nothing
      - ``button-link.unusable-outline``
-   * - A reference in the label, which is shown as its text
+   * - A link in the label, such as a reference or an image with a ``target``,
+       which is shown without its link
      - ``button-link.nested-reference``
 
 :ref:`diagnostics` explains every code.
@@ -329,5 +330,6 @@ Compared with sphinx-design:
 - The ``button-ref`` directive is not supported, and neither is its option
   ``ref-type``, which only has a meaning there.
 - ``outline`` without ``color`` is reported.
-- A reference inside the label renders as its text.
+- A link inside the label, such as a reference, is reported and shown without
+  its link. It shows the title of what it refers to, as elsewhere.
 - The link does not carry the classes ``reference external``.

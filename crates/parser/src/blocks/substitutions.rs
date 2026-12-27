@@ -7,12 +7,14 @@
 //! which is exactly what `CPython`'s own docs do (`|release|` is defined once,
 //! near the bottom of a shared prelude, and used throughout).
 //!
-//! Two passes: [`collect_definitions`] (read-only, so it reuses
+//! Three passes: [`collect_definitions`] (read-only, so it reuses
 //! [`rinx_ast::walk_nodes`] — this is exactly the "collect matching
 //! nodes anywhere in the tree" case that walker exists for) builds the name
-//! table first, then [`resolve_substitutions`] walks the tree a second time,
-//! mutably, splicing every reference's resolved content into place. The
-//! second pass cannot reuse `walk_nodes`: it needs to reach every
+//! table first. [`resolve_button_labels`] then resolves the labels of buttons,
+//! which may hold no link; it is a pass of its own because the last one is not
+//! told whose text it is given. Last, [`resolve_substitutions`] walks the tree
+//! mutably, splicing every other reference's resolved content into place. It
+//! cannot reuse `walk_nodes`: it needs to reach every
 //! `Vec<InlineNode>` in the tree, which `walk_nodes` deliberately never
 //! descends into (see its own module doc comment), and it mutates rather
 //! than merely visiting.
@@ -29,12 +31,12 @@ use std::io;
 use std::rc::Rc;
 
 use rinx_ast::{
-    Diagnostic, DiagnosticCode, Directive, InlineNode, Node, Span, SubstitutionKind, TrimSides,
-    limit_inline_nesting, walk_nodes,
+    ChildMut, Diagnostic, DiagnosticCode, Directive, InlineNode, Node, Span, SubstitutionKind,
+    TrimSides, for_each_child_mut, inline_nodes, limit_inline_nesting, walk_nodes,
 };
 
 use crate::diagnostics::Diagnostics;
-use crate::directives::normalized_substitution_name;
+use crate::directives::{nested_reference_diagnostic, normalized_substitution_name};
 use crate::expansion_budget::ExpansionBudget;
 use crate::inline::has_substitution;
 use crate::nesting::{MAX_NESTING, report_inline_too_deep};
@@ -199,6 +201,9 @@ struct Progress {
     /// is reported at the reference in the document's own text that led there,
     /// once however many definitions of a chain lose some.
     cut: bool,
+    /// Whether the text being resolved is the label of a button, which is
+    /// a link and should hold none.
+    in_button_label: bool,
 }
 
 /// A reference that is not replaced, as it was written.
@@ -361,6 +366,13 @@ fn resolve_inline_nodes(
             }
         }
 
+        if progress.in_button_label
+            && progress.visiting.is_empty()
+            && inline_nodes(&expansion.nodes).any(InlineNode::renders_as_link)
+        {
+            diagnostics.push(nested_reference_diagnostic(span));
+        }
+
         let trim = trim_sides_of(defs, exact_name);
         if trim.ltrim {
             ltrim_end_of(&mut out);
@@ -377,8 +389,40 @@ fn resolve_inline_nodes(
 /// the whole document is known.
 pub(super) fn resolve_substitutions(nodes: &mut [Node], diagnostics: &mut Diagnostics) {
     let defs = collect_definitions(nodes, diagnostics);
-    let mut progress = Progress::default();
+    let mut progress = Progress {
+        in_button_label: true,
+        ..Progress::default()
+    };
+    // First, so that the walk below finds nothing left to resolve in them.
+    resolve_button_labels(nodes, &defs, &mut progress, diagnostics);
+    progress.in_button_label = false;
     for_each_inline_list_mut(nodes, &mut |list| {
         *list = resolve_inline_nodes(std::mem::take(list), &defs, &mut progress, diagnostics, 0);
     });
+}
+
+/// Resolves every substitution reference in the label of a button in `nodes`,
+/// reporting one that puts a link there at the reference: the definition it
+/// comes from may be right everywhere else.
+fn resolve_button_labels(
+    nodes: &mut [Node],
+    defs: &Definitions,
+    progress: &mut Progress,
+    diagnostics: &mut Diagnostics,
+) {
+    for node in nodes {
+        if let Node::Directive {
+            directive: Directive::ButtonLink(button),
+            ..
+        } = node
+        {
+            let label = std::mem::take(&mut button.label);
+            button.label = resolve_inline_nodes(label, defs, progress, diagnostics, 0);
+        }
+        for_each_child_mut(node, &mut |child| {
+            if let ChildMut::Nodes(children) = child {
+                resolve_button_labels(children, defs, progress, diagnostics);
+            }
+        });
+    }
 }

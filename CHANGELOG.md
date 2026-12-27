@@ -228,6 +228,11 @@ incompatible ways.
 
 ### Fixed
 
+- The label of a `.. button-link::` no longer holds a link where a `|name|` in it
+  stands for an image with a `:target:` or for text with a reference; both warn as
+  `button-link.nested-reference`. A reference in a label shows the title it resolves
+  to instead of its target, and one that leads nowhere is reported as broken, which
+  fails a build with `strict_links`.
 - The default theme indents the definitions of reStructuredText definition lists
   and the descriptions of `.. option::`, as it does the definition lists of
   Markdown pages.

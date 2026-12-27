@@ -19,7 +19,7 @@ use crate::directives::invocation::{DirectiveInvocation, ParseState, single};
 use crate::directives::spec::{Arguments, ContentRule, DirectiveSpec};
 use rinx_ast::{
     ButtonFlag, ButtonLink, ButtonTarget, Diagnostic, DiagnosticCode, Directive, InlineNode,
-    SemanticColor, TextAlign, inline_nodes,
+    SemanticColor, Span, TextAlign, inline_nodes,
 };
 
 use crate::context::ParseCtx;
@@ -103,28 +103,34 @@ fn parse_label(
     label
 }
 
-/// Reports a reference role written inside the label.
-///
-/// A button *is* a link, so a link in its label would nest one `<a>` inside
-/// another. The reference is kept in the node and rendered as its text alone
-/// — dropping it would lose the words the author wrote, which is the mistake
-/// an unknown directive's swallowed body already taught this crate not to
-/// repeat.
+/// Reports every link written in the label. One a substitution puts there is
+/// reported once substitutions are resolved, see
+/// [`nested_reference_diagnostic`].
 fn report_nested_references(
     label: &[InlineNode],
     diagnostics: &mut Diagnostics,
     ctx: &ParseCtx<'_>,
 ) {
     for node in inline_nodes(label).filter(|node| node.renders_as_link()) {
-        diagnostics.push(Diagnostic::at(
-            DiagnosticCode::ButtonLinkNestedReference,
-            format!(
-                "{DIRECTIVE}: a reference in the label would nest a link inside the button, \
-                 so it is shown as plain text — the button already links to its argument"
-            ),
-            node.span().or_else(|| ctx.line_span(0, "")),
-        ));
+        let span = node.span().or_else(|| ctx.line_span(0, ""));
+        diagnostics.push(nested_reference_diagnostic(span));
     }
+}
+
+/// The report of a link in the label, written at `span`.
+///
+/// A button *is* a link, so one in its label would nest an `<a>` inside
+/// another. It is kept in the node and drawn without its `<a>` — dropping it
+/// would lose what the author wrote.
+pub(crate) fn nested_reference_diagnostic(span: Option<Span>) -> Diagnostic {
+    Diagnostic::at(
+        DiagnosticCode::ButtonLinkNestedReference,
+        format!(
+            "{DIRECTIVE}: a link in the label would stand inside the button's own, \
+             so it is shown without its link — the button already links to its argument"
+        ),
+        span,
+    )
 }
 
 directive_options! {
