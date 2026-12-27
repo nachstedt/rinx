@@ -267,6 +267,8 @@ incompatible ways.
   by another is no longer taken for a front page there: it gets no "previous" and
   "next" links, its toctrees are not in the sidebar, and its figures get no `numfig`
   number.
+- A page that only an orphan or a cycle of toctrees lists is no longer said to be in
+  no toctree, but in none that the navigation reaches.
 - A pattern in a `.. toctree::` with `:glob:` no longer lists a page a second time
   that stands above it in the same toctree.
 - A figure with `:align: center` has its picture in the middle, not only its caption.

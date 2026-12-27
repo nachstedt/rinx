@@ -173,7 +173,8 @@ Pages in no list
 ----------------
 
 A page that no list names is reported, since nobody would find it, unless another
-page :doc:`includes <../includes>` it. If you want such a page, write ``orphan`` at
+page :doc:`includes <../includes>` it. So is a page named only by lists that the
+navigation does not reach, such as those of another page in no list. If you want such a page, write ``orphan`` at
 its very top, as :doc:`this one <unlisted>` does. In Markdown, it goes into the
 :ref:`front matter <front-matter>`:
 

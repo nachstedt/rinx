@@ -1274,9 +1274,10 @@ navigation and only the first position orders it.
 toctree.orphan-document
 ~~~~~~~~~~~~~~~~~~~~~~~
 
-A document no toctree reaches, so a reader can only arrive at it by following a
-cross-reference. One that another document includes is not reported. Suppress
-with a leading ``:orphan:`` field.
+A document in no toctree that the navigation reaches, so a reader can only
+arrive at it by following a cross-reference. The toctrees that do list it may
+be those of an orphan, or form a cycle. One that another document includes is
+not reported. Suppress with a leading ``:orphan:`` field.
 
 When the site's ``root_doc`` names no document, every document that no toctree
 lists could be the front page. If there are several, each is reported: set
