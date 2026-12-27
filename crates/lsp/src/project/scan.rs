@@ -77,6 +77,7 @@ pub fn scan_projects(
                                 &parsed.document,
                                 &parsed.source_map,
                                 parsed.reads.paths,
+                                &projects[project].model,
                             ),
                         )
                     });

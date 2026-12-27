@@ -565,6 +565,7 @@ impl ProjectModel {
         IndexSettings {
             root_doc,
             numfig_secnum_depth: self.settings.numfig_secnum_depth,
+            asks_for_root_doc: !matches!(self.source, ProjectSource::Folder),
         }
     }
 }

@@ -1667,7 +1667,9 @@ fn bazel_project_codes(args: &[&str], file: &str) -> Vec<String> {
 fn test_lsp_check_reads_each_library_of_a_bazel_manifest_as_the_build_does() {
     // Given — the fixture's manifest, as `rinx_site`'s `lsp_manifest` output
     // group would write it: an entity library, and a `c`-domain library whose
-    // `default_role` is `any`, with an include it does not declare
+    // `default_role` is `any`, with an include it does not declare. No toctree
+    // names any page, and the site's `root_doc` none of them, which is reported
+    // only where there is a site.
     let manifest = ["--manifest", "site.lsp_manifest.json"];
 
     // When / Then — without the manifest the folder knows none of it
@@ -1677,7 +1679,7 @@ fn test_lsp_check_reads_each_library_of_a_bazel_manifest_as_the_build_does() {
     );
     assert_eq!(
         bazel_project_codes(&manifest, "reqs/index.rst"),
-        Vec::<String>::new()
+        ["toctree.orphan-document"]
     );
     // `.. macro::` is the `c` domain's, and a bare `nowhere` a `:any:`
     // reference that resolves nowhere, only under the library's settings
@@ -1687,7 +1689,7 @@ fn test_lsp_check_reads_each_library_of_a_bazel_manifest_as_the_build_does() {
     );
     assert_eq!(
         bazel_project_codes(&manifest, "api/index.rst"),
-        ["link.broken-any"]
+        ["link.broken-any", "toctree.orphan-document"]
     );
     assert_eq!(
         bazel_project_codes(&[], "api/undeclared.rst"),
@@ -1695,7 +1697,7 @@ fn test_lsp_check_reads_each_library_of_a_bazel_manifest_as_the_build_does() {
     );
     assert_eq!(
         bazel_project_codes(&manifest, "api/undeclared.rst"),
-        ["include.file-unreadable"]
+        ["include.file-unreadable", "toctree.orphan-document"]
     );
 }
 

@@ -171,6 +171,7 @@ pub(crate) fn cmd_index(args: &[String]) -> Result<()> {
     let settings = analyzer::IndexSettings {
         root_doc: &site_config.root_doc,
         numfig_secnum_depth: site_config.numfig_secnum_depth,
+        asks_for_root_doc: true,
     };
     let indexed = process_index(
         &files,

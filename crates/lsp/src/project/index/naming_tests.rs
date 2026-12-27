@@ -53,6 +53,7 @@ fn test_path_of_finds_a_recorded_documents_own_file() {
             &document,
             &rinx_ast::SourceMap::default(),
             BTreeSet::new(),
+            &ProjectModel::folder(PathBuf::from("/work/docs")),
         ),
     );
 

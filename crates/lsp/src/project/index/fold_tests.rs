@@ -239,6 +239,7 @@ fn written(doc_path: &str, text: &str) -> IndexedDocument {
         &parsed.document,
         &parsed.source_map,
         BTreeSet::new(),
+        &ProjectModel::folder(PathBuf::from("/work/docs")),
     )
 }
 
@@ -274,6 +275,21 @@ fn test_index_diagnostics_reports_what_only_the_whole_project_reveals() {
         ["toctree.orphan-document", "target.duplicate-name"]
     );
     assert!(folder.index_diagnostics("absent.rst").is_empty());
+}
+
+#[test]
+fn test_only_a_configured_project_is_asked_for_its_front_page() {
+    // Given two documents that no toctree names, and no `index`
+    let codes_in = |mut project: Project| {
+        for path in ["guide/a.rst", "guide/b.rst"] {
+            project.record(path.to_string(), written(path, "Title\n=====\n"));
+        }
+        index_codes(&mut project, "guide/a.rst")
+    };
+
+    // When / Then
+    assert_eq!(codes_in(sphinx("")), ["toctree.orphan-document"]);
+    assert!(codes_in(folder()).is_empty());
 }
 
 #[test]

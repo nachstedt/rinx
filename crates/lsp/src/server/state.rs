@@ -1476,6 +1476,7 @@ impl ServerState {
                 &parsed.document,
                 &parsed.source_map,
                 parsed.reads.paths.clone(),
+                project.model(),
             );
             project.record(doc_path, indexed);
         }

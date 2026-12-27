@@ -47,6 +47,10 @@ pub struct IndexSettings<'a> {
     /// How many components of a section number an element's `numfig` number
     /// starts with (`rinx.toml`'s `numfig_secnum_depth`).
     pub numfig_secnum_depth: usize,
+    /// Whether to report the documents that could each be the front page when
+    /// `root_doc` names none. Not for a folder without a configuration, whose
+    /// author has nowhere to write a `root_doc`.
+    pub asks_for_root_doc: bool,
 }
 
 impl<'a> IndexSettings<'a> {
@@ -56,6 +60,7 @@ impl<'a> IndexSettings<'a> {
         Self {
             root_doc,
             numfig_secnum_depth: rinx_index::DEFAULT_NUMFIG_SECNUM_DEPTH,
+            asks_for_root_doc: true,
         }
     }
 }
@@ -150,7 +155,11 @@ pub fn build_project_index_from_analyses(
         .map(|(path, analysis)| (path.as_str(), analysis.entity_schema_hash.as_deref()))
         .collect();
 
-    let mut diagnostics = super::nav_diagnostics::collect_nav_diagnostics(analyses, &index);
+    let mut diagnostics = super::nav_diagnostics::collect_nav_diagnostics(
+        analyses,
+        &index,
+        settings.asks_for_root_doc,
+    );
     diagnostics
         .extend(super::duplicate_definitions::collect_duplicate_definition_diagnostics(&index));
     diagnostics.extend(collect_schema_mismatches(&schema_hashes, schema));

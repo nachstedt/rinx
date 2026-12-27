@@ -21,6 +21,7 @@
 
 mod bazel_site;
 mod documents;
+mod included_page;
 mod markdown_project;
 mod preview;
 mod sphinx_project;

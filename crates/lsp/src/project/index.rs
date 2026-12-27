@@ -80,15 +80,22 @@ pub struct IndexedDocument {
 
 impl IndexedDocument {
     /// What the project records for `document`, the file at `path`, whose
-    /// parse left `source_map` beside it and read `reads`.
+    /// parse left `source_map` beside it and read `reads`. `model` is the
+    /// project's.
     #[must_use]
     pub fn of(
         path: PathBuf,
         document: &Document,
         source_map: &SourceMap,
         reads: BTreeSet<PathBuf>,
+        model: &ProjectModel,
     ) -> Self {
-        let analysis = DocumentAnalysis::of(document, Some(source_map));
+        // The server's loader names an included file by its absolute path, the
+        // build by the name it has as a document.
+        let included = document.source_files.iter();
+        let included = included.filter_map(|file| model.doc_path_of(Path::new(file)));
+        let analysis = DocumentAnalysis::of(document, Some(source_map))
+            .with_included_pages(included.collect());
         Self {
             path,
             symbols: DocumentSymbols::of(document, &analysis),
