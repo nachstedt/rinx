@@ -144,8 +144,10 @@ ADR-001 forbids **file paths** in the config, because Bazel relocates files. A
 logical document name is not a path — nothing about it has to survive a sandbox
 move — so this is metadata in the sense ADR-001 intends. It falls back to the
 old inference when it names no document that exists, so existing projects keep
-building. If that finds several documents, the front page cannot be told from
-the orphans, so each is reported, with the `root_doc` that would settle it.
+building. The inference passes over a document marked `:orphan:` or included by
+another, unless nothing else is left. If it finds several documents, the front
+page cannot be told from the orphans, so each is reported, with the `root_doc`
+that would settle it.
 
 ### 6. Project-wide diagnostics are found in `index`, reported by `index`
 

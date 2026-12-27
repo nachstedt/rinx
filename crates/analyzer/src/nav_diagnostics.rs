@@ -16,7 +16,7 @@ use std::collections::{BTreeMap, BTreeSet};
 use rinx_ast::{Diagnostic, DiagnosticCode, SourceFormat};
 use rinx_index::ProjectIndex;
 
-use super::document_analysis::DocumentAnalysis;
+use super::document_analysis::{DocumentAnalysis, documents_needing_no_toctree};
 use rinx_toctree::{TocTarget, UnmatchedEntry, UnmatchedKind, expand_toctree};
 
 /// One document's project-wide diagnostics.
@@ -85,11 +85,8 @@ pub(super) fn collect_nav_diagnostics(
         }
     }
 
-    let included: BTreeSet<&String> = analyses
-        .values()
-        .flat_map(|analysis| &analysis.included_pages)
-        .collect();
-    let unlisted = |path: &String| !included.contains(path) && !analyses[path].orphan;
+    let exempt = documents_needing_no_toctree(analyses);
+    let unlisted = |path: &String| !exempt.contains(path.as_str());
     let unreachable = analyses
         .keys()
         .filter(|path| unlisted(path) && is_unreachable(path, index))

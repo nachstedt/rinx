@@ -32,7 +32,7 @@ pub struct SiteConfig {
     /// without its `.rst` extension (`"index"`, `"docs/index"`).
     ///
     /// Without it, roots are *inferred* as "every document no toctree
-    /// references", which quietly makes an orphaned document a second
+    /// references", which quietly makes a forgotten document a second
     /// top-level entry in the sidebar and leaves page order ambiguous. Naming
     /// the root removes both.
     ///

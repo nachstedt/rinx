@@ -263,7 +263,10 @@ incompatible ways.
   `toctree.orphan-document`, as in Sphinx.
 - Pages in no toctree are reported when `root_doc` names no page, such as when the
   front page is `docs/index.rst` and `rinx.toml` does not say so. The front page is
-  reported with them until `root_doc` names it.
+  reported with them until `root_doc` names it. A page marked `:orphan:` or included
+  by another is no longer taken for a front page there: it gets no "previous" and
+  "next" links, its toctrees are not in the sidebar, and its figures get no `numfig`
+  number.
 - A pattern in a `.. toctree::` with `:glob:` no longer lists a page a second time
   that stands above it in the same toctree.
 - A figure with `:align: center` has its picture in the middle, not only its caption.

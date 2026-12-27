@@ -2,7 +2,7 @@ use rinx_ast::{Document, find_named_document};
 use rinx_entity::EntitySchema;
 use rinx_index::ProjectIndex;
 
-use super::document_analysis::DocumentAnalysis;
+use super::document_analysis::{DocumentAnalysis, documents_needing_no_toctree};
 use super::duplicate_docnames::collect_duplicate_docname_failures;
 use super::element_numbering::assign_element_numbers;
 use super::entity_index::{
@@ -132,7 +132,7 @@ pub fn build_project_index_from_analyses(
     let universe: BTreeSet<String> = analyses.keys().cloned().collect();
 
     let mut index = merge_document_analyses(analyses);
-    index.root_documents = find_root_documents(&universe, &index, settings.root_doc);
+    index.root_documents = find_root_documents(analyses, &index, settings.root_doc);
     index.section_numbers = assign_section_numbers(&index, &universe);
     // Figure numbers carry the section number they sit under, so they are
     // assigned only once every section has one.
@@ -198,14 +198,16 @@ fn merge_document_analyses(analyses: &BTreeMap<String, DocumentAnalysis>) -> Pro
 ///
 /// The configured `root_doc` wins when it names a document that exists, which
 /// is the only way to say which of several unreferenced documents is *the*
-/// root. Otherwise roots are inferred as every document no toctree references
-/// — the historical behaviour, which also means an orphaned document shows up
-/// as its own top-level entry rather than disappearing.
+/// root. Otherwise roots are inferred as every document that no toctree
+/// references though one should: a document marked `:orphan:` or included by
+/// another has no place in the navigation, so it is a root only where nothing
+/// else can be one.
 fn find_root_documents(
-    universe: &BTreeSet<String>,
+    analyses: &BTreeMap<String, DocumentAnalysis>,
     index: &ProjectIndex,
     root_doc: &str,
 ) -> Vec<String> {
+    let universe: BTreeSet<String> = analyses.keys().cloned().collect();
     if let Some(configured) = find_named_document(root_doc, |path| universe.get(path).cloned()) {
         return vec![configured];
     }
@@ -213,7 +215,7 @@ fn find_root_documents(
     let mut referenced: BTreeSet<String> = BTreeSet::new();
     for (owner, toctrees) in &index.toctrees {
         for toctree in toctrees {
-            let (targets, _) = expand_toctree(&toctree.toctree, owner, universe);
+            let (targets, _) = expand_toctree(&toctree.toctree, owner, &universe);
             for target in targets {
                 // A `self` entry names its own document, which must not make
                 // that document a non-root.
@@ -226,21 +228,21 @@ fn find_root_documents(
         }
     }
 
-    universe
-        .iter()
-        .filter(|path| !referenced.contains(*path))
-        .cloned()
-        .collect()
+    let unreferenced: Vec<String> = universe.difference(&referenced).cloned().collect();
+    let exempt = documents_needing_no_toctree(analyses);
+    let (exempt, expected): (Vec<String>, Vec<String>) = unreferenced
+        .into_iter()
+        .partition(|path| exempt.contains(path.as_str()));
+    if expected.is_empty() {
+        exempt
+    } else {
+        expected
+    }
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
-
-    /// The paths of `docs`, as the root-finding phase receives them.
-    fn universe_of(docs: &[Document]) -> BTreeSet<String> {
-        docs.iter().map(|doc| doc.path.clone()).collect()
-    }
 
     #[test]
     fn test_link_files_records_the_files_served_among_those_named() {
@@ -297,10 +299,11 @@ mod tests {
             Document::new("index.rst".to_string(), vec![]),
             Document::new("stray.rst".to_string(), vec![]),
         ];
-        let index = merge_document_analyses(&analyze_documents(&docs));
+        let analyses = analyze_documents(&docs);
+        let index = merge_document_analyses(&analyses);
 
         // When
-        let roots = find_root_documents(&universe_of(&docs), &index, "index");
+        let roots = find_root_documents(&analyses, &index, "index");
 
         // Then
         assert_eq!(roots, vec!["index.rst"]);
@@ -310,10 +313,11 @@ mod tests {
     fn test_find_root_documents_accepts_a_configured_root_with_an_extension() {
         // Given
         let docs = vec![Document::new("index.rst".to_string(), vec![])];
-        let index = merge_document_analyses(&analyze_documents(&docs));
+        let analyses = analyze_documents(&docs);
+        let index = merge_document_analyses(&analyses);
 
         // When
-        let roots = find_root_documents(&universe_of(&docs), &index, "index.rst");
+        let roots = find_root_documents(&analyses, &index, "index.rst");
 
         // Then
         assert_eq!(roots, vec!["index.rst"]);
@@ -326,10 +330,11 @@ mod tests {
             Document::new("index.md".to_string(), vec![]),
             Document::new("stray.rst".to_string(), vec![]),
         ];
-        let index = merge_document_analyses(&analyze_documents(&docs));
+        let analyses = analyze_documents(&docs);
+        let index = merge_document_analyses(&analyses);
 
         // When
-        let roots = find_root_documents(&universe_of(&docs), &index, "index");
+        let roots = find_root_documents(&analyses, &index, "index");
 
         // Then
         assert_eq!(roots, vec!["index.md"]);
@@ -370,10 +375,11 @@ mod tests {
             ),
             Document::new("child.rst".to_string(), vec![]),
         ];
-        let index = merge_document_analyses(&analyze_documents(&docs));
+        let analyses = analyze_documents(&docs);
+        let index = merge_document_analyses(&analyses);
 
         // When
-        let roots = find_root_documents(&universe_of(&docs), &index, "nonexistent");
+        let roots = find_root_documents(&analyses, &index, "nonexistent");
 
         // Then — `child` is referenced, so only `start` is inferred a root.
         assert_eq!(roots, vec!["start.rst"]);
@@ -394,10 +400,11 @@ mod tests {
             ),
             Document::new("child.rst".to_string(), vec![]),
         ];
-        let index = merge_document_analyses(&analyze_documents(&docs));
+        let analyses = analyze_documents(&docs);
+        let index = merge_document_analyses(&analyses);
 
         // When
-        let roots = find_root_documents(&universe_of(&docs), &index, "nonexistent");
+        let roots = find_root_documents(&analyses, &index, "nonexistent");
 
         // Then
         assert_eq!(roots, vec!["start.rst"]);
@@ -542,6 +549,73 @@ mod tests {
 
         // Then — it gets no prev/next rather than an arbitrary position.
         assert_eq!(index.page_order, vec!["index.rst", "guide.rst"]);
+    }
+
+    /// The index of a site whose `root_doc` names no document: a front page
+    /// `docs/index.rst` that lists a guide, and `others`.
+    fn index_with_inferred_root(others: Vec<Document>) -> ProjectIndex {
+        let mut docs = vec![
+            Document::new(
+                "docs/index.rst".to_string(),
+                vec![Node::directive(Directive::Toctree(toctree_of(&["guide"])))],
+            ),
+            Document::new("docs/guide.rst".to_string(), vec![]),
+        ];
+        docs.extend(others);
+        build_project_index(&docs, "index", &EntitySchema::empty())
+    }
+
+    /// `doc` with `:orphan:` at its top.
+    fn marked_orphan(mut doc: Document) -> Document {
+        doc.metadata.insert("orphan".to_string(), String::new());
+        doc
+    }
+
+    #[test]
+    fn test_build_project_index_does_not_infer_a_root_from_an_orphan() {
+        // Given — an orphan sorted before the front page, with a list of its own.
+        let orphan = marked_orphan(Document::new(
+            "docs/a.rst".to_string(),
+            vec![Node::directive(Directive::Toctree(toctree_of(&["child"])))],
+        ));
+        let child = Document::new("docs/child.rst".to_string(), vec![]);
+
+        // When
+        let index = index_with_inferred_root(vec![orphan, child]);
+
+        // Then
+        assert_eq!(index.root_documents, ["docs/index.rst"]);
+        assert_eq!(index.page_order, ["docs/index.rst", "docs/guide.rst"]);
+    }
+
+    #[test]
+    fn test_build_project_index_does_not_infer_a_root_from_an_included_document() {
+        // Given
+        let part = Document::new("docs/a.rst".to_string(), vec![]);
+        let mut including = marked_orphan(Document::new("docs/b.rst".to_string(), vec![]));
+        including.source_files = vec!["docs/a.rst".to_string()];
+
+        // When
+        let index = index_with_inferred_root(vec![part, including]);
+
+        // Then
+        assert_eq!(index.root_documents, ["docs/index.rst"]);
+        assert_eq!(index.page_order, ["docs/index.rst", "docs/guide.rst"]);
+    }
+
+    #[test]
+    fn test_build_project_index_infers_a_root_from_an_orphan_if_nothing_else_can_be_one() {
+        // Given
+        let docs = [marked_orphan(Document::new(
+            "start.rst".to_string(),
+            vec![],
+        ))];
+
+        // When
+        let index = build_project_index(&docs, "index", &EntitySchema::empty());
+
+        // Then
+        assert_eq!(index.root_documents, ["start.rst"]);
     }
 
     #[test]
