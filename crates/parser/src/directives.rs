@@ -48,6 +48,7 @@
 
 mod admonitions;
 pub(crate) use admonitions::folded_by_class;
+pub(crate) use classes::read_class_names;
 mod body;
 mod button_link;
 mod chart_options;

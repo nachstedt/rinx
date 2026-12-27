@@ -20,7 +20,7 @@ use rinx_ast::{
 use crate::context::ParseCtx;
 use crate::diagnostics::Diagnostics;
 
-use super::option_value::report_missing_value;
+use super::option_value::{Classes, report_missing_value};
 use super::options::{OptionLine, choice_names, directive_options, parse_percentage};
 
 /// Which codes a chart reports the shared options' failures under.
@@ -70,7 +70,7 @@ directive_options! {
         /// `:width:`.
         Width => (["width"], Length, "The chart's width."),
         /// `:class:`.
-        Class => (["class"], Classes, "Classes for the chart."),
+        Class(Classes) => (["class"], "Classes for the chart."),
         /// `:name:`.
         Name => (["name"], Text, "A label to reference the chart by."),
     }
@@ -122,9 +122,7 @@ pub(in crate::directives) fn read_figure_option(
                 diagnostics,
             ),
         },
-        ChartFigureOption::Class => Some(FigureOption::Classes(
-            line.value.split_whitespace().map(str::to_string).collect(),
-        )),
+        ChartFigureOption::Class(classes) => Some(FigureOption::Classes(classes.0.clone())),
         ChartFigureOption::Name => {
             if line.value.is_empty() {
                 report_missing_value(line, owner.directive, diagnostics, ctx);

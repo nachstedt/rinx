@@ -71,8 +71,10 @@ impl InlineText<'_> {
             let range = start + range.start..start + range.end;
             self.written_at(range).unwrap_or(written)
         };
-        self.attributed(&attributes_of(tag, &["src", "alt"], place), |attributes| {
-            let options = self.html_image(tag, self.span(written), attributes);
+        let attributes = attributes_of(tag, &["src", "alt"], place);
+        self.attributed(&attributes, |mut own| {
+            own.normalize_classes(&attributes);
+            let options = self.html_image(tag, self.span(written), own);
             Lowered::Node(InlineNode::InlineImage(Box::new(options)))
         })
     }
@@ -133,7 +135,8 @@ impl Lowering<'_, '_> {
                 &element;
             let written = attributes_of(tag, &["src", "alt"], |range| placed(range, &positions));
             let place = |written| places::span(written, ctx);
-            let attributes = Attributes::new(&written, &place, self.state);
+            let mut attributes = Attributes::new(&written, &place, self.state);
+            attributes.normalize_classes(&written);
             let name = attributes.target(ctx);
             nodes.push(Node::directive(match element {
                 HtmlElement::Image(tag) => Directive::Image(Box::new(ImageOptions {

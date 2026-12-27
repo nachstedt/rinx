@@ -23,15 +23,13 @@ const DIFFERENT: &[(&str, &str)] = &[
         "duplicate footnote definition",
         "#708, so that each footnote is reported",
     ),
-    ("directive bad-option-value", CLASS),
-    ("directive option warnings in yaml block", CLASS),
-    ("directive option warnings in colon block", CLASS),
+    (
+        "directive bad-option-value",
+        "#792, that an empty admonition is not reported",
+    ),
 ];
 
 const FRONT_MATTER: &str = "reported on its own line, not the first of the page";
-
-const CLASS: &str = "a class is taken as written, also one docutils refuses, as in \
-                     reStructuredText";
 
 /// The title, the text and the reports of each case in `file`.
 fn cases(file: &str) -> Vec<(&str, &str, &str)> {

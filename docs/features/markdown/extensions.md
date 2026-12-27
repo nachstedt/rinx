@@ -256,6 +256,9 @@ colons without a directive. These options exist:
 Under the class `glossary`, the list of definitions that [`deflist`](#deflist) reads is a
 [glossary](../links/glossary.rst), as `{glossary}` makes one.
 
+As in MyST-Parser, a class in braces stays as written, while `:class:` of a directive and the
+class of `<img>` or `<div class="admonition">` turn `Foo_Bar` into `foo-bar`.
+
 A directive has its own options, such as `:name:` and `:class:`. In `{table}` and `{figure}`,
 a name above the table or the caption is that of the whole. An attribute that has no effect is
 reported.

@@ -41,7 +41,8 @@ Options
    * - ``widths``, ``colwidths``
      - The widths of the columns, relative to each other. The two are the same.
    * - ``width``, ``align``, ``class``, ``name``
-     - As on every :doc:`table <../features/tables/index>`.
+     - As on every :doc:`table <../features/tables/index>`, but a ``class`` stays
+       as written, as in sphinx-needs.
 
 .. markup-example::
 

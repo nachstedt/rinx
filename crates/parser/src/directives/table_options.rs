@@ -14,11 +14,11 @@
 //! wraps an existing grid/simple table and needs these same five options
 //! without either of `data_table`'s own two extras.
 
-use super::option_value::{Classes, Located};
+use super::option_value::{Classes, Located, read_option_value};
 use super::options::{OptionLine, directive_options};
 use crate::context::ParseCtx;
 use crate::diagnostics::Diagnostics;
-use rinx_ast::{Named, TableAlign, TableWidths, TargetName};
+use rinx_ast::{DiagnosticCode, Named, TableAlign, TableWidths, TargetName};
 
 /// The five presentation options every option-bearing table directive shares:
 /// `.. list-table::`, `.. csv-table::` and `.. table::` alike.
@@ -56,8 +56,8 @@ directive_options! {
         Width => (["width"], Length, "The table's width."),
         /// `:align:`.
         Align(TableAlign) => (["align"], TableDataAlignInvalid, "Where the table sits."),
-        /// `:class:`.
-        Class(Classes) => (["class"], "Classes for the table."),
+        /// `:class:`, not read yet, as sphinx-needs reads its own differently.
+        Class => (["class"], Classes, "Classes for the table."),
         /// `:name:`.
         Name(Named<TargetName>) => (["name"], "A label to reference the table by."),
     }
@@ -68,15 +68,22 @@ pub(in crate::directives) fn read_table_option(
     option: TableOption,
     line: &OptionLine,
     options: &mut CommonTableOptions,
-    _directive: &str,
-    _diagnostics: &mut Diagnostics,
-    _ctx: &ParseCtx<'_>,
+    directive: &str,
+    diagnostics: &mut Diagnostics,
+    ctx: &ParseCtx<'_>,
 ) {
     match option {
         TableOption::Widths(widths) => options.widths = Some(widths),
         TableOption::Width => options.width = Some(line.value.clone()),
         TableOption::Align(align) => options.align = Some(align),
-        TableOption::Class(classes) => options.classes = classes.0,
+        TableOption::Class => {
+            let code = DiagnosticCode::DirectiveInvalidOptionValue;
+            if let Some(classes) =
+                read_option_value::<Classes>(line, directive, code, diagnostics, ctx)
+            {
+                options.classes = classes.0;
+            }
+        }
         TableOption::Name(name) => options.name = Some(name),
     }
 }

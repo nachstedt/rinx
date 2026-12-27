@@ -174,6 +174,9 @@ it classes. The class of another kind, such as ``tip``, takes its colour:
 
       See {ref}`before-the-frost`.
 
+As in Sphinx, the ``class`` of a directive is spelled in lower-case letters, digits
+and hyphens: ``Foo_Bar`` becomes ``foo-bar``, the name to use in a stylesheet.
+
 The class ``dropdown`` folds the box, as the option ``collapsible`` does, and
 ``toggle-shown`` beside it starts it open.
 

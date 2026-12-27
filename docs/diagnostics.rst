@@ -675,7 +675,8 @@ directive.invalid-option-value
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 An option value that is not one the option takes, on an option with no code of
-its own for it. The option is ignored.
+its own for it. The option is ignored. Of a list of classes, only the names
+that no class can have, such as ``123``, are left out.
 
 directive.empty-option-value
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~

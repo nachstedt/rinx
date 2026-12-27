@@ -17,6 +17,7 @@ use rinx_markdown::{Attribute, AttributeName, ZeroBasedSpan};
 
 use super::state::MarkdownState;
 use crate::context::ParseCtx;
+use crate::directives::read_class_names;
 use crate::front_matter::excerpt;
 
 /// The attributes of one element, taken out one by one. What is left at its
@@ -97,6 +98,20 @@ impl<'a> Attributes<'a> {
             }
         }
         own
+    }
+
+    /// Reads the classes as the option of a directive, for an element that
+    /// MyST-Parser hands to one. `written` is what `self` was made of; a class in
+    /// it that no name is left of is reported.
+    pub(super) fn normalize_classes(&mut self, written: &[Attribute]) {
+        for attribute in written {
+            if attribute.name == AttributeName::Class
+                && let (_, Some(problem)) = read_class_names(&attribute.value)
+            {
+                self.report_value(attribute, &problem);
+            }
+        }
+        self.classes = read_class_names(&self.classes.join(" ")).0;
     }
 
     /// The name that the id makes a target of, as `(name)=` does.
@@ -235,6 +250,27 @@ mod tests {
             reported,
             ["`#b` has no effect, as another follows that sets the same"]
         );
+    }
+
+    #[test]
+    fn test_normalize_classes_reports_what_is_no_name() {
+        // Given
+        let written = [
+            attribute(AttributeName::Class, "A_b", 0),
+            key("k", "[1]", 1),
+            attribute(AttributeName::Class, "[1] c", 2),
+        ];
+
+        // When
+        let (classes, reported) = used(&written, |mut own| {
+            own.normalize_classes(&written);
+            own.classes
+        });
+
+        // Then
+        assert_eq!(classes, ["a-b", "c"]);
+        assert_eq!(reported.len(), 1);
+        assert!(reported[0].ends_with(": no class name can be made of '[1]'"));
     }
 
     #[test]
