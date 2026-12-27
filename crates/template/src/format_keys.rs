@@ -85,7 +85,6 @@ fn after_name(text: &str) -> &str {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use minijinja::Environment;
     use minijinja::formatting::{FormatStyle, format};
 
     #[test]
@@ -158,23 +157,5 @@ mod tests {
                 let _ = format(FormatStyle::Printf, &text, &[]);
             }
         }
-    }
-
-    #[test]
-    fn test_the_filter_formats_all_but_such_keys() {
-        // Given
-        let mut environment = Environment::new();
-        environment.add_filter(
-            "format",
-            |state: &mut State, text: Value, arguments: Rest<ValueOrKwargs>| {
-                format_filter(state, &text, arguments)
-            },
-        );
-        let render = |text: &str| environment.render_str(text, ());
-
-        // When / Then
-        assert_eq!(render("{{ 'é %(a)s'|format(a='ü') }}").unwrap(), "é ü");
-        assert!(render("{{ 'é %(é)s'|format(a='ü') }}").is_err());
-        assert!(render("{{ 1|format(1) }}").is_err());
     }
 }

@@ -12,9 +12,10 @@
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
 
-use minijinja::{Environment, Value, context};
+use minijinja::{Value, context};
 use rinx_ast::{EntityBody, EntityId, FieldMutationMode};
 use rinx_index::{AppliedFieldUpdate, AppliedRelationUpdate};
+use rinx_template::template_environment;
 
 use crate::RenderCtx;
 use crate::copied_content::render_justification;
@@ -76,7 +77,7 @@ pub(super) fn render_with_template(
 
 /// Renders one template source against an already-built context.
 fn render_source(name: &str, source: &str, value: &Value) -> Result<String, String> {
-    let mut env = Environment::new();
+    let mut env = template_environment();
     env.add_template(name, source)
         .map_err(|error| format!("entity template '{name}' is invalid: {error}"))?;
     let template = env
@@ -469,6 +470,19 @@ mod tests {
 
         // Then
         assert!(error.contains("t.html"), "{error}");
+    }
+
+    #[test]
+    fn test_render_source_reports_a_key_to_format_that_is_not_ascii() {
+        // Given — a key on which MiniJinja's own filter panics
+        let source = "{{ '%(é)s'|format(a=1) }}";
+
+        // When
+        let error = render_source("t.html", source, &context! {}).unwrap_err();
+
+        // Then
+        assert!(error.contains("t.html"), "{error}");
+        assert!(error.contains("the key 'é'"), "{error}");
     }
 
     #[test]

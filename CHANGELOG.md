@@ -230,7 +230,8 @@ incompatible ways.
   thousand `|upper`. Most templates that need too much work or memory, or have too
   much nested in them, are reported instead, and `jinja.undefined-value` names what
   is undefined. So is a key to `format` with other than ASCII characters, as in
-  `'%(é)s'|format(…)`, which ended the build too.
+  `'%(é)s'|format(…)`, which ended the build too, also in the template of a page, a
+  diagram or an entity.
 - On a page with `jinja = True`, `{% include %}` and its relatives find a file whose
   name stands on the next line or right behind the keyword.
 - A `.. toctree::` inside another block, such as an admonition or a grid card,

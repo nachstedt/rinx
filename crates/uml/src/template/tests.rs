@@ -341,6 +341,22 @@ fn test_uml_reports_an_id_nothing_declares() {
 }
 
 #[test]
+fn test_a_key_to_format_that_is_not_ascii_is_reported_with_its_line() {
+    // Given — a key on which MiniJinja's own filter panics
+    let index = ProjectIndex::default();
+
+    // When
+    let error = expand_against(&index, "A -> B\n{{ '%(é)s'|format(a=1) }}").expect_err("a bad key");
+
+    // Then
+    let UmlError::Template { message, line } = &error else {
+        panic!("expected a template error, found {error:?}");
+    };
+    assert_eq!(*line, Some(2));
+    assert!(message.contains("the key 'é'"), "{message}");
+}
+
+#[test]
 fn test_a_syntax_error_in_an_imported_diagram_names_the_import_rather_than_a_line() {
     // Given — the imported diagram's second line is unterminated
     let index = index_with(vec![(

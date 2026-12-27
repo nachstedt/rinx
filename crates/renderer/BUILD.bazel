@@ -22,5 +22,6 @@ rust_library(
         "//crates/index:rinx_index",
         "//crates/uml:rinx_uml",
         "//crates/scope:rinx_scope",
+        "//crates/template:rinx_template",
     ],
 )

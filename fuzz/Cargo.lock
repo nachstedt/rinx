@@ -940,6 +940,7 @@ dependencies = [
  "rinx_filter",
  "rinx_index",
  "rinx_scope",
+ "rinx_template",
  "rinx_toctree",
  "rinx_uml",
  "serde",
@@ -982,6 +983,7 @@ dependencies = [
  "rinx_entity",
  "rinx_filter",
  "rinx_index",
+ "rinx_template",
 ]
 
 [[package]]
