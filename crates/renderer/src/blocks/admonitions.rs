@@ -138,7 +138,7 @@ fn render_version_change(
     );
 
     let _ = writeln!(html, "<div class=\"{}\">", kind.as_str());
-    super::dispatch::render_nodes_with_lead(html, body, &lead, ctx);
+    super::dispatch::render_nodes_with_lead(html, body, &lead, "", ctx);
     let _ = writeln!(html, "</div>");
 }
 

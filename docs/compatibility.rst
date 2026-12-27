@@ -1156,8 +1156,9 @@ MyST-Parser's ``myst_enable_extensions``:
        - The description of an image shows the text of a substitution in it. Sphinx
          leaves it out.
    * - ``tasklist``
-     - ✅
-     -
+     - ✅ ℹ️
+     - - The text of a task's first paragraph names its box for screen readers
+         (``aria-labelledby``). MyST-Parser leaves the box without a name.
 
 The settings, which are ``myst_…`` in a ``conf.py`` and stand under ``[myst]`` in the
 :ref:`rinx_parser.toml <parser-config>`:

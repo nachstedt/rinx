@@ -345,7 +345,8 @@ fn test_tasks_and_further_definitions_define_what_they_hold() {
 
     // Then
     assert_eq!(explicit_targets(&document.nodes).len(), 4);
-    assert!(html.contains("type=\"checkbox\">Done.</p>"), "{html}");
+    let named = "type=\"checkbox\"><span id=\"task-label-1\">Done.</span></p>";
+    assert!(html.contains(named), "{html}");
     assert!(html.contains("<dl class=\"myst\">"), "{html}");
     for name in ["a", "b", "c", "d"] {
         assert!(html.contains(&format!("<a id=\"{name}\">")), "{html}");

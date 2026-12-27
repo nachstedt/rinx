@@ -52,8 +52,8 @@ pub(super) fn render_inlines(html: &mut String, inlines: &[InlineNode], ctx: &mu
     }
 }
 
-/// Renders one paragraph, optionally carrying a class, with `lead` (markup)
-/// before its text.
+/// Renders one paragraph, optionally carrying a class, with the markup `lead`
+/// before its text and `trail` after it.
 ///
 /// Only `.. dropdown::` asks for a class here; see
 /// [`render_nodes_with_paragraph_class`].
@@ -62,27 +62,28 @@ fn render_paragraph(
     inlines: &[InlineNode],
     class: Option<&str>,
     classes: &[String],
-    lead: &str,
+    (lead, trail): (&str, &str),
     ctx: &mut RenderCtx<'_>,
 ) {
     let classes = class.into_iter().chain(classes.iter().map(String::as_str));
     let _ = write!(html, "<p{}>{lead}", class_attribute(classes));
     render_inlines(html, inlines, ctx);
-    let _ = writeln!(html, "</p>");
+    let _ = writeln!(html, "{trail}</p>");
 }
 
 pub(crate) fn render_nodes(html: &mut String, nodes: &[Node], ctx: &mut RenderCtx<'_>) {
     render_nodes_with_paragraph_class(html, nodes, None, ctx);
 }
 
-/// [`render_nodes`], with `lead` (markup) at the start of the first paragraph,
-/// or in a paragraph of its own where `nodes` do not start with one — how
-/// Sphinx places the label of a version change. Comments above the paragraph
+/// [`render_nodes`], with `lead` (markup) at the start of the first paragraph
+/// and `trail` at its end, or both in a paragraph of their own where `nodes` do
+/// not start with one — how Sphinx places the label of a version change. Comments above the paragraph
 /// are passed over, unlike in Sphinx: a `noqa` one must not change the page.
 pub(super) fn render_nodes_with_lead(
     html: &mut String,
     nodes: &[Node],
     lead: &str,
+    trail: &str,
     ctx: &mut RenderCtx<'_>,
 ) {
     let comments = nodes
@@ -96,12 +97,12 @@ pub(super) fn render_nodes_with_lead(
         rest,
     )) = nodes.split_first()
     else {
-        let _ = writeln!(html, "<p>{lead}</p>");
+        let _ = writeln!(html, "<p>{lead}{trail}</p>");
         render_nodes(html, nodes, ctx);
         return;
     };
     let from = html.len();
-    render_paragraph(html, content, None, classes, lead, ctx);
+    render_paragraph(html, content, None, classes, (lead, trail), ctx);
     mark_source_lines(
         html,
         from,
@@ -155,7 +156,7 @@ pub(crate) fn render_nodes_with_paragraph_class(
                 classes,
                 ..
             } => {
-                render_paragraph(html, inlines, paragraph_class, classes, "", ctx);
+                render_paragraph(html, inlines, paragraph_class, classes, ("", ""), ctx);
             }
             Node::Target { .. } | Node::AnonymousTarget { .. } => {
                 render_target(html, node, ctx);

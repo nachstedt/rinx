@@ -5,6 +5,7 @@ use std::fmt::Write as _;
 use rinx_ast::{Checkbox, DefinitionListItem, Enumerator, ListItem, Node};
 
 use super::dispatch::render_inlines;
+use super::dispatch::render_nodes_with_lead;
 use super::option_list::render_option_list;
 use super::render_nodes;
 use super::source_line::{LineExtent, mark_source_lines};
@@ -79,21 +80,43 @@ fn render_list_items(html: &mut String, items: &[ListItem], ctx: &mut RenderCtx)
             }) => "<li class=\"task-list-item\">",
             Some(_) => "<li class=\"task-list-item enabled\">",
         });
-        let content = html.len();
-        render_nodes(html, &item.nodes, ctx);
-        if let Some(checkbox) = item.checkbox {
-            // Within the paragraph that the text of any task starts with.
-            let start_tag = html[content..].find('>');
-            let at = start_tag.map_or(content, |end| content + end + 1);
-            html.insert_str(at, &checkbox_tag(checkbox));
+        match item.checkbox {
+            None => render_nodes(html, &item.nodes, ctx),
+            Some(checkbox) => render_task(html, checkbox, &item.nodes, ctx),
         }
         let _ = writeln!(html, "</li>");
         mark_source_lines(html, from, item.block, LineExtent::Start, ctx.source_lines);
     }
 }
 
-/// The element of `checkbox`, as MyST-Parser writes it.
-fn checkbox_tag(checkbox: Checkbox) -> String {
+/// Renders the `nodes` of a task, with its box at the start of the paragraph
+/// that the text of any task starts with.
+///
+/// That text names the box for a screen reader. MyST-Parser leaves the box
+/// without a name, so do not "fix" the difference. The name points at the text
+/// instead of repeating it, so it is in the page's language and adds no words.
+/// Only the first paragraph is the name, not what an item holds below it.
+fn render_task(html: &mut String, checkbox: Checkbox, nodes: &[Node], ctx: &mut RenderCtx) {
+    match nodes.first() {
+        Some(Node::Paragraph { content, .. }) if !content.is_empty() => {
+            let id = ctx.id_allocator.allocate_numbered("task-label");
+            let lead = format!("{}<span id=\"{id}\">", checkbox_tag(checkbox, Some(&id)));
+            render_nodes_with_lead(html, nodes, &lead, "</span>", ctx);
+        }
+        _ => {
+            let from = html.len();
+            render_nodes(html, nodes, ctx);
+            let start_tag = html[from..].find('>');
+            let at = start_tag.map_or(from, |end| from + end + 1);
+            html.insert_str(at, &checkbox_tag(checkbox, None));
+        }
+    }
+}
+
+/// The element of `checkbox`, as MyST-Parser writes it, but named by the
+/// element with the `id` `named_by`.
+fn checkbox_tag(checkbox: Checkbox, named_by: Option<&str>) -> String {
+    let name = named_by.map_or_else(String::new, |id| format!("aria-labelledby=\"{id}\" "));
     let checked = if checkbox.is_checked {
         "checked=\"checked\" "
     } else {
@@ -104,7 +127,7 @@ fn checkbox_tag(checkbox: Checkbox) -> String {
     } else {
         "disabled=\"disabled\" "
     };
-    format!("<input class=\"task-list-item-checkbox\" {checked}{disabled}type=\"checkbox\">")
+    format!("<input class=\"task-list-item-checkbox\" {name}{checked}{disabled}type=\"checkbox\">")
 }
 
 /// Renders a definition list with `classes`, each item's `<dt>` naming its
@@ -622,15 +645,49 @@ mod tests {
         let expected = format!(
             "<ul class=\"contains-task-list\">\n\
              <li class=\"task-list-item\">\
-             <p>{input} disabled=\"disabled\" type=\"checkbox\">a</p>\n</li>\n\
+             <p>{input} aria-labelledby=\"task-label-1\" disabled=\"disabled\" type=\"checkbox\">\
+             <span id=\"task-label-1\">a</span></p>\n</li>\n\
              <li class=\"task-list-item enabled\">\
-             <p>{input} checked=\"checked\" type=\"checkbox\">a</p>\n</li>\n\
+             <p>{input} aria-labelledby=\"task-label-2\" checked=\"checked\" type=\"checkbox\">\
+             <span id=\"task-label-2\">a</span></p>\n</li>\n\
              <li><p>a</p>\n</li>\n\
              <li class=\"task-list-item\">\
              {input} checked=\"checked\" disabled=\"disabled\" type=\"checkbox\"></li>\n\
              </ul>\n"
         );
         assert_eq!(html, expected);
+    }
+
+    #[test]
+    fn test_only_the_first_paragraph_names_the_box_of_a_task() {
+        // Given
+        let paragraph = |text: &str| Node::paragraph(vec![InlineNode::Text(text.to_string())]);
+        let checkbox = Some(Checkbox {
+            is_checked: false,
+            is_enabled: false,
+        });
+        let task = |nodes| ListItem {
+            checkbox,
+            nodes,
+            block: None,
+        };
+        let list = Node::BulletList {
+            bullet: '-',
+            items: vec![
+                task(vec![paragraph("a"), paragraph("b")]),
+                task(vec![Node::paragraph(vec![])]),
+            ],
+            classes: Vec::new(),
+        };
+
+        // When
+        let doc = Document::new("test.md".to_string(), vec![list]);
+        let html = render(&doc, &ProjectIndex::default(), "test.md").html;
+
+        // Then the second paragraph is left out, and a task with no text is unnamed
+        assert!(html.contains("<span id=\"task-label-1\">a</span></p>\n<p>b</p>"));
+        assert!(html.contains("disabled=\"disabled\" type=\"checkbox\"></p>"));
+        assert_eq!(html.matches("aria-labelledby").count(), 1, "{html}");
     }
 
     #[test]
