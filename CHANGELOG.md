@@ -207,6 +207,9 @@ incompatible ways.
 
 ### Fixed
 
+- `.. default-role::` and the `default_role` of a `rinx_library` find an entity role
+  the schema declares as `Title`, `T` or `Title-Reference`. Bare text was read as a
+  title reference.
 - A transition (`----`) directly below a section title is reported as
   `transition.at-document-start`, as in docutils. One directly below the `:orphan:`
   or other fields at the top of a page no longer is.

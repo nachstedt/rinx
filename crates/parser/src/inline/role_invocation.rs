@@ -119,11 +119,12 @@ pub(crate) fn is_fixed_role_in(name: &str, ctx: &ParseCtx<'_>) -> bool {
     find_fixed_role(name, ctx.default_domain).is_some()
 }
 
-/// Whether `name` is a spelling of `:title-reference:` in the role table.
+/// Whether `name` means `:title-reference:` under `ctx`. A spelling of it does
+/// not where the schema declares a `Title` or `T` of its own.
 pub(crate) fn is_title_reference_role(name: &str, ctx: &ParseCtx<'_>) -> bool {
     matches!(
-        find_fixed_role(name, ctx.default_domain),
-        Some((FixedRole::TitleReference, _))
+        resolve_role(name, ctx.default_domain, ctx),
+        ResolvedRole::Fixed(FixedRole::TitleReference, _)
     )
 }
 
@@ -347,5 +348,18 @@ mod tests {
             assert!(is_title_reference_role(name, &py()), "{name}");
         }
         assert!(!is_title_reference_role("ref", &py()));
+    }
+
+    #[test]
+    fn test_is_title_reference_role_leaves_a_capitalized_name_to_the_entity_role() {
+        // Given
+        let schema = load_schema("[[role]]\nname = \"Title\"", &NoReservedNames).unwrap();
+        let ctx = py().with_schema(&schema);
+
+        // When / Then
+        assert!(!is_title_reference_role("Title", &ctx));
+        for name in ["title", "TITLE", "T"] {
+            assert!(is_title_reference_role(name, &ctx), "{name}");
+        }
     }
 }

@@ -58,6 +58,7 @@ impl DefaultRole {
     ///
     /// Any spelling of `title-reference` is that role itself, so a bare
     /// `` `text` `` under it is built exactly as one with no default would be.
+    /// An entity role the schema declares as `Title` is not a spelling of it.
     ///
     /// # Errors
     ///
