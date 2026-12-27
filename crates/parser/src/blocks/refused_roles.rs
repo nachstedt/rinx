@@ -12,6 +12,8 @@
 //! [`InlineNode::RefusedRole`] until this pass reaches it. So does a
 //! start-string of other inline markup that no end-string closes.
 
+use std::borrow::Cow;
+
 use rinx_ast::{
     Diagnostic, DiagnosticCode, DiagnosticSubject, DocutilsPepNumber, DocutilsRfcNumber,
     IndexEntryType, InlineNode, Node, NumberFormat, NumberReferenceRefusal, Registry,
@@ -173,9 +175,16 @@ pub(crate) fn refusal_diagnostic(
 }
 
 /// The role in `source`, the text it was refused in, as its author wrote it:
-/// `:pep:` or `{pep}`. It is called `name`.
-fn written_role<'s>(source: &'s str, name: &'s str) -> &'s str {
-    source.split_once('`').map_or(name, |(role, _)| role)
+/// `:pep:` or `{pep}`, before its text or after it. The default role, which
+/// `source` does not name, is called `name`.
+fn written_role<'s>(source: &'s str, name: &str) -> Cow<'s, str> {
+    let before = source.split_once('`').map(|(role, _)| role);
+    let after = source.rsplit_once('`').map(|(_, role)| role);
+    before
+        .into_iter()
+        .chain(after)
+        .find(|role| !role.is_empty())
+        .map_or_else(|| Cow::Owned(format!(":{name}:")), Cow::Borrowed)
 }
 
 /// What a link is reported with that would lead where none may.
@@ -522,7 +531,13 @@ mod tests {
         // Given / When / Then
         assert_eq!(written_role(":pep:`x`", "pep"), ":pep:");
         assert_eq!(written_role("{pep}``x``", "pep"), "{pep}");
-        assert_eq!(written_role("x", "pep"), "pep");
+        assert_eq!(written_role(r"`a\`b`:PEP:", "pep"), ":PEP:");
+    }
+
+    #[test]
+    fn test_written_role_names_a_default_role_the_source_leaves_out() {
+        // Given / When / Then
+        assert_eq!(written_role("`x`", "pep"), ":pep:");
     }
 
     #[test]

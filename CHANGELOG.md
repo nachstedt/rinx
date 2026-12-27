@@ -210,6 +210,9 @@ incompatible ways.
 - An entity schema declaring a role, type or section whose name no document can
   write, such as a role `a b`, is refused. It was accepted, and the role showed
   as text wherever it was used.
+- A role that refuses its text, such as `` `abc`:pep: ``, is shown as it is written.
+  One after its text, or left out for the default role, was shown as
+  `` :pep:`abc` ``.
 - `.. default-role::` and the `default_role` of a `rinx_library` find an entity role
   the schema declares as `Title`, `T` or `Title-Reference`. Bare text was read as a
   title reference.

@@ -230,9 +230,7 @@ pub(super) fn refused(source: &str, refusal: RoleRefusal) -> InlineNode {
 
 /// Builds the node for interpreted text whose `body` was written between
 /// backquotes, with `suffix_role` after them if one was. `source` is the
-/// whole construct as written, which is what a role this build does not know
-/// is refused and shown as. A role that refuses its text is shown with its
-/// name before the text, wherever it was written, or left out.
+/// whole construct as written, which a refused role is shown as.
 pub(super) fn handle_interpreted_text(
     source: MarkedText<'_>,
     body: MarkedText<'_>,
@@ -245,11 +243,6 @@ pub(super) fn handle_interpreted_text(
         return handle_title_reference_role(&body);
     };
     let resolved = resolve_role(name, default_domain, ctx);
-    let source = if resolved.is_known() {
-        body.after_role(name)
-    } else {
-        source
-    };
     let role = RoleInvocation {
         name,
         text: body,
@@ -745,14 +738,21 @@ mod tests {
     }
 
     #[test]
-    fn test_handle_interpreted_text_shows_a_refused_text_after_its_role() {
-        // Given / When
-        let node = interpreted("`x`:pep:", "x", Some("pep"), &ctx());
+    fn test_handle_interpreted_text_shows_a_refused_text_as_written() {
+        // Given
+        let base = ctx();
+        let role = DefaultRole::parse("pep", &base).unwrap();
+        let ctx = base.with_default_role(&role);
 
-        // Then
-        assert!(
-            matches!(&node, InlineNode::RefusedRole { text, .. } if text == ":pep:`x`"),
-            "{node:?}"
-        );
+        for (source, suffix_role) in [("`x`:rfc:", Some("rfc")), ("`x`", None)] {
+            // When
+            let node = interpreted(source, "x", suffix_role, &ctx);
+
+            // Then
+            assert!(
+                matches!(&node, InlineNode::RefusedRole { text, .. } if text == source),
+                "{node:?}"
+            );
+        }
     }
 }

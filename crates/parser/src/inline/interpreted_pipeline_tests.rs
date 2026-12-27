@@ -281,6 +281,64 @@ fn test_parse_reports_a_role_with_a_reference_suffix() {
 }
 
 #[test]
+fn test_parse_shows_a_role_that_refuses_its_text_as_written() {
+    // Given — every role that can refuse its text, after it and as the default
+    for (role, body) in [
+        ("pep", "abc"),
+        ("rfc", r"a\*c"),
+        ("cve", "abc"),
+        ("cwe", "abc"),
+        ("pep-reference", "abc"),
+        ("rfc-reference", "abc"),
+    ] {
+        let suffixed = format!("`{body}`:{role}:");
+        let bare = format!("`{body}`");
+        for (input, source) in [
+            (suffixed.clone(), suffixed),
+            (format!(".. default-role:: {role}\n\n{bare}"), bare),
+        ] {
+            // When
+            let doc = parse_document("test.rst", &input);
+
+            // Then
+            assert_eq!(
+                doc.nodes.last(),
+                Some(&Node::paragraph(vec![text(&source)])),
+                "{input}"
+            );
+            assert_eq!(doc.diagnostics.len(), 1, "{input}: {:?}", doc.diagnostics);
+            assert!(
+                doc.diagnostics[0]
+                    .message
+                    .starts_with(&format!(":{role}: ")),
+                "{input}: {}",
+                doc.diagnostics[0].message
+            );
+        }
+    }
+}
+
+#[test]
+fn test_parse_names_an_index_role_written_after_a_malformed_entry() {
+    // Given
+    for input in [
+        "`a <pair: a>`:index:",
+        ".. default-role:: index\n\n`a <pair: a>`",
+    ] {
+        // When
+        let doc = parse_document("test.rst", input);
+
+        // Then
+        assert_eq!(doc.diagnostics.len(), 1, "{input}: {:?}", doc.diagnostics);
+        assert!(
+            doc.diagnostics[0].message.starts_with(":index: "),
+            "{input}: {}",
+            doc.diagnostics[0].message
+        );
+    }
+}
+
+#[test]
 fn test_parse_records_where_interpreted_text_was_written() {
     // Given — a default role whose node carries a span
     let input = ".. default-role:: ref\n\nSee `label` now.\n";
