@@ -751,6 +751,8 @@ diagnostic_codes! {
     /// In a Bazel build a toctree is a dependency, so this fails the build
     /// even when another library of the site holds the document; `.. noqa:`
     /// cannot silence it, being a fault of the build file, not the document.
+    /// Also given for an entry ending in the other format's suffix (`page.md`
+    /// where the document is `page.rst`); there the entry is what to correct.
     ToctreeUndeclaredDependency => "toctree.undeclared-dependency",
     /// A `:glob:` pattern matching no document of its library or the
     /// libraries in its `deps`. Fails a Bazel build as an undeclared entry
