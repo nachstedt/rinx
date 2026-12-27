@@ -225,18 +225,16 @@ pub(crate) struct RenderCtx<'a> {
     /// `:force:` from the `.. highlight::` in force, which suppresses the
     /// highlighting diagnostics for every block inheriting it.
     pub highlight_force: bool,
-    /// The `id` each top-level heading, label and `:name:` of the document
+    /// The `id` each section, label and `:name:` of the document
     /// carries. The analyzer fills the index from the same answer, so a link
     /// in the navigation or a `:ref:` and the anchor it lands on cannot drift.
     pub anchors: &'a rinx_ast::DocumentAnchors,
-    /// Whether the node list being rendered is the document's own top level.
-    /// Only there is a heading a *section* with an id; a heading nested in a
-    /// directive body is not one. `render_nodes` clears this for the duration
-    /// of any nested list and restores it afterwards.
-    pub at_top_level: bool,
+    /// The section that the first heading of the page starts, which is the
+    /// document's title.
+    pub title_section: Option<&'a rinx_ast::SectionId>,
     /// The section being rendered, whatever box of it is — what the
-    /// `:local:` of a `.. contents::` lists. `None` before the first heading.
-    pub current_section: Option<rinx_ast::SectionId>,
+    /// `:local:` of a `.. contents::` lists.
+    pub current_section: Rc<blocks::CurrentSection>,
     /// Where a heading should link back to, for a `.. contents::` covering it
     /// with `:backlinks:` other than `none`, keyed by the heading's own id.
     ///
@@ -550,8 +548,8 @@ pub fn render_with_page_assets(
         linenothreshold: None,
         highlight_force: false,
         anchors: &anchors,
-        at_top_level: true,
-        current_section: None,
+        title_section: blocks::title_section(&doc.nodes, &anchors),
+        current_section: Rc::new(blocks::CurrentSection::before_the_first(&doc.nodes)),
         contents_backlinks: &mut contents_backlinks,
         id_allocator: &mut id_allocator,
         target_ids: &mut std::collections::BTreeSet::new(),

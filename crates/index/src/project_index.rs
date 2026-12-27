@@ -581,6 +581,7 @@ mod tests {
             "guide.rst".to_string(),
             crate::DocumentOutline {
                 title_section: None,
+                object_sections: Vec::new(),
                 sections: vec![crate::OutlineSection {
                     title: "Setup".to_string(),
                     id: rinx_ast::SectionId::from_title("Setup"),

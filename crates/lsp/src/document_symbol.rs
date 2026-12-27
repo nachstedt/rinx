@@ -4,8 +4,8 @@
 //!
 //! Read from the document's latest parse, so the outline never waits for the
 //! render tier, and placed by the spans the parser records on each definition
-//! (`docs/decisions/045-definition-spans.md`). Only a top-level heading is a
-//! section, as in the analyzer's outline. A definition an `.. include::`
+//! (`docs/decisions/045-definition-spans.md`). A heading in the content of a
+//! domain object starts a section in that object. A definition an `.. include::`
 //! brought in is placed on that `.. include::` line, since every range of an
 //! outline lies in its own document.
 //!
@@ -16,8 +16,8 @@
 
 use lsp_types::{Location, Range, SymbolKind, Uri};
 use rinx_ast::{
-    BlockId, BlockKind, CObjectType, Child, Directive, Document, DomainObjectBody, Node,
-    ObjectType, OpenSections, Position, PyObjectType, SourceMap, Span, StdObjectType,
+    BlockId, BlockKind, CObjectType, Child, Directive, Document, DocumentAnchors, DomainObjectBody,
+    Node, ObjectType, OpenSections, Position, PyObjectType, SourceMap, Span, StdObjectType,
     for_each_child, inline_plain_text,
 };
 use rinx_scope::{DefinitionNames, DocumentScopes};
@@ -83,14 +83,14 @@ pub fn document_outline(
 ) -> Vec<OutlineSymbol> {
     let lines: Vec<&str> = text.lines().collect();
     let outline = Outline {
-        document,
         source_map,
         text,
         lines: &lines,
         encoding,
         scopes: DocumentScopes::of(&document.nodes),
+        anchors: DocumentAnchors::of(&document.nodes),
     };
-    let mut roots = outline.sections();
+    let mut roots = outline.sections(&document.nodes, outline.document_end());
     for symbol in &mut roots {
         contain(symbol);
     }
@@ -162,25 +162,29 @@ fn contain(symbol: &mut OutlineSymbol) {
 
 /// What building one document's outline reads.
 struct Outline<'a> {
-    document: &'a Document,
     source_map: &'a SourceMap,
     text: &'a str,
     lines: &'a [&'a str],
     encoding: PositionEncoding,
     scopes: DocumentScopes<'a>,
+    anchors: DocumentAnchors,
 }
 
 impl Outline<'_> {
-    /// The document's sections, nested by level, each holding the symbols
-    /// written under it; the symbols before the first section come first.
-    fn sections(&self) -> Vec<OutlineSymbol> {
+    /// The sections of `nodes`, the document's own or the content of a domain
+    /// object, which reach up to `end`. They are nested by level, each holding
+    /// the symbols written under it; the symbols before the first section come
+    /// first.
+    fn sections(&self, nodes: &[Node], end: lsp_types::Position) -> Vec<OutlineSymbol> {
         let mut open: OpenSections<OutlineSymbol> = OpenSections::default();
         let mut roots: Vec<OutlineSymbol> = Vec::new();
-        for node in &self.document.nodes {
+        for node in nodes {
             let written = self
                 .placed(self.block_lines(node.block()))
                 .map(|span| self.range_of(span));
-            if matches!(node, Node::Heading { .. }) && written.is_none() {
+            if matches!(node, Node::Heading { .. })
+                && (written.is_none() || self.anchors.section(node).is_none())
+            {
                 continue;
             }
             if let Some(kept) = node.sections_kept_open() {
@@ -209,7 +213,6 @@ impl Outline<'_> {
                 self.symbols_of(node, held);
             }
         }
-        let end = self.document_end();
         open.close_deeper_than(0, |section, parent| {
             attach(section, end, parent, &mut roots);
         });
@@ -223,11 +226,13 @@ impl Outline<'_> {
                 directive: Directive::DomainObject { object },
                 block,
             } => {
-                let mut children = Vec::new();
-                for child in object.body() {
-                    self.symbols_of(child, &mut children);
-                }
-                match self.object_symbol(object, self.block_lines(*block), children) {
+                let span = self.block_lines(*block);
+                let end = self.placed(span).map_or_else(
+                    || lsp_types::Position::new(0, 0),
+                    |marker| self.block_range(marker).end,
+                );
+                let children = self.sections(object.body(), end);
+                match self.object_symbol(object, span, children) {
                     Ok(symbol) => out.push(symbol),
                     // An object with no position still holds what it holds.
                     Err(children) => out.extend(children),
@@ -893,6 +898,19 @@ API
         assert_eq!(
             symbol_kind(ObjectType::Py(PyObjectType::Data)),
             SymbolKind::VARIABLE
+        );
+    }
+
+    #[test]
+    fn test_a_heading_in_an_object_is_a_section_in_it() {
+        // Given — one in a note is misplaced, and no section
+        let text = "# Page\n\n```{py:class} K\n## Usage\n\n### Deep\n\nText.\n```\n\n\
+                    ```{eval-rst}\n.. note::\n\n   Lost\n   ----\n```\n";
+
+        // When / Then
+        assert_eq!(
+            markdown_sections(text),
+            "Page 0-15\n K 2-8\n  Usage 3-8\n   Deep 5-8\n"
         );
     }
 }

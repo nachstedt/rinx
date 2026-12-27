@@ -88,24 +88,10 @@ pub(crate) fn render_nodes_with_paragraph_class(
     paragraph_class: Option<&str>,
     ctx: &mut RenderCtx<'_>,
 ) {
-    // Only the document's own top level holds sections, so only there does a
-    // heading carry an `id`. Clearing the flag for the duration of this list's
-    // nested bodies — and restoring it after — keeps a heading inside an
-    // admonition or a list item from claiming a section anchor that belongs to
-    // the top-level heading at the same index.
-    let at_top_level = std::mem::replace(&mut ctx.at_top_level, false);
-    // A document's first heading is its *title*, which the outline unwraps —
-    // so its number is the document's own rather than a section's.
-    let title_index = nodes
-        .iter()
-        .position(|node| matches!(node, Node::Heading { .. }))
-        .unwrap_or(usize::MAX);
-    let mut sections = PageSections::default();
-    for (index, node) in nodes.iter().enumerate() {
+    let mut sections = PageSections::inside(&ctx.current_section);
+    for node in nodes {
         let from = html.len();
-        if at_top_level {
-            sections.pass(nodes, index, from, ctx);
-        }
+        sections.pass(node, from, ctx);
         match node {
             Node::Heading {
                 level,
@@ -114,11 +100,14 @@ pub(crate) fn render_nodes_with_paragraph_class(
                 classes,
                 ..
             } => {
-                let id = ctx.current_section.clone().filter(|_| at_top_level);
                 render_slug_anchor(html, slug.as_ref(), ctx);
+                // A document's first heading is its *title*, which the outline
+                // unwraps — so its number is the document's own rather than a
+                // section's.
+                let id = ctx.anchors.section(node);
                 let id = HeadingId {
-                    id: id.as_ref(),
-                    is_title: index == title_index,
+                    id,
+                    is_title: id.is_some() && id == ctx.title_section,
                 };
                 render_heading(html, *level, text, id, classes, ctx);
             }
@@ -196,7 +185,6 @@ pub(crate) fn render_nodes_with_paragraph_class(
             ctx.source_lines,
         );
     }
-    ctx.at_top_level = at_top_level;
 }
 
 /// What the page knows a heading by.

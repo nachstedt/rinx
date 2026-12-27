@@ -337,7 +337,8 @@ inline elements, it puts a space between the type, title and id in an entity's
 header, which only the stylesheet sets apart.
 
 Pagefind takes a section to end at the next heading. Where a page goes on behind
-an embedded text (ADR-054, section 6), the file therefore repeats the heading
+an embedded text (ADR-054, section 6), or behind a domain object with sections
+in its content, the file therefore repeats the heading
 around it, empty and with its title in `data-pagefind-title`: what follows is
 found in the right section, and no word counts twice.
 

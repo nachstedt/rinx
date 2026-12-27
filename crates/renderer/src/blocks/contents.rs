@@ -166,9 +166,13 @@ pub(crate) fn render_contents_directive(
     // written in, or the whole document's before its first heading.
     let local_root = ctx
         .current_section
+        .id
         .as_ref()
         .filter(|_| contents.options.local)
-        .and_then(|id| find_section(&outline.sections, id));
+        .and_then(|id| {
+            find_section(&outline.sections, id)
+                .or_else(|| find_section(&outline.object_sections, id))
+        });
 
     let (root_sections, show_title) = match local_root {
         // `:local:` suppresses the *default* title, but an explicit one is
@@ -280,6 +284,7 @@ mod tests {
         ];
         let outline = DocumentOutline {
             title_section: None,
+            object_sections: Vec::new(),
             sections: vec![section("Overview", vec![]), section("Reference", vec![])],
         };
 
@@ -306,6 +311,7 @@ mod tests {
         ];
         let outline = DocumentOutline {
             title_section: None,
+            object_sections: Vec::new(),
             sections: vec![section("Overview", vec![])],
         };
 
@@ -334,6 +340,7 @@ mod tests {
         ];
         let outline = DocumentOutline {
             title_section: None,
+            object_sections: Vec::new(),
             sections: vec![section("Overview", vec![])],
         };
 
@@ -370,6 +377,7 @@ mod tests {
         ];
         let outline = DocumentOutline {
             title_section: None,
+            object_sections: Vec::new(),
             sections: vec![section("Guide", vec![section("Setup", vec![])])],
         };
 
@@ -395,6 +403,7 @@ mod tests {
         ];
         let outline = DocumentOutline {
             title_section: None,
+            object_sections: Vec::new(),
             sections: vec![section("Guide", vec![section("Setup", vec![])])],
         };
 
@@ -421,6 +430,7 @@ mod tests {
         ];
         let outline = DocumentOutline {
             title_section: None,
+            object_sections: Vec::new(),
             sections: vec![
                 section("Basics", vec![]),
                 section("Advanced", vec![section("Details", vec![])]),
@@ -459,6 +469,7 @@ mod tests {
         let embedded = section("Embedded", vec![section("Deeper", vec![])]);
         let outline = DocumentOutline {
             title_section: None,
+            object_sections: Vec::new(),
             sections: vec![section("Around", vec![embedded]), section("Other", vec![])],
         };
 
@@ -493,6 +504,7 @@ mod tests {
         ];
         let outline = DocumentOutline {
             title_section: None,
+            object_sections: Vec::new(),
             sections: vec![
                 section("Basics", vec![]),
                 section("Advanced", vec![section("Details", vec![])]),
@@ -520,6 +532,7 @@ mod tests {
         ];
         let outline = DocumentOutline {
             title_section: None,
+            object_sections: Vec::new(),
             sections: vec![section("Advanced", vec![section("Details", vec![])])],
         };
 
@@ -549,6 +562,7 @@ mod tests {
         ];
         let outline = DocumentOutline {
             title_section: None,
+            object_sections: Vec::new(),
             sections: vec![section("Advanced", vec![section("Details", vec![])])],
         };
 
@@ -574,6 +588,7 @@ mod tests {
         ];
         let outline = DocumentOutline {
             title_section: None,
+            object_sections: Vec::new(),
             sections: vec![section("Overview", vec![])],
         };
 
@@ -603,6 +618,7 @@ mod tests {
         ];
         let outline = DocumentOutline {
             title_section: None,
+            object_sections: Vec::new(),
             sections: vec![section("Overview", vec![])],
         };
 
@@ -635,6 +651,7 @@ mod tests {
         ];
         let outline = DocumentOutline {
             title_section: None,
+            object_sections: Vec::new(),
             sections: vec![section("Overview", vec![])],
         };
 
@@ -654,6 +671,7 @@ mod tests {
         ];
         let outline = DocumentOutline {
             title_section: None,
+            object_sections: Vec::new(),
             sections: vec![section("Overview", vec![])],
         };
 
@@ -688,6 +706,7 @@ mod tests {
         ];
         let outline = DocumentOutline {
             title_section: None,
+            object_sections: Vec::new(),
             sections: vec![section("Overview", vec![])],
         };
 
@@ -717,6 +736,7 @@ mod tests {
         ];
         let outline = DocumentOutline {
             title_section: None,
+            object_sections: Vec::new(),
             sections: vec![section("Overview", vec![])],
         };
 
@@ -743,6 +763,7 @@ mod tests {
         ];
         let outline = DocumentOutline {
             title_section: None,
+            object_sections: Vec::new(),
             sections: vec![section("Overview", vec![])],
         };
 
@@ -791,5 +812,44 @@ mod tests {
         // Given / When / Then
         assert!(within_depth(2, Some(2)));
         assert!(!within_depth(3, Some(2)));
+    }
+
+    #[test]
+    fn test_render_contents_local_in_an_object_lists_what_is_below_its_section() {
+        // Given
+        let nodes = vec![Node::directive(Directive::DomainObject {
+            object: rinx_ast::DomainObjectBody::PyModule {
+                name: "pkg".to_string(),
+                options: rinx_ast::ModuleOptions::default(),
+                body: vec![
+                    heading(2, "Usage"),
+                    Node::directive(Directive::Contents(Contents {
+                        title_name: None,
+                        title: None,
+                        options: ContentsOptions {
+                            local: true,
+                            ..ContentsOptions::default()
+                        },
+                    })),
+                    heading(3, "Deeper"),
+                ],
+            },
+        })];
+        let outline = DocumentOutline {
+            title_section: None,
+            object_sections: vec![section("Usage", vec![section("Deeper", vec![])])],
+            sections: vec![section("Elsewhere", vec![])],
+        };
+
+        // When
+        let html = render_document(nodes, outline);
+
+        // Then
+        assert!(html.contains("href=\"#deeper\">Deeper</a>"), "{html}");
+        assert!(
+            html.contains("<h3 id=\"deeper\"><a class=\"toc-backref\""),
+            "{html}"
+        );
+        assert!(!html.contains("elsewhere"), "{html}");
     }
 }

@@ -3,7 +3,7 @@ use std::collections::BTreeSet;
 use rinx_ast::{
     Child, Directive, Document, DocumentAnchors, IndexEntry, InlineNode, Node, SourceMap,
     TargetName, collect_toctrees, duplicate_explicit_targets, explicit_targets, for_each_child,
-    for_each_inline_list, for_each_target_title, inline_nodes,
+    for_each_inline_list, for_each_target_title, inline_nodes, page_title,
 };
 use rinx_index::{
     DefinitionKey, DefinitionSites, EquationLocation, GenIndexEntry, GenIndexRedirect,
@@ -59,14 +59,8 @@ pub(crate) fn analyze_with_definitions<'m>(
     if doc.is_left_out_of_search() {
         index.no_search_documents.insert(doc.path.clone());
     }
-    let mut found_title = false;
-    for node in &doc.nodes {
-        if !found_title && let Node::Heading { level: 1, text, .. } = node {
-            index
-                .document_titles
-                .insert(doc.path.clone(), rinx_ast::inline_plain_text(text));
-            found_title = true;
-        }
+    if let Some(title) = page_title(&doc.nodes) {
+        index.document_titles.insert(doc.path.clone(), title);
     }
     let anchors = DocumentAnchors::of(&doc.nodes);
     record_section_spans(&doc.nodes, &anchors, &mut spans);
@@ -201,8 +195,8 @@ fn record_section_spans(
     anchors: &DocumentAnchors,
     spans: &mut DefinitionSpans<'_>,
 ) {
-    for (position, id) in anchors.sections() {
-        if let Some(Node::Heading { block, .. }) = nodes.get(*position) {
+    for (heading, id) in anchors.section_headings(nodes) {
+        if let Node::Heading { block, .. } = heading {
             let lines = spans.block_lines(*block);
             spans.record(DefinitionKey::Section(id.clone()), lines);
         }

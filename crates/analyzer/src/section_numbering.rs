@@ -328,6 +328,7 @@ mod tests {
                 DocumentOutline {
                     sections,
                     title_section: None,
+                    object_sections: Vec::new(),
                 },
             );
             self
@@ -372,6 +373,7 @@ mod tests {
             DocumentOutline {
                 sections: vec![section("Install", vec![])],
                 title_section: None,
+                object_sections: Vec::new(),
             },
         );
 

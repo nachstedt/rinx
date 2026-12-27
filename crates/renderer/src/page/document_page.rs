@@ -6,7 +6,7 @@
 //! not write.
 
 use anyhow::Result;
-use rinx_ast::{Document, Node, inline_plain_text};
+use rinx_ast::Document;
 use rinx_index::ProjectIndex;
 
 use super::layout::{PageMeta, render_page};
@@ -17,14 +17,7 @@ use crate::config::SiteConfig;
 /// or empty when it has none.
 #[must_use]
 pub fn page_title(document: &Document) -> String {
-    document
-        .nodes
-        .iter()
-        .find_map(|node| match node {
-            Node::Heading { level: 1, text, .. } => Some(inline_plain_text(text)),
-            _ => None,
-        })
-        .unwrap_or_default()
+    rinx_ast::page_title(&document.nodes).unwrap_or_default()
 }
 
 /// The page of `document`, which rendered to `output`, as the page at
@@ -64,6 +57,7 @@ pub fn render_document_page(
 #[cfg(test)]
 mod tests {
     use super::*;
+    use rinx_ast::Node;
 
     #[test]
     fn test_page_title_is_the_first_level_one_heading() {

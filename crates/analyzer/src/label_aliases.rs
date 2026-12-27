@@ -7,11 +7,11 @@
 //! label of what the target leads to in the end, with that element's title
 //! and number. One leading to a URL is no label at all.
 
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 
 use rinx_ast::{
-    DocumentAnchors, ExplicitTargetKind, LinkDestination, Node, TargetName, WrittenDestinations,
-    explicit_targets, inline_plain_text,
+    DocumentAnchors, ExplicitTargetKind, LinkDestination, Node, SectionId, TargetName,
+    WrittenDestinations, explicit_targets, inline_plain_text,
 };
 use rinx_index::{AliasedTarget, NumrefSubject, NumrefTarget, ProjectIndex};
 
@@ -42,6 +42,7 @@ pub(super) fn index_label_aliases(
         .map(|target| &target.name)
         .collect();
     let sections = anchors.sections_by_title(nodes);
+    let titles = section_titles(nodes, anchors);
     for target in &targets {
         let Some(LinkDestination::Name(next)) = target.destination() else {
             continue;
@@ -68,18 +69,17 @@ pub(super) fn index_label_aliases(
                 .or_default()
                 .insert(doc_path.to_string());
         } else {
-            record_alias(&target.name, aliased, nodes, anchors, doc_path, index);
+            record_alias(&target.name, aliased, &titles, doc_path, index);
         }
     }
 }
 
 /// Records `alias`, defined in the document at `doc_path`, as a target
-/// standing for `aliased`.
+/// standing for `aliased`. `titles` are those of the document's sections.
 fn record_alias(
     alias: &TargetName,
     aliased: AliasedTarget,
-    nodes: &[Node],
-    anchors: &DocumentAnchors,
+    titles: &BTreeMap<&SectionId, String>,
     doc_path: &str,
     index: &mut ProjectIndex,
 ) {
@@ -91,7 +91,7 @@ fn record_alias(
         ),
         AliasedTarget::Section(id) => (
             id.as_str().to_string(),
-            section_title(nodes, anchors, id),
+            titles.get(id).cloned(),
             Some(NumrefTarget {
                 doc_path: doc_path.to_string(),
                 subject: NumrefSubject::Section(id.clone()),
@@ -109,17 +109,18 @@ fn record_alias(
     index.target_aliases.insert(alias.clone(), aliased);
 }
 
-/// The title of the section of `nodes` whose id is `id`.
-fn section_title(
-    nodes: &[Node],
-    anchors: &DocumentAnchors,
-    id: &rinx_ast::SectionId,
-) -> Option<String> {
-    let (position, _) = anchors.sections().iter().find(|(_, found)| *found == id)?;
-    match nodes.get(*position)? {
-        Node::Heading { text, .. } => Some(inline_plain_text(text)),
-        _ => None,
-    }
+/// The title of each section of `nodes`, a document's, by its id.
+fn section_titles<'a>(
+    nodes: &'a [Node],
+    anchors: &'a DocumentAnchors,
+) -> BTreeMap<&'a SectionId, String> {
+    let headings = anchors.section_headings(nodes).into_iter();
+    headings
+        .filter_map(|(heading, id)| match heading {
+            Node::Heading { text, .. } => Some((id, inline_plain_text(text))),
+            _ => None,
+        })
+        .collect()
 }
 
 #[cfg(test)]
@@ -217,18 +218,19 @@ mod tests {
     }
 
     #[test]
-    fn test_section_title_is_none_for_an_id_the_document_lacks() {
+    fn test_section_titles_are_by_id_and_include_those_in_objects() {
         // Given
-        let nodes = [];
+        let source = "Two\n===\n\n.. py:class:: K\n\n   Two\n   ---\n";
+        let ctx = rinx_parser::ParseCtx::default();
+        let nodes = rinx_parser::parse("page.rst", source, &ctx).document.nodes;
+        let anchors = DocumentAnchors::of(&nodes);
 
-        // When / Then
-        assert_eq!(
-            section_title(
-                &nodes,
-                &DocumentAnchors::of(&nodes),
-                &rinx_ast::SectionId::from_title("x")
-            ),
-            None
-        );
+        // When
+        let titles = section_titles(&nodes, &anchors);
+
+        // Then
+        let ids: Vec<&str> = titles.keys().map(|id| id.as_str()).collect();
+        assert_eq!(ids, ["two", "two-1"]);
+        assert!(titles.values().all(|title| title == "Two"));
     }
 }

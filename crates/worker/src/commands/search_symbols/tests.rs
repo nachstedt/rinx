@@ -39,6 +39,7 @@ fn outline(index: &mut ProjectIndex, doc_path: &str, sections: Vec<OutlineSectio
         DocumentOutline {
             sections,
             title_section: None,
+            object_sections: Vec::new(),
         },
     );
 }
@@ -383,6 +384,7 @@ fn test_a_title_heading_is_left_out_but_not_the_sections_below_it() {
         DocumentOutline {
             sections,
             title_section,
+            object_sections: Vec::new(),
         },
     );
 
@@ -392,6 +394,33 @@ fn test_a_title_heading_is_left_out_but_not_the_sections_below_it() {
         [
             row("section", "Appendix", "appendix"),
             row("section", "Guide", "guide-1"),
+        ]
+    );
+}
+
+#[test]
+fn test_a_section_in_the_content_of_an_object_is_found() {
+    // Given
+    let mut index = index_of(&[("a.rst", Some("Guide"))]);
+    let sections = vec![section(
+        "Usage",
+        "usage",
+        vec![section("Deep", "deep", vec![])],
+    )];
+    index.document_outlines.insert(
+        "a.rst".to_string(),
+        DocumentOutline {
+            object_sections: sections,
+            ..DocumentOutline::default()
+        },
+    );
+
+    // When / Then
+    assert_eq!(
+        labelled(&index),
+        [
+            row("section", "Deep", "deep"),
+            row("section", "Usage", "usage"),
         ]
     );
 }

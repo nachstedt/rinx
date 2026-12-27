@@ -207,6 +207,11 @@ incompatible ways.
 
 ### Fixed
 
+- A heading in the content of a domain object, such as `.. py:class::`, has an `id`
+  like any other, so references, links and the search lead to it. A later heading
+  of the same title gets a number: `usage-1`. Toctrees and `.. contents::` list
+  those in a `.. py:module::`, and the first may be the title of the page, as in
+  Sphinx.
 - A `!` in front of the text of `ref`, `term`, `option`, `eq` and entity roles shows
   that text without a link, as in Sphinx: `` :ref:`!later` ``. The link was reported as
   broken or, with a `<target>` that exists, led there and showed the `!`. `any` shows

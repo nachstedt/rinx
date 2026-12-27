@@ -72,7 +72,7 @@ pub(super) fn render_cmdoption(
         );
     }
     let _ = write!(html, "  <dd>");
-    crate::render_nodes(html, obj.body(), ctx);
+    crate::blocks::render_object_content(html, obj.body(), ctx);
     let _ = writeln!(html, "</dd>");
     let _ = writeln!(html, "</dl>");
 }
