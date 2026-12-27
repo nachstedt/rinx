@@ -282,6 +282,8 @@ Directives
      - - ``:class:`` is not supported.
        - The title an entry gives to a page with several top-level titles
          replaces the first of them; Sphinx ignores it.
+       - An entry with a suffix names only a document of that format:
+         ``page.md`` does not name ``page.rst``, as it does in Sphinx.
        - A page too deep for ``:numbered: 2`` in one toctree gets its number
          from another that lists it higher up; Sphinx may leave it without one.
        - A page or section whose title shows no text, such as only an image

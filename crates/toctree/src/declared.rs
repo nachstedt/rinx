@@ -17,7 +17,7 @@ use rinx_ast::{
     Diagnostic, DiagnosticCode, DiagnosticSubject, Document, UndeclaredEntry, collect_toctrees,
 };
 
-use crate::resolve::{UnmatchedKind, expand_toctree};
+use crate::resolve::{OtherFormat, UnmatchedEntry, UnmatchedKind, expand_toctree};
 
 /// The documents a library's toctrees may name: its own and its direct
 /// dependencies', each by its path from the source root.
@@ -44,33 +44,58 @@ pub fn undeclared_toctree_entries(doc: &Document, declared: &DeclaredDocuments) 
     for toctree in collect_toctrees(&doc.nodes) {
         let (_, unmatched) = expand_toctree(toctree, &doc.path, &declared.0);
         for entry in unmatched {
-            let (code, message, needed) = match entry.kind {
-                UnmatchedKind::MissingDocument => (
-                    DiagnosticCode::ToctreeUndeclaredDependency,
-                    format!(
-                        "toctree entry '{}' names a document of no library in this library's \
-                         deps — if this is a Bazel build, add its rinx_library to `deps`",
-                        entry.text
-                    ),
-                    UndeclaredEntry::Document(entry.resolved),
-                ),
-                UnmatchedKind::GlobMatchedNothing => (
-                    DiagnosticCode::ToctreeGlobMatchesNoDependency,
-                    format!(
-                        "toctree glob '{}' matches no document of this library or its deps — if \
-                         this is a Bazel build, add the rinx_library holding them to `deps`",
-                        entry.text
-                    ),
-                    UndeclaredEntry::Glob(entry.resolved),
-                ),
+            let code = match entry.kind {
+                UnmatchedKind::MissingDocument => DiagnosticCode::ToctreeUndeclaredDependency,
+                UnmatchedKind::GlobMatchedNothing => DiagnosticCode::ToctreeGlobMatchesNoDependency,
             };
-            found.push(
-                Diagnostic::at(code, message, entry.span)
-                    .about(DiagnosticSubject::UndeclaredToctreeEntry(needed)),
-            );
+            found.push(match &entry.other_format {
+                // No dependency would help: the document is declared.
+                Some(other) => {
+                    Diagnostic::at(code, other_format_message(&entry, other), entry.span)
+                }
+                None => missing_dependency(code, entry),
+            });
         }
     }
     found
+}
+
+/// What is said about an entry whose suffix keeps it from naming the declared
+/// document `other`.
+fn other_format_message(entry: &UnmatchedEntry, other: &OtherFormat) -> String {
+    let (what, names) = match entry.kind {
+        UnmatchedKind::MissingDocument => ("entry", "names"),
+        UnmatchedKind::GlobMatchedNothing => ("glob", "matches"),
+    };
+    format!(
+        "toctree {what} '{}' {names} no document of this library or its deps: {}",
+        entry.text,
+        other.advice()
+    )
+}
+
+/// The error for an entry that needs a dependency the library lacks.
+fn missing_dependency(code: DiagnosticCode, entry: UnmatchedEntry) -> Diagnostic {
+    let (message, needed) = match entry.kind {
+        UnmatchedKind::MissingDocument => (
+            format!(
+                "toctree entry '{}' names a document of no library in this library's \
+                 deps — if this is a Bazel build, add its rinx_library to `deps`",
+                entry.text
+            ),
+            UndeclaredEntry::Document(entry.resolved),
+        ),
+        UnmatchedKind::GlobMatchedNothing => (
+            format!(
+                "toctree glob '{}' matches no document of this library or its deps — if \
+                 this is a Bazel build, add the rinx_library holding them to `deps`",
+                entry.text
+            ),
+            UndeclaredEntry::Glob(entry.resolved),
+        ),
+    };
+    Diagnostic::at(code, message, entry.span)
+        .about(DiagnosticSubject::UndeclaredToctreeEntry(needed))
 }
 
 #[cfg(test)]
@@ -320,5 +345,86 @@ mod tests {
 
         // Then
         assert!(found.is_empty(), "{found:?}");
+    }
+
+    #[test]
+    fn test_names_the_declared_document_of_the_other_format_instead_of_deps() {
+        // Given
+        let doc = index_with(toctree_of(&["team_a.md"]));
+        let declared = DeclaredDocuments::at_paths(["docs/team_a.rst"]);
+
+        // When
+        let found = undeclared_toctree_entries(&doc, &declared);
+
+        // Then
+        assert_eq!(
+            found[0].message,
+            "toctree entry 'team_a.md' names no document of this library or its deps: there is \
+             'docs/team_a.rst', which the entry 'team_a' names"
+        );
+        assert_eq!(found[0].subject, None);
+    }
+
+    #[test]
+    fn test_names_a_declared_document_of_the_other_format_for_a_glob() {
+        // Given
+        let doc = index_with(globbing_toctree("team_*.md"));
+        let declared = DeclaredDocuments::at_paths(["docs/team_a.rst"]);
+
+        // When
+        let found = undeclared_toctree_entries(&doc, &declared);
+
+        // Then
+        assert_eq!(
+            found[0].message,
+            "toctree glob 'team_*.md' matches no document of this library or its deps: there is \
+             'docs/team_a.rst', which the entry 'team_*' names"
+        );
+        assert_eq!(found[0].subject, None);
+    }
+
+    /// An unmatched entry `text` of `kind`.
+    fn unmatched(kind: UnmatchedKind, text: &str) -> UnmatchedEntry {
+        UnmatchedEntry {
+            kind,
+            text: text.to_string(),
+            resolved: format!("docs/{text}"),
+            other_format: None,
+            span: Some(entry_span()),
+        }
+    }
+
+    #[test]
+    fn test_other_format_message_names_the_entry_and_what_to_write() {
+        // Given
+        let other = OtherFormat {
+            doc_path: "docs/a.rst".to_string(),
+            write: "a".to_string(),
+        };
+
+        // When
+        let message =
+            other_format_message(&unmatched(UnmatchedKind::MissingDocument, "a.md"), &other);
+
+        // Then
+        assert!(message.starts_with("toctree entry 'a.md' names no document"));
+        assert!(message.ends_with(&other.advice()), "{message}");
+    }
+
+    #[test]
+    fn test_missing_dependency_records_what_the_entry_resolved_to() {
+        // Given
+        let entry = unmatched(UnmatchedKind::GlobMatchedNothing, "a/*");
+
+        // When
+        let found = missing_dependency(DiagnosticCode::ToctreeGlobMatchesNoDependency, entry);
+
+        // Then
+        assert_eq!(
+            found.subject,
+            Some(DiagnosticSubject::UndeclaredToctreeEntry(
+                UndeclaredEntry::Glob("docs/a/*".to_string())
+            ))
+        );
     }
 }
