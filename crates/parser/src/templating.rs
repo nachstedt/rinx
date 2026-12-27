@@ -209,8 +209,8 @@ impl TemplateLoader for ParseFileTemplates<'_, '_> {
         self.0
             .load_file(&from_root, None)
             .map(|file| LoadedTemplate {
-                id: file.id,
-                text: file.text,
+                id: file.id.clone(),
+                text: file.text.clone(),
             })
     }
 }

@@ -728,6 +728,9 @@ incompatible ways.
 - A very long line is read in time proportional to its length. One of 320 kB with
   many roles, links or tabs took up to five seconds, and now takes 0.2 at most. The
   same goes for a line of many expressions on a page with `jinja = True`.
+- A page of many includes is read in time proportional to their number, also when
+  a file includes itself again and again. A file named by several directives of a
+  page is read only once.
 
 ## [0.2.1] - 2026-12-14
 

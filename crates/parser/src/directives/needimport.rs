@@ -239,7 +239,7 @@ fn load_needs_file(
         )
     })?;
     Ok(NeedsSource {
-        id: file.id,
+        id: file.id.clone(),
         contents,
     })
 }

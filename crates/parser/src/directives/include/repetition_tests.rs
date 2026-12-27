@@ -1,14 +1,18 @@
 //! Files included again: cycles, the depth limit and the total.
 
+use std::time::{Duration, Instant};
+
 use rinx_ast::{DiagnosticCode, Domain, FileId};
 
 use crate::context::ParseCtx;
 use crate::diagnostics::Diagnostics;
 use crate::directives::code_block::Clip;
+use crate::directives::invocation::ParseState;
+use crate::directives::rst_block::test_invocation;
 use crate::include_stack::IncludedPart;
+use crate::section_levels::SectionLevels;
 
-use super::interpret::MAX_DEPTH;
-use super::interpret::refuse_repetition;
+use super::interpret::{MAX_DEPTH, SPEC, interpret_include, refuse_open_part};
 use super::test_support::{
     FakeFiles, code_block_content, code_block_content_at, codes, paragraphs, parse_at,
     parse_document,
@@ -244,36 +248,103 @@ fn test_including_the_same_file_twice_side_by_side_is_not_a_cycle() {
 }
 
 #[test]
-fn test_refuse_repetition_refuses_an_open_part_and_too_much_repeated_text() {
+fn test_refuse_open_part_refuses_only_a_part_being_included() {
     // Given a context with one part open
     let loader = FakeFiles::with(&[]);
     let base = ParseCtx::new(Domain::Py, &loader);
-    let open = IncludedPart {
-        file: "a.rst".to_string(),
+    let whole = |file: &str| IncludedPart {
+        file: file.to_string(),
         clip: Clip::default(),
     };
-    let other = IncludedPart {
-        file: "b.rst".to_string(),
-        clip: Clip::default(),
-    };
-    let stack = [open.clone()];
+    let stack = [whole("a.rst")];
     let ctx = base.included(FileId::new(0), "a.rst", &stack);
-    let mut diagnostics = Diagnostics::default();
-    let mut refusal = |part, length| {
-        refuse_repetition(part, "x", length, &ctx, &mut diagnostics).map(|(code, _)| code)
-    };
 
-    // When / Then
-    assert_eq!(refusal(&other, 1), None);
-    assert_eq!(refusal(&open, 1), Some(DiagnosticCode::IncludeCycle));
-
-    // Given the other file was included before
-    diagnostics.intern_source_file("b.rst");
-    let too_much = refuse_repetition(&other, "x", usize::MAX, &ctx, &mut diagnostics);
+    // When
+    let open = refuse_open_part(&whole("a.rst"), "x", &ctx);
+    let other = refuse_open_part(&whole("b.rst"), "x", &ctx);
 
     // Then
-    assert_eq!(
-        too_much.map(|(code, _)| code),
-        Some(DiagnosticCode::IncludeTotalExceeded)
-    );
+    assert_eq!(open.as_deref(), Some("'x' includes itself: a.rst -> a.rst"));
+    assert_eq!(other, None);
+}
+
+#[test]
+fn test_a_file_is_read_once_however_often_it_is_named() {
+    // Given
+    let files = [("part.txt", "a,b\n")];
+    let pages = [
+        ("guide.rst", ".. include:: part.txt\n\n"),
+        (
+            "guide.rst",
+            ".. literalinclude:: part.txt\n   :diff: part.txt\n\n",
+        ),
+        ("guide.rst", ".. csv-table::\n   :file: part.txt\n\n"),
+        ("guide.md", "```{include} part.txt\n```\n\n"),
+        ("guide.md", "```{literalinclude} part.txt\n```\n\n"),
+        ("guide.md", "```{csv-table}\n:file: part.txt\n```\n\n"),
+    ];
+
+    for (page, directive) in pages {
+        let loader = FakeFiles::of_document(page, &files);
+        let ctx = ParseCtx::new(Domain::Py, &loader);
+
+        // When
+        let document = crate::parse(page, &directive.repeat(3), &ctx).document;
+
+        // Then
+        assert_eq!(codes(&document), [], "{directive}");
+        assert_eq!(document.nodes.len(), 3, "{directive}");
+        assert_eq!(loader.loads(), 1, "{directive}");
+    }
+}
+
+#[test]
+fn test_a_refused_include_takes_no_time_for_the_text_of_the_file() {
+    // Given a long page that includes itself once, and one that does so often.
+    // The tabs make it slow to prepare.
+    let long = format!("..\n{}\n", "\ta\tb\tc\td\n".repeat(5_000));
+    let pages = [1, 100].map(|count| long.clone() + &".. include:: guide.rst\n\n".repeat(count));
+    let mut shortest = [Duration::MAX; 2];
+
+    // When — both are parsed in turn, so that a load on the machine meets both.
+    // There are more rounds while a load may be to blame.
+    for round in 0..20 {
+        if round >= 3 && shortest[1] < shortest[0] * 8 {
+            break;
+        }
+        for (page, shortest) in pages.iter().zip(&mut shortest) {
+            let files = [("guide.rst", page.as_str())];
+            let start = Instant::now();
+            let document = parse_document(&files, page);
+            *shortest = start.elapsed().min(*shortest);
+            assert!(!document.diagnostics.is_empty());
+        }
+    }
+
+    // Then — preparing the text for each include takes thirty times as long
+    let [once, often] = shortest;
+    assert!(often < once * 8, "{once:?} and {often:?}");
+}
+
+#[test]
+fn test_too_much_repeated_text_is_refused() {
+    // Given a file included before, by a page that has used up its budget
+    let loader = FakeFiles::with(&[("part.txt", "Text.\n")]);
+    let ctx = ParseCtx::new(Domain::Py, &loader);
+    let mut diagnostics = Diagnostics::default();
+    diagnostics.intern_source_file("part.txt");
+    while diagnostics.spend_include_budget("part.txt", 0) {}
+    let invocation = test_invocation("include", &SPEC, "part.txt", &[], &mut diagnostics, &ctx);
+
+    // When
+    let mut state = ParseState {
+        section_levels: &mut SectionLevels::default(),
+        diagnostics: &mut diagnostics,
+    };
+    let nodes = interpret_include(&invocation, &mut state);
+
+    // Then
+    assert_eq!(nodes.len(), 1);
+    let codes: Vec<_> = diagnostics.iter().map(|found| found.code).collect();
+    assert_eq!(codes, [DiagnosticCode::IncludeTotalExceeded]);
 }
