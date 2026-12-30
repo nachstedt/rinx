@@ -427,8 +427,8 @@ fn uses_by_name(
 }
 
 /// Refuses when raw HTML links `renamed`, which the document `doc_path`
-/// defines, by an id other than `kept`, the one it has afterwards: the HTML goes to the page as written, and only the line
-/// of its tag is known.
+/// defines, by an id other than `kept`, the one it has afterwards: the HTML
+/// goes to the page as written, and only the line of its tag is known.
 fn check_html_links(
     project: &mut Project,
     doc_path: &str,
