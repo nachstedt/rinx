@@ -236,7 +236,7 @@ pub use object_type::{CObjectType, ObjectType, PyObjectType, StdObjectType};
 pub use open_sections::OpenSections;
 pub use option_list_item::{OptionArgument, OptionArgumentDelimiter, OptionListItem, OptionSpec};
 pub use page_blocks::{PageBlock, page_blocks, page_headings, page_title};
-pub use path_normalization::{normalize_path, path_above_source_root, resolve_from_document};
+pub use path_normalization::{normalize_path, resolve_from_document, resolve_keeping_climb};
 pub use py_version_spec::{PyVersionClause, PyVersionSpec, PythonVersion, VersionComparison};
 pub use raw_html::is_start_tag;
 pub use registry_target::{

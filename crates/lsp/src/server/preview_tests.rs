@@ -422,3 +422,116 @@ fn test_preview_names_a_template_it_cannot_read() {
     assert!(message.starts_with("cannot read `"), "{message}");
     assert!(message.contains("page.html"), "{message}");
 }
+
+#[test]
+fn test_preview_finds_what_lies_above_the_folder_of_conf_py() {
+    // Given — an image and linked files in the root of the repository
+    let page =
+        "# Home\n\n![logo](../logo.png) [a](../a.txt) [b](path:../b.txt) [gone](../gone.txt)\n";
+    let (workspace, mut state) = scanned(
+        "preview_above",
+        &[
+            ("logo.png", ""),
+            ("a.txt", "A\n"),
+            ("b.txt", "B\n"),
+            ("docs/conf.py", "extensions = ['myst_parser']\n"),
+            ("docs/index.md", page),
+        ],
+    );
+    let uri = workspace.uri("docs/index.md");
+    handle_notification(&mut state, workspace.open("docs/index.md", page));
+    let mut request = preview(uri.clone());
+    request.params["resourceRoot"] = serde_json::json!("https://webview/");
+
+    // When
+    let response = handle_request(&mut state, request);
+    let linked = [
+        "_downloads/a.txt",
+        "_downloads/b.txt",
+        "_downloads/gone.txt",
+    ]
+    .map(|href| state.preview_link(&uri, href).expect("an open document"));
+
+    // Then
+    let page = page_of(&response);
+    let image = workspace.uri("logo.png");
+    let src = format!("src=\"https://webview{}", image.path().as_str());
+    assert!(page.contains(&src), "{page}");
+    assert!(page.contains("href=\"_downloads/a.txt\""), "{page}");
+    assert!(!page.contains("_downloads/gone.txt"), "{page}");
+    let files = linked.map(|link| link.map(|link| link.uri));
+    let expected = [
+        Some(workspace.uri("a.txt")),
+        Some(workspace.uri("b.txt")),
+        None,
+    ];
+    assert_eq!(files, expected);
+}
+
+#[test]
+fn test_rendering_finds_what_lies_above_the_folder_of_conf_py() {
+    // Given — an embedded image and a link, each once to a file that is there
+    // and once to none
+    let page = "# Home\n\n```{image} ../logo.png\n:loading: embed\n```\n\n\
+                ```{image} ../gone.png\n:loading: embed\n```\n\n[a](../a.txt) [b](../b.txt)\n";
+    let (workspace, mut state) = scanned(
+        "render_above",
+        &[
+            ("logo.png", ""),
+            ("a.txt", "A\n"),
+            ("docs/conf.py", "extensions = ['myst_parser']\n"),
+            ("docs/index.md", page),
+        ],
+    );
+    handle_notification(&mut state, workspace.open("docs/index.md", page));
+
+    // When
+    let mut published = Vec::new();
+    while state.has_pending_renders() {
+        published.extend(state.render_next());
+    }
+
+    // Then
+    let published = serde_json::to_string(&published).unwrap();
+    assert!(published.contains("gone.png"), "{published}");
+    assert!(published.contains("b.txt"), "{published}");
+    assert!(!published.contains("logo.png"), "{published}");
+    assert!(!published.contains("a.txt"), "{published}");
+}
+
+#[test]
+fn test_preview_keeps_a_file_beside_the_page_from_its_namesake_above() {
+    // Given — a page naming both files of each name
+    let page = "# Home\n\n![in](top.png) ![up](../top.png) [in](a.txt) [up](../a.txt)\n";
+    let (workspace, mut state) = scanned(
+        "preview_namesakes",
+        &[
+            ("top.png", ""),
+            ("a.txt", "A\n"),
+            ("docs/top.png", ""),
+            ("docs/a.txt", "A\n"),
+            ("docs/conf.py", "extensions = ['myst_parser']\n"),
+            ("docs/index.md", page),
+        ],
+    );
+    let uri = workspace.uri("docs/index.md");
+    handle_notification(&mut state, workspace.open("docs/index.md", page));
+    let mut request = preview(uri.clone());
+    request.params["resourceRoot"] = serde_json::json!("https://webview/");
+
+    // When
+    let response = handle_request(&mut state, request);
+    let linked = state
+        .preview_link(&uri, "_downloads/a.txt")
+        .expect("an open document");
+
+    // Then
+    let page = page_of(&response);
+    let image = workspace.uri("docs/top.png");
+    let src = format!("src=\"https://webview{}", image.path().as_str());
+    assert!(page.contains(&src), "{page}");
+    assert_eq!(
+        linked.map(|link| link.uri),
+        Some(workspace.uri("docs/a.txt"))
+    );
+}

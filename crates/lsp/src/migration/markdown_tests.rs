@@ -2,7 +2,7 @@
 
 use std::path::Path;
 
-use super::finding::MigrationFinding;
+use super::finding::{ExportedFile, MigrationFinding};
 use super::init::{InitOptions, init_from_sphinx};
 use super::plan::MigrationPlan;
 use super::test_support::{created, temp_tree, written};
@@ -349,6 +349,7 @@ fn test_a_link_to_a_file_outside_the_directory_is_named() {
         [MigrationFinding::OutsideSourceRoot {
             path: outside.join("LICENSE.txt"),
             build_path: "rinx_lsp_init_linked_outside/LICENSE.txt".into(),
+            label: None,
         }]
     );
     assert!(!created(&plan, &root, "BUILD.bazel").contains("downloads"));
@@ -403,6 +404,66 @@ fn test_a_linked_file_copied_to_where_the_build_looks_is_declared_alone() {
         [MigrationFinding::OutsideSourceRoot {
             path: below.join("LICENSE.txt"),
             build_path: "LICENSE.txt".into(),
+            label: Some(ExportedFile {
+                package: String::new(),
+                name: "LICENSE.txt".into(),
+            }),
         }]
     );
+}
+
+#[test]
+fn test_files_above_a_package_are_declared_by_their_label() {
+    // Given — each kind of file above, and an image back in the package, which a
+    // file above shows
+    let top = temp_tree(
+        "above_package",
+        &[
+            ("MODULE.bazel", "module(name = \"m\")\n"),
+            ("README.md", "![logo](docs/logo.png)\n"),
+            ("assets/BUILD.bazel", ""),
+            ("assets/a.png", ""),
+            ("a.txt", "A\n"),
+            ("b.txt", "B\n"),
+            ("c.txt", "C\n"),
+            ("docs/logo.png", ""),
+            ("docs/conf.py", "extensions = ['myst_parser']\n"),
+            (
+                "docs/index.md",
+                "# Home\n\n```{include} ../README.md\n:relative-images:\n```\n\n\
+                 ```{literalinclude} ../c.txt\n```\n\n\
+                 ![a](../assets/a.png) ![gone](../gone.png)\n\
+                 [a](path:../a.txt) {download}`b <../b.txt>`\n",
+            ),
+        ],
+    );
+
+    // When
+    let plan = plan(&top.join("docs"));
+
+    // Then
+    let build = created(&plan, &top.join("docs"), "BUILD.bazel");
+    assert!(build.contains("images = [\"logo.png\"]"), "{build}");
+    let named: Vec<String> = plan
+        .findings
+        .iter()
+        .map(|finding| match finding {
+            MigrationFinding::OutsideSourceRoot {
+                label: Some(ExportedFile { package, name }),
+                ..
+            } => format!("//{package}:{name}"),
+            MigrationFinding::MissingFile { path } => path.to_string_lossy().into_owned(),
+            other => panic!("{other:?}"),
+        })
+        .collect();
+    let gone = top.join("gone.png").to_string_lossy().into_owned();
+    let expected = [
+        "//:README.md",
+        "//:c.txt",
+        "//assets:a.png",
+        &gone,
+        "//:a.txt",
+        "//:b.txt",
+    ];
+    assert_eq!(named, expected);
 }

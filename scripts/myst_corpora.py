@@ -183,12 +183,6 @@ INVENTORY = "inventory"
 OUTSIDE = "outside-source-root"
 
 
-# The image that a page shows by including a file beside `docs`. rinx init counts
-# that file's paths from `docs`, but the build from the root of the workspace, so
-# it says that there is no such image.
-IMAGE_BY_INCLUDE = "_static/logo-wide.svg"
-
-
 def refused_settings(migration: Migration) -> list[WarningEntry]:
     """A warning for each setting of `conf.py` that rinx does not support."""
     warnings: list[WarningEntry] = []
@@ -235,8 +229,6 @@ def migrate_project(
     build = replace_once(build, '"rinx_library", ', '"rinx_inventory", "rinx_library", ')
     labels = json.dumps([f"//{corpus.directory}:{name}" for name in outside])
     build = replace_once(build, "    parse_data = [", f"    parse_data = {labels} + [")
-    images = f"    images = {json.dumps([IMAGE_BY_INCLUDE])} + ["
-    build = replace_once(build, "    images = [", images)
     names = json.dumps([f":{name}" for name in known])
     deps = '    deps = [":docs"],'
     build = replace_once(build, deps, f"    inventories = {names},\n{deps}")
@@ -250,7 +242,6 @@ def migrate_project(
         f"Left out by rinx init: {finding['message']}".replace(f"{docs}/", "")
         for finding in migration.findings
         if finding["kind"] not in {CONFIGURATION, INVENTORY, OUTSIDE}
-        and IMAGE_BY_INCLUDE not in finding["message"]
     )
     return refused_settings(migration)
 

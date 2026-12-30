@@ -45,7 +45,7 @@ fn test_a_link_to_a_path_scheme_needs_a_declared_download() {
 }
 
 #[test]
-fn test_links_above_root_are_the_plain_links_that_climb_there() {
+fn test_plain_links_are_those_without_a_scheme() {
     // Given
     let plain = |path: &str| MarkdownTarget::Path(FragmentedPath::new(path));
     let doc = document(
@@ -58,10 +58,35 @@ fn test_links_above_root_are_the_plain_links_that_climb_there() {
     );
 
     // When
-    let found = links_above_root(&doc);
+    let found = plain_links(&doc);
 
     // Then
-    assert_eq!(found, BTreeSet::from([PathBuf::from("../LICENSE.txt")]));
+    assert_eq!(
+        found,
+        BTreeSet::from(["../LICENSE.txt", "notes.txt"].map(PathBuf::from))
+    );
+}
+
+#[test]
+fn test_required_files_above_the_root_keep_their_climb() {
+    // Given
+    let doc = document(
+        "guide/a.md",
+        vec![Node::paragraph(vec![
+            markdown_link(MarkdownTarget::File("../../data.csv".to_string()), 1),
+            markdown_link(MarkdownTarget::File("../b.csv".to_string()), 2),
+            markdown_link(MarkdownTarget::Path(FragmentedPath::new("../../c.txt")), 3),
+        ])],
+    );
+
+    // When
+    let required = required_declarations(&doc);
+
+    // Then
+    let paths = ["../data.csv", "b.csv"].map(PathBuf::from);
+    assert_eq!(required.downloads, BTreeSet::from(paths));
+    let above: Vec<&Path> = required.above_root().collect();
+    assert_eq!(above, ["../data.csv", "../c.txt"].map(Path::new));
 }
 
 #[test]
@@ -82,14 +107,11 @@ fn test_named_download_reads_only_what_is_linked_for_download() {
 
     // When / Then
     assert_eq!(
-        named_download(&download("a.txt", 1), "b/c.rst"),
-        Some((PathBuf::from("b/a.txt"), Some(span_on(1))))
+        named_download(&download("a.txt", 1)),
+        Some(("a.txt", Some(span_on(1))))
     );
-    assert_eq!(named_download(&unlinked, "b/c.rst"), None);
-    assert_eq!(
-        named_download(&InlineNode::Text("a.txt".to_string()), "b/c.rst"),
-        None
-    );
+    assert_eq!(named_download(&unlinked), None);
+    assert_eq!(named_download(&InlineNode::Text("a.txt".to_string())), None);
 }
 
 #[test]
@@ -135,7 +157,7 @@ fn test_download_paths_find_a_role_nested_in_a_container() {
     );
 
     // When
-    let paths = download_paths(&doc);
+    let paths = download_paths(&doc, resolve_from_document);
 
     // Then
     assert_eq!(paths, [(PathBuf::from("data/a.csv"), Some(span_on(3)))]);
@@ -159,7 +181,7 @@ fn test_download_paths_skip_external_urls_and_the_bang_form() {
     );
 
     // When / Then
-    assert!(download_paths(&doc).is_empty());
+    assert!(download_paths(&doc, resolve_from_document).is_empty());
 }
 
 #[test]
@@ -180,7 +202,7 @@ fn test_download_paths_report_a_substituted_role_once_where_it_was_written() {
     );
 
     // When
-    let paths = download_paths(&doc);
+    let paths = download_paths(&doc, resolve_from_document);
 
     // Then
     assert_eq!(paths, [(PathBuf::from("a.csv"), Some(span_on(1)))]);

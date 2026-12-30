@@ -53,10 +53,17 @@ pub enum MigrationFinding {
     /// fetching it.
     Inventory { name: String, base_url: String },
     /// A file a document reads, shows or links that lies outside `conf.py`'s
-    /// directory, where no label of the package can name it — and where,
-    /// from the source root, the build looks for it instead: a path climbing
-    /// above the root stays at the root there, as docutils' does not.
-    OutsideSourceRoot { path: PathBuf, build_path: PathBuf },
+    /// directory, so that no path in the package can name it.
+    OutsideSourceRoot {
+        path: PathBuf,
+        /// Where the build looks for it, from the root of the workspace: a path
+        /// climbing above that stays there, as docutils' does not.
+        build_path: PathBuf,
+        /// The label that names it, when it is where the build looks. Otherwise
+        /// only a copy helps.
+        #[serde(skip_serializing_if = "Option::is_none")]
+        label: Option<ExportedFile>,
+    },
     /// A file a document names that does not exist, which no label may
     /// name.
     MissingFile { path: PathBuf },
@@ -88,6 +95,33 @@ pub enum MigrationFinding {
     /// The sphinx-needs configuration converts into no valid entity schema,
     /// so none is written.
     NeedsInvalid,
+}
+
+/// A file as a Bazel package below which it lies exports it.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct ExportedFile {
+    /// The package, from the root of the workspace.
+    pub package: String,
+    /// The file, from the package.
+    pub name: String,
+}
+
+/// What to do about the file at `path`, outside the directory of `conf.py`, which
+/// the build looks for at `build_path` and which `label` names if it is there.
+fn outside_message(path: &Path, build_path: &Path, label: Option<&ExportedFile>) -> String {
+    let path = path.display();
+    match label {
+        Some(ExportedFile { package, name }) => format!(
+            "{path} lies outside conf.py's directory; declare it by its label, \
+             `//{package}:{name}`, and add `exports_files([\"{name}\"])` to the build file of \
+             `//{package}` (create a BUILD.bazel there if it has none)"
+        ),
+        None => format!(
+            "{path} lies outside conf.py's directory, so the build cannot read it; copy it to {} \
+             in the root of the workspace, where the build looks for it, and declare it",
+            build_path.display()
+        ),
+    }
 }
 
 /// How many documents a message names before it only counts them.
@@ -161,12 +195,11 @@ impl MigrationFinding {
                 "intersphinx inventory `{name}` is not migrated; declare it as a pinned \
                  rinx_inventory for {base_url} in the site's `inventories`"
             ),
-            Self::OutsideSourceRoot { path, build_path } => format!(
-                "{} lies outside conf.py's directory, so the build cannot read it; copy it to \
-                 {}, where the build looks for it, and declare it",
-                path.display(),
-                build_path.display()
-            ),
+            Self::OutsideSourceRoot {
+                path,
+                build_path,
+                label,
+            } => outside_message(path, build_path, label.as_ref()),
             Self::MissingFile { path } => {
                 format!("{} does not exist, so it is not declared", path.display())
             }
@@ -254,6 +287,36 @@ mod tests {
     use super::*;
 
     #[test]
+    fn test_outside_message_gives_the_label_or_else_the_place_for_a_copy() {
+        // Given
+        let label = ExportedFile {
+            package: "assets".to_string(),
+            name: "a.png".to_string(),
+        };
+        let message = |label| {
+            outside_message(
+                Path::new("/w/assets/a.png"),
+                Path::new("assets/a.png"),
+                label,
+            )
+        };
+
+        // When
+        let (labelled, copied) = (message(Some(&label)), message(None));
+
+        // Then
+        assert!(labelled.contains("`//assets:a.png`"), "{labelled}");
+        assert!(
+            labelled.contains("exports_files([\"a.png\"])"),
+            "{labelled}"
+        );
+        assert!(
+            copied.contains("copy it to assets/a.png in the root of the workspace,"),
+            "{copied}"
+        );
+    }
+
+    #[test]
     fn test_of_conf_leaves_out_what_another_finding_says() {
         // Given
         let conf = Path::new("/x/conf.py");
@@ -304,6 +367,7 @@ mod tests {
         let finding = MigrationFinding::OutsideSourceRoot {
             path: PathBuf::from("/x/a.txt"),
             build_path: PathBuf::from("a.txt"),
+            label: None,
         };
 
         // When

@@ -216,7 +216,7 @@ class TestMigrateProject:
         build = (docs / "BUILD.bazel").read_text()
         for part in (
             'parse_data = ["//myst_parser:Y.md"] + ["a.csv"]',
-            'images = ["_static/logo-wide.svg"] + ["a.svg"]',
+            'images = ["a.svg"]',
             "//inventories:s.inv",
             'inventories = [":s"],',
             '"rinx_inventory", ',

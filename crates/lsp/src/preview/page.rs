@@ -65,6 +65,11 @@ pub struct PreviewSettings<'a> {
     /// The directory the documents' names, and an image's path, are taken
     /// from.
     pub source_root: &'a Path,
+    /// The files above `source_root` that the document names, by where they
+    /// would be under it ([`ProjectModel::files_above_root`]).
+    ///
+    /// [`ProjectModel::files_above_root`]: crate::project::ProjectModel::files_above_root
+    pub above_root: &'a BTreeMap<PathBuf, PathBuf>,
     /// Where the client serves files, when it does.
     pub resources: Option<ResourceRoot<'a>>,
     /// Reads the bytes of an image to embed: one the client does not serve,
@@ -158,6 +163,7 @@ pub fn render_preview(
     })?;
     let files = ImageFiles {
         source_root: settings.source_root,
+        above_root: settings.above_root,
         bundled: settings.bundled,
         read: settings.read_image,
     };
@@ -239,6 +245,7 @@ pub fn render_preview_alone(
         presentation: &Presentation::default(),
         bundled: None,
         source_root: Path::new(""),
+        above_root: &BTreeMap::new(),
         resources: None,
         read_image: &no_image,
         file_modified: &no_modification_time,
@@ -364,6 +371,7 @@ mod tests {
             presentation,
             bundled: None,
             source_root: Path::new("/work"),
+            above_root: &BTreeMap::new(),
             resources: resource_root.map(|address| ResourceRoot::new(address, &folders)),
             read_image: &image_disk(&[]),
             file_modified: &no_modification_time,
@@ -405,6 +413,7 @@ mod tests {
             presentation: &Presentation::default(),
             bundled,
             source_root: Path::new("/work"),
+            above_root: &BTreeMap::new(),
             resources: Some(ResourceRoot::new("https://webview/", folders)),
             read_image: &image_disk(images),
             file_modified: &no_modification_time,
@@ -430,6 +439,7 @@ mod tests {
             presentation: &Presentation::default(),
             bundled,
             source_root: Path::new("/work"),
+            above_root: &BTreeMap::new(),
             resources: None,
             read_image: &image_disk(images),
             file_modified: &no_modification_time,
@@ -473,6 +483,7 @@ mod tests {
             presentation: &Presentation::default(),
             bundled: None,
             source_root: Path::new("/work"),
+            above_root: &BTreeMap::new(),
             resources: None,
             read_image: &no_image,
             file_modified: &no_modification_time,

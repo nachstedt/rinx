@@ -184,7 +184,18 @@ impl ParseFileLoader for WorkspaceFiles<'_> {
                 Some(declared) => declared.workspace_path_of(&anchor),
                 None => anchor,
             };
-            rinx_ast::resolve_from_document(path, &anchor.to_string_lossy())
+            // A build's path stops climbing at the root of the workspace.
+            let root = self
+                .source_root
+                .as_deref()
+                .filter(|_| self.declared.is_some());
+            match root.and_then(|root| Some((root, anchor.strip_prefix(root).ok()?))) {
+                Some((root, anchor)) => root.join(rinx_ast::resolve_from_document(
+                    path,
+                    &anchor.to_string_lossy(),
+                )),
+                None => rinx_ast::resolve_from_document(path, &anchor.to_string_lossy()),
+            }
         };
         let written = resolved.to_string_lossy();
         let located = match self.declared {
@@ -367,6 +378,25 @@ mod tests {
         assert_eq!(part.text, "Part.\n");
         assert_eq!(Some(itself.id), loader.document_id());
         assert!(from_another.is_err(), "a document is not parse data");
+    }
+
+    #[test]
+    fn test_a_path_stops_climbing_at_the_root_of_a_build_alone() {
+        // Given a file in the root, named with one `..` too many
+        let dir = temp_directory("climbing", &[("shared/a.txt", "A.\n")]);
+        let open = DocumentStore::default();
+        let declared = declaring(&[dir.join("shared/a.txt")]);
+        let document = dir.join("docs/index.rst");
+        let loader = || WorkspaceFiles::for_document(&document, Some(&dir), &open);
+        let written = "../../shared/a.txt";
+
+        // When
+        let built = loader().restricted_to(Some(&declared)).load(written, None);
+        let sphinx = loader().load(written, None);
+
+        // Then
+        assert_eq!(built.expect("the file").text, "A.\n");
+        assert!(sphinx.is_err());
     }
 
     #[test]

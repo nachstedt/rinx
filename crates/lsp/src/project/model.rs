@@ -15,8 +15,8 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
-use rinx_analyzer::{IndexSettings, duplicate_docname};
-use rinx_ast::{Diagnostic, Domain, ResolvedLanguage, SourceFormat};
+use rinx_analyzer::{IndexSettings, RequiredDeclarations, duplicate_docname};
+use rinx_ast::{Diagnostic, Domain, ResolvedLanguage, SourceFormat, normalize_path};
 use rinx_entity::EntitySchema;
 use rinx_index::DomainIndex;
 use rinx_parser::{DefaultRole, ParserConfig};
@@ -338,6 +338,39 @@ impl ProjectModel {
             return is_file(&self.source_root.join(path));
         }
         declarations.any(|declared| declared.bundled.downloads.contains(Path::new(path)))
+    }
+
+    /// The files above the source root that `document` shows or links, by where
+    /// they would be if a path stopped climbing at the root, which is what a
+    /// page and the index name them by. Where `document` also names the file
+    /// there, that one keeps the name.
+    ///
+    /// None where a build describes the project: its source root is that of the
+    /// workspace, above which a path does not climb. A Sphinx project may lie
+    /// in a folder of that workspace, and its files beside it.
+    #[must_use]
+    pub fn files_above_root(
+        &self,
+        doc_path: &str,
+        required: &RequiredDeclarations,
+    ) -> BTreeMap<PathBuf, PathBuf> {
+        if self.parse_settings(Some(doc_path)).declarations.is_some() {
+            return BTreeMap::new();
+        }
+        let named_there = |stopped: &Path| {
+            [&required.images, &required.downloads, &required.links]
+                .iter()
+                .any(|paths| paths.contains(stopped))
+        };
+        required
+            .above_root()
+            .filter(|path| !named_there(&normalize_path(path)))
+            .map(|path| {
+                let stopped = self.source_root.join(normalize_path(path));
+                (stopped, normalize_path(&self.source_root.join(path)))
+            })
+            .filter(|(_, file)| file.is_file())
+            .collect()
     }
 
     /// The project of a folder with no configuration, at `root`.

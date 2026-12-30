@@ -7,6 +7,7 @@ use std::path::{Path, PathBuf};
 
 use rinx_ast::SourceFormat;
 
+use super::finding::ExportedFile;
 use super::module_bazel::MODULE_FILE;
 
 /// The files that make a directory a Bazel package of its own.
@@ -81,6 +82,28 @@ pub(crate) fn enclosing_module(directory: &Path) -> Option<PathBuf> {
         .ancestors()
         .map(|ancestor| ancestor.join(MODULE_FILE))
         .find(|module| module.is_file())
+}
+
+/// How the package that holds `file`, a path in `workspace`, exports it — `None`
+/// for a file outside. That is the nearest package above the file, or the root of
+/// the workspace where none is.
+#[must_use]
+pub(crate) fn exported_file(file: &Path, workspace: &Path) -> Option<ExportedFile> {
+    let holds_package = |directory: &Path| {
+        directory == workspace
+            || BUILD_FILES
+                .iter()
+                .any(|build| directory.join(build).is_file())
+    };
+    let package = file
+        .ancestors()
+        .skip(1)
+        .take_while(|directory| directory.starts_with(workspace))
+        .find(|directory| holds_package(directory))?;
+    Some(ExportedFile {
+        package: relative_to(package, workspace)?,
+        name: relative_to(file, package)?,
+    })
 }
 
 /// `path` relative to `root`, `/`-separated — `None` when it lies outside.
@@ -173,6 +196,29 @@ mod tests {
             enclosing_module(&root.join("Doc")),
             Some(root.join("MODULE.bazel"))
         );
+    }
+
+    #[test]
+    fn test_exported_file_belongs_to_the_nearest_package() {
+        // Given
+        let root = temp_tree("exported", &["assets/BUILD.bazel"]);
+        let exported = |package: &str, name: &str| {
+            Some(ExportedFile {
+                package: package.to_string(),
+                name: name.to_string(),
+            })
+        };
+
+        // When / Then
+        for (file, expected) in [
+            ("a.txt", exported("", "a.txt")),
+            ("images/a.png", exported("", "images/a.png")),
+            ("assets/img/a.png", exported("assets", "img/a.png")),
+            ("../a.txt", None),
+        ] {
+            let path = rinx_ast::normalize_path(&root.join(file));
+            assert_eq!(exported_file(&path, &root), expected, "{file}");
+        }
     }
 
     #[test]

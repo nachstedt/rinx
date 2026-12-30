@@ -46,6 +46,7 @@ use lsp_types::{
     FileEvent, FileSystemWatcher, FoldingRange, GlobPattern, GotoDefinitionResponse, Hover, Range,
     Registration, RegistrationParams, SemanticTokens, Uri,
 };
+use rinx_analyzer::required_declarations;
 use rinx_ast::{DiagnosticCode, EntityId, SourceFormat, TargetName, find_docname};
 use rinx_index::DefinitionKey;
 use rinx_renderer::{Destination, ReferenceResolver, ReferenceTarget};
@@ -704,12 +705,14 @@ impl ServerState {
             .declarations
             .as_ref()
             .map(|declared| Arc::clone(&declared.bundled));
+        let above_root = model.files_above_root(&document.path, &required_declarations(document));
         let settings = PreviewSettings {
             config: &config,
             schema: &schema,
             presentation: &presentation,
             bundled: bundled.as_deref(),
             source_root: &source_root,
+            above_root: &above_root,
             resources: resource_root.map(|address| ResourceRoot::new(address, &self.folders)),
             read_image: &|path: &Path| std::fs::read(path),
             file_modified: &|path: &Path| std::fs::metadata(path)?.modified(),
@@ -733,8 +736,8 @@ impl ServerState {
             return Err(PreviewRefusal::NotOpen);
         }
         let tracked = self.tracked.get(uri).ok_or(PreviewRefusal::NotOpen)?;
-        let doc_path = &tracked.parsed.document.path;
-        let Some(resolved) = resolve_page_href(doc_path, href) else {
+        let document = &tracked.parsed.document;
+        let Some(resolved) = resolve_page_href(&document.path, href) else {
             return Ok(None);
         };
         let project = tracked.project.and_then(|id| self.projects.get_mut(&id));
@@ -760,6 +763,10 @@ impl ServerState {
             }
             (PageHref::Download { source_relative }, Some(project)) => {
                 let path = project.root().join(source_relative);
+                let above_root = project
+                    .model()
+                    .files_above_root(&document.path, &required_declarations(document));
+                let path = above_root.get(&path).cloned().unwrap_or(path);
                 path.is_file()
                     .then(|| file_uri(&path))
                     .flatten()
@@ -1680,7 +1687,12 @@ impl ServerState {
             .map_or_else(
                 || {
                     let root = project.root();
-                    Arc::new(images_on_disk(document, &|path| root.join(path).is_file()))
+                    let above_root =
+                        model.files_above_root(&document.path, &required_declarations(document));
+                    Arc::new(images_on_disk(document, &|path| {
+                        let file = root.join(path);
+                        above_root.contains_key(&file) || file.is_file()
+                    }))
                 },
                 |declared| Arc::clone(&declared.bundled),
             );

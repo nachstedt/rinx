@@ -16,9 +16,9 @@ use std::collections::BTreeSet;
 use std::path::{Path, PathBuf};
 
 use rinx_ast::{
-    Diagnostic, DiagnosticCode, Directive, Document, ImageLoading, ImageOptions, InlineNode,
-    MarkdownTarget, Node, Span, SubstitutionKind, escape_control_characters, for_each_inline_list,
-    inline_nodes, path_above_source_root, resolve_from_document, walk_nodes,
+    AssetUri, Diagnostic, DiagnosticCode, Directive, Document, ImageLoading, ImageOptions,
+    InlineNode, MarkdownTarget, Node, Span, SubstitutionKind, escape_control_characters,
+    for_each_inline_list, inline_nodes, resolve_from_document, resolve_keeping_climb, walk_nodes,
 };
 
 /// The files a site bundles, as paths from the source root — what
@@ -44,7 +44,7 @@ pub trait DeclaredFiles {
 #[must_use]
 pub fn undeclared_assets(doc: &Document, declared: &dyn DeclaredFiles) -> Vec<Diagnostic> {
     let mut found = Vec::new();
-    for (path, span) in image_paths(doc) {
+    for (path, span) in image_paths(doc, resolve_from_document) {
         if !declared.has_image(&path) {
             found.push(Diagnostic::at(
                 DiagnosticCode::ImageUndeclared,
@@ -57,7 +57,7 @@ pub fn undeclared_assets(doc: &Document, declared: &dyn DeclaredFiles) -> Vec<Di
             ));
         }
     }
-    for (path, span) in download_paths(doc) {
+    for (path, span) in download_paths(doc, resolve_from_document) {
         if !declared.has_download(&path) {
             found.push(Diagnostic::at(
                 DiagnosticCode::DownloadUndeclared,
@@ -88,56 +88,73 @@ fn shown_path(path: &Path) -> String {
 /// so a generated build file declares exactly what the checks ask for.
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub struct RequiredDeclarations {
-    /// The project files its pictures show, as paths from the source root.
+    /// The project files its pictures show, as paths from the source root. One
+    /// above it starts with `..` ([`resolve_keeping_climb`]).
     pub images: BTreeSet<PathBuf>,
     /// The project files its linked `:download:` roles and its `path:` links
-    /// name.
+    /// name, as paths like those of the images.
     pub downloads: BTreeSet<PathBuf>,
-    /// What its plain Markdown links name above the source root, as paths from
-    /// there that start with `..`: each a file no library below the root can
-    /// declare, if the disk has it.
-    pub links_above_root: BTreeSet<PathBuf>,
+    /// What its plain Markdown links name, as paths like those of the images:
+    /// documents, files, or nothing that is there.
+    pub links: BTreeSet<PathBuf>,
     /// Whether it draws a diagram, needing `diagrams = True`.
     pub diagrams: bool,
+}
+
+impl RequiredDeclarations {
+    /// The files of all kinds above the source root, as paths from there that
+    /// start with `..`.
+    pub fn above_root(&self) -> impl Iterator<Item = &Path> {
+        [&self.images, &self.downloads, &self.links]
+            .into_iter()
+            .flatten()
+            .map(PathBuf::as_path)
+            .filter(|path| path.starts_with(".."))
+    }
 }
 
 /// What `doc` needs its library to declare.
 #[must_use]
 pub fn required_declarations(doc: &Document) -> RequiredDeclarations {
     RequiredDeclarations {
-        images: image_paths(doc).into_iter().map(|(path, _)| path).collect(),
-        downloads: download_paths(doc)
+        images: image_paths(doc, resolve_keeping_climb)
             .into_iter()
             .map(|(path, _)| path)
             .collect(),
-        links_above_root: links_above_root(doc),
+        downloads: download_paths(doc, resolve_keeping_climb)
+            .into_iter()
+            .map(|(path, _)| path)
+            .collect(),
+        links: plain_links(doc),
         diagrams: !disabled_diagrams(doc).is_empty(),
     }
 }
 
-/// What the Markdown links of `doc` to a path without a scheme name above the
-/// source root.
-fn links_above_root(doc: &Document) -> BTreeSet<PathBuf> {
+/// What the Markdown links of `doc` to a path without a scheme name.
+fn plain_links(doc: &Document) -> BTreeSet<PathBuf> {
     let mut paths = BTreeSet::new();
     for_each_inline_list(&doc.nodes, &mut |inlines| {
         for inline in inline_nodes(inlines) {
             if let InlineNode::MarkdownLink(link) = inline
                 && let MarkdownTarget::Path(path) = &link.target
             {
-                paths.extend(path_above_source_root(&path.path, &doc.path));
+                paths.insert(resolve_keeping_climb(&path.path, &doc.path));
             }
         }
     });
     paths
 }
 
+/// How a path written in a document, the second argument, is resolved.
+type Resolve = fn(&str, &str) -> PathBuf;
+
 /// The project file each `.. image::`, `.. figure::`, `.. |name| image::` and
 /// image in a text of `doc` shows, with where it was written, once per place.
-fn image_paths(doc: &Document) -> Vec<(PathBuf, Option<Span>)> {
+fn image_paths(doc: &Document, resolve: Resolve) -> Vec<(PathBuf, Option<Span>)> {
     let mut files = WrittenFiles::default();
     for_each_image(doc, &mut |options, fallback| {
-        if let Some(resolved) = options.uri.resolve(&doc.path) {
-            files.add(resolved, options.span.or(fallback));
+        if let AssetUri::Document(written) = &options.uri {
+            files.add(resolve(written, &doc.path), options.span.or(fallback));
         }
     });
     files.paths
@@ -208,12 +225,12 @@ fn for_each_image(doc: &Document, visit: &mut dyn FnMut(&ImageOptions, Option<Sp
 /// A Markdown link to a path without that scheme is not here: whether it means
 /// a file, only the index knows, and there it is a broken link when none is
 /// declared.
-fn download_paths(doc: &Document) -> Vec<(PathBuf, Option<Span>)> {
+fn download_paths(doc: &Document, resolve: Resolve) -> Vec<(PathBuf, Option<Span>)> {
     let mut files = WrittenFiles::default();
     let mut record = |inlines: &Vec<InlineNode>| {
         for inline in inline_nodes(inlines) {
-            if let Some((path, span)) = named_download(inline, &doc.path) {
-                files.add(path, span);
+            if let Some((path, span)) = named_download(inline) {
+                files.add(resolve(path, &doc.path), span);
             }
         }
     };
@@ -234,18 +251,18 @@ fn download_paths(doc: &Document) -> Vec<(PathBuf, Option<Span>)> {
     files.paths
 }
 
-/// The project file that `inline`, written in the document at `doc_path`, links
-/// for download, and where that was written.
-fn named_download(inline: &InlineNode, doc_path: &str) -> Option<(PathBuf, Option<Span>)> {
+/// The project file that `inline` links for download, as it is written, and
+/// where that was.
+fn named_download(inline: &InlineNode) -> Option<(&str, Option<Span>)> {
     match inline {
         InlineNode::DownloadReference {
-            target,
+            target: AssetUri::Document(path),
             link: true,
             span,
             ..
-        } => Some((target.resolve(doc_path)?, *span)),
+        } => Some((path, *span)),
         InlineNode::MarkdownLink(link) => match &link.target {
-            MarkdownTarget::File(path) => Some((resolve_from_document(path, doc_path), link.span)),
+            MarkdownTarget::File(path) => Some((path, link.span)),
             _ => None,
         },
         _ => None,
