@@ -373,9 +373,11 @@ Its results are put between the names (§2) when they arrive:
   selected row stays where it is.
 - The dialog shows at most ten full-text results and the search page twenty at a
   time. Only the pages shown are fetched.
-- Pagefind is loaded when the search first opens. If that fails, or a page's
-  text is gone because the site was published anew, names go on working and a
-  line says so. Opening the dialog again tries again.
+- A place found by name and by text is only known to be one once its text is
+  fetched. While one may still be counted twice, the status line says "About N
+  results" and the button just "Show more". The status line keeps the first such
+  N until the number is certain, so that a screen reader is not told every
+  correction.
 - Pagefind keeps quiet about a part of its index it cannot load, and finds
   nothing in it. So after an empty answer the script fetches
   `pagefind-entry.json`, which holds a hash of the index, past the cache. If it

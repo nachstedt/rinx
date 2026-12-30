@@ -1242,11 +1242,100 @@ test("createSearch asks only for the last of several quick queries", async () =>
   assert.deepEqual(started.pagefind.asked.filter(([call]) => call === "search"), [["search", "dumps"]]);
 });
 
+test("createSearch says about how many while a place may be counted twice", async () => {
+  // Given a name a full-text result not fetched yet leads to
+  const index = indexOf(
+    [["subprocess.Popen", FUNCTION, 0, "py:class:subprocess.Popen"]],
+    [["library/subprocess.html", "subprocess"]],
+  );
+  const started = searchOf({ Popen: [page("a"), page("b"), page("c"), SUBPROCESS] }, { index });
+  started.search.ask("Popen");
+  await started.settled();
+
+  // When
+  const atFirst = started.search.total();
+  await started.search.fetchTexts(3);
+  const later = started.search.total();
+  await started.search.fetchTexts(9);
+
+  // Then — the estimate stays until the number is certain
+  assert.deepEqual(atFirst, { count: 5, isExact: false });
+  assert.deepEqual(later, { count: 5, isExact: false });
+  assert.deepEqual(started.search.total(), { count: 4, isExact: true });
+});
+
+test("createSearch knows the number at once if no name can be counted twice", async () => {
+  // Given a query no name matches
+  const started = searchOf({ prose: [page("a"), page("b"), page("c")] });
+
+  // When
+  started.search.ask("prose");
+  await started.settled();
+
+  // Then
+  assert.deepEqual(started.search.total(), { count: 3, isExact: true });
+});
+
+test("createSearch estimates anew for a new query", async () => {
+  // Given
+  const started = searchOf({
+    dumps: [page("a"), page("b"), page("c"), page("d")],
+    json: [page("a"), page("b"), page("c")],
+  });
+  started.search.ask("dumps");
+  await started.settled();
+  started.search.total();
+
+  // When
+  started.search.ask("json");
+  await started.settled();
+
+  // Then
+  assert.deepEqual(started.search.total(), { count: 5, isExact: false });
+});
+
+test("createSearch is not certain of a number while the full text is searched", async () => {
+  // Given
+  const started = searchOf({ dumps: [page("a")] });
+
+  // When
+  started.search.ask("dumps");
+  const atOnce = started.search.total();
+  await started.settled();
+
+  // Then
+  assert.deepEqual(atOnce, { count: 1, isExact: false });
+  assert.deepEqual(started.search.total(), { count: 2, isExact: true });
+});
+
+test("createSearch is not certain of a number while the names are loading", async () => {
+  // Given texts all there, but no names yet
+  const started = searchOf({ dumps: [page("a"), page("b"), page("c")] }, { index: null });
+  started.symbols.state = "loading";
+
+  // When
+  started.search.ask("dumps");
+  while (started.pagefind.asked.filter(([call]) => call === "data").length < 2) {
+    await tick();
+  }
+  await tick();
+
+  // Then
+  assert.equal(started.search.view().isSearching, true);
+  assert.equal(started.search.total().isExact, false);
+});
+
+test("moreText says how many are left only once that is certain", () => {
+  // Given / When / Then
+  assert.equal(search.moreText({ count: 30, isExact: true }, 20), "Show more (10 left)");
+  assert.equal(search.moreText({ count: 30, isExact: false }, 20), "Show more");
+});
+
 test("statusText tells every state apart", () => {
   // Given
   const empty = search.readQuery("");
   const query = search.readQuery("json");
-  const both = { names: "ready", hasFullText: true, isSearching: false };
+  const both = { names: "ready", hasFullText: true, isSearching: false, isExact: true };
   const namesOnly = { ...both, hasFullText: false };
   const cases = [
     [{ ...namesOnly, names: "failed" }, empty, 0, /could not be loaded/],
@@ -1260,6 +1349,8 @@ test("statusText tells every state apart", () => {
     [namesOnly, query, 0, /^No name or title matches “json”\.$/],
     [both, query, 1, /^1 result$/],
     [both, query, 12, /^12 results$/],
+    [{ ...both, isExact: false }, query, 12, /^About 12 results$/],
+    [{ ...both, isExact: false }, query, 1, /^About 1 result$/],
   ];
 
   // When / Then
