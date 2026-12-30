@@ -15,6 +15,8 @@
 #   prefix included (`cite:p`). A role rinx implements is refused.
 # - `produces_targets`: which domains' objects it defines — `"none"` (the
 #   default), `"everything"`, or `{ domains = ["py", "c", "std"] }`.
+# - `lacks`: what it does to a site that rinx does not, where no directive or
+#   role in a document tells: `rinx init` names such an extension.
 #
 # An extension rinx supports entirely is listed with nothing, so that
 # declaring it is not reported as unmodelled.
@@ -48,6 +50,7 @@ name = "sphinx.ext.napoleon"
 
 [[extension]]
 name = "sphinx.ext.viewcode"
+lacks = "pages with the source code of the documented objects"
 
 [[extension]]
 name = "sphinx.ext.coverage"
@@ -60,6 +63,7 @@ name = "sphinx.ext.duration"
 
 [[extension]]
 name = "sphinx.ext.githubpages"
+lacks = "the .nojekyll and CNAME files for GitHub Pages"
 
 [[extension]]
 name = "sphinx.ext.mathjax"
@@ -151,6 +155,7 @@ roles = ["sub-ref"]
 
 [[extension]]
 name = "sphinx_copybutton"
+lacks = "a button that copies a code block"
 
 [[extension]]
 name = "sphinx_autodoc_typehints"
@@ -175,6 +180,8 @@ name = "sphinx_toolbox.rest_example"
 
 [[extension]]
 name = "sphinxext.opengraph"
+lacks = "Open Graph metadata, from which other sites make a preview of a link"
 
 [[extension]]
 name = "notfound.extension"
+lacks = "a page for addresses that do not exist"

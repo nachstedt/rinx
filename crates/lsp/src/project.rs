@@ -29,6 +29,7 @@ mod extension_profile;
 mod index;
 mod intersphinx;
 mod inventories;
+mod left_out_settings;
 mod model;
 mod myst_conf;
 mod needs;
@@ -63,6 +64,7 @@ pub use index::{
     ChangedLink, DefinitionLocation, Definitions, IndexedDocument, LinkChange, Project,
 };
 pub use inventories::Fetched;
+pub(crate) use left_out_settings::{LeftOutSetting, SETUP};
 pub(crate) use model::DEFAULT_ROOT_DOC;
 pub use model::ProjectSettings;
 #[cfg(test)]

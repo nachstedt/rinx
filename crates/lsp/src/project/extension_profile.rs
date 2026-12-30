@@ -60,6 +60,9 @@ pub struct ExtensionProfile {
     /// included (`cite:p`).
     pub roles: BTreeSet<String>,
     pub produces_targets: TargetScope,
+    /// What it does to a site that rinx does not, where no directive or role
+    /// of a document would tell.
+    pub lacks: Option<String>,
 }
 
 /// The table of known extensions, by name.
@@ -155,6 +158,7 @@ struct RawProfile {
     #[serde(default)]
     roles: Vec<String>,
     produces_targets: Option<RawTargetScope>,
+    lacks: Option<String>,
 }
 
 #[derive(Deserialize)]
@@ -193,6 +197,7 @@ fn convert_profile(raw: RawProfile, errors: &mut Vec<String>) -> Option<Extensio
         directives,
         roles,
         produces_targets,
+        lacks: raw.lacks,
     })
 }
 
@@ -304,6 +309,7 @@ mod tests {
         // Then
         let profile = profiles.get("sphinx_copybutton").expect("listed");
         assert!(profile.directives.is_empty());
+        assert_eq!(profile.lacks, None);
         assert_eq!(profile.produces_targets, TargetScope::None);
     }
 

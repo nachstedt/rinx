@@ -19,6 +19,7 @@ use toml::{Table, Value};
 
 use super::build_file::{BuildFile, SiteSearch};
 use super::finding::MigrationFinding;
+use super::left_out::left_out_findings;
 use super::module_bazel::{MODULE_FILE, appended_dependency, depends_on_rinx, new_module};
 use super::package::{PackageListing, enclosing_module, list_package, relative_to};
 use super::rinx_toml::SiteSettings;
@@ -112,7 +113,7 @@ fn parser_config_text(config: &ParserConfig, myst: Table) -> String {
 }
 
 /// The line on which `module`, a `conf.py`, binds `setting`, counted from one.
-fn line_of(module: &ModuleReading, setting: &str) -> Option<u32> {
+pub(super) fn line_of(module: &ModuleReading, setting: &str) -> Option<u32> {
     u32::try_from(module.binding(setting)?.target.start.line).ok()
 }
 
@@ -178,10 +179,13 @@ pub fn plan_migration(project: &mut Project, options: &MigrationOptions) -> Opti
     let listing = list_package(&root);
     let (shown_in_conf, conf_text) = project.conf_findings();
     let conf_module = read_module(conf_text);
+    let mut findings = conf_findings(&conf, &shown_in_conf, &facts.unread, &conf_module);
+    let extensions = settings.strictness.declared_extensions();
+    findings.extend(left_out_findings(&conf, &facts, &extensions, &conf_module));
     let mut planner = Planner {
         root: &root,
         listing: &listing,
-        findings: conf_findings(&conf, &shown_in_conf, &facts.unread, &conf_module),
+        findings,
         docnames: BTreeMap::new(),
         renamed: BTreeMap::new(),
     };
