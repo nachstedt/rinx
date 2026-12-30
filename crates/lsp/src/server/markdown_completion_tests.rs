@@ -431,7 +431,10 @@ fn test_nothing_is_offered_in_a_code_span_wherever_it_starts_and_ends() {
         "`[a](b¦` c",
         "`<project:#in¦` c",
         "`a\n<project:#in¦\nb` c",
-        "```{no¦}```",
+        "```{no¦te} text```",
+        "```{no¦} `x` b```",
+        "````{no¦te} a ``` b````",
+        "```{image} im¦g.png```",
         "```py¦``` a",
         // Math that ends below is no text either.
         "$a\n{¦\nb$ c",
@@ -444,6 +447,94 @@ fn test_nothing_is_offered_in_a_code_span_wherever_it_starts_and_ends() {
         // Then
         let labels: Vec<_> = items.iter().take(3).map(|item| &item.label).collect();
         assert!(labels.is_empty(), "{marked:?}: {labels:?}");
+    }
+}
+
+#[test]
+fn test_what_is_chosen_takes_the_place_of_what_an_editor_closed() {
+    // Given
+    let mut server = server("markdown_replaced_closers");
+    let cases = [
+        ("```{no¦}`", "note", "```{note}\n$0\n```"),
+        ("```{no¦}```", "note", "```{note}\n$0\n```"),
+        (":::{no¦}:::", "note", ":::{note}\n$0\n:::"),
+        ("```py¦`", "python", "```python"),
+        ("```{image} m¦`", "my pic.png", "```{image} my pic.png"),
+    ];
+
+    for (marked, label, expected) in cases {
+        // When
+        let completed = chosen(&mut server, "sub/a.md", marked, label);
+
+        // Then
+        assert_eq!(completed.as_deref(), Some(expected), "{marked:?}");
+    }
+}
+
+#[test]
+fn test_what_an_editor_closes_by_itself_leaves_the_list_of_a_fence() {
+    // Given
+    let mut server = server("markdown_paired_fences");
+    // Helix and Emacs' markdown-ts-mode write one backtick behind three,
+    // nvim-autopairs three, and Emacs' gfm-mode a blank and a block's end.
+    let closers: fn(&str) -> &'static [&'static str] = |fence| match fence.chars().next() {
+        Some('~') => &["", "~~~"],
+        Some(':') => &["", ":::"],
+        _ => &["", "`", "``", "```", "````", " `"],
+    };
+
+    for fence in [
+        "```", "````", "~~~", "~~~~~", ":::", "::::", "``` ", "> ```", "- ```",
+    ] {
+        for closer in closers(fence.trim_start_matches(['>', '-', ' '])) {
+            for (typed, behind, label, trigger) in [
+                ("{", "}", "note", Some("{")),
+                ("{", "", "note", Some("{")),
+                ("{", "}", "note", None),
+                ("{no", "}", "note", None),
+                ("{no", "", "note", None),
+                ("{image} ", "", "my pic.png", Some(" ")),
+                ("{image} m", "", "my pic.png", None),
+                ("py", "", "python", None),
+            ] {
+                // Colons fence no code, and a name goes on with a colon.
+                if fence.starts_with(':') && (typed == "py" || behind.is_empty()) {
+                    continue;
+                }
+                let marked = format!("{fence}{typed}¦{behind}{closer}");
+
+                // When
+                let items = items_in(&mut server, "sub/a.md", &marked, trigger);
+
+                // Then
+                assert!(items.iter().any(|it| it.label == label), "{marked:?}");
+            }
+        }
+    }
+}
+
+#[test]
+fn test_a_directive_is_offered_in_front_of_what_follows_its_name() {
+    // Given
+    let mut server = server("markdown_named_fences");
+    let cases = [
+        "```{no¦}Title",
+        "```{¦}python",
+        "```{ima¦ge}a.png",
+        ":::{no¦}b",
+        "~~~{no¦}b",
+        // The backtick that the editor wrote is still there.
+        "```{ima¦ge} a.png`",
+        "``` {no¦}\n\n```",
+        "```{no¦}`\n\n```{tip}\n```",
+    ];
+
+    for marked in cases {
+        // When
+        let items = items_in(&mut server, "sub/a.md", marked, None);
+
+        // Then
+        assert!(items.iter().any(|it| it.label == "note"), "{marked:?}");
     }
 }
 

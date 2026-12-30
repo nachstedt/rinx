@@ -53,6 +53,18 @@ pub(super) fn files_in(source_root: &Path, doc_path: &str, directory: &str) -> V
     names
 }
 
+/// Whether the lines above the line `line_index` of `text`, up to the nearest
+/// blank one, hold the ` `` ` that a literal around the line would start with.
+/// Without it, no parse is needed to tell that there is none.
+fn has_literal_mark_above(text: &str, line_index: usize) -> bool {
+    let above: Vec<&str> = text.lines().take(line_index).collect();
+    let mut paragraph = above
+        .iter()
+        .rev()
+        .take_while(|line| !line.trim().is_empty());
+    paragraph.any(|line| line.contains("``"))
+}
+
 /// How much of a document read by `settings` a probe has: the paragraph of the
 /// cursor, as a literal may end below it. A templated one is probed whole: a cut
 /// could split a `{% … %}` block, and then nothing below it would render.
@@ -253,7 +265,9 @@ impl ServerState {
                 &self.documents,
             )
         };
-        if is_probed_in_literal(&parse_with(&context.probed_line(line)).document) {
+        if (settings.jinja.is_some() || has_literal_mark_above(text, line_index))
+            && is_probed_in_literal(&parse_with(&context.probed_line(line)).document)
+        {
             return None;
         }
         let probe = match &named {
@@ -313,6 +327,15 @@ impl ServerState {
 mod tests {
     use super::super::test_support::Workspace;
     use super::*;
+
+    #[test]
+    fn test_has_literal_mark_above_looks_through_the_paragraph_alone() {
+        // When / Then
+        assert!(has_literal_mark_above("a ``b\nc\nd", 2));
+        assert!(!has_literal_mark_above("a ``b\n \nc\nd", 3));
+        assert!(!has_literal_mark_above("a\n``b\n``c", 1));
+        assert!(!has_literal_mark_above("`a`\nb", 1));
+    }
 
     #[test]
     fn test_files_in_lists_what_a_document_can_name() {
