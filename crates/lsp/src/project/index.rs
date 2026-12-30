@@ -500,6 +500,15 @@ impl Project {
         }
     }
 
+    /// Whether the file at `path` is the one recorded for its document.
+    #[must_use]
+    pub fn records(&self, path: &Path) -> bool {
+        let doc_path = self.model.doc_path_of(path);
+        doc_path
+            .and_then(|doc_path| self.documents.get(&doc_path))
+            .is_some_and(|recorded| recorded.path == path)
+    }
+
     /// Forgets the document whose file is at `path`, which is no document any
     /// more, unless another file is recorded under its name.
     pub fn forget_file(&mut self, path: &Path) {

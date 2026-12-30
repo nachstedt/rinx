@@ -232,3 +232,81 @@ fn test_a_file_deleted_during_the_scan_is_not_brought_back() {
         assert_is_the_document(&workspace, &mut state, stays, None, gone);
     }
 }
+
+#[test]
+fn test_an_unsaved_file_takes_over_when_the_saved_one_is_deleted() {
+    for (gone, stays) in PAIRS {
+        // Given — `stays` is only in the editor
+        let (workspace, mut state) = project_of("same_docname_unsaved", &[gone]);
+        hold(&workspace, &mut state, stays, Held::Open);
+
+        // When
+        workspace.remove(gone);
+        let deleted = workspace.watched(&[(gone, FileChangeType::DELETED)]);
+        handle_notification(&mut state, deleted);
+        render_all(&mut state);
+
+        // Then
+        assert_is_the_document(&workspace, &mut state, stays, Some("Typed"), gone);
+    }
+}
+
+#[test]
+fn test_the_open_file_takes_over_when_both_are_deleted() {
+    for (gone, stays) in PAIRS {
+        // Given
+        let (workspace, mut state) = project_of("same_docname_both", &[gone, stays]);
+        hold(&workspace, &mut state, stays, Held::Open);
+
+        // When
+        workspace.remove(gone);
+        workspace.remove(stays);
+        let deleted = workspace.watched(&[
+            (gone, FileChangeType::DELETED),
+            (stays, FileChangeType::DELETED),
+        ]);
+        handle_notification(&mut state, deleted);
+        render_all(&mut state);
+
+        // Then
+        assert_is_the_document(&workspace, &mut state, stays, Some("Typed"), gone);
+    }
+}
+
+#[test]
+fn test_editing_one_file_keeps_what_rendering_the_other_found() {
+    for (edited, other) in PAIRS {
+        // Given — a link in `other` that only rendering finds broken
+        let (workspace, mut state) = project_of("same_docname_edited", &[edited, other]);
+        let broken = page(other, "Typed").replace("`home`", "`nowhere`");
+        handle_notification(&mut state, workspace.open(other, &broken));
+        hold(&workspace, &mut state, edited, Held::Open);
+        let before = state.graph.diagnostics_for(&workspace.uri(other));
+
+        // When
+        let change = workspace.change(edited, 2, &page(edited, "Again"));
+        handle_notification(&mut state, change);
+
+        // Then
+        let after = state.graph.diagnostics_for(&workspace.uri(other));
+        assert!(!before.is_empty(), "{other}");
+        assert_eq!(after, before, "{other}");
+    }
+}
+
+#[test]
+fn test_an_unsaved_file_takes_over_when_the_other_unsaved_one_is_closed() {
+    for (gone, stays) in PAIRS {
+        // Given — neither file is on the disk
+        let (workspace, mut state) = project_of("same_docname_neither", &[]);
+        hold(&workspace, &mut state, stays, Held::Open);
+        hold(&workspace, &mut state, gone, Held::Open);
+
+        // When
+        handle_notification(&mut state, workspace.close(gone));
+        render_all(&mut state);
+
+        // Then
+        assert_is_the_document(&workspace, &mut state, stays, Some("Typed"), gone);
+    }
+}

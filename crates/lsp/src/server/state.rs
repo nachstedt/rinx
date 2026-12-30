@@ -1342,10 +1342,26 @@ impl ServerState {
     fn rediagnose(&mut self, changed: &BTreeSet<Uri>) -> BTreeSet<Uri> {
         let mut changed = changed.clone();
         let paths: Vec<PathBuf> = changed.iter().filter_map(file_path).collect();
-        let others = paths
+        // What is gone leaves the index first, so that the others are not
+        // judged against it.
+        for path in &paths {
+            if !path.is_file()
+                && self.documents.uri_of(path).is_none()
+                && let Some(project) = self.project_holding_mut(path)
+            {
+                project.forget_file(path);
+            }
+        }
+        let others: BTreeSet<Uri> = paths
             .iter()
-            .flat_map(|path| self.files_of_same_docname(path));
-        let others: Vec<Uri> = others.filter_map(|it| self.uri_of_path(&it)).collect();
+            .flat_map(|path| self.files_of_same_docname(path))
+            .filter_map(|path| self.uri_of_path(&path))
+            .filter(|uri| !changed.contains(uri))
+            .collect();
+        // One that is what it was only shows other errors: reading it again
+        // would drop what its last render found.
+        let (settled, others): (Vec<Uri>, Vec<Uri>) =
+            others.into_iter().partition(|uri| self.is_settled(uri));
         changed.extend(others);
         let mut includers: BTreeSet<Uri> = BTreeSet::new();
         for uri in &changed {
@@ -1368,7 +1384,21 @@ impl ServerState {
         for (uri, reading) in documents.into_iter().zip(readings) {
             affected.extend(self.record_reading(uri, reading));
         }
+        for uri in &settled {
+            affected.extend(self.record_diagnosis(uri));
+        }
         affected
+    }
+
+    /// Whether the document at `uri` is diagnosed as what it is now: a
+    /// document of its project, which has it in the index, or of none.
+    fn is_settled(&self, uri: &Uri) -> bool {
+        let (Some(tracked), Some(path)) = (self.tracked.get(uri), file_path(uri)) else {
+            return false;
+        };
+        let owner = self.locate(&path).map(|(id, _)| id);
+        let project = owner.and_then(|id| self.projects.get(&id));
+        tracked.project == owner && project.is_none_or(|project| project.records(&path))
     }
 
     /// Diagnoses every closed document that includes an open file and is not
@@ -1490,10 +1520,10 @@ impl ServerState {
             project.forget_file(path);
         }
         let Some(parsed) = parsed else {
-            if let Some((project, doc_path)) = located
-                && let Some(project) = self.projects.get_mut(&project)
+            if let (Some((id, _)), Some(path)) = (located, path)
+                && let Some(project) = self.projects.get_mut(&id)
             {
-                project.forget(&doc_path);
+                project.forget_file(&path);
             }
             return self.untrack(uri);
         };

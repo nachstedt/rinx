@@ -77,6 +77,8 @@ fn test_forget_file_leaves_another_file_of_the_document() {
     let recorded = project.path_of("a.rst");
 
     // When / Then
+    assert!(project.records(&recorded));
+    assert!(!project.records(&path.with_extension("txt")));
     project.forget_file(&path.with_extension("txt"));
     project.forget_file(&path.with_extension("csv"));
     assert_eq!(project.document_count(), 1);
