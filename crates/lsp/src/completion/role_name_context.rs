@@ -3,15 +3,15 @@
 //! A role being named is no role yet — no backtick follows it — so, as for a
 //! role's target, the line is read instead of the parse: a name opens with a
 //! `:` where inline markup may start (docutils' rule, the parser's
-//! `can_precede_inline_markup`), outside every literal and interpreted text,
-//! and runs over the characters a role name is written with, a domain's `:`
+//! `can_precede_inline_markup`), outside every literal and interpreted text of
+//! the line (a parse tells of one that starts above it), and runs over the characters a role name is written with, a domain's `:`
 //! included (`:py:fu`).
 
 use std::ops::Range;
 
 use rinx_parser::can_precede_inline_markup;
 
-use super::context::{OpenMarkup, open_markup};
+use super::context::{OpenMarkup, PROBE_WORD, open_markup};
 
 /// A role name being typed.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -23,6 +23,16 @@ pub struct RoleNameContext {
     pub replace: Range<usize>,
     /// Whether the closing `:` is already written after the name.
     pub closed: bool,
+}
+
+impl RoleNameContext {
+    /// `line` with [`PROBE_WORD`] for the name.
+    #[must_use]
+    pub fn probed_line(&self, line: &str) -> String {
+        let before: String = line.chars().take(self.replace.start).collect();
+        let after: String = line.chars().skip(self.replace.end).collect();
+        format!("{before}{PROBE_WORD}{after}")
+    }
 }
 
 /// The role name the cursor at character index `cursor` on `line` is in, or
@@ -87,6 +97,16 @@ mod tests {
             replace,
             closed,
         }
+    }
+
+    #[test]
+    fn test_probed_line_replaces_the_name_alone() {
+        // Given
+        let line = "é :re:`x` b";
+        let context = role_name_at(line, 4).expect("a name");
+
+        // When / Then
+        assert_eq!(context.probed_line(line), "é :rinx-probe:`x` b");
     }
 
     #[test]

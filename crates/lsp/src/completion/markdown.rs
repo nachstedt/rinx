@@ -4,7 +4,7 @@
 //! What is being typed is unfinished, so no parse shows it. But what it would be
 //! is the parser's to say: [`opening`] lists what the characters before the
 //! cursor may open, each with the line that finishes it, and a parse of the
-//! text above with that line in place says whether it is that. So nothing is
+//! text around it with that line in place says whether it is that. So nothing is
 //! offered in code, math or a comment, nor for an extension that is off, and
 //! quotes, lists and nested directives need no rule of their own.
 //! [`option_line`] does the same for a directive's options.
@@ -23,6 +23,6 @@ mod small_items;
 pub use destination::{Destination, DestinationContext, is_readable_name, written_destination};
 pub use fences::{embedded_rst, is_fence_closed, longer_fences_around};
 pub use front_matter::{front_matter_at, front_matter_items};
-pub use opening::{Opened, ProbedLink, openings, probed_link};
+pub use opening::{Opened, ProbedLink, longest_backtick_run, openings, probed_link};
 pub use option_line::{identity_line, option_line, written_value};
 pub use small_items::{language_items, markdown_role_insertion, scheme_items, substitution_items};

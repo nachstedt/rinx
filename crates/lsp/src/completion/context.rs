@@ -8,10 +8,15 @@
 //! that the next one closes. A role whose text wraps onto the next line is
 //! not recognised; completion is offered while it is still on one.
 //!
+//! A literal that starts on a line above is not seen here either: whether the
+//! role stands in one is asked of a parse, with [`PROBE_WORD`] in its place.
+//!
 //! What the role *is* is not decided here: the role written before the
 //! backtick, or the default role for a bare one, is the parser's to read.
 
 use std::ops::Range;
+
+use rinx_ast::{Child, Document, InlineNode, for_each_child, inline_nodes, walk_nodes};
 
 /// The role a target is being typed for, as written before its backtick.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -50,6 +55,44 @@ impl RoleContext {
         let close = if self.angled { ">`" } else { "`" };
         format!("{written}{placeholder}{close}")
     }
+
+    /// `line` with [`PROBE_WORD`] for this target and its own backticks, which
+    /// close no literal, and everything else as it is.
+    #[must_use]
+    pub fn probed_line(&self, line: &str) -> String {
+        let chars: Vec<char> = line.chars().collect();
+        let start = self.replace.start.min(chars.len());
+        let opening = chars[..start].iter().rposition(|&c| c == '`');
+        let mut end = self.replace.end.min(chars.len());
+        end += usize::from(self.angled && chars.get(end) == Some(&'>'));
+        // Two of them are a literal's.
+        if chars.get(end) == Some(&'`') && chars.get(end + 1) != Some(&'`') {
+            end += 1;
+        }
+        let before: String = chars[..opening.unwrap_or(start)].iter().collect();
+        let after: String = chars[end..].iter().collect();
+        format!("{before}{PROBE_WORD}{after}")
+    }
+}
+
+/// What a probe writes for the role being typed, to find in the parse whether it
+/// stands in a literal: a word no document has.
+pub const PROBE_WORD: &str = "rinx-probe";
+
+/// Whether [`PROBE_WORD`] is in an inline literal of `document`.
+#[must_use]
+pub fn is_probed_in_literal(document: &Document) -> bool {
+    let mut found = false;
+    walk_nodes(&document.nodes, &mut |node| {
+        for_each_child(node, &mut |child| {
+            if let Child::Inline(inlines) = child {
+                found |= inline_nodes(inlines).any(
+                    |node| matches!(node, InlineNode::Literal(text) if text.contains(PROBE_WORD)),
+                );
+            }
+        });
+    });
+    found
 }
 
 /// The role target the cursor at character index `cursor` on `line` is in,
@@ -391,6 +434,42 @@ mod tests {
 
         // When / Then
         assert_eq!(context.closed_line(line, "x"), ":ref:`Title <x>`");
+    }
+
+    #[test]
+    fn test_probed_line_takes_the_backticks_of_the_role_alone() {
+        // Given
+        for (marked, probed) in [
+            ("a :ref:`in|", "a :ref:rinx-probe"),
+            ("a :ref:`in|st` b``", "a :ref:rinx-probe b``"),
+            (":ref:`T <in|>` b", ":ref:rinx-probe b"),
+            (":ref:`in|`` b", ":ref:rinx-probe`` b"),
+            ("é `~in|` `b`", "é rinx-probe `b`"),
+        ] {
+            // When
+            let line = marked.replacen('|', "", 1);
+            let context = at_marker(marked).expect(marked);
+
+            // Then
+            assert_eq!(context.probed_line(&line), probed, "{marked}");
+        }
+    }
+
+    #[test]
+    fn test_is_probed_in_literal_finds_the_word_in_a_literal_alone() {
+        // Given
+        for (text, expected) in [
+            ("``a\nrinx-probe b``", true),
+            ("- *a* ``rinx-probe``", true),
+            ("``a`` rinx-probe ``b``", false),
+            ("``a\nrinx-probe", false),
+        ] {
+            // When
+            let parsed = rinx_parser::parse("a.rst", text, &rinx_parser::ParseCtx::default());
+
+            // Then
+            assert_eq!(is_probed_in_literal(&parsed.document), expected, "{text}");
+        }
     }
 
     #[test]

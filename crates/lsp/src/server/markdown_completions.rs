@@ -2,7 +2,7 @@
 //!
 //! What stands at the cursor is asked of the parser, as
 //! [`crate::completion`]'s `markdown` says: each line that finishes what is typed
-//! is parsed below the text above it, until one is read as it was meant.
+//! is parsed with the text around it, until one is read as it was meant.
 
 use std::sync::Arc;
 
@@ -17,11 +17,11 @@ use super::projects::ProjectId;
 use super::state::ServerState;
 use crate::completion::{
     Destination, DestinationContext, DirectiveContext, DirectiveVocabulary, FenceRest, Opened,
-    ProbedLink, RoleContext, RoleNameContext, RoleVocabulary, TextFormat, directive_items,
-    file_items, front_matter_at, front_matter_items, is_fence_closed, is_readable_name, is_scoped,
-    language_items, longer_fences_around, markdown_role_insertion, noqa_code_at, noqa_code_items,
-    openings, option_line, probe_text, probed_link, role_name_items, scheme_items,
-    substitution_items, written_destination,
+    ProbeEnd, ProbedLink, RoleContext, RoleNameContext, RoleVocabulary, TextFormat,
+    directive_items, file_items, front_matter_at, front_matter_items, is_fence_closed,
+    is_readable_name, is_scoped, language_items, longer_fences_around, longest_backtick_run,
+    markdown_role_insertion, noqa_code_at, noqa_code_items, openings, option_line, probe_text,
+    probed_link, role_name_items, scheme_items, substitution_items, written_destination,
 };
 use crate::diagnostics::parse_prefix;
 use crate::position::{char_index_of, line_range};
@@ -83,7 +83,7 @@ impl ServerState {
         }
         if let Some(context) = noqa_code_at(written, cursor, SourceFormat::Markdown) {
             let number = position.line + 1;
-            let parsed = self.probe(&place, &text, written)?;
+            let parsed = self.probe(&place, &text, written, ProbeEnd::Line)?;
             let is_comment = parsed.source_map.syntax.blocks.iter().any(|block| {
                 block.kind == BlockKind::Comment
                     && (block.lines.start.line..=block.lines.end.line).contains(&number)
@@ -96,15 +96,14 @@ impl ServerState {
             });
         }
         if let Some(option) = option_line(&lines, line, cursor) {
-            let parsed = self.probe(&place, &text, &option.finished_line)?;
+            let parsed = self.probe(&place, &text, &option.finished_line, ProbeEnd::Line)?;
             if let Some(context) = option.context(&parsed.source_map.syntax, &lines, line) {
                 let is_value = matches!(context, DirectiveContext::Value(_));
                 return (trigger != Some(" ") || is_value)
                     .then(|| self.markdown_directive_items(&place, &context))?;
             }
         }
-        // The text above the line has no end yet of math that starts there, and
-        // without one it is none.
+        // A probe ends at a blank line, and math that ends below one is none in it.
         let number = position.line + 1;
         let syntax = &self.tracked.get(uri)?.parsed.source_map.syntax;
         let is_in_literal = syntax.blocks.iter().any(|block| {
@@ -131,13 +130,14 @@ impl ServerState {
         let syntax = &self.tracked.get(place.uri)?.parsed.source_map.syntax;
         let is_closed = is_fence_closed(place.lines, syntax, place.line);
         let written = place.lines[place.line];
+        let longest_run = longest_backtick_run(text);
         // Behind these a `{` starts the attributes of a link, a text or an image.
         let is_behind_markup = |name: &RoleNameContext| {
             let brace = name.replace.start.checked_sub(2);
             let before = brace.and_then(|at| written.chars().nth(at));
             before.is_some_and(|c| matches!(c, ']' | ')' | '`'))
         };
-        for opening in openings(written, place.cursor, delimiters, is_closed) {
+        for opening in openings(written, place.cursor, delimiters, is_closed, longest_run) {
             // A list that opens by itself is in the way where none is wanted: at
             // each word, below the backticks of a fence, behind a `<` in prose.
             let is_wanted = match (&opening.opened, trigger) {
@@ -153,7 +153,7 @@ impl ServerState {
             if !is_wanted {
                 continue;
             }
-            let parsed = self.probe(place, text, &opening.finished_line)?;
+            let parsed = self.probe(place, text, &opening.finished_line, opening.probe_end())?;
             if !opening.is_read_in(&parsed, place.line) {
                 continue;
             }
@@ -186,16 +186,27 @@ impl ServerState {
         Some(&model.parse_settings(Some(place.doc_path)).config.myst)
     }
 
-    /// `text` up to the line of `place`, parsed with `finished` for that line. A
+    /// `text` up to `end`, parsed with `finished` for the line of `place`. A
     /// template is parsed whole, as a cut could split a block of it.
-    fn probe(&self, place: &Place, text: &str, finished: &str) -> Option<PrefixParse> {
+    fn probe(
+        &self,
+        place: &Place,
+        text: &str,
+        finished: &str,
+        end: ProbeEnd,
+    ) -> Option<PrefixParse> {
         let model = self.projects.get(&place.project)?.model();
         let settings = model.parse_settings(Some(place.doc_path));
+        let end = if settings.jinja.is_some() {
+            ProbeEnd::Document
+        } else {
+            end
+        };
         Some(parse_prefix(
             place.uri,
             Some(place.doc_path),
             Some(&model.source_root),
-            &probe_text(text, place.line, finished, settings.jinja.is_some()),
+            &probe_text(text, place.line, finished, end),
             settings,
             &self.documents,
         ))
