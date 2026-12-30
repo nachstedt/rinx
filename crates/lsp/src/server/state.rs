@@ -1269,29 +1269,29 @@ impl ServerState {
 
     /// The URIs a file-system `event` makes worth re-reading: the file itself
     /// when it is a document or some document reads it (or a file under it),
-    /// and every document under a directory created or deleted. Nothing for
-    /// an open file, whose buffer the disk does not change.
+    /// and every document under a directory created or deleted. Of an open
+    /// file the disk does not change the buffer, only whether it or another
+    /// file is the document of their name.
     fn touched_by(&self, event: &FileEvent) -> Vec<Uri> {
         let Some(path) = file_path(&event.uri) else {
             return Vec::new();
         };
-        if self.documents.uri_of(&path).is_some() {
-            return Vec::new();
+        if let Some(open) = self.documents.uri_of(&path) {
+            let is_alone = self.files_of_same_docname(&path).is_empty();
+            return if is_alone {
+                Vec::new()
+            } else {
+                vec![open.clone()]
+            };
         }
         let mut touched = Vec::new();
-        let is_document = self.locate(&path).is_some();
+        // Even the second file of a document, whose file the first was.
+        let is_document = self
+            .project_holding(&path)
+            .is_some_and(|project| project.model().doc_path_of(&path).is_some());
         if is_document || self.is_included(&path) {
             touched.extend(self.uri_of_path(&path));
         }
-        // The file may be a second one for a document, or no longer.
-        touched.extend(self.project_holding(&path).into_iter().flat_map(|project| {
-            let others = project
-                .model()
-                .files_of_same_docname(&path, |other| self.documents.uri_of(other).is_some());
-            others
-                .into_iter()
-                .filter_map(|other| self.uri_of_path(&other))
-        }));
         let under: Vec<PathBuf> = if event.typ == FileChangeType::CREATED && is_directory(&path) {
             let visible = self
                 .folders
@@ -1326,12 +1326,45 @@ impl ServerState {
         touched
     }
 
-    /// Re-diagnoses every document in `changed` and every document that
-    /// reads one of their files, each once, returning the URIs whose
-    /// published diagnostics may have changed.
+    /// The files on the disk or open in the editor that are the same document
+    /// as the one at `path`.
+    fn files_of_same_docname(&self, path: &Path) -> Vec<PathBuf> {
+        let exists = |other: &Path| other.is_file() || self.documents.uri_of(other).is_some();
+        self.project_holding(path).map_or_else(Vec::new, |project| {
+            project.model().files_of_same_docname(path, exists)
+        })
+    }
+
+    /// Re-diagnoses every document in `changed`, every other file of the same
+    /// document — which may be a second one now, or no longer — and every
+    /// document that reads one of their files, each once, returning the URIs
+    /// whose published diagnostics may have changed.
     fn rediagnose(&mut self, changed: &BTreeSet<Uri>) -> BTreeSet<Uri> {
+        let mut changed = changed.clone();
+        let paths: Vec<PathBuf> = changed.iter().filter_map(file_path).collect();
+        // What is gone leaves the index first, so that the others are not
+        // judged against it.
+        for path in &paths {
+            if !path.is_file()
+                && self.documents.uri_of(path).is_none()
+                && let Some(project) = self.project_holding_mut(path)
+            {
+                project.forget_file(path);
+            }
+        }
+        let others: BTreeSet<Uri> = paths
+            .iter()
+            .flat_map(|path| self.files_of_same_docname(path))
+            .filter_map(|path| self.uri_of_path(&path))
+            .filter(|uri| !changed.contains(uri))
+            .collect();
+        // One that is what it was only shows other errors: reading it again
+        // would drop what its last render found.
+        let (settled, others): (Vec<Uri>, Vec<Uri>) =
+            others.into_iter().partition(|uri| self.is_settled(uri));
+        changed.extend(others);
         let mut includers: BTreeSet<Uri> = BTreeSet::new();
-        for uri in changed {
+        for uri in &changed {
             if let Some(path) = file_path(uri) {
                 includers.extend(self.graph.includers_of(&path));
                 includers.extend(self.workspace_includers_of(&path));
@@ -1339,7 +1372,7 @@ impl ServerState {
         }
         let documents: Vec<&Uri> = changed
             .iter()
-            .chain(includers.difference(changed))
+            .chain(includers.difference(&changed))
             .collect();
         // Reading is the expensive part and changes nothing, so a batch — a
         // branch checked out — is read in parallel; recording stays in order.
@@ -1351,7 +1384,21 @@ impl ServerState {
         for (uri, reading) in documents.into_iter().zip(readings) {
             affected.extend(self.record_reading(uri, reading));
         }
+        for uri in &settled {
+            affected.extend(self.record_diagnosis(uri));
+        }
         affected
+    }
+
+    /// Whether the document at `uri` is diagnosed as what it is now: a
+    /// document of its project, which has it in the index, or of none.
+    fn is_settled(&self, uri: &Uri) -> bool {
+        let (Some(tracked), Some(path)) = (self.tracked.get(uri), file_path(uri)) else {
+            return false;
+        };
+        let owner = self.locate(&path).map(|(id, _)| id);
+        let project = owner.and_then(|id| self.projects.get(&id));
+        tracked.project == owner && project.is_none_or(|project| project.records(&path))
     }
 
     /// Diagnoses every closed document that includes an open file and is not
@@ -1453,7 +1500,7 @@ impl ServerState {
     /// Records what reading the document at `uri` found: its analysis in its
     /// project's index, and its diagnosis while it is open or includes an
     /// open file. A closed workspace document whose file is gone leaves the
-    /// index.
+    /// index, and so does a file that is no document beside another.
     /// Returns the URIs whose published diagnostics may have changed.
     ///
     /// What the last render found is dropped with the parse it was found in:
@@ -1466,11 +1513,17 @@ impl ServerState {
             parsed,
             open,
         } = reading;
+        if located.is_none()
+            && let Some(path) = &path
+            && let Some(project) = self.project_holding_mut(path)
+        {
+            project.forget_file(path);
+        }
         let Some(parsed) = parsed else {
-            if let Some((project, doc_path)) = located
-                && let Some(project) = self.projects.get_mut(&project)
+            if let (Some((id, _)), Some(path)) = (located, path)
+                && let Some(project) = self.projects.get_mut(&id)
             {
-                project.forget(&doc_path);
+                project.forget_file(&path);
             }
             return self.untrack(uri);
         };

@@ -421,15 +421,25 @@ impl Project {
 
     /// The name of the document at `path` in this project, or `None` when
     /// `path` is no document of it — by its model's rules, or because
-    /// another file is already the document of that name: of two files one
-    /// document under two suffixes, the first by name is, as in Sphinx.
+    /// another file is the document of that name: of two files one document
+    /// under two suffixes, the first by name is, as in Sphinx.
+    ///
+    /// The disk decides which files there are, not what is recorded, so a file
+    /// takes over as soon as the other is gone. A file that only an editor
+    /// still holds is no document beside one on the disk, in either format.
     #[must_use]
     pub fn doc_path_of(&self, path: &Path) -> Option<String> {
         let doc_path = self.model.doc_path_of(path)?;
-        match self.documents.get(&doc_path) {
-            Some(recorded) if recorded.path.as_path() < path => None,
-            _ => Some(doc_path),
-        }
+        let beside = self.model.files_of_same_docname(path, Path::is_file);
+        let is_second = if path.is_file() {
+            beside.iter().any(|other| {
+                other.as_path() < path && self.model.doc_path_of(other).as_ref() == Some(&doc_path)
+            })
+        } else {
+            let recorded = self.documents.get(&doc_path);
+            !beside.is_empty() || recorded.is_some_and(|it| it.path.as_path() < path)
+        };
+        (!is_second).then_some(doc_path)
     }
 
     /// The file of the document named `doc_path`.
@@ -487,6 +497,27 @@ impl Project {
         }
         if !self.scanned {
             self.forgotten.insert(doc_path.to_string());
+        }
+    }
+
+    /// Whether the file at `path` is the one recorded for its document.
+    #[must_use]
+    pub fn records(&self, path: &Path) -> bool {
+        let doc_path = self.model.doc_path_of(path);
+        doc_path
+            .and_then(|doc_path| self.documents.get(&doc_path))
+            .is_some_and(|recorded| recorded.path == path)
+    }
+
+    /// Forgets the document whose file is at `path`, which is no document any
+    /// more, unless another file is recorded under its name.
+    pub fn forget_file(&mut self, path: &Path) {
+        let Some(doc_path) = self.model.doc_path_of(path) else {
+            return;
+        };
+        let recorded = self.documents.get(&doc_path);
+        if recorded.is_none_or(|recorded| recorded.path == path) {
+            self.forget(&doc_path);
         }
     }
 

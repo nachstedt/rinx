@@ -69,6 +69,24 @@ fn test_path_of_finds_a_recorded_documents_own_file() {
 }
 
 #[test]
+fn test_forget_file_leaves_another_file_of_the_document() {
+    // Given — `a.rst`, recorded where the project places it
+    let mut project = sphinx("source_suffix = ['.rst', '.txt']\n");
+    let path = project.path_of("a.rst");
+    project.record("a.rst".to_string(), labelled("a.rst", "a"));
+    let recorded = project.path_of("a.rst");
+
+    // When / Then
+    assert!(project.records(&recorded));
+    assert!(!project.records(&path.with_extension("txt")));
+    project.forget_file(&path.with_extension("txt"));
+    project.forget_file(&path.with_extension("csv"));
+    assert_eq!(project.document_count(), 1);
+    project.forget_file(&recorded);
+    assert_eq!(project.document_count(), 0);
+}
+
+#[test]
 fn test_root_doc_falls_back_to_contents_as_sphinx_does() {
     // Given — no `index`, but a `contents`
     let mut project = sphinx("project = 'P'\n");

@@ -60,7 +60,8 @@ incompatible ways.
 - The language server reads the Markdown of a Sphinx project whose
   `extensions` have `myst_parser` or `myst_nb`: by its `myst_*` settings, and in the files its
   `source_suffix` says are Markdown. Two files that would be one page, such as
-  `a.rst` beside `a.md` or `a.txt`, are an error on both. A Markdown file outside
+  `a.rst` beside `a.md` or `a.txt`, are an error on both until one is deleted or
+  renamed, when the other becomes the page at once. A Markdown file outside
   every project, such as a README, shows no diagnostics. Both the server and
   `rinx init` say when Markdown is not read as `myst_parser` may be missing.
 - The language server completes Markdown as it does reStructuredText: directives with
