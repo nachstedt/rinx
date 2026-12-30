@@ -2524,7 +2524,7 @@ Two files that are one document under two source suffixes (``intro.rst`` and
 ``intro.txt``); as in Sphinx, the first in name order is the document and the
 other is ignored.
 
-conf.unreadable-file
+conf.file-unreadable
 ~~~~~~~~~~~~~~~~~~~~
 
 ``conf.py`` could not be read as text: the file cannot be opened, it declares

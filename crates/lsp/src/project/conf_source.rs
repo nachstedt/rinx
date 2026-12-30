@@ -11,8 +11,9 @@ use rinx_pyconf::decode_source;
 #[derive(Debug)]
 pub(crate) struct ConfSource {
     /// The file's text, what positions in it count in. Where `fault` is set it
-    /// only stands for the file: bytes that are no UTF-8 are replaced in it, so
-    /// no setting is to be read from it.
+    /// only stands for the file: each byte is the Latin-1 character of its
+    /// value, which keeps files differing in any byte apart, as telling whether
+    /// a run of `conf.py` is current needs. No setting is to be read from it.
     pub(crate) text: String,
     /// Why the file could not be read, to report on it.
     pub(crate) fault: Option<Diagnostic>,
@@ -26,7 +27,7 @@ pub(crate) fn read_conf_source(path: &Path) -> ConfSource {
             return ConfSource {
                 text: String::new(),
                 fault: Some(Diagnostic::without_span(
-                    DiagnosticCode::ConfUnreadableFile,
+                    DiagnosticCode::ConfFileUnreadable,
                     unreadable_message(&error.to_string()),
                 )),
             };
@@ -37,9 +38,9 @@ pub(crate) fn read_conf_source(path: &Path) -> ConfSource {
         Err(error) => {
             let line = Position::new(error.line, 1);
             ConfSource {
-                text: String::from_utf8_lossy(&bytes).into_owned(),
+                text: bytes.iter().copied().map(char::from).collect(),
                 fault: Some(Diagnostic::new(
-                    DiagnosticCode::ConfUnreadableFile,
+                    DiagnosticCode::ConfFileUnreadable,
                     unreadable_message(&error.to_string()),
                     Span::new(line, line),
                 )),
@@ -80,6 +81,25 @@ mod tests {
     }
 
     #[test]
+    fn test_read_conf_source_keeps_the_bytes_of_a_file_it_cannot_decode_apart() {
+        // Given — two files differing in one non-ASCII byte, in an encoding
+        // rinx does not read
+        let root = temp_directory("conf_source_apart");
+        let path = root.join("conf.py");
+        let read = |conf: &[u8]| {
+            fs::write(&path, conf).expect("conf.py");
+            read_conf_source(&path).text
+        };
+
+        // When
+        let euro = read(b"# coding: iso-8859-15\nsign = '\xa4'\n");
+        let yen = read(b"# coding: iso-8859-15\nsign = '\xa5'\n");
+
+        // Then — so a run of the one is not taken for a run of the other
+        assert_ne!(euro, yen);
+    }
+
+    #[test]
     fn test_read_conf_source_reports_a_file_it_cannot_open() {
         // Given
         let root = temp_directory("conf_source_missing");
@@ -89,7 +109,7 @@ mod tests {
 
         // Then
         let fault = source.fault.expect("a fault");
-        assert_eq!(fault.code, DiagnosticCode::ConfUnreadableFile);
+        assert_eq!(fault.code, DiagnosticCode::ConfFileUnreadable);
         assert_eq!(fault.span, None);
     }
 }

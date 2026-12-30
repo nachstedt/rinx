@@ -246,7 +246,7 @@ incompatible ways.
 
 - The language server and `rinx init --from-sphinx` read a `conf.py` in the
   encoding Python would, by its byte order mark or coding cookie, and report one
-  they cannot read (`conf.unreadable-file`) instead of silently using the default
+  they cannot read (`conf.file-unreadable`) instead of silently using the default
   settings.
 - `rinx init --from-sphinx` names, with its line, what it leaves out of `conf.py`: a
   setting that changes the site and that rinx does not have, such as `html_theme`, an

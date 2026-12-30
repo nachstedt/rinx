@@ -598,7 +598,7 @@ mod tests {
                 .iter()
                 .map(|finding| (finding.code, finding.span.map(|span| span.start.line)))
                 .collect();
-            assert_eq!(found, [(DiagnosticCode::ConfUnreadableFile, Some(line))]);
+            assert_eq!(found, [(DiagnosticCode::ConfFileUnreadable, Some(line))]);
             assert!(project.wants_conf_run);
         }
     }

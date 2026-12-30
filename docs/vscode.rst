@@ -137,6 +137,7 @@ By default the server reads ``conf.py`` without running it, since running it nee
 - ``conf.invalid-value``: the value is not one the setting takes, or not one rinx supports.
 - ``conf.wildcard-import``: a ``from … import *``, which may set anything.
 - ``conf.syntax-error``: where reading stopped; every setting after it keeps its default.
+- ``conf.file-unreadable``: the file cannot be read as text. It is decoded as Python does it, by its byte order mark or coding cookie, else as UTF-8, and UTF-8, ASCII, Latin-1 and Windows-1252 are read. Every setting keeps its default.
 
 These are the settings read:
 

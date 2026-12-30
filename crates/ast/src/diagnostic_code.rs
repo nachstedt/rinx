@@ -1513,7 +1513,7 @@ diagnostic_codes! {
     /// Windows-1252, or it holds bytes its encoding does not have. The
     /// editor uses every setting's default, unless running `conf.py` is
     /// allowed and succeeds.
-    ConfUnreadableFile => "conf.unreadable-file",
+    ConfFileUnreadable => "conf.file-unreadable",
     /// Where the editor stopped reading `conf.py`, which Python could not
     /// run either: the settings after it keep their defaults.
     ConfSyntaxError => "conf.syntax-error",

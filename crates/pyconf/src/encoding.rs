@@ -38,9 +38,11 @@ impl fmt::Display for DecodeError {
                 "line {line} declares the encoding `{name}`, but the file starts with a UTF-8 \
                  byte order mark"
             ),
-            DecodeErrorKind::InvalidBytes(encoding) => {
-                write!(f, "line {line} holds bytes that are not valid {encoding}")
-            }
+            DecodeErrorKind::InvalidBytes(encoding) => write!(
+                f,
+                "line {line} holds bytes that are not valid {encoding}; save the file as UTF-8, or \
+                 declare its encoding in the first line, as `# coding: latin-1`"
+            ),
         }
     }
 }
@@ -337,6 +339,19 @@ mod tests {
                 Err(DecodeErrorKind::ConflictsWithBom(name.into()))
             );
         }
+    }
+
+    #[test]
+    fn test_decode_error_says_how_to_fix_invalid_bytes() {
+        // Given
+        let error = decode_source(b"x = '\xe9'\n").expect_err("no UTF-8");
+
+        // When
+        let message = error.to_string();
+
+        // Then
+        assert!(message.contains("save the file as UTF-8"), "{message}");
+        assert!(message.contains("`# coding: latin-1`"), "{message}");
     }
 
     #[test]
