@@ -47,6 +47,27 @@ shown on its own:
 
       How many press at once.
 
+An argument without a dash is described the same way. The name of every option ends
+at the first space or ``=``, and a reference may add a value to it:
+
+.. markup-example::
+
+   .. rst-example::
+
+      .. option:: file ... fileN
+
+         What to press.
+
+      Give each :option:`file`, or set :option:`--strength=9`.
+
+   .. myst-example::
+
+      ```{option} file ... fileN
+      What to press.
+      ```
+
+      Give each {option}`file`, or set {option}`--strength=9`.
+
 From another page
 -----------------
 

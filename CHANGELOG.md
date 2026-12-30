@@ -197,6 +197,20 @@ incompatible ways.
 - Domain-object anchors keep the name's case (`#py:class:pkg.Greeter`, was
   `#py:class:pkg.greeter`), so hand-written links to the old lowercase fragments
   no longer reach their object.
+- The name of an `.. option::` ends at the first space or `=` also when it starts
+  without a dash, as in Sphinx: `<file> ... <fileN>` is the option `<file>` at
+  `#std:cmdoption:<file>` (was the whole line, no valid `id`), here and in
+  `objects.inv`. So a result of the full-text search leads to it, not to the top
+  of the page; a hand-written link to the old fragment no longer reaches it. Such an
+  option no longer warns as `option.malformed-spec`. `--color[=WHEN]` is `--color`
+  (was `--color[`). Two options of one program that differ only after the name, such
+  as `<file> a` and `<file> b`, are now reported as `object.duplicate-description`,
+  and a reference to either as `link.ambiguous-target`.
+- `.. option::` separates names only at a comma with a space after it, as Sphinx
+  does: `--mode={m1,m2}` no longer also describes an option `m2}`, and
+  `-c,--compress` is one name; write `-c, --compress`.
+- `:option:` takes a value after the name of an option of the current program:
+  `` :option:`--color=auto` ``.
 - The `id` of a label, a `:name:` or an equation is spelled as docutils and
   Sphinx spell it: `.. _My label:` is `#my-label` (was `#my label`, no valid
   `id`), `foo_bar` is `#foo-bar` and `3.4-changes` is `#changes`. `:ref:`,

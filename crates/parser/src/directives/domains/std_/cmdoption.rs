@@ -13,8 +13,8 @@ use rinx_ast::{Diagnostic, DiagnosticCode, DomainObjectBody, NonEmptyVector, Spa
 /// The only extra work here is a diagnostic pass over each raw signature
 /// line's comma-separated specs (see
 /// [`rinx_ast::split_option_line_specs`]/
-/// [`rinx_ast::extract_option_name`]), flagging any spec that
-/// doesn't match Sphinx's `option_desc_re` shape. The spec itself is never
+/// [`rinx_ast::extract_option_name`]), flagging any spec without a
+/// [`rinx_ast::option_name`]. The spec itself is never
 /// dropped — [`extract_option_name`](rinx_ast::extract_option_name)
 /// falls back to the whole spec rather than losing it — only its
 /// malformedness is surfaced here; the actual split+extract that drives
@@ -30,7 +30,7 @@ pub(crate) fn parse_cmdoption(
 ) -> DomainObjectBody {
     for line in signatures.as_slice() {
         for spec in rinx_ast::split_option_line_specs(line) {
-            if !looks_like_option_spec(&spec) {
+            if rinx_ast::option_name(&spec).is_none() {
                 diagnostics.push(Diagnostic::at(
                     DiagnosticCode::OptionMalformedSpec,
                     format!(
@@ -50,29 +50,6 @@ pub(crate) fn parse_cmdoption(
     }
 }
 
-/// Whether `spec` matches Sphinx's `option_desc_re` shape (a `-`/`--`/`/`/`+`
-/// sigil followed by at least one non-whitespace, non-`=` character) — used
-/// only to decide whether [`parse_cmdoption`] should emit a diagnostic.
-/// [`rinx_ast::extract_option_name`] is still what derives the
-/// actual name used for indexing/rendering, malformed or not; this is a
-/// separate, cheap-to-recompute check rather than a shared "did it fall
-/// back" flag, since duplicating a five-line scan is simpler than plumbing
-/// that flag out of a function whose contract is just "give me a name".
-fn looks_like_option_spec(spec: &str) -> bool {
-    let spec = spec.trim();
-    let sigil_len = if spec.starts_with("--") {
-        2
-    } else if spec.starts_with(['-', '/', '+']) {
-        1
-    } else {
-        return false;
-    };
-    spec[sigil_len..]
-        .chars()
-        .next()
-        .is_some_and(|c| !c.is_whitespace() && c != '=')
-}
-
 /// `.. option::`'s entry among the domain objects.
 pub(in crate::directives) const SPEC: DirectiveSpec = DirectiveSpec {
     names: &["option", "cmdoption"],
@@ -90,25 +67,6 @@ mod tests {
     use crate::parse_document;
     use rinx_ast::{Directive, Node};
 
-    #[test]
-    fn test_looks_like_option_spec_accepts_short_and_long_flags() {
-        // Given / When / Then
-        assert!(looks_like_option_spec("-m <module>"));
-        assert!(looks_like_option_spec("--module <module>"));
-        assert!(looks_like_option_spec("/Wall"));
-        assert!(looks_like_option_spec("+x"));
-        assert!(looks_like_option_spec("-h"));
-    }
-    #[test]
-    fn test_looks_like_option_spec_rejects_missing_sigil() {
-        // Given / When / Then
-        assert!(!looks_like_option_spec("not-a-flag"));
-    }
-    #[test]
-    fn test_looks_like_option_spec_rejects_bare_sigil() {
-        // Given / When / Then
-        assert!(!looks_like_option_spec("-"));
-    }
     #[test]
     fn test_parse_creates_cmdoption_domain_object_with_single_flag() {
         // Given
@@ -214,8 +172,8 @@ mod tests {
     }
     #[test]
     fn test_parse_malformed_option_spec_emits_diagnostic_but_keeps_it() {
-        // Given — no leading sigil at all.
-        let input = ".. option:: not-a-flag";
+        // Given — a value without a name.
+        let input = ".. option:: = value";
 
         // When
         let doc = parse_document("test.rst", input);
@@ -237,5 +195,16 @@ mod tests {
                 .iter()
                 .any(|d| d.message.contains("malformed option spec"))
         );
+    }
+    #[test]
+    fn test_parse_accepts_a_positional_argument_as_sphinx_does() {
+        // Given
+        let input = ".. option:: <file> ... <fileN>";
+
+        // When
+        let doc = parse_document("test.rst", input);
+
+        // Then
+        assert_eq!(doc.diagnostics, []);
     }
 }
