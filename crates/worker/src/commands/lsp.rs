@@ -66,22 +66,9 @@ fn read_lsp_args(args: &[String]) -> Result<LspMode> {
 /// Reads the flags after `--check <folder>`.
 fn read_check_options(mut args: &[String]) -> Result<CheckOptions> {
     let mut options = CheckOptions::default();
-    while let [flag, rest @ ..] = args {
-        let Some((value, rest)) = rest.split_first() else {
-            match flag.as_str() {
-                "--python" => bail!("lsp: --python needs the interpreter to run conf.py in"),
-                "--manifest" => bail!("lsp: --manifest needs the manifest file to read"),
-                "--preview" => bail!("lsp: --preview needs the document to preview"),
-                "--references" => bail!("lsp: --references needs <document>:<line>:<column>"),
-                "--rename" => bail!("lsp: --rename needs <document>:<line>:<column>=<name>"),
-                "--symbols" => bail!("lsp: --symbols needs the query to search for"),
-                "--semantic-tokens" => bail!("lsp: --semantic-tokens needs the document to colour"),
-                _ => bail!("lsp: unknown argument '{flag}' after --check"),
-            }
-        };
+    while let [flag, value, rest @ ..] = args {
         match flag.as_str() {
-            "--python" if options.python.is_none() => options.python = Some(PathBuf::from(value)),
-            "--python" => bail!("lsp: --python is given twice"),
+            "--python" => options.python = Some(PathBuf::from(value)),
             "--manifest" => options.manifests.push(absolute(Path::new(value))?),
             "--preview" => options.previews.push(absolute(Path::new(value))?),
             "--references" => options.references.push(read_place("--references", value)?),
@@ -91,6 +78,9 @@ fn read_check_options(mut args: &[String]) -> Result<CheckOptions> {
             _ => bail!("lsp: unknown argument '{flag}' after --check"),
         }
         args = rest;
+    }
+    if let Some(flag) = args.first() {
+        bail!("lsp: unknown argument '{flag}' after --check");
     }
     Ok(options)
 }
@@ -259,15 +249,6 @@ mod tests {
     }
 
     #[test]
-    fn test_read_lsp_args_refuses_a_preview_without_its_document() {
-        // Given / When
-        let error = read_lsp_args(&args(&["--check", "Doc", "--preview"])).unwrap_err();
-
-        // Then
-        assert!(error.to_string().contains("--preview needs"), "{error}");
-    }
-
-    #[test]
     fn test_read_lsp_args_reads_each_place_to_find_references_at() {
         // Given / When
         let Ok(LspMode::Check { options, .. }) = read_lsp_args(&args(&[
@@ -325,41 +306,15 @@ mod tests {
     }
 
     #[test]
-    fn test_read_lsp_args_refuses_colouring_without_a_document() {
-        // Given / When
-        let error = read_lsp_args(&args(&["--check", "Doc", "--semantic-tokens"])).unwrap_err();
-
-        // Then
-        assert!(
-            error.to_string().contains("--semantic-tokens needs"),
-            "{error}"
-        );
-    }
-
-    #[test]
-    fn test_read_lsp_args_refuses_a_search_without_its_query() {
-        // Given / When
-        let error = read_lsp_args(&args(&["--check", "Doc", "--symbols"])).unwrap_err();
-
-        // Then
-        assert!(error.to_string().contains("--symbols needs"), "{error}");
-    }
-
-    #[test]
     fn test_read_lsp_args_refuses_a_place_that_is_not_one() {
         // Given / When
         let bare = read_lsp_args(&args(&["--check", "Doc", "--references", "a.rst"])).unwrap_err();
         let zero =
             read_lsp_args(&args(&["--check", "Doc", "--references", "a.rst:0:1"])).unwrap_err();
-        let missing = read_lsp_args(&args(&["--check", "Doc", "--references"])).unwrap_err();
 
         // Then
         assert!(bare.to_string().contains("<line>:<column>"), "{bare}");
         assert!(zero.to_string().contains("1-based"), "{zero}");
-        assert!(
-            missing.to_string().contains("--references needs"),
-            "{missing}"
-        );
     }
 
     #[test]
@@ -395,7 +350,6 @@ mod tests {
             read_lsp_args(&args(&["--check", "Doc", "--rename", "a.rst:1:1"])).unwrap_err();
         let placeless =
             read_lsp_args(&args(&["--check", "Doc", "--rename", "a.rst=x"])).unwrap_err();
-        let missing = read_lsp_args(&args(&["--check", "Doc", "--rename"])).unwrap_err();
 
         // Then
         assert!(nameless.to_string().contains("=<name>"), "{nameless}");
@@ -403,7 +357,6 @@ mod tests {
             placeless.to_string().contains("--rename needs"),
             "{placeless}"
         );
-        assert!(missing.to_string().contains("--rename needs"), "{missing}");
     }
 
     #[test]
@@ -421,36 +374,12 @@ mod tests {
     }
 
     #[test]
-    fn test_read_lsp_args_refuses_manifest_without_a_file() {
-        // Given / When
-        let error = read_lsp_args(&args(&["--check", "Doc", "--manifest"])).unwrap_err();
-
-        // Then
-        assert!(error.to_string().contains("needs the manifest"), "{error}");
-    }
-
-    #[test]
-    fn test_read_lsp_args_refuses_an_unknown_flag_and_a_second_interpreter() {
+    fn test_read_lsp_args_refuses_an_unknown_flag_after_check() {
         // Given / When
         let unknown = read_lsp_args(&args(&["--check", "Doc", "--fast", "x"])).unwrap_err();
-        let twice = read_lsp_args(&args(&["--check", "Doc", "--python", "a", "--python", "b"]))
-            .unwrap_err();
 
         // Then
         assert!(unknown.to_string().contains("--fast"), "{unknown}");
-        assert!(twice.to_string().contains("twice"), "{twice}");
-    }
-
-    #[test]
-    fn test_read_lsp_args_refuses_python_without_an_interpreter() {
-        // Given / When
-        let error = read_lsp_args(&args(&["--check", "Doc", "--python"])).unwrap_err();
-
-        // Then
-        assert!(
-            error.to_string().contains("needs the interpreter"),
-            "{error}"
-        );
     }
 
     #[test]

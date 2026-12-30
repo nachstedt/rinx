@@ -180,19 +180,6 @@ drift — a future edge-case fix to `css_relative_path` won't propagate to
 preview, producing preview-only CSS-link bugs that are hard to reproduce
 because `render` behaves differently by then.
 
-### 16. Single-value CLI flag parsing doesn't detect a missing value
-`crates/worker/src/main.rs:34-44` (`flag_value`) never checks that the token
-following a flag isn't itself another flag. If a flag's value is accidentally
-omitted (e.g. a misconfigured Bazel rule emits `--output --config foo.toml`),
-`flag_value` silently returns `"--config"` as `--output`'s value rather than
-erroring — producing a confusing downstream file-I/O error instead of a clear
-CLI diagnostic. `cmd_validate_images`'s `flag_value(args, "--output").ok()`
-(line 373) compounds this: a dangling `--output` with no value is silently
-treated as "no output requested." The multi-value variants (`flag_values`/
-`flag_values_opt`, lines 53-80) already guard against this via
-`take_while(|a| !a.starts_with("--"))` — the inconsistency between the
-single- and multi-value parsers is itself a maintenance trap.
-
 ## Low
 
 ### 17. `HashedContent`'s validation error is a bare `String`
@@ -205,14 +192,6 @@ if a second validation rule is ever added.
 from the first H1" block is duplicated verbatim (only the fallback value
 differs). Should be one named helper per this repo's convention of naming and
 independently testing concrete helper functions.
-
-### 19. Manual CLI argument parsing instead of `clap`
-`crates/worker/src/main.rs:34-80`. Hand-rolled flag parsing means no
-`--help`, no typed values, and no unknown-flag detection (e.g.
-`parse --input a.rst --output b.ast --bogus xyz` silently ignores `--bogus`).
-With 6 subcommands and ~20 flags already, this is a growing amount of
-hand-maintained parsing/edge-case test surface a derive macro would give for
-free.
 
 ### 20. Duplicated domain-object-role handler boilerplate
 `crates/parser/src/inline.rs:145-210` — `handle_func_match`,

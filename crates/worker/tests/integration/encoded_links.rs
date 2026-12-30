@@ -157,7 +157,7 @@ impl Site {
             let page = format!("site/{name}.html");
             self.write(&page, "");
             self.rinx(
-                "render --index p.index --config rinx.toml --template page.html --search \
+                "render --index p.index --config rinx.toml --template page.html \
                  --entity-schema entities.toml --diagram-outdir site/diagrams --strict-links",
                 &["--input", ast, "--doc-path", name, "--output", &page],
             );

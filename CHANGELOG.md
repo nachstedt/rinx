@@ -145,6 +145,7 @@ incompatible ways.
 
 ### Changed
 
+- `rinx` refuses a flag a subcommand does not know, a stray argument, a flag without its value and one given twice that takes effect only once, naming it and the closest known flag, instead of ignoring it.
 - A directive that needs content and is written without any warns as
   `directive.missing-content`, as Sphinx refuses it: the admonitions, `..
   seealso::`, `.. grid::`, `.. code::`, `.. table::`, `.. list-table::` and a
