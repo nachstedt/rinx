@@ -240,7 +240,7 @@ fn test_a_library_without_documents_is_not_written_in_silence() {
         ),
         (
             "empty_without",
-            "extensions = ['sphinx.ext.math']\n",
+            "extensions = ['sphinx.ext.mathjax']\n",
             &["1 `.md` file is not read", empty],
         ),
         (

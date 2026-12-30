@@ -23,6 +23,7 @@ use rinx_pyconf::{BoundValue, EntryValue, Value, read_module};
 use serde::Deserialize;
 
 use super::conf_facts::MIGRATION_SETTINGS;
+use super::left_out_settings::left_out_names;
 use super::myst_conf::{SUPPRESSED_WARNINGS, conf_name};
 use super::needs::conf_setting_names;
 
@@ -78,14 +79,20 @@ pub fn served_settings() -> Vec<String> {
 }
 
 /// Every setting a run is asked for: each one the server reads, each one of
-/// MyST-Parser's it says that rinx does not have, and each one a migration
-/// carries over.
+/// MyST-Parser's it says that rinx does not have, each one a migration
+/// carries over, and each one it names as left out.
 #[must_use]
 pub fn conf_settings() -> Vec<String> {
     let mut names = served_settings();
     names.extend(refused_myst_setting_names().map(conf_name));
     names.push(SUPPRESSED_WARNINGS.to_string());
     names.extend(MIGRATION_SETTINGS.iter().map(|name| (*name).to_string()));
+    for name in left_out_names() {
+        // The server reads the directories among them, too.
+        if !names.iter().any(|asked| asked == name) {
+            names.push(name.to_string());
+        }
+    }
     names
 }
 

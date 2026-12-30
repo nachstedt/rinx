@@ -1,0 +1,305 @@
+# The settings of Sphinx that change its HTML site and that rinx does not read
+# from a `conf.py`, for `rinx init --from-sphinx` to name the ones it leaves
+# out. The names and defaults are those of `sphinx/config.py`,
+# `sphinx/builders/html/__init__.py`, the domains and `sphinx.ext.mathjax`.
+#
+# One `[[setting]]` table per setting:
+#
+# - `name`: the setting.
+# - `defaults`: the values that change nothing, besides `None`.
+# - `is_directories`: whether it lists directories, of which only one that holds
+#   a file changes the site: `sphinx-quickstart` names some that stay empty.
+# - `turned_off_by`: a setting that, being false, keeps it off the site.
+# - `instead`: what gives the site something similar in rinx, if there is any.
+#
+# Not listed, since leaving them out changes nothing in what rinx writes:
+#
+# - settings of other builders (`latex_*`, `epub_*`, `man_*`, `linkcheck_*`, …)
+#   and those that only check or report (`nitpicky`, `suppress_warnings`, …);
+# - those that turn off what a page of rinx never has (`html_show_sourcelink`,
+#   `html_copy_source`, `html_show_sphinx`, `html_show_copyright`);
+# - those of an extension, which is named itself if rinx lacks what it does.
+
+# The look of the pages.
+
+[[setting]]
+name = "html_theme"
+defaults = ["alabaster"]
+instead = "`css` and `template` of the rinx_site change how its pages look"
+
+[[setting]]
+name = "html_theme_options"
+defaults = [{}]
+
+[[setting]]
+name = "html_style"
+defaults = [[], ""]
+instead = "`css` of the rinx_site names a stylesheet"
+
+[[setting]]
+name = "html_css_files"
+defaults = [[]]
+instead = "`css` of the rinx_site names a stylesheet"
+
+[[setting]]
+name = "html_js_files"
+defaults = [[]]
+instead = "a `template` of the rinx_site can load scripts"
+
+[[setting]]
+name = "pygments_style"
+defaults = ["sphinx"]
+instead = "`css` of the rinx_site names a stylesheet"
+
+[[setting]]
+name = "html_static_path"
+is_directories = true
+
+[[setting]]
+name = "html_extra_path"
+is_directories = true
+
+# What stands around the text of a page.
+
+[[setting]]
+name = "templates_path"
+is_directories = true
+instead = "`template` of the rinx_site names the template of its pages"
+
+[[setting]]
+name = "template_bridge"
+
+[[setting]]
+name = "html_context"
+defaults = [{}]
+
+[[setting]]
+name = "html_sidebars"
+defaults = [{}]
+
+[[setting]]
+name = "html_additional_pages"
+defaults = [{}]
+
+[[setting]]
+name = "html_title"
+instead = "`project` in rinx.toml is what the pages show"
+
+[[setting]]
+name = "html_short_title"
+instead = "`project` in rinx.toml is what the pages show"
+
+[[setting]]
+name = "html_logo"
+defaults = [""]
+instead = "a `template` of the rinx_site can show one"
+
+[[setting]]
+name = "html_favicon"
+defaults = [""]
+instead = "a `template` of the rinx_site can name one"
+
+[[setting]]
+name = "html_baseurl"
+defaults = [""]
+
+[[setting]]
+name = "html_use_opensearch"
+defaults = [""]
+
+[[setting]]
+name = "html_last_updated_fmt"
+
+[[setting]]
+name = "copyright"
+defaults = [""]
+turned_off_by = "html_show_copyright"
+instead = "a `template` of the rinx_site can show it"
+
+[[setting]]
+name = "project_copyright"
+defaults = [""]
+turned_off_by = "html_show_copyright"
+instead = "a `template` of the rinx_site can show it"
+
+# Which pages there are, and their addresses.
+
+[[setting]]
+name = "html_file_suffix"
+defaults = [".html"]
+
+[[setting]]
+name = "html_link_suffix"
+defaults = [".html"]
+
+[[setting]]
+name = "html_use_index"
+defaults = [true]
+
+[[setting]]
+name = "html_split_index"
+defaults = [false]
+
+# How the text of a page is written.
+
+[[setting]]
+name = "html_permalinks"
+defaults = [true]
+
+[[setting]]
+name = "html_permalinks_icon"
+defaults = ["¶"]
+
+[[setting]]
+name = "html_secnumber_suffix"
+defaults = [". "]
+
+[[setting]]
+name = "html_codeblock_linenos_style"
+defaults = ["inline"]
+
+[[setting]]
+name = "html_scaled_image_link"
+defaults = [true]
+
+[[setting]]
+name = "highlight_options"
+defaults = [{}]
+
+[[setting]]
+name = "numfig_format"
+defaults = [{}]
+instead = "`[numfig_format]` in rinx.toml has the same keys"
+
+[[setting]]
+name = "math_eqref_format"
+
+[[setting]]
+name = "math_number_all"
+defaults = [false]
+
+[[setting]]
+name = "math_numfig"
+defaults = [true]
+
+[[setting]]
+name = "math_numsep"
+defaults = ["."]
+
+[[setting]]
+name = "mathjax2_config"
+defaults = [{}]
+
+[[setting]]
+name = "mathjax3_config"
+defaults = [{}]
+
+[[setting]]
+name = "mathjax4_config"
+defaults = [{}]
+
+[[setting]]
+name = "mathjax_config"
+defaults = [{}]
+
+[[setting]]
+name = "manpages_url"
+
+[[setting]]
+name = "option_emphasise_placeholders"
+defaults = [false]
+
+[[setting]]
+name = "show_authors"
+defaults = [false]
+
+[[setting]]
+name = "keep_warnings"
+defaults = [false]
+
+[[setting]]
+name = "smartquotes_action"
+defaults = ["qDe"]
+
+[[setting]]
+name = "smartquotes_excludes"
+defaults = [{ languages = ["ja", "zh_CN", "zh_TW"], builders = ["man", "text"] }]
+
+[[setting]]
+name = "today"
+defaults = [""]
+
+[[setting]]
+name = "today_fmt"
+
+[[setting]]
+name = "trim_doctest_flags"
+defaults = [true]
+
+[[setting]]
+name = "trim_footnote_reference_space"
+defaults = [false]
+
+[[setting]]
+name = "figure_language_filename"
+defaults = ["{root}.{language}{ext}"]
+
+[[setting]]
+name = "locale_dirs"
+is_directories = true
+
+# How a signature is written.
+
+[[setting]]
+name = "add_module_names"
+defaults = [true]
+
+[[setting]]
+name = "maximum_signature_line_length"
+
+[[setting]]
+name = "python_maximum_signature_line_length"
+
+[[setting]]
+name = "c_maximum_signature_line_length"
+
+[[setting]]
+name = "cpp_maximum_signature_line_length"
+
+[[setting]]
+name = "javascript_maximum_signature_line_length"
+
+[[setting]]
+name = "python_use_unqualified_type_names"
+defaults = [false]
+
+[[setting]]
+name = "python_display_short_literal_types"
+defaults = [false]
+
+[[setting]]
+name = "strip_signature_backslash"
+defaults = [false]
+
+[[setting]]
+name = "c_id_attributes"
+defaults = [[]]
+
+[[setting]]
+name = "c_paren_attributes"
+defaults = [[]]
+
+[[setting]]
+name = "c_extra_keywords"
+
+[[setting]]
+name = "cpp_id_attributes"
+defaults = [[]]
+
+[[setting]]
+name = "cpp_paren_attributes"
+defaults = [[]]
+
+[[setting]]
+name = "cpp_index_common_prefix"
+defaults = [[]]

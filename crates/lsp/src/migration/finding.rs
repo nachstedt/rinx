@@ -7,6 +7,8 @@ use rinx_entity::needs_conf::ReportEntry;
 use rinx_index::SEARCH_PAGE;
 use serde::Serialize;
 
+use super::left_out::LeftOutPart;
+
 /// One thing a migration left out of the files it writes.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 #[serde(tag = "kind", rename_all = "kebab-case")]
@@ -30,6 +32,13 @@ pub enum MigrationFinding {
         detail: String,
         /// Whether running `conf.py` would tell what reading it could not.
         running_helps: bool,
+    },
+    /// A part of `conf.py` that changes the site and that rinx does not have.
+    LeftOut {
+        path: PathBuf,
+        line: Option<u32>,
+        #[serde(flatten)]
+        part: LeftOutPart,
     },
     /// An entry of `myst_substitutions` whose value TOML cannot hold.
     Substitution {
@@ -137,6 +146,9 @@ impl MigrationFinding {
                 };
                 format!("{}: {detail}{advice}", place(path, *line))
             }
+            Self::LeftOut { path, line, part } => {
+                format!("{}: {}", place(path, *line), part.message())
+            }
             Self::Substitution { name, path, line } => format!(
                 "{}: the substitution `{name}` has a value TOML cannot hold, such as `None`, so \
                  it is not in rinx_parser.toml; give it a text there",
@@ -180,19 +192,7 @@ impl MigrationFinding {
             Self::NoDocuments {
                 path,
                 leaves_markdown,
-            } => {
-                let reason = if *leaves_markdown {
-                    "; its `.md` files are left out, since conf.py has no `extensions` with \
-                     `myst_parser`"
-                } else {
-                    ""
-                };
-                format!(
-                    "{} has no document for the library, so its `srcs` match nothing, which Bazel \
-                     refuses{reason}",
-                    path.display()
-                )
-            }
+            } => no_documents(path, *leaves_markdown),
             Self::SearchPageTaken { path } => format!(
                 "{} is written to {}, where the site's search page goes, so the site has \
                  `search = False` and no search; rename the document and delete that line to \
@@ -210,6 +210,21 @@ impl MigrationFinding {
                 .to_string(),
         }
     }
+}
+
+/// That the project below `path` has no document, for want of `extensions` that
+/// read its Markdown if it `leaves_markdown`.
+fn no_documents(path: &Path, leaves_markdown: bool) -> String {
+    let reason = if leaves_markdown {
+        "; its `.md` files are left out, since conf.py has no `extensions` with `myst_parser`"
+    } else {
+        ""
+    };
+    format!(
+        "{} has no document for the library, so its `srcs` match nothing, which Bazel \
+         refuses{reason}",
+        path.display()
+    )
 }
 
 /// `path`, and the line in it when it is known.
@@ -255,6 +270,13 @@ mod tests {
         );
         let unread = finding(DiagnosticCode::ConfUnreadSetting).expect("a finding");
         assert!(unread.contains("--python"), "{unread}");
+    }
+
+    #[test]
+    fn test_no_documents_says_why_markdown_is_left_out() {
+        // When / Then
+        assert!(no_documents(Path::new("/x"), false).ends_with("which Bazel refuses"));
+        assert!(no_documents(Path::new("/x"), true).ends_with("with `myst_parser`"));
     }
 
     #[test]

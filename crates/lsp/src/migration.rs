@@ -16,6 +16,7 @@
 mod build_file;
 mod finding;
 mod init;
+mod left_out;
 #[cfg(test)]
 mod markdown_tests;
 mod module_bazel;
@@ -28,4 +29,5 @@ mod test_support;
 
 pub use finding::MigrationFinding;
 pub use init::{InitOptions, init_from_sphinx};
+pub use left_out::LeftOutPart;
 pub use plan::{MigrationOptions, MigrationPlan, PlannedContent, PlannedFile, plan_migration};

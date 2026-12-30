@@ -18,6 +18,10 @@ use rinx_pyconf::{BoundValue, ModuleReading, Value, ValueKind};
 use rinx_renderer::config::{PepBaseUrl, RfcBaseUrl};
 
 use super::conf_eval::ExecutedValue;
+use super::left_out_settings::{LeftOutSetting, defines_setup, left_out_settings};
+
+/// What running a `conf.py` found of the settings, by name.
+pub(crate) type ExecutedValues = BTreeMap<String, ExecutedValue>;
 
 /// The settings only a migration reads, which a run is asked for too.
 pub(crate) const MIGRATION_SETTINGS: &[&str] = &[
@@ -54,6 +58,10 @@ pub struct ConfFacts {
     /// Each setting `conf.py` binds to a value this reading could not take,
     /// in [`MIGRATION_SETTINGS`]' order.
     pub unread: Vec<String>,
+    /// Each setting `conf.py` changes from its default that rinx does not have.
+    pub(crate) left_out: Vec<LeftOutSetting>,
+    /// Whether `conf.py` has a `setup()`, which only Sphinx calls.
+    pub(crate) has_setup: bool,
     /// The project's sphinx-needs configuration, converted into an entity
     /// schema — when `extensions` declares sphinx-needs.
     pub needs: Option<ConvertedNeeds>,
@@ -77,7 +85,7 @@ pub enum ConvertedNeeds {
 #[must_use]
 pub(crate) fn read_conf_facts(
     module: &ModuleReading,
-    executed: Option<&BTreeMap<String, ExecutedValue>>,
+    executed: Option<&ExecutedValues>,
 ) -> ConfFacts {
     let mut reader = FactReader {
         module,
@@ -99,13 +107,15 @@ pub(crate) fn read_conf_facts(
         rfc_base_url,
         modindex_common_prefix,
         unread: reader.unread,
+        left_out: left_out_settings(module, executed),
+        has_setup: defines_setup(module, executed),
         needs: None,
     }
 }
 
 struct FactReader<'a> {
     module: &'a ModuleReading,
-    executed: Option<&'a BTreeMap<String, ExecutedValue>>,
+    executed: Option<&'a ExecutedValues>,
     unread: Vec<String>,
 }
 

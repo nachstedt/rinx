@@ -162,7 +162,9 @@ documents actually use:
 
 It never overwrites a file, and prints as JSON what it wrote and what it
 left out: a setting ``conf.py`` computes rather than spells or whose value
-rinx does not take, with its line, documents that end in neither ``.rst`` nor
+rinx does not take, a setting that changes the site and that rinx does not
+have, such as ``html_theme``, an extension that rinx does not know, and
+``setup()``, each with its line, documents that end in neither ``.rst`` nor
 ``.md`` (rename them), ``.md`` files that are not read, an
 ``intersphinx_mapping`` entry (declare it as a ``rinx_inventory``), or a file
 a document reads from outside the directory. ``--python <exe>`` runs

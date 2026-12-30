@@ -14,6 +14,7 @@ rust_library(
         "src/project/conf_dump.py",
         "src/project/compatibility_links.toml",
         "src/project/extension_profiles.toml",
+        "src/project/left_out_settings.toml",
     ],
     edition = "2024",
     visibility = ["//visibility:public"],

@@ -97,14 +97,21 @@ echo "SUCCESS: init refuses to overwrite what it wrote."
 
 echo "=== Migrating the Markdown project ==="
 REPORT=$("$RINX" init --from-sphinx "$MARKDOWN")
-if ! grep -q 'conf.py:14: `myst_footnote_transition` is not supported' <<< "$REPORT"; then
+if ! grep -q 'conf.py:15: `myst_footnote_transition` is not supported' <<< "$REPORT"; then
     echo "ERROR: init does not name the setting rinx refuses, with its line:"
     echo "$REPORT"
     exit 1
 fi
-# The refused setting and the inventory: no word about the other extensions.
-if [ "$(grep -c '"kind"' <<< "$REPORT")" != 2 ]; then
-    echo "ERROR: init reports more than the two things it left out:"
+for left_out in 'conf.py:16: rinx has no `html_title`' 'conf.py:19: rinx does not run `setup()`'; do
+    if ! grep -qF "$left_out" <<< "$REPORT"; then
+        echo "ERROR: init does not say '$left_out':"
+        echo "$REPORT"
+        exit 1
+    fi
+done
+# The refused setting, the two above and the inventory: no word about the extensions.
+if [ "$(grep -c '"kind"' <<< "$REPORT")" != 4 ]; then
+    echo "ERROR: init reports more than the four things it left out:"
     echo "$REPORT"
     exit 1
 fi

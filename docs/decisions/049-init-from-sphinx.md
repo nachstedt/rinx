@@ -77,6 +77,14 @@ since it runs Bazel wherever it is asked to.
 `MigrationFinding` names each case:
 
 - a setting `conf.py` computes, or whose value rinx does not take;
+- a setting that changes the site and that rinx does not have, unless it has
+  Sphinx's default or names directories without a file. `left_out_settings.toml`
+  lists them: a name it lacks may as well be a helper variable of `conf.py`, so
+  it is not reported;
+- an extension that `extension_profiles.toml` does not have, or whose effect no
+  directive or role in a document would reveal (`lacks`). The build itself names
+  each directive of a known one, such as autodoc;
+- `setup()`, which only Sphinx calls;
 - an `intersphinx_mapping` entry, which needs a pinned `rinx_inventory`
   that cannot be written without fetching;
 - a file outside the source root;
