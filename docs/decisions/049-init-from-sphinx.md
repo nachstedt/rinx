@@ -52,7 +52,8 @@ reported.
 
 `rst_prolog` and `rst_epilog` become `rst_prolog.txt` and `rst_epilog.txt`.
 The `.txt` suffix keeps both the glob and Sphinx from taking them for
-documents.
+documents. Where `conf.py` has `.txt` in `source_suffix`, the two files have no
+suffix.
 
 ### The module goes where Sphinx's source root is
 
@@ -87,7 +88,8 @@ since it runs Bazel wherever it is asked to.
 - `setup()`, which only Sphinx calls;
 - an `intersphinx_mapping` entry, which needs a pinned `rinx_inventory`
   that cannot be written without fetching;
-- a file outside the source root;
+- a file outside the source root, also one that a plain Markdown link names, if it
+  is there: otherwise the link is as broken as any other;
 - a missing file;
 - a file in a subpackage;
 - a document that is no `.rst`;

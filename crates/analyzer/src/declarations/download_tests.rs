@@ -45,6 +45,26 @@ fn test_a_link_to_a_path_scheme_needs_a_declared_download() {
 }
 
 #[test]
+fn test_links_above_root_are_the_plain_links_that_climb_there() {
+    // Given
+    let plain = |path: &str| MarkdownTarget::Path(FragmentedPath::new(path));
+    let doc = document(
+        "guide/a.md",
+        vec![Node::paragraph(vec![
+            markdown_link(plain("../../LICENSE.txt"), 1),
+            markdown_link(plain("../notes.txt"), 2),
+            markdown_link(MarkdownTarget::File("../../data.csv".to_string()), 3),
+        ])],
+    );
+
+    // When
+    let found = links_above_root(&doc);
+
+    // Then
+    assert_eq!(found, BTreeSet::from([PathBuf::from("../LICENSE.txt")]));
+}
+
+#[test]
 fn test_shown_path_names_a_path_on_one_line() {
     // Given / When / Then
     for (path, shown) in [("a/b c", "a/b c"), ("a\nb", "a\\nb"), ("", ".")] {

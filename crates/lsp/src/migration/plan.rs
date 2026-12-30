@@ -11,7 +11,7 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 use std::path::{Path, PathBuf};
 
-use rinx_ast::{Domain, SourceFormat};
+use rinx_ast::{Domain, SourceFormat, normalize_path};
 use rinx_index::{SEARCH_PAGE, page_path};
 use rinx_parser::ParserConfig;
 use rinx_pyconf::{ModuleReading, read_module};
@@ -215,6 +215,11 @@ pub fn plan_migration(project: &mut Project, options: &MigrationOptions) -> Opti
                 .iter()
                 .map(|path| root.join(path)),
         );
+        downloads.extend(files_outside(
+            &root,
+            &package,
+            &indexed.required.links_above_root,
+        ));
         diagrams |= indexed.required.diagrams;
     }
     reads.extend(options.parse_data.iter().cloned());
@@ -272,16 +277,15 @@ pub fn plan_migration(project: &mut Project, options: &MigrationOptions) -> Opti
         });
         Some(name.to_string())
     };
-    let rst_prolog = settings
-        .parse
-        .prolog
-        .as_ref()
-        .and_then(|splice| create(PROLOG_FILE, with_final_newline(&splice.text)));
-    let rst_epilog = settings
-        .parse
-        .epilog
-        .as_ref()
-        .and_then(|splice| create(EPILOG_FILE, with_final_newline(&splice.text)));
+    let is_document = |path: &Path| project.model().source_suffix_of(path).is_some();
+    let rst_prolog = settings.parse.prolog.as_ref().and_then(|splice| {
+        let name = splice_file(PROLOG_FILE, is_document);
+        create(name, with_final_newline(&splice.text))
+    });
+    let rst_epilog = settings.parse.epilog.as_ref().and_then(|splice| {
+        let name = splice_file(EPILOG_FILE, is_document);
+        create(name, with_final_newline(&splice.text))
+    });
     let parse_config = if root.join(PARSER_CONFIG_FILE).is_file() {
         Some(PARSER_CONFIG_FILE.to_string())
     } else {
@@ -414,6 +418,29 @@ fn build_path_of_outside(path: &Path, root: &Path) -> PathBuf {
         .map_or_else(|| path.to_path_buf(), Path::to_path_buf)
 }
 
+/// The files that exist among `links`, paths from `root` that climb above it. One
+/// that comes back into `root` is none of them, nor is one with a copy that the
+/// build takes instead: `root` has it only if it is the root of its module, as
+/// `package`, its path from there, says.
+fn files_outside(root: &Path, package: &str, links: &BTreeSet<PathBuf>) -> Vec<PathBuf> {
+    let has_copy = |link: &Path| package.is_empty() && root.join(normalize_path(link)).is_file();
+    links
+        .iter()
+        .filter(|link| !has_copy(link))
+        .map(|link| normalize_path(&root.join(link)))
+        .filter(|path| !path.starts_with(root) && path.is_file())
+        .collect()
+}
+
+/// `file`, or its name without the suffix in a project whose documents
+/// `is_document` says have that suffix.
+fn splice_file(file: &str, is_document: impl Fn(&Path) -> bool) -> &str {
+    match file.split_once('.') {
+        Some((stem, _)) if is_document(Path::new(file)) => stem,
+        _ => file,
+    }
+}
+
 fn with_final_newline(text: &str) -> String {
     if text.ends_with('\n') {
         text.to_string()
@@ -523,6 +550,7 @@ impl Planner<'_> {
 
 #[cfg(test)]
 mod tests {
+    use super::super::test_support::temp_tree;
     use super::*;
 
     #[test]
@@ -601,6 +629,26 @@ mod tests {
             build_path_of_outside(Path::new("/w/shared/a.txt"), Path::new("/w/docs")),
             PathBuf::from("shared/a.txt")
         );
+    }
+
+    #[test]
+    fn test_files_outside_are_those_on_the_disk_that_root_does_not_hold() {
+        // Given
+        let top = temp_tree("files_outside", &[("a.txt", ""), ("docs/b.txt", "")]);
+        let links = ["../a.txt", "../docs/b.txt", "../gone.txt", ".."].map(PathBuf::from);
+
+        // When
+        let files = files_outside(&top.join("docs"), "", &links.into());
+
+        // Then
+        assert_eq!(files, [top.join("a.txt")]);
+    }
+
+    #[test]
+    fn test_splice_file_has_no_suffix_that_documents_have() {
+        // Given / When / Then
+        assert_eq!(splice_file(PROLOG_FILE, |_| false), "rst_prolog.txt");
+        assert_eq!(splice_file(PROLOG_FILE, |_| true), "rst_prolog");
     }
 
     #[test]

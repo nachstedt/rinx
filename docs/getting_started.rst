@@ -148,7 +148,8 @@ documents actually use:
   draws a diagram.
 - ``rinx.toml``, with the project's name, version, root document and the
   other site settings ``conf.py`` sets.
-- ``rst_prolog.txt`` and ``rst_epilog.txt``, when ``conf.py`` sets them.
+- ``rst_prolog.txt`` and ``rst_epilog.txt``, when ``conf.py`` sets them (without
+  ``.txt`` if that is a ``source_suffix``).
 - ``rinx_parser.toml``, when ``conf.py`` turns ``smartquotes`` or
   ``add_function_parentheses`` off or has ``myst_*`` settings, and there is
   none yet.
@@ -167,7 +168,7 @@ have, such as ``html_theme``, an extension that rinx does not know, and
 ``setup()``, each with its line, documents that end in neither ``.rst`` nor
 ``.md`` (rename them), ``.md`` files that are not read, an
 ``intersphinx_mapping`` entry (declare it as a ``rinx_inventory``), or a file
-a document reads from outside the directory. ``--python <exe>`` runs
+a document reads or links from outside the directory. ``--python <exe>`` runs
 ``conf.py`` for the settings it computes, ``--jinja`` renders every document
 as a Jinja template first (what a ``source-read`` hook does, which reading
 ``conf.py`` cannot see), and ``--dry-run`` only reports. In VS Code, the
