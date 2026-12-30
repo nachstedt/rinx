@@ -57,7 +57,7 @@ pub(super) fn collect_duplicate_definition_diagnostics(
     }
     for (term, claimants) in &contested.glossary_terms {
         report(
-            claimants,
+            &claimants.keys().cloned().collect(),
             DiagnosticCode::GlossaryDuplicateTerm,
             &|others| {
                 format!(
@@ -127,6 +127,14 @@ mod tests {
 
     fn claimants(documents: &[&str]) -> BTreeSet<String> {
         documents.iter().map(ToString::to_string).collect()
+    }
+
+    /// `documents`, each claiming a glossary term.
+    fn term_claimants(documents: &[&str]) -> BTreeMap<String, String> {
+        documents
+            .iter()
+            .map(|document| ((*document).to_string(), "term-x".to_string()))
+            .collect()
     }
 
     /// The `(document, code, message)` of every diagnostic, in order.
@@ -200,7 +208,7 @@ mod tests {
         let contested = &mut index.ambiguous_definitions;
         contested
             .glossary_terms
-            .insert(TermName::new("bytecode"), claimants(&["a.rst"]));
+            .insert(TermName::new("bytecode"), term_claimants(&["a.rst"]));
         contested
             .domain_objects
             .entry(ObjectName::new("f"))
@@ -277,10 +285,10 @@ mod tests {
     fn test_collect_reports_glossary_terms_and_equations_under_their_own_codes() {
         // Given
         let mut index = ProjectIndex::default();
-        index
-            .ambiguous_definitions
-            .glossary_terms
-            .insert(TermName::new("bytecode"), claimants(&["a.rst", "b.rst"]));
+        index.ambiguous_definitions.glossary_terms.insert(
+            TermName::new("bytecode"),
+            term_claimants(&["a.rst", "b.rst"]),
+        );
         index
             .ambiguous_definitions
             .equations

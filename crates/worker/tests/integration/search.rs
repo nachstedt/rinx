@@ -61,6 +61,11 @@ Second
 ======
 
 .. py:function:: load(path)
+
+.. glossary::
+
+   Straße
+      A road.
 ";
 
 const SCHEMA: &str = "\
@@ -258,8 +263,9 @@ fn test_search_symbols_lists_what_a_project_defines_at_anchors_its_pages_have() 
     assert_eq!(
         listed,
         BTreeSet::from([
-            ("term", "Straße", 1),
             // Defined twice: in each document.
+            ("term", "Straße", 0),
+            ("term", "Straße", 1),
             ("function", "load", 0),
             ("function", "load", 1),
             ("function", "loads", 1),

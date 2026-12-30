@@ -400,6 +400,7 @@ impl ProjectIndex {
             other.targets,
             incoming.targets,
             String::as_str,
+            std::convert::identity,
         );
         merge_claims(
             &mut self.glossary_terms,
@@ -407,6 +408,7 @@ impl ProjectIndex {
             other.glossary_terms,
             incoming.glossary_terms,
             |location| location.doc_path.as_str(),
+            |location| (location.doc_path, location.anchor),
         );
         merge_claims(
             &mut self.equations,
@@ -414,6 +416,7 @@ impl ProjectIndex {
             other.equations,
             incoming.equations,
             |location| location.doc_path.as_str(),
+            |location| location.doc_path,
         );
         merge_claims(
             &mut self.entities,
@@ -421,6 +424,7 @@ impl ProjectIndex {
             other.entities,
             incoming.entities,
             |record| record.doc_path.as_str(),
+            |record| record.doc_path,
         );
         self.merge_domain_objects(
             &mut contested,
@@ -492,6 +496,7 @@ impl ProjectIndex {
                 incoming.remove(&name).unwrap_or_default(),
                 incoming_contested.remove(&name).unwrap_or_default(),
                 String::as_str,
+                std::convert::identity,
             );
             let (none_defined, none_claimed) = (defined.is_empty(), claimed.is_empty());
             if none_defined {
@@ -1053,17 +1058,20 @@ mod tests {
         let mut idx2 = ProjectIndex::default();
         idx2.glossary_terms.insert(
             TermName::new("environment"),
-            TermLocation::new("other.rst", "term-environment"),
+            TermLocation::new("other.rst", "id1"),
         );
 
         // When
         idx1.merge(idx2);
 
-        // Then — neither definition wins.
+        // Then — neither definition wins, and each keeps its anchor.
         assert!(idx1.glossary_terms.is_empty());
         assert_eq!(
             idx1.ambiguous_definitions.glossary_terms[&TermName::new("environment")],
-            BTreeSet::from(["glossary.rst".to_string(), "other.rst".to_string()])
+            BTreeMap::from([
+                ("glossary.rst".to_string(), "term-environment".to_string()),
+                ("other.rst".to_string(), "id1".to_string()),
+            ])
         );
     }
     #[test]

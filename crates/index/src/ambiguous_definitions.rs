@@ -19,8 +19,11 @@ pub struct AmbiguousDefinitions {
     /// Labels, `:name:`s and entity ids — the `:ref:` namespace.
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     pub targets: BTreeMap<TargetName, BTreeSet<String>>,
+    /// Each claiming document with the anchor of its definition, which cannot
+    /// be derived from the name ([`crate::TermLocation`]) and which the
+    /// site's search links to.
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
-    pub glossary_terms: BTreeMap<TermName, BTreeSet<String>>,
+    pub glossary_terms: BTreeMap<TermName, BTreeMap<String, String>>,
     /// Domain objects, by qualified name and then object type: a function and
     /// a class of one name are two definitions, not a contest.
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
@@ -58,7 +61,8 @@ impl AmbiguousDefinitions {
 
 /// Merges one family of definitions: `incoming` and its own contested keys
 /// into `defined` and `contested`, where `document_of` says which document a
-/// definition belongs to.
+/// definition belongs to and `claim_of` what is kept of it once contested: that
+/// document, with whatever else its family records per claimant.
 ///
 /// The rule is a union of the documents claiming each key, which is why the
 /// result does not depend on the order documents are merged in: a key claimed
@@ -66,24 +70,24 @@ impl AmbiguousDefinitions {
 /// defined by none. A definition from the document that already holds the key
 /// replaces it — that is a fresh analysis of the same document, not a second
 /// claimant.
-pub(crate) fn merge_claims<K: Ord + Clone, V>(
+pub(crate) fn merge_claims<K: Ord, V, C: Default + Extend<T> + IntoIterator<Item = T>, T>(
     defined: &mut BTreeMap<K, V>,
-    contested: &mut BTreeMap<K, BTreeSet<String>>,
+    contested: &mut BTreeMap<K, C>,
     incoming: BTreeMap<K, V>,
-    incoming_contested: BTreeMap<K, BTreeSet<String>>,
+    incoming_contested: BTreeMap<K, C>,
     document_of: impl Fn(&V) -> &str,
+    claim_of: impl Fn(V) -> T,
 ) {
     for (key, value) in incoming {
-        let document = document_of(&value).to_string();
         if let Some(claimants) = contested.get_mut(&key) {
-            claimants.insert(document);
+            claimants.extend([claim_of(value)]);
             continue;
         }
-        match defined.get(&key) {
-            Some(existing) if document_of(existing) != document => {
-                let first = document_of(existing).to_string();
-                defined.remove(&key);
-                contested.insert(key, BTreeSet::from([first, document]));
+        match defined.remove(&key) {
+            Some(existing) if document_of(&existing) != document_of(&value) => {
+                let mut claimants = C::default();
+                claimants.extend([claim_of(existing), claim_of(value)]);
+                contested.insert(key, claimants);
             }
             _ => {
                 defined.insert(key, value);
@@ -91,10 +95,9 @@ pub(crate) fn merge_claims<K: Ord + Clone, V>(
         }
     }
     for (key, claimants) in incoming_contested {
-        let entry = contested.entry(key.clone()).or_default();
-        if let Some(existing) = defined.remove(&key) {
-            entry.insert(document_of(&existing).to_string());
-        }
+        let existing = defined.remove(&key).map(&claim_of);
+        let entry = contested.entry(key).or_default();
+        entry.extend(existing);
         entry.extend(claimants);
     }
 }
@@ -124,6 +127,7 @@ mod tests {
                 incoming,
                 incoming_contested,
                 String::as_str,
+                std::convert::identity,
             );
         }
         (defined, contested)

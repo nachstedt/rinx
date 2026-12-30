@@ -166,7 +166,7 @@ impl<'a> AnyResolver<'_, 'a> {
         let name = TargetName::new(target);
         let contested = &self.index.ambiguous_definitions;
         let terms: Vec<&String> = match self.index.find_term(target) {
-            TermLookup::Contested(claimants) => claimants.iter().collect(),
+            TermLookup::Contested(claimants) => claimants.keys().collect(),
             TermLookup::SeveralCases(names) => names
                 .into_iter()
                 .flat_map(|name| {
@@ -175,7 +175,11 @@ impl<'a> AnyResolver<'_, 'a> {
                     defined
                         .map(|location| &location.doc_path)
                         .into_iter()
-                        .chain(claimants.into_iter().flatten())
+                        .chain(
+                            claimants
+                                .into_iter()
+                                .flat_map(std::collections::BTreeMap::keys),
+                        )
                 })
                 .collect(),
             TermLookup::Defined { .. } | TermLookup::Missing => Vec::new(),
@@ -418,7 +422,9 @@ mod tests {
             .insert(TermName::new("GIL"), TermLocation::new("a.rst", "term-GIL"));
         index.ambiguous_definitions.glossary_terms.insert(
             TermName::new("Gil"),
-            ["b.rst", "c.rst"].map(str::to_string).into(),
+            ["b.rst", "c.rst"]
+                .map(|document| (document.to_string(), "term-Gil".to_string()))
+                .into(),
         );
 
         // When / Then

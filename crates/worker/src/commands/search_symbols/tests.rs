@@ -319,6 +319,32 @@ fn test_an_object_two_documents_define_has_an_entry_in_each() {
 }
 
 #[test]
+fn test_a_term_two_documents_define_has_an_entry_in_each() {
+    // Given — which leaves neither in `glossary_terms`
+    let mut index = index_of(&[("a.rst", None), ("b.rst", None)]);
+    index.ambiguous_definitions.glossary_terms.insert(
+        TermName::new("C++"),
+        BTreeMap::from([
+            ("a.rst".to_string(), "term-C".to_string()),
+            ("b.rst".to_string(), "term-0".to_string()),
+        ]),
+    );
+    index
+        .genindex_entries
+        .push(index_entry("C++", None, "term-C"));
+
+    // When
+    let symbols = symbols(&index);
+
+    // Then — and its index entry adds nothing to them
+    assert_eq!(symbols["kinds"], json!([["term", "title"]]));
+    assert_eq!(
+        symbols["entries"],
+        json!([["C++", 0, 0, "term-C"], ["C++", 0, 1, "term-0"]])
+    );
+}
+
+#[test]
 fn test_an_entity_is_at_its_own_anchor_beside_a_label_differing_in_case() {
     // Given — `REQ_001` and `.. _req_001:` share a target name
     let mut index = index_of(&[("a.rst", None)]);

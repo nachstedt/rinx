@@ -86,7 +86,7 @@ fn resolve_term<'a>(
         TermLookup::Defined { name, location } => TermResolution::Local(name, location),
         TermLookup::Contested(documents) => {
             TermResolution::Unresolved(BrokenLinkKind::AmbiguousTarget {
-                documents: documents.iter().cloned().collect(),
+                documents: documents.keys().cloned().collect(),
             })
         }
         TermLookup::SeveralCases(names) => {

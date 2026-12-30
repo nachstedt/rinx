@@ -173,14 +173,15 @@ What becomes an entry:
 |---|---|---|---|
 | object | the qualified name, as defined | `py:function:json.dumps` | one entry per document defining it, see below |
 | option | the qualified name (`trace.--file`) | `std:cmdoption:trace.--file` | each spelling is an entry |
-| term | the term | `term-…` | |
+| term | the term | `term-…` | one entry per document defining it, see below |
 | entity | its id | `rinx_ast::entity_anchor(id)` | the fifth element is its title, if it has one |
 | section | the heading as plain text | its id | not the heading that is the page's title |
 | index entry | `primary`, or `primary; subentry` | `index-…` | see below |
 
-An object two definitions claim is not in `ProjectIndex::domain_objects` but in
+An object or a glossary term two definitions claim is not in
+`ProjectIndex::domain_objects` or `glossary_terms` but in
 `ambiguous_definitions`: a reference to it is ambiguous, but a reader searching
-for it wants to see every place. Objects come from both. An entity whose id is
+for it wants to see every place. Both come from both. An entity whose id is
 claimed twice has no record left and is omitted. An entity's anchor is not
 looked up through `target_anchor`, which knows targets by their lowercased name
 and so confuses `REQ_001` with a label `req_001`.
