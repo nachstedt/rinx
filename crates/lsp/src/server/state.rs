@@ -59,6 +59,7 @@ use std::time::Duration;
 use rayon::prelude::*;
 
 use super::bazel_manifests::{BazelManifests, ManifestSource};
+use super::byte_order_mark::to_client_columns;
 use super::conf_runs::{ConfExecution, ConfRunEvent, ConfRuns};
 use super::handlers::publish_diagnostics;
 use super::inventories::InventoryFetches;
@@ -68,7 +69,7 @@ use super::projects::ProjectId;
 use super::renames::EditShape;
 use super::scan::ScanEvent;
 use crate::code_action::{MIGRATE_KIND, NoqaFix, dependency_fixes, migrate_action, noqa_fixes};
-use crate::completion::{DirectiveVocabulary, ItemStyle, TextFormat, relation_target_at};
+use crate::completion::{ItemStyle, TextFormat};
 use crate::definition::{line_link, reference_definition, site_location, target_location};
 use crate::diagnostics::{ParsedSource, Placement, diagnose_source, parse_source, shown_findings};
 use crate::document_symbol::{DocumentSymbols, FlatSymbol, OutlineShape, document_symbols};
@@ -597,26 +598,13 @@ impl ServerState {
         uri: &Uri,
         position: lsp_types::Position,
     ) -> Option<(Range, ReferenceTarget, ProjectId)> {
+        let at = self.position_in(uri, position)?;
         let text = &self.documents.get(uri)?.text;
-        let line = text.lines().nth(position.line as usize)?;
-        let cursor = char_index_of(line, position.character, self.encoding);
-        let (value, format) = self.option_value_at(uri, position.line, cursor)?;
         let tracked = self.tracked.get(uri)?;
         let id = tracked.project?;
-        let project = self.projects.get_mut(&id)?;
-        let settings = project
-            .model()
-            .parse_settings(Some(&tracked.parsed.document.path));
-        let (schema, domain) = (Arc::clone(&settings.schema), settings.domain);
-        let index = project.project_index();
-        let vocabulary = DirectiveVocabulary {
-            domain,
-            schema: &schema,
-            index,
-            format,
-            files: &|_| Vec::new(),
-        };
-        let (characters, entity) = relation_target_at(&value, &vocabulary)?;
+        let (entity, span) = tracked.parsed.source_map.listed_id_at(at)?;
+        let entity = entity.clone();
+        let index = self.projects.get_mut(&id)?.project_index();
         let record = index.entities.get(&entity)?;
         let target = ReferenceTarget {
             title: record.display_text(&entity).to_string(),
@@ -627,7 +615,7 @@ impl ServerState {
             entity: Some(entity.clone()),
             definition: Some(DefinitionKey::Entity(entity)),
         };
-        let range = line_range(line, position.line, characters, self.encoding);
+        let range = to_lsp_range(span, text, self.encoding);
         Some((range, target, id))
     }
 
@@ -1808,7 +1796,11 @@ impl ServerState {
             self.shown.insert(uri.clone());
         }
         let version = self.documents.get(&uri).map(|document| document.version);
-        Some(publish_diagnostics(uri, diagnostics, version))
+        let mut message = publish_diagnostics(uri, diagnostics, version);
+        if let Message::Notification(notification) = &mut message {
+            to_client_columns(&mut notification.params, None, &self.documents);
+        }
+        Some(message)
     }
 }
 
@@ -1856,8 +1848,8 @@ pub(super) fn file_text<'d>(documents: &'d DocumentStore, path: &Path) -> Option
     }
 }
 
-/// The text of the file at `path` without a byte order mark, which neither an
-/// editor nor the parser counts as a column.
+/// The text of the file at `path` without a byte order mark, which the parser
+/// counts as no column, and neither does an editor showing the file.
 fn text_on_disk(path: &Path) -> Option<String> {
     let text = std::fs::read_to_string(path).ok()?;
     Some(rinx_parser::without_byte_order_mark(&text).to_string())

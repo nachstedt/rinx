@@ -3,6 +3,7 @@
 
 use std::collections::BTreeMap;
 
+use rinx_ast::EntityId;
 use rinx_entity::{NoReservedNames, load_schema};
 use rinx_index::EntityRecord;
 

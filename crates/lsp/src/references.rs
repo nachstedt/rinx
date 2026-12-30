@@ -6,12 +6,11 @@ use lsp_types::{Location, Range, Uri};
 use rinx_ast::Span;
 
 use crate::position::{PositionEncoding, to_lsp_range};
-use crate::project::{UseForm, UseSite, relation_id_columns};
+use crate::project::UseSite;
 
-/// The location of `site` in the file at `uri`, whose text is `text`: the use
-/// itself, or the id alone on a relation option's line — or, when the text
-/// could not be read, the start of its line, since its columns cannot be
-/// counted in the client's encoding.
+/// The location of `site` in the file at `uri`, whose text is `text` — or, when
+/// the text could not be read, the start of its line, since its columns cannot
+/// be counted in the client's encoding.
 #[must_use]
 pub fn use_location(
     uri: Uri,
@@ -24,23 +23,7 @@ pub fn use_location(
         Range::new(start, start)
     };
     let range = text.map_or_else(line_start, |text| {
-        let UseForm::RelationId(id) = &site.form else {
-            return to_lsp_range(Span::new(site.start, site.end), text, encoding);
-        };
-        let Some(line) = text.lines().nth(site.start.line.saturating_sub(1) as usize) else {
-            return line_start();
-        };
-        relation_id_columns(line, id).map_or_else(line_start, |columns| {
-            let at = |index: usize| {
-                let column = u32::try_from(index + 1).unwrap_or(u32::MAX);
-                rinx_ast::Position::new(site.start.line, column)
-            };
-            to_lsp_range(
-                Span::new(at(columns.start), at(columns.end)),
-                text,
-                encoding,
-            )
-        })
+        to_lsp_range(Span::new(site.start, site.end), text, encoding)
     });
     Location::new(uri, range)
 }
@@ -66,7 +49,8 @@ pub fn ordered_locations(mut locations: Vec<Location>) -> Vec<Location> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use rinx_ast::{EntityId, Position};
+    use crate::project::UseForm;
+    use rinx_ast::Position;
     use std::path::PathBuf;
     use std::str::FromStr;
 
@@ -105,22 +89,6 @@ mod tests {
 
         // Then — the emoji is two UTF-16 units
         assert_eq!(location.range, range(0, 3, 17));
-    }
-
-    #[test]
-    fn test_use_location_is_the_id_alone_on_a_relation_line() {
-        // Given
-        let text = ".. req:: Two\n   :links: REQ_0, REQ_1\n";
-        let relation = UseSite {
-            form: UseForm::RelationId(EntityId::new("REQ_1").unwrap()),
-            ..site(2, 4, 24)
-        };
-
-        // When
-        let location = use_location(uri("a.rst"), &relation, Some(text), PositionEncoding::Utf16);
-
-        // Then
-        assert_eq!(location.range, range(1, 18, 23));
     }
 
     #[test]

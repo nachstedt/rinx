@@ -16,8 +16,8 @@
 use std::path::{Path, PathBuf};
 
 use rinx_ast::{
-    Directive, Document, EntityId, FieldMutationMode, InlineNode, Node, Position, SourceMap, Span,
-    TargetName, walk_nodes,
+    Directive, Document, EntityId, FieldMutationMode, InlineNode, ListedId, Node, Position,
+    SourceMap, Span, TargetName, walk_nodes,
 };
 use rinx_entity::EntitySchema;
 use rinx_index::{DefinitionKey, ProjectIndex};
@@ -47,7 +47,8 @@ pub struct DocumentUses {
 struct RelationUse {
     /// The option's name, its `+`/`-` stripped.
     field: String,
-    ids: Vec<EntityId>,
+    /// Each with exactly its characters, where they stand together.
+    ids: Vec<(EntityId, Option<Span>)>,
     /// The option's line.
     span: Span,
     /// Whether an `.. entity-update::` wrote it, which names a field the
@@ -62,15 +63,16 @@ impl DocumentUses {
     pub fn of(document: &Document, source_map: &SourceMap) -> Self {
         Self {
             written: written_uses(document, source_map),
-            relations: relation_uses(document),
+            relations: relation_uses(document, source_map),
             updated: updated_ids(document, source_map),
             files: document.source_files.clone(),
         }
     }
 }
 
-/// Every relation option line written in `document` with a span.
-fn relation_uses(document: &Document) -> Vec<RelationUse> {
+/// Every relation option written in `document` with a span, its ids where
+/// `source_map` knows their characters.
+fn relation_uses(document: &Document, source_map: &SourceMap) -> Vec<RelationUse> {
     let mut uses = Vec::new();
     walk_nodes(&document.nodes, &mut |node| match node {
         Node::Directive {
@@ -78,10 +80,11 @@ fn relation_uses(document: &Document) -> Vec<RelationUse> {
             ..
         } => {
             uses.extend(entity.relations.iter().filter_map(|(field, ids)| {
+                let span = *entity.relation_spans.get(field)?;
                 Some(RelationUse {
                     field: field.clone(),
-                    ids: ids.clone(),
-                    span: *entity.relation_spans.get(field)?,
+                    ids: placed_ids(ids.iter().cloned(), source_map.listed_ids(span)),
+                    span,
                     update: false,
                 })
             }));
@@ -97,13 +100,13 @@ fn relation_uses(document: &Document) -> Vec<RelationUse> {
                 else {
                     return None;
                 };
+                let span = mutation.span?;
+                let ids = value.split(',');
+                let ids = ids.filter_map(|id| EntityId::new(id.trim()).ok());
                 Some(RelationUse {
                     field: mutation.field.clone(),
-                    ids: value
-                        .split(',')
-                        .filter_map(|id| EntityId::new(id.trim()).ok())
-                        .collect(),
-                    span: mutation.span?,
+                    ids: placed_ids(ids, source_map.listed_ids(span)),
+                    span,
                     update: true,
                 })
             }));
@@ -111,6 +114,21 @@ fn relation_uses(document: &Document) -> Vec<RelationUse> {
         _ => {}
     });
     uses
+}
+
+/// Each of `ids` with its characters among the `listed`: the first of an id
+/// written twice with those of the first.
+fn placed_ids(
+    ids: impl Iterator<Item = EntityId>,
+    listed: &[ListedId],
+) -> Vec<(EntityId, Option<Span>)> {
+    let mut listed: Vec<&ListedId> = listed.iter().collect();
+    ids.map(|id| {
+        let found = listed.iter().position(|listed| listed.id == id);
+        let span = found.and_then(|found| listed.remove(found).span);
+        (id, span)
+    })
+    .collect()
 }
 
 /// Every `.. entity-update::` argument written in `document` that reads as
@@ -192,9 +210,11 @@ pub enum UseForm {
     /// An anonymous reference, `` `text`__ ``, which writes no name: its
     /// target's alias, a use of its own, does.
     Anonymous,
-    /// One id among others on a relation option's line, which the span
-    /// holds only the line of.
-    RelationId(EntityId),
+    /// Exactly one id among those a relation option lists.
+    ListedId,
+    /// An id a relation option lists written with an escape of YAML, whose span
+    /// is that of the whole option.
+    EscapedId,
     /// Exactly the name: an `.. entity-update::`'s argument.
     Name,
     /// A link of Markdown, whose destination ends in the name.
@@ -286,9 +306,9 @@ pub(super) fn leads(
     };
     let related = uses.relations.iter().filter(is_relation);
     let related = related.flat_map(|relation| {
-        relation.ids.iter().map(|id| Lead {
-            span: relation.span,
-            form: UseForm::RelationId(id.clone()),
+        relation.ids.iter().map(|(id, span)| Lead {
+            span: span.unwrap_or(relation.span),
+            form: span.map_or(UseForm::EscapedId, |_| UseForm::ListedId),
             targets: entity(id).into_iter().collect(),
         })
     });
@@ -367,31 +387,6 @@ fn span_path(span: Span, path: &Path, uses: &DocumentUses, source_root: &Path) -
         // joining keeps as it is.
         Some(name) => SpanFile::File(source_root.join(name)),
     }
-}
-
-/// The characters `id` takes on the relation option `line` — `:links: A, B`,
-/// `:+links: B`, or `links: A, B` in a block of YAML — as a range of character indices, or `None` when the line
-/// lists no such id.
-#[must_use]
-pub fn relation_id_columns(line: &str, id: &EntityId) -> Option<std::ops::Range<usize>> {
-    let chars: Vec<char> = line.chars().collect();
-    let is_margin = |c: &&char| c.is_whitespace() || **c == '>';
-    let start = chars.iter().take_while(is_margin).count();
-    // Past the colon in front of a field's name, which YAML has not.
-    let name = start + usize::from(chars.get(start) == Some(&':'));
-    let value_start = name + chars[name..].iter().position(|&c| c == ':')? + 1;
-    let mut start = value_start;
-    for item in chars[value_start..].split(|&c| c == ',') {
-        let is_around = |c: &&char| c.is_whitespace() || matches!(c, '"' | '\'');
-        let leading = item.iter().take_while(is_around).count();
-        let trailing = item.iter().rev().take_while(is_around).count();
-        let trimmed = &item[leading..item.len().saturating_sub(trailing).max(leading)];
-        if trimmed.iter().copied().eq(id.as_str().chars()) {
-            return Some(start + leading..start + leading + trimmed.len());
-        }
-        start += item.len() + 1;
-    }
-    None
 }
 
 #[cfg(test)]
@@ -577,19 +572,47 @@ mod tests {
             vec![Node::directive(Directive::Entity(Box::new(entity)))],
         );
 
+        let written = Span::new(Position::new(3, 13), Position::new(3, 18));
+        let mut map = SourceMap::default();
+        map.record_listed_ids(
+            Span::new(Position::new(3, 4), Position::new(3, 18)),
+            vec![ListedId {
+                id: id("REQ_1"),
+                span: Some(written),
+            }],
+        );
+
         // When
-        let uses = relation_uses(&document);
+        let uses = relation_uses(&document, &map);
 
         // Then
         assert_eq!(
             uses,
             vec![RelationUse {
                 field: "links".to_string(),
-                ids: vec![id("REQ_1")],
+                ids: vec![(id("REQ_1"), Some(written))],
                 span: Span::new(Position::new(3, 4), Position::new(3, 18)),
                 update: false,
             }]
         );
+    }
+
+    #[test]
+    fn test_placed_ids_takes_the_places_of_an_id_written_twice_in_order() {
+        // Given
+        let at = |column| Span::new(Position::new(1, column), Position::new(1, column + 1));
+        let listed = |name: &str, column| ListedId {
+            id: id(name),
+            span: Some(at(column)),
+        };
+        let listed = [listed("A", 1), listed("B", 4), listed("A", 7)];
+
+        // When
+        let placed = placed_ids(["A", "A", "B", "C"].map(id).into_iter(), &listed);
+
+        // Then
+        let columns: Vec<_> = placed.into_iter().map(|(_, span)| span).collect();
+        assert_eq!(columns, [Some(at(1)), Some(at(7)), Some(at(4)), None]);
     }
 
     #[test]
@@ -648,37 +671,18 @@ mod tests {
         );
 
         // When
-        let uses = relation_uses(&document);
+        let uses = relation_uses(&document, &SourceMap::default());
 
         // Then
         assert_eq!(
             uses,
             vec![RelationUse {
                 field: "links".to_string(),
-                ids: vec![id("A_1"), id("B_2")],
+                ids: vec![(id("A_1"), None), (id("B_2"), None)],
                 span: line(2),
                 update: true,
             }]
         );
-    }
-
-    #[test]
-    fn test_relation_id_columns_finds_the_id_among_the_listed() {
-        // When / Then
-        assert_eq!(
-            relation_id_columns("   :links: A_1, B_2", &id("B_2")),
-            Some(16..19)
-        );
-        assert_eq!(
-            relation_id_columns("   :links: A_1, B_2", &id("A_1")),
-            Some(11..14)
-        );
-        assert_eq!(
-            relation_id_columns("   :+links: B_2", &id("B_2")),
-            Some(12..15)
-        );
-        assert_eq!(relation_id_columns("   :links: A_10", &id("A_1")), None);
-        assert_eq!(relation_id_columns("no option here", &id("A_1")), None);
     }
 
     #[test]

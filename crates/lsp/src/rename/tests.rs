@@ -179,13 +179,12 @@ fn test_a_bare_reference_gains_backquotes_for_a_name_that_needs_them() {
 }
 
 #[test]
-fn test_use_name_place_finds_an_id_on_a_relation_line_and_an_exact_name() {
+fn test_use_name_place_finds_a_listed_id_and_an_exact_name() {
     // Given
     let text = ".. req:: Two\n   :links: REQ_0, REQ_1\n";
-    let id = EntityId::new("REQ_1").unwrap();
 
     // When
-    let relation = use_name_place(&UseForm::RelationId(id), text, at(2, 4), at(2, 24));
+    let relation = use_name_place(&UseForm::ListedId, text, at(2, 19), at(2, 24));
     let exact = use_name_place(&UseForm::Name, "REQ_1", at(1, 1), at(1, 6));
 
     // Then

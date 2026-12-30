@@ -25,6 +25,7 @@ use lsp_types::{
 use serde::de::DeserializeOwned;
 
 use super::bazel_manifests::BAZEL_MANIFESTS_CHANGED_METHOD;
+use super::byte_order_mark::{result_to_client_columns, to_server_columns};
 use super::conf_runs::CONF_INTERPRETER_CHANGED_METHOD;
 use super::state::ServerState;
 use crate::analysis::{ANALYSE_PROJECT_METHOD, AnalyseProjectParams};
@@ -166,13 +167,27 @@ pub fn handle_notification(state: &mut ServerState, notification: Notification) 
 /// of its links leads, or a document's project — or the refusal of a method
 /// rinx does not support or of parameters that do not parse. A question of the
 /// protocol's own about Markdown that rinx has nothing to do with has no answer.
-pub fn handle_request(state: &mut ServerState, request: Request) -> Response {
-    let Request { id, method, params } = request;
+pub fn handle_request(state: &mut ServerState, mut request: Request) -> Response {
+    let document = named_document(&request.params);
+    let method = request.method.clone();
     if method.starts_with("textDocument/")
-        && named_document(&params).is_some_and(|uri| state.is_foreign_markdown(&uri))
+        && document
+            .as_ref()
+            .is_some_and(|uri| state.is_foreign_markdown(uri))
     {
-        return Response::new_ok(id, serde_json::Value::Null);
+        return Response::new_ok(request.id, serde_json::Value::Null);
     }
+    to_server_columns(&mut request.params, &state.documents);
+    let mut response = respond(state, request);
+    if let Ok(result) = &mut response.response_result {
+        result_to_client_columns(&method, result, document.as_ref(), &state.documents);
+    }
+    response
+}
+
+/// The response to `request`, both with the columns the server counts.
+fn respond(state: &mut ServerState, request: Request) -> Response {
+    let Request { id, method, params } = request;
     match method.as_str() {
         HoverRequest::METHOD => answer(id, &method, params, |id, params: HoverParams| {
             let position = params.text_document_position_params;

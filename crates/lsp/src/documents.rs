@@ -10,6 +10,7 @@
 
 use lsp_types::Uri;
 use rinx_ast::SourceFormat;
+use rinx_parser::without_byte_order_mark;
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 
@@ -19,7 +20,11 @@ use crate::uri::file_path;
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct OpenDocument {
     pub version: i32,
+    /// Its text, without a byte order mark.
     pub text: String,
+    /// Whether the client sent the text with a byte order mark, so that it
+    /// counts a column for it.
+    has_mark: bool,
     /// Whether it is Markdown: by the language the client says it has, or by
     /// its name.
     pub is_markdown: bool,
@@ -38,15 +43,20 @@ pub struct DocumentStore {
 
 impl DocumentStore {
     /// Records `uri` as open with `text` at `version`.
-    pub fn open(&mut self, uri: Uri, version: i32, text: String) {
+    pub fn open(&mut self, uri: Uri, version: i32, mut text: String) {
         if let Some(path) = file_path(&uri) {
             self.by_path.insert(path, uri.clone());
         }
         let is_markdown = self.get(&uri).is_some_and(|open| open.is_markdown)
             || SourceFormat::of_path(uri.path().as_str()) == Some(SourceFormat::Markdown);
+        let has_mark = without_byte_order_mark(&text).len() < text.len();
+        if has_mark {
+            text.remove(0);
+        }
         let document = OpenDocument {
             version,
             text,
+            has_mark,
             is_markdown,
         };
         self.documents.insert(uri, document);
@@ -82,6 +92,22 @@ impl DocumentStore {
     #[must_use]
     pub fn get(&self, uri: &Uri) -> Option<&OpenDocument> {
         self.documents.get(uri)
+    }
+
+    /// Whether any document was sent with a byte order mark.
+    #[must_use]
+    pub fn has_any_mark(&self) -> bool {
+        self.documents.values().any(|open| open.has_mark)
+    }
+
+    /// Whether the document at `uri`, however that is spelled, is open and was
+    /// sent with a byte order mark.
+    #[must_use]
+    pub fn has_mark(&self, uri: &Uri) -> bool {
+        let by_path = || self.get_by_path(&file_path(uri)?);
+        self.get(uri)
+            .or_else(by_path)
+            .is_some_and(|open| open.has_mark)
     }
 
     /// Every open document's URI.
@@ -124,9 +150,28 @@ mod tests {
             Some(&OpenDocument {
                 version: 1,
                 text: "Title\n".to_string(),
+                has_mark: false,
                 is_markdown: false,
             })
         );
+    }
+
+    #[test]
+    fn test_a_byte_order_mark_is_taken_off_and_remembered() {
+        // Given
+        let mut store = DocumentStore::default();
+        let has_mark = |store: &DocumentStore| (store.has_mark(&uri()), store.has_any_mark());
+
+        // When
+        store.open(uri(), 1, "\u{feff}Title\n".to_string());
+
+        // Then
+        assert_eq!(store.get(&uri()).expect("open").text, "Title\n");
+        assert_eq!(has_mark(&store), (true, true));
+        let spelled: Uri = "file:///docs/inde%78.rst".parse().expect("valid uri");
+        assert!(store.has_mark(&spelled));
+        store.replace(uri(), 2, "Title\n".to_string());
+        assert_eq!(has_mark(&store), (false, false));
     }
 
     #[test]

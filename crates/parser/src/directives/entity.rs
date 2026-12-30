@@ -179,6 +179,7 @@ fn collect_options(
                 line.name.clone(),
                 collect_relation_targets(&line.value, span, diagnostics),
             );
+            ctx.record_listed_ids(span, line.listed_ids(ctx));
             if let Some(span) = span {
                 relation_spans.insert(line.name.clone(), span);
             }

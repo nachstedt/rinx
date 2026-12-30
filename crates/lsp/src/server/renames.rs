@@ -79,6 +79,13 @@ impl Cursor {
         self.path == path && start <= self.at && self.at < end
     }
 
+    /// Whether it is on `use_site` in the file at `path`. Behind the last
+    /// character of a listed id it still is, as a hover on one has it.
+    fn is_on_use(&self, path: &Path, use_site: &UseSite) -> bool {
+        self.is_in(path, use_site.start, use_site.end)
+            || (use_site.form == UseForm::ListedId && self.path == path && self.at == use_site.end)
+    }
+
     /// Whether it is on the definition at `site`, or anywhere on the lines of
     /// its `name`: an option naming its directive (`:name:`, `:id:`) need not
     /// be in the definition's range.
@@ -299,7 +306,7 @@ impl ServerState {
                     name: renamed.name().to_string(),
                 });
             };
-            let on_use = cursor.is_in(&path, use_site.start, use_site.end);
+            let on_use = cursor.is_on_use(&path, use_site);
             let (path, start, end) = holder_of_name(use_site, path);
             let text = text_of(&path)?;
             let place = place_in_use(renamed, &use_site.form, &text, (start, end));
@@ -312,7 +319,7 @@ impl ServerState {
                 }
                 continue;
             }
-            let rewritten = checked(renamed, path, place, (start, end))?;
+            let rewritten = checked_use(renamed, &use_site.form, path, place, (start, end))?;
             // A use may stand within the definition, as in its title.
             if on_use {
                 under_cursor = Some(shown_in_use(use_site, &rewritten.place));
@@ -485,6 +492,25 @@ fn shown_in_use(use_site: &UseSite, place: &NamePlace) -> NamePlace {
     shown
 }
 
+/// `place` as [`checked`] has it, for a use written as `form`, which may be known
+/// to write the name with an escape.
+fn checked_use(
+    renamed: &Renamed,
+    form: &UseForm,
+    path: PathBuf,
+    place: Option<NamePlace>,
+    (start, end): (Position, Position),
+) -> Result<Placed, RenameRefusal> {
+    if *form == UseForm::EscapedId && start != end {
+        return Err(RenameRefusal::Escaped {
+            path,
+            line: start.line,
+            name: renamed.name().to_string(),
+        });
+    }
+    checked(renamed, path, place, (start, end))
+}
+
 /// `place`, found in the file at `path` for a construct from `start` to `end`,
 /// when it names `renamed`. A construct that takes no characters is one that the
 /// parser knows no place of its own for.
@@ -499,6 +525,12 @@ fn checked(
         _ if start == end => Err(RenameRefusal::Unplaced {
             path,
             line: start.line,
+            name: renamed.name().to_string(),
+        }),
+        // No name has a backslash, so one here is from an escape.
+        Some(place) if place.written.contains('\\') => Err(RenameRefusal::Escaped {
+            path,
+            line: place.start.line,
             name: renamed.name().to_string(),
         }),
         _ => Err(RenameRefusal::Stale {
@@ -537,7 +569,7 @@ fn goes_through_an_alias(
         UseForm::Role | UseForm::Link(_) => written.is_some_and(|written| {
             !renamed.is_named_by(written) && aliases.contains(&TargetName::new(written))
         }),
-        UseForm::TocEntry | UseForm::RelationId(_) | UseForm::Name => false,
+        UseForm::TocEntry | UseForm::ListedId | UseForm::EscapedId | UseForm::Name => false,
     }
 }
 
@@ -700,6 +732,40 @@ mod tests {
         );
         let (_, start, end) = holder_of_name(&link(None), path);
         assert_eq!(start, end);
+    }
+
+    #[test]
+    fn test_an_escape_is_the_reason_only_where_one_writes_the_name() {
+        // Given
+        let id = Renamed::Entity(rinx_ast::EntityId::new("R_1").unwrap());
+        let range = (Position::new(3, 1), Position::new(3, 4));
+        let refusal = |form: &UseForm, written: Option<&str>, range| {
+            let place = written.map(|written| NamePlace {
+                start: Position::new(4, 2),
+                end: Position::new(4, 5),
+                written: written.to_string(),
+                form: crate::rename::NameForm::Plain,
+            });
+            checked_use(&id, form, PathBuf::from("/a.md"), place, range)
+                .map(|placed| placed.place.written)
+        };
+        let escaped = |line| {
+            Err(RenameRefusal::Escaped {
+                path: PathBuf::from("/a.md"),
+                line,
+                name: "R_1".to_string(),
+            })
+        };
+
+        // When / Then
+        let listed = |written| refusal(&UseForm::ListedId, Some(written), range);
+        assert_eq!(listed("R_1"), Ok("R_1".to_string()));
+        assert_eq!(listed("R_\\"), escaped(4));
+        assert!(matches!(listed("R_2"), Err(RenameRefusal::Stale { .. })));
+        assert_eq!(refusal(&UseForm::EscapedId, None, range), escaped(3));
+        // In what a substitution inserts, all places are its own.
+        let inserted = refusal(&UseForm::EscapedId, None, (range.0, range.0));
+        assert!(matches!(inserted, Err(RenameRefusal::Unplaced { .. })));
     }
 
     #[test]

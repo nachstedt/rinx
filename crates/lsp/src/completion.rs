@@ -34,9 +34,7 @@ pub use context::{RoleContext, WrittenRole, is_probed_in_literal, role_at};
 pub use directive_context::{
     DirectiveContext, FenceRest, ValueContext, directive_at, identity_marker_line, on_option_marker,
 };
-pub use directive_items::{
-    DirectiveVocabulary, ItemStyle, TextFormat, directive_items, relation_target_at,
-};
+pub use directive_items::{DirectiveVocabulary, ItemStyle, TextFormat, directive_items};
 pub use file_items::file_items;
 pub use markdown::{
     Destination, DestinationContext, Opened, ProbedLink, embedded_rst, front_matter_at,

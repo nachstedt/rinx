@@ -175,6 +175,9 @@ fn read_field_mutation(
         return None;
     }
 
+    if ctx.schema.relation(&field).is_some() {
+        ctx.record_listed_ids(span, line.listed_ids(ctx));
+    }
     Some(FieldMutation { field, mode, span })
 }
 

@@ -245,6 +245,11 @@ incompatible ways.
 
 ### Fixed
 
+- The language server finds and renames an entity id in a relation written over
+  several lines, such as `implements: >` in Markdown or `:implements:` with more ids
+  on the line below. An id that an escape of YAML writes is refused for that reason.
+  In a file that an editor sends with its byte order mark, everything on the first
+  line is found and edited where it stands. Before, a rename asked to save the file.
 - The language server and `rinx init --from-sphinx` read a `conf.py` in the
   encoding Python would, by its byte order mark or coding cookie, and report one
   they cannot read (`conf.file-unreadable`) instead of silently using the default

@@ -485,7 +485,7 @@ pub fn value_item_at(context: &ValueContext, list: bool) -> (Range<usize>, Vec<&
 /// The comma-separated item of `context`'s value the cursor is in, as the
 /// characters it covers on the line, and the list's other items.
 #[must_use]
-pub fn list_item_at(context: &ValueContext) -> (Range<usize>, Vec<&str>) {
+fn list_item_at(context: &ValueContext) -> (Range<usize>, Vec<&str>) {
     let chars: Vec<char> = context.value.chars().collect();
     let cursor = context.cursor.min(chars.len());
     let mut start = chars[..cursor]
