@@ -835,7 +835,8 @@ incompatible ways.
   language server and `rinx init` read the setting from `conf.py`.
 - The editor preview no longer stays empty when it is closed and opened again
   while VS Code is still loading it for the first time: a page that has not
-  loaded after five seconds is shown in a new panel.
+  loaded after five seconds is shown in a new panel, and once more if that one
+  stays empty too.
 - Flowcharts, sequence diagrams and architecture diagrams show the relations and
   fields that an `.. entity-update::` changed, as tables already did.
 - The default stylesheet no longer draws an empty band in an entity without a
