@@ -248,6 +248,15 @@ incompatible ways.
   encoding Python would, by its byte order mark or coding cookie, and report one
   they cannot read (`conf.file-unreadable`) instead of silently using the default
   settings.
+- One computed value, one computed key or a `**other` in `intersphinx_mapping`,
+  `source_suffix`, `myst_url_schemes` or `myst_substitutions` of a `conf.py` no longer
+  makes the language server and `rinx init --from-sphinx` drop the whole table: they
+  use the entries they can read and report the others. A page that uses a substitution
+  they cannot know shows it as written, and nothing calls it undefined. Nor does a
+  computed key hide the roles that `extlinks` defines beside it.
+- A tuple or a set in `myst_substitutions`, or a `!!set` in front matter, is shown with
+  Python's brackets instead of those of a list. Hovers and completion show values as
+  the page does.
 - `rinx init --from-sphinx` names, with its line, what it leaves out of `conf.py`: a
   setting that changes the site and that rinx does not have, such as `html_theme`, an
   extension that rinx does not know, and `setup()`. It said nothing of them.

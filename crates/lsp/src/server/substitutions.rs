@@ -107,12 +107,17 @@ fn is_in_rst(lines: &[&str], syntax: &SyntaxTable, at: Position) -> bool {
     line.is_some_and(|line| embedded_rst(lines, syntax, line as usize).is_some())
 }
 
-/// The substitutions of `config` as a hover on `name` shows its value.
+/// The substitutions of `config` as a hover on `name` shows its value: as a page
+/// does, or that it is not known.
 fn value_markdown(name: &str, config: &MystConfig) -> Option<String> {
-    let value = match serde_json::to_value(config.substitutions.get(name)?).ok()? {
-        serde_json::Value::String(text) => text,
-        other => other.to_string(),
+    let Some(value) = config.substitutions.get(name) else {
+        let is_unread = config.unread_substitutions.names.contains(name);
+        return is_unread.then(|| {
+            let name = escape_markdown(name);
+            format!("**{name}**\n\nThe value is computed in `conf.py`, so it is not known here.")
+        });
     };
+    let value = value.to_python_text()?;
     let mut shown: String = value.trim_end().chars().take(SHOWN_VALUE).collect();
     if shown.len() < value.trim_end().len() {
         shown.push('…');
@@ -306,7 +311,7 @@ mod tests {
         assert_eq!(hover("a.md", 10, 3).as_deref(), Some(who));
         assert_eq!(
             hover("a.md", 8, 20).as_deref(),
-            Some("**n**\n\n```markdown\n[1,2]\n```")
+            Some("**n**\n\n```markdown\n[1, 2]\n```")
         );
         assert_eq!(
             hover("b.md", 0, 4).as_deref(),
@@ -316,6 +321,40 @@ mod tests {
         for (line, column) in [(8, 26), (10, 0), (13, 2)] {
             assert_eq!(hover("a.md", line, column), None, "{line}:{column}");
         }
+    }
+
+    #[test]
+    fn test_a_value_that_conf_py_computes_is_neither_undefined_nor_guessed() {
+        // Given
+        let conf = "extensions = ['myst_parser']\nmyst_enable_extensions = ['substitution']\n\
+                    myst_substitutions = {'version': f(), 'name': 'Acme', \
+                    'in': {'a': (1,), 'b': f()}}\n";
+        let page = "# T\n\n{{ version }} {{ name }} {{ in.a }} {{ in.b }}\n\n{{ nope }}\n";
+        let files = [("conf.py", conf), ("index.md", page)];
+        let (workspace, mut state) = scanned("substitution_computed", &files);
+        let messages = handle_notification(&mut state, workspace.open("index.md", page));
+
+        // When
+        let shown = serde_json::to_string(
+            &messages
+                .iter()
+                .map(|it| format!("{it:?}"))
+                .collect::<Vec<_>>(),
+        )
+        .expect("texts");
+        let mut hover = |column| hover_markdown(&mut state, workspace.uri("index.md"), 2, column);
+
+        // Then
+        assert!(shown.contains("'nope' is undefined"), "{shown}");
+        assert_eq!(shown.matches("is undefined").count(), 1, "{shown}");
+        assert_eq!(
+            hover(4).as_deref(),
+            Some("**version**\n\nThe value is computed in `conf.py`, so it is not known here.")
+        );
+        assert_eq!(
+            hover(29).as_deref(),
+            Some("**in**\n\n```markdown\n{'a': (1,), 'b': …}\n```")
+        );
     }
 
     #[test]
@@ -337,6 +376,12 @@ mod tests {
             "{code}"
         );
         assert_eq!(value_markdown("none", &config), None);
+        config.unread_substitutions.names = ["code", "v"].map(str::to_string).into();
+        assert_eq!(value_markdown("code", &config), Some(code));
+        assert_eq!(
+            value_markdown("v", &config).as_deref(),
+            Some("**v**\n\nThe value is computed in `conf.py`, so it is not known here.")
+        );
     }
 
     #[test]

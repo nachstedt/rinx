@@ -171,8 +171,10 @@ fn conversion_table(conversion: &AddressConversion) -> Table {
     table
 }
 
-/// The value of TOML that is read as `value`, if there is one.
+/// The value of TOML that is read as `value`, as far as that is known, if there
+/// is one. It has a list for a tuple and a set.
 fn toml_value(value: &TemplateValue) -> Option<Value> {
+    let value = &value.as_data();
     let written = Value::try_from(value).ok()?;
     if let (Value::String(text), None) = (&written, value.as_text())
         && let Ok(date) = text.parse()
@@ -282,12 +284,15 @@ mod tests {
     fn test_a_substitution_toml_has_no_value_for_is_left_out_by_name() {
         // Given
         let within = TemplateValue::list(vec![1.0.into(), TemplateValue::none()]);
+        let part = vec![("a".into(), Some("b".into())), ("v".into(), None)];
         let mut config = MystConfig::default();
         let values = [
             ("none", TemplateValue::none()),
             ("text", "x".into()),
             ("within", within),
             ("wide", TemplateValue::integer("99999999999999999999")),
+            ("tuple", TemplateValue::tuple(vec!["y".into()])),
+            ("part", TemplateValue::partial_mapping(part, true)),
         ];
         let values = values.map(|(name, value)| (name.to_string(), value));
         config.substitutions.extend(values);
@@ -297,7 +302,8 @@ mod tests {
 
         // Then
         assert_eq!(written.left_out, ["none", "wide", "within"]);
-        let values = Table::from_iter([("text".to_string(), Value::from("x"))]);
+        let values = "text = 'x'\ntuple = ['y']\npart = { a = 'b' }";
+        let values: Table = values.parse().expect("a table");
         assert_eq!(
             written.table,
             Table::from_iter([("substitutions".to_string(), values.into())])

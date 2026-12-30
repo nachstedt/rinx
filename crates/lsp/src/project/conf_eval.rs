@@ -19,7 +19,7 @@ use std::thread;
 use std::time::{Duration, Instant};
 
 use rinx_parser::{myst_setting_names, refused_myst_setting_names};
-use rinx_pyconf::{BoundValue, EntryValue, Value, read_module};
+use rinx_pyconf::{BoundValue, PartialDict, Value, read_module};
 use serde::Deserialize;
 
 use super::conf_facts::MIGRATION_SETTINGS;
@@ -284,9 +284,9 @@ pub(super) fn executed_value_for_tests(spelling: &str) -> ExecutedValue {
     executed_value(spelling)
 }
 
-/// The entries of the dict that `spelling`, a `repr` no literal spells, is of, as
-/// far as each can be read, or `None` for anything else.
-pub(super) fn executed_entries(spelling: &str) -> Option<Vec<(Value, EntryValue)>> {
+/// The dict that `spelling`, a `repr` no literal spells, is of, as far as it can
+/// be read, or `None` for anything else.
+pub(super) fn executed_dict(spelling: &str) -> Option<PartialDict> {
     let mut module = read_module(&format!("value = {spelling}\n"));
     let is_one_value = module.error.is_none() && module.bindings.len() == 1;
     match module
@@ -295,7 +295,7 @@ pub(super) fn executed_entries(spelling: &str) -> Option<Vec<(Value, EntryValue)
         .filter(|_| is_one_value)?
         .value
     {
-        BoundValue::Dict { entries, .. } => Some(entries),
+        BoundValue::Dict { dict, .. } => Some(dict),
         BoundValue::Literal(_) | BoundValue::Unread(_) => None,
     }
 }
@@ -317,14 +317,16 @@ fn executed_value(spelling: &str) -> ExecutedValue {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use rinx_pyconf::ValueKind;
+    use rinx_pyconf::{EntryValue, ValueKind};
     use std::fs;
 
     #[test]
-    fn test_executed_entries_are_those_of_a_dict() {
+    fn test_executed_dict_reads_a_dict_alone() {
         // When
-        let entries = executed_entries("{'a': <object at 0x1>, 'b': 1}").expect("entries");
-        let calls = executed_entries("{'a': datetime.date(2026, 1, 2)}");
+        let entries = executed_dict("{'a': <object at 0x1>, 'b': 1}")
+            .expect("a dict")
+            .entries;
+        let calls = executed_dict("{'a': datetime.date(2026, 1, 2)}");
 
         // Then
         assert!(matches!(
@@ -332,11 +334,11 @@ mod tests {
             [(_, EntryValue::Unread), (_, EntryValue::Literal(_))]
         ));
         assert!(matches!(
-            calls.as_deref(),
+            calls.as_ref().map(|dict| &dict.entries[..]),
             Some([(_, EntryValue::Call { .. })])
         ));
         for spelling in ["<object>", "[nan]", "{}", "{'a': nan}\nx = 1"] {
-            assert_eq!(executed_entries(spelling), None, "{spelling}");
+            assert_eq!(executed_dict(spelling), None, "{spelling}");
         }
     }
 

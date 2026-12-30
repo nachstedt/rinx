@@ -23,7 +23,7 @@ The names are the same, without `myst_` in front, and they stand under `[myst]`:
 | `source_suffix` | Nothing. The end of the name decides: `.rst` or `.md`. Rename files that end otherwise, such as `.txt`. |
 | `myst_enable_extensions = ["deflist"]` | `enable_extensions = ["deflist"]` |
 | `myst_heading_anchors = 3` | `heading_anchors = 3` |
-| `myst_substitutions = {"a": "b"}` | `[myst.substitutions]`, with a line `a = "b"` |
+| `myst_substitutions = {"a": "b"}` | `[myst.substitutions]`, with a line `a = "b"`. A tuple or a set becomes a list, which shows other brackets when a page uses it as a whole. |
 | `myst_url_schemes = {"wiki": "…"}` | `[myst.url_schemes]`, with a line `wiki = "…"` |
 | `myst_heading_slug_func` | `"github"`, `"gitlab"` or `"docutils"`. A Python function cannot be named. |
 | `myst_sub_delimiters = ("\|", "\|")` | `sub_delimiters = ["\|", "\|"]` |

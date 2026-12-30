@@ -216,13 +216,12 @@ fn test_read_module_keeps_a_dict_keys_once_each() {
 
 #[test]
 fn test_read_module_reads_no_keys_of_what_is_no_plain_dict_display() {
-    // Given — a computed key, an unpacked mapping, a comprehension, a
-    // missing value, a dict followed by more, and a call
+    // Given — a comprehension, a missing value, a dict followed by more, and a
+    // call
     for value in [
-        "{key: 1, 'b': f()}",
-        "{**base, 'b': f()}",
         "{k: f(k) for k in keys}",
         "{'a': }",
+        "{'a': f(), , 'b': 1}",
         "{'a': f()} | other",
         "dict(a=f())",
     ] {
@@ -232,6 +231,55 @@ fn test_read_module_reads_no_keys_of_what_is_no_plain_dict_display() {
         // Then
         assert!(is_unread(&reading, "d"), "{value}");
     }
+}
+
+#[test]
+fn test_read_module_reads_a_dict_with_keys_it_does_not_know() {
+    // Given — a computed key, one with a colon of its own, and unpacked mappings
+    let cases = [
+        ("{key: 1, 'b': 2}", vec!["b"], vec![6]),
+        ("{'b': f(), f'{x}': 1, **base}", vec!["b"], vec![16, 27]),
+        ("{(lambda: 1): 1, 'c': 1}", vec!["c"], vec![6]),
+        ("{lambda x: 1: 1, 'c': 1}", vec!["c"], vec![6]),
+        ("{**base}", vec![], vec![6]),
+    ];
+
+    for (value, keys, unknown) in cases {
+        // When
+        let reading = read_module(&format!("d = {value}\n"));
+
+        // Then
+        let Some(BoundValue::Dict { dict, .. }) = reading.binding("d").map(|it| &it.value) else {
+            panic!("no dict: {value}");
+        };
+        let read: Vec<_> = dict.entries.iter().map(|(key, _)| key.as_str()).collect();
+        assert_eq!(read, keys.into_iter().map(Some).collect::<Vec<_>>());
+        let places: Vec<_> = dict.unknown.iter().map(|it| it.start.column).collect();
+        assert_eq!(places, unknown, "{value}");
+    }
+}
+
+#[test]
+fn test_read_module_reads_a_dict_within_a_dict_as_far_as_it_can() {
+    // Given
+    let nested = |depth: usize| format!("x = {}f(){}\n", "{'a': ".repeat(depth), "}".repeat(depth));
+    let levels = |source: &str| {
+        let reading = read_module(source);
+        let Some(BoundValue::Dict { dict, .. }) = reading.binding("x").map(|it| &it.value) else {
+            panic!("no dict");
+        };
+        let mut levels = 1;
+        let mut dict = dict;
+        while let EntryValue::Dict(inner) = &dict.entries[0].1 {
+            levels += 1;
+            dict = inner;
+        }
+        (levels, dict.entries[0].1.clone())
+    };
+
+    // When / Then — no deeper than a literal is read
+    assert!(matches!(levels(&nested(3)), (3, EntryValue::Call { .. })));
+    assert_eq!(levels(&nested(150)), (100, EntryValue::Unread));
 }
 
 #[test]
@@ -262,16 +310,18 @@ fn test_read_module_unpacks_targets_nested_as_deep_as_python_allows() {
 fn test_read_module_reads_the_entries_of_a_dict_it_can_read() {
     // Given
     let source = "x = {\n    'a': 1,\n    'b': release,\n    'c': datetime.date(2026, (1), 2),\n    \
-                  'd': f(), 'e': f(x=1), 'f': f(1)(2), 'g': (f)(1), 'a': (2,), 'h': f((1, 2),),\n}\n";
+                  'd': f(), 'e': f(x=1), 'f': f(1)(2), 'g': (f)(1), 'a': (2,), 'h': f((1, 2),),\n    \
+                  'i': {'j': release, 'k': 1},\n}\n";
 
     // When
     let reading = read_module(source);
 
     // Then
-    let Some(BoundValue::Dict { entries, .. }) = reading.binding("x").map(|it| &it.value) else {
+    let Some(BoundValue::Dict { dict, .. }) = reading.binding("x").map(|it| &it.value) else {
         panic!("no dict");
     };
-    let shown: Vec<String> = entries
+    let shown: Vec<String> = dict
+        .entries
         .iter()
         .map(|(key, value)| {
             let key = key.as_str().unwrap_or_default();
@@ -280,6 +330,7 @@ fn test_read_module_reads_the_entries_of_a_dict_it_can_read() {
                 EntryValue::Call { name, arguments } => {
                     format!("{key} {name} {}", arguments.len())
                 }
+                EntryValue::Dict(dict) => format!("{key} dict {}", dict.entries.len()),
                 EntryValue::Unread => format!("{key} unread"),
             }
         })
@@ -295,6 +346,7 @@ fn test_read_module_reads_the_entries_of_a_dict_it_can_read() {
             "f unread",
             "g unread",
             "h f 1",
+            "i dict 2",
         ]
     );
 }

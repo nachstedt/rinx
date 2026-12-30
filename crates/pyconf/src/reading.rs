@@ -52,8 +52,21 @@ pub enum EntryValue {
         name: String,
         arguments: Vec<Value>,
     },
+    /// A dict display that is no literal as a whole.
+    Dict(PartialDict),
     /// Anything else.
     Unread,
+}
+
+/// A dict display of which not every key and value is a literal: what could be
+/// read of it, and where it has more.
+#[derive(Debug, Clone, Default, PartialEq)]
+pub struct PartialDict {
+    /// The entries whose key is a literal, whatever the value is.
+    pub entries: Vec<(Value, EntryValue)>,
+    /// Each entry of which the keys are not known: one with a computed key, or
+    /// a `**mapping`, which may also replace the entries before it.
+    pub unknown: Vec<Span>,
 }
 
 /// What a name is bound to.
@@ -61,13 +74,10 @@ pub enum EntryValue {
 pub enum BoundValue {
     /// A literal, read.
     Literal(Value),
-    /// A dict display whose keys are literals while not every value is —
+    /// A dict display that is no literal as a whole —
     /// `{"source": (SOURCE_URI, "%s")}` — over the source range that binds
-    /// it: its keys are known, its value is not.
-    Dict {
-        entries: Vec<(Value, EntryValue)>,
-        span: Span,
-    },
+    /// it.
+    Dict { dict: PartialDict, span: Span },
     /// Anything else — a computed value, an import, a function, a value
     /// bound only on some paths — over the source range that binds it.
     Unread(Span),

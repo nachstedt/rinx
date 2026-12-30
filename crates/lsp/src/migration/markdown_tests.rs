@@ -156,6 +156,41 @@ fn test_what_conf_py_says_in_vain_is_named_with_its_line() {
 }
 
 #[test]
+fn test_the_substitutions_that_can_be_read_are_carried_over() {
+    // Given
+    let root = temp_tree(
+        "partial_substitutions",
+        &[
+            (
+                "conf.py",
+                "extensions = ['myst_parser']\n\
+                 myst_substitutions = {\n    'name': 'Acme',\n    'version': f(),\n    \
+                 'in': {'a': (1, 2), 'b': f()},\n    **more,\n}\n",
+            ),
+            ("index.md", "# Home\n"),
+        ],
+    );
+
+    // When
+    let plan = plan(&root);
+
+    // Then
+    let messages = messages(&plan, &root);
+    for (message, start) in messages.iter().zip([
+        "conf.py:4: rinx cannot read the value of `version` in `myst_substitutions`",
+        "conf.py:5: rinx cannot read the value of `in.b` in `myst_substitutions`",
+        "conf.py:6: rinx cannot tell which names this adds to `myst_substitutions`",
+    ]) {
+        assert!(message.starts_with(start), "{start}: {messages:#?}");
+    }
+    assert_eq!(messages.len(), 3, "{messages:#?}");
+    assert_eq!(
+        created(&plan, &root, "rinx_parser.toml"),
+        "[myst.substitutions]\nname = \"Acme\"\n\n[myst.substitutions.in]\na = [1, 2]\n"
+    );
+}
+
+#[test]
 fn test_documents_of_another_suffix_are_one_finding_for_each() {
     // Given
     let root = temp_tree(
