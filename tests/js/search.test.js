@@ -673,6 +673,87 @@ const SUBPROCESS = pageOf("/rinx/v1/library/subprocess.html", "subprocess", [
   ["subprocess.run", "dt", "py:function:subprocess.run", 3],
 ]);
 
+test("hasTypedWord knows a word from a much shorter one it starts with", () => {
+  const finds = (typed, ...marks) => {
+    const excerpt = marks.map((mark) => `a <mark>${mark}</mark> b`).join(" ");
+    return search.hasTypedWord(pageOf("/a.html", "A", [], excerpt), search.readQuery(typed));
+  };
+
+  // Shortened to what says nothing
+  assert.equal(finds("qqqq", "q,"), false);
+  assert.equal(finds("qqqq", "(-qq),"), false);
+  assert.equal(finds("qq", "q"), false);
+  assert.equal(finds("xyz", "x:"), false);
+  assert.equal(finds("vinegary", "V", "/V"), false);
+  assert.equal(finds("therefore", "the"), false);
+  assert.equal(finds("subprocesses", "sub_delimiters"), false);
+  // Another form of the word
+  assert.equal(finds("copied", "copy"), true);
+  assert.equal(finds("mappings", "map"), true);
+  assert.equal(finds("using", "use"), true);
+  assert.equal(finds("used", "use"), true);
+  assert.equal(finds("tries", "try"), true);
+  assert.equal(finds("ids", "id"), true);
+  assert.equal(finds("Häuser", "Haus"), true);
+  assert.equal(finds("cafe", "Café"), true);
+  // The first word of a compound, or a word inside one
+  assert.equal(finds("Dateisystem", "Datei"), true);
+  assert.equal(finds("filesystems", "file:"), true);
+  assert.equal(finds("diagram", "```{entity-diagram}"), true);
+  assert.equal(finds("map", "HashMap"), true);
+  assert.equal(finds("__init__", "init"), true);
+  // One letter, as it was typed
+  assert.equal(finds("C", "C"), true);
+});
+
+test("hasTypedWord knows a word written with punctuation inside", () => {
+  const finds = (typed, mark) =>
+    search.hasTypedWord(pageOf("/a.html", "A", [], `<mark>${mark}</mark>`), search.readQuery(typed));
+
+  assert.equal(finds("ifbuilder", "`if-builder`,"), true);
+  assert.equal(finds("io", "I/O"), true);
+  assert.equal(finds("pymodule", "py:module"), true);
+});
+
+test("hasTypedWord does not judge a query of underscores", () => {
+  const page = pageOf("/a.html", "A", [], "<mark>_()</mark>");
+
+  assert.equal(search.hasTypedWord(page, search.readQuery("_")), true);
+  assert.equal(search.hasTypedWord(page, search.readQuery("__")), true);
+});
+
+test("hasTypedWord knows a word of the title or an image's text, which has no mark", () => {
+  // Given
+  const page = pageOf("/a.html", "Analytics", [], "nothing marked");
+  page.meta.image_alt = "Most of them on Thursday";
+  page.meta.image = "qqqq.svg";
+  const finds = (typed) => search.hasTypedWord(page, search.readQuery(typed));
+
+  // When / Then — an image's file name says nothing, nor do two words together
+  assert.equal(finds("analytics"), true);
+  assert.equal(finds("thursday"), true);
+  assert.equal(finds("qqqq"), false);
+  assert.equal(finds("mthe"), false);
+});
+
+test("hasTypedWord needs one word of several, in any part of the page", () => {
+  // Given
+  const page = pageOf("/a.html", "A", [["A"], ["B", "h2", "b"]], "<mark>q</mark>");
+  const query = search.readQuery("qqqq json");
+
+  // When / Then
+  assert.equal(search.hasTypedWord(page, query), false);
+  page.sub_results[1].excerpt = "<mark>JSON</mark>";
+  assert.equal(search.hasTypedWord(page, query), true);
+});
+
+test("hasTypedWord does not judge a script whose words a few characters make", () => {
+  const page = pageOf("/a.html", "A", [], "<mark>東京</mark> <mark>كتاب</mark>");
+
+  assert.equal(search.hasTypedWord(page, search.readQuery("東京都庁舎展望室")), true);
+  assert.equal(search.hasTypedWord(page, search.readQuery("والكتاب")), true);
+});
+
 test("pickPart prefers a part named by a word, then the best score", () => {
   // Given
   const cases = [
@@ -1011,8 +1092,9 @@ function searchOf(answers, { namesInUse = () => 0, index = indexOfNames("json.du
   return started;
 }
 
-const page = (name) =>
-  pageOf(`/rinx/v1/${name}.html`, name, [[name, undefined, undefined, 1]]);
+// A page having every word the searches below ask for.
+const page = (name, excerpt = "<mark>first dumps json Popen prose second</mark>") =>
+  pageOf(`/rinx/v1/${name}.html`, name, [[name, undefined, undefined, 1]], excerpt);
 
 // The same, its text arriving when `answer` is called with the page.
 function latePage(name) {
@@ -1262,6 +1344,39 @@ test("createSearch says about how many while a place may be counted twice", asyn
   assert.deepEqual(atFirst, { count: 5, isExact: false });
   assert.deepEqual(later, { count: 5, isExact: false });
   assert.deepEqual(started.search.total(), { count: 4, isExact: true });
+});
+
+test("createSearch finds nothing where Pagefind shortened the word", async () => {
+  // Given
+  const pages = ["a", "b", "c"].map((name) => page(name, "<mark>v</mark>"));
+  const started = searchOf({ vinegary: pages });
+
+  // When
+  started.search.ask("vinegary");
+  await started.settled();
+
+  // Then — the rest was shortened as well, so it is not fetched
+  assert.deepEqual(started.names(), []);
+  assert.deepEqual(started.search.total(), { count: 0, isExact: true });
+  assert.deepEqual(
+    started.pagefind.asked.filter(([call]) => call === "data"),
+    [["data", "a"], ["data", "b"]],
+  );
+});
+
+test("createSearch keeps every page if one of the first has the word", async () => {
+  // Given
+  const started = searchOf({
+    copied: [page("a", "<mark>c</mark>"), page("b", "<mark>copy</mark>"), page("c")],
+  });
+
+  // When
+  started.search.ask("copied");
+  await started.settled();
+  await started.search.fetchTexts(9);
+
+  // Then
+  assert.deepEqual(started.names(), ["a", "b", "c"]);
 });
 
 test("createSearch knows the number at once if no name can be counted twice", async () => {

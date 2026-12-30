@@ -342,6 +342,44 @@
       .filter((piece) => piece.text);
   }
 
+  // Whether a page Pagefind found has a word of the query, not only a much
+  // shorter one. Pagefind takes a word no page has for the longest one it starts
+  // with, so `qqqq` finds "q". That also finds other forms (`copied`, "copy")
+  // and the start of a compound (`filesystems`, "file"), so the first two to
+  // four letters are enough, by the length of the word. One word of several is,
+  // too.
+  //
+  // Pagefind marks nothing for a word of the title or of an image's text, and
+  // finds `if-builder` as `ifbuilder` too.
+  function hasTypedWord(data, query) {
+    const folded = (text) => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+    const marked = [data, ...data.sub_results]
+      .flatMap(({ excerpt }) => excerptPieces(excerpt))
+      .filter((piece) => piece.isMatch)
+      .map((piece) => piece.text);
+    const found = [...marked, data.meta.title || "", data.meta.image_alt || ""]
+      .flatMap((text) => text.split(/\s+/))
+      .map((word) => folded(word).replace(/[^\p{L}\p{N}]+/gu, ""));
+    const typed = query.words.flatMap((word) => word.split("_")).filter(Boolean);
+    // A lone `_` is a word to Pagefind, as gettext's `_()`.
+    return (
+      typed.length === 0 ||
+      typed.some((word) => {
+        // Scripts without case: a character may be a word (Chinese), or a word
+        // not start as its other forms do (Arabic).
+        if (/\p{Lo}/u.test(word)) {
+          return true;
+        }
+        const letters = [...folded(word)];
+        // From five letters on, the ending may be one like "-ing" or "-ies".
+        const kept = letters.length < 5 ? letters.length - 1 : Math.ceil(letters.length / 2) - 1;
+        const enough = Math.min(4, Math.max(2, kept));
+        const start = letters.slice(0, enough).join("");
+        return found.some((text) => text.includes(start));
+      })
+    );
+  }
+
   function decoded(text) {
     try {
       return decodeURIComponent(text);
@@ -709,6 +747,12 @@
         }
         answer.unfetched = pages.includes(null) ? [] : answer.unfetched.slice(batch.length);
         const found = pages.filter(Boolean);
+        // Pagefind shortens a word for all pages alike, so the best ones tell.
+        const isFirst = answer.texts.length === 0 && found.length > 0;
+        if (isFirst && !found.some((page) => hasTypedWord(page, answer.query))) {
+          answer.unfetched = [];
+          return;
+        }
         answer.texts.push(...found.map((page) => fullTextRow(page, answer.query, siteUrl)));
       }
     }
@@ -1271,6 +1315,7 @@
       markMatches,
       pickPart,
       excerptPieces,
+      hasTypedWord,
       fullTextRow,
       arrange,
       fullTextIndex,

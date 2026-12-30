@@ -472,8 +472,15 @@ rinx's own stay English: translating them is a feature of its own.
 - Pagefind drops whitespace from an `id`, so a full-text link to an option whose
   name has some (`<file> ... <fileN>`) opens the page at its top. The symbol
   index is not affected.
-- Where no page has a word, Pagefind looks for a shorter one it starts with. A
-  word nobody wrote (`qqqq`) thus finds a few unrelated pages.
+- Where no page has a word, Pagefind looks for the longest one it starts with,
+  and has no option against it. A word nobody wrote (`qqqq`) thus finds
+  unrelated pages. `search.js` shows no full text if none of the first pages has
+  the start of a typed word: two to four letters, by the length of the word.
+  That keeps other forms (`mappings`, `map`) and compounds (`filesystems`,
+  `file`), and also some unrelated words (`formidable`, `form`). Of several
+  words one is enough, and scripts without case are not judged.
+  Lost are forms that start differently, if all of the first pages have only
+  such a one: `dying` for `die`, Dutch participles (`gedeeld` for `deel`).
 - A part of the index that cannot be loaded goes unnoticed if the rest has a
   result, or if `pagefind-entry.json` is still the same, as when only some files
   of a site were copied. Those words are then not found.
