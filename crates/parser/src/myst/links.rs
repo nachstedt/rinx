@@ -297,7 +297,7 @@ impl InlineText<'_> {
     /// Markup without a meaning is shown as written here too, and has no node
     /// by which it could be reported later.
     fn description(&self, link: &Link) -> String {
-        let nodes = self.nodes(&link.content);
+        let nodes = self.ctx.without_html_links(|| self.nodes(&link.content));
         for node in inline_nodes(&nodes) {
             if let InlineNode::RefusedRole {
                 text,

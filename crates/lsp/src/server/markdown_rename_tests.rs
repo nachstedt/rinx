@@ -530,6 +530,14 @@ fn test_rename_is_refused_where_html_links_the_name() {
         ("<a href=\"&#35;my&#x2d;label\">b</a>", 4),
         ("<a href=\" guide.html?x#my-label \">b</a>", 4),
         ("<a href=\"./guide.html#my-label\">b</a>", 4),
+        ("<a href=\"/guide.html#my-label\">b</a>", 4),
+        // HTML that ends within a piece still has the links before it.
+        (
+            "<div>\n<a href=\"#my-label\">b</a>\n<script>\nfoo();\n\nbar();\n</script>\n</div>",
+            5,
+        ),
+        ("<a href=\"#my-label\">b</a>\n<!-- x\n\ny -->", 4),
+        ("<a href=\"#my-label\">b</a>\n<img alt=\"a\n\nb\">", 4),
     ];
     for (index, (body, line)) in cases.iter().enumerate() {
         let guide = labelled(body);
@@ -578,7 +586,7 @@ fn test_rename_is_refused_where_html_of_another_file_links_the_name() {
 }
 
 #[test]
-fn test_rename_is_refused_where_html_links_an_equation_or_an_entity_s_label() {
+fn test_rename_is_refused_where_html_links_an_equation_or_a_substitution_does() {
     // Given — and a substitution that inserts such a link
     let equation = "# G\n\n$$\nx\n$$ (euler)\n\n<a href=\"#equation-euler\">b</a>\n";
     let substituted = "---\nmyst:\n  enable_extensions: [substitution]\n  substitutions:\n    \
@@ -611,6 +619,9 @@ fn test_rename_keeps_going_past_html_that_no_rename_breaks() {
         "<a href=\"#My-Label\">b</a>",
         "<a href=\"#my label\">b</a>",
         "<a href=\"page.html#my-label\">b</a>",
+        "<a href=\"/page.html#my-label\">b</a>",
+        "<a href=\"//example.org/guide.html#my-label\">b</a>",
+        "![x <a href=\"#my-label\">b</a>](a.png)",
         "<a href=\"https://example.org/guide.html#my-label\">b</a>",
         "<a data-href=\"#my-label\">b</a>",
         "<link href=\"#my-label\">",
@@ -645,4 +656,78 @@ fn test_rename_keeps_going_where_a_heading_keeps_the_id_html_links() {
 
     // Then
     assert_eq!(refused, Ok(()));
+}
+
+#[test]
+fn test_rename_is_refused_where_html_links_a_page_by_its_folder() {
+    // Given — links a server answers with a folder's `index.html`
+    let guide = labelled("Text.");
+    for (index, href) in ["./#my-label", "/#my-label"].iter().enumerate() {
+        let page = format!("# P\n\n<a href=\"{href}\">b</a>\n");
+        let files = [("index.md", guide.as_str()), ("page.md", page.as_str())];
+        let case = format!("md_rename_html_folder_{index}");
+
+        // When
+        let refused = renaming(&case, &files, "my label", "other");
+
+        // Then
+        let refusal = refused.expect_err(href);
+        assert!(refusal.contains("page.md"), "{refusal}");
+    }
+}
+
+#[test]
+fn test_rename_is_refused_where_html_links_an_entity() {
+    // Given
+    let guide = format!("{ENTITIES}\n<a href=\"#entity-R_1\">b</a>\n");
+    let files = [("needs.md", guide.as_str())];
+    let (workspace, mut state) = needs_server("md_rename_html_entity", &files);
+    let (line, column) = place(&guide, "R_1");
+
+    // When
+    let refused = rename_at(&mut state, workspace.uri("needs.md"), line, column, "R_2");
+
+    // Then
+    let refusal = refused.map(|_| ()).expect_err("a refusal");
+    let line = guide.lines().count();
+    let expected = format!("'R_1' is in what line {line} of ");
+    assert!(refusal.starts_with(&expected), "{refusal}");
+}
+
+#[test]
+fn test_rename_keeps_going_where_the_id_html_links_stays() {
+    // Given — a new spelling that the page gives the same id
+    let label = labelled("<a href=\"#my-label\">b</a>");
+    let equation = "# G\n\n$$\nx\n$$ (euler)\n\n<a href=\"#equation-euler\">b</a>\n";
+    for (case, guide, old, new) in [
+        ("case", label.as_str(), "my label", "My Label"),
+        ("slug", label.as_str(), "my label", "my-label"),
+        ("equation", equation, "euler", "Euler"),
+    ] {
+        // When
+        let case = format!("md_rename_html_same_{case}");
+        let refused = renaming(&case, &[("guide.md", guide)], old, new);
+
+        // Then
+        assert_eq!(refused, Ok(()), "{new}");
+    }
+}
+
+#[test]
+fn test_prepare_rename_offers_a_name_that_html_links() {
+    // Given — whether the link breaks depends on the new name
+    let guide = labelled("<a href=\"#my-label\">b</a>");
+    let (workspace, mut state) = server("md_rename_html_prepare", &[("guide.md", &guide)]);
+
+    // When
+    let prepared = prepare_rename_at(&mut state, workspace.uri("guide.md"), 0, 1);
+
+    // Then
+    assert!(
+        matches!(
+            prepared,
+            Ok(Some(PrepareRenameResponse::RangeWithPlaceholder { .. }))
+        ),
+        "{prepared:?}"
+    );
 }

@@ -54,6 +54,8 @@ struct RenamePlan {
     names: Vec<Renamed>,
     /// The file that defines it.
     definition: PathBuf,
+    /// The document whose page has the definition.
+    doc_path: String,
     project: ProjectId,
     places: Vec<Placed>,
     /// The one of `places` the cursor is on, in the cursor's document.
@@ -212,6 +214,14 @@ impl ServerState {
             new_texts.insert(path.to_path_buf(), renamed_text);
         }
         let changed = documents_with(project, &self.documents, new_texts);
+        if let Some(defining) = changed.get(&plan.doc_path) {
+            let defined = defining.analysis.index_fragment();
+            for (old, new) in &renames {
+                // HTML that links an id the page keeps stays right.
+                let kept = new.anchor(defined);
+                check_html_links(project, &plan.doc_path, old, kept.as_deref())?;
+            }
+        }
         let keys: Vec<_> = renames
             .iter()
             .map(|(old, new)| (old.key(), new.key()))
@@ -329,9 +339,6 @@ impl ServerState {
         let Some(under_cursor) = under_cursor else {
             return Ok(None);
         };
-        for (renamed, _) in &named {
-            check_html_links(project, &target.doc_path, renamed)?;
-        }
         check_inside(&self.folders, &places)?;
         // A fragment two documents include holds each of its uses twice.
         places.sort_by_key(|placed| (placed.path.clone(), placed.place.start));
@@ -339,6 +346,7 @@ impl ServerState {
         Ok(Some(RenamePlan {
             names: named.into_iter().map(|(name, _)| name).collect(),
             definition: site.path,
+            doc_path: target.doc_path.clone(),
             project: project_id,
             places,
             under_cursor,
@@ -419,16 +427,20 @@ fn uses_by_name(
 }
 
 /// Refuses when raw HTML links `renamed`, which the document `doc_path`
-/// defines, by its id: the HTML goes to the page as written, and only the line
+/// defines, by an id other than `kept`, the one it has afterwards: the HTML goes to the page as written, and only the line
 /// of its tag is known.
 fn check_html_links(
     project: &mut Project,
     doc_path: &str,
     renamed: &Renamed,
+    kept: Option<&str>,
 ) -> Result<(), RenameRefusal> {
     let Some(anchor) = renamed.anchor(project.project_index()) else {
         return Ok(());
     };
+    if kept == Some(anchor.as_str()) {
+        return Ok(());
+    }
     // A heading of this id keeps it under any name its label gets.
     let heading = DefinitionKey::Section(SectionId::from_title(&anchor));
     if project.definitions().site(doc_path, &heading).is_some() {

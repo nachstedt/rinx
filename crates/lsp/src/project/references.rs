@@ -367,7 +367,7 @@ pub(super) fn html_link_to(
 ) -> Option<(Option<PathBuf>, Position)> {
     let leads_there = |href: &str| {
         // A browser drops the blanks around an address.
-        let (is_on_target, written) = match resolve_page_href(doc_path, href.trim()) {
+        let (is_on_target, written) = match resolve_site_href(doc_path, href.trim()) {
             Some(PageHref::SamePage { fragment }) => (doc_path == target, fragment),
             Some(PageHref::Document { docname, fragment }) => {
                 (docname == SourceFormat::docname(target), fragment)
@@ -387,6 +387,20 @@ pub(super) fn html_link_to(
             };
             Some((path, link.span.start))
         })
+}
+
+/// Where `href`, written on the page of `doc_path`, leads in a site served
+/// from its root: [`resolve_page_href`], which also takes a path from the
+/// root and a folder, answered with its `index.html`.
+fn resolve_site_href(doc_path: &str, href: &str) -> Option<PageHref> {
+    let (address, rest) = href.split_at(href.find(['?', '#']).unwrap_or(href.len()));
+    let (from, address) = match address.strip_prefix('/') {
+        Some(rooted) if !rooted.starts_with('/') => ("", rooted),
+        _ => (doc_path, address),
+    };
+    let is_folder = href.starts_with('/') && address.is_empty() || address.ends_with('/');
+    let index = if is_folder { "index.html" } else { "" };
+    resolve_page_href(from, &format!("{address}{index}{rest}"))
 }
 
 /// Whether a browser takes the fragment `written` for the id `id`: as it is,

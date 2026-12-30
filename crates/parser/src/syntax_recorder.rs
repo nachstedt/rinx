@@ -55,6 +55,16 @@ impl SyntaxRecorder {
         self.map.borrow_mut().html_links.push(link);
     }
 
+    /// How many links of raw HTML are recorded.
+    pub(crate) fn html_link_count(&self) -> usize {
+        self.map.borrow().html_links.len()
+    }
+
+    /// Forgets the links of raw HTML recorded after the first `count`.
+    pub(crate) fn keep_html_links(&self, count: usize) {
+        self.map.borrow_mut().html_links.truncate(count);
+    }
+
     /// Records a name written as exactly the characters of `span`, yielding
     /// the id its value is to carry.
     pub(crate) fn name(&self, span: Span) -> NameId {

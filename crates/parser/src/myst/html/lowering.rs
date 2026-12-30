@@ -8,7 +8,7 @@ use rinx_ast::{
 };
 use rinx_markdown::{
     Attribute, AttributeName, HtmlAttribute, HtmlTag, HtmlToken, Text, TextPositions,
-    ZeroBasedPosition, ZeroBasedSpan, html_tokens,
+    ZeroBasedPosition, ZeroBasedSpan, leading_html_tokens,
 };
 
 use super::elements::{HtmlAdmonition, HtmlElement, html_elements};
@@ -211,10 +211,10 @@ fn placed(range: &Range<usize>, positions: &TextPositions<'_>) -> ZeroBasedSpan 
 }
 
 /// The bytes of each tag in `html` that a reader can follow, with its
-/// address. Those of a comment or a script are no tags, and HTML that ends
-/// within one is not read.
+/// address. Those of a comment or a script are no tags. HTML that ends within
+/// a piece has the links before it.
 fn links_of(html: &str) -> Vec<(Range<usize>, String)> {
-    let tokens = html_tokens(html).unwrap_or_default();
+    let (tokens, _) = leading_html_tokens(html);
     let links = tokens.into_iter().filter_map(|token| {
         let HtmlToken::Opening(tag) = token else {
             return None;
@@ -236,7 +236,7 @@ fn tag_span(tag: &HtmlTag<'_>, positions: &TextPositions<'_>, ctx: &ParseCtx<'_>
 
 #[cfg(test)]
 mod tests {
-    use rinx_markdown::{BlockKind, Options, parse};
+    use rinx_markdown::{BlockKind, Options, html_tokens, parse};
 
     use super::*;
 
