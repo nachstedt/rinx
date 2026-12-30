@@ -2,7 +2,7 @@
 
 use std::fmt::Write as _;
 
-use rinx_ast::{EntityId, InventorySelector, Span, TargetName};
+use rinx_ast::{InventorySelector, Span, TargetName};
 use rinx_index::relative_doc_href;
 use rinx_index::{ProjectIndex, SpecialPage};
 
@@ -98,8 +98,8 @@ fn resolve_label<'a>(
 /// `target` is not found.
 ///
 /// The link text is the explicit title when one was written, else the title
-/// of the section the label sits above (as Sphinx shows it), else the label
-/// itself — a label on anything but a heading has no title to show.
+/// of what the label sits above (as Sphinx shows it) or of the entity it is,
+/// else the label itself.
 ///
 /// A label no document of this site defines is looked up in the other sites'
 /// inventories before it is reported broken; one found there shows the
@@ -200,21 +200,10 @@ pub(super) fn label_reference_target(
         Some(anchor.to_string()),
     )
     .defined_as(index.target_definition(name));
-    match entity_at(index, anchor, target_doc) {
-        Some(id) => found.naming_entity(id),
+    match index.target_entity(name) {
+        Some((id, _)) => found.naming_entity(id.clone()),
         None => found,
     }
-}
-
-/// The entity a label anchored at `anchor` in `target_doc` is, when it is
-/// one: the index holds an entity of that id, declared in that document.
-fn entity_at(index: &ProjectIndex, anchor: &str, target_doc: &str) -> Option<EntityId> {
-    let id = EntityId::new(rinx_ast::entity_of_anchor(anchor)?).ok()?;
-    index
-        .entities
-        .get(&id)
-        .is_some_and(|record| record.doc_path == target_doc)
-        .then_some(id)
 }
 
 /// A page the build writes as a reference target — shared with `:any:`.
@@ -249,17 +238,15 @@ pub(super) fn write_special_page_link(
 }
 
 /// The text a link to the label `name` shows: the explicit `title` when one
-/// was written, else the title of the section the label sits above, else the
-/// label as written — a label on anything but a heading has no title to show.
+/// was written, else what the index calls the target
+/// ([`ProjectIndex::target_title`]), else the label as written.
 pub(super) fn label_link_text<'a>(
     index: &'a ProjectIndex,
     title: Option<&'a str>,
     name: &TargetName,
     target: &'a str,
 ) -> &'a str {
-    title
-        .or_else(|| index.target_titles.get(name).map(String::as_str))
-        .unwrap_or(target)
+    title.or_else(|| index.target_title(name)).unwrap_or(target)
 }
 
 /// The href a page at `doc_path` links the label `name`, defined in

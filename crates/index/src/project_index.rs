@@ -28,7 +28,8 @@ pub struct ProjectIndex {
     ///
     /// Only a target written directly above a heading has one; any other
     /// target is absent, and a bare `:ref:` to it falls back to the label.
-    /// Per-document data, so it merges like `targets`.
+    /// Read through [`Self::target_title`], which knows an entity's title from
+    /// its record. Per-document data, so it merges like `targets`.
     #[serde(default)]
     pub target_titles: BTreeMap<TargetName, String>,
     /// The anchor a target renders with, for the targets whose anchor is not
@@ -285,6 +286,27 @@ impl ProjectIndex {
             .map_or(name.as_str(), String::as_str)
     }
 
+    /// The entity that the target `name` leads to, by its id: the entity's own
+    /// target or an alias of it.
+    #[must_use]
+    pub fn target_entity(&self, name: &TargetName) -> Option<(&EntityId, &EntityRecord)> {
+        // A target's name is lowercased, so only the anchor has the id as written.
+        let id = EntityId::new(rinx_ast::entity_of_anchor(self.target_anchor(name))?).ok()?;
+        let (id, record) = self.entities.get_key_value(&id)?;
+        (self.targets.get(name) == Some(&record.doc_path)).then_some((id, record))
+    }
+
+    /// What a reference to the target `name` shows that has no text of its own:
+    /// for an entity what a role shows ([`EntityRecord::display_text`]), else
+    /// the title of what the target labels, if it has one.
+    #[must_use]
+    pub fn target_title(&self, name: &TargetName) -> Option<&str> {
+        match self.target_entity(name) {
+            Some((id, record)) => Some(record.display_text(id)),
+            None => self.target_titles.get(name).map(String::as_str),
+        }
+    }
+
     /// The definition a reference to the target `name` reaches: the label
     /// itself, or what it is an alias of.
     #[must_use]
@@ -504,6 +526,76 @@ mod tests {
             .domain_objects
             .get(&ObjectName::new(name))?
             .get(&object_type)
+    }
+
+    /// An index with the target `name`, defined in `doc_path` with `anchor`, and
+    /// the entity `REQ_1` of `reqs.rst`, called `title`.
+    fn index_with_entity(
+        name: &str,
+        doc_path: &str,
+        anchor: &str,
+        title: Option<&str>,
+    ) -> ProjectIndex {
+        let mut index = ProjectIndex::default();
+        let record = EntityRecord {
+            title: title.map(str::to_string),
+            doc_path: "reqs.rst".to_string(),
+            ..requirement_record()
+        };
+        index
+            .entities
+            .insert(EntityId::new("REQ_1").unwrap(), record);
+        let name = TargetName::new(name);
+        index.targets.insert(name.clone(), doc_path.to_string());
+        index.target_anchors.insert(name, anchor.to_string());
+        index
+    }
+
+    #[test]
+    fn test_target_entity_is_what_the_anchor_names_in_the_same_document() {
+        for (name, doc_path, anchor, expected) in [
+            ("REQ_1", "reqs.rst", "entity-REQ_1", Some("REQ_1")),
+            ("alias", "reqs.rst", "entity-REQ_1", Some("REQ_1")),
+            ("entity-REQ_1", "other.rst", "entity-REQ_1", None),
+            ("entity-x", "reqs.rst", "entity-x", None),
+            ("REQ_1", "reqs.rst", "req-1", None),
+        ] {
+            // Given
+            let index = index_with_entity(name, doc_path, anchor, None);
+
+            // When
+            let found = index.target_entity(&TargetName::new(name));
+
+            // Then
+            let found = found.map(|(id, _)| id.as_str());
+            assert_eq!(found, expected, "{name} at {doc_path}#{anchor}");
+        }
+    }
+
+    #[test]
+    fn test_target_title_of_an_entity_is_its_title_or_its_id() {
+        for (title, expected) in [(Some("The lid"), "The lid"), (None, "REQ_1")] {
+            // Given
+            let index = index_with_entity("REQ_1", "reqs.rst", "entity-REQ_1", title);
+
+            // When / Then
+            let name = TargetName::new("REQ_1");
+            assert_eq!(index.target_title(&name), Some(expected));
+        }
+    }
+
+    #[test]
+    fn test_target_title_of_another_target_is_the_recorded_one() {
+        // Given
+        let mut index = ProjectIndex::default();
+        let name = TargetName::new("install");
+        index
+            .target_titles
+            .insert(name.clone(), "Installing".to_string());
+
+        // When / Then
+        assert_eq!(index.target_title(&name), Some("Installing"));
+        assert_eq!(index.target_title(&TargetName::new("bare")), None);
     }
 
     #[test]

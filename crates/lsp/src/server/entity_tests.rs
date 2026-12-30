@@ -390,3 +390,39 @@ fn test_references_of_an_entity_include_a_ref_to_its_label() {
         ])
     );
 }
+
+#[test]
+fn test_every_reference_to_an_entity_is_named_alike_in_the_editor_and_the_preview() {
+    // Given
+    let conf = CONF.replace("extensions = [", "extensions = ['myst_parser', ");
+    let text = "{need}`R_1`\n{ref}`R_1`\n[](#R_1)\n[](reqs.rst#R_1)\n<project:#R_1>\n";
+    let files = [
+        ("conf.py", conf.as_str()),
+        ("ubproject.toml", UBPROJECT),
+        ("reqs.rst", REQS),
+        ("index.md", text),
+    ];
+    let (workspace, mut state) = scanned("entity_reference_names", &files);
+    let uri = workspace.uri("index.md");
+    handle_notification(&mut state, workspace.open("index.md", text));
+
+    // When / Then
+    for (line, character) in [(0, 8), (1, 7), (2, 5), (3, 13), (4, 11)] {
+        let shown = hover_markdown(&mut state, uri.clone(), line, character);
+        let shown = shown.unwrap_or_default();
+        let name = "**Requirement** R\\_1 — Brakes\n";
+        assert!(shown.starts_with(name), "line {line}: {shown}");
+
+        let at = Position::new(line, character);
+        let Some(CompletionResponse::List(list)) = state.complete(&uri, at, None) else {
+            panic!("line {line}: no completion");
+        };
+        let mut items = list.items.iter();
+        let item = items.find(|item| item.label.to_lowercase().ends_with("r_1"));
+        let detail = item.and_then(|item| item.detail.as_deref());
+        assert_eq!(detail, Some("Brakes"), "line {line}");
+    }
+    let request = super::preview_tests::preview(uri);
+    let page = super::preview_tests::page_of(&handle_request(&mut state, request));
+    assert_eq!(page.matches("Brakes</").count(), 5, "{page}");
+}

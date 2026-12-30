@@ -16,6 +16,7 @@ mod download_role;
 mod duplicate_definitions;
 mod encoded_links;
 mod entity_import;
+mod entity_links;
 mod entity_update;
 mod entity_update_justification;
 mod equation_ids;

@@ -615,8 +615,7 @@ mod tests {
         index.targets.insert(name.clone(), "reqs.rst".to_string());
         index
             .target_anchors
-            .insert(name.clone(), rinx_ast::entity_anchor("REQ_001"));
-        index.target_titles.insert(name, "Fast builds".to_string());
+            .insert(name, rinx_ast::entity_anchor("REQ_001"));
         index
     }
 

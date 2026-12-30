@@ -140,7 +140,8 @@ Writing it forced two fixes that are not about inventories:
 - A bare `:ref:` now shows the title of the section (or the caption of the
   figure, table or code block) its label is written above, as Sphinx does,
   recorded in `ProjectIndex::target_titles`. The inventory's display names
-  come from the same map.
+  come from the same function, `ProjectIndex::target_title`, which reads an
+  entity's title from its record.
 - A target whose anchor is not its name — an entity, at `entity-<id>` — is
   recorded in `ProjectIndex::target_anchors`. Before this, a local `:ref:` to
   an entity linked to an `id` that did not exist.

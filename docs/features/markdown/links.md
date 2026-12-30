@@ -81,8 +81,9 @@ Do you know [the oldest tree](#the-oldest-tree)?
 ````
 
 Such a link finds any name that reStructuredText can link to, also those from `.rst`
-pages: labels, `:name:` options, Python and C objects, terms and command line
-options. Without a text it shows the title:
+pages: labels, `:name:` options, {doc}`entities <../../entities/writing>`, Python and C
+objects, terms and command line options. Without a text it shows the title, or the id of an
+entity that has none:
 
 ````{myst-example}
 See [](#hyperlinks), or the same as a role: {ref}`hyperlinks`.

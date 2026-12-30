@@ -212,7 +212,7 @@ Linking to entities
       {need}`the lid switch <SPEC_LID>`.
 
 A link shows the title of the entity, or its id if it has none. In Markdown,
-``[the lid](#REQ_LID)`` links to an entity, too.
+``[](#REQ_LID)`` and ``[the lid](#REQ_LID)`` link to an entity, too.
 
 See also
 --------

@@ -84,9 +84,8 @@ fn document_entries(index: &ProjectIndex) -> Vec<InventoryEntry> {
 
 /// One `std:label` per internal target, showing the title a bare `:ref:`
 /// shows. Unlike Sphinx, a label with no title is listed too (showing its
-/// name): an entity or a `:name:`d directive is still worth linking to from
-/// another site, and the author of that link can always give it a title.
-/// An external target names someone else's page, and the index never holds
+/// name): a `:name:`d directive is still worth linking to from another site,
+/// and the author of that link can always give it a title. An external target names someone else's page, and the index never holds
 /// one, so there is nothing of it to list.
 fn label_entries(index: &ProjectIndex) -> Vec<InventoryEntry> {
     index
@@ -97,7 +96,7 @@ fn label_entries(index: &ProjectIndex) -> Vec<InventoryEntry> {
             entry_type: entry_type("std:label"),
             priority: HIDDEN_FROM_SEARCH,
             uri: format!("{}#{}", page_uri(doc_path), index.target_anchor(name)),
-            display_name: index.target_titles.get(name).cloned(),
+            display_name: index.target_title(name).map(str::to_string),
         })
         .collect()
 }
@@ -269,6 +268,30 @@ mod tests {
         // Then
         let entry = find(&inventory, "std:label", "req_001");
         assert_eq!(entry.uri, "reqs.html#entity-REQ_001");
+    }
+
+    #[test]
+    fn test_build_inventory_lists_an_entity_with_what_a_role_shows() {
+        // Given
+        let schema = rinx_entity::load_schema(
+            "[[entity_type]]\nname = \"req\"\nargument = { fields = [\"title\"] }\n\
+             [[entity_type.attribute]]\nname = \"title\"\ntype = \"string\"\n",
+            &rinx_entity::NoReservedNames,
+        )
+        .expect("a schema");
+        let ctx = rinx_parser::ParseCtx::default().with_schema(&schema);
+        let text = ".. req:: The lid\n   :id: REQ_A\n\n.. req::\n   :id: REQ_B\n";
+        let document = rinx_parser::parse("reqs.rst", text, &ctx).document;
+        let index = rinx_analyzer::build_project_index(&[document], "reqs", &schema);
+
+        // When
+        let inventory = build_inventory(&index, "Demo", "1.0");
+
+        // Then
+        for (name, expected) in [("req_a", "The lid"), ("req_b", "REQ_B")] {
+            let entry = find(&inventory, "std:label", name);
+            assert_eq!(entry.display_name.as_deref(), Some(expected));
+        }
     }
 
     #[test]
