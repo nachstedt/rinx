@@ -250,6 +250,11 @@ incompatible ways.
   leads to, such as `[License](../LICENSE.txt)`. Where `.txt` files are documents, it
   writes `rst_prolog` and `rst_epilog` without that suffix, so that Sphinx takes neither
   for a page.
+- Where `conf.py` lies in a folder of a Bazel workspace, `rinx init --from-sphinx` finds
+  images, downloads and links above that folder, such as `../images/a.png`, where the
+  build looks for them. It gives the label to declare for each, instead of advice to copy
+  the file. The language server shows these images in the preview and no longer calls
+  such a link broken.
 - `` :ref:`REQ_1` `` and `` :any:`REQ_1` `` show the title of the entity, or its id if it
   has none, as `` :entity:`REQ_1` `` does. They showed the id as it was written. An
   `objects.inv` lists the title too, so a reference from another site shows it.

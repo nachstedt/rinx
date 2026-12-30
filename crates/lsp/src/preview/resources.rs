@@ -5,6 +5,7 @@
 //! under its execution root. For a client serving no files, the images a
 //! document embeds itself are read here too.
 
+use std::collections::BTreeMap;
 use std::io;
 use std::path::{Path, PathBuf};
 use std::time::SystemTime;
@@ -61,6 +62,8 @@ impl<'a> ResourceRoot<'a> {
 #[derive(Clone, Copy)]
 pub(crate) struct ImageFiles<'a> {
     pub(crate) source_root: &'a Path,
+    /// The files above `source_root`, by where they would be under it.
+    pub(crate) above_root: &'a BTreeMap<PathBuf, PathBuf>,
     /// The images the site bundles, and where each one the build generates
     /// lies, when the build declares them.
     pub(crate) bundled: Option<&'a BundledFiles>,
@@ -70,12 +73,16 @@ pub(crate) struct ImageFiles<'a> {
 
 impl ImageFiles<'_> {
     /// The file of the image at `resolved`, a path from the source root:
-    /// where the build generated it, else under the source root.
+    /// where the build generated it, else where it lies above the source root or
+    /// under it.
     fn file_of(&self, resolved: &Path) -> PathBuf {
         self.bundled
             .and_then(|bundled| bundled.locations.get(resolved))
             .cloned()
-            .unwrap_or_else(|| self.source_root.join(resolved))
+            .unwrap_or_else(|| {
+                let file = self.source_root.join(resolved);
+                self.above_root.get(&file).cloned().unwrap_or(file)
+            })
     }
 
     /// The image `file` as a `data:` address, as the build embeds one —
@@ -139,7 +146,7 @@ impl ImageLocator for SourceImages<'_> {
 
 #[cfg(test)]
 mod tests {
-    use std::collections::{BTreeMap, BTreeSet};
+    use std::collections::BTreeSet;
     use std::time::Duration;
 
     use super::*;
@@ -216,6 +223,7 @@ mod tests {
     ) -> ImageFiles<'a> {
         ImageFiles {
             source_root: Path::new("/work/docs"),
+            above_root: const { &BTreeMap::new() },
             bundled,
             read,
         }

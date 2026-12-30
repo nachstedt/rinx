@@ -96,8 +96,10 @@ since it runs Bazel wherever it is asked to.
 - an unconverted sphinx-needs construct.
 
 For a file outside the source root, the finding also names where the build
-looks for it (the path past the climb above the root). The editor's loader
-resolves `..` on the disk, while the build's parser stops at the root.
+looks for it, from the root of the workspace. In a package below that root, that is
+mostly where the file is, so the finding gives the label to declare. Only a path
+that climbs above the workspace, where the build's parser stops, needs a copy.
+For a Sphinx project, the editor resolves `..` on the disk, as Sphinx does.
 
 The settings only a migration needs (`project`, `version`/`release`,
 `html_domain_indices`, `pep_base_url`, `rfc_base_url`,

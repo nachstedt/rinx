@@ -62,8 +62,8 @@ mod uri;
 mod workspace_symbol;
 
 pub use migration::{
-    InitOptions, LeftOutPart, MigrationFinding, MigrationOptions, MigrationPlan, PlannedContent,
-    PlannedFile, init_from_sphinx,
+    ExportedFile, InitOptions, LeftOutPart, MigrationFinding, MigrationOptions, MigrationPlan,
+    PlannedContent, PlannedFile, init_from_sphinx,
 };
 pub use position::PositionEncoding;
 pub use server::{CheckOptions, FolderCheck, ReferencesAt, check_folder, run};

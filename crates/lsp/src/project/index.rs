@@ -740,7 +740,13 @@ fn fold_documents<'f>(
             &model.index_settings(root_doc),
             &model.settings.parse.schema,
         );
-        build.link_files(|path| model.serves_download(path, Path::is_file));
+        let above: BTreeMap<PathBuf, PathBuf> = documents
+            .iter()
+            .flat_map(|(doc_path, indexed)| model.files_above_root(doc_path, &indexed.required))
+            .collect();
+        build.link_files(|path| {
+            model.serves_download(path, |file| above.contains_key(file) || file.is_file())
+        });
         let mut index = build.index;
         index
             .domain_indices

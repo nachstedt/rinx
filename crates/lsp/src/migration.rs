@@ -27,7 +27,7 @@ mod srcs;
 #[cfg(test)]
 mod test_support;
 
-pub use finding::MigrationFinding;
+pub use finding::{ExportedFile, MigrationFinding};
 pub use init::{InitOptions, init_from_sphinx};
 pub use left_out::LeftOutPart;
 pub use plan::{MigrationOptions, MigrationPlan, PlannedContent, PlannedFile, plan_migration};

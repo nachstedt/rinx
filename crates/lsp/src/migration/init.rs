@@ -341,6 +341,7 @@ mod tests {
                 MigrationFinding::OutsideSourceRoot {
                     path: outside.join("shared.txt"),
                     build_path: PathBuf::from("rinx_lsp_init_outside_file/shared.txt"),
+                    label: None,
                 },
                 MigrationFinding::MissingFile {
                     path: root.join("missing.png")

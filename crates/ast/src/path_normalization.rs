@@ -40,17 +40,22 @@ pub fn resolve_from_document(written: &str, doc_path: &str) -> PathBuf {
     normalize_path(&directory.join(written))
 }
 
-/// The path from the source root that an author wrote inside `doc_path` when it
-/// climbs above that root, with the `..` that [`resolve_from_document`] drops
-/// there — `None` when it does not climb that far.
+/// The path from the source root that an author wrote inside `doc_path`, as
+/// [`resolve_from_document`] gives it, but with the `..` that climb above that
+/// root, which it drops.
 ///
-/// Where a build looks for a file is never here: this is for telling the author
-/// which file the path means on the disk.
+/// A build looks for no file here. This is for a source root that lies in a
+/// larger tree, such as the folder of a `conf.py` in a Bazel workspace: from it,
+/// the path leads to the file on the disk, and from the root of the tree
+/// ([`resolve_from_document`] again) to where the build looks.
 #[must_use]
-pub fn path_above_source_root(written: &str, doc_path: &str) -> Option<PathBuf> {
+pub fn resolve_keeping_climb(written: &str, doc_path: &str) -> PathBuf {
     let from_root = match written.strip_prefix('/') {
         Some(from_root) => PathBuf::from(from_root),
-        None => Path::new(doc_path).parent()?.join(written),
+        None => Path::new(doc_path)
+            .parent()
+            .unwrap_or_else(|| Path::new(""))
+            .join(written),
     };
     let mut climbs = 0;
     let mut below = Vec::new();
@@ -61,11 +66,9 @@ pub fn path_above_source_root(written: &str, doc_path: &str) -> Option<PathBuf> 
             _ => {}
         }
     }
-    (climbs > 0).then(|| {
-        std::iter::repeat_n(Component::ParentDir, climbs)
-            .chain(below)
-            .collect()
-    })
+    std::iter::repeat_n(Component::ParentDir, climbs)
+        .chain(below)
+        .collect()
 }
 
 #[cfg(test)]
@@ -155,20 +158,20 @@ mod tests {
     }
 
     #[test]
-    fn test_path_above_source_root_keeps_the_climb() {
+    fn test_resolve_keeping_climb_drops_none_above_the_root() {
         // Given / When / Then
-        for (written, doc_path, above) in [
-            ("../a.txt", "index.md", Some("../a.txt")),
-            ("../../x/./a.txt", "guide/index.md", Some("../x/a.txt")),
-            ("/../a.txt", "guide/index.md", Some("../a.txt")),
-            ("x/../../../a.txt", "index.md", Some("../../a.txt")),
-            ("../a.txt", "guide/index.md", None),
-            ("/a.txt", "guide/index.md", None),
-            ("", "index.md", None),
+        for (written, doc_path, expected) in [
+            ("../a.txt", "index.md", "../a.txt"),
+            ("../../x/./a.txt", "guide/index.md", "../x/a.txt"),
+            ("/../a.txt", "guide/index.md", "../a.txt"),
+            ("x/../../../a.txt", "index.md", "../../a.txt"),
+            ("../a.txt", "guide/index.md", "a.txt"),
+            ("/a.txt", "guide/index.md", "a.txt"),
+            ("", "index.md", ""),
         ] {
             assert_eq!(
-                path_above_source_root(written, doc_path),
-                above.map(PathBuf::from),
+                resolve_keeping_climb(written, doc_path),
+                PathBuf::from(expected),
                 "{written} in {doc_path}"
             );
         }
