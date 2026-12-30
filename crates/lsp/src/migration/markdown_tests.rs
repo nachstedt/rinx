@@ -321,3 +321,88 @@ fn test_the_dropped_file_of_a_pair_declares_nothing() {
         "{build}"
     );
 }
+
+#[test]
+fn test_a_link_to_a_file_outside_the_directory_is_named() {
+    // Given — a file above, one that is not there, a directory, and a way back in
+    let outside = temp_tree("linked_outside", &[("LICENSE.txt", "MIT\n")]);
+    let root = temp_tree(
+        "links_out",
+        &[
+            ("conf.py", "extensions = ['myst_parser']\n"),
+            (
+                "index.md",
+                "# Home\n\n[License](../rinx_lsp_init_linked_outside/LICENSE.txt), \
+                 [gone](../rinx_lsp_init_linked_outside/gone.txt), \
+                 [all](../rinx_lsp_init_linked_outside), \
+                 [self](../rinx_lsp_init_links_out/index.md)\n",
+            ),
+        ],
+    );
+
+    // When
+    let plan = plan(&root);
+
+    // Then
+    assert_eq!(
+        plan.findings,
+        [MigrationFinding::OutsideSourceRoot {
+            path: outside.join("LICENSE.txt"),
+            build_path: "rinx_lsp_init_linked_outside/LICENSE.txt".into(),
+        }]
+    );
+    assert!(!created(&plan, &root, "BUILD.bazel").contains("downloads"));
+}
+
+#[test]
+fn test_the_prolog_is_no_document_where_txt_files_are() {
+    // Given
+    let root = temp_tree(
+        "txt_prolog",
+        &[
+            (
+                "conf.py",
+                "source_suffix = ['.rst', '.txt']\nrst_prolog = 'Before'\nrst_epilog = 'After'\n",
+            ),
+            ("index.rst", "Home\n====\n"),
+        ],
+    );
+
+    // When
+    let plan = plan(&root);
+
+    // Then
+    assert_eq!(created(&plan, &root, "rst_prolog"), "Before\n");
+    assert_eq!(created(&plan, &root, "rst_epilog"), "After\n");
+    let build = created(&plan, &root, "BUILD.bazel");
+    assert!(build.contains("rst_prolog = \"rst_prolog\""), "{build}");
+}
+
+#[test]
+fn test_a_linked_file_copied_to_where_the_build_looks_is_declared_alone() {
+    // Given — the copy helps at the root of a module, not in a package below it
+    let files = [
+        ("LICENSE.txt", "MIT\n"),
+        ("docs/LICENSE.txt", "MIT\n"),
+        ("docs/conf.py", "extensions = ['myst_parser']\n"),
+        ("docs/index.md", "# Home\n\n[License](../LICENSE.txt)\n"),
+    ];
+    let alone = temp_tree("copied_alone", &files);
+    let module = ("MODULE.bazel", "module(name = \"m\")\n");
+    let below = temp_tree("copied_below", &[&files[..], &[module]].concat());
+
+    // When
+    let plans = [&alone, &below].map(|top| plan(&top.join("docs")));
+
+    // Then
+    let build = created(&plans[0], &alone.join("docs"), "BUILD.bazel");
+    assert!(build.contains("downloads = [\"LICENSE.txt\"]"), "{build}");
+    assert_eq!(plans[0].findings, []);
+    assert_eq!(
+        plans[1].findings,
+        [MigrationFinding::OutsideSourceRoot {
+            path: below.join("LICENSE.txt"),
+            build_path: "LICENSE.txt".into(),
+        }]
+    );
+}

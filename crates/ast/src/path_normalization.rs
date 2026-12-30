@@ -40,6 +40,34 @@ pub fn resolve_from_document(written: &str, doc_path: &str) -> PathBuf {
     normalize_path(&directory.join(written))
 }
 
+/// The path from the source root that an author wrote inside `doc_path` when it
+/// climbs above that root, with the `..` that [`resolve_from_document`] drops
+/// there — `None` when it does not climb that far.
+///
+/// Where a build looks for a file is never here: this is for telling the author
+/// which file the path means on the disk.
+#[must_use]
+pub fn path_above_source_root(written: &str, doc_path: &str) -> Option<PathBuf> {
+    let from_root = match written.strip_prefix('/') {
+        Some(from_root) => PathBuf::from(from_root),
+        None => Path::new(doc_path).parent()?.join(written),
+    };
+    let mut climbs = 0;
+    let mut below = Vec::new();
+    for component in from_root.components() {
+        match component {
+            Component::ParentDir if below.pop().is_none() => climbs += 1,
+            Component::Normal(_) => below.push(component),
+            _ => {}
+        }
+    }
+    (climbs > 0).then(|| {
+        std::iter::repeat_n(Component::ParentDir, climbs)
+            .chain(below)
+            .collect()
+    })
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -124,6 +152,26 @@ mod tests {
         assert_eq!(normalize_path(Path::new("..")), PathBuf::from(""));
         assert_eq!(normalize_path(Path::new("a/../../b")), PathBuf::from("b"));
         assert_eq!(normalize_path(Path::new("../a/b")), PathBuf::from("a/b"));
+    }
+
+    #[test]
+    fn test_path_above_source_root_keeps_the_climb() {
+        // Given / When / Then
+        for (written, doc_path, above) in [
+            ("../a.txt", "index.md", Some("../a.txt")),
+            ("../../x/./a.txt", "guide/index.md", Some("../x/a.txt")),
+            ("/../a.txt", "guide/index.md", Some("../a.txt")),
+            ("x/../../../a.txt", "index.md", Some("../../a.txt")),
+            ("../a.txt", "guide/index.md", None),
+            ("/a.txt", "guide/index.md", None),
+            ("", "index.md", None),
+        ] {
+            assert_eq!(
+                path_above_source_root(written, doc_path),
+                above.map(PathBuf::from),
+                "{written} in {doc_path}"
+            );
+        }
     }
 
     #[test]

@@ -246,6 +246,10 @@ incompatible ways.
 - `rinx init --from-sphinx` names, with its line, what it leaves out of `conf.py`: a
   setting that changes the site and that rinx does not have, such as `html_theme`, an
   extension that rinx does not know, and `setup()`. It said nothing of them.
+  Nor did it name a file outside the directory of `conf.py` that a plain Markdown link
+  leads to, such as `[License](../LICENSE.txt)`. Where `.txt` files are documents, it
+  writes `rst_prolog` and `rst_epilog` without that suffix, so that Sphinx takes neither
+  for a page.
 - `` :ref:`REQ_1` `` and `` :any:`REQ_1` `` show the title of the entity, or its id if it
   has none, as `` :entity:`REQ_1` `` does. They showed the id as it was written. An
   `objects.inv` lists the title too, so a reference from another site shows it.

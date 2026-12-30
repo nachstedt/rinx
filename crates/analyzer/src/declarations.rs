@@ -18,7 +18,7 @@ use std::path::{Path, PathBuf};
 use rinx_ast::{
     Diagnostic, DiagnosticCode, Directive, Document, ImageLoading, ImageOptions, InlineNode,
     MarkdownTarget, Node, Span, SubstitutionKind, escape_control_characters, for_each_inline_list,
-    inline_nodes, resolve_from_document, walk_nodes,
+    inline_nodes, path_above_source_root, resolve_from_document, walk_nodes,
 };
 
 /// The files a site bundles, as paths from the source root — what
@@ -93,6 +93,10 @@ pub struct RequiredDeclarations {
     /// The project files its linked `:download:` roles and its `path:` links
     /// name.
     pub downloads: BTreeSet<PathBuf>,
+    /// What its plain Markdown links name above the source root, as paths from
+    /// there that start with `..`: each a file no library below the root can
+    /// declare, if the disk has it.
+    pub links_above_root: BTreeSet<PathBuf>,
     /// Whether it draws a diagram, needing `diagrams = True`.
     pub diagrams: bool,
 }
@@ -106,8 +110,25 @@ pub fn required_declarations(doc: &Document) -> RequiredDeclarations {
             .into_iter()
             .map(|(path, _)| path)
             .collect(),
+        links_above_root: links_above_root(doc),
         diagrams: !disabled_diagrams(doc).is_empty(),
     }
+}
+
+/// What the Markdown links of `doc` to a path without a scheme name above the
+/// source root.
+fn links_above_root(doc: &Document) -> BTreeSet<PathBuf> {
+    let mut paths = BTreeSet::new();
+    for_each_inline_list(&doc.nodes, &mut |inlines| {
+        for inline in inline_nodes(inlines) {
+            if let InlineNode::MarkdownLink(link) = inline
+                && let MarkdownTarget::Path(path) = &link.target
+            {
+                paths.extend(path_above_source_root(&path.path, &doc.path));
+            }
+        }
+    });
+    paths
 }
 
 /// The project file each `.. image::`, `.. figure::`, `.. |name| image::` and
