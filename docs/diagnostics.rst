@@ -2490,10 +2490,11 @@ conf.unread-setting
 
 A setting the language server reads from ``conf.py`` whose value is not a
 literal — computed, imported, or bound only inside an ``if`` — so the editor
-uses the setting's default. Of a dict, the entries that are literals apply, and
-each of the others is reported. The server reads ``conf.py`` without running
-it. Also Markdown files that are not read because ``myst_parser`` may be added
-to ``extensions`` that way.
+uses the setting's default. Of ``extlinks``, ``intersphinx_mapping``,
+``myst_substitutions``, ``myst_url_schemes`` and ``source_suffix``, the entries
+that can be read apply, and each of the others is reported. The server reads
+``conf.py`` without running it. Also Markdown files that are not read because
+``myst_parser`` may be added to ``extensions`` that way.
 
 conf.modified-setting
 ~~~~~~~~~~~~~~~~~~~~~
@@ -2573,7 +2574,8 @@ conf.unrepresentable-value
 
 A setting ``conf.py`` computed, when run, to a value with no literal spelling —
 an object, a function — which the editor cannot take: the setting keeps its
-default. Of a dict, the other entries apply.
+default. Of the dicts named at ``conf.unread-setting``, the other entries
+apply.
 
 conf.parser-config-invalid
 ~~~~~~~~~~~~~~~~~~~~~~~~~~

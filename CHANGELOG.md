@@ -254,6 +254,8 @@ incompatible ways.
   use the entries they can read and report the others. A page that uses a substitution
   they cannot know shows it as written, and nothing calls it undefined. Nor does a
   computed key hide the roles that `extlinks` defines beside it.
+- `rinx init --from-sphinx --python` writes the same files on every run where `conf.py`
+  has a set.
 - A tuple or a set in `myst_substitutions`, or a `!!set` in front matter, is shown with
   Python's brackets instead of those of a list. Hovers and completion show values as
   the page does.

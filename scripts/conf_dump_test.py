@@ -44,6 +44,29 @@ def dump(conf: Path, names: list[str], capsys: pytest.CaptureFixture[str]) -> di
     return json.loads(capsys.readouterr().out)
 
 
+def test_a_set_is_spelled_in_the_same_order_whatever_its_hashes(tmp_path: Path) -> None:
+    # Given
+    names = "{'names': {'d', 'a', 'c', 'b', 'e'}, 'none': set(), 'paths': {pathlib.Path('p')}}"
+    conf = write_conf(tmp_path, f"import pathlib\nmyst_substitutions = {names}\n")
+
+    # When
+    outputs = [
+        subprocess.run(
+            [sys.executable, "-c", SCRIPT, str(conf), '["myst_substitutions"]'],
+            env={**os.environ, "PYTHONHASHSEED": seed},
+            capture_output=True,
+            check=True,
+            text=True,
+        ).stdout
+        for seed in ("1", "2", "3")
+    ]
+
+    # Then
+    expected = "{'names': {'a', 'b', 'c', 'd', 'e'}, 'none': set(), 'paths': {'p'}}"
+    for output in outputs:
+        assert json.loads(output)["values"] == {"myst_substitutions": expected}
+
+
 def test_main_prints_each_computed_setting_as_its_repr(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:

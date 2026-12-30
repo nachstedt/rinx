@@ -88,6 +88,14 @@ def make_tags() -> object:
     return tags.Tags()
 
 
+class SortedSet(set):
+    """A set spelled in the same order on every run, unlike the hashes of strings."""
+
+    def __repr__(self) -> str:
+        """The elements by their own spelling."""
+        return "{" + ", ".join(sorted(map(repr, self))) + "}" if self else "set()"
+
+
 def plain(value: object) -> object:
     """``value`` with every container and string its built-in type, and every path a string.
 
@@ -100,10 +108,11 @@ def plain(value: object) -> object:
         return str(value)
     if isinstance(value, dict):
         return {plain(key): plain(item) for key, item in value.items()}
-    if isinstance(value, list):
-        return [plain(item) for item in value]
-    if isinstance(value, tuple):
-        return tuple(plain(item) for item in value)
+    if isinstance(value, (list, tuple, set)):
+        items = [plain(item) for item in value]
+        if isinstance(value, set):
+            return SortedSet(items)
+        return items if isinstance(value, list) else tuple(items)
     return value
 
 

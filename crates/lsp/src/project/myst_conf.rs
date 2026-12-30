@@ -138,10 +138,12 @@ impl UnreadPart {
                 format!("rinx cannot read the value of `{path}` in `{MYST_SUBSTITUTIONS}`, {shown}")
             }
             Self::Keys { of: None, .. } => {
-                format!("rinx cannot tell which names this adds to `{MYST_SUBSTITUTIONS}`, {shown}")
+                format!(
+                    "rinx cannot tell which names this adds to `{MYST_SUBSTITUTIONS}` or replaces in it, {shown}"
+                )
             }
             Self::Keys { of: Some(path), .. } => format!(
-                "rinx cannot tell which keys this adds to `{path}` in `{MYST_SUBSTITUTIONS}`, \
+                "rinx cannot tell which keys this adds to `{path}` in `{MYST_SUBSTITUTIONS}` or replaces in it, \
                  {shown}"
             ),
         }
@@ -519,6 +521,8 @@ mod tests {
             ("from shared import *", true),
             ("from shared import *\nmyst_substitutions = {'a': 1}", false),
             ("x = (", true),
+            ("myst_substitutions = {'a': 1}\nfrom shared import *", true),
+            ("myst_substitutions = {'a': 1}\nx = (", true),
         ];
 
         for (text, expected) in cases {
@@ -563,22 +567,45 @@ mod tests {
     }
 
     #[test]
-    fn test_a_url_scheme_that_cannot_be_read_leaves_the_others() {
+    fn test_no_url_scheme_is_missing_that_may_be_there() {
         // Given
-        let text = "myst_url_schemes = {'http': None, 'wiki': BASE + '/{{path}}', 'gh': 'g'}";
+        let defaults = "http = {}, https = {}, mailto = {}, ftp = {}";
+        let cases = [
+            (
+                "{'http': None, 'wiki': BASE + '/{{path}}', 'gh': 'g'}",
+                "http = {}, wiki = {}, gh = 'g'".to_string(),
+                "the value of `wiki` in `myst_url_schemes`",
+            ),
+            (
+                "{'http': None, 'https': {'url': f()}}",
+                "http = {}, https = {}".to_string(),
+                "the value of `https` in `myst_url_schemes`",
+            ),
+            (
+                "{**base, 'wiki': 'w'}",
+                format!("{defaults}, wiki = 'w'"),
+                "adds to `myst_url_schemes`",
+            ),
+            (
+                "{'http': 'h', name: None}",
+                format!("{defaults}, http = 'h'").replacen("http = {}, ", "", 1),
+                "adds to `myst_url_schemes`",
+            ),
+        ];
 
-        // When
-        let (config, findings) = myst(text);
+        for (written, expected, message) in cases {
+            // When
+            let (config, findings) = myst(&format!("myst_url_schemes = {written}"));
 
-        // Then
-        assert_eq!(config, table("url_schemes = { http = {}, gh = 'g' }"));
-        let [(message, 2, 35)] = &findings[..] else {
-            panic!("one finding: {findings:?}");
-        };
-        assert!(
-            message.contains("`wiki` in `myst_url_schemes`"),
-            "{message}"
-        );
+            // Then
+            assert_eq!(
+                config,
+                table(&format!("url_schemes = {{ {expected} }}")),
+                "{written}"
+            );
+            assert_eq!(findings.len(), 1, "{findings:?}");
+            assert!(findings[0].0.contains(message), "{findings:?}");
+        }
     }
 
     #[test]
