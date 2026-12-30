@@ -227,7 +227,7 @@ fn labels_by_document(index: &ProjectIndex) -> BTreeMap<&str, Vec<&TargetName>> 
 fn indexed_ids(index: &ProjectIndex, doc_path: &str, labels: &[&TargetName]) -> TitlesById {
     let mut ids = TitlesById::new();
     for name in labels {
-        let title = index.target_titles.get(*name).cloned();
+        let title = index.target_title(name).map(str::to_string);
         ids.insert(index.target_anchor(name).to_string(), title);
     }
     if let Some(LinkedHeading { id, title }) = index.title_headings.get(doc_path) {

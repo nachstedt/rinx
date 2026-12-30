@@ -33,7 +33,8 @@ Everybody asks for it, and nobody wants to count.
 ```
 
 {metric}`metric-slow` watches a check of Team B: {check}`check-mail`. That page knows about
-it without a word from its authors.
+it without a word from its authors. A link works as well, and shows the title:
+[](#metric-coffee).
 
 ## All of them
 

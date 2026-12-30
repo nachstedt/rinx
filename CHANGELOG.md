@@ -228,6 +228,9 @@ incompatible ways.
 
 ### Fixed
 
+- `` :ref:`REQ_1` `` and `` :any:`REQ_1` `` show the title of the entity, or its id if it
+  has none, as `` :entity:`REQ_1` `` does. They showed the id as it was written. An
+  `objects.inv` lists the title too, so a reference from another site shows it.
 - A page, image or download whose path holds `#`, `?` or `%`, such as
   `a#b 50%.rst`, is linked by an address that leads there, in the navigation,
   diagrams, the general index and `objects.inv` too. The addresses are
