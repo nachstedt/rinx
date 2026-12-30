@@ -88,6 +88,32 @@ mod tests {
     }
 
     #[test]
+    fn test_render_cmdoption_writes_the_id_of_a_positional_argument_without_its_value() {
+        // Given
+        let doc = Document::new(
+            "test.rst".to_string(),
+            vec![Node::directive(Directive::DomainObject {
+                object: rinx_ast::DomainObjectBody::StdCmdoption {
+                    flags: rinx_ast::DescriptionFlags::default(),
+                    signatures: NonEmptyVector::single("file ... fileN".to_string()),
+                    body: vec![],
+                },
+            })],
+        );
+
+        // When
+        let result = render_doc(&doc);
+
+        // Then
+        assert!(
+            result.contains(
+                "<dt id=\"std:cmdoption:file\"><code class=\"sig-name\">file ... fileN</code>"
+            ),
+            "{result}"
+        );
+    }
+
+    #[test]
     fn test_render_formats_c_function_domain_object() {
         // Given
         let doc = Document::new(

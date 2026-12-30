@@ -21,13 +21,17 @@
 //! embedded-program peel, since their targets name a *different* program
 //! than the one ambient where the role is written.
 //!
-//! Real Sphinx's algorithm, reproduced here in full:
+//! The search is Sphinx's (9.0.4), except for step 2, which is rinx's own:
 //!
 //! 1. Try `(ambient_program, target)`, where `ambient_program` is whatever
 //!    `.. program::` is currently in effect at the point the role is
 //!    written (may be `None`).
+//!    If that misses and `target` holds a value (`-foo=bar`, `-foo[=bar]`,
+//!    `-foo bar`), try it without: up to the first `=`, `[=` or space.
 //! 2. If that misses and `ambient_program` was `Some`, try `(None, target)`
-//!    — the global/no-program fallback.
+//!    — the global/no-program fallback. Never without its value: `file --deep`
+//!    is rather the `--deep` of the program `file` (step 3) than a global
+//!    option `file`.
 //! 3. If that misses and `target` contains whitespace, peel words off the
 //!    *left* one at a time, accumulating them hyphen-joined into a
 //!    candidate progname (mirroring `.. program::`'s own hyphen-joining of a
@@ -202,7 +206,14 @@ fn local_candidates(ambient_program: Option<&str>, target: &str) -> Vec<String> 
         Some(program) => format!("{program}.{optname}"),
         None => optname.to_string(),
     };
-    let mut candidates = vec![qualify(ambient_program, target)];
+    let without_value = ["=", "[=", " "]
+        .into_iter()
+        .filter_map(|separator| target.split_once(separator))
+        .map(|(optname, _)| optname);
+    let mut candidates: Vec<String> = std::iter::once(target)
+        .chain(without_value)
+        .map(|optname| qualify(ambient_program, optname))
+        .collect();
     if ambient_program.is_some() {
         candidates.push(qualify(None, target));
     }
@@ -235,6 +246,7 @@ mod tests {
             candidates,
             vec![
                 "dis.python -m py_compile --quiet",
+                "dis.python",
                 "python -m py_compile --quiet",
                 "python.-m py_compile --quiet",
                 "python--m.py_compile --quiet",
@@ -253,6 +265,52 @@ mod tests {
 
         // Then
         assert_eq!(candidates, vec!["-X"]);
+    }
+
+    #[test]
+    fn test_resolve_finds_the_option_of_a_target_with_a_value() {
+        // Given
+        let index = index_with_option("tool.--color", "cli.rst");
+        let resolver = OptionResolver::new(&index);
+
+        for target in ["--color=auto", "--color[=WHEN]", "--color auto"] {
+            // When
+            let resolution = resolver.resolve(Some("tool"), target, &InventorySelector::Any);
+
+            // Then
+            assert_eq!(
+                resolution,
+                OptionResolution::Resolved {
+                    qualified_name: "tool.--color".to_string(),
+                    doc_path: "cli.rst",
+                },
+                "{target}"
+            );
+        }
+    }
+
+    #[test]
+    fn test_resolve_prefers_another_programs_option_over_a_global_one_with_a_value() {
+        // Given
+        let mut index = index_with_option("file", "global.rst");
+        index.insert_domain_object(
+            ObjectType::Std(StdObjectType::Cmdoption),
+            "file.--deep",
+            "file.rst",
+        );
+        let resolver = OptionResolver::new(&index);
+
+        // When
+        let resolution = resolver.resolve(Some("tool"), "file --deep", &InventorySelector::Any);
+
+        // Then
+        assert_eq!(
+            resolution,
+            OptionResolution::Resolved {
+                qualified_name: "file.--deep".to_string(),
+                doc_path: "file.rst",
+            }
+        );
     }
 
     #[test]
