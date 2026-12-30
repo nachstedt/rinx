@@ -307,15 +307,26 @@ impl<'a> Collector<'_, 'a> {
         });
     }
 
+    /// Adds every glossary term, one that several definitions claim included:
+    /// a reference to it is ambiguous, but a reader searching for it wants to
+    /// see each place.
     fn add_terms(&mut self, index: &ProjectIndex) {
         for term in terms(index) {
             self.add(EntryKind::Term, &term, None);
         }
+        for (term, claimants) in &index.ambiguous_definitions.glossary_terms {
+            for (doc_path, anchor) in claimants {
+                let term = SiteTarget {
+                    name: term.as_str(),
+                    doc_path,
+                    anchor: anchor.as_str().into(),
+                };
+                self.add(EntryKind::Term, &term, None);
+            }
+        }
     }
 
-    /// Adds every object, one that several definitions claim included: a
-    /// reference to it is ambiguous, but a reader searching for it wants to
-    /// see each place.
+    /// Adds every object, contested ones included as [`Self::add_terms`] does.
     fn add_objects(&mut self, index: &ProjectIndex) {
         for (object_type, object) in objects(index) {
             self.add(EntryKind::Object(object_type), &object, None);

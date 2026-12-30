@@ -1,7 +1,7 @@
 //! Finding the glossary term a `:term:` or an `:any:` names — one search, so
 //! the two roles, a link and the editor's answers agree.
 
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::BTreeMap;
 
 use rinx_ast::TermName;
 
@@ -15,8 +15,9 @@ pub enum TermLookup<'a> {
         name: &'a TermName,
         location: &'a TermLocation,
     },
-    /// A term defined more than once, by these documents.
-    Contested(&'a BTreeSet<String>),
+    /// A term defined more than once, by these documents, each with the anchor
+    /// of its definition.
+    Contested(&'a BTreeMap<String, String>),
     /// No term is spelled so, and these all are but for case.
     SeveralCases(Vec<&'a TermName>),
     /// No term, in any case.
@@ -77,8 +78,8 @@ mod tests {
         index
     }
 
-    fn claimants() -> BTreeSet<String> {
-        BTreeSet::from(["a.rst".to_string(), "b.rst".to_string()])
+    fn claimants() -> BTreeMap<String, String> {
+        BTreeMap::from(["a.rst", "b.rst"].map(|document| (document.to_string(), "id".to_string())))
     }
 
     /// The anchor `written` leads to, if it leads to one term.

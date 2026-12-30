@@ -35,12 +35,13 @@ pub(crate) fn contest_duplicates(
         let contested = &mut index.ambiguous_definitions;
         match key {
             DefinitionKey::Term(term) => {
-                index.glossary_terms.remove(term);
-                contested
-                    .glossary_terms
-                    .entry(term.clone())
-                    .or_default()
-                    .extend(claimant());
+                if let Some(location) = index.glossary_terms.remove(term) {
+                    contested
+                        .glossary_terms
+                        .entry(term.clone())
+                        .or_default()
+                        .insert(location.doc_path, location.anchor);
+                }
             }
             DefinitionKey::Equation(label) => {
                 index.equations.remove(label);
@@ -184,7 +185,7 @@ fn first_line(span: Span) -> Span {
 
 #[cfg(test)]
 mod tests {
-    use std::collections::BTreeSet;
+    use std::collections::{BTreeMap, BTreeSet};
 
     use super::*;
     use rinx_ast::{EntityId, ObjectName, TermName};
@@ -362,7 +363,10 @@ mod tests {
         assert!(index.equations.is_empty());
         assert!(index.domain_objects.is_empty());
         let contested = &index.ambiguous_definitions;
-        assert_eq!(contested.glossary_terms.get(&term), Some(&page_alone()));
+        assert_eq!(
+            contested.glossary_terms[&term],
+            BTreeMap::from([("page.rst".to_string(), "term-foo".to_string())])
+        );
         assert_eq!(contested.equations.get(&label), Some(&page_alone()));
         assert_eq!(contested.domain_object(&name, module), Some(&page_alone()));
     }

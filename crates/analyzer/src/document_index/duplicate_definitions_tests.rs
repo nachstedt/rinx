@@ -44,8 +44,8 @@ fn test_analyze_contests_a_glossary_term_defined_twice() {
     assert!(!index.glossary_terms.contains_key(&foo));
     assert!(index.glossary_terms.contains_key(&TermName::new("bar")));
     assert_eq!(
-        index.ambiguous_definitions.glossary_terms.get(&foo),
-        Some(&page_alone())
+        index.ambiguous_definitions.glossary_terms[&foo],
+        BTreeMap::from([("page.rst".to_string(), "term-foo".to_string())])
     );
 }
 
