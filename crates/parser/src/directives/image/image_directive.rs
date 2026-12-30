@@ -6,7 +6,9 @@
 
 use crate::directives::invocation::{DirectiveInvocation, ParseState, single};
 use crate::directives::spec::{Arguments, ContentRule, DirectiveSpec};
-use rinx_ast::{AssetUri, Diagnostic, DiagnosticCode, Directive, ImageLoading, ImageOptions, Span};
+use rinx_ast::{
+    AssetUri, Diagnostic, DiagnosticCode, Directive, ImageLoading, ImageOptions, ImageTarget, Span,
+};
 
 use crate::context::ParseCtx;
 use crate::diagnostics::Diagnostics;
@@ -80,7 +82,22 @@ pub(in crate::directives) fn parse_image_directive(
     let mut options = common.with_uri(uri);
     options.span = invocation.span;
     report_option_conflicts(&options, option_lines, DIRECTIVE, diagnostics, ctx);
+    record_target_place(&options, option_lines, ctx);
     Directive::Image(Box::new(options))
+}
+
+/// Records where `image` has its `:target:`, among its `options`, for an
+/// editor to find the name there.
+pub(in crate::directives) fn record_target_place(
+    image: &ImageOptions,
+    options: &[OptionLine],
+    ctx: &ParseCtx<'_>,
+) {
+    if matches!(image.target, Some(ImageTarget::Reference(_))) {
+        let target = options.iter().find(|line| line.name == "target");
+        let place = target.and_then(|line| line.written_span(ctx));
+        ctx.record_link_destination(image.span, place);
+    }
 }
 
 /// The address an image directive's argument names, or `None` when none was

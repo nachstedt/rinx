@@ -18,10 +18,12 @@ use rinx_ast::{
 use crate::diagnostics::Diagnostics;
 use crate::directives::error_node::{malformed_directive, malformed_node};
 use crate::directives::image::{
-    SubstitutionImageOption, image_uri, parse_substitution_image_options, report_option_conflicts,
+    SubstitutionImageOption, image_uri, parse_substitution_image_options, record_target_place,
+    report_option_conflicts,
 };
 use crate::directives::invocation::DirectiveInvocation;
 use crate::directives::options::{DirectiveOptions, OptionLine, report_unknown_options};
+use crate::directives::placed_text::PlacedText;
 use crate::directives::shape::missing_content_message;
 use crate::directives::spec::{Arguments, ContentRule, DirectiveSpec, OptionSet};
 use crate::inline::{SourceMap, parse_inline_text_mapped};
@@ -125,11 +127,8 @@ const REPLACE_SPEC: DirectiveSpec = DirectiveSpec {
 /// Reads a `replace` substitution, whose content docutils takes as one
 /// paragraph.
 ///
-/// Joined with spaces and inline-parsed under [`SourceMap::none`], so a
-/// cross-reference written inside a `replace` substitution degrades to a
-/// positionless diagnostic rather than a wrong one — the same trade-off
-/// `.. csv-table::`'s generated cells make, and for the same reason: there is
-/// no single source line this text belongs to.
+/// Its markup is placed where the definition writes it, and keeps that place
+/// wherever a use of the substitution puts a copy of it.
 ///
 /// docutils refuses a second paragraph and a target with the whole
 /// definition; they are reported here, and their text kept.
@@ -138,7 +137,7 @@ fn parse_replace_kind(
     diagnostics: &mut Diagnostics,
 ) -> Result<SubstitutionKind, Lacking> {
     let content = invocation.content();
-    let text = joined_lines(&content.lines);
+    let (text, map) = joined_lines(&content.lines);
     if text.is_empty() {
         return Err(Lacking::Reported(missing_content_message(invocation.name)));
     }
@@ -149,8 +148,8 @@ fn parse_replace_kind(
             content.ctx.line_span(second, &content.lines[second]),
         ));
     }
-    let ctx = &invocation.ctx;
-    let mut inlines = parse_inline_text_mapped(&text, ctx.default_domain, &SourceMap::none(), ctx);
+    let ctx = &content.ctx;
+    let mut inlines = parse_inline_text_mapped(&text, ctx.default_domain, &map, ctx);
     limit_inlines(&mut inlines, invocation.span, diagnostics);
     if flatten_internal_targets(&mut inlines) {
         diagnostics.push(Diagnostic::at(
@@ -175,14 +174,23 @@ fn flatten_internal_targets(inlines: &mut [InlineNode]) -> bool {
     found
 }
 
-/// The lines that are not blank, trimmed and joined by spaces.
-fn joined_lines(lines: &[String]) -> String {
-    lines
-        .iter()
-        .map(|line| line.trim())
-        .filter(|line| !line.is_empty())
-        .collect::<Vec<_>>()
-        .join(" ")
+/// The lines that are not blank, trimmed and joined by spaces, with where each
+/// was written.
+fn joined_lines(lines: &[String]) -> (String, SourceMap) {
+    let mut text = String::new();
+    let mut map = SourceMap::none();
+    for (index, line) in lines.iter().enumerate() {
+        let written = PlacedText::after(line, 0);
+        if written.text.is_empty() {
+            continue;
+        }
+        if !text.is_empty() {
+            text.push(' ');
+        }
+        map.push(text.len(), written.text, index, written.column);
+        text.push_str(written.text);
+    }
+    (text, map)
 }
 
 /// The first line after a blank one, `lines` starting with none.
@@ -229,6 +237,7 @@ fn parse_image_kind(
     image.span = invocation.span;
     image.alt.get_or_insert_with(|| defined.to_string());
     report_option_conflicts(&image, &invocation.options, name, diagnostics, ctx);
+    record_target_place(&image, &invocation.options, ctx);
     Ok(SubstitutionKind::Image(Box::new(image)))
 }
 
@@ -287,9 +296,45 @@ mod tests {
         let lines = |text: &str| text.split('\n').map(str::to_string).collect::<Vec<_>>();
 
         // When / Then
-        assert_eq!(joined_lines(&lines(" a\n\n b ")), "a b");
+        assert_eq!(joined_lines(&lines(" a\n\n b ")).0, "a b");
         assert_eq!(second_paragraph(&lines("a\n\n\nb")), Some(3));
         assert_eq!(second_paragraph(&lines("a\nb\n")), None);
+    }
+
+    #[test]
+    fn test_parse_replace_places_markup_where_it_is_written() {
+        // Given — in the definition's first line, in one below it, over two
+        // lines, and in a definition whose text starts below it
+        let text = "\t.. |é| replace:: é :ref:`a`\n\t      and :ref:`b <c\n\t   d>`\n\n\
+                    .. |t| replace::\n\n   |é| :doc:`e`\n";
+        let document = crate::parse("test.rst", text, &crate::ParseCtx::default()).document;
+
+        // When
+        let mut spans = Vec::new();
+        rinx_ast::walk_nodes(&document.nodes, &mut |node| {
+            if let rinx_ast::Node::Directive {
+                directive: Directive::SubstitutionDefinition(definition),
+                ..
+            } = node
+            {
+                let places = definition.text().iter().filter_map(InlineNode::span);
+                spans.extend(places.map(|span| {
+                    let (start, end) = (span.start, span.end);
+                    ((start.line, start.column), (end.line, end.column))
+                }));
+            }
+        });
+
+        // Then
+        assert_eq!(
+            spans,
+            [
+                ((1, 21), (1, 29)),
+                ((2, 12), (3, 8)),
+                ((7, 4), (7, 7)),
+                ((7, 8), (7, 16)),
+            ]
+        );
     }
 
     #[test]

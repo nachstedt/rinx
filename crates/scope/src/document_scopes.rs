@@ -163,6 +163,9 @@ impl Walk {
                         let scope = self.current_scope();
                         self.updates.insert(address(&**update), scope);
                     }
+                    if let Directive::SubstitutionDefinition(definition) = directive {
+                        self.inlines(definition.text());
+                    }
                     self.scope.apply_scope_directive(directive);
                     self.children(node);
                 }
@@ -370,6 +373,36 @@ mod tests {
 
         // Then
         assert_eq!(qualified, ["pkg.f"]);
+    }
+
+    #[test]
+    fn test_scope_at_knows_a_reference_in_a_substitution_s_definition() {
+        // Given — a definition in one module, used in another
+        let document = rinx_parser::parse(
+            "test.rst",
+            ".. currentmodule:: pkg\n\n.. |s| replace:: :py:func:`f`\n\n\
+             .. currentmodule:: other\n\n|s|\n",
+            &rinx_parser::ParseCtx::default(),
+        )
+        .document;
+        let scopes = DocumentScopes::of(&document.nodes);
+
+        // When
+        let mut qualified = Vec::new();
+        walk_nodes(&document.nodes, &mut |node| {
+            if let Node::Directive {
+                directive: Directive::SubstitutionDefinition(definition),
+                ..
+            } = node
+            {
+                let scope = scopes.scope_at(&definition.text()[0]);
+                qualified.push(scope.python.qualify("f").qualified_name);
+            }
+        });
+
+        // Then
+        assert_eq!(qualified, ["pkg.f"]);
+        assert_eq!(qualified_at_references(&document, "f"), ["other.f"]);
     }
 
     #[test]

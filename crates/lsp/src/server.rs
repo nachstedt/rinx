@@ -35,6 +35,8 @@ mod renames;
 mod run;
 mod scan;
 mod state;
+#[cfg(test)]
+mod substitution_use_tests;
 mod substitutions;
 
 #[cfg(test)]

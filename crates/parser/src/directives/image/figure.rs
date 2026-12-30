@@ -24,7 +24,7 @@ use crate::directives::options::{
 use crate::directives::targets_above::take_targets_above;
 use crate::section_levels::SectionLevels;
 
-use super::image_directive::{image_uri, report_option_conflicts};
+use super::image_directive::{image_uri, record_target_place, report_option_conflicts};
 use super::options::{
     BlockOnlyImageOption, CommonImageOptions, ImageOption, read_block_only_image_option,
     read_image_option,
@@ -223,6 +223,7 @@ pub(in crate::directives) fn parse_figure_directive(
     let mut image = common.with_uri(uri);
     image.span = invocation.span;
     report_option_conflicts(&image, option_lines, DIRECTIVE, diagnostics, ctx);
+    record_target_place(&image, option_lines, ctx);
 
     // A comment above the caption would take its place.
     let content = invocation.content().without_suppression_sites();

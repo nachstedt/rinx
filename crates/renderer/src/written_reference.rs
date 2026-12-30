@@ -11,10 +11,13 @@
 //! reference instead. That is what an editor's "find all references" asks of
 //! each document it holds no parse of.
 
+use std::collections::BTreeSet;
+
 use rinx_ast::{
-    AnchorIdAllocator, AnonymousLinks, Child, Directive, Document, HyperlinkTarget, InlineNode,
-    LinkDestination, MarkdownTarget, Node, NonEmptyVector, SourceMap, Span, TargetName, TocEntry,
-    WrittenDestinations, explicit_targets, for_each_child, inline_nodes, walk_nodes,
+    AnchorIdAllocator, AnonymousLinks, Child, Directive, Document, HyperlinkTarget, ImageTarget,
+    InlineNode, LinkDestination, MarkdownTarget, Node, NonEmptyVector, SourceMap, Span,
+    SubstitutionKind, TargetName, TocEntry, WrittenDestinations, explicit_targets, for_each_child,
+    inline_nodes, walk_nodes,
 };
 use rinx_entity::EntitySchema;
 use rinx_index::ProjectIndex;
@@ -59,7 +62,7 @@ pub enum WrittenUse {
 }
 
 impl WrittenUse {
-    /// Where it was written — in an `.. include::`d fragment when the span
+    /// Where it was written, which for an image is its `:target:` — in an `.. include::`d fragment when the span
     /// names a file.
     #[must_use]
     pub const fn span(&self) -> Span {
@@ -84,6 +87,10 @@ impl WrittenUse {
 /// so "every use" and "the use here" cover the same nodes. A named reference
 /// is followed through the aliases the document writes here, while the
 /// document is at hand: it resolves within its own document only.
+///
+/// A use in the text of a substitution is listed for each copy that a reference
+/// has of it, in the scope it is resolved in there, and once, after all others,
+/// when none has: the definition writes it all the same.
 #[must_use]
 pub fn written_uses(doc: &Document, source_map: &SourceMap) -> Vec<WrittenUse> {
     let scopes = DocumentScopes::of(&doc.nodes);
@@ -97,8 +104,46 @@ pub fn written_uses(doc: &Document, source_map: &SourceMap) -> Vec<WrittenUse> {
             span: span?,
         })
     };
+    let inline_use = |inline: &InlineNode| match inline {
+        InlineNode::Hyperlink {
+            target:
+                HyperlinkTarget::Reference(name)
+                | HyperlinkTarget::Embedded {
+                    destination: LinkDestination::Name(name),
+                    ..
+                },
+            span,
+            ..
+        }
+        | InlineNode::AnonymousHyperlink {
+            target: LinkDestination::Name(name),
+            span,
+            ..
+        } => named(name, *span),
+        InlineNode::AnonymousReference { span, .. } => {
+            let Some(LinkDestination::Name(name)) = anonymous.destination_of(inline) else {
+                return None;
+            };
+            Some(WrittenUse::AnonymousReference {
+                chain: written.alias_chain(name)?,
+                span: (*span)?,
+            })
+        }
+        _ => written_reference(inline, &scopes, source_map),
+    };
     let mut uses = Vec::new();
+    let mut in_definitions = Vec::new();
     walk_nodes(&doc.nodes, &mut |node| {
+        if let Some((name, span)) = image_target(node, source_map) {
+            uses.extend(named(name, Some(span)));
+        }
+        if let Node::Directive {
+            directive: Directive::SubstitutionDefinition(definition),
+            ..
+        } = node
+        {
+            in_definitions.extend(inline_nodes(definition.text()).filter_map(inline_use));
+        }
         if let Node::Target {
             destination: Some(LinkDestination::Name(name)),
             block,
@@ -125,38 +170,39 @@ pub fn written_uses(doc: &Document, source_map: &SourceMap) -> Vec<WrittenUse> {
         }
         for_each_child(node, &mut |child| {
             if let Child::Inline(inlines) = child {
-                uses.extend(inline_nodes(inlines).filter_map(|inline| match inline {
-                    InlineNode::Hyperlink {
-                        target:
-                            HyperlinkTarget::Reference(name)
-                            | HyperlinkTarget::Embedded {
-                                destination: LinkDestination::Name(name),
-                                ..
-                            },
-                        span,
-                        ..
-                    }
-                    | InlineNode::AnonymousHyperlink {
-                        target: LinkDestination::Name(name),
-                        span,
-                        ..
-                    } => named(name, *span),
-                    InlineNode::AnonymousReference { span, .. } => {
-                        let Some(LinkDestination::Name(name)) = anonymous.destination_of(inline)
-                        else {
-                            return None;
-                        };
-                        Some(WrittenUse::AnonymousReference {
-                            chain: written.alias_chain(name)?,
-                            span: (*span)?,
-                        })
-                    }
-                    _ => written_reference(inline, &scopes, source_map),
-                }));
+                uses.extend(inline_nodes(inlines).filter_map(inline_use));
             }
         });
     });
+    let copied: BTreeSet<Span> = uses.iter().map(WrittenUse::span).collect();
+    in_definitions.retain(|written| !copied.contains(&written.span()));
+    uses.extend(in_definitions);
     uses
+}
+
+/// The name that the picture `node` is, or that the substitution it defines is,
+/// has as its `:target:`, and where: on the directive's line where the
+/// `source_map` does not know the option's value.
+///
+/// It is resolved as a `` `name`_ `` is.
+fn image_target<'n>(node: &'n Node, source_map: &SourceMap) -> Option<(&'n TargetName, Span)> {
+    let Node::Directive { directive, .. } = node else {
+        return None;
+    };
+    let image = match directive {
+        Directive::Image(image) => image,
+        Directive::Figure(figure) => &figure.image,
+        Directive::SubstitutionDefinition(definition) => match &definition.kind {
+            SubstitutionKind::Image(image) => image,
+            _ => return None,
+        },
+        _ => return None,
+    };
+    let Some(ImageTarget::Reference(name)) = &image.target else {
+        return None;
+    };
+    let span = image.span?;
+    Some((name, source_map.link_destination(span).unwrap_or(span)))
 }
 
 /// `inline` as a use, when it is a cross-reference with a span.
@@ -311,6 +357,27 @@ mod tests {
         // Then
         let lines: Vec<u32> = uses.iter().map(|one| one.span().start.line).collect();
         assert_eq!(lines, [1, 2, 4]);
+    }
+
+    #[test]
+    fn test_written_uses_lists_the_target_of_an_image_at_its_option() {
+        // Given
+        let text = ".. image:: a.png\n   :target: b_\n\n.. figure:: a.png\n   :target: b_\n\n\
+                    .. |i| image:: a.png\n   :target: `b`_\n\n|i| |i|\n\n\
+                    .. image:: a.png\n   :target: https://e.org\n\n.. _b:\n\nB\n";
+
+        // When / Then
+        assert_eq!(use_lines(text), [2, 5, 8]);
+    }
+
+    #[test]
+    fn test_written_uses_lists_the_text_of_a_substitution_used_or_not() {
+        // Given — `s` used twice, itself and through `t`, and `u` never
+        let text = ".. |s| replace:: :ref:`a`\n.. |t| replace:: |s| :py:func:`f`\n\
+                    .. |u| replace:: :ref:`b` :any:`c`\n\n|s| |t|\n";
+
+        // When / Then
+        assert_eq!(use_lines(text), [1, 1, 2, 3, 3]);
     }
 
     #[test]

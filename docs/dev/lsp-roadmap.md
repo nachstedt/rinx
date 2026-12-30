@@ -1216,8 +1216,8 @@ Not done here:
 - A reference inside a directive the build does not know is not read, so not
   renamed: the 56th occurrence of `types-genericalias` is in a
   `.. describe::` body.
-- The cursor on a named reference itself names nothing yet (#388), and an
-  image's `:target: name_` is no use (#389).
+- The cursor on a named reference or an image's `:target: name_` itself names
+  nothing yet (#388).
 - Terms, domain objects and documents are refused (issue #392 for terms,
   and for documents through their files).
 
@@ -1299,8 +1299,6 @@ Measured on CPython's 556 documents with a release build: colouring
 parse's time. So no delta is announced.
 
 Not done here:
-- A role written in a `replace` substitution's text has no position, so it
-  is not coloured, nor hovered or followed (issue #396).
 - An unknown directive's options are not coloured, since the parser does not
   know it takes any. Lists, block quotes and paragraphs do not fold, by
   choice.

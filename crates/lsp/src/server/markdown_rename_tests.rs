@@ -24,7 +24,12 @@ fn server(name: &str, files: &[(&str, &str)]) -> (Workspace, ServerState) {
 
 /// The texts of `files` after renaming what stands at `at`, a text of the first
 /// one, to `new`.
-fn renamed(name: &str, files: &[(&str, &str)], at: &str, new: &str) -> Result<Vec<String>, String> {
+pub(super) fn renamed(
+    name: &str,
+    files: &[(&str, &str)],
+    at: &str,
+    new: &str,
+) -> Result<Vec<String>, String> {
     let (workspace, mut state) = server(name, files);
     let (file, text) = files[0];
     let (line, column) = place(text, at);
@@ -44,7 +49,7 @@ fn renamed(name: &str, files: &[(&str, &str)], at: &str, new: &str) -> Result<Ve
 }
 
 /// The line and the UTF-16 column of the first `at` in `text`.
-fn place(text: &str, at: &str) -> (u32, u32) {
+pub(super) fn place(text: &str, at: &str) -> (u32, u32) {
     let offset = text.find(at).expect("the place");
     let line = text[..offset].matches('\n').count();
     let start = text[..offset].rfind('\n').map_or(0, |found| found + 1);

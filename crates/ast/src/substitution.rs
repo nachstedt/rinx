@@ -40,6 +40,21 @@ pub struct SubstitutionDefinition {
     pub span: Option<Span>,
 }
 
+impl SubstitutionDefinition {
+    /// The text with inline markup that it stands for: none for a `unicode` or
+    /// an `image`.
+    ///
+    /// No walk over a document's inline content passes it, since each reference
+    /// has a copy; without a reference, this is the only place it stands in.
+    #[must_use]
+    pub fn text(&self) -> &[InlineNode] {
+        match &self.kind {
+            SubstitutionKind::Replace(inlines) => inlines,
+            SubstitutionKind::Unicode { .. } | SubstitutionKind::Image(_) => &[],
+        }
+    }
+}
+
 /// The substitution-only directive a [`SubstitutionDefinition`] embeds.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum SubstitutionKind {
@@ -94,6 +109,28 @@ mod tests {
 
         // Then
         assert_eq!(restored, definition);
+    }
+
+    #[test]
+    fn test_text_is_what_a_replace_definition_holds() {
+        // Given
+        let text = vec![InlineNode::Text("reStructuredText".to_string())];
+        let definition = |kind| SubstitutionDefinition {
+            name: "reST".to_string(),
+            kind,
+            span: None,
+        };
+        let unicode = SubstitutionKind::Unicode {
+            text: "x".to_string(),
+            trim: TrimSides::default(),
+        };
+
+        // When / Then
+        assert_eq!(
+            definition(SubstitutionKind::Replace(text.clone())).text(),
+            text
+        );
+        assert!(definition(unicode).text().is_empty());
     }
 
     #[test]
