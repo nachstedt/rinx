@@ -376,3 +376,21 @@ fn test_a_configuration_changed_unreported_is_read_again_on_the_first_report() {
     // Then
     assert!(project_labels(&mut state, 0).is_empty());
 }
+
+#[test]
+fn test_a_linked_file_created_unreported_is_found_on_the_first_report() {
+    // Given
+    let page = "# Home\n\n[x](data.csv)\n";
+    let conf = "extensions = ['myst_parser']\n";
+    let files = [("conf.py", conf), ("index.md", page)];
+    let (workspace, mut state) = scanned("missed_linked", &files);
+    handle_notification(&mut state, workspace.open("index.md", page));
+    render_all(&mut state);
+
+    // When
+    workspace.write("data.csv", "a\n");
+    let messages = catch_up(&workspace, &mut state);
+
+    // Then
+    assert_eq!(workspace.codes_for(&messages, "index.md"), Some(Vec::new()));
+}

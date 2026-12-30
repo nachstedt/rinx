@@ -689,6 +689,9 @@ incompatible ways.
 - The editor preview shows an image, or a `rinx_site`'s stylesheet, template or
   entity template, edited on the disk at once, rather than the version from
   before the edit until the page was loaded or rendered again.
+- The language server notices when a file that a Markdown link leads to, or a
+  `:loading: embed` image, is created, deleted or renamed. Before, a missing one
+  stayed reported, and a deleted one unreported, until a document was edited.
 - The language server catches up with files changed before the editor began to
   report changes, such as one renamed while VS Code was still starting, instead
   of showing references as they were until the file changed again.

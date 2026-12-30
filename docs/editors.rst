@@ -83,7 +83,7 @@ The server behaves the same in every editor. :ref:`vscode-diagnostics` describes
 - Folding of sections, directives, comments, literal blocks and tables, and the names the markup writes coloured by kind (semantic tokens). The Neovim snippet above links each kind's highlight group to a standard one; elsewhere, a theme colours ``directive``, ``option``, ``role``, ``reference`` and ``substitution`` tokens as it chooses.
 - Reading a Sphinx project's ``conf.py``, and the extensions it declares (see :ref:`vscode-sphinx-projects`).
 - Inventories that ``intersphinx_mapping`` names as files (see :ref:`vscode-intersphinx`).
-- Watching the workspace for files changed by other programs, when the editor announces that it watches files for a server.
+- Watching the workspace for files created, changed or deleted by other programs, when the editor announces that it watches files for a server. In any other editor, the server looks again for the files that links and embedded images name when a document is opened.
 
 What only VS Code has
 ---------------------

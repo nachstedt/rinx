@@ -114,6 +114,8 @@ pub fn handle_notification(state: &mut ServerState, notification: Notification) 
                 document.text,
                 &document.language_id,
             );
+            // For a client that does not watch files.
+            state.look_for_named_files();
             state.refresh(&document.uri)
         }
         DidChangeTextDocument::METHOD => {

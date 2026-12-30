@@ -16,6 +16,7 @@
 //! the thread scanning the workspace beside the loop; the file-system
 //! events the client reports reach [`state`] like any other notification, and
 //! [`missed_changes`] finds those made before the client watched.
+//! [`file_presence`] knows which files are there that documents only name.
 //! [`check`] drives the same state in-process over a whole folder, for
 //! measuring a corpus rather than serving an editor.
 
@@ -24,6 +25,7 @@ mod byte_order_mark;
 mod check;
 mod completions;
 mod conf_runs;
+mod file_presence;
 mod foreign;
 mod handlers;
 mod inventories;
@@ -78,6 +80,8 @@ mod definition_tests;
 mod document_symbol_tests;
 #[cfg(test)]
 mod entity_tests;
+#[cfg(test)]
+mod file_presence_tests;
 #[cfg(test)]
 mod folding_range_tests;
 #[cfg(test)]

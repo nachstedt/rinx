@@ -226,6 +226,8 @@ impl Definitions<'_> {
 #[derive(Debug)]
 struct Fold {
     index: ProjectIndex,
+    /// The paths Markdown links name that are no document.
+    maybe_files: BTreeSet<String>,
     diagnostics: BTreeMap<String, Vec<Diagnostic>>,
     failures: BTreeMap<String, Vec<Diagnostic>>,
 }
@@ -545,7 +547,8 @@ impl Project {
     }
 
     /// Which version of the project's documents the project index folds: it
-    /// changes whenever a document's analysis does, and only then.
+    /// changes whenever a document's analysis does, an inventory, or which of
+    /// the files that links name there are, and only then.
     #[must_use]
     pub fn generation(&self) -> u64 {
         self.generation
@@ -558,6 +561,27 @@ impl Project {
         }
         self.uses.clear();
         self.generation += 1;
+    }
+
+    /// Looks up again which of the files that Markdown links name there are,
+    /// which changes the index when one came or went — without folding again,
+    /// since nothing else in the index depends on it.
+    pub fn look_for_linked_files(&mut self) {
+        let Some(fold) = self.fold.as_mut().filter(|it| !it.maybe_files.is_empty()) else {
+            return;
+        };
+        let above = files_above_root(&self.documents, &self.model);
+        let paths = fold.maybe_files.iter();
+        let linked: BTreeSet<String> = paths
+            .filter(|path| is_linked_file(path, &self.model, &above))
+            .cloned()
+            .collect();
+        if linked != fold.index.linked_files {
+            fold.index.linked_files = linked;
+            // A link that leads to no file may name a label.
+            self.uses.clear();
+            self.generation += 1;
+        }
     }
 
     /// The documents whose latest parse read the file at `path`, or a file
@@ -790,13 +814,8 @@ fn fold_documents<'f>(
             &model.index_settings(root_doc),
             &model.settings.parse.schema,
         );
-        let above: BTreeMap<PathBuf, PathBuf> = documents
-            .iter()
-            .flat_map(|(doc_path, indexed)| model.files_above_root(doc_path, &indexed.required))
-            .collect();
-        build.link_files(|path| {
-            model.serves_download(path, |file| above.contains_key(file) || file.is_file())
-        });
+        let above = files_above_root(documents, model);
+        build.link_files(|path| is_linked_file(path, model, &above));
         let mut index = build.index;
         index
             .domain_indices
@@ -807,10 +826,30 @@ fn fold_documents<'f>(
         index.external_inventories = std::mem::take(external);
         Fold {
             index,
+            maybe_files: build.maybe_files,
             diagnostics: by_document(build.diagnostics),
             failures: by_document(build.failures),
         }
     })
+}
+
+/// The files above the source root that any of `documents` names, by where the
+/// index has them ([`ProjectModel::files_above_root`]).
+fn files_above_root(
+    documents: &BTreeMap<String, IndexedDocument>,
+    model: &ProjectModel,
+) -> BTreeMap<PathBuf, PathBuf> {
+    documents
+        .iter()
+        .flat_map(|(doc_path, indexed)| model.files_above_root(doc_path, &indexed.required))
+        .collect()
+}
+
+/// Whether a Markdown link to `path`, which is no document, leads to a file:
+/// one the build declares or, where none does, one on the disk or `above` the
+/// source root.
+fn is_linked_file(path: &str, model: &ProjectModel, above: &BTreeMap<PathBuf, PathBuf>) -> bool {
+    model.serves_download(path, |file| file.is_file() || above.contains_key(file))
 }
 
 /// `reported`, collected by the document each finding is about.
