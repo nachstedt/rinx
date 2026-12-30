@@ -193,6 +193,29 @@ fn test_a_finished_line_keeps_the_backticks_of_what_is_replaced() {
 }
 
 #[test]
+fn test_a_line_loses_what_an_editor_closed_and_nothing_else() {
+    // Given
+    let cases = [
+        ("> ```{no¦}`", Some("> ```{note}")),
+        ("```{¦```", Some("```{note}")),
+        (":::{no¦}::: ", Some(":::{note}")),
+        ("```{no¦}", None),
+        ("```{no¦} ", None),
+        ("```{no¦} a`", None),
+        ("a {no¦}`", None),
+    ];
+
+    for (marked, expected) in cases {
+        // When
+        let cursor = marked.chars().position(|c| c == '¦').expect("a cursor");
+        let line = line_without_closers(&marked.replacen('¦', "", 1), cursor);
+
+        // Then
+        assert_eq!(line.as_deref(), expected, "{marked}");
+    }
+}
+
+#[test]
 fn test_a_directive_name_says_what_is_still_to_be_written() {
     // Given
     let cases = [

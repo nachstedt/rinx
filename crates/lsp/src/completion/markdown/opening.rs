@@ -222,6 +222,21 @@ fn finished_info(chars: &[char], from: usize, character: char, length: usize) ->
     format!(" {kept}")
 }
 
+/// `line` with a finished name for the one typed at `cursor` behind a fence, if an
+/// editor closed that by itself: what it wrote keeps the parser from finding the
+/// end of the block.
+#[must_use]
+pub fn line_without_closers(line: &str, cursor: usize) -> Option<String> {
+    let chars: Vec<char> = line.chars().collect();
+    let cursor = cursor.min(chars.len());
+    let brace = name_brace(&chars, cursor)?;
+    let (_, character, _) = fence_before(&chars, brace)?;
+    let end = name_end(&chars, cursor);
+    let behind = end + usize::from(chars.get(end) == Some(&'}'));
+    let is_paired = paired_end(&chars, behind, character)? > behind;
+    is_paired.then(|| text(&chars[..brace]) + "{note}")
+}
+
 fn directive_name(chars: &[char], cursor: usize, is_closed: bool) -> Option<Opening> {
     let brace = name_brace(chars, cursor)?;
     let (fence, character, length) = fence_before(chars, brace)?;
@@ -232,6 +247,8 @@ fn directive_name(chars: &[char], cursor: usize, is_closed: bool) -> Option<Open
     // the fence. A block that has its end is made a directive by the name alone.
     let (rest, replaced_end) = match paired_end(chars, behind, character) {
         Some(paired) if !is_closed => (FenceRest::Nothing, paired),
+        // They go, and the `}` with them.
+        Some(paired) if paired > behind => (FenceRest::Argument, paired),
         _ if has_brace => (FenceRest::Closed, end),
         _ => (FenceRest::Argument, end),
     };
@@ -371,6 +388,12 @@ fn role_brace(chars: &[char], end: usize) -> Option<usize> {
 /// written yet.
 fn role_name(chars: &[char], cursor: usize, unused: usize) -> Option<Opening> {
     let brace = name_brace(chars, cursor)?;
+    // Behind a fence it names a directive, though backticks follow it.
+    let margin = text(&chars[..brace]);
+    let margin = margin.trim_start_matches(|c: char| c.is_whitespace() || c == '>');
+    if margin.len() >= 3 && margin.chars().all(|c| c == '`') {
+        return None;
+    }
     let end = name_end(chars, cursor);
     let has_brace = chars.get(end) == Some(&'}');
     let closed = has_brace && chars.get(end + 1) == Some(&'`');

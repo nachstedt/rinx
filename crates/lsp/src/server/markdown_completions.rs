@@ -19,9 +19,10 @@ use crate::completion::{
     Destination, DestinationContext, DirectiveContext, DirectiveVocabulary, FenceRest, Opened,
     ProbeEnd, ProbedLink, RoleContext, RoleNameContext, RoleVocabulary, TextFormat,
     directive_items, file_items, front_matter_at, front_matter_items, is_fence_closed,
-    is_readable_name, is_scoped, language_items, longer_fences_around, longest_backtick_run,
-    markdown_role_insertion, noqa_code_at, noqa_code_items, openings, option_line, probe_text,
-    probed_link, role_name_items, scheme_items, substitution_items, written_destination,
+    is_readable_name, is_scoped, language_items, line_without_closers, longer_fences_around,
+    longest_backtick_run, markdown_role_insertion, noqa_code_at, noqa_code_items, openings,
+    option_line, probe_text, probed_link, role_name_items, scheme_items, substitution_items,
+    written_destination,
 };
 use crate::diagnostics::parse_prefix;
 use crate::position::{char_index_of, line_range};
@@ -128,8 +129,14 @@ impl ServerState {
         let delimiters = self.myst_config(place)?.sub_delimiters;
         let delimiters = (delimiters.open, delimiters.close);
         let syntax = &self.tracked.get(place.uri)?.parsed.source_map.syntax;
-        let is_closed = is_fence_closed(place.lines, syntax, place.line);
         let written = place.lines[place.line];
+        let is_closed = match line_without_closers(written, place.cursor) {
+            Some(line) => {
+                let parsed = self.probe(place, text, &line, ProbeEnd::Document)?;
+                is_fence_closed(place.lines, &parsed.source_map.syntax, place.line)
+            }
+            None => is_fence_closed(place.lines, syntax, place.line),
+        };
         let longest_run = longest_backtick_run(text);
         // Behind these a `{` starts the attributes of a link, a text or an image.
         let is_behind_markup = |name: &RoleNameContext| {

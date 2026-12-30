@@ -433,6 +433,8 @@ fn test_nothing_is_offered_in_a_code_span_wherever_it_starts_and_ends() {
         "`a\n<project:#in¦\nb` c",
         "```{no¦te} text```",
         "```{no¦} `x` b```",
+        "```{no¦} `x`",
+        "> ```{no¦} title `x` b",
         "````{no¦te} a ``` b````",
         "```{image} im¦g.png```",
         "```py¦``` a",
@@ -458,6 +460,38 @@ fn test_what_is_chosen_takes_the_place_of_what_an_editor_closed() {
         ("```{no¦}`", "note", "```{note}\n$0\n```"),
         ("```{no¦}```", "note", "```{note}\n$0\n```"),
         (":::{no¦}:::", "note", ":::{note}\n$0\n:::"),
+        ("~~~{no¦}~~~", "note", "~~~{note}\n$0\n~~~"),
+        // A block that has its end below gets no second one.
+        ("```{no¦}`\na\n```", "note", "```{note}\na\n```"),
+        ("```{no¦}```\na\n```", "note", "```{note}\na\n```"),
+        ("```{no¦`\na\n```", "note", "```{note}\na\n```"),
+        ("~~~{no¦}~~~\na\n~~~", "note", "~~~{note}\na\n~~~"),
+        (":::{no¦}:::\na\n:::", "note", ":::{note}\na\n:::"),
+        ("> ```{no¦}`\n> a\n> ```", "note", "> ```{note}\n> a\n> ```"),
+        (
+            "````{tip}\n```{no¦}`\na\n```\n````",
+            "note",
+            "````{tip}\n```{note}\na\n```\n````",
+        ),
+        (
+            "::::{tip}\n:::{no¦}:::\na\n:::\n::::",
+            "note",
+            "::::{tip}\n:::{note}\na\n:::\n::::",
+        ),
+        // The end below is not its own.
+        (
+            "````{tip}\n```{no¦}`\n````",
+            "note",
+            "````{tip}\n```{note}\n$0\n```\n````",
+        ),
+        (
+            "```{no¦}`\n\n```python\na\n```",
+            "note",
+            "```{note}\n$0\n```\n\n```python\na\n```",
+        ),
+        ("```{no¦}`\n\na", "note", "```{note}\n$0\n```\n\na"),
+        ("~~~{no¦}~~~\n\na", "note", "~~~{note}\n$0\n~~~\n\na"),
+        (":::{no¦}:::\n\na", "note", ":::{note}\n$0\n:::\n\na"),
         ("```py¦`", "python", "```python"),
         ("```{image} m¦`", "my pic.png", "```{image} my pic.png"),
     ];
