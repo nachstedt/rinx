@@ -373,6 +373,8 @@ pub struct ParseCtx<'a> {
     /// before — not inside a table's cell, whose lines are rows of the
     /// table. See [`Self::in_table_cell`].
     writable_suppressions: bool,
+    /// See [`Self::for_quoted_text`].
+    is_quoted_text: bool,
 }
 
 /// The map a context built without a schema points at.
@@ -440,6 +442,7 @@ impl<'a> ParseCtx<'a> {
             section_titles: SectionTitles::Allowed,
             nesting: 0,
             writable_suppressions: true,
+            is_quoted_text: false,
         }
     }
 
@@ -1136,6 +1139,42 @@ impl<'a> ParseCtx<'a> {
         }
     }
 
+    /// The context for reading a text in `format` that an error block in the
+    /// lines of this one quotes, inside `level` of them, to learn what it says.
+    ///
+    /// It has the configuration of the document but adds nothing to it: what the
+    /// text defines goes to `roles` and `markdown`, no place in it is recorded,
+    /// and it reads no files.
+    #[must_use]
+    pub(crate) fn for_quoted_text<'b>(
+        &'b self,
+        format: SourceFormat,
+        level: usize,
+        roles: &'b DocumentRoles,
+        markdown: &'b MarkdownState,
+    ) -> ParseCtx<'b> {
+        ParseCtx {
+            default_domain: self.default_domain,
+            schema: self.schema,
+            format,
+            config: self.config,
+            page_myst: self.page_myst_in(format),
+            configured_default_role: self.configured_default_role,
+            document_roles: Some(roles),
+            markdown: Some(markdown),
+            origin: None,
+            nesting: self.nesting + level,
+            is_quoted_text: true,
+            ..ParseCtx::default()
+        }
+    }
+
+    /// Whether the lines being parsed are a text that an error block quotes.
+    #[must_use]
+    pub(crate) const fn is_quoted_text(&self) -> bool {
+        self.is_quoted_text
+    }
+
     /// The context for a nested parse over a text written otherwise than it
     /// reads, such as with escapes: all of it is reported at `local_column` of
     /// `local_line`, where it starts.
@@ -1258,6 +1297,7 @@ impl<'a> ParseCtx<'a> {
             // Reading the fragment goes one level deeper still.
             nesting: self.nesting,
             writable_suppressions: self.writable_suppressions,
+            is_quoted_text: self.is_quoted_text,
         }
     }
 
@@ -1965,6 +2005,23 @@ mod tests {
             ctx.spliced(FileId::new(0)).section_titles(),
             SectionTitles::Allowed
         );
+    }
+
+    #[test]
+    fn test_for_quoted_text_is_as_deep_as_the_text_and_has_no_position() {
+        // Given
+        let (roles, markdown) = (DocumentRoles::default(), MarkdownState::default());
+        let ctx = ParseCtx::with_domain(Domain::C);
+
+        // When
+        let quoted = ctx.for_quoted_text(SourceFormat::Markdown, 2, &roles, &markdown);
+
+        // Then
+        assert!(quoted.is_quoted_text() && !ctx.is_quoted_text());
+        assert_eq!(quoted.format(), SourceFormat::Markdown);
+        assert_eq!(quoted.default_domain, Domain::C);
+        assert_eq!(quoted.nesting_left(), ctx.nesting_left() - 2);
+        assert_eq!(quoted.position(0, 0), None);
     }
 
     #[test]

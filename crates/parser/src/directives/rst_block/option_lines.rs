@@ -98,6 +98,18 @@ pub(in crate::directives) fn scan_option_lines(
     (options, index)
 }
 
+/// The names and values of the options that `text`, all below the name of a
+/// directive nothing is known about, starts with, and what is behind them.
+pub(in crate::directives) fn split_field_options(text: &str) -> (Vec<(String, String)>, String) {
+    let lines: Vec<String> = text.lines().map(ToString::to_string).collect();
+    if !lines.first().is_some_and(|line| is_field_marker(line)) {
+        return (Vec::new(), text.to_string());
+    }
+    let (options, end) = scan_option_lines(&lines);
+    let options = options.into_iter().map(|it| (it.name, it.value));
+    (options.collect(), lines[end..].join("\n"))
+}
+
 /// Whether `line` opens with a field marker — `:name:` followed by whitespace
 /// or the end of the line — by docutils' own `field_marker` pattern.
 ///
@@ -144,6 +156,30 @@ mod tests {
 
     fn lines(raw: &[&str]) -> Vec<String> {
         raw.iter().map(|s| (*s).to_string()).collect()
+    }
+
+    #[test]
+    fn test_split_field_options_ends_with_the_block_of_options() {
+        for (text, options, content) in [
+            (
+                ":a: b\n  c\n:d:\n\ne\n  f",
+                &[("a", "b c"), ("d", "")][..],
+                "e\n  f",
+            ),
+            (":a: b", &[("a", "b")], ""),
+            (":a:`b` c", &[], ":a:`b` c"),
+            ("", &[], ""),
+        ] {
+            // Given / When
+            let (found, rest) = split_field_options(text);
+
+            // Then
+            let found: Vec<_> = found
+                .iter()
+                .map(|(a, b)| (a.as_str(), b.as_str()))
+                .collect();
+            assert_eq!((&found[..], rest.as_str()), (options, content), "{text}");
+        }
     }
 
     #[test]

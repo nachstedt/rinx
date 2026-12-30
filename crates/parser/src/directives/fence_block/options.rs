@@ -3,7 +3,7 @@
 //! `_parse_directive_options`).
 
 use super::reader::FenceLine;
-use super::yaml::{YamlLine, YamlOption};
+use super::yaml::{YamlLine, YamlOption, read_options};
 use crate::directives::options::{OptionLine, ValueLine};
 use crate::indent::strip_indent;
 
@@ -53,6 +53,30 @@ pub(super) fn find_options(lines: &mut [FenceLine]) -> OptionBlock {
         end: 1 + below.take_while(|line| is_option_line(&line.text)).count(),
         form: OptionForm::Colons,
     }
+}
+
+/// The names and values of the options that `text`, the content of a directive's
+/// fence, starts with, and what is behind them. Options that cannot be read are
+/// a part of that.
+pub(in crate::directives) fn split_fence_options(text: &str) -> (Vec<(String, String)>, String) {
+    let below = text.lines().map(ToString::to_string);
+    let mut lines: Vec<FenceLine> = std::iter::once(String::new())
+        .chain(below)
+        .map(FenceLine::new)
+        .collect();
+    let found = find_options(&mut lines);
+    let Ok(read) = read_options(&found.yaml_lines(&lines)) else {
+        return (Vec::new(), text.to_string());
+    };
+    let options = read.options.into_iter().map(|option| {
+        let option = found.option_line(option, &lines);
+        (option.name, option.value)
+    });
+    let content: Vec<&str> = lines[found.end..]
+        .iter()
+        .map(|line| line.text.as_str())
+        .collect();
+    (options.collect(), content.join("\n"))
 }
 
 /// Takes the dashes and one space off the closing `line`, saying whether
@@ -206,7 +230,6 @@ fn written_text(lines: &[FenceLine], start: (usize, usize), end: (usize, usize))
 
 #[cfg(test)]
 mod tests {
-    use super::super::yaml::read_options;
     use super::*;
 
     /// A block with `written` below an empty opening line.
@@ -227,6 +250,27 @@ mod tests {
             .map(|option| found.option_line(option, &lines))
             .collect();
         (options, found.end)
+    }
+
+    #[test]
+    fn test_split_fence_options_reads_either_form() {
+        for (text, options, content) in [
+            (":a: 'b'\n:c:\nd\ne", &[("a", "b"), ("c", "")][..], "d\ne"),
+            ("---\na: b\n---\nd", &[("a", "b")], "d"),
+            (":a: 'b\nc", &[], ":a: 'b\nc"),
+            ("a", &[], "a"),
+            ("", &[], ""),
+        ] {
+            // Given / When
+            let (found, rest) = split_fence_options(text);
+
+            // Then
+            let found: Vec<_> = found
+                .iter()
+                .map(|(a, b)| (a.as_str(), b.as_str()))
+                .collect();
+            assert_eq!((&found[..], rest.as_str()), (options, content), "{text}");
+        }
     }
 
     #[test]

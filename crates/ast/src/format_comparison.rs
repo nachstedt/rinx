@@ -102,12 +102,18 @@ fn generated_id_of(entity: &Value) -> Option<String> {
     (!is_written && is_generated).then(|| id.as_str().to_string())
 }
 
-/// Writes each role that a refused one in `value` quotes as Markdown does. Any
-/// other text is the author's, who may write about roles.
+/// Writes each role that a refused one in `value` quotes as Markdown does, also
+/// in the name a glossary's term has from its text. Any other text is the
+/// author's, who may write about roles.
 fn respell_refused_roles(value: &mut Value) {
     match value {
         Value::Array(items) => items.iter_mut().for_each(respell_refused_roles),
         Value::Object(fields) => {
+            if fields.get("text").is_some_and(holds_refused_role)
+                && let Some(name) = fields.get_mut("name")
+            {
+                respell_roles(name);
+            }
             for (name, field) in fields {
                 if name == "RefusedRole" {
                     respell_roles(field);
@@ -117,6 +123,17 @@ fn respell_refused_roles(value: &mut Value) {
             }
         }
         _ => {}
+    }
+}
+
+/// Whether a refused role stands in `value`, at any depth.
+fn holds_refused_role(value: &Value) -> bool {
+    match value {
+        Value::Array(items) => items.iter().any(holds_refused_role),
+        Value::Object(fields) => fields
+            .iter()
+            .any(|(name, field)| name == "RefusedRole" || holds_refused_role(field)),
+        _ => false,
     }
 }
 
@@ -262,6 +279,21 @@ mod tests {
         ]);
         assert_eq!(rst(&nodes), expected);
         assert_eq!(comparable_nodes(&nodes, SourceFormat::Markdown), nodes);
+    }
+
+    #[test]
+    fn test_a_term_is_named_by_the_refused_role_in_its_text() {
+        // Given
+        let term = |name: &str, text: Value| json!({"name": name, "text": [{"Strong": [text]}]});
+        let refused = |text: &str| json!({"RefusedRole": {"text": text}});
+
+        // When / Then
+        assert_eq!(
+            rst(&term(":nope:`x`", refused(":nope:`x`"))),
+            term("{nope}`x`", refused("{nope}`x`"))
+        );
+        let written = term(":nope:`x`", json!({"Literal": ":nope:`x`"}));
+        assert_eq!(rst(&written), written);
     }
 
     #[test]

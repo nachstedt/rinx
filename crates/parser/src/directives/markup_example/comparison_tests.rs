@@ -213,3 +213,109 @@ fn test_an_ignored_role_is_a_part_of_the_text_around_it() {
     // Then
     assert_eq!(document.diagnostics, []);
 }
+
+#[test]
+fn test_the_same_mistake_in_both_is_equal() {
+    for (rst, myst) in [
+        (
+            ".. x::\n\n   .. note:: a",
+            "````{x}\n```{note} a\n```\n````",
+        ),
+        (
+            ".. x::\n\n   .. y::\n\n      .. note:: a",
+            "`````{x}\n````{y}\n```{note} a\n```\n````\n`````",
+        ),
+        (
+            ".. grid::\n\n   .. x::\n\n      .. note:: a",
+            "`````{grid}\n````{x}\n```{note} a\n```\n````\n`````",
+        ),
+        (
+            ".. x::\n\n   .. c\n\n   `a <https://q>`_ :nope:`b`",
+            "```{x}\n[a](https://q) {nope}`b`\n```",
+        ),
+        (".. x:: a :nope:`b`", "~~~{x} a {nope}`b`\n~~~"),
+        (".. x::\n   :a: b\n\n   c", "```{x}\n:a: b\nc\n```"),
+        (
+            ".. x::\n   :a: b\n\n   .. note:: c",
+            "````{x}\n---\na: b\n---\n```{note} c\n```\n````",
+        ),
+        (
+            ".. list-table:: a :nope:`b`\n\n   c",
+            "~~~{list-table} a {nope}`b`\nc\n~~~",
+        ),
+        (
+            ".. glossary::\n\n   a :nope:`b`\n      c",
+            "```{glossary}\na {nope}`b`\n  c\n```",
+        ),
+    ] {
+        // Given / When / Then
+        assert_eq!(difference(rst, myst), None, "{rst}");
+    }
+}
+
+#[test]
+fn test_what_an_unknown_directive_says_counts() {
+    for (rst, myst, words) in [
+        (
+            ".. x::\n\n   .. note:: a",
+            "````{x}\n```{note} b\n```\n````",
+            "`body` \"```{note} b\\n```\", but the reStructuredText `body` \".. note:: a\"",
+        ),
+        (
+            ".. x::\n\n   .. y::\n\n      .. note:: a",
+            "`````{x}\n````{y}\n```{note} b\n```\n````\n`````",
+            "`body` \"```{note} b\\n```\", but the reStructuredText `body` \".. note:: a\"",
+        ),
+        (
+            ".. x::\n\n   graph LR;\n     A --> B;",
+            "```{x}\ngraph LR;\n  A --> C;\n```",
+            "`body` \"graph LR;\\n  A --> C;\", but the reStructuredText `body` \"graph LR;\\n  A --> B;\"",
+        ),
+        (
+            ".. x:: a",
+            "```{x} b\n```",
+            "`argument` \"b\", but the reStructuredText `argument` \"a\"",
+        ),
+        (
+            ".. x::\n   :a: b\n\n   d",
+            "```{x}\n:a: c\n\nd\n```",
+            "`a` \"c\", but the reStructuredText `a` \"b\"",
+        ),
+    ] {
+        // Given / When / Then
+        assert_eq!(difference(rst, myst).as_deref(), Some(words), "{rst}");
+    }
+    assert!(difference(".. x:: a", "```{y} a\n```").is_some());
+    assert!(difference(".. x::\n   :a: b", "```{x}\n:c: b\n```").is_some());
+}
+
+#[test]
+fn test_what_is_read_to_compare_it_leaves_nothing_behind() {
+    // Given
+    let page = |rst: &str, myst: &str| {
+        format!(
+            ".. markup-example::\n\n   .. rst-example::\n\n      .. x::\n\n         {rst}\n\n   \
+             .. myst-example::\n\n      ````{{x}}\n      {myst}\n      ````\n"
+        )
+    };
+    let text = page(".. y:: *a", "~~~{y} \\*a\n      ~~~\n      % b");
+
+    // When
+    let parsed = parse("test.rst", &text, &ParseCtx::default());
+
+    // Then
+    let codes = parsed.document.diagnostics.iter();
+    let codes: Vec<_> = codes.map(|found| found.code.as_str()).collect();
+    assert!(
+        codes
+            .iter()
+            .filter(|code| **code == "directive.unknown")
+            .count()
+            == 2,
+        "{codes:?}"
+    );
+    assert!(
+        !codes.contains(&"inline.unclosed-start-string"),
+        "{codes:?}"
+    );
+}

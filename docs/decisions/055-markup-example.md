@@ -34,6 +34,12 @@ and the result once below them.
   id of an entity that has none in its source. The twin test of the parser uses the same
   function. So the same mistake in both sources counts as equal and is reported at both.
   Comments do not count, nor does where a parser splits a text, as at an ignored role.
+- **What an error block quotes is compared by what it says.** The content of an unknown
+  directive is kept as text, in which a `.. note::` is spelled as its format does. Where the
+  two texts differ, each is read in its own format and they are equal if they give the same.
+  So are the argument, that of a directive with a mistake included, and each option. This
+  reading is for the comparison alone: it reports nothing, opens no files and leaves nothing
+  in the document. Leaving the content out instead would hide a real difference in it.
 - **Links are compared by their address.** How reStructuredText says it does not show, so
   these equal `[a](b)`: an embedded address, Markdown's `<b>` where the text is the
   address, a `.. _a: b`, the anonymous `a__` with its `__ b`, an alias of any of them, and
@@ -69,6 +75,15 @@ and the result once below them.
   example, and the `:target: name_` of an image. So is a link to a place or a page, by a
   name, `__`, `:ref:` or `:doc:`, beside a `[a](#b)` or `[a](b.md)`, which is another node.
   A name with two addresses is ambiguous and stays a difference too.
+- The content of an unknown directive is read without the page around it. A `[name]` there
+  whose definition stands elsewhere on the page is a difference to a link with its address.
+  Since rinx cannot know whether the content is markup, two texts are also equal that only
+  read the same as markup: `*a*` and `_a_`, or more blank lines between two paragraphs.
+- The content of a directive with a mistake does not count, so a difference in it is not
+  reported. Inside an unknown directive, files are not opened for the reading, so of an
+  `include`, a `literalinclude` or a `csv-table` with a `:file:` only the argument is
+  compared. Nor does what gives no node count there: a comment, or an option that the
+  directive does not know.
 - Substitutions are resolved only when the whole page is read, so after the comparison. A
   `|name|` beside the text it stands for is reported.
 - The tabs are a named group for a screen reader. The `sd-tab-set` element has the role,
