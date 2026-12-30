@@ -15,6 +15,7 @@ mod reader;
 mod yaml;
 
 pub(crate) use marker::{FenceMarker, read_bare_fence_marker, read_fence_marker};
+pub(in crate::directives) use options::split_fence_options;
 pub(crate) use parse::{parse_fence_blocks, parse_fence_directive};
 
 #[cfg(test)]

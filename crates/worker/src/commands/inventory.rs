@@ -85,8 +85,9 @@ fn document_entries(index: &ProjectIndex) -> Vec<InventoryEntry> {
 /// One `std:label` per internal target, showing the title a bare `:ref:`
 /// shows. Unlike Sphinx, a label with no title is listed too (showing its
 /// name): a `:name:`d directive is still worth linking to from another site,
-/// and the author of that link can always give it a title. An external target names someone else's page, and the index never holds
-/// one, so there is nothing of it to list.
+/// and the author of that link can always give it a title. An external
+/// target names someone else's page, and the index never holds one, so there
+/// is nothing of it to list.
 fn label_entries(index: &ProjectIndex) -> Vec<InventoryEntry> {
     index
         .targets

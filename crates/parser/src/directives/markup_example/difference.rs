@@ -63,7 +63,11 @@ fn has_named_fields(fields: &Map<String, Value>) -> bool {
 
 /// The difference between two values of the field `name`, either of which may
 /// be missing.
-fn difference_of_field(name: &str, first: Option<&Value>, second: Option<&Value>) -> Difference {
+pub(super) fn difference_of_field(
+    name: &str,
+    first: Option<&Value>,
+    second: Option<&Value>,
+) -> Difference {
     match (first, second) {
         (Some(first), Some(second)) if first.is_object() || first.is_array() => {
             difference_of(first, second)

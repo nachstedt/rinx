@@ -20,6 +20,7 @@ mod substitution_marker;
 
 pub(crate) use body::collect_directive_body;
 pub(crate) use marker::opens_directive;
+pub(in crate::directives) use option_lines::split_field_options;
 #[cfg(test)]
 pub(in crate::directives) use option_lines::{option_line, scan_option_lines};
 pub(crate) use parse::try_parse_directive;

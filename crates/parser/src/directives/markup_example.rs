@@ -11,6 +11,7 @@ use rinx_ast::{
     CodeBlock, Diagnostic, DiagnosticCode, Directive, InlineNode, MarkupExample, Named, Node,
     RstExample, SourceFormat, Span, TargetName, comparable_nodes,
 };
+use serde_json::Value;
 
 use crate::blocks::report_refused_roles;
 use crate::diagnostics::Diagnostics;
@@ -30,11 +31,12 @@ use super::spec::{Arguments, ContentRule, DirectiveSpec};
 mod comparison_tests;
 mod difference;
 mod links;
+mod quoted_texts;
 mod shown_nodes;
 mod texts;
 
-use difference::first_difference;
 use links::unify_links;
+use quoted_texts::difference_of_results;
 use shown_nodes::remove_comments;
 use texts::join_neighbouring_texts;
 
@@ -286,22 +288,30 @@ fn report_unexpected(
     }
 }
 
+/// The result `nodes` of a source in `format` as a value that equals that of the
+/// same content in the other format.
+fn comparable_result(mut nodes: Vec<Node>, format: SourceFormat) -> Value {
+    remove_comments(&mut nodes);
+    unify_links(&mut nodes);
+    let mut nodes = comparable_nodes(&nodes, format);
+    join_neighbouring_texts(&mut nodes);
+    nodes
+}
+
 /// Reports, at the Markdown, that `myst` renders to something else than `rst`.
+/// Says nothing of an example that is only quoted.
 fn report_difference(
     rst: &RstExample,
     myst: &RstExample,
     invocation: &DirectiveInvocation<'_, '_>,
     diagnostics: &mut Diagnostics,
 ) {
-    let [of_rst, of_myst] = [rst, myst].map(|source| {
-        let mut nodes = source.body.clone();
-        remove_comments(&mut nodes);
-        unify_links(&mut nodes);
-        let mut nodes = comparable_nodes(&nodes, source.source.format());
-        join_neighbouring_texts(&mut nodes);
-        nodes
-    });
-    if let Some(difference) = first_difference(&of_rst, &of_myst) {
+    if invocation.ctx.is_quoted_text() {
+        return;
+    }
+    let [of_rst, of_myst] =
+        [rst, myst].map(|source| comparable_result(source.body.clone(), source.source.format()));
+    if let Some(difference) = difference_of_results(of_rst, of_myst, &invocation.ctx) {
         diagnostics.push(Diagnostic::at(
             DiagnosticCode::MarkupExampleResultsDiffer,
             format!(
