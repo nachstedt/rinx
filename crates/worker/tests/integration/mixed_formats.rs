@@ -124,7 +124,7 @@ fn outputs_with(name: &str, suffix: &str, text: &str, files: &[(&str, &str)]) ->
         "extract_doctests --input a.ast --output plan.json",
         "embed_assets --input a.ast --output embeds.json --image p.svg p.svg",
         "render --input a.ast --index p.index --doc-path a --output a.html --config site.toml \
-         --template page.html --embeds embeds.json --diagram-outdir diagrams --search \
+         --template page.html --embeds embeds.json --diagram-outdir diagrams \
          --search-output search.html",
     ] {
         reports += &folder.rinx(phase);

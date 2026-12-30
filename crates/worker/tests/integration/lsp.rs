@@ -1713,10 +1713,7 @@ fn test_lsp_refuses_an_unknown_argument() {
     // Then
     assert!(!output.status.success());
     let stderr = String::from_utf8_lossy(&output.stderr);
-    assert!(
-        stderr.contains("unknown argument '--socket=9000'"),
-        "{stderr}"
-    );
+    assert!(stderr.contains("unknown flag '--socket=9000'"), "{stderr}");
 }
 
 #[test]

@@ -160,7 +160,8 @@ pub(super) fn rinx(directory: &Path, args: &[&str]) -> (String, String) {
 }
 
 /// What parsing, indexing and rendering `documents` of `project` reports, each
-/// phase given `settings`, and the index `index_settings` besides.
+/// phase given `settings` (the later phases not those of parsing alone), and the index
+/// `index_settings` besides.
 pub(super) fn documents_build_findings(
     project: &Path,
     documents: &[&str],
@@ -168,6 +169,15 @@ pub(super) fn documents_build_findings(
     index_settings: &[&str],
     scratch: &Path,
 ) -> Findings {
+    // `--parse-file` and `--parse-config` are flags of `parse` alone.
+    let shared = if settings
+        .first()
+        .is_some_and(|flag| flag.starts_with("--parse-"))
+    {
+        &[]
+    } else {
+        settings
+    };
     let mut warnings = String::new();
     let mut asts = Vec::new();
     for document in documents {
@@ -181,7 +191,7 @@ pub(super) fn documents_build_findings(
     }
     let index = scratch.join("project.index");
     let output = ["index", "--output", index.to_str().expect("a UTF-8 path")];
-    let mut args = [&output, settings, index_settings, &["--inputs"]].concat();
+    let mut args = [&output, shared, index_settings, &["--inputs"]].concat();
     args.extend(asts.iter().map(String::as_str));
     let (_, stderr) = rinx(project, &args);
     warnings.push_str(&stderr);
@@ -211,7 +221,7 @@ pub(super) fn documents_build_findings(
                     "--template",
                     template.to_str().expect("a UTF-8 path"),
                 ],
-                settings,
+                shared,
             ]
             .concat(),
         );
