@@ -46,7 +46,7 @@ use super::constructs::{ConstructTally, DocumentConstructs};
 use super::discover::DiscoveredProject;
 use super::inventories::{Fetched, ProjectInventories};
 use super::model::{DEFAULT_ROOT_DOC, ProjectModel, ProjectSource};
-use super::references::{DocumentUses, Resolution, UseSite, UseTarget, resolve_uses};
+use super::references::{DocumentUses, Resolution, UseSite, UseTarget, html_link_to, resolve_uses};
 use super::strictness::Strictness;
 use super::symbols::{DocumentSymbols, SymbolCandidate};
 use crate::files::reads_at_or_under;
@@ -685,6 +685,25 @@ impl Project {
             .filter(|(used, _)| used == target)
             .map(|(_, site)| site.clone())
             .collect()
+    }
+
+    /// The first link of the documents' raw HTML that leads to `fragment` on
+    /// the page of the document `target` ([`html_link_to`]).
+    #[must_use]
+    pub fn html_link_to(
+        &self,
+        target: &str,
+        fragment: &str,
+    ) -> Option<(Option<PathBuf>, Position)> {
+        self.documents.iter().find_map(|(doc_path, indexed)| {
+            html_link_to(
+                doc_path,
+                &indexed.path,
+                &indexed.uses,
+                &self.model.source_root,
+                (target, fragment),
+            )
+        })
     }
 
     /// Resolves the uses of every document whose resolution is not kept, in

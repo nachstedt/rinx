@@ -11,8 +11,8 @@
 use std::cell::RefCell;
 
 use rinx_ast::{
-    BlockId, BlockKind, IgnoredRoleUse, ListedId, NameId, SourceMap, Span, SuppressionSite,
-    SyntaxBlock, SyntaxToken, TokenKind, TokenModifiers,
+    BlockId, BlockKind, HtmlLink, IgnoredRoleUse, ListedId, NameId, SourceMap, Span,
+    SuppressionSite, SyntaxBlock, SyntaxToken, TokenKind, TokenModifiers,
 };
 
 /// One document's source map, as it fills.
@@ -47,6 +47,12 @@ impl SyntaxRecorder {
             name: name.to_string(),
             span,
         });
+    }
+
+    /// Records a link that raw HTML writes to `href`, its tag at `span`.
+    pub(crate) fn html_link(&self, href: String, span: Span) {
+        let link = HtmlLink { href, span };
+        self.map.borrow_mut().html_links.push(link);
     }
 
     /// Records a name written as exactly the characters of `span`, yielding

@@ -16,7 +16,7 @@ use std::path::PathBuf;
 use rinx_ast::{
     EntityId, MarkdownTarget, Position, SyntaxTable, TargetName, entity_anchor, section_slug,
 };
-use rinx_index::{DefinitionKey, NameRange};
+use rinx_index::{DefinitionKey, NameRange, ProjectIndex};
 
 use crate::completion::{is_readable_name, written_destination};
 use crate::project::{ChangedLink, UseForm};
@@ -93,6 +93,17 @@ impl Renamed {
             Self::Label(name) => section_slug(name.as_str()) == id,
             Self::Equation(_) => false,
             Self::Entity(entity) => entity_anchor(entity.as_str()) == id,
+        }
+    }
+
+    /// The `id` by which the page defining this definition has it, as `index`
+    /// records it — what a link of raw HTML writes behind its `#`.
+    #[must_use]
+    pub fn anchor(&self, index: &ProjectIndex) -> Option<String> {
+        match self {
+            Self::Label(name) => Some(index.target_anchor(name).to_string()),
+            Self::Equation(name) => index.equations.get(name).map(|at| at.anchor.clone()),
+            Self::Entity(id) => Some(entity_anchor(id.as_str())),
         }
     }
 

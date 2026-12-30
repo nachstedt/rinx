@@ -18,9 +18,9 @@ use lsp_types::{
 };
 use rayon::prelude::*;
 use rinx_analyzer::DocumentAnalysis;
-use rinx_ast::{Position, Span, TargetName};
+use rinx_ast::{Position, SectionId, Span, TargetName};
 use rinx_entity::EntitySchema;
-use rinx_index::{NameRange, ProjectIndex};
+use rinx_index::{DefinitionKey, NameRange, ProjectIndex};
 use rinx_parser::PrefixParse;
 
 use super::projects::ProjectId;
@@ -329,6 +329,9 @@ impl ServerState {
         let Some(under_cursor) = under_cursor else {
             return Ok(None);
         };
+        for (renamed, _) in &named {
+            check_html_links(project, &target.doc_path, renamed)?;
+        }
         check_inside(&self.folders, &places)?;
         // A fragment two documents include holds each of its uses twice.
         places.sort_by_key(|placed| (placed.path.clone(), placed.place.start));
@@ -413,6 +416,34 @@ fn uses_by_name(
         named.push((renamed, project.uses_of(&other)));
     }
     named
+}
+
+/// Refuses when raw HTML links `renamed`, which the document `doc_path`
+/// defines, by its id: the HTML goes to the page as written, and only the line
+/// of its tag is known.
+fn check_html_links(
+    project: &mut Project,
+    doc_path: &str,
+    renamed: &Renamed,
+) -> Result<(), RenameRefusal> {
+    let Some(anchor) = renamed.anchor(project.project_index()) else {
+        return Ok(());
+    };
+    // A heading of this id keeps it under any name its label gets.
+    let heading = DefinitionKey::Section(SectionId::from_title(&anchor));
+    if project.definitions().site(doc_path, &heading).is_some() {
+        return Ok(());
+    }
+    let name = renamed.name().to_string();
+    match project.html_link_to(doc_path, &anchor) {
+        None => Ok(()),
+        Some((None, _)) => Err(RenameRefusal::InPrologOrEpilog { name }),
+        Some((Some(path), at)) => Err(RenameRefusal::Unplaced {
+            path,
+            line: at.line,
+            name,
+        }),
+    }
 }
 
 /// The documents of `project` that `texts`, the new texts of some files, change,

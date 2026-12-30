@@ -74,7 +74,8 @@ incompatible ways.
   `% noqa:` as a quick fix, folds Markdown's blocks and follows `{{ name }}` to its
   value in the front matter. In both formats a label may be renamed to a name with
   a colon, and a rename is refused that would make the text read differently or any
-  link of the project lead somewhere else than before.
+  link of the project lead somewhere else than before, or that would break a link
+  written in raw HTML, such as `<a href="#label">`.
 - The VS Code extension and the configurations for Neovim, Emacs and Helix take the
   Markdown of a project, with preview and scroll sync in VS Code. A README and any other
   Markdown outside a project stays as it was: it starts no server in VS Code, Neovim and

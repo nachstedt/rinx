@@ -498,3 +498,151 @@ fn test_rename_says_when_an_escape_writes_an_entity_s_own_id() {
         }
     }
 }
+
+/// A page with a label `my label`, before a heading it does not share its id
+/// with, followed by `body`.
+fn labelled(body: &str) -> String {
+    format!("(my label)=\n# Setup\n\n{body}\n")
+}
+
+/// What renaming `name` in `guide.md` to `new` says, over `files`.
+fn renaming(case: &str, files: &[(&str, &str)], name: &str, new: &str) -> Result<(), String> {
+    renamed(case, files, name, new).map(|_| ())
+}
+
+#[test]
+fn test_rename_is_refused_where_html_links_the_name() {
+    // Given — the raw HTML of the page, each with the line of its tag
+    let cases = [
+        ("<a href=\"#my-label\">b</a>", 4),
+        ("Text <a href=\"#my-label\">b</a> on.", 4),
+        ("<a href='#my-label'>b</a>", 4),
+        ("<a href=#my-label>b</a>", 4),
+        ("<A HREF=\"#my-label\">b</A>", 4),
+        ("<a class=\"x\" title=\"t\" href=\"#my-label\">b</a>", 4),
+        (
+            "<div>\n<p>\n<a\n  href=\"#my-label\"\n>b</a>\n</p>\n</div>",
+            6,
+        ),
+        ("Text <a\nhref=\"#my-label\">b</a> on.", 4),
+        ("<map><area href=\"#my-label\"></map>", 4),
+        ("<a href=\"#my%2Dlabel\">b</a>", 4),
+        ("<a href=\"&#35;my&#x2d;label\">b</a>", 4),
+        ("<a href=\" guide.html?x#my-label \">b</a>", 4),
+        ("<a href=\"./guide.html#my-label\">b</a>", 4),
+    ];
+    for (index, (body, line)) in cases.iter().enumerate() {
+        let guide = labelled(body);
+        let case = format!("md_rename_html_{index}");
+
+        // When
+        let refused = renaming(&case, &[("guide.md", &guide)], "my label", "other");
+
+        // Then
+        let refusal = refused.expect_err(body);
+        let expected = format!("'my label' is in what line {line} of ");
+        assert!(refusal.starts_with(&expected), "{body}: {refusal}");
+        assert!(refusal.contains("writes in HTML"), "{body}: {refusal}");
+    }
+}
+
+#[test]
+fn test_rename_is_refused_where_html_of_another_file_links_the_name() {
+    // Given — another page, a page in a folder, and a fragment a page includes
+    let guide = labelled("Text.");
+    let cases: [&[(&str, &str)]; 3] = [
+        &[("page.md", "# P\n\n<a href=\"guide.html#my-label\">b</a>\n")],
+        &[(
+            "sub/page.md",
+            "# P\n\n<a href=\"../guide.html#my-label\">b</a>\n",
+        )],
+        &[
+            ("page.md", "# P\n\n```{include} part.txt\n```\n"),
+            ("part.txt", "\n\n<a href=\"guide.html#my-label\">b</a>\n"),
+        ],
+    ];
+    for (index, others) in cases.iter().enumerate() {
+        let mut files = vec![("guide.md", guide.as_str())];
+        files.extend_from_slice(others);
+        let case = format!("md_rename_html_other_{index}");
+
+        // When
+        let refused = renaming(&case, &files, "my label", "other");
+
+        // Then
+        let refusal = refused.expect_err("a refusal");
+        let holder = others[others.len() - 1].0;
+        assert!(refusal.contains("line 3 of "), "{refusal}");
+        assert!(refusal.contains(holder), "{refusal}");
+    }
+}
+
+#[test]
+fn test_rename_is_refused_where_html_links_an_equation_or_an_entity_s_label() {
+    // Given — and a substitution that inserts such a link
+    let equation = "# G\n\n$$\nx\n$$ (euler)\n\n<a href=\"#equation-euler\">b</a>\n";
+    let substituted = "---\nmyst:\n  enable_extensions: [substitution]\n  substitutions:\n    \
+                       s: '<a href=\"#my-label\">b</a>'\n---\n\n(my label)=\n# Setup\n\n{{ s }}\n";
+    for (case, guide, name) in [
+        ("equation", equation, "euler"),
+        ("substitution", substituted, "my label"),
+    ] {
+        // When
+        let case = format!("md_rename_html_{case}");
+        let refused = renaming(&case, &[("guide.md", guide)], name, "other");
+
+        // Then
+        let refusal = refused.expect_err("a refusal");
+        assert!(refusal.contains("writes in HTML"), "{refusal}");
+    }
+}
+
+#[test]
+fn test_rename_keeps_going_past_html_that_no_rename_breaks() {
+    // Given — text that is no link, links to other places, and ids that HTML
+    // writes, which name nothing
+    let bodies = [
+        "`<a href=\"#my-label\">`",
+        "```html\n<a href=\"#my-label\">b</a>\n```",
+        "<!-- <a href=\"#my-label\">b</a> -->",
+        "Text <!-- <a href=\"#my-label\">b</a> --> on.",
+        "<script>\n'<a href=\"#my-label\">'\n</script>",
+        "<a href=\"#my-label-two\">b</a>",
+        "<a href=\"#My-Label\">b</a>",
+        "<a href=\"#my label\">b</a>",
+        "<a href=\"page.html#my-label\">b</a>",
+        "<a href=\"https://example.org/guide.html#my-label\">b</a>",
+        "<a data-href=\"#my-label\">b</a>",
+        "<link href=\"#my-label\">",
+        "<a id=\"my-label\" name=\"my-label\">b</a>",
+    ];
+    let page = "# P\n\n<a href=\"#my-label\">b</a>\n";
+    for (index, body) in bodies.iter().enumerate() {
+        let guide = labelled(body);
+        let files = [("guide.md", guide.as_str()), ("page.md", page)];
+        let case = format!("md_rename_html_kept_{index}");
+
+        // When
+        let refused = renaming(&case, &files, "my label", "other");
+
+        // Then
+        assert_eq!(refused, Ok(()), "{body}");
+    }
+}
+
+#[test]
+fn test_rename_keeps_going_where_a_heading_keeps_the_id_html_links() {
+    // Given — a label whose id is its heading's too
+    let guide = "(setup)=\n# Setup\n\n<a href=\"#setup\">b</a>\n";
+
+    // When
+    let refused = renaming(
+        "md_rename_html_heading",
+        &[("guide.md", guide)],
+        "setup",
+        "other",
+    );
+
+    // Then
+    assert_eq!(refused, Ok(()));
+}

@@ -7,8 +7,8 @@ use rinx_ast::{
     Span, TargetName,
 };
 use rinx_markdown::{
-    Attribute, AttributeName, HtmlAttribute, HtmlTag, Text, TextPositions, ZeroBasedPosition,
-    ZeroBasedSpan,
+    Attribute, AttributeName, HtmlAttribute, HtmlTag, HtmlToken, Text, TextPositions,
+    ZeroBasedPosition, ZeroBasedSpan, html_tokens,
 };
 
 use super::elements::{HtmlAdmonition, HtmlElement, html_elements};
@@ -58,6 +58,7 @@ impl InlineText<'_> {
     /// What the HTML `html` written at `written` becomes: an image, if it is the
     /// tag of one and the extension is on.
     pub(in crate::myst) fn html(&self, html: &str, written: ZeroBasedSpan) -> Lowered<'static> {
+        self.record_links(html, written);
         let raw = || Lowered::Node(InlineNode::RawHtml(html.to_string()));
         let elements = html_elements(html, self.ctx.markdown_syntax());
         let Some([HtmlElement::Image(tag)]) = elements.as_deref() else {
@@ -77,6 +78,17 @@ impl InlineText<'_> {
             let options = self.html_image(tag, self.span(written), own);
             Lowered::Node(InlineNode::InlineImage(Box::new(options)))
         })
+    }
+
+    /// Records each link that the raw HTML `html`, written at `written`,
+    /// makes.
+    fn record_links(&self, html: &str, written: ZeroBasedSpan) {
+        let start = self.offset_of(written.start);
+        for (tag, href) in links_of(html) {
+            let tag = start + tag.start..start + tag.end;
+            let place = self.written_at(tag).unwrap_or(written);
+            self.ctx.record_html_link(&href, self.span(place));
+        }
     }
 
     /// Whether an image of rinx can show the picture that `tag`, written at
@@ -124,6 +136,10 @@ impl Lowering<'_, '_> {
             HtmlElement::Admonition(_) => false,
         });
         if elements.is_empty() || hidden.count() > 0 {
+            for (tag, href) in links_of(&html) {
+                let span = places::span(placed(&tag, &positions), ctx);
+                ctx.record_html_link(&href, span);
+            }
             return vec![Node::RawHtml {
                 html: html.into_owned(),
                 block: None,
@@ -194,6 +210,24 @@ fn placed(range: &Range<usize>, positions: &TextPositions<'_>) -> ZeroBasedSpan 
     }
 }
 
+/// The bytes of each tag in `html` that a reader can follow, with its
+/// address. Those of a comment or a script are no tags, and HTML that ends
+/// within one is not read.
+fn links_of(html: &str) -> Vec<(Range<usize>, String)> {
+    let tokens = html_tokens(html).unwrap_or_default();
+    let links = tokens.into_iter().filter_map(|token| {
+        let HtmlToken::Opening(tag) = token else {
+            return None;
+        };
+        if !matches!(tag.name.as_str(), "a" | "area") {
+            return None;
+        }
+        let href = value_of(&tag, "href")?.to_string();
+        Some((tag.start..tag.start + tag.written.len(), href))
+    });
+    links.collect()
+}
+
 /// Where `tag` is written in a text with `positions`.
 fn tag_span(tag: &HtmlTag<'_>, positions: &TextPositions<'_>, ctx: &ParseCtx<'_>) -> Option<Span> {
     let range = tag.start..tag.start + tag.written.len();
@@ -202,7 +236,7 @@ fn tag_span(tag: &HtmlTag<'_>, positions: &TextPositions<'_>, ctx: &ParseCtx<'_>
 
 #[cfg(test)]
 mod tests {
-    use rinx_markdown::{BlockKind, HtmlToken, Options, html_tokens, parse};
+    use rinx_markdown::{BlockKind, Options, parse};
 
     use super::*;
 
@@ -212,6 +246,27 @@ mod tests {
             HtmlToken::Opening(tag) => tag,
             token => panic!("a tag: {token:?}"),
         }
+    }
+
+    #[test]
+    fn test_links_of_takes_the_addresses_of_the_tags_a_reader_follows() {
+        // Given
+        let html = "<!-- <a href=c> --><A HREF=x>a</a><area href='y'><link href=z><a id=i>";
+
+        // When
+        let links: Vec<_> = links_of(html)
+            .into_iter()
+            .map(|(tag, href)| (&html[tag], href))
+            .collect();
+
+        // Then
+        assert_eq!(
+            links,
+            [
+                ("<A HREF=x>", "x".to_string()),
+                ("<area href='y'>", "y".to_string())
+            ]
+        );
     }
 
     #[test]
