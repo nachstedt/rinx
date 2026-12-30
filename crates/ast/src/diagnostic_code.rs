@@ -1508,6 +1508,12 @@ diagnostic_codes! {
     /// (`intro.rst` and `intro.txt`); as in Sphinx, the first in name order
     /// is the document and the other is ignored.
     ConfDuplicateSource => "conf.duplicate-source",
+    /// `conf.py` could not be read as text: the file cannot be opened, it
+    /// declares an encoding other than UTF-8, ASCII, Latin-1 and
+    /// Windows-1252, or it holds bytes its encoding does not have. The
+    /// editor uses every setting's default, unless running `conf.py` is
+    /// allowed and succeeds.
+    ConfUnreadableFile => "conf.unreadable-file",
     /// Where the editor stopped reading `conf.py`, which Python could not
     /// run either: the settings after it keep their defaults.
     ConfSyntaxError => "conf.syntax-error",

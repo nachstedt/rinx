@@ -2524,6 +2524,14 @@ Two files that are one document under two source suffixes (``intro.rst`` and
 ``intro.txt``); as in Sphinx, the first in name order is the document and the
 other is ignored.
 
+conf.unreadable-file
+~~~~~~~~~~~~~~~~~~~~
+
+``conf.py`` could not be read as text: the file cannot be opened, it declares
+an encoding other than UTF-8, ASCII, Latin-1 and Windows-1252, or it holds
+bytes its encoding does not have. The editor uses every setting's default,
+unless running ``conf.py`` is allowed and succeeds.
+
 conf.syntax-error
 ~~~~~~~~~~~~~~~~~
 

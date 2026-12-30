@@ -14,7 +14,7 @@ use super::finding::MigrationFinding;
 use super::plan::{MigrationOptions, MigrationPlan, plan_migration};
 use crate::project::{
     CONF_RUN_TIMEOUT, ConfEvaluation, ConfEvaluations, Project, ProjectSource,
-    discover_projects_with, run_conf, scan_projects,
+    discover_projects_with, read_conf_source, run_conf, scan_projects,
 };
 
 /// The file that makes a directory a Sphinx project.
@@ -42,7 +42,8 @@ pub fn init_from_sphinx(directory: &Path, options: &InitOptions) -> Result<Migra
     let mut run_failure = None;
     let mut evaluations = ConfEvaluations::new();
     if let Some(python) = &options.python {
-        let conf_text = std::fs::read_to_string(&conf)?;
+        // The text discovery reads, so that it takes this run for the file's.
+        let conf_text = read_conf_source(&conf).text;
         let outcome = run_conf(python, &conf, CONF_RUN_TIMEOUT);
         if let Err(failure) = &outcome {
             run_failure = Some(MigrationFinding::ConfRunFailed {

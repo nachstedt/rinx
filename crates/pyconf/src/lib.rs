@@ -21,6 +21,7 @@
 //!
 //! # How it fits together
 //!
+//! [`decode_source`] turns a file's bytes into text as Python would.
 //! [`tokenize`] splits a module into tokens with Python's logical lines and
 //! indentation, scanning every string literal (f-strings with nested fields
 //! included) so the module is read correctly past it. [`read_literal`]
@@ -34,6 +35,7 @@
 //! would refuse is read up to the statement it fails in, and the failure is
 //! [`ModuleReading::error`].
 
+mod encoding;
 mod lexer;
 mod literal;
 mod module;
@@ -42,6 +44,7 @@ mod reading;
 mod token;
 mod value;
 
+pub use encoding::{DecodeError, DecodeErrorKind, decode_source};
 pub use lexer::{Tokenized, tokenize};
 pub use literal::read_literal;
 pub use module::read_module;

@@ -31,6 +31,7 @@ use rinx_ast::{Diagnostic, DiagnosticCode, Position, Span};
 use rinx_parser::{ParserConfig, load_parser_config};
 
 use super::conf_eval::{ConfEvaluation, ConfEvaluations};
+use super::conf_source::{ConfSource, read_conf_source};
 use super::model::{ProjectModel, ProjectSource};
 use super::needs::resolve_needs;
 use super::sphinx_conf::read_conf;
@@ -190,7 +191,8 @@ pub fn is_visible_under(root: &Path, path: &Path) -> bool {
 }
 
 /// The Sphinx project whose `conf.py` is in `directory`, if there is one. A
-/// `conf.py` that cannot be read configures nothing, as an empty one would.
+/// `conf.py` that cannot be read configures nothing, as an empty one would,
+/// which is reported unless running it succeeded.
 /// What running it found, in `evaluations`, is taken over reading it as long
 /// as the file is unchanged since; a run that failed is reported, and the
 /// file read.
@@ -199,7 +201,7 @@ fn sphinx_project_at(directory: &Path, evaluations: &ConfEvaluations) -> Option<
     if !conf.is_file() {
         return None;
     }
-    let text = fs::read_to_string(&conf).unwrap_or_default();
+    let ConfSource { text, fault } = read_conf_source(&conf);
     let evaluation = evaluations
         .get(&conf)
         .filter(|evaluation| evaluation.conf_text == text);
@@ -208,7 +210,14 @@ fn sphinx_project_at(directory: &Path, evaluations: &ConfEvaluations) -> Option<
         Ok(config) => (config, None),
         Err(finding) => (None, Some(finding)),
     };
-    let mut reading = read_conf(&text, run, parser_config);
+    let readable = if fault.is_some() { "" } else { &text };
+    let mut reading = read_conf(readable, run, parser_config);
+    // Python may well read what rinx cannot, so a run is asked for, and one
+    // that succeeds leaves nothing to report.
+    let unreadable = fault.is_some();
+    if run.is_none() {
+        reading.findings.extend(fault);
+    }
     if let Some(evaluation) = evaluation {
         reading.findings.extend(run_failure(evaluation));
     }
@@ -245,7 +254,7 @@ fn sphinx_project_at(directory: &Path, evaluations: &ConfEvaluations) -> Option<
         findings: reading.findings,
         conf_text: text,
         sources: Vec::new(),
-        wants_conf_run: reading.falls_short,
+        wants_conf_run: reading.falls_short || unreadable,
     })
 }
 
@@ -538,6 +547,63 @@ mod tests {
     }
 
     #[test]
+    fn test_discover_projects_reads_a_conf_py_in_the_encoding_it_declares() {
+        // Given — Latin-1 declared by a cookie, and UTF-8 behind a byte
+        // order mark
+        for (name, conf) in [
+            (
+                "conf_latin_1",
+                &b"# -*- coding: latin-1 -*-\nauthor = 'Ren\xe9'\nroot_doc = 'contents'\n"[..],
+            ),
+            ("conf_bom", b"\xef\xbb\xbfroot_doc = 'contents'\n"),
+        ] {
+            let root = temp_tree(name, &[("contents.rst", "x")]);
+            fs::write(root.join("conf.py"), conf).expect("conf.py");
+
+            // When
+            let projects = discover_projects(&root);
+
+            // Then
+            assert_eq!(projects[0].model.settings.root_doc, "contents");
+            assert_eq!(projects[0].findings, []);
+        }
+    }
+
+    #[test]
+    fn test_discover_projects_reports_a_conf_py_it_cannot_decode() {
+        // Given
+        for (name, conf, line) in [
+            (
+                "conf_unknown_encoding",
+                &b"# coding: shift_jis\nroot_doc = 'contents'\n"[..],
+                1,
+            ),
+            (
+                "conf_bad_bytes",
+                b"root_doc = 'contents'\nauthor = '\xe9'\n",
+                2,
+            ),
+        ] {
+            let root = temp_tree(name, &[("contents.rst", "x")]);
+            fs::write(root.join("conf.py"), conf).expect("conf.py");
+
+            // When
+            let projects = discover_projects(&root);
+
+            // Then — the defaults, said on the line at fault, and a run asked for
+            let project = &projects[0];
+            assert_eq!(project.model.settings.root_doc, "index");
+            let found: Vec<_> = project
+                .findings
+                .iter()
+                .map(|finding| (finding.code, finding.span.map(|span| span.start.line)))
+                .collect();
+            assert_eq!(found, [(DiagnosticCode::ConfUnreadableFile, Some(line))]);
+            assert!(project.wants_conf_run);
+        }
+    }
+
+    #[test]
     fn test_discover_projects_gives_a_file_to_the_nearest_project() {
         // Given
         let root = temp_tree(
@@ -813,6 +879,34 @@ mod tests {
                 .config_files
                 .contains(&root.join("paths.py"))
         );
+    }
+
+    #[test]
+    fn test_discover_projects_takes_a_run_of_a_conf_py_it_cannot_decode() {
+        // Given — Python read the encoding rinx does not know
+        let conf = "# coding: iso-8859-15\nexclude_patterns = ['drafts']\n";
+        let root = temp_tree(
+            "conf_undecodable_ran",
+            &[
+                ("conf.py", conf),
+                ("index.rst", "x"),
+                ("drafts/wip.rst", "x"),
+            ],
+        );
+        let output = serde_json::json!({
+            "values": {"exclude_patterns": "['drafts']"},
+            "imported": [],
+        });
+        let values = super::super::conf_eval::read_output_for_tests(&output.to_string());
+        let evaluations =
+            ConfEvaluations::from([(root.join("conf.py"), evaluation(conf, Ok(values)))]);
+
+        // When
+        let projects = discover_projects_with(&root, &evaluations, Vec::new());
+
+        // Then
+        assert_eq!(names(&projects[0]), ["index.rst"]);
+        assert_eq!(projects[0].findings, []);
     }
 
     #[test]
