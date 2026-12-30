@@ -126,10 +126,8 @@ impl ServerState {
         text: &str,
         trigger: Option<&str>,
     ) -> Option<Items> {
-        let settings = self.projects.get(&place.project)?.model();
-        let settings = settings.parse_settings(Some(place.doc_path));
-        let library = &settings.config.myst;
-        let delimiters = (library.sub_delimiters.open, library.sub_delimiters.close);
+        let delimiters = self.myst_config(place)?.sub_delimiters;
+        let delimiters = (delimiters.open, delimiters.close);
         let syntax = &self.tracked.get(place.uri)?.parsed.source_map.syntax;
         let is_closed = is_fence_closed(place.lines, syntax, place.line);
         let written = place.lines[place.line];
@@ -166,10 +164,9 @@ impl ServerState {
                     self.destination_items(place, context, probed_link(&parsed.document)?)
                 }
                 Opened::Substitution(context) => {
-                    let config = parsed.page_myst.as_ref();
-                    let config = config.unwrap_or(self.library_myst(place)?);
                     let range = (place.range)(&context.replace);
-                    Some((substitution_items(context, config, range), false))
+                    let items = substitution_items(context, self.myst_config(place)?, range);
+                    Some((items, false))
                 }
                 Opened::RoleName(context) => self.markdown_role_items(place, context, &parsed),
                 Opened::Language(replace) => Some((language_items((place.range)(replace)), false)),
@@ -178,8 +175,13 @@ impl ServerState {
         None
     }
 
-    /// How the library of `place` has Markdown read.
-    fn library_myst(&self, place: &Place) -> Option<&MystConfig> {
+    /// How the page of `place` is read: as its front matter says, or, where that
+    /// says nothing or cannot be read, its library.
+    fn myst_config(&self, place: &Place) -> Option<&MystConfig> {
+        let page = &self.tracked.get(place.uri)?.parsed.page_myst;
+        if page.is_some() {
+            return page.as_ref();
+        }
         let model = self.projects.get(&place.project)?.model();
         Some(&model.parse_settings(Some(place.doc_path)).config.myst)
     }

@@ -137,6 +137,7 @@ fn with_fragment() -> Project {
     let rinx_parser::Parsed {
         mut document,
         mut source_map,
+        ..
     } = rinx_parser::parse(
         "guide.rst",
         ".. _own:\n\nText.\n",

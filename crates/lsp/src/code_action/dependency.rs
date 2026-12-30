@@ -142,6 +142,7 @@ mod tests {
             undeclared: undeclared_toctree_entries(&document, &declared),
             document,
             source_map: rinx_ast::SourceMap::default(),
+            page_myst: None,
             reads: FileReads::default(),
             text: INDEX.to_string(),
         }

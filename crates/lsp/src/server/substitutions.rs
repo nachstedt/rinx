@@ -8,17 +8,20 @@ use std::ops::Range;
 
 use lsp_types::{GotoDefinitionResponse, Hover, Location, Uri};
 use rinx_ast::{Position, SyntaxTable, TokenKind};
-use rinx_parser::{MystConfig, front_matter_lines, front_matter_substitutions};
+use rinx_parser::{MystConfig, front_matter_substitutions};
 
 use super::state::ServerState;
 use crate::completion::embedded_rst;
 use crate::definition::{reference_definition, site_location};
-use crate::diagnostics::{ParsedSource, parse_prefix};
+use crate::diagnostics::ParsedSource;
 use crate::hover::{escape_markdown, markdown_hover};
 use crate::position::{char_index_of, line_range};
 
 /// How much of a value a hover shows, in characters.
 const SHOWN_VALUE: usize = 1000;
+
+/// How many characters stand on either side of a substitution, whatever they are.
+const DELIMITER: usize = 2;
 
 /// A name written in a page, in an expression or in its front matter.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -87,8 +90,17 @@ fn written_names(lines: &[&str], syntax: &SyntaxTable) -> Vec<WrittenName> {
                 let column = (at.column as usize).saturating_sub(1).min(chars.len());
                 if at.line == number { column } else { other }
             };
-            let end = index(token.span.end, chars.len());
-            let start = index(token.span.start, 0).min(end);
+            // The delimiters, which a page may choose, are no part of the
+            // expression: a `|` or a quote would be read as one of it.
+            let mut end = index(token.span.end, chars.len());
+            if token.span.end.line == number {
+                end = end.saturating_sub(DELIMITER);
+            }
+            let mut start = index(token.span.start, 0);
+            if token.span.start.line == number {
+                start += DELIMITER;
+            }
+            let start = start.min(end);
             names.extend(variables(&chars[start..end], start).into_iter().map(
                 |(name, characters)| WrittenName {
                     name,
@@ -195,16 +207,9 @@ impl ServerState {
         let doc_path = tracked.parsed.document.path.as_str();
         let model = self.projects.get(&tracked.project?)?.model();
         let settings = model.parse_settings(Some(doc_path));
-        let text = &tracked.parsed.text;
-        // The page's own settings need no more than its front matter.
-        let page = front_matter_lines(text).and_then(|lines| {
-            let head: Vec<&str> = text.lines().take(lines.end + 1).collect();
-            let (path, root) = (Some(doc_path), Some(model.source_root.as_path()));
-            let head = head.join("\n");
-            parse_prefix(uri, path, root, &head, settings, &self.documents).page_myst
-        });
-        let config = page.as_ref().unwrap_or(&settings.config.myst);
-        let line = text.lines().nth(position.line as usize)?;
+        let page = tracked.parsed.page_myst.as_ref();
+        let config = page.unwrap_or(&settings.config.myst);
+        let line = tracked.parsed.text.lines().nth(position.line as usize)?;
         let range = line_range(line, position.line, written.characters, self.encoding);
         Some(markdown_hover(
             value_markdown(&written.name, config)?,
@@ -415,5 +420,45 @@ mod tests {
         // Where the settings of the library are written is not known.
         assert!(definition_at(&mut state, other.clone(), 0, 4).is_none());
         assert_eq!(references_at(&mut state, other, 0, 4, true), None);
+    }
+    #[test]
+    fn test_names_between_the_delimiters_of_the_page_are_followed() {
+        // Given
+        for (at, (open, close)) in [("[", "]"), ("|", "|"), ("_", "_"), ("'", "'")]
+            .into_iter()
+            .enumerate()
+        {
+            let quoted = |c: &str| format!("\"{c}\"");
+            let page = format!(
+                "---\nmyst:\n  enable_extensions: [substitution]\n  sub_delimiters: [{}, {}]\n  \
+                 substitutions:\n    who: me\n---\n\n\
+                 {open}{open}who{close}{close} {{{{ who }}}}\n",
+                quoted(open),
+                quoted(close)
+            );
+            let files = [
+                ("conf.py", "extensions = ['myst_parser']\n"),
+                ("a.md", &page),
+            ];
+            let (workspace, mut state) = scanned(&format!("page_delimiters_{at}"), &files);
+            handle_notification(&mut state, workspace.open("a.md", &page));
+            let uri = workspace.uri("a.md");
+
+            // When
+            let hover = hover_markdown(&mut state, uri.clone(), 8, 3);
+            let default = hover_markdown(&mut state, uri.clone(), 8, 12);
+            let definition = definition_at(&mut state, uri.clone(), 8, 3);
+            let uses = references_at(&mut state, uri, 5, 5, true);
+
+            // Then
+            assert_eq!(
+                hover.as_deref(),
+                Some("**who**\n\n```markdown\nme\n```"),
+                "{open}"
+            );
+            assert_eq!(default, None, "{open}");
+            assert!(definition.is_some(), "{open}");
+            assert_eq!(uses.map(|it| it.len()), Some(2), "{open}");
+        }
     }
 }

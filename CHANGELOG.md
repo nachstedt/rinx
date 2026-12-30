@@ -66,7 +66,8 @@ incompatible ways.
   `rinx init` say when Markdown is not read as `myst_parser` may be missing.
 - The language server completes Markdown as it does reStructuredText: directives with
   their closing fence, options, roles and their targets, and also links,
-  substitutions, front matter and the languages of code. In both formats it now
+  substitutions, front matter with the values of its settings, and the languages
+  of code. In both formats it now
   completes the path of a file, such as that of `.. image::`, and the codes of a
   `noqa` comment.
 - The language server renames labels, equations and entities in Markdown, writes

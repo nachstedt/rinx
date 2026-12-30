@@ -176,6 +176,7 @@ mod tests {
         Parsed {
             document,
             source_map,
+            page_myst: None,
         }
     }
 

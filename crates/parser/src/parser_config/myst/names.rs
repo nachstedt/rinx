@@ -57,6 +57,14 @@ pub fn myst_extension_names() -> impl Iterator<Item = &'static str> {
     EXTENSIONS_READ.into_iter().map(|(name, _)| name)
 }
 
+/// The rules that `disable_syntax` may list, and what each reads.
+pub(super) fn myst_rules() -> impl Iterator<Item = (&'static str, Syntax)> {
+    let names = Feature::ALL.into_iter().map(Feature::name);
+    // The one rule that is not named after what it reads.
+    let names = names.chain(["attr"]);
+    names.filter_map(|name| Some((name, Feature::of_rule(name)?)))
+}
+
 /// The syntax that the extensions named in `setting` add, or `None` when it
 /// holds no names. What is wrong goes to `report`, with its place.
 pub(super) fn read_extensions<P: Copy>(

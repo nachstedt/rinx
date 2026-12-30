@@ -434,6 +434,77 @@ fn test_a_trigger_opens_the_list_where_something_may_follow() {
     }
 }
 
+/// A page whose front matter says `settings` under `myst`, above `body`.
+fn page_with(settings: &str, body: &str) -> String {
+    format!("---\nmyst:\n  substitutions: {{own: 1}}\n  {settings}\n---\n\n{body}")
+}
+
+#[test]
+fn test_the_delimiters_of_a_page_open_its_substitutions_and_no_others() {
+    // Given
+    let mut server = server("markdown_page_delimiters");
+    let brackets = "sub_delimiters: ['[', ']']";
+    let cases = [
+        (brackets, "a [[¦", Some("a [[ own ]]")),
+        (brackets, "a [[ o¦ ]]", Some("a [[ own ]]")),
+        (brackets, "a [[o¦]", Some("a [[own]]")),
+        (brackets, "a {{ o¦ }}", None),
+        ("sub_delimiters: ['|', '|']", "|| o¦", Some("|| own ||")),
+        // What the parser refuses leaves those of the library.
+        ("sub_delimiters: ['[[', ']]']", "{{ o¦", Some("{{ own }}")),
+        ("sub_delimiters: ['[[', ']]']", "[[ o¦", None),
+        ("sub_delimiters: ['[',", "[[ pro¦", None),
+    ];
+
+    for (settings, marked, expected) in cases {
+        // When
+        let completed = chosen(&mut server, "sub/a.md", &page_with(settings, marked), "own");
+
+        // Then
+        let expected = expected.map(|text| page_with(settings, text));
+        assert_eq!(completed, expected, "{settings}: {marked}");
+    }
+}
+
+#[test]
+fn test_front_matter_that_cannot_be_read_leaves_the_delimiters_of_the_library() {
+    // Given
+    let mut server = server("markdown_broken_front_matter");
+    let broken = [
+        "---\nmyst:\n  sub_delimiters: ['[',\n---\n\n",
+        "---\nmyst:\n  sub_delimiters: ['[', ']']\n\n",
+    ];
+
+    for head in broken {
+        // When
+        let completed = chosen(
+            &mut server,
+            "sub/a.md",
+            &format!("{head}{{{{ pro¦"),
+            "product",
+        );
+
+        // Then
+        assert_eq!(completed, Some(format!("{head}{{{{ product }}}}")));
+    }
+}
+
+#[test]
+fn test_a_space_behind_the_delimiters_of_a_page_opens_the_list() {
+    // Given
+    let mut server = server("markdown_delimiter_trigger");
+    let marked = page_with("sub_delimiters: ['[', ']']", "a [[ ¦");
+    let setting = "---\nmyst:\n  title_to_header: ¦\n---\n";
+
+    // When
+    let names = labels(items_in(&mut server, "sub/a.md", &marked, Some(" ")));
+    let values = labels(items_in(&mut server, "sub/a.md", setting, Some(" ")));
+
+    // Then
+    assert_eq!(names, ["own", "product"]);
+    assert_eq!(values, ["false", "true"]);
+}
+
 /// The labels of `items`, sorted.
 fn labels(items: Vec<CompletionItem>) -> Vec<String> {
     let mut labels: Vec<String> = items.into_iter().map(|item| item.label).collect();

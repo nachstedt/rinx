@@ -59,6 +59,7 @@ pub(super) fn process_parse(
     let parser::Parsed {
         document: mut doc,
         source_map,
+        ..
     } = parser::parse(path, rst_content, &inputs.ctx());
     // A glossary term, equation label, domain object or entity id written
     // twice: found by the analysis, whose scope qualification the parser

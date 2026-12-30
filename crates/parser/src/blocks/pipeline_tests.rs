@@ -841,6 +841,7 @@ fn written_name_spans(input: &str) -> Vec<Option<Span>> {
     let crate::Parsed {
         document: doc,
         source_map,
+        ..
     } = crate::parse("test.rst", input, &crate::ParseCtx::default());
     let span =
         |name: &Named<rinx_ast::TargetName>| name.id().and_then(|id| source_map.name_span(id));

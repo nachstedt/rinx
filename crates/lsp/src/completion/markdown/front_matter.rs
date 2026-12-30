@@ -1,9 +1,9 @@
-//! Completing the keys at the top of a page, and the extensions listed there.
+//! Completing the keys at the top of a page, and the values of its settings.
 
 use std::ops::Range;
 
 use lsp_types::{CompletionItem, CompletionItemKind, CompletionTextEdit, TextEdit};
-use rinx_parser::{myst_extension_names, myst_setting_names};
+use rinx_parser::{page_myst_setting_items, page_myst_setting_names, page_myst_setting_values};
 
 /// The keys of front matter that say something to rinx, and what.
 const KEYS: [(&str, &str); 4] = [
@@ -16,21 +16,27 @@ const KEYS: [(&str, &str); 4] = [
     ("title", "The title, a heading with `title_to_header`."),
 ];
 
-/// The setting whose value lists extensions.
-const EXTENSIONS: &str = "enable_extensions";
-
-/// What a name being typed in front matter is one of.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+/// What a word being typed in front matter is one of.
+#[derive(Debug, Clone, PartialEq, Eq)]
 enum Place {
     /// The keys of the page.
     Page,
     /// The settings under `myst`.
     Settings,
-    /// The items of `enable_extensions`.
-    Extensions,
+    /// The values of the setting of this name.
+    Value(String),
+    /// The items of the setting of this name, a list.
+    Items(String),
 }
 
-/// A name being typed in front matter.
+impl Place {
+    /// Whether what is typed is a key, which a `:` follows.
+    const fn is_key(&self) -> bool {
+        matches!(self, Self::Page | Self::Settings)
+    }
+}
+
+/// A word being typed in front matter.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct FrontMatterContext {
     place: Place,
@@ -68,29 +74,35 @@ pub fn front_matter_at(
     let parents = parents(content, at, indent(lines[line]));
     let parents: Vec<&str> = parents.iter().map(String::as_str).collect();
 
-    let is_flow_list = before.trim_start().starts_with(EXTENSIONS) && before.contains('[');
+    let setting = key_of(&before);
+    // YAML has a value only behind a blank.
+    let value = before.split_once(':').map_or("", |(_, value)| value);
+    let is_value = value.starts_with(' ') && value.trim().is_empty();
+    let is_flow_list = value.trim_start().starts_with('[') && !value.contains(']');
     let is_block_list = before.trim() == "-" && before.ends_with(' ');
     let place = match parents.as_slice() {
-        ["myst"] if is_flow_list && !before.contains(']') => Place::Extensions,
-        ["myst", EXTENSIONS] if is_block_list => Place::Extensions,
+        ["myst"] if is_flow_list => Place::Items(setting?),
+        ["myst"] if is_value => Place::Value(setting?),
+        ["myst", setting] if is_block_list => Place::Items((*setting).to_string()),
         [] if before.trim().is_empty() => Place::Page,
         ["myst"] if before.trim().is_empty() => Place::Settings,
         _ => return None,
     };
     let written = match place {
-        Place::Extensions if is_flow_list => {
+        Place::Items(_) if is_flow_list => {
             let others = [&chars[..start], &chars[end..]];
             let words = others.iter().flat_map(|part| part.split(is_outside));
             words.map(|word| word.iter().collect()).collect()
         }
-        Place::Extensions => siblings(content, at)
+        Place::Items(_) => siblings(content, at)
             .filter_map(|text| text.trim().strip_prefix("- "))
             .map(|name| name.trim().to_string())
             .collect(),
         Place::Page | Place::Settings => siblings(content, at).filter_map(key_of).collect(),
+        Place::Value(_) => Vec::new(),
     };
     // A blank page of YAML has the cursor in the indentation of its key.
-    if place != Place::Extensions {
+    if place.is_key() {
         start = start.min(cursor);
     }
     Some(FrontMatterContext {
@@ -148,33 +160,44 @@ pub fn front_matter_items(
     context: &FrontMatterContext,
     range: lsp_types::Range,
 ) -> Vec<CompletionItem> {
-    let names: Vec<(&str, Option<&str>)> = match context.place {
-        Place::Page => KEYS.iter().map(|(key, doc)| (*key, Some(*doc))).collect(),
-        Place::Settings => myst_setting_names().map(|name| (name, None)).collect(),
-        Place::Extensions => myst_extension_names().map(|name| (name, None)).collect(),
+    let undocumented = |name: &str| (name.to_string(), None);
+    let names: Vec<(String, Option<&str>)> = match &context.place {
+        Place::Page => KEYS
+            .iter()
+            .map(|(key, doc)| ((*key).to_string(), Some(*doc)))
+            .collect(),
+        Place::Settings => page_myst_setting_names().map(undocumented).collect(),
+        Place::Value(setting) => page_myst_setting_values(setting)
+            .into_iter()
+            .map(|value| (value, None))
+            .collect(),
+        Place::Items(setting) => page_myst_setting_items(setting)
+            .into_iter()
+            .map(undocumented)
+            .collect(),
     };
     names
         .into_iter()
         .filter(|(name, _)| context.written.iter().all(|written| written != name))
         .map(|(name, doc)| {
-            let is_key = context.place != Place::Extensions && !context.is_closed;
-            let after = match name {
+            let is_key = context.place.is_key() && !context.is_closed;
+            let after = match name.as_str() {
                 _ if !is_key => "",
                 "myst" => ":",
                 _ => ": ",
             };
             CompletionItem {
-                label: name.to_string(),
-                kind: Some(if context.place == Place::Extensions {
-                    CompletionItemKind::VALUE
-                } else {
+                kind: Some(if context.place.is_key() {
                     CompletionItemKind::PROPERTY
+                } else {
+                    CompletionItemKind::VALUE
                 }),
                 detail: doc.map(str::to_string),
                 text_edit: Some(CompletionTextEdit::Edit(TextEdit {
                     range,
                     new_text: format!("{name}{after}"),
                 })),
+                label: name,
                 ..CompletionItem::default()
             }
         })
@@ -249,6 +272,61 @@ mod tests {
             assert!(extensions.contains(&"colon_fence".to_string()), "{list}");
             assert!(!extensions.contains(&"deflist".to_string()), "{list}");
         }
+    }
+
+    #[test]
+    fn test_the_fixed_values_of_a_setting_are_offered() {
+        // Given
+        let flags = ["true", "false"].as_slice();
+        let cases = [
+            ("myst:\n  title_to_header: ¦", flags),
+            ("myst:\n  title_to_header: tr¦ue  # yes", flags),
+            ("myst:\n  all_links_external:   f¦\n  a: 1", flags),
+            (
+                "myst:\n  heading_anchors: ¦",
+                &["0", "1", "2", "3", "4", "5", "6", "7"],
+            ),
+            // One a page cannot set, those that are open, and one that is a list.
+            ("myst:\n  heading_slug_func: ¦", &[]),
+            ("myst:\n  number_code_blocks: ¦", &[]),
+            ("myst:\n  enable_extensions: ¦", &[]),
+            // Where a value would be none, or no value of the setting.
+            ("myst:\n  title_to_header:¦", &[]),
+            ("myst:\n  title_to_header: 'tr¦'", &[]),
+            ("myst:\n  title_to_header: true ¦", &[]),
+            ("title_to_header: ¦", &[]),
+        ];
+
+        for (marked, values) in cases {
+            // When / Then
+            assert_eq!(offered(marked), values, "{marked}");
+        }
+    }
+
+    #[test]
+    fn test_the_rules_that_can_be_disabled_are_offered_in_either_list() {
+        for list in [
+            "myst:\n  disable_syntax: [table, ¦]",
+            "myst:\n  disable_syntax:\n  - table\n  - h¦",
+        ] {
+            // When
+            let rules = offered(list);
+
+            // Then
+            assert!(rules.contains(&"html_block".to_string()), "{list}");
+            assert!(!rules.contains(&"table".to_string()), "{list}");
+            assert!(!rules.contains(&"deflist: ".to_string()), "{list}");
+        }
+    }
+
+    #[test]
+    fn test_a_setting_a_page_cannot_have_is_not_offered() {
+        // When
+        let settings = offered("myst:\n  h¦");
+
+        // Then
+        assert!(settings.contains(&"heading_anchors: ".to_string()));
+        assert!(!settings.contains(&"heading_slug_func: ".to_string()));
     }
 
     #[test]

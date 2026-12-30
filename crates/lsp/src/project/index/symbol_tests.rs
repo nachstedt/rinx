@@ -73,6 +73,7 @@ fn test_symbols_place_an_included_definition_in_its_fragment() {
     let rinx_parser::Parsed {
         mut document,
         mut source_map,
+        ..
     } = rinx_parser::parse("guide.rst", "Text.\n", &rinx_parser::ParseCtx::default());
     let fragment = document.intern_source_file("/work/docs/shared/setup.rst");
     document.nodes.push(rinx_ast::Node::Target {

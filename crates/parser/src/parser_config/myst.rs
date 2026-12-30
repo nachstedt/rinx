@@ -15,9 +15,10 @@ mod settings;
 mod url_schemes;
 mod writing;
 
-pub use names::myst_extension_names;
 pub use setting::{Setting, SettingValue};
-pub use settings::Fault;
+pub use settings::{
+    Fault, page_myst_setting_items, page_myst_setting_names, page_myst_setting_values,
+};
 pub(crate) use settings::{Scope, read_settings};
 pub use url_schemes::{AddressConversion, UrlSchemes};
 pub use writing::MystTable;
