@@ -133,6 +133,19 @@ impl OptionLine {
         piece_span(&self.placed_characters(), ctx)
     }
 
+    /// All that is written from the first character of the value to its last,
+    /// with any escape between them — `None` for an empty value, or one read from
+    /// no source line.
+    pub(in crate::directives) fn written_span(&self, ctx: &ParseCtx<'_>) -> Option<Span> {
+        let characters = self.placed_characters();
+        let (first_line, start) = characters.first()?.1?;
+        let (last_line, last) = characters.last()?.1?;
+        Some(
+            ctx.position(first_line, start)?
+                .to(ctx.position(last_line, last + 1)?),
+        )
+    }
+
     /// The ids the value lists between commas, each with exactly its characters
     /// where they are written in one piece. What is no id is left out.
     pub(in crate::directives) fn listed_ids(&self, ctx: &ParseCtx<'_>) -> Vec<ListedId> {
@@ -370,6 +383,29 @@ mod tests {
                 rinx_ast::Position::new(2, 11)
             ))
         );
+    }
+
+    #[test]
+    fn test_written_span_goes_over_the_escapes_of_a_value() {
+        // Given `R\x5f1` behind `:id: `
+        let (mut options, _) = scan_option_lines(&lines(&[":id: R_1", ":id:"]));
+        options[0].value_lines[0].jumps = vec![ValueJump {
+            offset: 2,
+            line_index: 0,
+            column: 10,
+        }];
+        let ctx = ParseCtx::with_domain(Domain::Py);
+
+        // When / Then
+        assert_eq!(options[0].value_span(&ctx), None);
+        assert_eq!(
+            options[0].written_span(&ctx),
+            Some(Span::new(
+                rinx_ast::Position::new(1, 6),
+                rinx_ast::Position::new(1, 12)
+            ))
+        );
+        assert_eq!(options[1].written_span(&ctx), None);
     }
 
     #[test]

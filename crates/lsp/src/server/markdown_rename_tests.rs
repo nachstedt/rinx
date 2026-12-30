@@ -470,3 +470,26 @@ fn test_rename_says_when_an_escape_writes_the_id() {
         );
     }
 }
+
+#[test]
+fn test_rename_says_when_an_escape_writes_an_entity_s_own_id() {
+    for id in ["\"R\\x5f1\"", "\"R_\\x31\"", "\"R_\\\n  1\""] {
+        // Given
+        let needs = format!("```{{req}} Brakes\n---\nid: {id}\n---\n```\n");
+        let page = "```{spec} Pads\n:id: S_2\n:implements: R_1\n```\n";
+        let files = [("needs.md", needs.as_str()), ("a.md", page)];
+        let (workspace, mut state) = needs_server("md_rename_escaped_id", &files);
+
+        for (file, line, column) in [("a.md", 2, 14), ("needs.md", 2, 5)] {
+            // When
+            let refusal = rename_at(&mut state, workspace.uri(file), line, column, "R_9");
+
+            // Then
+            let refusal = refusal.expect_err("a refusal");
+            assert!(
+                refusal.starts_with("'R_1' is written with an escape in what starts on line 3 of "),
+                "{id} from {file}: {refusal}"
+            );
+        }
+    }
+}
