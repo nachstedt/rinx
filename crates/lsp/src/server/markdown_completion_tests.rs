@@ -444,12 +444,31 @@ fn test_the_delimiters_of_a_page_open_its_substitutions_and_no_others() {
     // Given
     let mut server = server("markdown_page_delimiters");
     let brackets = "sub_delimiters: ['[', ']']";
+    let bars = "sub_delimiters: ['|', '|']";
     let cases = [
         (brackets, "a [[¦", Some("a [[ own ]]")),
         (brackets, "a [[ o¦ ]]", Some("a [[ own ]]")),
         (brackets, "a [[o¦]", Some("a [[own]]")),
         (brackets, "a {{ o¦ }}", None),
-        ("sub_delimiters: ['|', '|']", "|| o¦", Some("|| own ||")),
+        (bars, "|| o¦", Some("|| own ||")),
+        (bars, "|| o¦|", Some("|| own ||")),
+        (bars, "|| o¦ |", Some("|| own ||")),
+        (bars, "|| o¦|.", Some("|| own ||.")),
+        (bars, "|| o¦||", Some("|| own||")),
+        (bars, "|| o¦ || b", Some("|| own || b")),
+        // A name behind a `|` is a filter, closed or not.
+        (bars, "|| o¦ | upper ||", Some("|| own | upper ||")),
+        (bars, "|| o¦ | upper", Some("|| own | upper")),
+        (
+            "title_to_header: true",
+            "{{ o¦ | upper }}",
+            Some("{{ own | upper }}"),
+        ),
+        (
+            "title_to_header: true",
+            "{{ o¦ | upper",
+            Some("{{ own | upper"),
+        ),
         // What the parser refuses leaves those of the library.
         ("sub_delimiters: ['[[', ']]']", "{{ o¦", Some("{{ own }}")),
         ("sub_delimiters: ['[[', ']]']", "[[ o¦", None),

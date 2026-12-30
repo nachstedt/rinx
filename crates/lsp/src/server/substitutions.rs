@@ -421,6 +421,7 @@ mod tests {
         assert!(definition_at(&mut state, other.clone(), 0, 4).is_none());
         assert_eq!(references_at(&mut state, other, 0, 4, true), None);
     }
+
     #[test]
     fn test_names_between_the_delimiters_of_the_page_are_followed() {
         // Given

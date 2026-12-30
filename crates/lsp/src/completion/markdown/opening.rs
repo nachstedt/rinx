@@ -463,7 +463,13 @@ fn substitution(chars: &[char], cursor: usize, (open, close): (char, char)) -> O
     let after = after.map_or(chars.len(), |at| end + at);
     let closers = chars[after..].iter().take(2).take_while(|&&c| c == close);
     let closers = closers.count();
-    let expression = matches!(chars.get(after), Some('|' | '.' | '[' | '(' | '+'));
+    let goes_on = matches!(chars.get(after), Some('|' | '.' | '[' | '(' | '+'));
+    // One that is also the delimiter closes, unless a name follows, as a filter does.
+    let mut behind = chars
+        .iter()
+        .skip(after + 1)
+        .skip_while(|c| c.is_whitespace());
+    let expression = goes_on && (closers == 0 || behind.next().is_some_and(is_part));
     let ends = [close; 2].iter().collect::<String>();
     let (replace, closing) = if closers == 2 || expression {
         (name..end, String::new())

@@ -108,7 +108,7 @@ pub fn front_matter_at(
     Some(FrontMatterContext {
         place,
         replace: start..end,
-        is_closed: chars.get(end) == Some(&':'),
+        is_closed: chars[end..].iter().find(|c| !c.is_whitespace()) == Some(&':'),
         written,
     })
 }
@@ -120,7 +120,8 @@ fn indent(line: &str) -> usize {
 
 /// The key that `line` starts with.
 fn key_of(line: &str) -> Option<String> {
-    let (key, _) = line.trim_start().split_once(':')?;
+    let (key, _) = line.split_once(':')?;
+    let key = key.trim();
     (!key.is_empty() && !key.contains(char::is_whitespace)).then(|| key.to_string())
 }
 
@@ -240,6 +241,10 @@ mod tests {
             offered("or¦: true"),
             ["myst", "orphan", "no-search", "title"]
         );
+        assert_eq!(
+            offered("title : a\nor¦ : true"),
+            ["myst", "orphan", "no-search"]
+        );
     }
 
     #[test]
@@ -262,6 +267,8 @@ mod tests {
             "myst:\n  enable_extensions: [\"deflist\", \"co¦\"]",
             "myst:\n  enable_extensions:\n    - deflist\n    - co¦",
             "myst:\n  enable_extensions:\n  - ¦\n  - deflist",
+            "myst:\n  enable_extensions : [deflist, ¦]",
+            "myst:\n  enable_extensions :\n  - deflist\n  - ¦",
         ];
 
         for list in lists {
@@ -286,6 +293,7 @@ mod tests {
                 "myst:\n  heading_anchors: ¦",
                 &["0", "1", "2", "3", "4", "5", "6", "7"],
             ),
+            ("myst :\n  title_to_header : ¦", flags),
             // One a page cannot set, those that are open, and one that is a list.
             ("myst:\n  heading_slug_func: ¦", &[]),
             ("myst:\n  number_code_blocks: ¦", &[]),
