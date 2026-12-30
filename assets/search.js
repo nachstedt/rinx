@@ -437,10 +437,16 @@
     return names === "failed" || names === "unsupported";
   }
 
+  // The button listing more results, `shown` of the `total` being listed.
+  function moreText({ count, isExact }, shown) {
+    return isExact ? `Show more (${count - shown} left)` : "Show more";
+  }
+
   // The line telling a reader, and a screen reader, how the search went.
   // `names` is the state of the list of names, `hasFullText` whether the full
-  // text is searched too, and `isSearching` whether more may be found.
-  function statusText({ names, hasFullText, isSearching }, query, count) {
+  // text is searched too, `isSearching` whether more may be found, and
+  // `isExact` whether `count` is certain.
+  function statusText({ names, hasFullText, isSearching, isExact }, query, count) {
     if (lacksNames(names) && !hasFullText) {
       return names === "failed"
         ? "The search index could not be loaded. Reload the page to try again."
@@ -457,7 +463,8 @@
         ? `Nothing matches “${query.text}”.`
         : `No name or title matches “${query.text}”.`;
     }
-    return count === 1 ? "1 result" : `${count} results`;
+    const number = isExact ? `${count}` : `About ${count}`;
+    return `${number} ${count === 1 ? "result" : "results"}`;
   }
 
   // The line saying what is not searched, and why; empty if all is.
@@ -626,6 +633,7 @@
       fetchTexts: (wanted) => fetchTexts(search.answer, wanted),
       rows,
       count,
+      total,
       view,
     };
     let timer = 0;
@@ -645,7 +653,7 @@
       const { above, remaining } = symbols.index
         ? searchNames(symbols.index, answer.query)
         : { above: [], remaining: [] };
-      Object.assign(answer, { above, remaining });
+      Object.assign(answer, { above, remaining, estimate: undefined });
     }
 
     function ask(typed) {
@@ -717,6 +725,24 @@
 
     function count() {
       return rows().length + search.answer.unfetched.length;
+    }
+
+    // The number of results to tell a reader. It is not certain while the
+    // search runs. Nor later, as a place found by name and by text is one
+    // result, which is only known once its text result has been fetched; until
+    // then `count` may be too high. The first such number then
+    // stays, or a screen reader would announce each correction.
+    function total() {
+      const { answer } = search;
+      const names = answer.above.length + answer.remaining.length;
+      const { isSearching } = view();
+      if (!isSearching && (answer.unfetched.length === 0 || names === 0)) {
+        return { count: count(), isExact: true };
+      }
+      if (!isSearching) {
+        answer.estimate ??= count();
+      }
+      return { count: answer.estimate ?? count(), isExact: false };
     }
 
     // What `statusText` and `noteText` need to know.
@@ -808,7 +834,12 @@
   function showState(search, { input, status, note }) {
     const { names, fullText, ...view } = search.view();
     input.placeholder = placeholderText(fullText);
-    status.textContent = statusText({ names, ...view }, search.answer.query, search.count());
+    const { count, isExact } = search.total();
+    const text = statusText({ names, ...view, isExact }, search.answer.query, count);
+    // A screen reader may announce a text anew when it is only set again.
+    if (status.textContent !== text) {
+      status.textContent = text;
+    }
     note.textContent = noteText(names, fullText);
     note.hidden = !note.textContent;
   }
@@ -1105,9 +1136,9 @@
           element("li", {}, rowLink(toRow(found, root), search.answer.query, {})),
         ),
       );
-      const left = search.count() - rows.length;
-      more.hidden = left === 0;
-      more.textContent = `Show more (${left} left)`;
+      const count = search.count();
+      more.hidden = count === rows.length;
+      more.textContent = moreText({ count, isExact: search.total().isExact }, rows.length);
       showState(search, { input, status, note });
       if (focused) {
         const link = [...list.querySelectorAll("a")].find(({ href }) => href === focused);
@@ -1245,6 +1276,7 @@
       fullTextIndex,
       createSearch,
       statusText,
+      moreText,
       noteText,
       placeholderText,
       asksForSearch,
