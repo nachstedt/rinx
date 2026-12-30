@@ -100,6 +100,8 @@ mod render_tests;
 #[cfg(test)]
 mod repository_requests_tests;
 #[cfg(test)]
+mod same_docname_tests;
+#[cfg(test)]
 mod semantic_tokens_tests;
 #[cfg(test)]
 mod session_tests;

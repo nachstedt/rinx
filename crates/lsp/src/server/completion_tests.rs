@@ -15,7 +15,7 @@ use lsp_types::{
 const SETUP: &str = ".. _install:\n\nInstalling\n==========\n\nText.\n";
 const NOTES: &str = "Notes\n=====\n\nText.\n";
 
-fn completion(uri: Uri, line: u32, character: u32) -> Request {
+pub(super) fn completion(uri: Uri, line: u32, character: u32) -> Request {
     Request::new(
         RequestId::from(7),
         Completion::METHOD.to_string(),
@@ -42,7 +42,7 @@ fn completion_triggered_by(uri: Uri, line: u32, character: u32, trigger: &str) -
 }
 
 /// The completion list `response` carries, or `None` for a null result.
-fn list(response: &Response) -> Option<CompletionList> {
+pub(super) fn list(response: &Response) -> Option<CompletionList> {
     let result = response.response_result.clone().expect("a result");
     let result: Option<CompletionResponse> = serde_json::from_value(result).expect("a completion");
     result.map(|result| match result {

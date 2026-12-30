@@ -311,6 +311,12 @@ impl ServerState {
         self.holding(path).map(|(_, project)| project)
     }
 
+    /// [`Self::project_holding`], to change it.
+    pub(super) fn project_holding_mut(&mut self, path: &Path) -> Option<&mut Project> {
+        let (id, _) = self.holding(path)?;
+        self.projects.get_mut(&id)
+    }
+
     /// The Bazel project listing `path` as a document — a listed file is its
     /// project's, wherever it lies — or else the project whose source root
     /// is the nearest at or above it, among those that are not Bazel
