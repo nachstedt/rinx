@@ -323,20 +323,24 @@ impl Default for ProjectSettings {
 }
 
 impl ProjectModel {
+    /// Whether a build says which files the project has, so that the disk has no
+    /// say in it.
+    #[must_use]
+    pub fn declares_files(&self) -> bool {
+        let mut libraries = self.settings.libraries.iter();
+        libraries.any(|library| library.parse.declarations.is_some())
+    }
+
     /// Whether the project serves the file at `path`, from the source root, for
     /// download: when the build declares it, or where no build describes the
     /// project, when `is_file` says that there is one.
     #[must_use]
     pub fn serves_download(&self, path: &str, is_file: impl Fn(&Path) -> bool) -> bool {
-        let mut declarations = self
-            .settings
-            .libraries
-            .iter()
-            .filter_map(|library| library.parse.declarations.as_ref())
-            .peekable();
-        if declarations.peek().is_none() {
+        if !self.declares_files() {
             return is_file(&self.source_root.join(path));
         }
+        let libraries = self.settings.libraries.iter();
+        let mut declarations = libraries.filter_map(|library| library.parse.declarations.as_ref());
         declarations.any(|declared| declared.bundled.downloads.contains(Path::new(path)))
     }
 
@@ -670,6 +674,8 @@ mod tests {
         built.settings.libraries = vec![library];
 
         // When / Then
+        assert!(!folder.declares_files());
+        assert!(built.declares_files());
         assert!(folder.serves_download("there.txt", on_disk));
         assert!(!folder.serves_download("declared.txt", on_disk));
         assert!(!built.serves_download("there.txt", on_disk));

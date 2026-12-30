@@ -141,10 +141,10 @@ fn test_a_file_nothing_names_renders_nothing_again() {
     // When
     workspace.write("target/out.o", "binary");
     let changes = [("target", CREATED), ("target/out.o", CHANGED)];
-    handle_notification(&mut state, workspace.watched(&changes));
+    let codes = reported(&workspace, &mut state, &changes, "index.md");
 
     // Then
-    assert!(!state.has_pending_renders());
+    assert_eq!(codes, None);
     assert_eq!(project(&mut state, 0).generation(), generation);
 }
 
@@ -302,4 +302,102 @@ fn test_embedded_on_disk_has_the_pictures_there_above_the_source_root_too() {
     // Then
     let expected = ["a.png", "b.png"].map(std::path::PathBuf::from);
     assert_eq!(found.images, expected.into());
+}
+
+/// Some editors send one notification per file, as Emacs does. A lookup for
+/// each would find the file there and gone in turn, and change the index as
+/// often.
+#[test]
+fn test_many_notifications_in_a_row_cost_one_lookup() {
+    // Given
+    let text = "# Home\n\n[x](data.csv)\n";
+    let (workspace, mut state, _) = showing("presence_series", text);
+    let generation = project(&mut state, 0).generation();
+
+    // When
+    for _ in 0..50 {
+        workspace.write("data.csv", "a\n");
+        handle_notification(&mut state, workspace.watched(&[("data.csv", CREATED)]));
+        workspace.remove("data.csv");
+        handle_notification(&mut state, workspace.watched(&[("data.csv", DELETED)]));
+    }
+    workspace.write("data.csv", "a\n");
+    let codes = reported(&workspace, &mut state, &[("data.csv", CREATED)], "index.md");
+
+    // Then
+    assert_eq!(codes, Some(Vec::new()));
+    assert_eq!(project(&mut state, 0).generation(), generation + 1);
+}
+
+#[test]
+fn test_a_request_between_notifications_has_the_current_answer() {
+    // Given — `there` is a label while there is no such file
+    let text = "(there)=\n# Home\n\n[x](there)\n";
+    let (workspace, mut state, _) = showing("presence_request", text);
+    let noise = || workspace.watched(&[("target/a.o", CHANGED)]);
+
+    for expected in [0, 1, 0] {
+        // When
+        if expected == 0 {
+            workspace.write("there", "a\n");
+        } else {
+            workspace.remove("there");
+        }
+        handle_notification(&mut state, workspace.watched(&[("there", CHANGED)]));
+        handle_notification(&mut state, noise());
+        let uses = references_at(&mut state, workspace.uri("index.md"), 0, 2, false);
+
+        // Then
+        assert_eq!(uses.map_or(0, |uses| uses.len()), expected);
+    }
+}
+
+/// A client may join a deletion and a creation into one change.
+#[test]
+fn test_a_file_reported_as_changed_may_be_a_new_one() {
+    // Given — the index is folded by an edit while the file is gone
+    let text = "# Home\n\n[x](data.csv)\n";
+    let (workspace, mut state, _) = showing("presence_joined", text);
+    let more = format!("{text}\n## More\n");
+    handle_notification(&mut state, workspace.change("index.md", 2, &more));
+    render_all(&mut state);
+
+    // When
+    workspace.write("data.csv", "a\n");
+    let codes = reported(&workspace, &mut state, &[("data.csv", CHANGED)], "index.md");
+
+    // Then
+    assert_eq!(codes, Some(Vec::new()));
+}
+
+#[test]
+fn test_correcting_how_far_a_link_climbs_mends_it() {
+    // Given — either path stops at the source root, so the index has one name
+    let wrong = "# Guide\n\n[x](../../../LICENSE)\n";
+    let right = "# Guide\n\n[x](../../LICENSE)\n";
+    let files = [
+        ("docs/conf.py", CONF),
+        ("docs/guide/a.md", wrong),
+        ("LICENSE", "MIT\n"),
+    ];
+    let (workspace, mut state) = scanned("presence_climb", &files);
+    let mut messages = handle_notification(&mut state, workspace.open("docs/guide/a.md", wrong));
+    messages.extend(render_all(&mut state));
+    assert_eq!(
+        workspace.codes_for(&messages, "docs/guide/a.md"),
+        Some(broken())
+    );
+
+    for (version, text, expected) in [(2, right, Vec::new()), (3, wrong, broken())] {
+        // When
+        let edit = workspace.change("docs/guide/a.md", version, text);
+        let mut messages = handle_notification(&mut state, edit);
+        messages.extend(render_all(&mut state));
+
+        // Then
+        assert_eq!(
+            workspace.codes_for(&messages, "docs/guide/a.md"),
+            Some(expected)
+        );
+    }
 }

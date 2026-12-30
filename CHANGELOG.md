@@ -691,7 +691,8 @@ incompatible ways.
   before the edit until the page was loaded or rendered again.
 - The language server notices when a file that a Markdown link leads to, or a
   `:loading: embed` image, is created, deleted or renamed. Before, a missing one
-  stayed reported, and a deleted one unreported, until a document was edited.
+  stayed reported, and a deleted one unreported, until a document was edited. It also
+  notices when an edit corrects only how many `../` a link out of the project has.
 - The language server catches up with files changed before the editor began to
   report changes, such as one renamed while VS Code was still starting, instead
   of showing references as they were until the file changed again.

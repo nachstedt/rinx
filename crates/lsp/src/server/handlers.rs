@@ -115,7 +115,7 @@ pub fn handle_notification(state: &mut ServerState, notification: Notification) 
                 &document.language_id,
             );
             // For a client that does not watch files.
-            state.look_for_named_files();
+            state.note_files_changed();
             state.refresh(&document.uri)
         }
         DidChangeTextDocument::METHOD => {
@@ -179,6 +179,8 @@ pub fn handle_request(state: &mut ServerState, mut request: Request) -> Response
     {
         return Response::new_ok(request.id, serde_json::Value::Null);
     }
+    // Whatever it asks: most requests read the index.
+    state.look_for_named_files();
     to_server_columns(&mut request.params, &state.documents);
     let mut response = respond(state, request);
     if let Ok(result) = &mut response.response_result {

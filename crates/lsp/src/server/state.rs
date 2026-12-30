@@ -63,7 +63,7 @@ use rayon::prelude::*;
 use super::bazel_manifests::{BazelManifests, ManifestSource};
 use super::byte_order_mark::to_client_columns;
 use super::conf_runs::{ConfExecution, ConfRunEvent, ConfRuns};
-use super::file_presence::embedded_on_disk;
+use super::file_presence::{FilePresence, embedded_on_disk};
 use super::handlers::publish_diagnostics;
 use super::inventories::InventoryFetches;
 use super::missed_changes::WatchStart;
@@ -151,6 +151,8 @@ pub struct ServerState {
     watched_files: bool,
     /// Whether changes made before the client watched are still to be found.
     pub(super) watch_start: WatchStart,
+    /// Whether the files that documents name have to be looked for again.
+    pub(super) file_presence: FilePresence,
     /// The scan's progress while one runs.
     pub(super) scan: Option<RunningScan>,
     /// The id the next request the server sends will carry.
@@ -251,6 +253,7 @@ impl ServerState {
             },
             watched_files: false,
             watch_start: WatchStart::default(),
+            file_presence: FilePresence::default(),
             scan: None,
             next_request_id: 1,
             fetches: InventoryFetches::default(),
@@ -1234,7 +1237,7 @@ impl ServerState {
     /// again first, since which files are documents may have changed.
     ///
     /// A file that is named but not read parses nothing again, only renders:
-    /// see [`Self::look_for_named_files`].
+    /// see [`Self::note_files_changed`].
     pub(super) fn on_watched_files(&mut self, changes: &[FileEvent]) -> Vec<Message> {
         self.note_watching();
         let paths: Vec<PathBuf> = changes
@@ -1256,7 +1259,7 @@ impl ServerState {
             .flat_map(|event| self.touched_by(event))
             .collect();
         messages.extend(self.rediagnose_and_publish(&touched));
-        self.look_for_named_files();
+        self.note_files_changed();
         messages
     }
 
@@ -1697,9 +1700,10 @@ impl ServerState {
     }
 
     /// Whether a document the server shows has not been rendered against its
-    /// latest parse and its project's current index.
+    /// latest parse and its project's current index, or may turn out so once
+    /// the files that documents name are looked for.
     pub(super) fn has_pending_renders(&self) -> bool {
-        self.pending_render().is_some()
+        self.file_presence == FilePresence::LookupDue || self.pending_render().is_some()
     }
 
     /// Renders the document most recently parsed among those due, and
@@ -1709,6 +1713,7 @@ impl ServerState {
     /// renders: a render reads the current parse and index whenever it runs,
     /// so no render's result can be stale when it is recorded.
     pub(super) fn render_next(&mut self) -> Vec<Message> {
+        self.look_for_named_files();
         let Some((uri, project, key)) = self.pending_render() else {
             return Vec::new();
         };

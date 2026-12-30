@@ -463,6 +463,7 @@ impl Project {
             recorded.path == indexed.path
                 && recorded.reads == indexed.reads
                 && recorded.analysis.folds_like(&indexed.analysis)
+                && names_above_root_alike(&recorded.required, &indexed.required)
         });
         self.uses.remove(&doc_path);
         self.documents.insert(doc_path, indexed);
@@ -567,6 +568,9 @@ impl Project {
     /// which changes the index when one came or went — without folding again,
     /// since nothing else in the index depends on it.
     pub fn look_for_linked_files(&mut self) {
+        if self.model.declares_files() {
+            return;
+        }
         let Some(fold) = self.fold.as_mut().filter(|it| !it.maybe_files.is_empty()) else {
             return;
         };
@@ -831,6 +835,15 @@ fn fold_documents<'f>(
             failures: by_document(build.failures),
         }
     })
+}
+
+/// Whether two versions of a document lead to the same files above the source
+/// root. The analysis does not tell: in it, a path stops climbing at the root.
+/// Where one climbs further, the other files named count too, since one of
+/// them may keep its name ([`ProjectModel::files_above_root`]).
+fn names_above_root_alike(one: &RequiredDeclarations, other: &RequiredDeclarations) -> bool {
+    let stays_below = |required: &RequiredDeclarations| required.above_root().next().is_none();
+    one == other || (stays_below(one) && stays_below(other))
 }
 
 /// The files above the source root that any of `documents` names, by where the
