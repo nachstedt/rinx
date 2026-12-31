@@ -5,10 +5,11 @@
 # parse action's sandbox, rather than the build merely finding it in the source
 # tree.
 #
-# Four directives read files at parse time, and each is checked here:
+# Five directives read files at parse time, and each is checked here:
 #   - `.. csv-table::` with `:file:`   (docs/features/tables/csv_table.rst)
 #   - `.. include::`                   (docs/features/structure/includes.rst)
 #   - `.. literalinclude::`            (docs/features/code/literalinclude.rst)
+#   - `.. uml::` with a file            (docs/features/media/diagrams.rst)
 #   - `.. needimport::`                (docs/entities/importing.rst)
 #
 # The last one lives in a different package, which is why the BUILD file to
@@ -34,13 +35,14 @@ ENTITY_BUILD=docs/entities/BUILD.bazel
 CSV_DOC=docs/features/tables/csv_table.rst
 INCLUDE_DOC=docs/features/structure/includes.rst
 LITERAL_DOC=docs/features/code/literalinclude.rst
+DIAGRAM_DOC=docs/features/media/diagrams.rst
 IMPORT_DOC=docs/entities/importing.rst
 MARKDOWN_BUILD=examples/team_b/checks/BUILD.bazel
 MARKDOWN_DOC=examples/team_b/checks/index.md
 
 # Every file this run has copied aside, so a failure at any point puts the
 # working tree back exactly as it found it.
-EDITED=("$ROOT_BUILD" "$ENTITY_BUILD" "$CSV_DOC" "$INCLUDE_DOC" "$LITERAL_DOC" "$IMPORT_DOC"
+EDITED=("$ROOT_BUILD" "$ENTITY_BUILD" "$CSV_DOC" "$INCLUDE_DOC" "$LITERAL_DOC" "$DIAGRAM_DOC" "$IMPORT_DOC"
     "$MARKDOWN_BUILD" "$MARKDOWN_DOC")
 
 restore() {
@@ -119,6 +121,17 @@ if grep -l "bazel-out" "$SITE_OUT/tables/csv_table.html" "$SITE_OUT/structure/in
 fi
 echo "SUCCESS: The generated files' text is in the pages."
 
+echo "=== Testing a diagram file whose diagram has a name is drawn ==="
+if ! grep -q "^@startuml ." docs/features/shared/pressing.puml; then
+    echo "ERROR: the diagram of docs/features/shared/pressing.puml has no name; the test would not prove anything."
+    exit 1
+fi
+if ! grep -lq "Press them" "$SITE_OUT"/../../_images/*.svg; then
+    echo "ERROR: no picture of the site shows the diagram of docs/features/shared/pressing.puml."
+    exit 1
+fi
+echo "SUCCESS: The picture is in the site."
+
 echo "=== Testing a generated document is named by its path in the workspace ==="
 expect_on_page structure/generated/catalog.html "This catalog lists 3 fruits."
 expect_on_page structure/generated/catalog.html "<p>Plum</p>"
@@ -137,6 +150,7 @@ echo "SUCCESS: The generated document links and is linked like any other."
 expect_failure_without "$ROOT_BUILD"   "data/fruits.csv"       "$CSV_DOC"     "csv-table :file:"
 expect_failure_without "$ROOT_BUILD"   "shared/picking_rules.rst" "$INCLUDE_DOC" "include source"
 expect_failure_without "$ROOT_BUILD"   "shared/press.py"       "$LITERAL_DOC" "literalinclude source"
+expect_failure_without "$ROOT_BUILD"   "shared/pressing.puml"  "$DIAGRAM_DOC" "uml file"
 expect_failure_without "$ROOT_BUILD"   "//docs/features/structure/generated:generated_note.rst" "$INCLUDE_DOC" "generated include source"
 expect_failure_without "$ENTITY_BUILD" "needs.json"            "$IMPORT_DOC"  "needimport source"
 

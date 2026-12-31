@@ -143,8 +143,8 @@ def _rinx_library_impl(ctx):
             ] + schema_args + diagram_args + jinja_args + default_role_args + splice_args + parse_config_args + (_relocated_parse_file_args(src) or []) + [parse_file_args],
             # `parse_data` files join the parse action's inputs because the
             # parser genuinely reads them: `.. csv-table::`'s `:file:`, and the
-            # sources `.. include::`/`.. literalinclude::` splice into the
-            # document. This is a separate mechanism from `deps` (toctree
+            # sources `.. include::`/`.. literalinclude::`/`.. uml::` splice
+            # into the document. This is a separate mechanism from `deps` (toctree
             # structure) and from late-resolved cross-references: it declares
             # *bytes the parser reads*, not another library. A file left out is
             # simply absent from the sandbox, so the parse fails loudly instead
@@ -316,7 +316,7 @@ rinx_library = rule(
         ),
         "parse_data": attr.label_list(
             allow_files = True,
-            doc = "Files this library's documents read *at parse time*: the data behind `.. csv-table::`'s `:file:` option, and the sources spliced in by `.. include::` and `.. literalinclude::`. Paths in the document resolve relative to the file the directive was written in (the document, or an including fragment), or to the source root with a leading `/`; declaring the file here is what puts it in the parse action's sandbox. A file a rule generates is named by its path in the workspace too, as if it lay beside its source. A document included this way must NOT also appear in `srcs` — that would additionally publish it as a page of its own.",
+            doc = "Files this library's documents read *at parse time*: the data behind `.. csv-table::`'s `:file:` option, and the sources spliced in by `.. include::`, `.. literalinclude::` and `.. uml::`. Paths in the document resolve relative to the file the directive was written in (the document, or an including fragment), or to the source root with a leading `/`; declaring the file here is what puts it in the parse action's sandbox. A file a rule generates is named by its path in the workspace too, as if it lay beside its source. A document included this way must NOT also appear in `srcs` — that would additionally publish it as a page of its own.",
         ),
         "images": attr.label_list(
             allow_files = True,
@@ -395,7 +395,7 @@ also appear in `srcs`.
 
 Files read while parsing go in `parse_data` — the data behind
 `.. csv-table:: :file:`, the templates a Jinja `{% include %}` reads, and the
-sources `.. include::`/`.. literalinclude::` splice in. That is unrelated to `deps`: it declares bytes the parser reads, not
+sources `.. include::`/`.. literalinclude::`/`.. uml::` splice in. That is unrelated to `deps`: it declares bytes the parser reads, not
 another library. A `.. toctree::` written *inside* an included fragment still
 needs its documents in `deps`, because toctree validation runs on the merged
 AST. Pictures

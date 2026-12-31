@@ -12,6 +12,9 @@
 //! read by the expander, so writing one on a plain `.. plantuml::` is
 //! diagnosed rather than silently ignored.
 //!
+//! A plain diagram may also be the text of the file its argument names. The
+//! argument of a templated one is no file: sphinx-needs reads it as a title.
+//!
 //! An unreadable option value is dropped and reported, leaving the diagram
 //! intact: the same error-resilience `.. dropdown::` follows, and for a
 //! sharper reason here — a diagram refused over a misspelled `:align:` is a
@@ -28,6 +31,7 @@ use rinx_ast::{
 use crate::context::ParseCtx;
 use crate::diagnostics::Diagnostics;
 
+use super::error_node::malformed_directive;
 use super::inline_text::parse_option_text;
 use super::options::{DirectiveOptions, OptionLine, classify_options, directive_options};
 
@@ -124,16 +128,34 @@ pub(super) fn parse_uml(
     let ctx = &invocation.ctx;
     let option_lines = &invocation.options;
     let content = invocation.content();
-    let template_lines = without_trailing_blank_lines(&content.lines);
+    let content_lines = without_trailing_blank_lines(&content.lines);
+
+    let path = invocation.argument(0).trim();
+    let template = if source.is_templated() || path.is_empty() {
+        content_lines.join("\n")
+    } else {
+        match read_diagram_file(path, content_lines, invocation) {
+            Ok(text) => text,
+            Err((code, message)) => {
+                return malformed_directive(
+                    invocation,
+                    code,
+                    format!("{}: {message}", source.as_str()),
+                    diagnostics,
+                );
+            }
+        }
+    };
 
     let mut uml = Uml {
         span: invocation.span,
-        template_line_spans: written_line_spans(template_lines, &content.ctx),
+        // Empty for a file's text, which is read beside no content.
+        template_line_spans: written_line_spans(content_lines, &content.ctx),
         // Whatever the spelling, a diagram written inside an entity records
         // the one it sits in: the expander needs it, and this is the only
         // phase that still knows it.
         entity: ctx.enclosing_entity_id.cloned(),
-        ..Uml::new(source, template_lines.join("\n"))
+        ..Uml::new(source, template)
     };
 
     read_options(&mut uml, option_lines, diagnostics, ctx);
@@ -142,6 +164,53 @@ pub(super) fn parse_uml(
     }
 
     Directive::Uml(Box::new(uml))
+}
+
+/// The text of the diagram in the file at `path`, without the blank lines around
+/// it, or why there is none.
+///
+/// A file named beside content is refused as sphinxcontrib-plantuml refuses it.
+/// One holding nothing is refused here, where its name is known; the expander
+/// would only say that the diagram is empty.
+///
+/// An author may have meant no file: a title, or a diagram without the blank line
+/// above it. The messages say how to write either.
+fn read_diagram_file(
+    path: &str,
+    content_lines: &[String],
+    invocation: &DirectiveInvocation<'_, '_>,
+) -> Result<String, (DiagnosticCode, String)> {
+    if path.contains('\n') {
+        return Err((
+            DiagnosticCode::UmlFileUnreadable,
+            "the text directly below the directive is read as the path of a file; put a blank \
+             line above the diagram"
+                .to_string(),
+        ));
+    }
+    if !content_lines.is_empty() {
+        return Err((
+            DiagnosticCode::UmlFileAndContent,
+            format!(
+                "'{path}' is read as the path of a file, beside which the directive cannot have \
+                 content; write a title as :caption:, and put a blank line above the diagram"
+            ),
+        ));
+    }
+    let ctx = &invocation.ctx;
+    let file = ctx
+        .load_file(path, ctx.current_file())
+        .map_err(|message| (DiagnosticCode::UmlFileUnreadable, message))?;
+    let lines: Vec<&str> = file.text.trim_end().split('\n').collect();
+    let blank = lines.iter().take_while(|line| line.trim().is_empty());
+    let text = lines[blank.count()..].join("\n");
+    if text.is_empty() {
+        return Err((
+            DiagnosticCode::UmlEmptyResult,
+            format!("the file '{path}' is empty, so no picture was drawn"),
+        ));
+    }
+    Ok(text)
 }
 
 /// The directive's content lines that make up the template `PlantUML` will
@@ -344,6 +413,132 @@ mod tests {
             assert_eq!(uml.template, "A -> B", "{name}");
             assert_eq!(codes(&diagnostics), [], "{name}");
         }
+    }
+
+    /// Knows `a.puml`, which is drawn, `blank.puml`, which holds nothing, and
+    /// `parts/part.rst`, whose diagram is read beside it.
+    struct FakeFiles;
+
+    impl crate::ParseFileLoader for FakeFiles {
+        fn load(&self, path: &str, relative_to: Option<&str>) -> Result<crate::LoadedFile, String> {
+            let text = match (path, relative_to) {
+                ("a.puml", None) => "\u{feff}\r\n@startuml\r\n\tA -> B\r\n@enduml\r\n\r\n",
+                ("blank.puml", None) => " \n\n",
+                ("parts/part.rst", None) => ".. uml:: b.puml\n",
+                ("b.puml", Some("parts/part.rst")) => "B -> C\n",
+                _ => return Err(format!("cannot read '{path}': no such file")),
+            };
+            Ok(crate::LoadedFile {
+                id: path.to_string(),
+                text: text.to_string(),
+            })
+        }
+    }
+
+    /// The one directive of `input`, read with [`FakeFiles`], and the
+    /// diagnostics.
+    fn parse_with_files(path: &str, input: &str) -> (Directive, Vec<Diagnostic>) {
+        let ctx = ParseCtx::new(rinx_ast::Domain::Py, &FakeFiles);
+        let doc = crate::parse(path, input, &ctx).document;
+        let directive = doc.nodes.iter().find_map(|node| match node {
+            Node::Directive { directive, .. } => Some(directive.clone()),
+            _ => None,
+        });
+        (directive.expect("a directive"), doc.diagnostics)
+    }
+
+    #[test]
+    fn test_a_plain_diagram_is_read_from_the_file_its_argument_names() {
+        // Given
+        let sources = [
+            ("a.rst", ".. uml:: a.puml\n   :width: 40px\n"),
+            ("a.rst", ".. plantuml:: a.puml\n   :width: 40px\n"),
+            ("a.md", "```{uml} a.puml\n:width: 40px\n```\n"),
+        ];
+
+        for (path, input) in sources {
+            // When
+            let (directive, diagnostics) = parse_with_files(path, input);
+
+            // Then — the text is the file's, tabs kept, and the options apply
+            let Directive::Uml(uml) = directive else {
+                panic!("{input}: {directive:?}");
+            };
+            assert_eq!(uml.template, "@startuml\n\tA -> B\n@enduml", "{input}");
+            assert!(uml.width.is_some(), "{input}");
+            assert_eq!(uml.template_line_spans, [], "{input}");
+            assert_eq!(codes(&diagnostics), [], "{input}");
+        }
+    }
+
+    #[test]
+    fn test_a_diagram_in_an_included_file_is_read_beside_that_file() {
+        // When
+        let (directive, diagnostics) = parse_with_files("a.rst", ".. include:: parts/part.rst\n");
+
+        // Then
+        assert!(
+            matches!(&directive, Directive::Uml(uml) if uml.template == "B -> C"),
+            "{directive:?}"
+        );
+        assert_eq!(codes(&diagnostics), []);
+    }
+
+    #[test]
+    fn test_a_diagram_file_that_cannot_be_drawn_is_reported_by_name() {
+        // Given
+        let cases = [
+            (
+                ".. uml:: gone.puml\n",
+                DiagnosticCode::UmlFileUnreadable,
+                "uml: cannot read 'gone.puml': no such file",
+            ),
+            (
+                ".. uml:: blank.puml\n",
+                DiagnosticCode::UmlEmptyResult,
+                "uml: the file 'blank.puml' is empty, so no picture was drawn",
+            ),
+            (
+                ".. plantuml:: a.puml\n\n   A -> B\n",
+                DiagnosticCode::UmlFileAndContent,
+                "plantuml: 'a.puml' is read as the path of a file, beside which the directive \
+                 cannot have content; write a title as :caption:, and put a blank line above the \
+                 diagram",
+            ),
+            (
+                ".. uml::\n   A -> B\n   B -> C\n\n   C -> D\n",
+                DiagnosticCode::UmlFileUnreadable,
+                "uml: the text directly below the directive is read as the path of a file; put a \
+                 blank line above the diagram",
+            ),
+        ];
+
+        for (input, code, expected) in cases {
+            // When
+            let (directive, diagnostics) = parse_with_files("a.rst", input);
+
+            // Then
+            assert_eq!(codes(&diagnostics), [code], "{input}");
+            assert_eq!(diagnostics[0].message, expected);
+            assert!(
+                matches!(&directive, Directive::Malformed { message, .. } if message == expected),
+                "{directive:?}"
+            );
+        }
+    }
+
+    #[test]
+    fn test_the_argument_of_a_templated_diagram_names_no_file() {
+        // When
+        let (directive, diagnostics) =
+            parse_with_files("a.rst", ".. needuml:: gone.puml\n\n   A -> B\n");
+
+        // Then
+        assert!(
+            matches!(&directive, Directive::Uml(uml) if uml.template == "A -> B"),
+            "{directive:?}"
+        );
+        assert_eq!(codes(&diagnostics), []);
     }
 
     #[test]

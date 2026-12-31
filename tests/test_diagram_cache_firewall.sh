@@ -29,9 +29,12 @@ MARKDOWN_DIAGRAM_DOC=examples/team_b/checks/index.md
 MARKDOWN_OTHER_DOC=examples/team_b/maintenance.md
 # A document declaring entities a flowchart draws, in yet another library.
 ENTITY_DOC=docs/entities/writing.rst
+# A diagram in a file, which docs/features/media/diagrams.rst names.
+DIAGRAM_FILE=docs/features/shared/pressing.puml
 TARGET=//examples:site
 
-DOCS=("$DIAGRAM_DOC" "$OTHER_DOC" "$MARKDOWN_DIAGRAM_DOC" "$MARKDOWN_OTHER_DOC" "$ENTITY_DOC")
+DOCS=("$DIAGRAM_DOC" "$OTHER_DOC" "$MARKDOWN_DIAGRAM_DOC" "$MARKDOWN_OTHER_DOC" "$ENTITY_DOC"
+    "$DIAGRAM_FILE")
 set_aside() {
     for doc in "${DOCS[@]}"; do cp "$doc" "$doc.bak"; done
 }
@@ -101,7 +104,7 @@ for page in team_a/index team_b/checks/index; do
 done
 echo "SUCCESS: PlantUML re-ran after the sources of the diagrams changed."
 
-echo "=== Testing that editing an entity a flowchart draws DOES recompile it ==="
+echo "=== Testing that editing an entity a flowchart draws, or a diagram's file, DOES recompile it ==="
 restore
 TARGET=//docs:site
 $BAZEL build "$TARGET" > /dev/null 2>&1
@@ -110,13 +113,19 @@ set_aside
 # title, and that document does not mention this one at all — the picture is
 # derived from the project index, which is exactly what has to be caught here.
 sed -i 's/^\( *\.\. req::\) The press stops when its lid is opened$/\1 The press halts when its lid is opened/' "$ENTITY_DOC"
+sed -i 's/^:Press them;$/:Press them twice;/' "$DIAGRAM_FILE"
 
-if plantuml_ran; then
-    echo "SUCCESS: PlantUML re-ran after the entity graph a flowchart draws changed."
-else
-    echo "ERROR: A flowchart was not recompiled even though an entity it draws changed."
-    echo "       Its page now points at an SVG showing the old graph."
+if ! plantuml_ran; then
+    echo "ERROR: No diagram was recompiled even though what two of them draw changed."
     exit 1
 fi
+for page in entities/flowcharts features/media/diagrams; do
+    if ! grep -q "^SUBCOMMAND.*Generating diagrams for docs/$page" <<<"$build_output"; then
+        echo "ERROR: The diagram of $page was not recompiled even though what it draws changed."
+        echo "       Its page now points at an SVG showing the old one."
+        exit 1
+    fi
+done
+echo "SUCCESS: PlantUML re-ran after the entity graph and the file changed."
 
 exit 0

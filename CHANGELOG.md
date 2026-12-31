@@ -246,6 +246,13 @@ incompatible ways.
 
 ### Fixed
 
+- `.. uml:: file.puml` draws the diagram in that file, as sphinxcontrib-plantuml does,
+  instead of ignoring the file. The file must be in `parse_data`. One that cannot be
+  read is reported as `uml.file-unreadable` and fails the build, also where the argument
+  was meant as a title. An argument beside a diagram is reported as
+  `uml.file-and-content`: that diagram is no longer drawn.
+- A diagram with a name (`@startuml my-flow`) no longer fails the site build, and
+  `:config:` applies to a diagram with a comment above its `@startuml`.
 - The language server finds, follows, colours and renames a reference in the text of
   a `.. |name| replace::`, and finds and renames the label in an image's
   `:target: name_`. Before, a rename left both as they were, breaking the link. A

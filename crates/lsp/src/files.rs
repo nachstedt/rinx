@@ -1,7 +1,7 @@
 //! How a document open in the editor reads the files its directives name.
 //!
-//! The parser performs no I/O, so `.. include::`, `.. literalinclude::` and a
-//! `.. csv-table::`'s `:file:` ask a [`ParseFileLoader`] for their text. This
+//! The parser performs no I/O, so `.. include::`, `.. literalinclude::`,
+//! `.. uml::` and a `.. csv-table::`'s `:file:` ask a [`ParseFileLoader`] for their text. This
 //! one resolves relative to the file the directive was written in — the same
 //! docutils rule the build's loader follows — and then prefers the buffer the
 //! editor holds for that file over what is saved: an open buffer is the truth,

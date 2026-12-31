@@ -297,9 +297,9 @@ fn test_a_document_two_sites_list_belongs_to_the_preferred_site_else_the_first()
 }
 
 #[test]
-fn test_an_include_the_library_does_not_declare_is_refused_as_in_the_build() {
+fn test_a_file_the_library_does_not_declare_is_refused_as_in_the_build() {
     // Given `part.rst` declared by one library and not by the other
-    let text = "Title\n=====\n\n.. include:: part.rst\n";
+    let text = "Title\n=====\n\n.. include:: part.rst\n\n.. uml:: part.rst\n";
     let workspace = bazel_workspace(
         "bazel_parse_data",
         &[
@@ -315,9 +315,13 @@ fn test_an_include_the_library_does_not_declare_is_refused_as_in_the_build() {
                         library(
                             "//a:docs",
                             &["a/index.rst"],
-                            &serde_json::json!({"parse_data": ["a/part.rst"]}),
+                            &serde_json::json!({"parse_data": ["a/part.rst"], "diagrams": true}),
                         ),
-                        library("//b:docs", &["b/index.rst"], &serde_json::json!({})),
+                        library(
+                            "//b:docs",
+                            &["b/index.rst"],
+                            &serde_json::json!({"diagrams": true}),
+                        ),
                     ],
                 ),
             ),
@@ -335,7 +339,7 @@ fn test_an_include_the_library_does_not_declare_is_refused_as_in_the_build() {
     );
     assert_eq!(
         opened_codes(&mut state, &workspace, "b/index.rst", text),
-        ["include.file-unreadable"]
+        ["include.file-unreadable", "uml.file-unreadable"]
     );
 }
 

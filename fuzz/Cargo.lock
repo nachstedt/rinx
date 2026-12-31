@@ -982,6 +982,7 @@ name = "rinx_uml"
 version = "0.2.1"
 dependencies = [
  "minijinja",
+ "regex",
  "rinx_ast",
  "rinx_entity",
  "rinx_filter",

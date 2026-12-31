@@ -1381,6 +1381,11 @@ diagnostic_codes! {
     // whose failures are the same failures. `uml` rather than
     // `entity-diagram`, because the family has to name the plain PlantUML
     // spellings too, and those have no entity in them.
+    /// The file a `.. uml::` names as its argument could not be read — in a Bazel
+    /// build, usually one missing from the library's `parse_data` attribute.
+    UmlFileUnreadable => "uml.file-unreadable",
+    /// A `.. uml::` with both a file as its argument and directive content.
+    UmlFileAndContent => "uml.file-and-content",
     /// An `:align:` that is not one of the three horizontal placements. The
     /// diagram renders unaligned rather than not at all.
     UmlInvalidAlign => "uml.invalid-align",
@@ -1417,7 +1422,7 @@ diagnostic_codes! {
     /// A `uml()` import that reaches itself, directly or through a cycle.
     UmlRecursiveImport => "uml.recursive-import",
     /// A diagram whose expansion drew nothing — most often a `filter()` that
-    /// matched no entity.
+    /// matched no entity, or an empty file.
     ///
     /// Reported for the reason `entity-table.empty-result` is, and handled the
     /// same way: the page simply shows no picture. It has to be *reported*

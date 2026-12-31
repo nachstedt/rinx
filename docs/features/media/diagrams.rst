@@ -41,6 +41,42 @@ name for the directive.
 You need not install PlantUML, Java, Graphviz or fonts: the build brings them.
 Each diagram is compiled once, and again only when its text changes.
 
+A diagram in a file
+-------------------
+
+Name a file behind the directive to draw the diagram it holds, instead of
+writing it on the page:
+
+.. markup-example::
+
+   .. rst-example::
+
+      .. uml:: ../shared/pressing.puml
+         :caption: From orchard to bottle
+
+   .. myst-example::
+
+      ```{uml} ../shared/pressing.puml
+      :caption: From orchard to bottle
+      ```
+
+The path is relative to the page. One that starts with ``/`` is relative to the
+root of the workspace. The file is read as UTF-8. A directive that names a file
+cannot hold a diagram as well. Of a file with several diagrams, the page shows the
+first.
+
+**Bazel setup:** name the file in the library's ``parse_data``, or the build
+does not see it:
+
+.. code-block:: python
+
+   rinx_library(
+       name = "docs",
+       srcs = glob(["*.md", "*.rst"]),
+       diagrams = True,
+       parse_data = ["//cider:pressing.puml"],
+   )
+
 Options
 -------
 
@@ -140,7 +176,10 @@ Then ask for it by that name:
 Differences from sphinxcontrib-plantuml
 ---------------------------------------
 
-- A library has to allow diagrams with ``diagrams = True``.
+- A library has to allow diagrams with ``diagrams = True``, and to name the files
+  that hold some in ``parse_data``.
+- ``!include`` cannot name a file of your project: the build reports an error in
+  the diagram.
 - PlantUML's own ELK engine arranges the boxes, never a Graphviz on your
   computer. A diagram may therefore look a little different.
 - Text is always drawn in the DejaVu fonts, whatever font a diagram names, so

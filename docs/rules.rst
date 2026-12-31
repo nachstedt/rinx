@@ -103,8 +103,8 @@ Parses a set of documents, in reStructuredText or :ref:`Markdown
    * - ``parse_data``
      - Files the documents read while they are parsed: the file behind a
        ``.. csv-table:: :file:``, the sources ``.. include::`` and
-       ``.. literalinclude::`` splice in, and the templates a Jinja
-       ``{% include %}`` reads. A path resolves relative to the file the
+       ``.. literalinclude::`` splice in, the diagram a ``.. uml::`` names, and
+       the templates a Jinja ``{% include %}`` reads. A path resolves relative to the file the
        directive is written in, or to the source root with a leading ``/``.
        A file a Bazel rule generates is named by its path in the workspace,
        as if it lay beside its source.

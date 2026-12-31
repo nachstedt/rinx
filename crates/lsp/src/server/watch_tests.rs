@@ -361,6 +361,29 @@ fn test_a_fragment_changed_unreported_is_read_again_on_the_first_report() {
 }
 
 #[test]
+fn test_a_diagram_is_read_again_when_its_file_changes() {
+    // Given
+    let page = "Home\n====\n\n.. uml:: a.puml\n";
+    let files = [("index.rst", page), ("a.puml", "A -> B\n")];
+    let (workspace, mut state) = scanned("diagram_file", &files);
+    handle_notification(&mut state, workspace.open("index.rst", page));
+    let mut codes_after = |text: &str| {
+        workspace.write("a.puml", text);
+        let changed = workspace.watched(&[("a.puml", CHANGED)]);
+        let messages = handle_notification(&mut state, changed);
+        workspace.codes_for(&messages, "index.rst")
+    };
+
+    // When
+    let emptied = codes_after("");
+    let filled = codes_after("B -> C\n");
+
+    // Then
+    assert_eq!(emptied, Some(vec!["uml.empty-result".to_string()]));
+    assert_eq!(filled, Some(Vec::new()));
+}
+
+#[test]
 fn test_a_configuration_changed_unreported_is_read_again_on_the_first_report() {
     // Given
     let (workspace, mut state) = scanned(
