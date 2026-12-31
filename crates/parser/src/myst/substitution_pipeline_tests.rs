@@ -564,7 +564,7 @@ fn test_a_value_that_could_not_be_read_is_shown_as_written_and_not_reported() {
         "[myst]\n{EXTENSION}[myst.substitutions]\nw = \"w {{{{ v }}}}\"\n"
     ))
     .expect("valid");
-    config.myst.unread_substitutions = ["v".to_string()].into();
+    config.myst.unread_substitutions.names = ["v".to_string()].into();
     let page = |source: &str| {
         let ctx = ParseCtx::new(Domain::Py, &crate::RejectParseFiles).with_parser_config(&config);
         let parsed = parse("a.md", source, &ctx);
@@ -585,6 +585,28 @@ fn test_a_value_that_could_not_be_read_is_shown_as_written_and_not_reported() {
     assert_eq!(undefined.1, [("substitution.undefined", 1, 1)]);
     assert_eq!(set, ("p(x)".to_string(), vec![]));
     assert_eq!(beside.1, [("substitution.undefined", 6, 3)]);
+}
+
+#[test]
+fn test_no_name_is_undefined_where_others_may_have_a_value() {
+    // Given — a library that has `a`, and what else it has is not known
+    let mut config = load_parser_config(&format!(
+        "[myst]\n{EXTENSION}[myst.substitutions]\na = \"b\"\n"
+    ))
+    .expect("valid");
+    config.myst.unread_substitutions.may_have_more = true;
+    let ctx = ParseCtx::new(Domain::Py, &crate::RejectParseFiles).with_parser_config(&config);
+
+    // When
+    let parsed = parse("a.md", "{{ a }}\n\n{{ v }}\n\nx {{ a.v }}\n", &ctx);
+
+    // Then
+    assert_eq!(
+        places(&parsed.document.diagnostics),
+        [("substitution.undefined", 5, 3)]
+    );
+    let nodes = unplaced(&parsed.document).nodes;
+    assert!(outline(&nodes).starts_with("p(b) p({{ v }})"));
 }
 
 #[test]

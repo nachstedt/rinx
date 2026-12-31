@@ -15,4 +15,4 @@ mod value;
 pub(crate) use compose::{YamlError, read_yaml};
 pub(crate) use python_text::{Measured, NoText, scalar_text};
 pub(crate) use scalar::excerpt;
-pub(crate) use value::{YamlMapping, YamlNode, YamlValue};
+pub(crate) use value::{YamlList, YamlMapping, YamlNode, YamlValue};

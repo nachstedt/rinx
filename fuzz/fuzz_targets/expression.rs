@@ -9,13 +9,16 @@ use std::cell::LazyCell;
 use std::collections::BTreeMap;
 
 use libfuzzer_sys::fuzz_target;
-use rinx_template::{ExpressionEvaluator, Moment, PageFacts, TemplateValue};
+use rinx_template::{ExpressionEvaluator, Moment, PageFacts, TemplateValue, UnreadValues};
 
 /// An evaluator with a value of every kind.
 fn evaluator() -> ExpressionEvaluator {
     let list = TemplateValue::list(vec!["é b".into(), 1.5.into(), TemplateValue::none()]);
     let mapping =
         TemplateValue::mapping(vec![("k".into(), list.clone()), (true.into(), "".into())]);
+    // One key without a known value, and maybe others.
+    let pairs = vec![("k".into(), Some(mapping.clone())), ("v".into(), None)];
+    let partial = TemplateValue::partial_mapping(pairs, true);
     let day = Moment {
         year: 2020,
         month: 1,
@@ -25,7 +28,10 @@ fn evaluator() -> ExpressionEvaluator {
     let values = [
         ("t", "word ".repeat(200).as_str().into()),
         ("n", TemplateValue::integer("7")),
-        ("l", list),
+        ("l", list.clone()),
+        ("u", TemplateValue::tuple(vec!["a".into(), list])),
+        ("s", TemplateValue::set(vec!["a".into(), 1.5.into()])),
+        ("p", partial),
         ("m", mapping),
         ("d", day.into()),
     ];
@@ -34,7 +40,11 @@ fn evaluator() -> ExpressionEvaluator {
         docname: "a/b".to_string(),
         metadata: BTreeMap::from([("author".to_string(), "me".to_string())]),
     };
-    ExpressionEvaluator::new(&values.into(), &page)
+    let unread = UnreadValues {
+        names: ["r".to_string()].into(),
+        may_have_more: false,
+    };
+    ExpressionEvaluator::new(&values.into(), unread, &page)
 }
 
 thread_local! {

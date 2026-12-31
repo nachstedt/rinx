@@ -4,7 +4,9 @@
 use std::fmt::{self, Write};
 
 use minijinja::Value;
-use minijinja::value::{DynObject, Tuple, ValueKind};
+use minijinja::value::{DynObject, ValueKind};
+
+use crate::python_values::{PartialMapping, Set};
 
 /// Why a value has no text.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -43,6 +45,9 @@ impl Write for Limited {
     }
 }
 
+/// What stands for a part of a value that is not known.
+const NOT_KNOWN: &str = "…";
+
 /// Writes `value` as it stands in a list: `repr(value)`, which is `str(value)`
 /// for all but a text or a date.
 fn write_value(value: &Value, text: &mut Limited) -> fmt::Result {
@@ -57,6 +62,7 @@ fn write_value(value: &Value, text: &mut Limited) -> fmt::Result {
             _ => write!(text, "{value}"),
         },
         ValueKind::Map => {
+            let partial = value.downcast_object_ref::<PartialMapping>();
             let pairs = value.as_object().and_then(DynObject::try_iter_pairs);
             text.write_char('{')?;
             for (index, (key, value)) in pairs.into_iter().flatten().enumerate() {
@@ -65,15 +71,31 @@ fn write_value(value: &Value, text: &mut Limited) -> fmt::Result {
                 }
                 write_value(&key, text)?;
                 text.write_str(": ")?;
-                write_value(&value, text)?;
+                if partial.is_some() && value.is_undefined() {
+                    text.write_str(NOT_KNOWN)?;
+                } else {
+                    write_value(&value, text)?;
+                }
+            }
+            if partial.is_some_and(PartialMapping::may_have_more) {
+                let separator = if value.len() == Some(0) { "" } else { ", " };
+                write!(text, "{separator}{NOT_KNOWN}")?;
             }
             text.write_char('}')
         }
         ValueKind::Seq | ValueKind::Iterable => {
-            let is_tuple = value
-                .as_object()
-                .is_some_and(|object| object.downcast_ref::<Tuple>().is_some());
-            text.write_char(if is_tuple { '(' } else { '[' })?;
+            let is_tuple = value.is_tuple();
+            let (open, close) = if is_tuple {
+                ('(', ')')
+            } else if value.downcast_object_ref::<Set>().is_none() {
+                ('[', ']')
+            } else if value.len() == Some(0) {
+                // `{}` is a dict.
+                return text.write_str("set()");
+            } else {
+                ('{', '}')
+            };
+            text.write_char(open)?;
             for (index, item) in value.try_iter().into_iter().flatten().enumerate() {
                 if index > 0 {
                     text.write_str(", ")?;
@@ -83,7 +105,7 @@ fn write_value(value: &Value, text: &mut Limited) -> fmt::Result {
             if is_tuple && value.len() == Some(1) {
                 text.write_char(',')?;
             }
-            text.write_char(if is_tuple { ')' } else { ']' })
+            text.write_char(close)
         }
         _ => write!(text, "{value}"),
     }
@@ -136,6 +158,8 @@ pub fn python_float(number: f64) -> String {
 mod tests {
     use std::collections::BTreeMap;
 
+    use minijinja::value::Tuple;
+
     use super::*;
 
     fn text(value: impl Into<Value>) -> String {
@@ -170,6 +194,18 @@ mod tests {
             text(quotes.to_vec()),
             r#"["it's", '"it\'s"', '\t\\\r\n\x01é']"#
         );
+    }
+
+    #[test]
+    fn test_python_text_gives_each_collection_its_brackets() {
+        // Given
+        let items = || vec![Value::from("a")];
+
+        // When / Then
+        assert_eq!(text(items()), "['a']");
+        assert_eq!(text(Tuple::from(items())), "('a',)");
+        assert_eq!(text(Value::from_object(Set(items()))), "{'a'}");
+        assert_eq!(text(Value::from_object(Set(vec![]))), "set()");
     }
 
     #[test]

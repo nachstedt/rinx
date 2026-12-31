@@ -13,7 +13,9 @@ use rinx_ast::{
     TokenKind, TokenModifiers,
 };
 use rinx_markdown::{Block, Inline, InlineKind, Inlines, Slice, Text, ZeroBasedSpan};
-use rinx_template::{EvaluatedExpression, ExpressionEvaluator, PageFacts, TemplateErrorKind};
+use rinx_template::{
+    EvaluatedExpression, ExpressionError, ExpressionEvaluator, PageFacts, TemplateErrorKind,
+};
 
 use super::blocks::{Lowering, parse_markdown_blocks};
 use super::inlines::{InlineText, lower_nested, read_markup};
@@ -116,7 +118,11 @@ impl Refused {
     }
 
     /// The refusal of an expression without a value because of `error`.
-    fn invalid(error: TemplateErrorKind) -> Self {
+    fn invalid(error: ExpressionError) -> Self {
+        let error = match error {
+            ExpressionError::Unread => return Self::Unread,
+            ExpressionError::Invalid(error) => error,
+        };
         let invalid = DiagnosticCode::SubstitutionInvalidExpression;
         let (code, message) = match error {
             TemplateErrorKind::Undefined(message) => {
@@ -160,22 +166,16 @@ impl Substitutions {
                 docname: SourceFormat::docname(ctx.doc_path).to_string(),
                 metadata: self.metadata.borrow().clone(),
             };
-            let evaluator = ExpressionEvaluator::new(&ctx.myst_config().substitutions, &page);
-            Rc::new(evaluator)
-        }));
-        let evaluated = evaluator.evaluate(expression).map(Rc::new);
-        let evaluated = evaluated.map_err(|error| {
             let config = ctx.myst_config();
-            let unread = config.unread_substitutions.iter().map(String::as_str);
-            let unread = unread
-                .filter(|name| !config.substitutions.contains_key(*name))
-                .collect();
-            if evaluator.uses_any(expression, &unread) {
-                Refused::Unread
-            } else {
-                Refused::invalid(error)
-            }
-        });
+            let unread = config.unread_substitutions.clone();
+            Rc::new(ExpressionEvaluator::new(
+                &config.substitutions,
+                unread,
+                &page,
+            ))
+        }));
+        let evaluated = evaluator.evaluate(expression);
+        let evaluated = evaluated.map(Rc::new).map_err(Refused::invalid);
         let cost = evaluated.as_ref().map_or(COST_OF_FAILURE, |evaluated| {
             evaluated.text.len() + COST_OF_EVALUATION
         });
@@ -748,7 +748,7 @@ mod tests {
             ),
         ] {
             // Given / When / Then
-            assert_eq!(told(&Refused::invalid(error)).0, code);
+            assert_eq!(told(&Refused::invalid(error.into())).0, code);
         }
     }
 

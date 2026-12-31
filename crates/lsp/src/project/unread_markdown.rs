@@ -81,11 +81,14 @@ pub(super) fn unread_markdown(text: &str, found: Found) -> Option<Diagnostic> {
 
 /// Whether `source_suffix` in `module` has an entry for `.md`.
 fn names_suffix(module: &ModuleReading) -> bool {
-    let Some(BoundValue::Literal(value)) = module.binding("source_suffix").map(|it| &it.value)
-    else {
-        return false;
-    };
     let is_markdown = |value: &rinx_pyconf::Value| value.as_str() == Some(".md");
+    let value = match module.binding("source_suffix").map(|it| &it.value) {
+        Some(BoundValue::Literal(value)) => value,
+        Some(BoundValue::Dict { dict, .. }) => {
+            return dict.entries.iter().any(|(suffix, _)| is_markdown(suffix));
+        }
+        _ => return false,
+    };
     match &value.kind {
         ValueKind::Dict(entries) => entries.iter().any(|(suffix, _)| is_markdown(suffix)),
         ValueKind::List(items) | ValueKind::Tuple(items) => items.iter().any(is_markdown),
@@ -151,6 +154,10 @@ mod tests {
             // Reported for the suffix.
             (
                 "extensions = []\nsource_suffix = {'.md': 'markdown'}\n",
+                None,
+            ),
+            (
+                "extensions = []\nsource_suffix = {'.md': 'markdown', '.x': f()}\n",
                 None,
             ),
             ("extensions = []\nsource_suffix = ['.md']\n", None),

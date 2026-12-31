@@ -13,13 +13,16 @@ pub(super) fn literal(reading: &ModuleReading, name: &str) -> Option<ValueKind> 
     }
 }
 
-/// The keys of the dict display `name` is bound to, when its keys are
-/// literals and its values are not all.
+/// The keys that are literals of the dict display `name` is bound to, when not
+/// all of it is one.
 pub(super) fn dict_keys(reading: &ModuleReading, name: &str) -> Option<Vec<ValueKind>> {
     match &reading.binding(name)?.value {
-        BoundValue::Dict { entries, .. } => {
-            Some(entries.iter().map(|(key, _)| key.kind.clone()).collect())
-        }
+        BoundValue::Dict { dict, .. } => Some(
+            dict.entries
+                .iter()
+                .map(|(key, _)| key.kind.clone())
+                .collect(),
+        ),
         BoundValue::Literal(_) | BoundValue::Unread(_) => None,
     }
 }

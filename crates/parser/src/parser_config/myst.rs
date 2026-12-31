@@ -25,7 +25,7 @@ pub use writing::MystTable;
 use std::collections::{BTreeMap, BTreeSet};
 
 use rinx_markdown::{Feature, SubstitutionDelimiters, Syntax};
-use rinx_template::TemplateValue;
+use rinx_template::{TemplateValue, UnreadValues};
 use toml::Table;
 
 use crate::SlugPreset;
@@ -68,10 +68,9 @@ pub struct MystConfig {
     pub checkboxes: Checkboxes,
     /// `substitutions`: the values that a substitution may name.
     pub substitutions: BTreeMap<String, TemplateValue>,
-    /// The names of other substitutions, whose values are not known: a
-    /// `conf.py` computes them. A page that uses one is not wrong. No
-    /// `rinx_parser.toml` has any.
-    pub unread_substitutions: BTreeSet<String>,
+    /// The other substitutions, whose values are not known: a `conf.py` computes
+    /// them. A page that uses one is not wrong. No `rinx_parser.toml` has any.
+    pub unread_substitutions: UnreadValues,
     /// `sub_delimiters`: what a substitution stands between.
     pub sub_delimiters: SubstitutionDelimiters,
 }
@@ -128,7 +127,7 @@ impl Default for MystConfig {
             title_to_header: false,
             checkboxes: Checkboxes::default(),
             substitutions: BTreeMap::new(),
-            unread_substitutions: BTreeSet::new(),
+            unread_substitutions: UnreadValues::default(),
             sub_delimiters: SubstitutionDelimiters::default(),
         }
     }
@@ -271,7 +270,7 @@ mod tests {
                 title_to_header: true,
                 checkboxes: Checkboxes::Enabled,
                 substitutions: BTreeMap::from([("a".to_string(), TemplateValue::integer("1"))]),
-                unread_substitutions: BTreeSet::new(),
+                unread_substitutions: UnreadValues::default(),
                 sub_delimiters: SubstitutionDelimiters {
                     open: '|',
                     close: '|'

@@ -14,7 +14,7 @@ use rinx_template::TemplateValue;
 use super::front_matter::{Refusal, field_name, place_in};
 use crate::context::ParseCtx;
 use crate::expansion_budget::ExpansionBudget;
-use crate::front_matter::{Measured, YamlError, YamlNode, YamlValue, read_yaml};
+use crate::front_matter::{Measured, YamlError, YamlList, YamlNode, YamlValue, read_yaml};
 use crate::parser_config::{MystConfig, Scope, Setting, SettingValue, read_settings};
 
 /// The key in front matter that holds the settings.
@@ -301,10 +301,8 @@ fn template_value(value: &YamlValue) -> Option<TemplateValue> {
         YamlValue::Float(number) => (*number).into(),
         YamlValue::Text(text) => (&**text).into(),
         YamlValue::Moment(moment) => (*moment).into(),
-        YamlValue::List(list) | YamlValue::Set(list) => {
-            let items = list.items().iter().map(|item| template_value(&item.value));
-            TemplateValue::list(items.collect::<Option<_>>()?)
-        }
+        YamlValue::List(list) => TemplateValue::list(template_values(list)?),
+        YamlValue::Set(set) => TemplateValue::set(template_values(set)?),
         YamlValue::Mapping(mapping) => {
             let pairs = mapping.pairs().iter();
             let pairs = pairs
@@ -313,6 +311,12 @@ fn template_value(value: &YamlValue) -> Option<TemplateValue> {
         }
         YamlValue::Recursive => return None,
     })
+}
+
+/// The items of `list` as an expression has them.
+fn template_values(list: &YamlList) -> Option<Vec<TemplateValue>> {
+    let items = list.items().iter();
+    items.map(|item| template_value(&item.value)).collect()
 }
 
 #[cfg(test)]
@@ -550,9 +554,11 @@ mod tests {
             Some(TemplateValue::list(vec![
                 true.into(),
                 1.5.into(),
-                TemplateValue::list(vec!["a".into()])
+                TemplateValue::set(vec!["a".into()])
             ]))
         );
+        let shown = value("[!!set {a}]").and_then(|it| it.to_python_text());
+        assert_eq!(shown.as_deref(), Some("[{'a'}]"));
         assert_eq!(
             value("{1: {a: 1}}"),
             Some(TemplateValue::mapping(vec![(

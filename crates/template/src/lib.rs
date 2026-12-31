@@ -79,12 +79,16 @@ mod loader;
 mod marker;
 mod moment;
 mod python_text;
+mod python_values;
 mod render;
 mod scan;
 
 pub use environment::{describe_error, template_environment};
 pub use error::{TemplateError, TemplateErrorKind};
-pub use expression::{EvaluatedExpression, ExpressionEvaluator, PageFacts, TemplateValue};
+pub use expression::{
+    EvaluatedExpression, ExpressionError, ExpressionEvaluator, PageFacts, TemplateValue,
+    UnreadValues,
+};
 pub use filters::written_text;
 pub use loader::{LoadedTemplate, RejectTemplates, TemplateLoader};
 pub use marker::{ColumnMap, SourceLine};

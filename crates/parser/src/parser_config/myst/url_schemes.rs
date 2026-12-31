@@ -42,6 +42,11 @@ impl UrlSchemes {
         self.0.iter().map(|(name, made)| (name.as_str(), made))
     }
 
+    /// The name of every scheme, in order.
+    pub fn names(&self) -> impl Iterator<Item = &str> {
+        self.iter().map(|(name, _)| name)
+    }
+
     /// What becomes of the address `destination`, or `None` when it has none of
     /// the schemes.
     pub(crate) fn conversion(&self, destination: &str) -> Option<&AddressConversion> {

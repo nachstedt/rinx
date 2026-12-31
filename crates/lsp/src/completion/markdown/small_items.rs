@@ -58,8 +58,11 @@ fn plain_item(
     }
 }
 
+/// What stands for the value of a substitution that is not known.
+const UNREAD_VALUE: &str = "computed in conf.py";
+
 /// The items completing `context` with the names `config` has, each with its
-/// value.
+/// value, as a page shows it, if that is known.
 #[must_use]
 pub fn substitution_items(
     context: &SubstitutionContext,
@@ -67,14 +70,13 @@ pub fn substitution_items(
     range: lsp_types::Range,
 ) -> Vec<CompletionItem> {
     let known = config.substitutions.iter().map(|(name, value)| {
-        let value = match serde_json::to_value(value) {
-            Ok(serde_json::Value::String(text)) => Some(text),
-            Ok(other) => Some(other.to_string()),
-            Err(_) => None,
-        };
+        let value = value.to_python_text();
         (name, value.map(|value| shortened(&value)))
     });
-    let unread = config.unread_substitutions.iter().map(|name| (name, None));
+    let unread = config.unread_substitutions.names.iter();
+    let unread = unread
+        .filter(|name| !config.substitutions.contains_key(*name))
+        .map(|name| (name, Some(UNREAD_VALUE.to_string())));
     known
         .chain(unread)
         .map(|(name, value)| {
@@ -168,8 +170,10 @@ mod tests {
     fn test_substitution_items_show_their_values() {
         // Given
         let long = "x".repeat(100);
-        let table = format!("[myst.substitutions]\na = \"b\\nc\"\nn = 1\nz = \"{long}\"\n");
-        let config = load_parser_config(&table).expect("a valid configuration");
+        let table = format!("[myst.substitutions]\na = \"b\\nc\"\nn = [1, true]\nz = \"{long}\"\n");
+        let mut config = load_parser_config(&table).expect("a valid configuration");
+        let unread = ["a", "v"].map(str::to_string);
+        config.myst.unread_substitutions.names = unread.into();
         let context = SubstitutionContext {
             typed: String::new(),
             replace: 0..0,
@@ -183,7 +187,15 @@ mod tests {
         // Then
         let shown: Vec<_> = items.iter().map(|it| it.detail.as_deref()).collect();
         let cut = "x".repeat(SHOWN_VALUE) + "…";
-        assert_eq!(shown, [Some("b c"), Some("1"), Some(cut.as_str())]);
+        assert_eq!(
+            shown,
+            [
+                Some("b c"),
+                Some("[1, True]"),
+                Some(cut.as_str()),
+                Some("computed in conf.py")
+            ]
+        );
     }
 
     #[test]

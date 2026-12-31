@@ -14,7 +14,7 @@ use crate::value::{Entries, Value, ValueKind};
 
 /// How deeply containers may nest before the reader gives up, so a hostile
 /// input cannot exhaust the stack.
-const MAX_DEPTH: usize = 100;
+pub(crate) const MAX_DEPTH: usize = 100;
 
 /// The literal `tokens` spell — all of them, nothing left over — or `None`
 /// when they are no literal.

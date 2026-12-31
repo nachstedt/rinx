@@ -9,8 +9,9 @@
 //! alike.
 
 use rinx_parser::{MystSetting, MystSettingValue};
-use rinx_pyconf::{EntryValue, Span, Value, ValueKind};
-use rinx_template::{Moment, TemplateValue, TimeOfDay};
+use rinx_pyconf::{EntryValue, PartialDict, Span, Value, ValueKind};
+use rinx_template::{Moment, TemplateValue, TimeOfDay, UnreadValues};
+use std::collections::BTreeSet;
 
 /// The extension that reads Markdown.
 pub(crate) const MYST_PARSER: &str = "myst_parser";
@@ -40,6 +41,9 @@ pub(crate) const SUPPRESSED_WARNINGS: &str = "suppress_warnings";
 pub(crate) fn is_myst_warning(warning: &str) -> bool {
     matches!(warning.split('.').next(), Some("myst" | "mystnb"))
 }
+
+/// The one of MyST-Parser's settings whose entries are read one by one.
+pub(crate) const MYST_SUBSTITUTIONS: &str = "myst_substitutions";
 
 /// What the settings of MyST-Parser start with in a `conf.py`.
 pub(crate) const MYST_PREFIX: &str = "myst_";
@@ -74,32 +78,129 @@ pub(crate) fn myst_setting(value: &Value) -> MystSetting<Span> {
     }
 }
 
-/// The `myst_substitutions` with `entries`, some of which are no literals: those
-/// that could be read, and the keys of the others.
+/// The `myst_substitutions` that are in `dict`, not all of which is a literal:
+/// those that could be read, each as far as it could, the names of the others,
+/// and what stands in the way of each part that could not.
 ///
-/// A date is read only if `is_repr`, so that Python itself wrote the entries: in
-/// a `conf.py`, `datetime.date` may be anything.
+/// What only Python's own `repr` says for certain is read only if `is_repr`: in a
+/// `conf.py`, `datetime.date` may be anything.
 pub(crate) fn readable_substitutions(
-    entries: &[(Value, EntryValue)],
+    dict: &PartialDict,
     is_repr: bool,
-) -> (MystSettingValue<Span>, Vec<&Value>) {
-    let mut unread = Vec::new();
+) -> (MystSettingValue<Span>, UnreadValues, Vec<UnreadPart>) {
+    let mut unread = UnreadValues {
+        names: BTreeSet::new(),
+        may_have_more: !dict.unknown.is_empty(),
+    };
+    let mut parts = Vec::new();
     let mut pairs = Vec::new();
-    for (key, value) in entries {
-        let value = match value {
-            EntryValue::Literal(value) => Some(template_value(value)),
-            EntryValue::Call { name, arguments } if is_repr => {
-                moment(name, arguments).map(TemplateValue::from)
-            }
-            EntryValue::Call { .. } | EntryValue::Unread => None,
+    for (key, value) in &dict.entries {
+        let Some(name) = key.as_str() else {
+            // The key is refused, whatever its value.
+            pairs.push((myst_setting(key), None));
+            continue;
         };
-        if value.is_none() && key.as_str().is_some() {
-            unread.push(key);
-        } else {
-            pairs.push((myst_setting(key), value));
+        match entry_value(value, name, key.span, is_repr, &mut parts) {
+            Some(value) => pairs.push((myst_setting(key), Some(value))),
+            None => {
+                unread.names.insert(name.to_string());
+            }
         }
     }
-    (MystSettingValue::Mapping(pairs), unread)
+    let unknown = dict.unknown.iter();
+    parts.extend(unknown.map(|&place| UnreadPart::Keys { of: None, place }));
+    (MystSettingValue::Mapping(pairs), unread, parts)
+}
+
+/// A part of `myst_substitutions` that could not be read.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub(crate) enum UnreadPart {
+    /// The value of `path`, as a page writes it, whose key is at `place`.
+    Value { path: String, place: Span },
+    /// What the entry at `place` adds to the value of the path `of`, or to the
+    /// substitutions themselves.
+    Keys { of: Option<String>, place: Span },
+}
+
+impl UnreadPart {
+    /// Where the part is written.
+    pub(crate) const fn place(&self) -> Span {
+        match self {
+            Self::Value { place, .. } | Self::Keys { place, .. } => *place,
+        }
+    }
+
+    /// What a finding says of it.
+    pub(crate) fn message(&self) -> String {
+        let shown = "so a page that uses it shows the substitution as written";
+        match self {
+            Self::Value { path, .. } => {
+                format!("rinx cannot read the value of `{path}` in `{MYST_SUBSTITUTIONS}`, {shown}")
+            }
+            Self::Keys { of: None, .. } => {
+                format!(
+                    "rinx cannot tell which names this adds to `{MYST_SUBSTITUTIONS}` or replaces in it, {shown}"
+                )
+            }
+            Self::Keys { of: Some(path), .. } => format!(
+                "rinx cannot tell which keys this adds to `{path}` in `{MYST_SUBSTITUTIONS}` or replaces in it, \
+                 {shown}"
+            ),
+        }
+    }
+}
+
+/// What a page writes for the entry `key` of the mapping at `path`.
+fn path_within(path: &str, key: &Value) -> String {
+    let key = template_value(key).to_python_text().unwrap_or_default();
+    format!("{path}.{key}")
+}
+
+/// The value of the entry at `path`, whose key is at `place`, or `None` when
+/// nothing of it could be read. What could not is added to `unread`.
+///
+/// It goes as deep as the dicts within each other, which is bounded when they are
+/// read.
+fn entry_value(
+    value: &EntryValue,
+    path: &str,
+    place: Span,
+    is_repr: bool,
+    unread: &mut Vec<UnreadPart>,
+) -> Option<TemplateValue> {
+    let read = match value {
+        EntryValue::Literal(value) => Some(template_value(value)),
+        EntryValue::Call { name, arguments } if is_repr => match (&**name, &arguments[..]) {
+            ("set", []) => Some(TemplateValue::set(Vec::new())),
+            _ => moment(name, arguments).map(TemplateValue::from),
+        },
+        EntryValue::Dict(dict) => {
+            let entries = dict.entries.iter();
+            let pairs = entries.map(|(key, value)| {
+                let path = path_within(path, key);
+                let value = entry_value(value, &path, key.span, is_repr, unread);
+                (template_value(key), value)
+            });
+            let pairs = pairs.collect();
+            let unknown = dict.unknown.iter().map(|&place| UnreadPart::Keys {
+                of: Some(path.to_string()),
+                place,
+            });
+            unread.extend(unknown);
+            return Some(TemplateValue::partial_mapping(
+                pairs,
+                !dict.unknown.is_empty(),
+            ));
+        }
+        EntryValue::Call { .. } | EntryValue::Unread => None,
+    };
+    if read.is_none() {
+        unread.push(UnreadPart::Value {
+            path: path.to_string(),
+            place,
+        });
+    }
+    read
 }
 
 /// The date that calling `name` with `arguments` gives, as `repr` writes one
@@ -135,20 +236,18 @@ fn moment(name: &str, arguments: &[Value]) -> Option<Moment> {
 
 /// The literal `value` as an expression has it.
 ///
-/// A tuple and a set become lists, which is what an expression can tell of them
-/// save for the brackets a page would show.
-///
 /// It goes as deep as the literal, which is bounded when it is read.
 fn template_value(value: &Value) -> TemplateValue {
+    let all = |items: &[Value]| items.iter().map(template_value).collect();
     match &value.kind {
         ValueKind::None => TemplateValue::none(),
         ValueKind::Bool(flag) => (*flag).into(),
         ValueKind::Int(number) => TemplateValue::integer(&number.to_string()),
         ValueKind::Float(number) => (*number).into(),
         ValueKind::Str(text) => text.as_str().into(),
-        ValueKind::List(items) | ValueKind::Tuple(items) | ValueKind::Set(items) => {
-            TemplateValue::list(items.iter().map(template_value).collect())
-        }
+        ValueKind::List(items) => TemplateValue::list(all(items)),
+        ValueKind::Tuple(items) => TemplateValue::tuple(all(items)),
+        ValueKind::Set(items) => TemplateValue::set(all(items)),
         ValueKind::Dict(entries) => {
             let pairs = entries.iter();
             let pairs = pairs.map(|(key, value)| (template_value(key), template_value(value)));
@@ -223,20 +322,23 @@ mod tests {
         let value = template_value(&written);
 
         // Then
-        let list = TemplateValue::list;
         let first = vec![
             TemplateValue::none(),
             true.into(),
             TemplateValue::integer("1"),
             1.5.into(),
         ];
-        let second = vec!["x".into(), list(vec!["y".into()])];
+        let second = vec!["x".into(), TemplateValue::set(vec!["y".into()])];
         assert_eq!(
             value,
             TemplateValue::mapping(vec![
-                ("a".into(), list(first)),
-                (TemplateValue::integer("2"), list(second)),
+                ("a".into(), TemplateValue::list(first)),
+                (TemplateValue::integer("2"), TemplateValue::tuple(second)),
             ])
+        );
+        assert_eq!(
+            value.to_python_text().as_deref(),
+            Some("{'a': [None, True, 1, 1.5], 2: ('x', {'y'})}")
         );
     }
 
@@ -270,7 +372,7 @@ mod tests {
             ("dmath_double_inline = true", "True"),
             (
                 "substitutions = { a = 1, b = [1.5, 'x'], c = { d = true } }",
-                "{'a': 1, 'b': (1.5, 'x'), 'c': {'d': True}}",
+                "{'a': 1, 'b': [1.5, 'x'], 'c': {'d': True}}",
             ),
         ];
 
@@ -326,9 +428,11 @@ mod tests {
             myst_enable_extensions.append('tasklist')";
 
         // When
-        let (config, findings) = myst(text);
+        let (mut config, findings) = myst(text);
 
         // Then
+        let unread = std::mem::take(&mut config.unread_substitutions);
+        assert!(unread.may_have_more && unread.names.is_empty());
         assert_eq!(config, table("enable_extensions = ['deflist']"));
         let lines: Vec<u32> = findings.iter().map(|(_, line, _)| *line).collect();
         assert_eq!(lines, [3, 4, 6]);
@@ -351,7 +455,11 @@ mod tests {
 
         // Then
         let unread = std::mem::take(&mut config.unread_substitutions);
-        assert_eq!(unread.into_iter().collect::<Vec<_>>(), ["d", "n", "v"]);
+        assert!(!unread.may_have_more);
+        assert_eq!(
+            unread.names.into_iter().collect::<Vec<_>>(),
+            ["d", "n", "v"]
+        );
         assert_eq!(config, table("substitutions = { w = 'x' }"));
         let places: Vec<_> = findings.iter().map(|(_, line, _)| *line).collect();
         assert_eq!(places, [4, 5, 6, 7], "{findings:?}");
@@ -361,6 +469,72 @@ mod tests {
              shows the substitution as written"
         );
         assert!(findings[3].0.contains("a name that is no text"));
+    }
+
+    #[test]
+    fn test_a_table_that_cannot_be_read_whole_gives_what_it_can() {
+        // Given
+        let text = "myst_substitutions = {\n    'w': 'x',\n    'in': {'a': 1, 'b': f(), 3: f()},\n    \
+                    name: 'y',\n    **other,\n    'more': {'a': 1, **other},\n}";
+
+        // When
+        let (config, findings) = myst(text);
+
+        // Then
+        let shown = |name: &str| config.substitutions[name].to_python_text();
+        assert_eq!(shown("w").as_deref(), Some("x"));
+        assert_eq!(shown("in").as_deref(), Some("{'a': 1, 'b': …, 3: …}"));
+        assert_eq!(shown("more").as_deref(), Some("{'a': 1, …}"));
+        assert!(config.unread_substitutions.may_have_more);
+        assert_eq!(config.unread_substitutions.names, BTreeSet::new());
+        let expected = [
+            ("the value of `in.b` in `myst_substitutions`, so", 4, 20),
+            ("the value of `in.3` in", 4, 30),
+            ("which names this adds to `myst_substitutions`", 5, 5),
+            ("which names this adds to", 6, 5),
+            ("which keys this adds to `more` in", 7, 22),
+        ];
+        assert_eq!(findings.len(), expected.len(), "{findings:?}");
+        for ((message, line, column), (part, at_line, at_column)) in findings.iter().zip(expected) {
+            assert!(message.contains(part), "{message}");
+            assert_eq!((*line, *column), (at_line, at_column), "{message}");
+        }
+    }
+
+    #[test]
+    fn test_other_substitutions_may_exist_where_not_all_of_conf_py_is_read() {
+        // Given
+        let cases = [
+            ("myst_substitutions = {'a': 1}", false),
+            ("myst_substitutions = {'a': f()}", false),
+            ("", false),
+            ("myst_substitutions = 3", false),
+            (
+                "myst_substitutions = {'a': 1}\nmyst_substitutions['b'] = 2",
+                true,
+            ),
+            (
+                "myst_substitutions = {'a': f()}\nmyst_substitutions.update(x)",
+                true,
+            ),
+            ("if x:\n    myst_substitutions = {'a': 1}", true),
+            ("from shared import *", true),
+            ("from shared import *\nmyst_substitutions = {'a': 1}", false),
+            ("x = (", true),
+            ("myst_substitutions = {'a': 1}\nfrom shared import *", true),
+            ("myst_substitutions = {'a': 1}\nx = (", true),
+        ];
+
+        for (text, expected) in cases {
+            // When
+            let (config, _) = myst(text);
+
+            // Then
+            assert_eq!(
+                config.unread_substitutions.may_have_more, expected,
+                "{text}"
+            );
+        }
     }
 
     #[test]
@@ -389,6 +563,48 @@ mod tests {
             ("Date", "(2026, 1, 2)"),
         ] {
             assert_eq!(read(name, arguments), None, "{name}{arguments}");
+        }
+    }
+
+    #[test]
+    fn test_no_url_scheme_is_missing_that_may_be_there() {
+        // Given
+        let defaults = "http = {}, https = {}, mailto = {}, ftp = {}";
+        let cases = [
+            (
+                "{'http': None, 'wiki': BASE + '/{{path}}', 'gh': 'g'}",
+                "http = {}, wiki = {}, gh = 'g'".to_string(),
+                "the value of `wiki` in `myst_url_schemes`",
+            ),
+            (
+                "{'http': None, 'https': {'url': f()}}",
+                "http = {}, https = {}".to_string(),
+                "the value of `https` in `myst_url_schemes`",
+            ),
+            (
+                "{**base, 'wiki': 'w'}",
+                format!("{defaults}, wiki = 'w'"),
+                "adds to `myst_url_schemes`",
+            ),
+            (
+                "{'http': 'h', name: None}",
+                format!("{defaults}, http = 'h'").replacen("http = {}, ", "", 1),
+                "adds to `myst_url_schemes`",
+            ),
+        ];
+
+        for (written, expected, message) in cases {
+            // When
+            let (config, findings) = myst(&format!("myst_url_schemes = {written}"));
+
+            // Then
+            assert_eq!(
+                config,
+                table(&format!("url_schemes = {{ {expected} }}")),
+                "{written}"
+            );
+            assert_eq!(findings.len(), 1, "{findings:?}");
+            assert!(findings[0].0.contains(message), "{findings:?}");
         }
     }
 

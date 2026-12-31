@@ -1,8 +1,10 @@
 //! Evaluating one expression, as Jinja does between `{{` and `}}`.
 
 use std::collections::{BTreeMap, BTreeSet};
+use std::sync::Arc;
+use std::sync::atomic::{AtomicBool, Ordering};
 
-use minijinja::value::ValueKind;
+use minijinja::value::{Tuple, ValueKind};
 use minijinja::{Environment, Expression, Value};
 use serde::{Serialize, Serializer};
 
@@ -10,6 +12,7 @@ use crate::error::TemplateErrorKind;
 use crate::expression_limits::{MAX_BYTES, MAX_CHARACTERS, expression_environment, with_factors};
 use crate::moment::Moment;
 use crate::python_text::python_text;
+use crate::python_values::{PartialMapping, Set, noting_guesses};
 use crate::render::kind_of;
 
 /// The name of what MyST-Parser gives to an expression besides the values: the
@@ -44,6 +47,62 @@ impl TemplateValue {
         Self(Value::from_iter(items.into_iter().map(|item| item.0)))
     }
 
+    /// The tuple of `items`.
+    #[must_use]
+    pub fn tuple(items: Vec<Self>) -> Self {
+        let items: Vec<_> = items.into_iter().map(|item| item.0).collect();
+        Self(Tuple::from(items).into())
+    }
+
+    /// The set of `items`, each of which is there once.
+    #[must_use]
+    pub fn set(items: Vec<Self>) -> Self {
+        let items = items.into_iter().map(|item| item.0).collect();
+        Self(Value::from_object(Set(items)))
+    }
+
+    /// The mapping of `pairs`, some of whose values are not known, and which may
+    /// have others besides if `may_have_more` is set. An expression that depends
+    /// on what is not known gives [`ExpressionError::Unread`], if the mapping is
+    /// the value of a name or lies in another one of which this is said.
+    #[must_use]
+    pub fn partial_mapping(pairs: Vec<(Self, Option<Self>)>, may_have_more: bool) -> Self {
+        let pairs = pairs.into_iter();
+        let pairs = pairs.map(|(key, value)| (key.0, value.map(|value| value.0)));
+        Self(Value::from_object(PartialMapping::new(
+            pairs,
+            may_have_more,
+        )))
+    }
+
+    /// The value as a configuration file has it, which knows lists alone and says
+    /// nothing of what is not known: a tuple and a set as a list, and a mapping
+    /// with the values that are known.
+    #[must_use]
+    pub fn as_data(&self) -> Self {
+        if let Some(items) = self.items() {
+            return Self::list(items.iter().map(Self::as_data).collect());
+        }
+        match self.pairs() {
+            Some(pairs) => Self::mapping(
+                pairs
+                    .iter()
+                    .map(|(key, value)| (key.as_data(), value.as_data()))
+                    .collect(),
+            ),
+            None => self.clone(),
+        }
+    }
+
+    /// Python's `str()` of it, with `…` for each part that is not known, or
+    /// `None` when that is too long.
+    #[must_use]
+    pub fn to_python_text(&self) -> Option<String> {
+        self.as_text()
+            .map(str::to_string)
+            .or_else(|| text_of(&self.0).ok())
+    }
+
     /// The mapping of `pairs`, in their order.
     #[must_use]
     pub fn mapping(pairs: Vec<(Self, Self)>) -> Self {
@@ -63,19 +122,26 @@ impl TemplateValue {
         self.0.as_str()
     }
 
-    /// The items of the list it is, or `None` when it is something else.
+    /// The items of the list, tuple or set it is, or `None` when it is something
+    /// else.
     #[must_use]
     pub fn items(&self) -> Option<Vec<Self>> {
-        let is_list = self.0.kind() == ValueKind::Seq;
+        let is_list = matches!(self.0.kind(), ValueKind::Seq | ValueKind::Iterable);
         is_list.then(|| self.0.try_iter().into_iter().flatten().map(Self).collect())
     }
 
-    /// The keys and values of the mapping it is, or `None` when it is something
-    /// else.
+    /// The keys and values of the mapping it is, as far as they are known, or
+    /// `None` when it is something else.
     #[must_use]
     pub fn pairs(&self) -> Option<Vec<(Self, Self)>> {
         if self.0.kind() != ValueKind::Map {
             return None;
+        }
+        if let Some(partial) = self.0.downcast_object_ref::<PartialMapping>() {
+            let known = partial
+                .pairs()
+                .filter_map(|(key, value)| Some((key, value?)));
+            return Some(known.map(|(key, value)| (Self(key), Self(value))).collect());
         }
         let keys = self.0.try_iter().into_iter().flatten();
         let pairs = keys.map(|key| {
@@ -159,6 +225,38 @@ pub struct EvaluatedExpression {
     pub names: BTreeSet<String>,
 }
 
+/// What is known of the names whose values are not.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct UnreadValues {
+    /// The names that have a value.
+    pub names: BTreeSet<String>,
+    /// Whether any other name may have one.
+    pub may_have_more: bool,
+}
+
+impl UnreadValues {
+    /// Whether `name`, which has no known value, may have one.
+    fn may_have(&self, name: &str) -> bool {
+        self.names.contains(name) || (self.may_have_more && !FUNCTIONS.contains(&name))
+    }
+}
+
+/// Why an expression has no text.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum ExpressionError {
+    /// It depends on a value that is there and not known ([`UnreadValues`]), so
+    /// it need not be wrong.
+    Unread,
+    /// Something is wrong with it.
+    Invalid(TemplateErrorKind),
+}
+
+impl From<TemplateErrorKind> for ExpressionError {
+    fn from(error: TemplateErrorKind) -> Self {
+        Self::Invalid(error)
+    }
+}
+
 /// Evaluates the expressions of one page.
 #[derive(Debug)]
 pub struct ExpressionEvaluator {
@@ -167,22 +265,35 @@ pub struct ExpressionEvaluator {
     values: BTreeMap<String, Value>,
     /// The same as one value.
     context: Value,
+    /// What the names besides these may be.
+    unread: UnreadValues,
+    /// Whether the last expression asked for a part of a value that is not
+    /// known.
+    is_guessed: Arc<AtomicBool>,
 }
 
 impl ExpressionEvaluator {
     /// For a page about which `page` is known, whose expressions may use
-    /// `values`. One called `env` is hidden by Sphinx's environment.
+    /// `values`. One called `env` is hidden by Sphinx's environment. A name in
+    /// `unread` has one of `values` if it is there too.
     #[must_use]
-    pub fn new(values: &BTreeMap<String, TemplateValue>, page: &PageFacts) -> Self {
+    pub fn new(
+        values: &BTreeMap<String, TemplateValue>,
+        unread: UnreadValues,
+        page: &PageFacts,
+    ) -> Self {
+        let is_guessed = Arc::default();
         let mut values: BTreeMap<_, _> = values
             .iter()
-            .map(|(name, value)| (name.clone(), value.0.clone()))
+            .map(|(name, value)| (name.clone(), noting_guesses(&value.0, &is_guessed)))
             .collect();
         values.insert(ENVIRONMENT.to_string(), page_environment(page));
         Self {
             environment: expression_environment(),
             context: Value::from_pairs(values.iter().map(|(name, value)| (&**name, value.clone()))),
             values,
+            unread,
+            is_guessed,
         }
     }
 
@@ -193,14 +304,24 @@ impl ExpressionEvaluator {
     ///
     /// # Errors
     ///
-    /// What is wrong with it: [`Syntax`](TemplateErrorKind::Syntax),
+    /// That it depends on what is not known, or what is wrong with it:
+    /// [`Syntax`](TemplateErrorKind::Syntax),
     /// [`Undefined`](TemplateErrorKind::Undefined) or
     /// [`Render`](TemplateErrorKind::Render).
-    pub fn evaluate(&self, expression: &str) -> Result<EvaluatedExpression, TemplateErrorKind> {
-        let expression = expression.trim();
+    pub fn evaluate(&self, expression: &str) -> Result<EvaluatedExpression, ExpressionError> {
+        self.is_guessed.store(false, Ordering::Relaxed);
+        let evaluated = self.evaluate_known(expression.trim());
+        if self.is_guessed.load(Ordering::Relaxed) {
+            return Err(ExpressionError::Unread);
+        }
+        evaluated
+    }
+
+    /// The same, but for what `expression` asks for within a value.
+    fn evaluate_known(&self, expression: &str) -> Result<EvaluatedExpression, ExpressionError> {
         if expression == ENVIRONMENT {
             let message = "`env` holds what is known about the page and is no text";
-            return Err(TemplateErrorKind::Render(message.to_string()));
+            return Err(TemplateErrorKind::Render(message.to_string()).into());
         }
         if let Some(value) = self.values.get(expression) {
             let names = BTreeSet::from([expression.to_string()]);
@@ -209,24 +330,34 @@ impl ExpressionEvaluator {
                 names,
             });
         }
+        // It need not be a name as Jinja has them.
+        if self.unread.names.contains(expression) {
+            return Err(ExpressionError::Unread);
+        }
         let compiled = self.compile(expression)?;
         let undeclared = |nested| -> BTreeSet<String> {
             let names = compiled.undeclared_variables(nested);
             names.into_iter().collect()
         };
         let names = undeclared(false);
+        let is_unread =
+            |name: &String| !self.values.contains_key(name) && self.unread.may_have(name);
+        if names.iter().any(is_unread) {
+            return Err(ExpressionError::Unread);
+        }
         let undefined = || {
             let paths = undeclared(true);
             TemplateErrorKind::Undefined(self.what_is_undefined(&names, &paths))
         };
         let value = match compiled.eval(self.context.clone()) {
-            Ok(value) if value.is_undefined() => return Err(undefined()),
+            Ok(value) if value.is_undefined() => return Err(undefined().into()),
             Ok(value) => value,
             Err(error) => {
                 return Err(match kind_of(&error) {
                     TemplateErrorKind::Undefined(_) => undefined(),
                     kind => kind,
-                });
+                }
+                .into());
             }
         };
         let is_value = |name: &String| name != ENVIRONMENT && self.values.contains_key(name);
@@ -248,18 +379,6 @@ impl ExpressionEvaluator {
         self.environment
             .compile_expression_owned(with_factors(expression).to_string())
             .map_err(|error| kind_of(&error))
-    }
-
-    /// Whether `expression` uses one of `names`, none of which is the name of one
-    /// of the values, or is one.
-    #[must_use]
-    pub fn uses_any(&self, expression: &str, names: &BTreeSet<&str>) -> bool {
-        let expression = expression.trim();
-        let used = |compiled: Expression<'_, '_>| {
-            let used = compiled.undeclared_variables(false);
-            used.iter().any(|name| names.contains(&**name))
-        };
-        names.contains(expression) || self.compile(expression).is_ok_and(used)
     }
 
     /// What is wrong with an expression that uses `names`, and the attributes
@@ -338,6 +457,8 @@ mod tests {
             ("half", 0.5.into()),
             ("list", TemplateValue::list(vec![text("b"), 1e20.into()])),
             ("map", mapping),
+            ("pair", TemplateValue::tuple(vec![text("a"), text("b")])),
+            ("set", TemplateValue::set(vec![text("b"), text("a")])),
             ("day", day.into()),
             ("env", text("hidden")),
         ];
@@ -346,7 +467,7 @@ mod tests {
             metadata: BTreeMap::from([("author".to_string(), "me".to_string())]),
         };
         let values = values.map(|(name, value)| (name.to_string(), value));
-        ExpressionEvaluator::new(&values.into(), &page)
+        ExpressionEvaluator::new(&values.into(), UnreadValues::default(), &page)
     }
 
     #[test]
@@ -406,6 +527,11 @@ mod tests {
             ("map", "{'z': 1, 'a': True}"),
             ("{'b': (1, 'x'), 'a': (2,)}", "{'b': (1, 'x'), 'a': (2,)}"),
             ("()", "()"),
+            ("pair", "('a', 'b')"),
+            ("pair[1]", "b"),
+            ("set", "{'b', 'a'}"),
+            ("set|sort|join('-') ~ set|length", "a-b2"),
+            ("'a' in set", "True"),
             ("map.z + 1", "2"),
             ("map|length", "2"),
             ("day", "2020-01-02"),
@@ -468,11 +594,11 @@ mod tests {
         ] {
             // When
             let message = match evaluator.evaluate(expression) {
-                Err(
+                Err(ExpressionError::Invalid(
                     TemplateErrorKind::Undefined(message)
                     | TemplateErrorKind::Syntax(message)
                     | TemplateErrorKind::Render(message),
-                ) => message,
+                )) => message,
                 found => panic!("{expression}: {found:?}"),
             };
 
@@ -512,7 +638,7 @@ mod tests {
             let message = "it has more than 1000 characters".to_string();
             assert_eq!(
                 refused.expect("no panic"),
-                Err(TemplateErrorKind::Syntax(message))
+                Err(TemplateErrorKind::Syntax(message).into())
             );
         }
     }
@@ -536,23 +662,125 @@ mod tests {
     }
 
     #[test]
-    fn test_uses_any_finds_a_name_in_an_expression_or_as_one() {
+    fn test_evaluate_refuses_what_depends_on_a_name_without_a_known_value() {
         // Given
-        let evaluator = ExpressionEvaluator::new(&BTreeMap::new(), &PageFacts::default());
-        let names = BTreeSet::from(["release", "my-name"]);
+        let names = ["release", "my-name", "known"].map(str::to_string);
+        let values = BTreeMap::from([("known".to_string(), "x".into())]);
+        let evaluator = |may_have_more| {
+            let unread = UnreadValues {
+                names: names.clone().into(),
+                may_have_more,
+            };
+            ExpressionEvaluator::new(&values, unread, &PageFacts::default())
+        };
+        let refusals = |may_have_more| {
+            [
+                "release",
+                " my-name ",
+                "'v' ~ release.upper()",
+                "release|default('x')",
+                "'a' if release is defined else 'b'",
+                "other",
+                "other|default('x')",
+                "known ~ range(2) ~ env.docname",
+                "'release'",
+                "release +",
+            ]
+            .map(|expression| {
+                evaluator(may_have_more).evaluate(expression).err() == Some(ExpressionError::Unread)
+            })
+        };
 
-        // When
-        let used = [
-            "release",
-            " my-name ",
-            "'v' ~ release.upper()",
-            "my",
-            "'release'",
-            "release +",
-        ]
-        .map(|expression| evaluator.uses_any(expression, &names));
+        // When / Then
+        let (yes, no) = (true, false);
+        assert_eq!(
+            refusals(false),
+            [yes, yes, yes, yes, yes, no, no, no, no, no]
+        );
+        assert_eq!(
+            refusals(true),
+            [yes, yes, yes, yes, yes, yes, yes, no, no, no]
+        );
+    }
 
-        // Then
-        assert_eq!(used, [true, true, true, false, false, false]);
+    #[test]
+    fn test_evaluate_refuses_what_depends_on_a_part_that_is_not_known() {
+        // Given — tables within a table, one of which may have other keys
+        let one = || Some(TemplateValue::integer("1"));
+        let more = TemplateValue::partial_mapping(vec![("a".into(), one())], true);
+        let pairs = vec![
+            ("a".into(), one()),
+            ("v".into(), None),
+            ("more".into(), Some(more)),
+        ];
+        let values = BTreeMap::from([(
+            "t".to_string(),
+            TemplateValue::partial_mapping(pairs, false),
+        )]);
+        let evaluator =
+            ExpressionEvaluator::new(&values, UnreadValues::default(), &PageFacts::default());
+
+        for (expression, expected) in [
+            ("t.a", Some("1")),
+            ("t['a'] + 1", Some("2")),
+            ("t.more.a", Some("1")),
+            ("t|length", Some("3")),
+            ("t|list", Some("['a', 'v', 'more']")),
+            ("t", None),
+            ("t.v", None),
+            ("t.v|default('x')", None),
+            ("'a' if t.v else 'b'", None),
+            ("t|string|length", None),
+            ("t.more", None),
+            ("t.more.b", None),
+            ("t.more|length", None),
+            ("'b' in t.more", None),
+            ("t.more == {'a': 1}", None),
+        ] {
+            // When
+            let found = evaluator.evaluate(expression);
+
+            // Then
+            match expected {
+                Some(text) => assert_eq!(found.map(|it| it.text).as_deref(), Ok(text)),
+                None => assert_eq!(found, Err(ExpressionError::Unread), "{expression}"),
+            }
+        }
+        // A key that is known not to be there is a mistake.
+        assert!(matches!(
+            evaluator.evaluate("t.b"),
+            Err(ExpressionError::Invalid(TemplateErrorKind::Undefined(_)))
+        ));
+    }
+
+    #[test]
+    fn test_a_value_is_shown_and_written_as_far_as_it_is_known() {
+        // Given
+        let inner = TemplateValue::partial_mapping(vec![("b".into(), None)], true);
+        let pair = TemplateValue::tuple(vec!["x".into(), TemplateValue::set(vec!["y".into()])]);
+        let pairs = vec![
+            ("a".into(), Some(pair)),
+            ("v".into(), None),
+            ("in".into(), Some(inner)),
+        ];
+        let value = TemplateValue::partial_mapping(pairs, false);
+        let open = TemplateValue::partial_mapping(vec![], true);
+
+        // When / Then
+        assert_eq!(
+            value.to_python_text().as_deref(),
+            Some("{'a': ('x', {'y'}), 'v': …, 'in': {'b': …, …}}")
+        );
+        assert_eq!(open.to_python_text().as_deref(), Some("{…}"));
+        let list = |item: &str| TemplateValue::list(vec![item.into()]);
+        let data = TemplateValue::mapping(vec![
+            ("a".into(), TemplateValue::list(vec!["x".into(), list("y")])),
+            ("in".into(), TemplateValue::mapping(vec![])),
+        ]);
+        assert_eq!(value.as_data(), data);
+        assert_eq!(
+            TemplateValue::from("a").to_python_text().as_deref(),
+            Some("a")
+        );
     }
 }

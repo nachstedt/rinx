@@ -156,6 +156,87 @@ fn test_what_conf_py_says_in_vain_is_named_with_its_line() {
 }
 
 #[test]
+fn test_the_substitutions_that_can_be_read_are_carried_over() {
+    // Given
+    let root = temp_tree(
+        "partial_substitutions",
+        &[
+            (
+                "conf.py",
+                "extensions = ['myst_parser']\n\
+                 myst_substitutions = {\n    'name': 'Acme',\n    'version': f(),\n    \
+                 'in': {'a': (1, 2), 'b': f()},\n    **more,\n}\n",
+            ),
+            ("index.md", "# Home\n"),
+        ],
+    );
+
+    // When
+    let plan = plan(&root);
+
+    // Then
+    let messages = messages(&plan, &root);
+    for (message, start) in messages.iter().zip([
+        "conf.py:4: rinx cannot read the value of `version` in `myst_substitutions`",
+        "conf.py:5: rinx cannot read the value of `in.b` in `myst_substitutions`",
+        "conf.py:6: rinx cannot tell which names this adds to `myst_substitutions`",
+    ]) {
+        assert!(message.starts_with(start), "{start}: {messages:#?}");
+    }
+    assert_eq!(messages.len(), 3, "{messages:#?}");
+    assert_eq!(
+        created(&plan, &root, "rinx_parser.toml"),
+        "[myst.substitutions]\nname = \"Acme\"\n\n[myst.substitutions.in]\na = [1, 2]\n"
+    );
+}
+
+#[test]
+fn test_what_is_not_known_of_a_table_takes_no_default_from_it() {
+    // Given
+    let cases = [
+        ("source_suffix = {**base, '.txt': 'restructuredtext'}\n", ""),
+        ("source_suffix = {'.rst': RST, '.md': 'markdown'}\n", ""),
+        (
+            "myst_url_schemes = {'https': None, 'wiki': BASE + '/{{path}}'}\n",
+            "[myst.url_schemes.https]\n\n[myst.url_schemes.wiki]\n",
+        ),
+        (
+            "myst_url_schemes = {**base, 'wiki': 'w'}\n",
+            "[myst.url_schemes.ftp]\n\n[myst.url_schemes.http]\n\n[myst.url_schemes.https]\n\n\
+             [myst.url_schemes.mailto]\n\n[myst.url_schemes.wiki]\nurl = \"w\"\n",
+        ),
+    ];
+
+    for (index, (conf, config)) in cases.into_iter().enumerate() {
+        let conf = format!("extensions = ['myst_parser']\n{conf}");
+        let root = temp_tree(
+            &format!("default_entries_{index}"),
+            &[
+                ("conf.py", &conf),
+                ("index.rst", "Home\n====\n"),
+                ("a.md", "# A\n"),
+            ],
+        );
+
+        // When
+        let plan = plan(&root);
+
+        // Then
+        let build = created(&plan, &root, "BUILD.bazel");
+        assert!(
+            build.contains("[\"**/*.md\", \"**/*.rst\"]"),
+            "{conf}: {build}"
+        );
+        if config.is_empty() {
+            assert!(!written(&plan, &root).contains(&"rinx_parser.toml".to_string()));
+        } else {
+            assert_eq!(created(&plan, &root, "rinx_parser.toml"), config);
+        }
+        assert_eq!(messages(&plan, &root).len(), 1, "{conf}");
+    }
+}
+
+#[test]
 fn test_documents_of_another_suffix_are_one_finding_for_each() {
     // Given
     let root = temp_tree(
