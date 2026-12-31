@@ -301,7 +301,8 @@ impl ServerState {
             site.path.clone(),
             definition_name_place(&definition, name),
             (name.start, name.end),
-        )?;
+        )
+        .map_err(|refusal| with_true_reason(refusal, project, &self.documents))?;
         let mut under_cursor = cursor
             .is_on_definition(&site, name)
             .then(|| defined.place.clone());
@@ -329,7 +330,8 @@ impl ServerState {
                 }
                 continue;
             }
-            let rewritten = checked_use(renamed, &use_site.form, path, place, (start, end))?;
+            let rewritten = checked_use(renamed, &use_site.form, path, place, (start, end))
+                .map_err(|refusal| with_true_reason(refusal, project, &self.documents))?;
             // A use may stand within the definition, as in its title.
             if on_use {
                 under_cursor = Some(shown_in_use(use_site, &rewritten.place));
@@ -581,6 +583,29 @@ fn checked(
             line: start.line,
             name: renamed.name().to_string(),
         }),
+    }
+}
+
+/// `refusal`, but for a file taken to have changed unseen that did not: then the
+/// name is written otherwise than it reads, as in a cell of CSV data, whose
+/// quotes and escapes can be any character.
+fn with_true_reason(
+    refusal: RenameRefusal,
+    project: &Project,
+    open: &DocumentStore,
+) -> RenameRefusal {
+    let RenameRefusal::Stale { path, line, name } = refusal else {
+        return refusal;
+    };
+    let text = file_text(open, &path).map(Cow::into_owned);
+    let read_again = text.map(|text| {
+        let texts = BTreeMap::from([(path.clone(), text)]);
+        documents_with(project, open, texts)
+    });
+    if read_again.is_some_and(|parsed| project.is_unchanged_in(&parsed)) {
+        RenameRefusal::Escaped { path, line, name }
+    } else {
+        RenameRefusal::Stale { path, line, name }
     }
 }
 

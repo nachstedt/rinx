@@ -1,7 +1,5 @@
-//! A directive's content, for an interpreter to parse as blocks or, flattened
-//! to plain text, to read as data — `.. csv-table::`'s inline rows. A body kept
-//! to be shown back as *source* goes through [`DirectiveContent::literal_text`]
-//! instead, which keeps the indentation the flattening does not.
+//! A directive's content, for an interpreter to parse as blocks, or to show
+//! back as *source* through [`DirectiveContent::literal_text`].
 
 use crate::blocks::{parse_blocks, parse_embedded_rst};
 use crate::context::ParseCtx;
@@ -99,19 +97,6 @@ impl DirectiveContent<'_> {
     pub(in crate::directives) fn literal_text(&self) -> String {
         self.lines.join("\n")
     }
-}
-
-/// Flattens a directive body back to plain text, one line per source line
-/// with each line's own leading whitespace dropped.
-pub(super) fn join_body_lines(body_lines: &[&str]) -> String {
-    let mut body = String::new();
-    for l in body_lines {
-        if !body.is_empty() {
-            body.push('\n');
-        }
-        body.push_str(l.trim_start());
-    }
-    body
 }
 
 #[cfg(test)]
@@ -247,35 +232,5 @@ mod tests {
                 "{path}"
             );
         }
-    }
-
-    #[test]
-    fn test_join_body_lines_with_empty_input() {
-        // Given
-        let input: &[&str] = &[];
-        // When
-        let result = join_body_lines(input);
-        // Then
-        assert_eq!(result, "");
-    }
-
-    #[test]
-    fn test_join_body_lines_with_single_line() {
-        // Given
-        let input = vec!["   hello"];
-        // When
-        let result = join_body_lines(&input);
-        // Then
-        assert_eq!(result, "hello");
-    }
-
-    #[test]
-    fn test_join_body_lines_with_multiple_lines() {
-        // Given
-        let input = vec!["   line1", "  line2", "line3"];
-        // When
-        let result = join_body_lines(&input);
-        // Then
-        assert_eq!(result, "line1\nline2\nline3");
     }
 }

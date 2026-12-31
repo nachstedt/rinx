@@ -10,11 +10,10 @@ const UNKNOWN: &str = "directive.unknown";
 
 /// Every way to read `page.rst` without parsing it as part of the page that
 /// does, by the file it is written in.
-const READERS: [(&str, &str); 8] = [
+const READERS: [(&str, &str); 7] = [
     ("a.rst", ".. literalinclude:: page.rst\n"),
     ("a.rst", ".. include:: page.rst\n   :literal:\n"),
     ("a.rst", ".. include:: page.rst\n   :code: rst\n"),
-    ("a.rst", ".. csv-table::\n   :file: page.rst\n"),
     ("a.rst", ".. uml:: page.rst\n"),
     ("a.md", "```{literalinclude} page.rst\n```\n"),
     ("a.md", "```{include} page.rst\n:literal:\n```\n"),

@@ -18,7 +18,7 @@ rinx_filter.workspace = true
 rinx_entity.workspace = true
 rinx_markdown.workspace = true
 rinx_template.workspace = true
-csv = "1"
+csv-core = "0.1"
 octicons-pack = { version = "19.33", default-features = false }
 regex = "1.10"
 saphyr-parser = "0.4"

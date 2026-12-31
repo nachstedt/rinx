@@ -96,12 +96,17 @@ fn test_the_editor_counts_an_included_page_as_the_build_does() {
         ("conf.py", ""),
         ("site.lsp_manifest.json", manifest.as_str()),
     ] {
-        // Given a front page that includes the other page in no toctree
-        let (project, build, editor) = findings(configuration, ".. include:: part.rst");
+        for end in [
+            ".. include:: part.rst",
+            ".. csv-table::\n   :file: part.rst",
+        ] {
+            // Given a front page that includes the other page in no toctree
+            let (project, build, editor) = findings(configuration, end);
 
-        // Then it alone can be the front page
-        assert_eq!(unlisted(&project, &build), BTreeSet::new());
-        assert_eq!(editor, build, "{}", configuration.0);
+            // Then it alone can be the front page
+            assert_eq!(unlisted(&project, &build), BTreeSet::new());
+            assert_eq!(editor, build, "{}", configuration.0);
+        }
 
         // Given one that does not
         let (project, build, editor) = findings(configuration, "Text.");

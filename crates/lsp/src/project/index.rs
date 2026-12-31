@@ -646,6 +646,19 @@ impl Project {
         }
     }
 
+    /// Whether each of `parsed`, documents by name, defines and uses names just
+    /// where the project's latest analysis of it has them: then the files they
+    /// were read from did not change unseen.
+    #[must_use]
+    pub fn is_unchanged_in(&self, parsed: &BTreeMap<String, IndexedDocument>) -> bool {
+        parsed.iter().all(|(doc_path, parsed)| {
+            self.documents.get(doc_path).is_some_and(|known| {
+                known.uses == parsed.uses
+                    && known.analysis.definition_sites() == parsed.analysis.definition_sites()
+            })
+        })
+    }
+
     /// What every document of the project defines, as a workspace search
     /// lists it, by their latest analyses — document after document.
     pub fn symbols(&self) -> impl Iterator<Item = SymbolCandidate<'_>> {

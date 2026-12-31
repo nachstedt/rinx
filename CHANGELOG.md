@@ -263,6 +263,10 @@ incompatible ways.
   `:target: name_`. Before, a rename left both as they were, breaking the link. A
   broken reference in such a text is reported at its line, where `.. noqa:` reaches
   it.
+- The cells of a `csv-table`, also those of its `:header:` and `:file:`, are now
+  checked with file, line and column, so that `.. noqa:` before a table reaches those
+  written on the page. In them, the language server hovers, follows, finds, colours
+  and renames references. Before, a rename left them as they were, breaking the link.
 - `` :target: `my label`_ `` of an image leads to the label `my label`, as in Sphinx,
   instead of being reported as broken.
 - The language server finds and renames an entity id in a relation written over

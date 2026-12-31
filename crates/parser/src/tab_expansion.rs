@@ -141,29 +141,40 @@ impl TabColumns {
     }
 
     /// `text`, which starts at the 1-based `column` of the expanded `line`,
-    /// with the padding of each tab standing in it written as that tab again.
+    /// with the padding of each tab standing in it written as that tab again:
+    /// a part up to and with each tab, and the rest, each with how many columns
+    /// of the expanded text are before it.
     ///
     /// What is left of a tab the text starts inside of stays spaces: the tab
     /// itself is part of what was stripped before it.
-    pub(crate) fn with_tabs(&self, line: u32, column: u32, text: &str) -> String {
+    pub(crate) fn parts_with_tabs(
+        &self,
+        line: u32,
+        column: u32,
+        text: &str,
+    ) -> Vec<(usize, String)> {
         let Some(tabs) = self.lines.get(&line) else {
-            return text.to_string();
+            return vec![(0, text.to_string())];
         };
         let start = column.saturating_sub(1);
         let first = tabs.partition_point(|tab| tab.start < start);
         let mut tabs = tabs[first..].iter().peekable();
-        let mut written = String::with_capacity(text.len());
+        let mut parts = Vec::new();
+        let mut part = (0, String::new());
         let mut skip_to = start;
         for (at, character) in (start..).zip(text.chars()) {
             if let Some(tab) = tabs.next_if(|tab| tab.start == at) {
-                written.push('\t');
+                part.1.push('\t');
                 skip_to = tab.end;
+                let behind = usize::try_from(skip_to - start).unwrap_or(usize::MAX);
+                parts.push(std::mem::replace(&mut part, (behind, String::new())));
             }
             if at >= skip_to {
-                written.push(character);
+                part.1.push(character);
             }
         }
-        written
+        parts.push(part);
+        parts
     }
 }
 
@@ -320,33 +331,43 @@ mod tests {
     }
 
     #[test]
-    fn test_with_tabs_writes_each_padding_as_its_tab() {
+    fn test_parts_with_tabs_writes_each_padding_as_its_tab() {
         // Given
         let columns = expand_tabs("  a\t\tb c\n", TabWidth::DEFAULT).columns;
 
         // When — the line without its indentation
-        let written = columns.with_tabs(1, 3, "a             b c");
+        let written = columns.parts_with_tabs(1, 3, "a             b c");
 
         // Then
-        assert_eq!(written, "a\t\tb c");
+        assert_eq!(
+            written,
+            [(0, "a\t"), (6, "\t"), (14, "b c")].map(|(at, part)| (at, part.to_string()))
+        );
     }
 
     #[test]
-    fn test_with_tabs_keeps_what_is_left_of_a_tab_begun_before_the_text() {
+    fn test_parts_with_tabs_keeps_what_is_left_of_a_tab_begun_before_the_text() {
         // Given a tab whose first three columns were stripped as indentation
         let columns = expand_tabs("\ta\tb\n", TabWidth::DEFAULT).columns;
 
         // When / Then
-        assert_eq!(columns.with_tabs(1, 4, "     a       b"), "     a\tb");
+        let parts = columns.parts_with_tabs(1, 4, "     a       b");
+        assert_eq!(
+            parts,
+            [(0, "     a\t"), (13, "b")].map(|(at, part)| (at, part.to_string()))
+        );
     }
 
     #[test]
-    fn test_with_tabs_leaves_a_line_without_tabs_as_it_is() {
+    fn test_parts_with_tabs_leaves_a_line_without_tabs_as_it_is() {
         // Given
         let columns = expand_tabs("\ta\nb   c\n", TabWidth::DEFAULT).columns;
 
         // When / Then
-        assert_eq!(columns.with_tabs(2, 1, "b   c"), "b   c");
+        assert_eq!(
+            columns.parts_with_tabs(2, 1, "b   c"),
+            [(0, "b   c".to_string())]
+        );
     }
 
     #[test]

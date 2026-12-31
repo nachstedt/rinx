@@ -1,10 +1,12 @@
-//! Where an `.. include::` stood, and which file it brought in.
+//! Where an `.. include::`, or a `.. csv-table::` with a `:file:`, stood, and
+//! which file it brought in.
 
 use std::collections::BTreeSet;
 
 use crate::span::{FileId, Span};
 
-/// One `.. include::` whose file was parsed into the document.
+/// One `.. include::`, or `.. csv-table::` with a `:file:`, whose file was
+/// parsed into the document.
 ///
 /// A diagnostic found inside a fragment names the fragment, so on its own it
 /// cannot say which `.. include::` brought it in — a fragment included in two

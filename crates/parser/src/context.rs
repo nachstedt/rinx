@@ -921,26 +921,27 @@ impl<'a> ParseCtx<'a> {
     }
 
     /// `text`, which starts at `local_column` of `local_line`, with the tabs it
-    /// was written with.
+    /// was written with: in parts, each with how many columns of `text` are
+    /// before it.
     ///
     /// For a directive reading its content as data in which a tab means
     /// something other than the whitespace it is expanded to.
     #[must_use]
-    pub(crate) fn text_with_tabs(
+    pub(crate) fn parts_with_tabs(
         &self,
         local_line: usize,
         local_column: usize,
         text: &str,
-    ) -> String {
+    ) -> Vec<(usize, String)> {
         if self.origin.is_some_and(|origin| origin.is_pinned) {
-            return text.to_string();
+            return vec![(0, text.to_string())];
         }
         match (
             self.tab_columns,
             self.parsed_position(local_line, local_column),
         ) {
-            (Some(columns), Some(start)) => columns.with_tabs(start.line, start.column, text),
-            _ => text.to_string(),
+            (Some(columns), Some(start)) => columns.parts_with_tabs(start.line, start.column, text),
+            _ => vec![(0, text.to_string())],
         }
     }
 
@@ -1160,7 +1161,7 @@ impl<'a> ParseCtx<'a> {
     }
 
     /// The context for a nested parse over lines that exist nowhere in the
-    /// source — today only the rows `.. csv-table::` generates from CSV data.
+    /// source — today only the prose `.. needimport::` takes from JSON.
     ///
     /// Everything parsed under it reports positionless diagnostics, which is
     /// honest: pointing at a line of the `.rst` that does not contain the
@@ -1227,8 +1228,9 @@ impl<'a> ParseCtx<'a> {
         }
     }
 
-    /// The context for parsing a prolog or epilog whose spans name `file`:
-    /// positions start again at line 1 column 1 of that text.
+    /// The context for parsing a prolog or epilog, or the file a
+    /// `.. csv-table::` reads, whose spans name `file`: positions start again at
+    /// line 1 column 1 of that text.
     ///
     /// Unlike [`Self::included`], a file named inside it still resolves
     /// against the document — the text is the document's, as it is when
@@ -1266,6 +1268,20 @@ impl<'a> ParseCtx<'a> {
             line_shifts: None,
             embedded_text: Some(text),
             ..*self
+        }
+    }
+
+    /// The context for parsing `cell`, the text of a cell of CSV data: positions
+    /// start again at its line 1 column 1, and `cell` says where it is written.
+    #[must_use]
+    pub(crate) fn in_csv_cell<'b>(&'b self, cell: &'b EmbeddedText<'b>) -> ParseCtx<'b> {
+        ParseCtx {
+            origin: Some(Origin::START),
+            template_map: None,
+            tab_columns: None,
+            line_shifts: None,
+            embedded_text: Some(cell),
+            ..self.in_table_cell()
         }
     }
 
@@ -1659,28 +1675,34 @@ mod tests {
         assert_eq!(point.position, Position::new(1, 2));
     }
 
+    /// The parts of `text` with its tabs, as one text.
+    fn with_tabs(ctx: &ParseCtx<'_>, line: usize, column: usize, text: &str) -> String {
+        let parts = ctx.parts_with_tabs(line, column, text);
+        parts.into_iter().map(|(_, part)| part).collect()
+    }
+
     #[test]
-    fn test_text_with_tabs_restores_the_tabs_of_a_nested_line() {
+    fn test_parts_with_tabs_restores_the_tabs_of_a_nested_line() {
         // Given a context over the expanded "  a\tb", past its indentation
         let expansion = expand_tabs("  a\tb", TabWidth::DEFAULT);
         let base = ParseCtx::with_domain(Domain::Py);
         let ctx = base.with_tab_columns(&expansion.columns).nested(0, 2);
 
         // When / Then
-        assert_eq!(ctx.text_with_tabs(0, 0, "a     b"), "a\tb");
-        assert_eq!(ctx.synthetic().text_with_tabs(0, 0, "a     b"), "a     b");
-        assert_eq!(base.text_with_tabs(0, 0, "a     b"), "a     b");
+        assert_eq!(with_tabs(&ctx, 0, 0, "a     b"), "a\tb");
+        assert_eq!(with_tabs(&ctx.synthetic(), 0, 0, "a     b"), "a     b");
+        assert_eq!(with_tabs(&base, 0, 0, "a     b"), "a     b");
     }
 
     #[test]
-    fn test_text_with_tabs_restores_the_tabs_of_a_text_within_a_line() {
+    fn test_parts_with_tabs_restores_the_tabs_of_a_text_within_a_line() {
         // Given the expanded ":x:\ta\tb", whose value starts at column 8
         let expansion = expand_tabs(":x:\ta\tb", TabWidth::DEFAULT);
         let base = ParseCtx::with_domain(Domain::Py);
         let ctx = base.with_tab_columns(&expansion.columns);
 
         // When / Then
-        assert_eq!(ctx.text_with_tabs(0, 8, "a       b"), "a\tb");
+        assert_eq!(with_tabs(&ctx, 0, 8, "a       b"), "a\tb");
     }
 
     #[test]
@@ -1831,7 +1853,7 @@ mod tests {
             pinned.hanging(1, 5, 3),
         ] {
             assert_eq!(ctx.position(2, 7).map(|point| point.position), place);
-            assert_eq!(ctx.text_with_tabs(0, 0, "b       c"), "b       c");
+            assert_eq!(with_tabs(&ctx, 0, 0, "b       c"), "b       c");
         }
         assert_eq!(ctx.synthetic().pinned(0, 0).position(0, 0), None);
     }
