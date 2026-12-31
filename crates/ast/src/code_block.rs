@@ -1,5 +1,5 @@
-//! A code block written as a directive: `.. code-block::` and its docutils
-//! spelling `.. code::`.
+//! A code block written as a directive: `.. code-block::`, also spelled
+//! `.. sourcecode::`, and docutils' `.. code::`.
 //!
 //! Distinct from [`crate::Node::LiteralBlock`], which is the `::` form. The
 //! two are not structurally identical — a `::` block takes no options at all,
@@ -24,13 +24,16 @@ use crate::target_name::TargetName;
 
 /// Which directive produced a [`CodeBlock`].
 ///
-/// Drives the rendered CSS class and nothing else: by the time a block reaches
-/// the renderer, the two spellings have already been normalized to the same
-/// fields.
+/// Kept for the diagnostics that quote the directive: by the time a block
+/// reaches the renderer, the spellings have already been normalized to the
+/// same fields.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 pub enum CodeBlockSource {
     /// `.. code-block::` — Sphinx's spelling.
     CodeBlock,
+    /// `.. sourcecode::` — Sphinx's other name for `.. code-block::`, the
+    /// same directive in every respect.
+    Sourcecode,
     /// `.. code::` — docutils' spelling.
     Code,
     /// `.. literalinclude::` — Sphinx's directive for a block whose text is
@@ -51,6 +54,7 @@ impl CodeBlockSource {
     pub const fn directive_name(self) -> &'static str {
         match self {
             Self::CodeBlock => "code-block",
+            Self::Sourcecode => "sourcecode",
             Self::Code => "code",
             Self::LiteralInclude => "literalinclude",
         }
@@ -152,6 +156,7 @@ mod tests {
     fn test_directive_name_reflects_the_spelling_the_author_used() {
         // Given / When / Then
         assert_eq!(CodeBlockSource::CodeBlock.directive_name(), "code-block");
+        assert_eq!(CodeBlockSource::Sourcecode.directive_name(), "sourcecode");
         assert_eq!(CodeBlockSource::Code.directive_name(), "code");
     }
 

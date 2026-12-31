@@ -147,7 +147,6 @@ pub(crate) const UNKNOWN: &[&str] = &[
     "rst:directive",
     "sectionauthor",
     "sidebar",
-    "sourcecode",
     "tabularcolumns",
     "target-notes",
     "title",

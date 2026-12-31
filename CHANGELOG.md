@@ -246,6 +246,8 @@ incompatible ways.
 
 ### Fixed
 
+- `.. sourcecode::`, Sphinx's other name for `.. code-block::`, shows a code block instead
+  of being reported as an unknown directive.
 - `.. uml:: file.puml` draws the diagram in that file, as sphinxcontrib-plantuml does,
   instead of ignoring the file. The file must be in `parse_data`. One that cannot be
   read is reported as `uml.file-unreadable` and fails the build, also where the argument

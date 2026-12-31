@@ -242,3 +242,14 @@ fn test_option_items_of_an_unknown_directive_are_none() {
     // When / Then
     assert!(labels(&option_context("frobnicate", "", None)).is_empty());
 }
+
+#[test]
+fn test_option_items_of_sourcecode_are_those_of_code_block() {
+    // When
+    let alias = labels(&option_context("sourcecode", "python", None));
+    let sphinx = labels(&option_context("code-block", "python", None));
+
+    // Then
+    assert!(alias.iter().any(|label| label == "linenos"), "{alias:?}");
+    assert_eq!(alias, sphinx);
+}
