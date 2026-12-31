@@ -96,3 +96,4 @@ pub use moment::{Moment, TimeOfDay};
 pub use python_text::python_float;
 pub use python_values::SequenceKind;
 pub use render::{RenderedSource, render_source};
+pub use scan::named_templates;

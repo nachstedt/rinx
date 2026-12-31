@@ -1051,6 +1051,35 @@ fn test_editing_an_open_template_re_diagnoses_the_document_rendering_it() {
 }
 
 #[test]
+fn test_a_template_stays_quiet_while_the_document_rendering_it_fails() {
+    // Given a template that is wrong only on its own, both open and clean
+    let header = "|name|\n";
+    let page = ".. |name| replace:: N\n\n{% include \"_templates/header.rst\" %}\n";
+    let (workspace, mut state) = templated_workspace_with("bazel_jinja_quiet", page, header);
+    handle_notification(&mut state, workspace.open("index.rst", page));
+    let mut messages =
+        handle_notification(&mut state, workspace.open("_templates/header.rst", header));
+
+    for (version, broken) in (2..).zip([
+        format!("{page}{{{{ rel"),
+        format!("{page}{{{{ rel }}}}\n"),
+        format!("{{{{ rel\n{page}"),
+        format!("{{% include name %}}\n{page}"),
+        format!("{{% include \"missing.rst\" %}}\n{page}"),
+        format!("{{%- if a %}}\n{page}"),
+    ]) {
+        // When
+        let change = workspace.change("index.rst", version, &broken);
+        messages.extend(handle_notification(&mut state, change));
+
+        // Then
+        let codes = |file| workspace.codes_for(&messages, file);
+        assert!(codes("index.rst").is_some_and(|codes| !codes.is_empty()));
+        assert_eq!(codes("_templates/header.rst"), Some(Vec::new()), "{broken}");
+    }
+}
+
+#[test]
 fn test_a_template_changed_on_disk_re_diagnoses_the_open_document_rendering_it() {
     // Given
     let (workspace, mut state) = templated_workspace("bazel_jinja_watch", INCLUDES_HEADER);

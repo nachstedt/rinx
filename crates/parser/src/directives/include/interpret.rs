@@ -82,12 +82,15 @@ fn parse_include(
 
     let options = parse_options(&invocation.options, diagnostics, &invocation.ctx);
 
-    if !check_encoding(options.encoding.as_deref(), DIRECTIVE, diagnostics, span) {
-        return vec![contributed_nothing(invocation)];
-    }
     // Nothing in a file that is only shown is parsed, so it neither nests nor
     // repeats, and a file may show itself.
     let shown = options.literal || options.code.is_some();
+    if !shown {
+        ctx.note_included(path, ctx.current_file());
+    }
+    if !check_encoding(options.encoding.as_deref(), DIRECTIVE, diagnostics, span) {
+        return vec![contributed_nothing(invocation)];
+    }
     if !shown && ctx.include_stack().len() >= MAX_DEPTH {
         return vec![malformed(
             invocation,

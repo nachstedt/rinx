@@ -12,13 +12,16 @@
 //! template costs the page its expansion and nothing else — the same
 //! error-resilience the rest of this crate is written for.
 
+use std::cell::RefCell;
+use std::rc::Rc;
+
 use rinx_ast::{Diagnostic, DiagnosticCode, FileId, Span};
 use rinx_template::{
     ColumnMap, LoadedTemplate, RenderedSource, TemplateError, TemplateErrorKind, TemplateLoader,
-    render_source,
+    named_templates, render_source,
 };
 
-use crate::context::ParseCtx;
+use crate::context::{LoadedFile, ParseCtx};
 use crate::diagnostics::Diagnostics;
 
 /// Where one line of the text being parsed was written.
@@ -98,7 +101,7 @@ pub(crate) struct TemplatedSource {
 #[must_use]
 pub fn rendered_source(input: &str, ctx: &ParseCtx<'_>) -> Option<String> {
     let context = ctx.jinja?;
-    render_source(input, &ParseFileTemplates(ctx), context)
+    render_source(input, &ParseFileTemplates::new(ctx), context)
         .ok()
         .map(|rendered| rendered.text)
 }
@@ -113,10 +116,11 @@ pub(crate) fn apply_templating(
     diagnostics: &mut Diagnostics,
 ) -> Option<TemplatedSource> {
     let context = ctx.jinja?;
-    let loader = ParseFileTemplates(ctx);
+    let loader = ParseFileTemplates::new(ctx);
     match render_source(input, &loader, context) {
         Ok(rendered) => Some(interned(rendered, diagnostics)),
         Err(error) => {
+            loader.note_named(input);
             let file = diagnostics_file(&error, diagnostics);
             diagnostics.push(diagnose(&error, file));
             None
@@ -197,21 +201,53 @@ fn diagnose(error: &TemplateError, file: Option<FileId>) -> Diagnostic {
 /// header is named the same way from every document, however deep. Prefixing
 /// `/` is how that is said to the loader, whose leading-slash convention
 /// already means exactly this.
-struct ParseFileTemplates<'a, 'b>(&'a ParseCtx<'b>);
+struct ParseFileTemplates<'a, 'b> {
+    ctx: &'a ParseCtx<'b>,
+    /// The templates read so far.
+    read: RefCell<Vec<Rc<LoadedFile>>>,
+}
+
+impl<'a, 'b> ParseFileTemplates<'a, 'b> {
+    const fn new(ctx: &'a ParseCtx<'b>) -> Self {
+        Self {
+            ctx,
+            read: RefCell::new(Vec::new()),
+        }
+    }
+
+    /// Notes every template that `input`, whose rendering failed, and those
+    /// read for it name as included. The render reads none behind its error.
+    fn note_named(&self, input: &str) {
+        let read = self.read.borrow();
+        let texts = read.iter().map(|file| file.text.as_str());
+        for name in std::iter::once(input)
+            .chain(texts)
+            .flat_map(named_templates)
+        {
+            self.ctx.note_included(&from_root(&name), None);
+        }
+    }
+}
+
+/// The template name `path` as the loader is told that it starts at the root.
+fn from_root(path: &str) -> String {
+    if path.starts_with('/') {
+        path.to_string()
+    } else {
+        format!("/{path}")
+    }
+}
 
 impl TemplateLoader for ParseFileTemplates<'_, '_> {
     fn load(&self, path: &str, _relative_to: Option<&str>) -> Result<LoadedTemplate, String> {
-        let from_root = if path.starts_with('/') {
-            path.to_string()
-        } else {
-            format!("/{path}")
-        };
-        self.0
-            .load_file(&from_root, None)
-            .map(|file| LoadedTemplate {
-                id: file.id.clone(),
-                text: file.text.clone(),
-            })
+        let path = from_root(path);
+        self.ctx.note_included(&path, None);
+        let file = self.ctx.load_file(&path, None)?;
+        self.read.borrow_mut().push(Rc::clone(&file));
+        Ok(LoadedTemplate {
+            id: file.id.clone(),
+            text: file.text.clone(),
+        })
     }
 }
 
@@ -222,8 +258,7 @@ mod tests {
     use rinx_ast::{Document, Domain, InlineNode, Node};
 
     use super::*;
-    use crate::context::ParseCtx;
-    use crate::{LoadedFile, ParseFileLoader, parse};
+    use crate::{ParseFileLoader, parse};
 
     /// A loader resolving a source-root-relative path to itself, so these
     /// tests exercise templating rather than the worker's path arithmetic.
@@ -259,6 +294,38 @@ mod tests {
         let context = [("release".to_string(), "3.14".to_string())];
         let ctx = ParseCtx::new(Domain::Py, &loader).with_jinja(&context);
         parse("guide.rst", rst, &ctx).document
+    }
+
+    /// A loader keeping what it is told is included.
+    struct NotingFiles(FakeFiles, RefCell<Vec<String>>);
+
+    impl ParseFileLoader for NotingFiles {
+        fn load(&self, path: &str, relative_to: Option<&str>) -> Result<LoadedFile, String> {
+            self.0.load(path, relative_to)
+        }
+
+        fn note_included(&self, path: &str, _relative_to: Option<&str>) {
+            self.1.borrow_mut().push(path.to_string());
+        }
+    }
+
+    #[test]
+    fn test_the_loader_is_told_of_the_templates_a_failing_render_does_not_reach() {
+        // Given
+        let files = [("a.rst", "{{ x\n{% include \"b.rst\" %}\n")];
+        let loader = NotingFiles(FakeFiles::with(&files), RefCell::default());
+        let ctx = ParseCtx::new(Domain::Py, &loader).with_jinja(&[]);
+
+        // When
+        let parsed = parse(
+            "guide.rst",
+            "{% include \"a.rst\" %}\n{{ y\n{% include \"/c.rst\" %}\n",
+            &ctx,
+        );
+
+        // Then — the one read, then those named in the page and in it
+        assert_eq!(parsed.document.diagnostics.len(), 1);
+        assert_eq!(*loader.1.borrow(), ["/a.rst", "/a.rst", "/c.rst", "/b.rst"]);
     }
 
     /// The text of every paragraph in `nodes`.
@@ -520,7 +587,7 @@ mod tests {
         let context = [("name".to_string(), "x".to_string())];
         let rendered = render_source(
             "{{ name }} see |missing|\n",
-            &ParseFileTemplates(&ParseCtx::new(Domain::Py, &loader)),
+            &ParseFileTemplates::new(&ParseCtx::new(Domain::Py, &loader)),
             &context,
         )
         .expect("renders");

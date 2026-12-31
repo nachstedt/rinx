@@ -214,7 +214,7 @@ fn test_documents_under_lists_a_directory_and_a_document() {
 }
 
 #[test]
-fn test_includers_of_lists_the_documents_that_read_a_file() {
+fn test_readers_of_lists_the_documents_that_read_a_file() {
     // Given
     let mut folder = folder();
     let fragment = PathBuf::from("/work/docs/_shared/note.rst");
@@ -224,9 +224,9 @@ fn test_includers_of_lists_the_documents_that_read_a_file() {
     folder.record("b.rst".to_string(), labelled("b.rst", "b"));
 
     // When / Then — by the file, and by the directory holding it
-    assert_eq!(folder.includers_of(&fragment), ["a.rst"]);
+    assert_eq!(folder.readers_of(&fragment), ["a.rst"]);
     assert_eq!(
-        folder.includers_of(Path::new("/work/docs/_shared")),
+        folder.readers_of(Path::new("/work/docs/_shared")),
         ["a.rst"]
     );
 }

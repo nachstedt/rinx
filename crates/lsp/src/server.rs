@@ -117,6 +117,8 @@ mod semantic_tokens_tests;
 #[cfg(test)]
 mod session_tests;
 #[cfg(test)]
+mod shown_page_tests;
+#[cfg(test)]
 mod strictness_tests;
 #[cfg(test)]
 mod test_support;

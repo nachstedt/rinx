@@ -24,5 +24,6 @@ mod documents;
 mod included_page;
 mod markdown_project;
 mod preview;
+mod shown_page;
 mod sphinx_project;
 mod support;

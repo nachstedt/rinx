@@ -102,6 +102,22 @@ pub(crate) fn scan(text: &str) -> Result<Scan, TemplateError> {
     Ok(scan)
 }
 
+/// The templates `text` names in quotes, wherever a tag naming one is written:
+/// also behind a tag that nothing closes, where [`scan`] sees none, and in a
+/// comment. For a text that cannot be rendered.
+#[must_use]
+pub fn named_templates(text: &str) -> Vec<String> {
+    let tags = text.split("{%").skip(1);
+    tags.filter_map(|tag| {
+        let tag = tag.trim_start_matches(['-', '+']).trim_start();
+        let rest = TEMPLATE_KEYWORDS
+            .iter()
+            .find_map(|keyword| tag.strip_prefix(keyword))?;
+        string_literal(rest.trim_start())
+    })
+    .collect()
+}
+
 /// The scanner's working state, split out so each step is a named method
 /// rather than another arm of one long loop.
 struct Cursor<'a> {
@@ -418,6 +434,17 @@ fn string_literal(text: &str) -> Option<String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn test_named_templates_finds_those_a_failing_scan_does_not_reach() {
+        // Given
+        let text = "{{ rel\n{% include \"a.rst\" %}\n{%- from 'b.rst' import x %}\n\
+                    {% include name %}\n{% if \"c.rst\" %}{% include \"d";
+
+        // When / Then
+        assert_eq!(named_templates(text), ["a.rst", "b.rst"]);
+        assert_eq!(scan(text).map(|scan| scan.includes), Ok(Vec::new()));
+    }
 
     #[test]
     fn test_plain_text_starts_no_line_inside_a_tag() {

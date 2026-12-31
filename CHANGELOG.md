@@ -255,6 +255,9 @@ incompatible ways.
   `uml.file-and-content`: that diagram is no longer drawn.
 - A diagram with a name (`@startuml my-flow`) no longer fails the site build, and
   `:config:` applies to a diagram with a comment above its `@startuml`.
+- The language server reports the problems of a page whose source another page shows with
+  `.. literalinclude::`, or reads without including it. Before, it reported none. A
+  README outside the project is left alone also when a page shows its source.
 - The language server finds, follows, colours and renames a reference in the text of
   a `.. |name| replace::`, and finds and renames the label in an image's
   `:target: name_`. Before, a rename left both as they were, breaking the link. A

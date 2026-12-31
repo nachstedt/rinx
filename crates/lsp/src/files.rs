@@ -43,6 +43,9 @@ pub struct FileReads {
     /// Every file a directive named, resolved — including one that could not
     /// be read, since opening or creating it later changes the parse.
     pub paths: BTreeSet<PathBuf>,
+    /// Those of [`Self::paths`] the document names to parse their text as part
+    /// of itself, read or not, rather than to show it or take data from it.
+    pub included: BTreeSet<PathBuf>,
     /// The text of every file that was read, as the parser saw it.
     pub texts: BTreeMap<PathBuf, String>,
 }
@@ -166,8 +169,17 @@ impl<'a> WorkspaceFiles<'a> {
     }
 }
 
-impl ParseFileLoader for WorkspaceFiles<'_> {
-    fn load(&self, path: &str, relative_to: Option<&str>) -> Result<LoadedFile, String> {
+/// Where a path written in a document leads.
+struct Located {
+    /// The file in the workspace.
+    written: PathBuf,
+    /// Where that file lies, or `None` when the library does not declare it.
+    location: Option<PathBuf>,
+}
+
+impl WorkspaceFiles<'_> {
+    /// Where `path`, written in the file `relative_to`, leads.
+    fn locate(&self, path: &str, relative_to: Option<&str>) -> Result<Located, String> {
         let resolved = if let Some(rooted) = path.strip_prefix('/') {
             let Some(root) = &self.source_root else {
                 return Err(format!(
@@ -197,8 +209,7 @@ impl ParseFileLoader for WorkspaceFiles<'_> {
                 None => rinx_ast::resolve_from_document(path, &anchor.to_string_lossy()),
             }
         };
-        let written = resolved.to_string_lossy();
-        let located = match self.declared {
+        let location = match self.declared {
             // The document itself is always in its parse action's sandbox.
             Some(declared) if resolved == declared.workspace_path_of(&self.document) => {
                 Some(self.document.clone())
@@ -206,7 +217,21 @@ impl ParseFileLoader for WorkspaceFiles<'_> {
             Some(declared) => declared.locate(&resolved),
             None => Some(resolved.clone()),
         };
-        let Some(location) = located else {
+        Ok(Located {
+            written: resolved,
+            location,
+        })
+    }
+}
+
+impl ParseFileLoader for WorkspaceFiles<'_> {
+    fn load(&self, path: &str, relative_to: Option<&str>) -> Result<LoadedFile, String> {
+        let Located {
+            written: resolved,
+            location,
+        } = self.locate(path, relative_to)?;
+        let written = resolved.to_string_lossy();
+        let Some(location) = location else {
             let message = format!(
                 "cannot read '{written}': it is not in the library's parse_data attribute, so it \
                  does not reach the build's parse action"
@@ -233,6 +258,15 @@ impl ParseFileLoader for WorkspaceFiles<'_> {
         let text = rinx_parser::source_text(&text).into_owned();
         reads.texts.insert(location, text.clone());
         Ok(LoadedFile { id, text })
+    }
+
+    fn note_included(&self, path: &str, relative_to: Option<&str>) {
+        if let Ok(Located { written, location }) = self.locate(path, relative_to) {
+            let file = location.unwrap_or(written);
+            let mut reads = self.reads.borrow_mut();
+            reads.paths.insert(file.clone());
+            reads.included.insert(file);
+        }
     }
 
     fn document_id(&self) -> Option<String> {
@@ -284,6 +318,31 @@ mod tests {
                 .map(|name| (dir.join(name), dir.join("out").join(name)))
                 .collect(),
         )
+    }
+
+    #[test]
+    fn test_note_included_records_a_file_read_or_not_apart_from_one_that_is_shown() {
+        // Given
+        let dir = temp_directory("included", &[("a.rst", ""), ("shown.rst", "")]);
+        let open = DocumentStore::default();
+        let declared = declaring(&[dir.join("a.rst"), dir.join("shown.rst")]);
+        let loader = WorkspaceFiles::for_document(&dir.join("index.rst"), None, &open)
+            .restricted_to(Some(&declared));
+
+        // When
+        assert!(loader.load("shown.rst", None).is_ok());
+        for included in ["a.rst", "undeclared.rst", "/rooted.rst"] {
+            loader.note_included(included, None);
+        }
+
+        // Then — a path that leads nowhere names no file
+        let reads = loader.into_reads();
+        let included = BTreeSet::from(["a.rst", "undeclared.rst"].map(|file| dir.join(file)));
+        assert_eq!(reads.included, included);
+        assert_eq!(
+            reads.paths,
+            &included | &BTreeSet::from([dir.join("shown.rst")])
+        );
     }
 
     #[test]

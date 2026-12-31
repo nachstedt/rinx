@@ -253,7 +253,7 @@ fn test_closing_the_fragment_lets_go_of_its_closed_includer() {
     assert!(
         state
             .graph
-            .includers_of(&workspace.root.join("_part.inc"))
+            .readers_of(&workspace.root.join("_part.inc"))
             .is_empty()
     );
 }

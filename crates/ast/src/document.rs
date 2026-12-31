@@ -34,8 +34,10 @@ pub struct Document {
     /// half-built version of a construct that deserves its own implementation.
     #[serde(default)]
     pub metadata: BTreeMap<String, String>,
-    /// The files whose text was spliced into this document by `.. include::`
-    /// or `.. literalinclude::`, indexed by [`FileId`].
+    /// The files whose text was spliced into this document by `.. include::`,
+    /// as a Jinja template or as its `rst_prolog` or `rst_epilog`, indexed by
+    /// [`FileId`]. A file that is only shown, as by `.. literalinclude::`, is
+    /// not among them.
     ///
     /// [`Self::path`] is deliberately *not* entry zero: a [`Span`] with no
     /// file already means this document, so reserving an id for it would give

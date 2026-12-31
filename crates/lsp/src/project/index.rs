@@ -591,7 +591,7 @@ impl Project {
     /// The documents whose latest parse read the file at `path`, or a file
     /// under it when `path` is a directory.
     #[must_use]
-    pub fn includers_of(&self, path: &Path) -> Vec<String> {
+    pub fn readers_of(&self, path: &Path) -> Vec<String> {
         self.documents
             .iter()
             .filter(|(_, indexed)| reads_at_or_under(&indexed.reads, path))

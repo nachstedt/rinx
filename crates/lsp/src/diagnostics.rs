@@ -42,6 +42,12 @@ pub struct DocumentDiagnosis {
     /// Every file the parse asked to read, so a change to one of them can
     /// re-diagnose this document.
     pub reads: BTreeSet<PathBuf>,
+    /// The files the document parses as part of itself — an `.. include::`, a
+    /// template, a prolog — so that it is judged here what is wrong in them,
+    /// also while a mistake keeps one of them out ([`FileReads::included`]). One
+    /// that is only shown (`.. literalinclude::`) or read for its data is in
+    /// [`Self::reads`] alone.
+    pub included: BTreeSet<PathBuf>,
 }
 
 /// One parse of a document: its AST, every file it read, and its text as
@@ -185,6 +191,7 @@ fn parse_configured<T>(
     for splice in [&prolog, &epilog].into_iter().flatten() {
         if let Some(file) = &splice.file {
             reads.paths.insert(file.clone());
+            reads.included.insert(file.clone());
             reads.texts.insert(file.clone(), splice.text.clone());
         }
     }
@@ -294,6 +301,7 @@ pub fn diagnose_source(
     DocumentDiagnosis {
         by_uri,
         reads: parsed.reads.paths.clone(),
+        included: parsed.reads.included.clone(),
     }
 }
 
