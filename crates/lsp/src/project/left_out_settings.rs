@@ -13,6 +13,7 @@ use serde::Deserialize;
 
 use super::conf_eval::ExecutedValue;
 use super::conf_facts::ExecutedValues;
+use super::known_items::known_items;
 
 /// The table this server was built with.
 const KNOWN_SETTINGS: &str = include_str!("left_out_settings.toml");
@@ -99,11 +100,13 @@ pub(crate) fn left_out_settings(
         .filter(|setting| !setting.turned_off_by.as_ref().is_some_and(is_off))
         .filter_map(|setting| {
             let bound = bound_value(module, executed, &setting.name)?;
-            let directories = match (setting.is_directories, bound) {
-                (false, _) => None,
-                (true, Bound::Known(value)) => Some(strings(value)),
-                // Which the server reports, since it reads these itself.
-                (true, Bound::Unknown) => return None,
+            let directories = if setting.is_directories {
+                // The server reports what is not known, since it reads these itself.
+                Some(strings(
+                    &known_items(module, executed, &setting.name)?.values,
+                ))
+            } else {
+                None
             };
             let is_default = matches!(bound, Bound::Known(value) if setting.is_default(value));
             (!is_default).then(|| LeftOutSetting {
@@ -148,10 +151,10 @@ fn bound_value<'a>(
     })
 }
 
-/// The strings `value` lists.
-fn strings(value: &Value) -> Vec<String> {
-    let items = value.as_sequence().unwrap_or_default().iter();
+/// The strings among `items`.
+fn strings(items: &[Value]) -> Vec<String> {
     items
+        .iter()
         .filter_map(|item| item.as_str().map(str::to_string))
         .collect()
 }
@@ -317,12 +320,13 @@ mod tests {
     #[test]
     fn test_left_out_settings_have_the_directories_they_list() {
         // Given
-        let module = read_module("html_static_path = ['_static']\ntemplates_path = find()\n");
+        let module =
+            read_module("html_static_path = ['_static', theme()]\ntemplates_path = find()\n");
 
         // When
         let left_out = left_out_settings(&module, None);
 
-        // Then — the server says itself that it cannot read the other
+        // Then — the server says itself what it cannot read
         assert_eq!(
             left_out,
             [LeftOutSetting {
@@ -393,16 +397,14 @@ mod tests {
     }
 
     #[test]
-    fn test_strings_are_those_of_the_list_alone() {
+    fn test_strings_are_those_of_the_items_alone() {
         // Given
         let module = read_module("a = ['x', 1]\n");
 
         // When
-        let Some(Bound::Known(value)) = bound_value(&module, None, "a") else {
-            panic!("a list is a literal");
-        };
+        let items = known_items(&module, None, "a").expect("a list").values;
 
         // Then
-        assert_eq!(strings(value), ["x"]);
+        assert_eq!(strings(&items), ["x"]);
     }
 }

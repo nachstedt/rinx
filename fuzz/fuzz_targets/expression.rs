@@ -9,7 +9,9 @@ use std::cell::LazyCell;
 use std::collections::BTreeMap;
 
 use libfuzzer_sys::fuzz_target;
-use rinx_template::{ExpressionEvaluator, Moment, PageFacts, TemplateValue, UnreadValues};
+use rinx_template::{
+    ExpressionEvaluator, Moment, PageFacts, SequenceItem, SequenceKind, TemplateValue, UnreadValues,
+};
 
 /// An evaluator with a value of every kind.
 fn evaluator() -> ExpressionEvaluator {
@@ -19,6 +21,11 @@ fn evaluator() -> ExpressionEvaluator {
     // One key without a known value, and maybe others.
     let pairs = vec![("k".into(), Some(mapping.clone())), ("v".into(), None)];
     let partial = TemplateValue::partial_mapping(pairs, true);
+    // Items that are not known: one, and any number.
+    let sequence = |kind, last| {
+        let items = vec![SequenceItem::Known("a".into()), last];
+        TemplateValue::partial_sequence(kind, items)
+    };
     let day = Moment {
         year: 2020,
         month: 1,
@@ -32,6 +39,9 @@ fn evaluator() -> ExpressionEvaluator {
         ("u", TemplateValue::tuple(vec!["a".into(), list])),
         ("s", TemplateValue::set(vec!["a".into(), 1.5.into()])),
         ("p", partial),
+        ("q", sequence(SequenceKind::List, SequenceItem::Unknown)),
+        ("o", sequence(SequenceKind::Tuple, SequenceItem::More)),
+        ("x", sequence(SequenceKind::Set, SequenceItem::Unknown)),
         ("m", mapping),
         ("d", day.into()),
     ];

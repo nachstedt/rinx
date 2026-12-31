@@ -41,7 +41,7 @@ pub struct Binding {
     pub modifications: Vec<Span>,
 }
 
-/// The value of an entry of a dict display.
+/// The value of an entry of a dict display, or an item of a list, tuple or set.
 #[derive(Debug, Clone, PartialEq)]
 pub enum EntryValue {
     /// A literal, read.
@@ -52,10 +52,17 @@ pub enum EntryValue {
         name: String,
         arguments: Vec<Value>,
     },
-    /// A dict display that is no literal as a whole.
-    Dict(PartialDict),
+    /// A display that is no literal as a whole.
+    Partial(PartialValue),
     /// Anything else.
     Unread,
+}
+
+/// What could be read of a display that is no literal as a whole.
+#[derive(Debug, Clone, PartialEq)]
+pub enum PartialValue {
+    Dict(PartialDict),
+    Sequence(PartialSequence),
 }
 
 /// A dict display of which not every key and value is a literal: what could be
@@ -69,15 +76,43 @@ pub struct PartialDict {
     pub unknown: Vec<Span>,
 }
 
+/// A list, tuple or set display of which not every item is a literal, or a list
+/// or tuple joined with `+` to what is none: what could be read of it, and where
+/// it has more.
+#[derive(Debug, Clone, PartialEq)]
+pub struct PartialSequence {
+    pub kind: SequenceKind,
+    /// In the order written. There is one at least that is no literal.
+    pub items: Vec<SequenceItem>,
+}
+
+/// Which kind of display a [`PartialSequence`] is.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum SequenceKind {
+    List,
+    Tuple,
+    Set,
+}
+
+/// One part of a [`PartialSequence`].
+#[derive(Debug, Clone, PartialEq)]
+pub enum SequenceItem {
+    /// One item, whatever could be read of it.
+    One { value: EntryValue, span: Span },
+    /// Any number of items that are not known: `*others`, or what is joined with
+    /// `+`.
+    Unknown(Span),
+}
+
 /// What a name is bound to.
 #[derive(Debug, Clone, PartialEq)]
 pub enum BoundValue {
     /// A literal, read.
     Literal(Value),
-    /// A dict display that is no literal as a whole —
-    /// `{"source": (SOURCE_URI, "%s")}` — over the source range that binds
-    /// it.
-    Dict { dict: PartialDict, span: Span },
+    /// A display that is no literal as a whole —
+    /// `{"source": (SOURCE_URI, "%s")}` or `["_build", VENV]` — over the source
+    /// range that binds it.
+    Partial { value: PartialValue, span: Span },
     /// Anything else — a computed value, an import, a function, a value
     /// bound only on some paths — over the source range that binds it.
     Unread(Span),

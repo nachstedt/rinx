@@ -19,7 +19,7 @@ use std::thread;
 use std::time::{Duration, Instant};
 
 use rinx_parser::{myst_setting_names, refused_myst_setting_names};
-use rinx_pyconf::{BoundValue, PartialDict, Value, read_module};
+use rinx_pyconf::{BoundValue, PartialValue, Value, read_module};
 use serde::Deserialize;
 
 use super::conf_facts::MIGRATION_SETTINGS;
@@ -284,9 +284,9 @@ pub(super) fn executed_value_for_tests(spelling: &str) -> ExecutedValue {
     executed_value(spelling)
 }
 
-/// The dict that `spelling`, a `repr` no literal spells, is of, as far as it can
-/// be read, or `None` for anything else.
-pub(super) fn executed_dict(spelling: &str) -> Option<PartialDict> {
+/// The dict, list, tuple or set that `spelling`, a `repr` no literal spells, is
+/// of, as far as it can be read, or `None` for anything else.
+pub(super) fn executed_partial(spelling: &str) -> Option<PartialValue> {
     let mut module = read_module(&format!("value = {spelling}\n"));
     let is_one_value = module.error.is_none() && module.bindings.len() == 1;
     match module
@@ -295,7 +295,7 @@ pub(super) fn executed_dict(spelling: &str) -> Option<PartialDict> {
         .filter(|_| is_one_value)?
         .value
     {
-        BoundValue::Dict { dict, .. } => Some(dict),
+        BoundValue::Partial { value, .. } => Some(value),
         BoundValue::Literal(_) | BoundValue::Unread(_) => None,
     }
 }
@@ -317,28 +317,45 @@ fn executed_value(spelling: &str) -> ExecutedValue {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use rinx_pyconf::{EntryValue, ValueKind};
+    use rinx_pyconf::{EntryValue, SequenceItem, ValueKind};
     use std::fs;
 
     #[test]
-    fn test_executed_dict_reads_a_dict_alone() {
+    fn test_executed_partial_reads_a_display_alone() {
         // When
-        let entries = executed_dict("{'a': <object at 0x1>, 'b': 1}")
-            .expect("a dict")
-            .entries;
-        let calls = executed_dict("{'a': datetime.date(2026, 1, 2)}");
+        let entries = |spelling| match executed_partial(spelling) {
+            Some(PartialValue::Dict(dict)) => dict.entries,
+            other => panic!("no dict: {other:?}"),
+        };
+        let list = executed_partial("['a', <object at 0x1>]");
 
         // Then
         assert!(matches!(
-            &entries[..],
+            &entries("{'a': <object at 0x1>, 'b': 1}")[..],
             [(_, EntryValue::Unread), (_, EntryValue::Literal(_))]
         ));
         assert!(matches!(
-            calls.as_ref().map(|dict| &dict.entries[..]),
-            Some([(_, EntryValue::Call { .. })])
+            &entries("{'a': datetime.date(2026, 1, 2)}")[..],
+            [(_, EntryValue::Call { .. })]
         ));
-        for spelling in ["<object>", "[nan]", "{}", "{'a': nan}\nx = 1"] {
-            assert_eq!(executed_dict(spelling), None, "{spelling}");
+        let Some(PartialValue::Sequence(list)) = list else {
+            panic!("no list: {list:?}");
+        };
+        assert!(matches!(
+            &list.items[..],
+            [
+                SequenceItem::One {
+                    value: EntryValue::Literal(_),
+                    ..
+                },
+                SequenceItem::One {
+                    value: EntryValue::Unread,
+                    ..
+                },
+            ]
+        ));
+        for spelling in ["<object>", "[]", "{}", "{'a': nan}\nx = 1", "[nan]\nx = 1"] {
+            assert_eq!(executed_partial(spelling), None, "{spelling}");
         }
     }
 

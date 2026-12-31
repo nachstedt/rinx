@@ -268,6 +268,12 @@ incompatible ways.
   use the entries they can read and report the others. A page that uses a substitution
   they cannot know shows it as written, and nothing calls it undefined. Nor does a
   computed key hide the roles that `extlinks` defines beside it.
+- Nor does one computed item, a `*other` or a `+ OTHER` in a list, tuple or set of a
+  `conf.py`, such as `extensions` or `exclude_patterns`, or one computed entry of a
+  `needs_*` dict: the other items apply, and those that cannot be read are reported.
+  Where not all of `extensions` can be read, `intersphinx_mapping`, `extlinks` and the
+  `needs_*` settings apply although their extension is not seen. A need type, field or link
+  whose name can be read is known whatever else is computed in its entry.
 - `rinx init --from-sphinx --python` writes the same files on every run where `conf.py`
   has a set.
 - A tuple or a set in `myst_substitutions`, or a `!!set` in front matter, is shown with

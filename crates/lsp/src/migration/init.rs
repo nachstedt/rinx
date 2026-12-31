@@ -368,6 +368,7 @@ mod tests {
                     setting: "version".to_string(),
                     path: root.join("conf.py"),
                     line: Some(3),
+                    is_item: false,
                 },
                 MigrationFinding::Inventory {
                     name: "python".to_string(),

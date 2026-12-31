@@ -1,6 +1,6 @@
 //! What the reader's tests ask of a reading.
 
-use crate::reading::{BoundValue, ModuleReading};
+use crate::reading::{BoundValue, ModuleReading, PartialValue};
 use crate::value::ValueKind;
 
 pub(super) use super::read_module;
@@ -9,7 +9,7 @@ pub(super) use super::read_module;
 pub(super) fn literal(reading: &ModuleReading, name: &str) -> Option<ValueKind> {
     match &reading.binding(name)?.value {
         BoundValue::Literal(value) => Some(value.kind.clone()),
-        BoundValue::Dict { .. } | BoundValue::Unread(_) => None,
+        BoundValue::Partial { .. } | BoundValue::Unread(_) => None,
     }
 }
 
@@ -17,13 +17,16 @@ pub(super) fn literal(reading: &ModuleReading, name: &str) -> Option<ValueKind> 
 /// all of it is one.
 pub(super) fn dict_keys(reading: &ModuleReading, name: &str) -> Option<Vec<ValueKind>> {
     match &reading.binding(name)?.value {
-        BoundValue::Dict { dict, .. } => Some(
+        BoundValue::Partial {
+            value: PartialValue::Dict(dict),
+            ..
+        } => Some(
             dict.entries
                 .iter()
                 .map(|(key, _)| key.kind.clone())
                 .collect(),
         ),
-        BoundValue::Literal(_) | BoundValue::Unread(_) => None,
+        _ => None,
     }
 }
 

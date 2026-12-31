@@ -6,10 +6,13 @@
 //! nothing but Markdown.
 
 use rinx_ast::{Diagnostic, DiagnosticCode};
-use rinx_pyconf::{BoundValue, ModuleReading, TokenKind, ValueKind, read_module, tokenize};
+use rinx_pyconf::{
+    BoundValue, ModuleReading, PartialValue, TokenKind, ValueKind, read_module, tokenize,
+};
 
+use super::known_items::known_items;
 use super::myst_conf::{MARKDOWN_EXTENSIONS, MYST_PARSER};
-use super::sphinx_conf::to_span;
+use super::sphinx_conf::{lists_all_extensions, to_span};
 
 /// What the project of a `conf.py` came to that does not read Markdown.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -34,10 +37,7 @@ pub(super) fn unread_markdown(text: &str, found: Found) -> Option<Diagnostic> {
         return None;
     }
     let extensions = module.binding("extensions");
-    let is_known = found.is_run
-        || extensions.map_or(module.wildcard_imports.is_empty(), |binding| {
-            matches!(binding.value, BoundValue::Literal(_)) && binding.modifications.is_empty()
-        });
+    let is_known = found.is_run || lists_all_extensions(&module);
     let names_parser = || {
         let tokens = tokenize(text).tokens;
         tokens.iter().any(|token| match &token.kind {
@@ -67,8 +67,8 @@ pub(super) fn unread_markdown(text: &str, found: Found) -> Option<Diagnostic> {
         (
             DiagnosticCode::ConfUnreadSetting,
             format!(
-                "rinx did not see `{MYST_PARSER}` in `extensions`, which it reads only where it \
-                 is written as a list"
+                "rinx did not see `{MYST_PARSER}` in `extensions`, not all of which it can \
+                 read"
             ),
         )
     };
@@ -84,8 +84,12 @@ fn names_suffix(module: &ModuleReading) -> bool {
     let is_markdown = |value: &rinx_pyconf::Value| value.as_str() == Some(".md");
     let value = match module.binding("source_suffix").map(|it| &it.value) {
         Some(BoundValue::Literal(value)) => value,
-        Some(BoundValue::Dict { dict, .. }) => {
-            return dict.entries.iter().any(|(suffix, _)| is_markdown(suffix));
+        Some(BoundValue::Partial { value, .. }) => {
+            return match value {
+                PartialValue::Dict(dict) => dict.entries.iter().any(|(it, _)| is_markdown(it)),
+                PartialValue::Sequence(_) => known_items(module, None, "source_suffix")
+                    .is_some_and(|known| known.values.iter().any(is_markdown)),
+            };
         }
         _ => return false,
     };
@@ -121,8 +125,8 @@ mod tests {
                 "\nextensions = []\nextensions.append('myst_parser')\n",
                 unread,
             ),
-            ("\nextensions = [*base, 'myst_nb']\n", unread),
-            ("\nextensions = base + ['myst_parser']\n", unread),
+            ("\nextensions = [*base, f('myst_nb')]\n", unread),
+            ("\nextensions = base + f('myst_parser')\n", unread),
             (
                 "\nextensions = base + ['sphinx.ext.math']  # 'myst_parser'\n",
                 None,
@@ -161,6 +165,8 @@ mod tests {
                 None,
             ),
             ("extensions = []\nsource_suffix = ['.md']\n", None),
+            ("extensions = []\nsource_suffix = ['.md', X]\n", None),
+            ("extensions = [X]\n", Some(("conf.unread-setting", 1))),
             ("extensions = []\nsource_suffix = '.md'\n", None),
             // The settings of some program.
             ("DEBUG = True\n", None),

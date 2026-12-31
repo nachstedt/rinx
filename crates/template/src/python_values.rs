@@ -1,5 +1,5 @@
-//! The values of Python that `MiniJinja` has no type for: a set, and a dict of
-//! which only a part is known.
+//! The values of Python that `MiniJinja` has no type for: a set, and a dict, list,
+//! tuple or set of which only a part is known.
 
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -69,9 +69,121 @@ impl PartialMapping {
     }
 }
 
+/// Which of Python's sequences one is.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum SequenceKind {
+    List,
+    Tuple,
+    Set,
+}
+
+/// One part of a [`PartialSequence`].
+#[derive(Debug, Clone)]
+pub(crate) enum PartialItem {
+    /// An item with its value.
+    Known(Value),
+    /// One item whose value is not known.
+    Unknown,
+    /// Any number of items that are not known.
+    More,
+}
+
+/// A list, tuple or set of which some items could not be read. It notes what is
+/// asked for that is not known, as a [`PartialMapping`] does.
+#[derive(Debug)]
+pub(crate) struct PartialSequence {
+    kind: SequenceKind,
+    items: Vec<PartialItem>,
+    /// Whether anything was asked for that is not known.
+    is_guessed: Arc<AtomicBool>,
+}
+
+impl PartialSequence {
+    pub(crate) fn new(kind: SequenceKind, items: Vec<PartialItem>) -> Self {
+        Self {
+            kind,
+            items,
+            is_guessed: Arc::default(),
+        }
+    }
+
+    pub(crate) const fn kind(&self) -> SequenceKind {
+        self.kind
+    }
+
+    /// Its parts in order. Nothing is noted.
+    pub(crate) fn items(&self) -> &[PartialItem] {
+        &self.items
+    }
+
+    /// Notes that an expression depends on what is not known.
+    pub(crate) fn note_guess(&self) {
+        self.is_guessed.store(true, Ordering::Relaxed);
+    }
+}
+
+impl Object for PartialSequence {
+    fn repr(self: &Arc<Self>) -> ObjectRepr {
+        match self.kind {
+            SequenceKind::List | SequenceKind::Tuple => ObjectRepr::Seq,
+            SequenceKind::Set => ObjectRepr::Iterable,
+        }
+    }
+
+    fn get_value(self: &Arc<Self>, key: &Value) -> Option<Value> {
+        let index = key.as_usize()?;
+        if self.kind == SequenceKind::Set {
+            return None;
+        }
+        // Behind an unknown number of items, the place of none is known.
+        let is_more = |item: &PartialItem| matches!(item, PartialItem::More);
+        let known = self.items.iter().position(is_more);
+        let item = match known {
+            Some(known) if index >= known => &PartialItem::More,
+            _ => self.items.get(index)?,
+        };
+        if let PartialItem::Known(value) = item {
+            return Some(value.clone());
+        }
+        self.note_guess();
+        Some(Value::UNDEFINED)
+    }
+
+    fn enumerate(self: &Arc<Self>) -> Enumerator {
+        let has_more = self
+            .items
+            .iter()
+            .any(|item| matches!(item, PartialItem::More));
+        // An item of a set may be there twice, so its length is not known either.
+        // What `MiniJinja` makes of a part of a tuple would be shown as a list.
+        if has_more || self.kind != SequenceKind::List {
+            self.note_guess();
+        }
+        if self.kind == SequenceKind::Set {
+            let known = self.items.iter().filter_map(|item| match item {
+                PartialItem::Known(value) => Some(value.clone()),
+                PartialItem::Unknown | PartialItem::More => None,
+            });
+            return Enumerator::Values(known.collect());
+        }
+        Enumerator::Seq(self.items.len())
+    }
+}
+
 /// `value`, which notes in `is_guessed` when something is asked for in it that is
 /// not known.
 pub(crate) fn noting_guesses(value: &Value, is_guessed: &Arc<AtomicBool>) -> Value {
+    if let Some(partial) = value.downcast_object_ref::<PartialSequence>() {
+        let items = partial.items.iter().map(|item| match item {
+            PartialItem::Known(value) => PartialItem::Known(noting_guesses(value, is_guessed)),
+            PartialItem::Unknown | PartialItem::More => item.clone(),
+        });
+        return Value::from_object(PartialSequence {
+            kind: partial.kind,
+            items: items.collect(),
+            is_guessed: Arc::clone(is_guessed),
+        });
+    }
     let Some(partial) = value.downcast_object_ref::<PartialMapping>() else {
         return value.clone();
     };
@@ -152,5 +264,38 @@ mod tests {
         assert!(dict.may_have_more());
         assert_eq!(dict.pairs().count(), 1);
         assert!(!is_guess());
+    }
+
+    #[test]
+    fn test_a_partial_sequence_notes_what_is_not_known() {
+        // Given
+        let known = |value: i64| PartialItem::Known(value.into());
+        let list = |items| Arc::new(PartialSequence::new(SequenceKind::List, items));
+        let one = list(vec![known(1), PartialItem::Unknown, known(3)]);
+        let more = list(vec![known(1), PartialItem::More, known(3)]);
+        let set = Arc::new(PartialSequence::new(
+            SequenceKind::Set,
+            vec![known(1), PartialItem::Unknown],
+        ));
+        let get = |list: &Arc<PartialSequence>, index: usize| {
+            let value = list.get_value(&index.into());
+            (value, list.is_guessed.swap(false, Ordering::Relaxed))
+        };
+        let length = |list: &Arc<PartialSequence>| {
+            let length = list.enumerator_len();
+            (length, list.is_guessed.swap(false, Ordering::Relaxed))
+        };
+
+        // When / Then
+        assert_eq!(get(&one, 0), (Some(1.into()), false));
+        assert_eq!(get(&one, 1), (Some(Value::UNDEFINED), true));
+        assert_eq!(get(&one, 2), (Some(3.into()), false));
+        assert_eq!(get(&one, 3), (None, false));
+        assert_eq!(length(&one), (Some(3), false));
+        assert_eq!(get(&more, 0), (Some(1.into()), false));
+        assert_eq!(get(&more, 2), (Some(Value::UNDEFINED), true));
+        assert_eq!(get(&more, 9), (Some(Value::UNDEFINED), true));
+        assert!(length(&more).1);
+        assert_eq!(length(&set), (Some(1), true));
     }
 }

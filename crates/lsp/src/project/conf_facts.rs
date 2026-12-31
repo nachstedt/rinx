@@ -14,10 +14,11 @@
 use std::collections::BTreeMap;
 
 use rinx_entity::needs_conf::ReportEntry;
-use rinx_pyconf::{BoundValue, ModuleReading, Value, ValueKind};
+use rinx_pyconf::{BoundValue, ModuleReading, Span, Value, ValueKind};
 use rinx_renderer::config::{PepBaseUrl, RfcBaseUrl};
 
 use super::conf_eval::ExecutedValue;
+use super::known_items::known_items;
 use super::left_out_settings::{LeftOutSetting, defines_setup, left_out_settings};
 
 /// What running a `conf.py` found of the settings, by name.
@@ -55,9 +56,9 @@ pub struct ConfFacts {
     pub rfc_base_url: Option<RfcBaseUrl>,
     /// `modindex_common_prefix`.
     pub modindex_common_prefix: Vec<String>,
-    /// Each setting `conf.py` binds to a value this reading could not take,
-    /// in [`MIGRATION_SETTINGS`]' order.
-    pub unread: Vec<String>,
+    /// What `conf.py` binds the [`MIGRATION_SETTINGS`] to that this reading could
+    /// not take, in their order.
+    pub unread: Vec<UnreadFact>,
     /// Each setting `conf.py` changes from its default that rinx does not have.
     pub(crate) left_out: Vec<LeftOutSetting>,
     /// Whether `conf.py` has a `setup()`, which only Sphinx calls.
@@ -65,6 +66,15 @@ pub struct ConfFacts {
     /// The project's sphinx-needs configuration, converted into an entity
     /// schema — when `extensions` declares sphinx-needs.
     pub needs: Option<ConvertedNeeds>,
+}
+
+/// A setting, or an item of one that is a list, that could not be taken.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct UnreadFact {
+    pub setting: String,
+    /// Where the item is, the others being taken, or `None` for all of the
+    /// setting.
+    pub item: Option<Span>,
 }
 
 /// A sphinx-needs configuration as a migration writes it.
@@ -116,7 +126,7 @@ pub(crate) fn read_conf_facts(
 struct FactReader<'a> {
     module: &'a ModuleReading,
     executed: Option<&'a ExecutedValues>,
-    unread: Vec<String>,
+    unread: Vec<UnreadFact>,
 }
 
 impl<'a> FactReader<'a> {
@@ -143,7 +153,10 @@ impl<'a> FactReader<'a> {
     }
 
     fn unread(&mut self, name: &str) {
-        self.unread.push(name.to_string());
+        self.unread.push(UnreadFact {
+            setting: name.to_string(),
+            item: None,
+        });
     }
 
     fn string(&mut self, name: &str) -> Option<String> {
@@ -155,7 +168,32 @@ impl<'a> FactReader<'a> {
         text
     }
 
+    /// The strings of the list `name` is bound to. If it is changed afterwards, it
+    /// is unread as a whole, as any setting is, and so it is if no item is computed
+    /// but one is no string.
     fn strings(&mut self, name: &str) -> Vec<String> {
+        let is_changed = self.executed.is_none()
+            && (self.module.binding(name)).is_some_and(|it| !it.modifications.is_empty());
+        if !is_changed
+            && let Some(known) = known_items(self.module, self.executed, name)
+            && !known.unread.is_empty()
+        {
+            let mut left_out = known.unread;
+            let mut texts = Vec::new();
+            for value in &known.values {
+                match value.as_str() {
+                    Some(text) => texts.push(text.to_string()),
+                    None => left_out.push(value.span),
+                }
+            }
+            left_out.sort_by_key(|place| place.start);
+            self.unread
+                .extend(left_out.into_iter().map(|place| UnreadFact {
+                    setting: name.to_string(),
+                    item: Some(place),
+                }));
+            return texts;
+        }
         let Some(value) = self.literal(name) else {
             return Vec::new();
         };
@@ -208,6 +246,27 @@ mod tests {
         read_conf_facts(&read_module(text), None)
     }
 
+    /// The settings that `facts` has as unread, with the line of an item.
+    fn unread(facts: &ConfFacts) -> Vec<(&str, Option<usize>)> {
+        let line = |fact: &UnreadFact| fact.item.map(|place| place.start.line);
+        let unread = facts.unread.iter();
+        unread.map(|it| (&*it.setting, line(it))).collect()
+    }
+
+    #[test]
+    fn test_read_conf_facts_keeps_the_items_of_a_list_that_can_be_read() {
+        // When
+        let found = facts("modindex_common_prefix = [\n    'a.',\n    NAME + '.',\n    3,\n]\n");
+        let changed = facts("modindex_common_prefix = ['a.', X]\nmodindex_common_prefix += Y\n");
+
+        // Then
+        assert_eq!(found.modindex_common_prefix, ["a."]);
+        let places = [3, 4].map(|line| ("modindex_common_prefix", Some(line)));
+        assert_eq!(unread(&found), places);
+        assert!(changed.modindex_common_prefix.is_empty());
+        assert_eq!(unread(&changed), [("modindex_common_prefix", None)]);
+    }
+
     #[test]
     fn test_read_conf_facts_defaults_what_conf_py_does_not_bind() {
         // When
@@ -254,7 +313,7 @@ mod tests {
         // Then
         assert_eq!(found.project, None);
         assert_eq!(found.version, None);
-        assert_eq!(found.unread, ["project", "version"]);
+        assert_eq!(unread(&found), [("project", None), ("version", None)]);
     }
 
     #[test]
@@ -263,7 +322,10 @@ mod tests {
         let found = facts("project = 3\nmodindex_common_prefix = [1]\n");
 
         // Then
-        assert_eq!(found.unread, ["project", "modindex_common_prefix"]);
+        assert_eq!(
+            unread(&found),
+            [("project", None), ("modindex_common_prefix", None)]
+        );
     }
 
     #[test]
@@ -287,7 +349,7 @@ mod tests {
             Some(PepBaseUrl::parse("https://peps.example.org/").unwrap())
         );
         assert_eq!(found.rfc_base_url, None);
-        assert_eq!(found.unread, ["rfc_base_url"]);
+        assert_eq!(unread(&found), [("rfc_base_url", None)]);
     }
 
     #[test]
@@ -319,6 +381,6 @@ mod tests {
 
         // Then
         assert_eq!(found.version.as_deref(), Some("3.14.2"));
-        assert_eq!(found.unread, ["project"]);
+        assert_eq!(unread(&found), [("project", None)]);
     }
 }

@@ -25,7 +25,7 @@ use super::package::{PackageListing, enclosing_module, exported_file, list_packa
 use super::rinx_toml::SiteSettings;
 use super::srcs::{formats_of, srcs_excludes};
 use crate::project::{
-    ConfFacts, ConvertedNeeds, PARSER_CONFIG_FILE, Project, ProjectSource, SourceSuffix,
+    ConfFacts, ConvertedNeeds, PARSER_CONFIG_FILE, Project, ProjectSource, SourceSuffix, UnreadFact,
 };
 
 /// The build file a migration writes beside `conf.py`.
@@ -123,16 +123,18 @@ pub(super) fn line_of(module: &ModuleReading, setting: &str) -> Option<u32> {
 fn conf_findings(
     conf: &Path,
     findings: &[rinx_ast::Diagnostic],
-    unread: &[String],
+    unread: &[UnreadFact],
     module: &ModuleReading,
 ) -> Vec<MigrationFinding> {
-    let unread = unread
-        .iter()
-        .map(|setting| MigrationFinding::UnreadSetting {
-            setting: setting.clone(),
-            path: conf.to_path_buf(),
-            line: line_of(module, setting),
-        });
+    let unread = unread.iter().map(|fact| MigrationFinding::UnreadSetting {
+        setting: fact.setting.clone(),
+        path: conf.to_path_buf(),
+        line: match fact.item {
+            Some(place) => u32::try_from(place.start.line).ok(),
+            None => line_of(module, &fact.setting),
+        },
+        is_item: fact.item.is_some(),
+    });
     findings
         .iter()
         .filter_map(|finding| MigrationFinding::of_conf(conf, finding))
@@ -290,17 +292,18 @@ pub fn plan_migration(project: &mut Project, options: &MigrationOptions) -> Opti
         Some(PARSER_CONFIG_FILE.to_string())
     } else {
         let myst = settings.parse.config.myst.to_table();
-        planner
-            .findings
-            .extend(
-                myst.left_out
-                    .into_iter()
-                    .map(|name| MigrationFinding::Substitution {
-                        name,
-                        path: conf.clone(),
-                        line: line_of(&conf_module, "myst_substitutions"),
-                    }),
-            );
+        let line = line_of(&conf_module, "myst_substitutions");
+        let path = || conf.clone();
+        let left_out = myst.left_out.into_iter().map(|name| {
+            let path = path();
+            MigrationFinding::Substitution { name, path, line }
+        });
+        planner.findings.extend(left_out);
+        let unread = myst.unread.into_iter().map(|name| {
+            let path = path();
+            MigrationFinding::UnreadSubstitution { name, path, line }
+        });
+        planner.findings.extend(unread);
         let text = parser_config_text(&settings.parse.config, myst.table);
         (!text.is_empty())
             .then(|| create(PARSER_CONFIG_FILE, text))
@@ -587,13 +590,15 @@ mod tests {
         // Given
         let module = read_module("\nversion = find()\n");
 
+        let place = module.binding("version").map(|binding| binding.target);
+        let unread = [("version", None), ("hidden", None), ("item", place)];
+        let unread = unread.map(|(setting, item)| UnreadFact {
+            setting: setting.to_string(),
+            item,
+        });
+
         // When
-        let findings = conf_findings(
-            Path::new("/x/conf.py"),
-            &[],
-            &["version".to_string(), "hidden".to_string()],
-            &module,
-        );
+        let findings = conf_findings(Path::new("/x/conf.py"), &[], &unread, &module);
 
         // Then — `hidden` came from running conf.py
         let lines: Vec<Option<u32>> = findings
@@ -603,7 +608,7 @@ mod tests {
                 other => panic!("{other:?}"),
             })
             .collect();
-        assert_eq!(lines, [Some(2), None]);
+        assert_eq!(lines, [Some(2), None, Some(2)]);
         assert_eq!(line_of(&module, "hidden"), None);
     }
 

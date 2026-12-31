@@ -1,6 +1,8 @@
 //! Writing the `[myst]` table: the settings of a `conf.py`, for a
 //! `rinx_parser.toml`.
 
+use std::collections::BTreeMap;
+
 use rinx_markdown::{Feature, Syntax};
 use rinx_template::TemplateValue;
 use toml::{Table, Value};
@@ -19,6 +21,9 @@ pub struct MystTable {
     /// value: Python's `None`, alone or within another, or one that is nested too
     /// deep.
     pub left_out: Vec<String>,
+    /// The lists, tuples and sets in the `substitutions` that are left out of it
+    /// since an item of theirs is not known, each as a page writes it: `a.b`.
+    pub unread: Vec<String>,
 }
 
 /// The variants of the syntax, by the setting that turns each on and off.
@@ -119,18 +124,39 @@ impl MystConfig {
             delimiters != default.sub_delimiters,
             texts([delimiters.open.to_string(), delimiters.close.to_string()]),
         );
-        let mut values = Table::new();
-        let mut left_out = Vec::new();
-        for (name, value) in &self.substitutions {
-            match toml_value(value) {
-                Some(value) => {
-                    values.insert(name.clone(), value);
-                }
-                None => left_out.push(name.clone()),
-            }
-        }
+        let MystTable {
+            table: values,
+            left_out,
+            unread,
+        } = substitutions_table(&self.substitutions);
         write("substitutions", !values.is_empty(), values.into());
-        MystTable { table, left_out }
+        MystTable {
+            table,
+            left_out,
+            unread,
+        }
+    }
+}
+
+/// The table of `substitutions`, and those left out of it.
+fn substitutions_table(substitutions: &BTreeMap<String, TemplateValue>) -> MystTable {
+    let mut values = Table::new();
+    let mut left_out = Vec::new();
+    let mut unread = Vec::new();
+    for (name, value) in substitutions {
+        match toml_value(value) {
+            Some(written) => {
+                values.insert(name.clone(), written);
+                add_unread_sequences(value, name, &mut unread);
+            }
+            None if value.as_data().is_none() => unread.push(name.clone()),
+            None => left_out.push(name.clone()),
+        }
+    }
+    MystTable {
+        table: values,
+        left_out,
+        unread,
     }
 }
 
@@ -173,7 +199,7 @@ fn conversion_table(conversion: &AddressConversion) -> Table {
 /// The value of TOML that is read as `value`, as far as that is known, if there
 /// is one. It has a list for a tuple and a set.
 fn toml_value(value: &TemplateValue) -> Option<Value> {
-    let value = &value.as_data();
+    let value = &value.as_data()?;
     let written = Value::try_from(value).ok()?;
     if let (Value::String(text), None) = (&written, value.as_text())
         && let Ok(date) = text.parse()
@@ -182,6 +208,22 @@ fn toml_value(value: &TemplateValue) -> Option<Value> {
     }
     // What TOML has no type for may still be written, as something else.
     (template_value(&written) == *value && is_read_back(&written)).then_some(written)
+}
+
+/// Adds to `unread` the path of each value within `value`, which is at `path`, that
+/// [`TemplateValue::as_data`] leaves out of it.
+fn add_unread_sequences(value: &TemplateValue, path: &str, unread: &mut Vec<String>) {
+    if value.as_data().is_none() {
+        unread.push(path.to_string());
+        return;
+    }
+    for (index, item) in value.items().into_iter().flatten().enumerate() {
+        add_unread_sequences(&item, &format!("{path}[{index}]"), unread);
+    }
+    for (key, item) in value.pairs().into_iter().flatten() {
+        let key = key.to_python_text().unwrap_or_default();
+        add_unread_sequences(&item, &format!("{path}.{key}"), unread);
+    }
 }
 
 /// Whether the parser of TOML takes `value` where a substitution has it: it
@@ -198,6 +240,7 @@ fn is_read_back(value: &Value) -> bool {
 mod tests {
     use super::*;
     use crate::parser_config::load_parser_config;
+    use rinx_template::{SequenceItem, SequenceKind};
 
     /// The configuration a `rinx_parser.toml` with the settings `text` gives.
     fn read(text: &str) -> MystConfig {
@@ -283,7 +326,13 @@ mod tests {
     fn test_a_substitution_toml_has_no_value_for_is_left_out_by_name() {
         // Given
         let within = TemplateValue::list(vec![1.0.into(), TemplateValue::none()]);
-        let part = vec![("a".into(), Some("b".into())), ("v".into(), None)];
+        let some =
+            || TemplateValue::partial_sequence(SequenceKind::List, vec![SequenceItem::Unknown]);
+        let part = vec![
+            ("a".into(), Some("b".into())),
+            ("v".into(), None),
+            ("s".into(), Some(some())),
+        ];
         let mut config = MystConfig::default();
         let values = [
             ("none", TemplateValue::none()),
@@ -292,6 +341,7 @@ mod tests {
             ("wide", TemplateValue::integer("99999999999999999999")),
             ("tuple", TemplateValue::tuple(vec!["y".into()])),
             ("part", TemplateValue::partial_mapping(part, true)),
+            ("some", some()),
         ];
         let values = values.map(|(name, value)| (name.to_string(), value));
         config.substitutions.extend(values);
@@ -301,6 +351,7 @@ mod tests {
 
         // Then
         assert_eq!(written.left_out, ["none", "wide", "within"]);
+        assert_eq!(written.unread, ["part.s", "some"]);
         let values = "text = 'x'\ntuple = ['y']\npart = { a = 'b' }";
         let values: Table = values.parse().expect("a table");
         assert_eq!(

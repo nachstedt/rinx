@@ -4,12 +4,12 @@
 use std::fs;
 use std::path::Path;
 
-use rinx_pyconf::{BoundValue, ModuleReading};
+use rinx_pyconf::ModuleReading;
 use serde::Serialize;
 
 use super::finding::MigrationFinding;
 use super::plan::line_of;
-use crate::project::{ConfFacts, ExtensionProfiles, LeftOutSetting, SETUP};
+use crate::project::{ConfFacts, ExtensionProfiles, LeftOutSetting, SETUP, known_items};
 
 /// A part of a `conf.py` that rinx does not have.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
@@ -104,14 +104,9 @@ pub(super) fn left_out_findings(
 /// The line on which `module`, a `conf.py`, lists the extension `name`, or else
 /// binds `extensions`.
 fn line_of_extension(module: &ModuleReading, name: &str) -> Option<u32> {
-    let listed = match &module.binding("extensions")?.value {
-        BoundValue::Literal(value) => value.as_sequence(),
-        _ => None,
-    };
-    let item = listed
-        .unwrap_or_default()
-        .iter()
-        .find(|item| item.as_str() == Some(name));
+    let listed = known_items(module, None, "extensions").unwrap_or_default();
+    let mut items = listed.values.iter();
+    let item = items.find(|item| item.as_str() == Some(name));
     item.map_or_else(
         || line_of(module, "extensions"),
         |item| u32::try_from(item.span.start.line).ok(),

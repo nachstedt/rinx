@@ -30,6 +30,7 @@ mod extension_profile;
 mod index;
 mod intersphinx;
 mod inventories;
+mod known_items;
 mod left_out_settings;
 mod model;
 mod myst_conf;
@@ -49,7 +50,7 @@ pub use compatibility_links::{CompatibilityLink, CompatibilityLinks};
 #[cfg(test)]
 pub use conf_eval::ConfValues;
 pub use conf_eval::{CONF_RUN_TIMEOUT, ConfEvaluation, ConfEvaluations, run_conf};
-pub use conf_facts::{ConfFacts, ConvertedNeeds};
+pub use conf_facts::{ConfFacts, ConvertedNeeds, UnreadFact};
 pub(crate) use conf_source::read_conf_source;
 #[cfg(test)]
 pub use constructs::ConstructSite;
@@ -66,6 +67,7 @@ pub use index::{
     ChangedLink, DefinitionLocation, Definitions, IndexedDocument, LinkChange, Project,
 };
 pub use inventories::Fetched;
+pub(crate) use known_items::known_items;
 pub(crate) use left_out_settings::{LeftOutSetting, SETUP};
 pub(crate) use model::DEFAULT_ROOT_DOC;
 pub use model::ProjectSettings;

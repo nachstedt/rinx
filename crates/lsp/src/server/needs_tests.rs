@@ -67,6 +67,43 @@ fn test_literal_needs_settings_in_conf_py_are_read_too() {
 }
 
 #[test]
+fn test_what_is_named_in_the_needs_settings_may_be_used_whatever_else_is_computed() {
+    // Given — a computed part in each type, field and link, and one item of a list
+    // of values
+    let settings = [
+        "needs_fields = {'b': {'schema': f()}, 'c': f(), 'd': {'schema': {'enum': ['x', Y]}}}\n\
+         needs_links = {'blocks': {'incoming': I}}\n",
+        "needs_extra_options = [{'name': 'b', 'description': D}, 'c', 'd', {'name': N}]\n\
+         needs_extra_links = [{'option': 'blocks', 'incoming': I}, {'option': O, 'copy': True}]\n",
+    ];
+    let page = "Needs\n=====\n\n.. req:: Brakes\n   :id: R_1\n   :b: 1\n   :c: 2\n   :d: y\n\n\
+                .. story:: Stop\n   :id: S_1\n   :blocks: R_1\n";
+
+    for (index, settings) in settings.into_iter().enumerate() {
+        let conf = format!(
+            "extensions = ['sphinx_needs']\nneeds_types = [\n    \
+             {{'directive': 'story', 'title': _('Story'), 'prefix': 'S_'}},\n    \
+             {{'directive': 'req', 'title': 'R', 'color': C}},\n    \
+             {{'directive': D, 'title': 'T'}},\n]\n{settings}"
+        );
+        let (workspace, mut state) = scanned(
+            &format!("needs_computed_{index}"),
+            &[("conf.py", &conf), ("index.rst", page)],
+        );
+
+        // When
+        let opened = handle_notification(&mut state, workspace.open("index.rst", page));
+
+        // Then
+        assert_eq!(
+            codes(&workspace, &opened, "index.rst"),
+            Vec::<String>::new(),
+            "{settings}"
+        );
+    }
+}
+
+#[test]
 fn test_needs_settings_are_read_only_when_sphinx_needs_is_declared() {
     // Given the settings, but not the extension
     let conf = "needs_types = [{'directive': 'req'}]\n";
