@@ -91,6 +91,8 @@ rinx_library(
     name = "diagrams",
     srcs = ["media/diagrams.rst"],
     diagrams = True,
+    # A diagram kept in a file is read by the parser, like an included page.
+    parse_data = ["shared/pressing.puml"],
 )
 
 # Building the site never reaches this target, so no Python toolchain is needed

@@ -9,6 +9,9 @@
 //! the SVG. Two copies of this would be two populations of diagram hashes, and
 //! the whole point of one pipeline is that there is only ever one.
 
+use std::sync::LazyLock;
+
+use regex::Regex;
 use rinx_ast::HashedContent;
 
 use crate::context::UmlContext;
@@ -105,24 +108,67 @@ fn drew_nothing(text: &str) -> bool {
 ///
 /// A diagram that already opens with the marker keeps its own text untouched
 /// when it also has no preamble, so no existing picture — and so no existing
-/// hash — moves.
+/// hash — moves. Only a name is taken off it: see [`without_names`].
 fn wrapped(text: &str, preamble: Option<&str>) -> String {
+    let text = without_names(text);
     let trimmed = text.trim();
     let Some(preamble) = preamble else {
         if trimmed.starts_with("@start") {
-            return text.to_string();
+            return text;
         }
         return format!("@startuml\n{trimmed}\n@enduml");
     };
 
     // The preamble goes directly after the opening marker, which is the only
-    // place `PlantUML` reads a `skinparam` from.
-    match trimmed.split_once('\n') {
-        Some((first, rest)) if first.trim_start().starts_with("@start") => {
-            format!("{first}\n{}\n{rest}", preamble.trim())
+    // place `PlantUML` reads a `skinparam` from. Comments may stand above it.
+    let mut lines: Vec<&str> = trimmed.split('\n').collect();
+    match lines.iter().position(|line| OPENING_LINE.is_match(line)) {
+        Some(opening) => {
+            lines.insert(opening + 1, preamble.trim());
+            lines.join("\n")
         }
-        _ => format!("@startuml\n{}\n{trimmed}\n@enduml", preamble.trim()),
+        None => format!("@startuml\n{}\n{trimmed}\n@enduml", preamble.trim()),
     }
+}
+
+/// `PlantUML`'s own `StartUtils.START_PATTERN`: a line it opens a diagram at,
+/// whatever the kind. The marker may follow anything but a word or a `~`, so
+/// one in a comment (`' @startuml old`) opens a diagram as well.
+const OPENING: &str = r"^(?:[^\p{L}\p{N}_~]|<[^<>]*>)*[@\\]start";
+
+/// A line matching [`OPENING`].
+static OPENING_LINE: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(OPENING).expect("a constant pattern is valid"));
+
+/// An opening line up to its name, and the name: `StartUtils.patternFilename`.
+/// The marker takes in all up to a space or a `{`, so an `(id=…)` directly
+/// behind it is no name.
+static NAMED_OPENING_LINE: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(&format!(
+        r#"({OPENING}[^\s{{}}"]+)[\s{{][\s"]*([^"]*?)[\s}}"]*$"#
+    ))
+    .expect("a constant pattern is valid")
+});
+
+/// `text` with the name taken off every line that opens a diagram, such as the
+/// `my-flow` of `@startuml my-flow`.
+///
+/// `PlantUML` calls the picture by that name instead of by the file it
+/// compiles, so the page would name an SVG that nothing wrote — and `../x`
+/// would be written outside the action's output. Nothing else in a diagram
+/// refers to the name.
+fn without_names(text: &str) -> String {
+    let lines: Vec<&str> = text.split('\n').map(without_name).collect();
+    lines.join("\n")
+}
+
+/// `line` without the name in it, if it opens a diagram with one.
+fn without_name(line: &str) -> &str {
+    NAMED_OPENING_LINE
+        .captures(line)
+        .filter(|found| !found[2].is_empty())
+        .and_then(|found| found.get(1))
+        .map_or(line, |kept| kept.as_str())
 }
 
 #[cfg(test)]
@@ -182,6 +228,92 @@ mod tests {
             "@startuml\nskinparam monochrome true\nA -> B\n@enduml"
         );
         assert_eq!(authored, generated);
+    }
+
+    #[test]
+    fn test_a_name_is_taken_off_the_line_that_opens_a_diagram() {
+        // Given — each written to another file than `<hash>.svg` by PlantUML
+        let named = [
+            ("@startuml my-flow", "@startuml"),
+            ("@startuml my flow", "@startuml"),
+            ("@startuml \"My flow\"", "@startuml"),
+            ("@startuml flow.svg", "@startuml"),
+            ("@startuml sub/flow", "@startuml"),
+            ("@startuml ../esc", "@startuml"),
+            ("@startuml\tflow", "@startuml"),
+            ("@startuml{flow}", "@startuml"),
+            ("  @startuml flow ", "  @startuml"),
+            ("@startuml(id=foo) flow", "@startuml(id=foo)"),
+            ("@startmindmap mm", "@startmindmap"),
+            ("@startjson jj", "@startjson"),
+            ("\\startuml flow", "\\startuml"),
+            ("' @startuml in a comment", "' @startuml"),
+            (" * @startuml flow", " * @startuml"),
+            ("<b> @startuml flow", "<b> @startuml"),
+        ];
+
+        for (line, expected) in named {
+            // When / Then
+            assert_eq!(without_name(line), expected, "{line}");
+        }
+    }
+
+    #[test]
+    fn test_a_line_that_names_no_diagram_is_untouched() {
+        // Given — a line without a name keeps its hash, and one that opens no
+        // diagram is text of the picture
+        for line in [
+            "@startuml",
+            "@startuml  ",
+            "@startuml \"\"",
+            "@startuml(id=foo)",
+            "@enduml flow",
+            "A -> B : @startuml flow",
+            "~@startuml flow",
+            "startuml flow",
+            "图 @startuml flow",
+            "é @started now",
+        ] {
+            // When / Then
+            assert_eq!(without_name(line), line);
+        }
+    }
+
+    #[test]
+    fn test_a_named_diagram_is_compiled_like_one_without_a_name() {
+        // Given
+        let preamble = Some("skinparam monochrome true");
+
+        for (named, plain) in [
+            (
+                "@startuml my-flow\nA -> B\n@enduml",
+                "@startuml\nA -> B\n@enduml",
+            ),
+            (
+                "' Copyright\n@startuml my-flow\nA -> B\n@enduml",
+                "' Copyright\n@startuml\nA -> B\n@enduml",
+            ),
+        ] {
+            // When / Then
+            assert_eq!(wrapped(named, None), wrapped(plain, None));
+            assert_eq!(wrapped(named, preamble), wrapped(plain, preamble));
+        }
+    }
+
+    #[test]
+    fn test_a_preamble_lands_behind_a_marker_below_a_comment() {
+        // Given — PlantUML starts anew at the marker, so a preamble above it
+        // would be lost
+        let text = "' Copyright\n@startuml\nA -> B\n@enduml";
+
+        // When
+        let wrapped = wrapped(text, Some("skinparam monochrome true"));
+
+        // Then
+        assert_eq!(
+            wrapped,
+            "' Copyright\n@startuml\nskinparam monochrome true\nA -> B\n@enduml"
+        );
     }
 
     #[test]

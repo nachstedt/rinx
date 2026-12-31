@@ -563,6 +563,8 @@ always available, and its name cannot be used by an entity schema.
        sphinxcontrib-plantuml)
      - ✅ ℹ️
      - - Needs ``diagrams = True`` on the library.
+       - A file with a diagram must be declared in ``parse_data``, and cannot
+         ``!include`` another file of the project.
        - ``:alt:``, ``:height:``, ``:max-width:``, ``:html_format:`` and
          ``:latex_format:`` are not supported.
    * - :doc:`Architecture diagrams <entities/architecture>` (``..

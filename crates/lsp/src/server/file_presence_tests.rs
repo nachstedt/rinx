@@ -205,6 +205,7 @@ fn test_an_included_file_created_in_a_new_directory_mends_its_reader() {
     for (index, text) in [
         "```{include} part/a.txt\n```\n",
         "```{literalinclude} part/a.txt\n```\n",
+        "```{uml} part/a.txt\n```\n",
         "```{eval-rst}\n.. include:: part/a.txt\n```\n",
         "```{eval-rst}\n.. literalinclude:: part/a.txt\n```\n",
     ]

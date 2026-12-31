@@ -84,8 +84,8 @@ impl fmt::Display for UmlError {
             ),
             Self::EmptyDiagram => write!(
                 f,
-                "the diagram is empty, so no picture was drawn — a filter that matches nothing \
-                 expands to nothing, and PlantUML has no empty diagram to compile"
+                "the diagram is empty, so no picture was drawn — in a template, a filter that \
+                 matches nothing expands to nothing"
             ),
             Self::RecursiveImport { chain } => write!(
                 f,

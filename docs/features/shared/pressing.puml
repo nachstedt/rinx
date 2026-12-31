@@ -1,0 +1,7 @@
+@startuml pressing
+start
+:Wash the apples;
+:Press them;
+:Fill the bottles;
+stop
+@enduml

@@ -46,6 +46,7 @@ fn test_a_markdown_project_is_declared_with_all_its_files() {
                  ![Logo](_static/logo.png) and <img src=\"_static/other.png\">\n\n\
                  ```{include} parts/part.md\n```\n\n\
                  ```{literalinclude} code.py\n```\n\n\
+                 ```{uml} flow.puml\n```\n\n\
                  ```{csv-table}\n:file: data/a.csv\n```\n",
             ),
             ("guide.md", "# Guide\n"),
@@ -56,6 +57,7 @@ fn test_a_markdown_project_is_declared_with_all_its_files() {
             ("data/a.csv", "a,b\n"),
             ("data/b.csv", "a,b\n"),
             ("code.py", "x = 1\n"),
+            ("flow.puml", "A -> B\n"),
             ("_static/other.png", "png"),
             PNG,
         ],
@@ -70,7 +72,8 @@ fn test_a_markdown_project_is_declared_with_all_its_files() {
     for lines in [
         "        [\"**/*.md\", \"**/*.rst\"],\n        exclude = [\n            \"README.md\",\n            \
          \"bazel-*/**\",\n            \"parts/**\",\n        ],\n",
-        "    parse_data = [\n        \"code.py\",\n        \"data/a.csv\",\n        \"parts/part.md\",\n    ],\n",
+        "    parse_data = [\n        \"code.py\",\n        \"data/a.csv\",\n        \"flow.puml\",\n        \"parts/part.md\",\n    ],\n",
+        "    diagrams = True,\n",
         "    images = [\n        \"_static/logo.png\",\n        \"_static/other.png\",\n    ],\n",
         "    downloads = [\n        \"data/b.csv\",\n        \"notes.txt\",\n    ],\n",
         "    parse_config = \"rinx_parser.toml\",\n",

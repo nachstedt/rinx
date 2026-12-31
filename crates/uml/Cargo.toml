@@ -17,6 +17,7 @@ rinx_filter.workspace = true
 rinx_index.workspace = true
 rinx_template.workspace = true
 minijinja = "3.1"
+regex = "1.10"
 
 [lints]
 workspace = true

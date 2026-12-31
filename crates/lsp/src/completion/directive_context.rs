@@ -82,7 +82,14 @@ pub struct ArgumentContext {
 }
 
 /// The directives whose argument is the path of a file of the project.
-const FILE_ARGUMENTS: [&str; 4] = ["figure", "image", "include", "literalinclude"];
+const FILE_ARGUMENTS: [&str; 6] = [
+    "figure",
+    "image",
+    "include",
+    "literalinclude",
+    "plantuml",
+    "uml",
+];
 
 /// The argument that starts at the first character behind `name_end` that is
 /// no blank, when it names a file for the directive `name` and the cursor is in

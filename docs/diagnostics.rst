@@ -2317,6 +2317,17 @@ building, which a sandboxed action cannot do. The message points at a
 uml
 ---
 
+uml.file-unreadable
+~~~~~~~~~~~~~~~~~~~
+
+The file a ``.. uml::`` names as its argument could not be read — in a Bazel
+build, usually one missing from the library's ``parse_data`` attribute.
+
+uml.file-and-content
+~~~~~~~~~~~~~~~~~~~~
+
+A ``.. uml::`` with both a file as its argument and directive content.
+
 uml.invalid-align
 ~~~~~~~~~~~~~~~~~
 
@@ -2385,7 +2396,7 @@ uml.empty-result
 ~~~~~~~~~~~~~~~~
 
 A diagram whose expansion drew nothing — most often a ``filter()`` that matched
-no entity.
+no entity, or an empty file.
 
 Reported for the reason ``entity-table.empty-result`` is, and handled the same
 way: the page simply shows no picture. It has to be *reported* rather than
