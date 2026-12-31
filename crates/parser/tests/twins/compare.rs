@@ -185,7 +185,7 @@ fn test_holds_unknown_directive_looks_into_the_content() {
 
     // When / Then
     assert!(holds_unknown_directive(
-        ".. note::\n\n   .. sourcecode:: c\n",
+        ".. note::\n\n   .. no-such-directive:: c\n",
         &schema
     ));
     assert!(!holds_unknown_directive(".. note:: a\n", &schema));

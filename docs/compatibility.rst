@@ -292,7 +292,8 @@ Directives
        - A page or section whose title shows no text, such as only an image
          without ``:alt:``, is listed by its document name or ``id``; Sphinx
          gives an empty link.
-   * - :doc:`Code blocks <features/code/code_blocks>` (``.. code-block::``)
+   * - :doc:`Code blocks <features/code/code_blocks>` (``.. code-block::``,
+       ``.. sourcecode::``)
      - ✅ ℹ️
      - - Other grammars than Pygments'; sessions and tracebacks are not
          highlighted.

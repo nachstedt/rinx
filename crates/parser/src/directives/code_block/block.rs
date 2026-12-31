@@ -1,5 +1,5 @@
-//! `.. code-block::` and `.. code::` — the two directives that write a code
-//! block inline in the document.
+//! `.. code-block::` (also `.. sourcecode::`) and `.. code::` — the two
+//! directives that write a code block inline in the document.
 //!
 //! Both lower to one [`Directive::CodeBlock`]; [`CodeBlockSource`] records
 //! which spelling wrote it. The two differ only in how they say the same
@@ -27,7 +27,7 @@ use crate::directives::options::DirectiveOptions;
 
 /// This directive's entry in the table of directives this build implements.
 pub(in crate::directives) const CODE_BLOCK_SPEC: DirectiveSpec = DirectiveSpec {
-    names: &["code-block"],
+    names: &["code-block", "sourcecode"],
     doc: "A block of source code, highlighted.",
     arguments: Arguments::OPTIONAL_WORD,
     content: ContentRule::Optional,
@@ -48,14 +48,15 @@ pub(in crate::directives) const CODE_SPEC: DirectiveSpec = DirectiveSpec {
     accepts_further: false,
 };
 
-/// Interprets `.. code-block::` and docutils' `.. code::`, recording which
-/// spelling was written.
+/// Interprets `.. code-block::`, `.. sourcecode::` and docutils' `.. code::`,
+/// recording which spelling was written.
 pub(in crate::directives) fn interpret_code_block(
     input: &DirectiveInvocation<'_, '_>,
     state: &mut ParseState<'_>,
 ) -> Vec<rinx_ast::Node> {
     let source = match input.name {
         "code-block" => rinx_ast::CodeBlockSource::CodeBlock,
+        "sourcecode" => rinx_ast::CodeBlockSource::Sourcecode,
         "code" => rinx_ast::CodeBlockSource::Code,
         _ => return unknown(input, state),
     };
@@ -270,5 +271,57 @@ mod tests {
         };
         let span = block.span.expect("a parsed document positions the block");
         assert_eq!(span.start.line, 6);
+    }
+
+    /// The nodes and diagnostics of the page at `path`.
+    fn parsed(path: &str, source: &str) -> (Vec<rinx_ast::Node>, Vec<String>) {
+        let parsed = crate::parse(path, source, &crate::ParseCtx::default());
+        let messages = parsed
+            .document
+            .diagnostics
+            .iter()
+            .map(|found| found.message.clone());
+        (parsed.document.nodes, messages.collect())
+    }
+
+    #[test]
+    fn test_sourcecode_reads_what_code_block_reads() {
+        // Given — Sphinx registers one class under both names, so every option,
+        // also in a list or a note, means the same
+        let rst = "- .. NAME::\n     :linenos:\n     :lineno-start: 3\n     :emphasize-lines: 1\n     \
+                   :caption: A *caption*\n     :name: listing\n     :class: c\n     :dedent: 2\n     \
+                   :force:\n\n       x = 1\n\n.. note::\n\n   .. NAME:: python\n\n      y = 2\n";
+        let markdown = "- ```{NAME}\n  :linenos:\n  :lineno-start: 3\n  :emphasize-lines: 1\n  \
+                        :caption: A *caption*\n  :name: listing\n  :class: c\n  :dedent: 2\n  \
+                        :force:\n\n    x = 1\n  ```\n\n:::{note}\n```{NAME} python\ny = 2\n```\n:::\n";
+
+        for (path, source) in [("a.rst", rst), ("a.md", markdown)] {
+            // When
+            let (alias, messages) = parsed(path, &source.replace("NAME", "sourcecode"));
+            let (sphinx, _) = parsed(path, &source.replace("NAME", "code-block"));
+
+            // Then — only the spelling tells them apart
+            assert!(messages.is_empty(), "{path}: {messages:?}");
+            assert_eq!(
+                format!("{alias:?}").replace("source: Sourcecode", "source: CodeBlock"),
+                format!("{sphinx:?}"),
+                "{path}"
+            );
+        }
+    }
+
+    #[test]
+    fn test_sourcecode_is_named_as_written_in_a_diagnostic() {
+        // Given
+        let source = ".. sourcecode:: python\n   :emphasize-lines: 9\n\n   x = 1\n";
+
+        // When
+        let (_, messages) = parsed("a.rst", source);
+
+        // Then
+        let [message] = messages.as_slice() else {
+            panic!("one diagnostic: {messages:?}");
+        };
+        assert!(message.contains("sourcecode"), "{message}");
     }
 }

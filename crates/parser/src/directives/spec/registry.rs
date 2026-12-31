@@ -444,7 +444,10 @@ mod tests {
         // Given / When / Then
         assert_eq!(
             code_block::CODE_BLOCK_SPEC.names,
-            [CodeBlockSource::CodeBlock.directive_name()]
+            [
+                CodeBlockSource::CodeBlock.directive_name(),
+                CodeBlockSource::Sourcecode.directive_name()
+            ]
         );
         assert_eq!(
             code_block::CODE_SPEC.names,

@@ -27,6 +27,8 @@ below it.
       print(press(2), "litres")
       ```
 
+As in Sphinx, ``sourcecode`` is another name for ``code-block``.
+
 A file extension names a language too: ``py`` is ``python`` and ``rs`` is
 ``rust``. Some names are special:
 
