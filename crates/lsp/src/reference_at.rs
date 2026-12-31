@@ -19,6 +19,9 @@ use rinx_ast::{
 ///
 /// Only spans in the document's own text count: one in an `.. include::`d
 /// fragment counts lines in that file, not in this one.
+///
+/// In the text of a substitution, it is the copy that the first reference has,
+/// which is resolved as the page shows it, or the definition's own without one.
 #[must_use]
 pub fn reference_at(document: &Document, position: Position) -> Option<&InlineNode> {
     let mut found = None;
@@ -33,6 +36,25 @@ pub fn reference_at(document: &Document, position: Position) -> Option<&InlineNo
                     .last();
             }
         });
+    });
+    found.or_else(|| definition_reference_at(document, position))
+}
+
+/// [`reference_at`] for the text of the substitutions `document` defines, which
+/// is no content of the page where it is written.
+fn definition_reference_at(document: &Document, position: Position) -> Option<&InlineNode> {
+    let mut found = None;
+    walk_nodes(&document.nodes, &mut |node| {
+        if let Node::Directive {
+            directive: Directive::SubstitutionDefinition(definition),
+            ..
+        } = node
+            && found.is_none()
+        {
+            found = inline_nodes(definition.text())
+                .filter(|inline| inline.span().is_some_and(|span| holds(span, position)))
+                .last();
+        }
     });
     found
 }
@@ -197,6 +219,17 @@ mod tests {
 
         // When / Then
         assert_eq!(reference_at(&document, Position::new(1, 6)), None);
+    }
+
+    #[test]
+    fn test_reference_at_finds_one_in_the_text_of_a_substitution_used_or_not() {
+        // Given
+        let text = ".. |s| replace:: :ref:`a`\n.. |t| replace:: :ref:`b`\n\n|s|\n";
+
+        // When / Then
+        assert_eq!(target_at(text, 1, 18).as_deref(), Some("a"));
+        assert_eq!(target_at(text, 2, 18).as_deref(), Some("b"));
+        assert_eq!(target_at(text, 2, 17), None);
     }
 
     #[test]

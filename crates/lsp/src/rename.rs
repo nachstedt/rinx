@@ -492,7 +492,7 @@ impl fmt::Display for RenameRefusal {
             Self::UnknownSite { name } => write!(f, "where '{name}' is defined is not known"),
             Self::InPrologOrEpilog { name } => write!(
                 f,
-                "'{name}' is used in conf.py's rst_prolog or rst_epilog, which a rename does not \
+                "'{name}' is used in the rst_prolog or rst_epilog, which a rename does not \
                  edit"
             ),
             Self::OutsideWorkspace { path } => {
@@ -526,7 +526,7 @@ impl fmt::Display for RenameRefusal {
             Self::Taken { name } => write!(f, "'{name}' is already defined in this project"),
             Self::ChangesLink { name, link } => {
                 let place = link.path.as_ref().map_or_else(
-                    || "what conf.py's rst_prolog or rst_epilog holds".to_string(),
+                    || "what the rst_prolog or rst_epilog holds".to_string(),
                     |path| format!("line {} of {}", link.line, path.display()),
                 );
                 match (&link.before, &link.after) {

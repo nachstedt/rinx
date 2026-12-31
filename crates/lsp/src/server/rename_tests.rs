@@ -647,7 +647,7 @@ fn test_rename_refuses_a_label_conf_py_s_prolog_uses() {
     assert_eq!(
         refused.map(|_| ()),
         Err(
-            "'install' is used in conf.py's rst_prolog or rst_epilog, which a rename does not \
+            "'install' is used in the rst_prolog or rst_epilog, which a rename does not \
              edit"
                 .to_string()
         )

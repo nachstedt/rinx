@@ -56,7 +56,8 @@ pub struct SourceMap {
     suppression_sites: Vec<SuppressionSite>,
     /// Where the destination of each link of Markdown into the project stands,
     /// by the place of the link: between its own parentheses or brackets, or in
-    /// the link definition it names.
+    /// the link definition it names. Where that of an image is: the value of its
+    /// `:target:`, when it names one.
     link_destinations: BTreeMap<Span, Span>,
     /// The ids each relation option of an entity lists, by the place of the
     /// option.

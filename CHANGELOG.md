@@ -245,6 +245,13 @@ incompatible ways.
 
 ### Fixed
 
+- The language server finds, follows, colours and renames a reference in the text of
+  a `.. |name| replace::`, and finds and renames the label in an image's
+  `:target: name_`. Before, a rename left both as they were, breaking the link. A
+  broken reference in such a text is reported at its line, where `.. noqa:` reaches
+  it.
+- `` :target: `my label`_ `` of an image leads to the label `my label`, as in Sphinx,
+  instead of being reported as broken.
 - The language server finds and renames an entity id in a relation written over
   several lines, such as `implements: >` in Markdown or `:implements:` with more ids
   on the line below. An id that an escape of YAML writes is refused for that reason.
