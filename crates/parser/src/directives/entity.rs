@@ -87,11 +87,12 @@ pub(in crate::directives) fn parse_entity(
     let id_span = id_line.map_or(directive_span, |line| line.span(ctx));
     report_id_pattern(entity_type, &id, id_span, diagnostics, ctx);
     // Only an id written as the `:id:` value has characters of its own; one
-    // the line failed to give is composed or generated, as the others are.
+    // the line failed to give is composed or generated, as the others are. One
+    // that an escape writes has those of the escape, which a rename refuses.
     let written_id = ctx.record_name(
         id_line
             .filter(|line| line.value == id.as_str())
-            .and_then(|line| line.value_span(ctx)),
+            .and_then(|line| line.written_span(ctx)),
     );
 
     let content = invocation.content();
@@ -179,6 +180,7 @@ fn collect_options(
                 line.name.clone(),
                 collect_relation_targets(&line.value, span, diagnostics),
             );
+            ctx.record_listed_ids(span, line.listed_ids(ctx));
             if let Some(span) = span {
                 relation_spans.insert(line.name.clone(), span);
             }

@@ -54,7 +54,7 @@ A role's target is found inside its backquotes by
 
 The server collects the definition's name and every use, narrows each to the
 name's characters by how it was written (`UseForm`: a role, a named reference,
-an id on a relation line, an exact name), reads each from the open buffer or
+an id a relation option lists, an exact name), reads each from the open buffer or
 the disk, and requires what stands there to name the definition still: the
 label as the parser normalizes it, or the id. If any place fails, the rename
 is refused, naming the file and line. One rule thereby covers a stale disk, a

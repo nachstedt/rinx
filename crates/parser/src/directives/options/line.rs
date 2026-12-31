@@ -4,7 +4,7 @@ use std::ops::Range;
 
 use crate::context::ParseCtx;
 use crate::indent::unindent_body_lines;
-use rinx_ast::{Span, TokenKind, TokenModifiers};
+use rinx_ast::{EntityId, ListedId, Span, TokenKind, TokenModifiers};
 
 /// One option as a directive's reader found it, with the source text kept so
 /// a diagnostic can quote it exactly as the author wrote it.
@@ -126,15 +126,59 @@ impl OptionLine {
         }
     }
 
-    /// Exactly the characters of the value — `None` for an empty one, one
-    /// written in several pieces, or one read from no source line.
+    /// Exactly the characters of the value, beside the name or below it — `None`
+    /// for an empty one, one written in several pieces, or one read from no
+    /// source line.
     pub(in crate::directives) fn value_span(&self, ctx: &ParseCtx<'_>) -> Option<Span> {
-        let (line_index, start) = self.value_start().filter(|_| !self.value.is_empty())?;
-        let end = start + self.value.chars().count();
+        piece_span(&self.placed_characters(), ctx)
+    }
+
+    /// All that is written from the first character of the value to its last,
+    /// with any escape between them — `None` for an empty value, or one read from
+    /// no source line.
+    pub(in crate::directives) fn written_span(&self, ctx: &ParseCtx<'_>) -> Option<Span> {
+        let characters = self.placed_characters();
+        let (first_line, start) = characters.first()?.1?;
+        let (last_line, last) = characters.last()?.1?;
         Some(
-            ctx.position(line_index, start)?
-                .to(ctx.position(line_index, end)?),
+            ctx.position(first_line, start)?
+                .to(ctx.position(last_line, last + 1)?),
         )
+    }
+
+    /// The ids the value lists between commas, each with exactly its characters
+    /// where they are written in one piece. What is no id is left out.
+    pub(in crate::directives) fn listed_ids(&self, ctx: &ParseCtx<'_>) -> Vec<ListedId> {
+        let characters = self.placed_characters();
+        let listed = characters.split(|(c, _)| *c == ',').filter_map(|item| {
+            let is_blank = |(c, _): &&PlacedCharacter| c.is_whitespace();
+            let leading = item.iter().take_while(is_blank).count();
+            let item = &item[leading..];
+            let trailing = item.iter().rev().take_while(is_blank).count();
+            let item = &item[..item.len() - trailing];
+            let written: String = item.iter().map(|(c, _)| c).collect();
+            Some(ListedId {
+                id: EntityId::new(&written).ok()?,
+                span: piece_span(item, ctx),
+            })
+        });
+        listed.collect()
+    }
+
+    /// The characters of the value, a space between those of two lines.
+    fn placed_characters(&self) -> Vec<PlacedCharacter> {
+        let mut placed = Vec::new();
+        for line in &self.value_lines {
+            if !placed.is_empty() && !line.text.trim().is_empty() {
+                placed.push((' ', None));
+            }
+            for (start, part) in line.trimmed_parts() {
+                let columns = start.column..;
+                let part = part.chars().zip(columns);
+                placed.extend(part.map(|(c, column)| (c, Some((start.line_index, column)))));
+            }
+        }
+        placed
     }
 
     /// The value with its line breaks, as docutils hands it to a directive:
@@ -158,6 +202,22 @@ impl OptionLine {
             .collect();
         join_value_lines(&lines.iter().map(String::as_str).collect::<Vec<_>>())
     }
+}
+
+/// A character of a value, and the line and column it is written at, if it is.
+type PlacedCharacter = (char, Option<(usize, usize)>);
+
+/// The place of `characters` when they stand one behind the other.
+fn piece_span(characters: &[PlacedCharacter], ctx: &ParseCtx<'_>) -> Option<Span> {
+    let (line, start) = characters.first()?.1?;
+    let mut places = characters.iter().zip(start..);
+    places
+        .all(|((_, place), column)| *place == Some((line, column)))
+        .then_some(())?;
+    Some(
+        ctx.position(line, start)?
+            .to(ctx.position(line, start + characters.len())?),
+    )
 }
 
 /// `lines` of an option's value, the first standing beside its name, joined
@@ -311,6 +371,79 @@ mod tests {
         // When / Then
         assert_eq!(first_value_span(&[":name:"]), None);
         assert_eq!(first_value_span(&[":name: first", "   second"]), None);
+    }
+
+    #[test]
+    fn test_value_span_finds_a_value_below_the_name() {
+        // When / Then
+        assert_eq!(
+            first_value_span(&[":name:", "   install"]),
+            Some(Span::new(
+                rinx_ast::Position::new(2, 4),
+                rinx_ast::Position::new(2, 11)
+            ))
+        );
+    }
+
+    #[test]
+    fn test_written_span_goes_over_the_escapes_of_a_value() {
+        // Given `R\x5f1` behind `:id: `
+        let (mut options, _) = scan_option_lines(&lines(&[":id: R_1", ":id:"]));
+        options[0].value_lines[0].jumps = vec![ValueJump {
+            offset: 2,
+            line_index: 0,
+            column: 10,
+        }];
+        let ctx = ParseCtx::with_domain(Domain::Py);
+
+        // When / Then
+        assert_eq!(options[0].value_span(&ctx), None);
+        assert_eq!(
+            options[0].written_span(&ctx),
+            Some(Span::new(
+                rinx_ast::Position::new(1, 6),
+                rinx_ast::Position::new(1, 12)
+            ))
+        );
+        assert_eq!(options[1].written_span(&ctx), None);
+    }
+
+    #[test]
+    fn test_listed_ids_are_placed_on_every_line_of_the_value() {
+        // Given
+        let (mut options, _) = scan_option_lines(&lines(&[":links: A_1 ,, b c,", "   B_2"]));
+        // `C_3`, its last character written by a longer escape
+        options[0].value_lines.push(ValueLine {
+            text: ", C_3 ,D_4".to_string(),
+            line_index: 2,
+            column: 0,
+            jumps: vec![ValueJump {
+                offset: 4,
+                line_index: 2,
+                column: 7,
+            }],
+        });
+
+        // When
+        let listed = options[0].listed_ids(&ParseCtx::with_domain(Domain::Py));
+
+        // Then
+        let found: Vec<_> = listed
+            .iter()
+            .map(|listed| {
+                let start = listed.span.map(|span| (span.start.line, span.start.column));
+                (listed.id.as_str(), start)
+            })
+            .collect();
+        assert_eq!(
+            found,
+            [
+                ("A_1", Some((1, 9))),
+                ("B_2", Some((2, 4))),
+                ("C_3", None),
+                ("D_4", Some((3, 11))),
+            ]
+        );
     }
 
     /// The span `name_span` gives the first option of `body`.

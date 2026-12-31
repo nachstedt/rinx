@@ -4,7 +4,7 @@
 //!
 //! Where a name stands in a use follows from how the use was written
 //! ([`UseForm`]): inside a role's backquotes after any explicit title, at an
-//! id on a relation option's line, in a named reference. Every place is then
+//! id a relation option lists, in a named reference. Every place is then
 //! checked against the text before anything is offered: what stands there
 //! must still name the definition. A place that does not — a line a Jinja
 //! template moved, a file changed on disk unseen, an escape — refuses the
@@ -19,7 +19,7 @@ use rinx_ast::{
 use rinx_index::{DefinitionKey, NameRange};
 
 use crate::completion::{is_readable_name, written_destination};
-use crate::project::{ChangedLink, UseForm, relation_id_columns};
+use crate::project::{ChangedLink, UseForm};
 
 /// A definition a rename may rewrite: a label, an equation or an entity.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -241,8 +241,8 @@ pub fn reads_as_before(before: &SyntaxTable, after: &SyntaxTable) -> bool {
 
 /// Where the name stands in a use written as `form` from `start` to `end` of
 /// `text` — `None` for a `.. toctree::` entry, which names a document, for an
-/// anonymous reference, which writes no name, and where the text holds no such
-/// construct there. For a link, it is its destination that goes from `start` to
+/// anonymous reference, which writes no name, for an id written with an escape,
+/// and where the text holds no such construct there. For a link, it is its destination that goes from `start` to
 /// `end`.
 #[must_use]
 pub fn use_name_place(
@@ -254,10 +254,9 @@ pub fn use_name_place(
     match form {
         UseForm::Role => role_target(&chars_between(text, start, end)),
         UseForm::Named(_) => named_reference(&chars_between(text, start, end)),
-        UseForm::RelationId(id) => relation_id(text, start.line, id),
-        UseForm::Name => whole(&chars_between(text, start, end)),
+        UseForm::ListedId | UseForm::Name => whole(&chars_between(text, start, end)),
         UseForm::Link(_) => link_destination(&chars_between(text, start, end)),
-        UseForm::TocEntry | UseForm::Anonymous => None,
+        UseForm::TocEntry | UseForm::Anonymous | UseForm::EscapedId => None,
     }
 }
 
@@ -410,21 +409,6 @@ fn blanks_before(chars: &[(Position, char)]) -> usize {
         .count()
 }
 
-/// The id `id` among the others on the relation option on `line` of `text`.
-fn relation_id(text: &str, line: u32, id: &EntityId) -> Option<NamePlace> {
-    let written = text
-        .lines()
-        .nth(usize::try_from(line).ok()?.checked_sub(1)?)?;
-    let columns = relation_id_columns(written, id)?;
-    let at = |index: usize| Some(Position::new(line, u32::try_from(index + 1).ok()?));
-    Some(NamePlace {
-        start: at(columns.start)?,
-        end: at(columns.end)?,
-        written: id.as_str().to_string(),
-        form: NameForm::Plain,
-    })
-}
-
 /// Why a rename is refused, said to the author as the request's error.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum RenameRefusal {
@@ -460,6 +444,12 @@ pub enum RenameRefusal {
     /// A place in a text written otherwise than it is read, of which only the
     /// start is known: an admonition in HTML, or what a substitution inserts.
     Unplaced {
+        path: PathBuf,
+        line: u32,
+        name: String,
+    },
+    /// A place whose text writes the name with an escape.
+    Escaped {
         path: PathBuf,
         line: u32,
         name: String,
@@ -518,6 +508,12 @@ impl fmt::Display for RenameRefusal {
                 f,
                 "'{name}' is in what line {line} of {} writes in HTML or inserts by a \
                  substitution, which a rename does not edit; change it there by hand first",
+                path.display()
+            ),
+            Self::Escaped { path, line, name } => write!(
+                f,
+                "'{name}' is written with an escape in what starts on line {line} of {}, which a \
+                 rename does not edit; write it there without one first",
                 path.display()
             ),
             Self::InvalidName { name, reason } => write!(f, "'{name}': {reason}"),

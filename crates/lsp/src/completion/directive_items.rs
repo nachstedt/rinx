@@ -20,7 +20,7 @@ use lsp_types::{
     Command, CompletionItem, CompletionItemKind, CompletionItemTag, CompletionTextEdit,
     Documentation, InsertTextFormat, InsertTextMode, TextEdit,
 };
-use rinx_ast::{Domain, EntityId, EntityUpdateSource, SourceFormat, UpdateTarget, find_spelling};
+use rinx_ast::{Domain, EntityUpdateSource, SourceFormat, UpdateTarget, find_spelling};
 use rinx_entity::EntitySchema;
 use rinx_index::ProjectIndex;
 use rinx_parser::{
@@ -31,7 +31,7 @@ use rinx_parser::{
 
 use super::directive_context::{
     DirectiveContext, FenceNameContext, FenceRest, NameContext, OptionContext, ValueContext,
-    WrittenDirective, list_item_at, value_item_at,
+    WrittenDirective, value_item_at,
 };
 use super::entity_id_items::{TargetTypes, entity_id_items};
 use super::file_items::file_items;
@@ -151,29 +151,6 @@ pub fn directive_items(
             .unwrap_or_default()
         }
     }
-}
-
-/// The entity id the cursor is on in `context`'s value when the option is a
-/// relation, and the characters it covers on the line — `None` for any
-/// other option, or an item that is no id.
-#[must_use]
-pub fn relation_target_at(
-    context: &ValueContext,
-    vocabulary: &DirectiveVocabulary<'_>,
-) -> Option<(Range<usize>, EntityId)> {
-    with_value_option(context, vocabulary, |option, _| {
-        matches!(option.value, OptionValue::EntityIds(_)).then(|| list_item_at(context).0)
-    })
-    .flatten()
-    .and_then(|characters| {
-        let item: String = context
-            .value
-            .chars()
-            .skip(characters.start - context.value_start)
-            .take(characters.len())
-            .collect();
-        Some((characters, EntityId::new(&item).ok()?))
-    })
 }
 
 /// `answer` asked of the option whose value `context` is on, and of the

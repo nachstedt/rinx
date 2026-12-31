@@ -176,8 +176,8 @@ impl Definitions<'_> {
 
     /// The definition the document `doc_path` wrote at `position` in its own
     /// text, by its latest analysis — a label's line, a heading, a term, an
-    /// object's or an entity's marker, an equation's label below its math. An entity, which is a label too, is
-    /// preferred to its label, since every reference to it names the entity,
+    /// object's or an entity's marker, an entity's id or an equation's label below
+    /// that. An entity, which is a label too, is preferred to its label, since every reference to it names the entity,
     /// and a section is the last resort, since none names a section. `None`
     /// where it wrote none.
     #[must_use]
@@ -188,12 +188,12 @@ impl Definitions<'_> {
             .definition_sites()
             .iter()
             .filter(|(key, site)| {
-                let is_equation = matches!(key, DefinitionKey::Equation(_));
-                let is_in = |start, end| start <= position && position < end;
+                let has_name_below =
+                    matches!(key, DefinitionKey::Entity(_) | DefinitionKey::Equation(_));
+                let is_on = |name: NameRange| name.start <= position && position <= name.end;
                 site.file.is_none()
-                    && (is_in(site.start, site.end)
-                        || (is_equation
-                            && site.name.is_some_and(|name| is_in(name.start, name.end))))
+                    && ((site.start <= position && position < site.end)
+                        || (has_name_below && site.name.is_some_and(is_on)))
             })
             .min_by_key(|(key, _)| match key {
                 DefinitionKey::Entity(_) => 0,

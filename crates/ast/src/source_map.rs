@@ -13,9 +13,10 @@
 use std::collections::BTreeMap;
 
 use crate::block_id::BlockId;
+use crate::entity::EntityId;
 use crate::include_site::IncludeSite;
 use crate::named::NameId;
-use crate::span::Span;
+use crate::span::{Position, Span};
 use crate::suppression::SuppressionSite;
 use crate::syntax::SyntaxTable;
 
@@ -57,6 +58,18 @@ pub struct SourceMap {
     /// by the place of the link: between its own parentheses or brackets, or in
     /// the link definition it names.
     link_destinations: BTreeMap<Span, Span>,
+    /// The ids each relation option of an entity lists, by the place of the
+    /// option.
+    listed_ids: BTreeMap<Span, Vec<ListedId>>,
+}
+
+/// An entity id among those a relation option lists.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct ListedId {
+    pub id: EntityId,
+    /// Exactly its characters — `None` when an escape of YAML writes some of
+    /// them, so that they do not stand together.
+    pub span: Option<Span>,
 }
 
 impl SourceMap {
@@ -132,6 +145,32 @@ impl SourceMap {
         self.link_destinations.get(&link).copied()
     }
 
+    /// Records that the relation option at `option` lists `ids`. Options in what
+    /// a substitution inserts are all at one place, which then has the ids of
+    /// each.
+    pub fn record_listed_ids(&mut self, option: Span, ids: Vec<ListedId>) {
+        self.listed_ids.entry(option).or_default().extend(ids);
+    }
+
+    /// The ids the relation option at `option` lists, in their order — none
+    /// when no such option was recorded.
+    #[must_use]
+    pub fn listed_ids(&self, option: Span) -> &[ListedId] {
+        self.listed_ids.get(&option).map_or(&[], Vec::as_slice)
+    }
+
+    /// The listed id at `position` of the document's own text, or right behind
+    /// its last character, and its characters.
+    #[must_use]
+    pub fn listed_id_at(&self, position: Position) -> Option<(&EntityId, Span)> {
+        let own = self.listed_ids.values().flatten().filter_map(|listed| {
+            let span = listed.span.filter(|span| span.file.is_none())?;
+            Some((&listed.id, span))
+        });
+        own.into_iter()
+            .find(|(_, span)| span.start <= position && position <= span.end)
+    }
+
     /// Records that a `.. noqa:` written before a block would cover `site`.
     pub fn record_suppression_site(&mut self, site: SuppressionSite) {
         self.suppression_sites.push(site);
@@ -163,6 +202,38 @@ mod tests {
         assert_eq!(map.name_span(NameId::new(0)), None);
         assert_eq!(map.block_lines(BlockId::new(0)), None);
         assert!(map.suppression_sites().is_empty());
+    }
+
+    #[test]
+    fn test_listed_ids_are_found_by_their_option_and_by_a_position_on_one() {
+        // Given `:links: A_1, B_2`, the second written with an escape, and an
+        // option of an included file
+        let mut map = SourceMap::default();
+        let span = |from, to| Span::new(Position::new(3, from), Position::new(3, to));
+        let listed = |id: &str, span| ListedId {
+            id: EntityId::new(id).unwrap(),
+            span,
+        };
+        let ids = vec![listed("A_1", Some(span(9, 12))), listed("B_2", None)];
+        let included = Span {
+            file: Some(crate::FileId::new(0)),
+            ..span(20, 23)
+        };
+
+        // When
+        map.record_listed_ids(span(1, 17), ids.clone());
+        map.record_listed_ids(included, vec![listed("C_3", Some(included))]);
+
+        // Then
+        assert_eq!(map.listed_ids(span(1, 17)), ids);
+        assert_eq!(map.listed_ids(span(1, 18)), []);
+        let at = |column| map.listed_id_at(Position::new(3, column));
+        for column in [9, 12] {
+            assert_eq!(at(column), Some((&ids[0].id, span(9, 12))));
+        }
+        for column in [8, 13, 14, 21] {
+            assert_eq!(at(column), None);
+        }
     }
 
     #[test]

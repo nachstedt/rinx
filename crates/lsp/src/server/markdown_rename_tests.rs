@@ -390,3 +390,106 @@ fn test_rename_from_a_label_or_a_name_that_are_alike_changes_that_one() {
     assert_eq!(label, Ok(vec![text("new", "same")]));
     assert_eq!(name, Ok(vec![text("same", "new")]));
 }
+
+/// Each way to write a list of ids in YAML that ends in `R_1`.
+const LISTS: [&str; 14] = [
+    ">\n  S_1,\n  R_1",
+    ">-\n  S_1, R_1",
+    ">+\n  S_1,\n\n  R_1\n",
+    ">2-\n  S_1,\n    R_1",
+    "|\n  S_1,\n  R_1",
+    "|-\n    S_1,\n    R_1",
+    "|+\n  S_1, R_1\n",
+    "|2\n    S_1,\n  R_1",
+    "| # a comment\n  R_1",
+    "\"S_1,\n  R_1\"",
+    "\"S_1,\\\n  R_1\"",
+    "'S_1,\n  R_1'",
+    "S_1,\n  R_1",
+    "\n  R_1",
+];
+
+#[test]
+fn test_rename_rewrites_an_id_in_a_value_over_several_lines() {
+    let block = LISTS.map(|list| {
+        format!(
+            "# A\n\n> ```{{spec}} Pads\n> ---\n> id: S_2\n> implements: {}\n> ---\n> a\n> ```\n",
+            list.replace('\n', "\n> ")
+        )
+    });
+    let update = "# A\n\n```{entity-update} S_1\n---\n+implements: >\n  R_1\n---\n```\n";
+    let embedded =
+        "# A\n\n```{eval-rst}\n.. spec:: A\n   :id: S_2\n   :implements: S_1,\n      R_1\n```\n";
+    let pages = block.iter().map(String::as_str).chain([update, embedded]);
+    for page in pages {
+        // Given
+        let needs = "# Needs\n\n```{req} Brakes\n---\nid: >\n  R_1\n---\n```\n\n```{spec} Pads\n:id: S_1\n```\n";
+        let files = [("a.md", page), ("needs.md", needs)];
+        let (workspace, mut state) = needs_server("md_rename_folded", &files);
+
+        for (file, text) in files {
+            let (line, column) = place(text, "R_1");
+            let uri = workspace.uri(file);
+            for column in [column, column + 3] {
+                // When
+                let shown = hover_markdown(&mut state, uri.clone(), line, column);
+                let edit = rename_at(&mut state, uri.clone(), line, column, "REQ_9");
+
+                // Then
+                assert!(file == "needs.md" || shown.is_some(), "{page}");
+                let edit = edit.unwrap_or_else(|refusal| panic!("{page}: {refusal}"));
+                let mut changes = edit.expect(page).changes.expect("changes");
+                for (file, text) in files {
+                    let edits = changes.remove(&workspace.uri(file)).expect("edits");
+                    assert_eq!(edited(text, edits), text.replace("R_1", "REQ_9"), "{page}");
+                }
+            }
+            let uses = references_at(&mut state, uri, line, column, true).expect("uses");
+            assert_eq!(uses.len(), 2, "{page}");
+        }
+    }
+}
+
+#[test]
+fn test_rename_says_when_an_escape_writes_the_id() {
+    for list in ["\"S_1, \\x52_1\"", "\"R_\\x31\"", "\"S_1, R\\\n  _1\""] {
+        // Given
+        let page = format!("# A\n\n```{{spec}} Pads\n---\nid: S_2\nimplements: {list}\n---\n```\n");
+        let needs = "```{req} Brakes\n:id: R_1\n```\n";
+        let files = [("needs.md", needs), ("a.md", page.as_str())];
+        let (workspace, mut state) = needs_server("md_rename_escaped", &files);
+
+        // When
+        let refusal = rename_at(&mut state, workspace.uri("needs.md"), 1, 6, "R_9");
+
+        // Then
+        let refusal = refusal.expect_err("a refusal");
+        assert!(
+            refusal.starts_with("'R_1' is written with an escape in what starts on line 6 of "),
+            "{list}: {refusal}"
+        );
+    }
+}
+
+#[test]
+fn test_rename_says_when_an_escape_writes_an_entity_s_own_id() {
+    for id in ["\"R\\x5f1\"", "\"R_\\x31\"", "\"R_\\\n  1\""] {
+        // Given
+        let needs = format!("```{{req}} Brakes\n---\nid: {id}\n---\n```\n");
+        let page = "```{spec} Pads\n:id: S_2\n:implements: R_1\n```\n";
+        let files = [("needs.md", needs.as_str()), ("a.md", page)];
+        let (workspace, mut state) = needs_server("md_rename_escaped_id", &files);
+
+        for (file, line, column) in [("a.md", 2, 14), ("needs.md", 2, 5)] {
+            // When
+            let refusal = rename_at(&mut state, workspace.uri(file), line, column, "R_9");
+
+            // Then
+            let refusal = refusal.expect_err("a refusal");
+            assert!(
+                refusal.starts_with("'R_1' is written with an escape in what starts on line 3 of "),
+                "{id} from {file}: {refusal}"
+            );
+        }
+    }
+}

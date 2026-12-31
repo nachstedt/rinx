@@ -20,6 +20,7 @@
 //! measuring a corpus rather than serving an editor.
 
 mod bazel_manifests;
+mod byte_order_mark;
 mod check;
 mod completions;
 mod conf_runs;
@@ -40,6 +41,8 @@ mod substitutions;
 mod analysis_tests;
 #[cfg(test)]
 mod bazel_manifest_tests;
+#[cfg(test)]
+mod byte_order_mark_tests;
 #[cfg(test)]
 mod code_action_tests;
 #[cfg(test)]

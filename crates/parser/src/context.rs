@@ -19,7 +19,7 @@ use std::collections::BTreeMap;
 use std::rc::Rc;
 
 use rinx_ast::{
-    BlockId, BlockKind, Domain, EntityId, FileId, NameId, Position, SourceFormat, Span,
+    BlockId, BlockKind, Domain, EntityId, FileId, ListedId, NameId, Position, SourceFormat, Span,
     SuppressionSite, TokenKind, TokenModifiers,
 };
 use rinx_entity::{EntitySchema, EntityType};
@@ -657,6 +657,14 @@ impl<'a> ParseCtx<'a> {
             (self.syntax, link, destination, self.is_substituted())
         {
             syntax.link_destination(link, destination);
+        }
+    }
+
+    /// Records the ids that the relation option at `option` lists, when this
+    /// parse records a source map and the option came from the source.
+    pub(crate) fn record_listed_ids(&self, option: Option<Span>, ids: Vec<ListedId>) {
+        if let (Some(syntax), Some(option)) = (self.syntax, option) {
+            syntax.listed_ids(option, ids);
         }
     }
 

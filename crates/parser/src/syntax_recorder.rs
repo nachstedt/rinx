@@ -11,8 +11,8 @@
 use std::cell::RefCell;
 
 use rinx_ast::{
-    BlockId, BlockKind, IgnoredRoleUse, NameId, SourceMap, Span, SuppressionSite, SyntaxBlock,
-    SyntaxToken, TokenKind, TokenModifiers,
+    BlockId, BlockKind, IgnoredRoleUse, ListedId, NameId, SourceMap, Span, SuppressionSite,
+    SyntaxBlock, SyntaxToken, TokenKind, TokenModifiers,
 };
 
 /// One document's source map, as it fills.
@@ -70,6 +70,11 @@ impl SyntaxRecorder {
     pub(crate) fn link_destination(&self, link: Span, destination: Span) {
         let mut map = self.map.borrow_mut();
         map.record_link_destination(link, destination);
+    }
+
+    /// Records the ids that the relation option at `option` lists.
+    pub(crate) fn listed_ids(&self, option: Span, ids: Vec<ListedId>) {
+        self.map.borrow_mut().record_listed_ids(option, ids);
     }
 
     /// What was recorded.

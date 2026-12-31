@@ -76,7 +76,7 @@ pub use model::{
 };
 #[cfg(test)]
 pub use references::LinkDestination;
-pub use references::{UseForm, UseSite, UseTarget, relation_id_columns};
+pub use references::{UseForm, UseSite, UseTarget};
 pub use scan::{ScannedProject, scan_projects};
 #[cfg(test)]
 pub use scan::{parse_project_documents, scan_folder};
