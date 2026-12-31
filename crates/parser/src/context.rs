@@ -660,6 +660,26 @@ impl<'a> ParseCtx<'a> {
         }
     }
 
+    /// Records a link that raw HTML writes to `href`, its tag at `span`, when
+    /// this parse records a source map. One in what a substitution inserts is
+    /// on the page as much as any.
+    pub(crate) fn record_html_link(&self, href: &str, span: Option<Span>) {
+        if let (Some(syntax), Some(span)) = (self.syntax, span) {
+            syntax.html_link(href.to_string(), span);
+        }
+    }
+
+    /// What `parse` returns, without the links of raw HTML it reads: for text
+    /// the page shows without its tags.
+    pub(crate) fn without_html_links<T>(&self, parse: impl FnOnce() -> T) -> T {
+        let count = self.syntax.map(SyntaxRecorder::html_link_count);
+        let parsed = parse();
+        if let (Some(syntax), Some(count)) = (self.syntax, count) {
+            syntax.keep_html_links(count);
+        }
+        parsed
+    }
+
     /// Records the ids that the relation option at `option` lists, when this
     /// parse records a source map and the option came from the source.
     pub(crate) fn record_listed_ids(&self, option: Option<Span>, ids: Vec<ListedId>) {

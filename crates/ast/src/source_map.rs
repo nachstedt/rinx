@@ -29,6 +29,16 @@ pub struct IgnoredRoleUse {
     pub span: Span,
 }
 
+/// A link of raw HTML, which goes to the page as written, so that no rename
+/// edits it.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct HtmlLink {
+    /// The `href` of its tag, character references read.
+    pub href: String,
+    /// Where the tag stands.
+    pub span: Span,
+}
+
 /// What the parser recorded about where a document's markup was written,
 /// beside the [`Document`](crate::Document) it parsed.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
@@ -44,6 +54,9 @@ pub struct SourceMap {
     /// order they were read — which the document does not show, an ignored
     /// role being plain text there.
     pub ignored_roles: Vec<IgnoredRoleUse>,
+    /// Every link that raw HTML of the document writes, in the order they
+    /// were read.
+    pub html_links: Vec<HtmlLink>,
     /// Exactly the characters of each name the document was written with, by
     /// the [`NameId`] its [`Named`](crate::Named) value carries.
     names: Vec<Span>,

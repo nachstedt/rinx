@@ -15,9 +15,10 @@
 
 use std::path::{Path, PathBuf};
 
+use percent_encoding::percent_decode_str;
 use rinx_ast::{
-    Directive, Document, EntityId, FieldMutationMode, InlineNode, ListedId, Node, Position,
-    SourceMap, Span, TargetName, walk_nodes,
+    Directive, Document, EntityId, FieldMutationMode, HtmlLink, InlineNode, ListedId, Node,
+    Position, SourceFormat, SourceMap, Span, TargetName, walk_nodes,
 };
 use rinx_entity::EntitySchema;
 use rinx_index::{DefinitionKey, ProjectIndex};
@@ -25,6 +26,7 @@ use rinx_renderer::config::SiteConfig;
 use rinx_renderer::{Destination, ReferenceTarget, UseResolver, WrittenUse, written_uses};
 
 use crate::diagnostics::{RST_EPILOG, RST_PROLOG};
+use crate::preview_link::{PageHref, resolve_page_href};
 
 /// What one document wrote that uses a definition of the project.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
@@ -36,6 +38,8 @@ pub struct DocumentUses {
     /// The ids `.. entity-update::` arguments name, each with exactly its
     /// characters.
     updated: Vec<(EntityId, Span)>,
+    /// The links its raw HTML writes, which lead where their addresses say.
+    html_links: Vec<HtmlLink>,
     /// The files its spans name by [`rinx_ast::FileId`], as the parse
     /// recorded them.
     files: Vec<String>,
@@ -65,6 +69,7 @@ impl DocumentUses {
             written: written_uses(document, source_map),
             relations: relation_uses(document, source_map),
             updated: updated_ids(document, source_map),
+            html_links: source_map.html_links.clone(),
             files: document.source_files.clone(),
         }
     }
@@ -348,6 +353,60 @@ pub(super) fn resolve_uses(
         found.extend(targets.map(|target| (target, site.clone())));
     }
     found
+}
+
+/// The first link of the raw HTML of the document `doc_path`, the file at
+/// `path`, that leads to `fragment` on the page of the document `target`: the
+/// file it is in, unless none holds it, and where it starts there.
+pub(super) fn html_link_to(
+    doc_path: &str,
+    path: &Path,
+    uses: &DocumentUses,
+    source_root: &Path,
+    (target, fragment): (&str, &str),
+) -> Option<(Option<PathBuf>, Position)> {
+    let leads_there = |href: &str| {
+        // A browser drops the blanks around an address.
+        let (is_on_target, written) = match resolve_site_href(doc_path, href.trim()) {
+            Some(PageHref::SamePage { fragment }) => (doc_path == target, fragment),
+            Some(PageHref::Document { docname, fragment }) => {
+                (docname == SourceFormat::docname(target), fragment)
+            }
+            Some(PageHref::Download { .. }) | None => return false,
+        };
+        is_on_target && written.is_some_and(|written| is_fragment(&written, fragment))
+    };
+    uses.html_links
+        .iter()
+        .filter(|link| leads_there(&link.href))
+        .find_map(|link| {
+            let path = match span_path(link.span, path, uses, source_root) {
+                SpanFile::File(path) => Some(path),
+                SpanFile::Setting => None,
+                SpanFile::Unlisted => return None,
+            };
+            Some((path, link.span.start))
+        })
+}
+
+/// Where `href`, written on the page of `doc_path`, leads in a site served
+/// from its root: [`resolve_page_href`], which also takes a path from the
+/// root and a folder, answered with its `index.html`.
+fn resolve_site_href(doc_path: &str, href: &str) -> Option<PageHref> {
+    let (address, rest) = href.split_at(href.find(['?', '#']).unwrap_or(href.len()));
+    let (from, address) = match address.strip_prefix('/') {
+        Some(rooted) if !rooted.starts_with('/') => ("", rooted),
+        _ => (doc_path, address),
+    };
+    let is_folder = href.starts_with('/') && address.is_empty() || address.ends_with('/');
+    let index = if is_folder { "index.html" } else { "" };
+    resolve_page_href(from, &format!("{address}{index}{rest}"))
+}
+
+/// Whether a browser takes the fragment `written` for the id `id`: as it is,
+/// or with what is percent-encoded in it decoded.
+fn is_fragment(written: &str, id: &str) -> bool {
+    written == id || percent_decode_str(written).decode_utf8_lossy() == id
 }
 
 /// The file `span` of the document at `path` is in, unless none has it.

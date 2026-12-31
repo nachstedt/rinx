@@ -253,7 +253,7 @@ pub use simple_name::{
     group_ends, group_starts_before, is_name_char, is_role_name, is_simple_reference_name,
 };
 pub use source_format::{SourceFormat, find_docname, find_named_document};
-pub use source_map::{IgnoredRoleUse, ListedId, SourceMap};
+pub use source_map::{HtmlLink, IgnoredRoleUse, ListedId, SourceMap};
 pub use spacing::{InvalidSpacing, Spacing, SpacingKind, SpacingValue};
 pub use span::{FileId, Position, Span};
 pub use spelling::{NamesByLetters, find_spelling};

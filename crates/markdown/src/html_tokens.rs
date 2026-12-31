@@ -58,24 +58,39 @@ const TEXT_ONLY: [&str; 8] = [
 /// The pieces of `html` in order, or `None` where it ends within one.
 #[must_use]
 pub fn html_tokens(html: &str) -> Option<Vec<HtmlToken<'_>>> {
+    let (tokens, is_whole) = leading_html_tokens(html);
+    is_whole.then_some(tokens)
+}
+
+/// The pieces of `html` in order up to the one it ends within, and whether it
+/// ends within none. A browser reads these whatever follows on the page.
+#[must_use]
+pub fn leading_html_tokens(html: &str) -> (Vec<HtmlToken<'_>>, bool) {
     let mut tokens = Vec::new();
     let mut at = 0;
     let mut text = 0;
     while let Some(found) = html[at..].find('<') {
         let start = at + found;
-        let Some((token, end)) = markup(html, start)? else {
+        let Some(read) = markup(html, start) else {
+            return (tokens, false);
+        };
+        let Some((token, end)) = read else {
             at = start + 1;
             continue;
         };
         push_text(&mut tokens, &html[text..start]);
-        let raw = raw_text(html, &token, end)?;
+        let Some(raw) = raw_text(html, &token, end) else {
+            // The tag itself is whole.
+            tokens.push(token);
+            return (tokens, false);
+        };
         tokens.push(token);
         push_text(&mut tokens, &html[end..raw]);
         at = raw;
         text = raw;
     }
     push_text(&mut tokens, &html[text..]);
-    Some(tokens)
+    (tokens, true)
 }
 
 /// Adds the piece of text `text` to `tokens`, if there is any.
@@ -245,6 +260,18 @@ mod tests {
             HtmlToken::Other(other) => format!("({other})"),
         });
         Some(shown.collect())
+    }
+
+    #[test]
+    fn test_leading_html_tokens_reads_up_to_the_piece_the_html_ends_in() {
+        // Given
+        for (html, read) in [("<a><!-- x", 1), ("<a><b c=\"d", 1), ("<a><script>e", 2)] {
+            // When
+            let (tokens, is_whole) = leading_html_tokens(html);
+
+            // Then
+            assert_eq!((tokens.len(), is_whole), (read, false), "{html}");
+        }
     }
 
     #[test]
