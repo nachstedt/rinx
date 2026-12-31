@@ -114,3 +114,5 @@ jobs:
       contents: write
       # The benchmark sites the ci job uploaded earlier in this run.
       actions: read
+      # Which previews pages.yml keeps.
+      pull-requests: read

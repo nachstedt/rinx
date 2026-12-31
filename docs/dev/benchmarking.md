@@ -16,7 +16,7 @@ The corpus-agnostic half of all lives in `scripts/benchmark_common.py`: cloning 
 
 All benchmarks run in every CI run — on each pull request, on `main` and for a release — as the reusable `.github/workflows/benchmarks.yml`, and their rendered sites are published beside the documentation for the versions worth comparing against:
 
-- `pr/<N>/benchmarks/` for a pull request, linked from its preview comment,
+- `pr/<N>/benchmarks/` for a pull request, linked from its preview comment. When the site outgrows 900 MB, the previews with the lowest numbers lose theirs, and the page then leads to `main`'s (`docs/decisions/024-versioned-docs.md`),
 - https://nachstedt.github.io/rinx/main/benchmarks/index.html for `main`,
 - `vX.Y.Z/benchmarks/` for the newest release only; publishing a release removes the previous one's, while its documentation stays.
 

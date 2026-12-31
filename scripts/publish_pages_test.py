@@ -551,7 +551,292 @@ class TestStalePreviews:
         assert stale == [Slot.parse("pr/5"), Slot.parse("pr/7")]
 
 
+class TestSiteSize:
+    def test_adds_up_every_file_but_the_repository(self, root: Path) -> None:
+        # Given
+        write(root / "main/docs/index.html", "12345")
+        write(root / "versions.json", "123")
+        write(root / ".git/objects/pack", "a large pack")
+
+        # When / Then
+        assert publish_pages.site_size(root) == 8
+
+    def test_counts_nothing_where_there_is_nothing(self, root: Path) -> None:
+        assert publish_pages.site_size(root / "pr") == 0
+
+
+class TestTrimPreviews:
+    """Previews of 10 bytes of documentation and 100 bytes of benchmarks each."""
+
+    @pytest.fixture
+    def previews(self, root: Path) -> Path:
+        write(root / "main/docs/index.html", "m" * 50)
+        write(root / "main/benchmarks/cpython/index.html", "m" * 100)
+        for number in (5, 6, 10):
+            write(root / f"pr/{number}/docs/index.html", "d" * 10)
+            write(root / f"pr/{number}/benchmarks/index.html")
+            write(root / f"pr/{number}/benchmarks/cpython/index.html", "b" * 100)
+        return root
+
+    @pytest.fixture(autouse=True)
+    def empty_notice(self, monkeypatch: pytest.MonkeyPatch) -> None:
+        monkeypatch.setattr(publish_pages, "DROPPED_BENCHMARKS_PAGE", "")
+
+    @staticmethod
+    def benchmarks_left(root: Path) -> set[str]:
+        return {path.parts[-4] for path in root.glob("pr/*/benchmarks/cpython/index.html")}
+
+    def test_changes_nothing_within_the_budget(self, previews: Path) -> None:
+        # Given a budget the site fills exactly
+        budget = publish_pages.site_size(previews)
+        assert budget == 480
+
+        # When
+        publish_pages.trim_previews(previews, None, budget)
+
+        # Then
+        assert self.benchmarks_left(previews) == {"5", "6", "10"}
+
+    def test_drops_the_oldest_benchmarks_first(
+        self, previews: Path, capsys: pytest.CaptureFixture[str]
+    ) -> None:
+        # When there is room for the benchmarks of one preview
+        publish_pages.trim_previews(previews, None, 300)
+
+        # Then the pull request opened last keeps them, compared as numbers
+        assert self.benchmarks_left(previews) == {"10"}
+        assert publish_pages.list_previews(previews) == [5, 6, 10]
+        assert (previews / "pr/5/benchmarks/index.html").is_file()
+        assert "Dropping the benchmarks of pr/5" in capsys.readouterr().out
+
+    def test_keeps_those_of_the_preview_just_published_longest(self, previews: Path) -> None:
+        # When
+        publish_pages.trim_previews(previews, Slot.parse("pr/5"), 300)
+
+        # Then
+        assert self.benchmarks_left(previews) == {"5"}
+
+    def test_drops_benchmarks_only_once(
+        self, previews: Path, capsys: pytest.CaptureFixture[str]
+    ) -> None:
+        # Given previews that lost their benchmarks in an earlier run
+        publish_pages.trim_previews(previews, None, 180)
+        capsys.readouterr()
+
+        # When the site has outgrown its budget again
+        publish_pages.trim_previews(previews, None, 170)
+
+        # Then only a whole preview is left to remove
+        assert capsys.readouterr().out == "Removing pr/5 to save room\n"
+
+    def test_drops_whole_previews_only_once_no_benchmarks_are_left(self, previews: Path) -> None:
+        # When there is room for main and one preview without benchmarks
+        publish_pages.trim_previews(previews, Slot.parse("pr/5"), 160)
+
+        # Then
+        assert publish_pages.list_previews(previews) == [5]
+        assert self.benchmarks_left(previews) == set()
+
+    def test_never_touches_main_or_a_release(
+        self, previews: Path, capsys: pytest.CaptureFixture[str]
+    ) -> None:
+        # Given
+        write(previews / "v1.0.0/benchmarks/cpython/index.html", "r" * 100)
+
+        # When not even they fit
+        publish_pages.trim_previews(previews, Slot.parse("main"), 20)
+
+        # Then every preview is gone, and the log says that this was not enough
+        assert not (previews / "pr").exists()
+        assert (previews / "main/benchmarks/cpython/index.html").is_file()
+        assert (previews / "v1.0.0/benchmarks/cpython/index.html").is_file()
+        assert "::warning::" in capsys.readouterr().out
+
+
+class TestRefuseOversizedPreview:
+    """A site of 50 bytes beside the preview, which has 30 without its benchmarks."""
+
+    @pytest.fixture
+    def site(self, root: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
+        monkeypatch.setattr(publish_pages, "DROPPED_BENCHMARKS_PAGE", "")
+        write(root / "main/docs/index.html", "m" * 50)
+        write(root / "pr/4/docs/index.html", "o" * 500)
+        write(root / "pr/5/docs/index.html", "d" * 30)
+        write(root / "pr/5/benchmarks/cpython/index.html", "b" * 100)
+        return root
+
+    def test_accepts_a_preview_that_fits_once_all_others_gave_way(self, site: Path) -> None:
+        publish_pages.refuse_oversized_preview(site, Slot.parse("pr/5"), 80)
+
+    def test_refuses_a_preview_without_room_beside_main(self, site: Path) -> None:
+        with pytest.raises(PublishError, match="pr/5 has 30 bytes without its benchmarks"):
+            publish_pages.refuse_oversized_preview(site, Slot.parse("pr/5"), 79)
+
+    def test_refuses_a_preview_over_the_limit_of_one(
+        self, site: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        # Given a limit the preview meets exactly
+        monkeypatch.setattr(publish_pages, "PREVIEW_MAX_BYTES", 130)
+        publish_pages.refuse_oversized_preview(site, Slot.parse("pr/5"), 1000)
+
+        # When it is one byte lower
+        monkeypatch.setattr(publish_pages, "PREVIEW_MAX_BYTES", 129)
+
+        # Then
+        with pytest.raises(PublishError, match="pr/5 has 130 bytes"):
+            publish_pages.refuse_oversized_preview(site, Slot.parse("pr/5"), 1000)
+
+    @pytest.mark.parametrize("slot", ["main", "v1.0.0"])
+    def test_never_refuses_main_or_a_release(
+        self, site: Path, slot: str, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        # Given
+        monkeypatch.setattr(publish_pages, "PREVIEW_MAX_BYTES", 1)
+        write(site / slot / "docs/index.html", "x" * 1000)
+
+        # When / Then
+        publish_pages.refuse_oversized_preview(site, Slot.parse(slot), 1)
+
+
+class TestDropPreviewBenchmarks:
+    def test_leaves_a_page_leading_to_those_of_main(self, root: Path) -> None:
+        # Given
+        write(root / "main/benchmarks/index.html")
+        write(root / "pr/5/benchmarks/cpython/index.html")
+
+        # When
+        publish_pages.drop_preview_benchmarks(root / "pr/5")
+
+        # Then
+        benchmarks = root / "pr/5/benchmarks"
+        assert [path.name for path in benchmarks.iterdir()] == ["index.html"]
+        target = "../../../main/benchmarks/index.html"
+        assert f'href="{target}"' in (benchmarks / "index.html").read_text(encoding="utf-8")
+        assert (benchmarks / target).resolve().is_file()
+
+
+class TestPublishing:
+    def test_removes_the_previews_of_closed_pull_requests_too(
+        self, root: Path, builds: tuple[Path, Path]
+    ) -> None:
+        # Given
+        write(root / "pr/5/docs/index.html")
+        write(root / "pr/6/docs/index.html")
+
+        # When
+        publish_pages.publishing(
+            Slot.parse("main"), Build(*builds), BASE_URL, force=False, open_numbers={6}
+        )(root)
+
+        # Then
+        assert publish_pages.list_previews(root) == [6]
+        assert (root / "main/docs/index.html").is_file()
+
+    def test_keeps_every_preview_when_the_open_ones_are_unknown(
+        self, root: Path, builds: tuple[Path, Path]
+    ) -> None:
+        # Given
+        write(root / "pr/5/docs/index.html")
+
+        # When
+        publish_pages.publishing(
+            Slot.parse("main"), Build(*builds), BASE_URL, force=False, open_numbers=None
+        )(root)
+
+        # Then
+        assert publish_pages.list_previews(root) == [5]
+
+    def test_makes_room_for_main_however_many_previews_there_are(
+        self,
+        root: Path,
+        builds: tuple[Path, Path],
+        benchmarks: list[BenchmarkSite],
+        monkeypatch: pytest.MonkeyPatch,
+    ) -> None:
+        # Given more open previews than the site has room for
+        for number in range(1, 31):
+            write(root / f"pr/{number}/docs/index.html", "d" * 1000)
+            write(root / f"pr/{number}/benchmarks/cpython/index.html", "b" * 10_000)
+        monkeypatch.setattr(publish_pages, "SITE_BUDGET_BYTES", 20_000)
+
+        # When
+        publish_pages.publishing(
+            Slot.parse("main"),
+            Build(*builds, benchmarks),
+            BASE_URL,
+            force=False,
+            open_numbers=set(range(1, 31)),
+        )(root)
+
+        # Then
+        assert publish_pages.site_size(root) <= 20_000
+        assert (root / "main/benchmarks/cpython/Doc/index.html").is_file()
+        assert 30 in publish_pages.list_previews(root)
+
+    def test_keeps_the_benchmarks_of_the_preview_it_publishes(
+        self,
+        root: Path,
+        builds: tuple[Path, Path],
+        benchmarks: list[BenchmarkSite],
+        monkeypatch: pytest.MonkeyPatch,
+    ) -> None:
+        # Given a full site, and a pull request older than those it shows
+        for number in (5, 6):
+            write(root / f"pr/{number}/benchmarks/cpython/index.html", "b" * 10_000)
+        monkeypatch.setattr(publish_pages, "SITE_BUDGET_BYTES", 20_000)
+
+        # When
+        publish_pages.publishing(
+            Slot.parse("pr/1"), Build(*builds, benchmarks), BASE_URL, force=False, open_numbers=None
+        )(root)
+
+        # Then
+        assert (root / "pr/1/benchmarks/cpython/Doc/index.html").is_file()
+        assert not (root / "pr/5/benchmarks/cpython").exists()
+
+    def test_an_oversized_preview_costs_no_other_one(
+        self,
+        remote: Path,
+        tmp_path: Path,
+        builds: tuple[Path, Path],
+        monkeypatch: pytest.MonkeyPatch,
+        capsys: pytest.CaptureFixture[str],
+    ) -> None:
+        # Given a published preview, and a larger one than the whole budget
+        repo = clone(remote, tmp_path / "pages")
+        docs, examples = builds
+        common = ["--pages-dir", str(repo), "--base-url", BASE_URL]
+        sites = ["--docs", str(docs), "--examples", str(examples)]
+        publish_pages.main(["publish", *common, "--slot", "pr/4", *sites])
+        before = branch_files(remote)
+        monkeypatch.setattr(publish_pages, "SITE_BUDGET_BYTES", 20_000)
+        write(docs / "docs/huge.html", "h" * 30_000)
+
+        # When
+        status = publish_pages.main(["publish", *common, "--slot", "pr/5", *sites])
+
+        # Then the run fails, and the branch is as it was
+        assert status == 1
+        assert "error: pr/5 " in capsys.readouterr().err
+        assert branch_files(remote) == before
+
+
 class TestPruning:
+    def test_enforces_the_budget_on_open_previews(
+        self, root: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        # Given
+        for number in (5, 6):
+            write(root / f"pr/{number}/benchmarks/cpython/index.html", "b" * 10_000)
+        monkeypatch.setattr(publish_pages, "SITE_BUDGET_BYTES", 15_000)
+
+        # When
+        publish_pages.pruning({5, 6}, BASE_URL)(root)
+
+        # Then
+        assert not (root / "pr/5/benchmarks/cpython").exists()
+        assert (root / "pr/6/benchmarks/cpython/index.html").is_file()
+
     def test_removes_only_the_previews_of_closed_pull_requests(
         self, root: Path, capsys: pytest.CaptureFixture[str]
     ) -> None:
@@ -1054,6 +1339,28 @@ class TestMain:
         assert status == 0
         previews = {name.split("/")[1] for name in branch_files(remote) if name.startswith("pr/")}
         assert previews == {"6"}
+
+    def test_a_publish_prunes_the_previews_not_named_open(
+        self, remote: Path, tmp_path: Path, builds: tuple[Path, Path]
+    ) -> None:
+        # Given previews of pull requests 5 and 6
+        repo = clone(remote, tmp_path / "pages")
+        docs, examples = builds
+        common = ["--pages-dir", str(repo), "--base-url", BASE_URL]
+        sites = ["--docs", str(docs), "--examples", str(examples)]
+        for number in (5, 6):
+            publish_pages.main(["publish", *common, "--slot", f"pr/{number}", *sites])
+
+        # When
+        status = publish_pages.main(
+            ["publish", *common, "--slot", "main", *sites, "--open", "6", "9"]
+        )
+
+        # Then
+        assert status == 0
+        files = branch_files(remote)
+        assert "main/docs/index.html" in files
+        assert {name.split("/")[1] for name in files if name.startswith("pr/")} == {"6"}
 
     def test_prunes_every_preview_when_no_pull_request_is_open(
         self, remote: Path, tmp_path: Path, builds: tuple[Path, Path]
