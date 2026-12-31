@@ -20,6 +20,7 @@ mod tokens;
 
 use std::borrow::Cow;
 use std::cell::OnceCell;
+use std::collections::BTreeSet;
 
 use math_core::{LatexToMathML, MathCoreConfig, MathDisplay, TaggingStrategy};
 use rinx_ast::{DiagnosticCode, Span};
@@ -86,8 +87,8 @@ pub(crate) struct MathRenderer {
     without_numbers: OnceCell<LatexToMathML>,
 }
 
-/// A converter that numbers what `tags` says.
-fn converter(tags: TaggingStrategy) -> LatexToMathML {
+/// A converter that numbers what `tags` says, without the macros `left_out`.
+fn converter(tags: TaggingStrategy, left_out: &BTreeSet<&str>) -> LatexToMathML {
     let config = MathCoreConfig {
         // Embeds the TeX source in an `<annotation>`, so the markup the
         // author wrote survives a copy-paste out of the rendered page.
@@ -95,16 +96,19 @@ fn converter(tags: TaggingStrategy) -> LatexToMathML {
         tags,
         ..MathCoreConfig::default()
     };
-    let macros = macros::MACROS.map(|(name, latex)| (name.to_string(), latex.to_string()));
+    let macros = macros::without(left_out)
+        .into_iter()
+        .map(|(name, latex)| (name.to_string(), latex.to_string()))
+        .collect();
     // The only fallible part of building a converter is parsing the macros,
-    // which are always the same.
-    LatexToMathML::new(config, macros.to_vec()).expect("the macros of rinx are valid")
+    // which are always valid.
+    LatexToMathML::new(config, macros).expect("the macros of rinx are valid")
 }
 
 impl MathRenderer {
     pub(crate) fn new() -> Self {
         Self {
-            converter: converter(TaggingStrategy::default()),
+            converter: converter(TaggingStrategy::default(), &BTreeSet::new()),
             without_numbers: OnceCell::new(),
         }
     }
@@ -118,7 +122,7 @@ impl MathRenderer {
     /// [`rinx_ast::DocumentAnchors`]). Letting both count would
     /// produce two disagreeing sets of numbers on one page.
     pub(crate) fn to_html(&self, latex: &str, display: MathDisplay) -> Result<Formula, String> {
-        convert(&self.converter, latex, display)
+        convert(&self.converter, TaggingStrategy::default(), latex, display)
     }
 
     /// The same as [`Self::to_html`] for a block of which rinx writes the
@@ -126,19 +130,29 @@ impl MathRenderer {
     pub(crate) fn to_html_without_numbers(&self, latex: &str) -> Result<Formula, String> {
         let converter = self
             .without_numbers
-            .get_or_init(|| converter(TaggingStrategy::None));
-        convert(converter, latex, MathDisplay::Block)
+            .get_or_init(|| converter(TaggingStrategy::None, &BTreeSet::new()));
+        convert(converter, TaggingStrategy::None, latex, MathDisplay::Block)
     }
 }
 
-/// What `converter` makes of `latex`, drawn as `display` says, or why it rejects
-/// it.
+/// What `usual` makes of `latex`, drawn as `display` says, or why it rejects
+/// it. A formula that defines a macro of rinx anew has its own converter, which
+/// numbers as `tags` says, like `usual`.
 fn convert(
-    converter: &LatexToMathML,
+    usual: &LatexToMathML,
+    tags: TaggingStrategy,
     latex: &str,
     display: MathDisplay,
 ) -> Result<Formula, String> {
     nesting::levels(latex).map_err(nesting::TooMuch::message)?;
+    let left_out = tokens::defined_anew(latex);
+    let own;
+    let converter = if left_out.is_empty() {
+        usual
+    } else {
+        own = converter(tags, &left_out);
+        &own
+    };
     match converter.convert_with_local_state(latex, display) {
         Ok(result) => Ok(Formula {
             mathml: stretch::stretch_sized_operators(&result.mathml),
@@ -460,6 +474,137 @@ mod tests {
                 let texts = texts.filter_map(|text| text.split(['>', '<']).nth(1));
                 assert_eq!(texts.collect::<String>(), letters, "{html}");
             }
+        }
+    }
+
+    #[test]
+    fn test_to_html_draws_the_text_boxes_of_latex() {
+        // Given
+        let renderer = MathRenderer::new();
+        let of_the_size_of_a_text =
+            "<mrow displaystyle=\"false\" scriptlevel=\"0\"><mtext>a\u{a0}b</mtext></mrow>";
+
+        for latex in [r"\mbox{a b}", r"x_{\mbox{a {b}}}", r"x^\hbox{a b}"] {
+            // When
+            let html = renderer.to_html(latex, MathDisplay::Inline);
+
+            // Then the text keeps its space and does not shrink as a script
+            let html = html.unwrap().mathml;
+            assert!(html.contains(of_the_size_of_a_text), "{html}");
+        }
+    }
+
+    #[test]
+    fn test_to_html_draws_the_upright_text_of_latex() {
+        // Given
+        let renderer = MathRenderer::new();
+
+        for (latex, text) in [
+            (r"x_\textnormal{a b}", "<mtext>a\u{a0}b</mtext></msub>"),
+            (r"\textup{a b}", "a\u{a0}b</span></mtext>"),
+        ] {
+            // When
+            let html = renderer.to_html(latex, MathDisplay::Inline);
+
+            // Then
+            let html = html.unwrap().mathml;
+            assert!(html.contains(text), "{html}");
+        }
+    }
+
+    #[test]
+    fn test_the_message_for_a_broken_text_box_names_no_command_of_rinx() {
+        // Given
+        let renderer = MathRenderer::new();
+
+        for latex in [r"\mbox{a", r"\mbox", r"\mbox{\alpha}", r"\mbox{$x$}"] {
+            // When
+            let message = renderer.to_html(latex, MathDisplay::Inline).unwrap_err();
+
+            // Then
+            assert!(!message.contains(r"\text"), "{message}");
+        }
+    }
+
+    #[test]
+    fn test_a_formula_may_define_a_text_box_itself() {
+        // Given
+        let renderer = MathRenderer::new();
+
+        // When
+        let html = renderer.to_html(r"\renewcommand{\mbox}[1]{z} \mbox{a}", MathDisplay::Inline);
+
+        // Then
+        let html = html.unwrap().mathml;
+        assert!(html.contains("<mi>z</mi>"), "{html}");
+    }
+
+    #[test]
+    fn test_a_formula_may_define_a_macro_of_rinx_anew() {
+        // Given
+        let renderer = MathRenderer::new();
+
+        for latex in [
+            r"\newcommand{\mbox}[1]{z#1} x_{\mbox{a}}",
+            r"\newcommand\hbox[1]{z#1} \hbox{a}",
+            r"\newcommand{\textup}[1]{z} \textup{a}",
+            r"\newcommand{\textnormal}[1]{z} \textnormal{a}",
+            r"\providecommand{\mbox}[1]{z} \mbox{a}",
+            r"\def\mbox#1{z} \mbox{a}",
+            r"\newcommand{\TeX}{z}\TeX",
+            r"\newcommand{\LaTeX}{z}\LaTeX",
+        ] {
+            // When
+            let inline = renderer.to_html(latex, MathDisplay::Inline);
+            let block = renderer.to_html_without_numbers(latex);
+
+            // Then
+            for html in [inline, block] {
+                let html = html.unwrap().mathml;
+                assert!(html.contains("<mi>z</mi>"), "{latex}: {html}");
+            }
+        }
+    }
+
+    #[test]
+    fn test_a_formula_that_defines_tex_anew_keeps_the_logo_of_latex() {
+        // Given
+        let renderer = MathRenderer::new();
+
+        // When
+        let html = renderer.to_html(r"\newcommand{\TeX}{z}\LaTeX\TeX", MathDisplay::Inline);
+
+        // Then
+        let html = html.unwrap().mathml;
+        assert!(html.contains("<mtext>X</mtext>"), "{html}");
+        assert!(html.contains("<mi>z</mi>"), "{html}");
+    }
+
+    #[test]
+    fn test_a_definition_anew_leaves_the_messages_of_a_formula() {
+        // Given
+        let renderer = MathRenderer::new();
+
+        for (latex, expected) in [
+            (
+                r"\newcommand{\mbox}{z} \bogus",
+                r#"Unknown command "\bogus"."#,
+            ),
+            (r"\newcommand{\text}{z}", "This command is already defined."),
+            (
+                r"\newcommand{\mbox}{z}\newcommand{\mbox}{z}",
+                "This command is already defined.",
+            ),
+            (
+                "% \\newcommand{\\mbox}{z}\n\\mbox{a",
+                r#"Expected closing token "}", but reached end of input."#,
+            ),
+        ] {
+            // When
+            let message = renderer.to_html(latex, MathDisplay::Inline).unwrap_err();
+
+            // Then
+            assert_eq!(message, expected, "{latex}");
         }
     }
 
