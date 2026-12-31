@@ -375,6 +375,9 @@ Directives
        - ``\eqref`` finds only a ``\label`` of the same formula, on a line with a
          ``\tag`` or a number of its own, which an equation that rinx numbers
          does not have; any other is reported.
+       - Text in a formula (``\text``, ``\mbox`` and the like) holds no ``$…$``,
+         and ``\textnormal`` and ``\textup`` do not stand inside it; either is
+         reported.
    * - .. _compatibility-autodoc:
 
        autodoc (``.. automodule::``, ``.. autofunction::``, …)

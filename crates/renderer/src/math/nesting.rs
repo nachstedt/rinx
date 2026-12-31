@@ -460,6 +460,22 @@ mod tests {
     }
 
     #[test]
+    fn test_a_logo_of_tex_defined_anew_hides_no_nesting_behind_latex() {
+        // Given a `\TeX` that takes what follows it, which `\LaTeX` does not use
+        let groups = format!("{}x{}", "{".repeat(40), "}".repeat(40));
+
+        for define in ["newcommand", "providecommand"] {
+            let latex = format!(r"\{define}{{\TeX}}[2]{{}}\LaTeX{groups}");
+
+            // When
+            let found = levels(&latex);
+
+            // Then
+            assert_eq!(found, Err(TooMuch::Levels), "{latex}");
+        }
+    }
+
+    #[test]
     fn test_macros_that_nest_are_refused() {
         for latex in [
             r"\def\a{\hat\a}\a",

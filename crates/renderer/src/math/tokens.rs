@@ -6,9 +6,9 @@
 //! written. Where `math-core` stops at a mistake, what comes behind it does not
 //! matter, so mistakes are not reported here.
 
-use std::collections::{BTreeMap, VecDeque};
+use std::collections::{BTreeMap, BTreeSet, VecDeque};
 
-use super::macros::MACROS;
+use super::macros::{self, MACROS};
 use super::meaning::Meaning;
 
 /// A piece of LaTeX. Whitespace separates tokens and is none itself.
@@ -91,18 +91,30 @@ pub(super) struct Tokens<'a> {
     expansions: usize,
     written_by_macros: usize,
     has_choice: bool,
+    /// The macros of rinx that a `\newcommand` or `\providecommand` has named.
+    defined_anew: BTreeSet<&'a str>,
 }
 
 impl<'a> Tokens<'a> {
     pub(super) fn of(latex: &'a str) -> Self {
+        Self::without(latex, &defined_anew(latex))
+    }
+
+    /// The tokens of `latex` with the macros that `math-core` is given if those
+    /// `left_out` are not.
+    fn without(latex: &'a str, left_out: &BTreeSet<&str>) -> Self {
+        let macros = macros::without(left_out).into_iter();
         Self {
             rest: latex,
             written: VecDeque::new(),
             // A formula may define the commands in these to be others.
-            macros: MACROS.map(|(name, latex)| (name, Macro::of(latex))).into(),
+            macros: macros
+                .map(|(name, latex)| (name, Macro::of(latex)))
+                .collect(),
             expansions: 0,
             written_by_macros: 0,
             has_choice: false,
+            defined_anew: BTreeSet::new(),
         }
     }
 
@@ -195,6 +207,14 @@ impl<'a> Tokens<'a> {
     /// a mistake, which `math-core` reports.
     fn define(&mut self, command: &str) -> Option<()> {
         let name = self.defined_name()?;
+        // Noted at once: `math-core` is to report a mistake that follows.
+        if matches!(command, "newcommand" | "providecommand")
+            && MACROS
+                .iter()
+                .any(|(macro_of_rinx, _)| *macro_of_rinx == name)
+        {
+            self.defined_anew.insert(name);
+        }
         let mut defined = Macro {
             parameters: 0,
             body: Vec::new(),
@@ -301,6 +321,28 @@ impl<'a> Iterator for Tokens<'a> {
             } else if name != "global" {
                 return Some(token.as_brace());
             }
+        }
+    }
+}
+
+/// The names of the macros of rinx that `latex` defines with `\newcommand` or
+/// `\providecommand`. The formula's own definition is to win over them, as
+/// `\def` and `\renewcommand` make it do without help.
+pub(super) fn defined_anew(latex: &str) -> BTreeSet<&str> {
+    // Few formulas define anything, and only those are read for it.
+    if !latex.contains("command") {
+        return BTreeSet::new();
+    }
+    // What is left out changes how the formula reads, and so what it defines:
+    // it is read again until no name is added.
+    let mut left_out = BTreeSet::new();
+    loop {
+        let mut tokens = Tokens::without(latex, &left_out);
+        tokens.by_ref().for_each(drop);
+        let known = left_out.len();
+        left_out.extend(tokens.defined_anew);
+        if left_out.len() == known {
+            return left_out;
         }
     }
 }
@@ -493,7 +535,7 @@ mod tests {
         // When / Then
         assert_eq!(written_out(r"\TeX"), logo);
         assert!(written_out(r"\LaTeX").ends_with(&format!("{logo} }}")));
-        assert_eq!(written_out(r"\providecommand\TeX{x}\TeX"), logo);
+        assert_eq!(written_out(r"\providecommand\TeX{x}\TeX"), "x");
         assert_eq!(written_out(r"\renewcommand\TeX{x}\TeX"), "x");
     }
 
@@ -506,6 +548,61 @@ mod tests {
         assert_eq!(found.parameters, 2);
         assert_eq!(found.body, [Token::Command("hat"), Token::Parameter(1)]);
         assert_eq!(Macro::of("x").parameters, 0);
+    }
+
+    #[test]
+    fn test_defined_anew_names_the_macros_of_rinx_that_a_formula_defines() {
+        // Given
+        for (latex, expected) in [
+            (
+                r"\newcommand{\mbox}[1]{#1}\providecommand\TeX{T}",
+                &["TeX", "mbox"][..],
+            ),
+            (
+                r"\newcommand{\foo}{x} \renewcommand{\mbox}{y} \def\hbox{z}",
+                &[],
+            ),
+            ("% \\newcommand{\\mbox}{y}", &[]),
+        ] {
+            // When
+            let names = defined_anew(latex);
+
+            // Then
+            assert_eq!(names.into_iter().collect::<Vec<_>>(), expected, "{latex}");
+        }
+    }
+
+    #[test]
+    fn test_latex_keeps_its_logo_in_the_check_when_tex_is_defined_anew() {
+        // Given
+        let logo = written_out(r"\TeX");
+
+        // When
+        let written = written_out(r"\newcommand\TeX{x}\LaTeX");
+
+        // Then
+        assert!(written.ends_with(&format!("{logo} }}")), "{written}");
+    }
+
+    #[test]
+    fn test_defined_anew_reads_the_formula_with_the_macros_math_core_is_given() {
+        // Given a `\TeX` that would swallow what stands behind a `\LaTeX` using it
+        let latex = r"\newcommand{\TeX}[2]{}\LaTeX\newcommand{\mbox}{z}";
+
+        // When
+        let names = defined_anew(latex);
+
+        // Then
+        assert_eq!(names, BTreeSet::from(["TeX", "mbox"]));
+    }
+
+    #[test]
+    fn test_defined_anew_names_a_macro_whose_definition_is_not_finished() {
+        // When
+        let names = defined_anew(r"\newcommand{\mbox}[x]{z}");
+
+        // Then
+        assert_eq!(names, BTreeSet::from(["mbox"]));
     }
 
     #[test]
