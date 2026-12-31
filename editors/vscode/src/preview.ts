@@ -24,7 +24,9 @@
 // VS Code can leave a webview empty for good: when a second one is created
 // while the service worker the first one registered is starting, it may wait
 // for a worker that never takes control of it. A page whose script has not
-// said it is ready within `LOAD_TIMEOUT_MS` is therefore shown in a new panel.
+// said it is ready within `LOAD_TIMEOUT_MS` is therefore shown in a new panel —
+// and in another when that one is left empty too, as it can be when the worker
+// was still starting as it was created.
 //
 // A click on a link is the panel's to follow, since the page's addresses are
 // the site's, which the webview has none of (roadmap #40). A `#fragment`
@@ -117,6 +119,12 @@ export const PREVIEW_DELAY_MS = 150;
 
 /** How long a page may take to load before the panel is replaced. */
 export const LOAD_TIMEOUT_MS = 5000;
+
+/**
+ * How often one preview is replaced at most, so a page that can never load
+ * does not open panels forever. The last panel's page may take any time.
+ */
+export const MAX_REPLACEMENTS = 2;
 
 /** `text` with the characters HTML gives a meaning escaped. */
 export function escapeHtml(text: string): string {
@@ -589,8 +597,10 @@ interface UpdateOptions {
 interface PanelSetup {
     client: () => PanelClient | undefined;
     extensionUri: vscode.Uri;
-    /** How long a page may take to load before the panel is replaced; never replaced without. */
-    loadTimeout?: number;
+    /** How long a page may take to load before the panel is replaced. */
+    loadTimeout: number;
+    /** How often the panel, or the one replacing it, may still be replaced. */
+    replacementsLeft: number;
     /** Whether the panel follows the editor to a Markdown document: one that a project holds. */
     isInProject: (document: vscode.TextDocument) => Promise<boolean>;
 }
@@ -643,8 +653,9 @@ export class PreviewPanel {
      * page can be watched while typing; `client` gives the running language
      * client, if any, and `extensionUri` the extension, whose diagram engine
      * the page loads. A panel whose page has not loaded after `loadTimeout`
-     * milliseconds is replaced, once. It follows the editor to those Markdown
-     * documents that `isInProject` says a project holds.
+     * milliseconds is replaced, up to {@link MAX_REPLACEMENTS} times. It follows
+     * the editor to those Markdown documents that `isInProject` says a project
+     * holds.
      */
     public static createOrShow(
         client: () => PanelClient | undefined,
@@ -657,7 +668,13 @@ export class PreviewPanel {
             PreviewPanel.currentPanel.panel.reveal(placement.viewColumn, placement.preserveFocus);
             return;
         }
-        PreviewPanel.create(placement, { client, extensionUri, loadTimeout, isInProject });
+        PreviewPanel.create(placement, {
+            client,
+            extensionUri,
+            loadTimeout,
+            replacementsLeft: MAX_REPLACEMENTS,
+            isInProject,
+        });
     }
 
     /** Creates the panel at `placement`, showing `source`, or else the active editor's document. */
@@ -995,8 +1012,8 @@ export class PreviewPanel {
      * holds back whatever the webview is given until its worker is there.
      */
     private watchLoading(): void {
-        const { loadTimeout } = this.setup;
-        if (loadTimeout === undefined) return;
+        const { loadTimeout, replacementsLeft } = this.setup;
+        if (replacementsLeft === 0) return;
         if (!this.delivery.awaitsReady) {
             clearTimeout(this.loadTimer);
             this.loadTimer = undefined;
@@ -1005,12 +1022,13 @@ export class PreviewPanel {
         }
     }
 
-    /** Shows the document in a new panel instead, which is not replaced in turn. */
+    /** Shows the document in a new panel instead, which may be replaced one time less. */
     private replace(): void {
         const { viewColumn = vscode.ViewColumn.Beside, active } = this.panel;
         const source = { document: this.document, column: this.sourceColumn };
         this.dispose();
-        PreviewPanel.create({ viewColumn, preserveFocus: !active }, { ...this.setup, loadTimeout: undefined }, source);
+        const setup = { ...this.setup, replacementsLeft: this.setup.replacementsLeft - 1 };
+        PreviewPanel.create({ viewColumn, preserveFocus: !active }, setup, source);
     }
 
     private deliver(delivery: Delivery): void {

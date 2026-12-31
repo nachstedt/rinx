@@ -9,6 +9,7 @@ import {
     IMAGE_FILES,
     isExternalHref,
     LatestRequest,
+    MAX_REPLACEMENTS,
     messagePage,
     NO_SERVER_PAGE,
     PRESENTATION_FILES,
@@ -564,24 +565,29 @@ suite('PreviewPanel Test Suite', () => {
     }
 
     /**
-     * A client whose pages run no script in the first panel, as when VS Code
-     * leaves its webview empty; `later` says whether they do in the next.
+     * A client whose pages run no script in the first `stuck` panels, as when
+     * VS Code leaves their webviews empty; `opened` counts the panels.
      */
-    function clientOfStuckPanel(later: 'loads' | 'stuck'): { client: PanelClient; asked: Set<string> } {
+    function clientOfStuckPanels(stuck: number): {
+        client: PanelClient;
+        asked: Set<string>;
+        opened: () => number;
+    } {
         const asked = new Set<string>();
+        let opened = 0;
         const client: PanelClient = {
             sendRequest: (_method: string, params: PreviewParams | PreviewLinkParams) => {
                 asked.add(params.textDocument.uri);
-                const first = stuckPanel === undefined || PreviewPanel.currentPanel === stuckPanel;
-                const html = documentPage('Shown', first || later === 'stuck');
+                // A panel first asks while it is being created.
+                if (PreviewPanel.currentPanel === undefined) opened += 1;
+                const html = documentPage('Shown', opened <= stuck);
                 // No link is followed here, but the type is that of both answers.
                 return Promise.resolve({ html, kind: 'file' as const, uri: '' });
             },
         };
-        return { client, asked };
+        return { client, asked, opened: () => opened };
     }
 
-    let stuckPanel: PreviewPanel | undefined;
     let directory: string;
 
     setup(() => {
@@ -597,43 +603,58 @@ suite('PreviewPanel Test Suite', () => {
         const document = await vscode.workspace.openTextDocument(file);
         await vscode.window.showTextDocument(document);
         PreviewPanel.createOrShow(() => client, extension.extensionUri, 1000);
-        stuckPanel = PreviewPanel.currentPanel;
         return document;
     }
 
     teardown(async () => {
         PreviewPanel.currentPanel?.dispose();
-        stuckPanel = undefined;
         await vscode.commands.executeCommand('workbench.action.closeAllEditors');
         fs.rmSync(directory, { recursive: true, force: true });
     });
 
     test('a page that never loads is shown in a new panel', async () => {
         // Given
-        const { client, asked } = clientOfStuckPanel('loads');
+        const { client, asked } = clientOfStuckPanels(1);
+        const document = await openPreview(client);
+        const stuckPanel = PreviewPanel.currentPanel;
 
         // When
-        const document = await openPreview(client);
+        await waitFor('the page in a new panel', () => PreviewPanel.currentPanel?.html?.includes('Shown'));
 
         // Then — the same document, though no editor was activated since
-        await waitFor('the page in the new panel', () => PreviewPanel.currentPanel?.html?.includes('Shown'));
         assert.notStrictEqual(PreviewPanel.currentPanel, stuckPanel);
         assert.deepStrictEqual([...asked], [document.uri.toString()]);
     });
 
-    test('the new panel is not replaced in turn', async () => {
+    test('a new panel whose page never loads either is replaced in turn', async () => {
         // Given
-        const { client } = clientOfStuckPanel('stuck');
-        await openPreview(client);
-        const second = await waitFor(
-            'the new panel',
-            () => PreviewPanel.currentPanel !== stuckPanel && PreviewPanel.currentPanel,
+        const { client, asked, opened } = clientOfStuckPanels(2);
+        const document = await openPreview(client);
+
+        // When
+        await waitFor(
+            () => `the page in the third panel, with ${opened()} opened`,
+            () => PreviewPanel.currentPanel?.html?.includes('Shown'),
         );
 
-        // When — longer than the first was given
+        // Then
+        assert.strictEqual(opened(), 3);
+        assert.deepStrictEqual([...asked], [document.uri.toString()]);
+    });
+
+    test('a page that loads in no panel does not open panels forever', async () => {
+        // Given
+        const { client, opened } = clientOfStuckPanels(Infinity);
+        await openPreview(client);
+        await waitFor('the last panel', () => opened() === 1 + MAX_REPLACEMENTS);
+        const last = PreviewPanel.currentPanel;
+
+        // When — longer than each before was given
         await new Promise((resolve) => setTimeout(resolve, 2000));
 
         // Then
-        assert.strictEqual(PreviewPanel.currentPanel, second);
+        assert.ok(last);
+        assert.strictEqual(PreviewPanel.currentPanel, last);
+        assert.strictEqual(opened(), 1 + MAX_REPLACEMENTS);
     });
 });
