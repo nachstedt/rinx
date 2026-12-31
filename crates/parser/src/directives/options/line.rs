@@ -54,11 +54,9 @@ pub(in crate::directives) struct ValueJump {
 }
 
 impl ValueLine {
-    /// The parts of the line without the blanks around it, each written in one
-    /// piece: where it starts, and its text.
-    pub(in crate::directives) fn trimmed_parts(&self) -> impl Iterator<Item = (ValueJump, &str)> {
-        let kept_from = self.text.len() - self.text.trim_start().len();
-        let kept_to = self.text.trim_end().len();
+    /// The parts of the line, each written in one piece: where it starts, and
+    /// its text.
+    pub(in crate::directives) fn parts(&self) -> impl Iterator<Item = (ValueJump, &str)> {
         let first = ValueJump {
             offset: 0,
             line_index: self.line_index,
@@ -68,17 +66,25 @@ impl ValueLine {
         let ends = self.jumps.iter().map(|jump| jump.offset);
         starts
             .zip(ends.chain(std::iter::once(self.text.len())))
-            .filter_map(move |(start, end)| {
-                let from = start.offset.max(kept_from);
-                let text = self.text.get(from..end.min(kept_to))?;
-                let skipped = self.text[start.offset..from].chars().count();
-                let start = ValueJump {
-                    offset: from,
-                    column: start.column + skipped,
-                    ..start
-                };
-                (!text.is_empty()).then_some((start, text))
-            })
+            .map(|(start, end)| (start, &self.text[start.offset..end]))
+    }
+
+    /// [`Self::parts`] without the blanks around the line.
+    pub(in crate::directives) fn trimmed_parts(&self) -> impl Iterator<Item = (ValueJump, &str)> {
+        let kept_from = self.text.len() - self.text.trim_start().len();
+        let kept_to = self.text.trim_end().len();
+        self.parts().filter_map(move |(start, part)| {
+            let from = start.offset.max(kept_from);
+            let end = start.offset + part.len();
+            let text = self.text.get(from..end.min(kept_to))?;
+            let skipped = self.text[start.offset..from].chars().count();
+            let start = ValueJump {
+                offset: from,
+                column: start.column + skipped,
+                ..start
+            };
+            (!text.is_empty()).then_some((start, text))
+        })
     }
 }
 
@@ -190,17 +196,9 @@ impl OptionLine {
             .iter()
             .map(|line| line.text.as_str())
             .collect();
-        join_value_lines(&lines)
-    }
-
-    /// [`Self::multiline_value`] with the tabs the value was written with.
-    pub(in crate::directives) fn multiline_value_with_tabs(&self, ctx: &ParseCtx<'_>) -> String {
-        let lines: Vec<String> = self
-            .value_lines
-            .iter()
-            .map(|line| ctx.text_with_tabs(line.line_index, line.column, &line.text))
-            .collect();
-        join_value_lines(&lines.iter().map(String::as_str).collect::<Vec<_>>())
+        let kept = kept_value_lines(&lines);
+        let kept: Vec<&str> = kept.into_iter().map(|(_, line)| line).collect();
+        kept.join("\n")
     }
 }
 
@@ -220,17 +218,16 @@ fn piece_span(characters: &[PlacedCharacter], ctx: &ParseCtx<'_>) -> Option<Span
     )
 }
 
-/// `lines` of an option's value, the first standing beside its name, joined
-/// by line breaks as [`OptionLine::multiline_value`] says.
-fn join_value_lines(lines: &[&str]) -> String {
+/// What [`OptionLine::multiline_value`] keeps of `lines` of an option's value,
+/// the first standing beside its name: the end of each, with its index.
+pub(in crate::directives) fn kept_value_lines<'t>(lines: &[&'t str]) -> Vec<(usize, &'t str)> {
     let Some((beside, below)) = lines.split_first() else {
-        return String::new();
+        return Vec::new();
     };
-    std::iter::once(*beside)
-        .filter(|beside| !beside.is_empty())
-        .chain(unindent_body_lines(below))
-        .collect::<Vec<_>>()
-        .join("\n")
+    std::iter::once((0, *beside))
+        .filter(|(_, beside)| !beside.is_empty())
+        .chain((1..).zip(unindent_body_lines(below)))
+        .collect()
 }
 
 /// Records the name of each of `options` for an editor colouring it — see
@@ -330,18 +327,14 @@ mod tests {
     }
 
     #[test]
-    fn test_multiline_value_with_tabs_restores_the_tabs_of_every_line() {
-        // Given
-        let written = ":header:\ta\tb\n   c\td";
-        let expansion =
-            crate::tab_expansion::expand_tabs(written, crate::tab_expansion::TabWidth::DEFAULT);
-        let base = ParseCtx::with_domain(Domain::Py);
-        let ctx = base.with_tab_columns(&expansion.columns);
-        let expanded: Vec<String> = expansion.text.lines().map(String::from).collect();
-        let (options, _) = scan_option_lines(&expanded);
-
-        // When / Then
-        assert_eq!(options[0].multiline_value_with_tabs(&ctx), "a\tb\nc\td");
+    fn test_kept_value_lines_leaves_out_an_empty_first_and_the_indentation() {
+        // Given / When / Then
+        assert_eq!(
+            kept_value_lines(&["", "  a", " ", "   b"]),
+            [(1, "a"), (2, ""), (3, " b")]
+        );
+        assert_eq!(kept_value_lines(&["a", "  b"]), [(0, "a"), (1, "b")]);
+        assert_eq!(kept_value_lines(&[]), []);
     }
 
     /// The span `value_span` gives the first option of `body`, read with

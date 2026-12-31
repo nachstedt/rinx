@@ -75,6 +75,8 @@ mod noqa_directive_tests;
 #[cfg(all(test, unix))]
 mod conf_run_tests;
 #[cfg(test)]
+mod csv_table_tests;
+#[cfg(test)]
 mod definition_tests;
 #[cfg(test)]
 mod document_symbol_tests;

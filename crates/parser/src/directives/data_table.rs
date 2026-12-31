@@ -12,10 +12,14 @@
 //!   needs them too and produces no `Directive::DataTable` at all.
 //! - [`list`] parses the nested-bullet-list row syntax.
 //! - [`csv`] parses the CSV row syntax, with [`csv_dialect`] translating
-//!   `:delim:`/`:quote:`/`:escape:`/`:keepspace:` into a reader configuration.
+//!   `:delim:`/`:quote:`/`:escape:`/`:keepspace:` into a reader configuration
+//!   and [`csv_text`] keeping where each field is written.
 
 mod csv;
 mod csv_dialect;
+#[cfg(test)]
+mod csv_place_tests;
+mod csv_text;
 mod list;
 mod options;
 

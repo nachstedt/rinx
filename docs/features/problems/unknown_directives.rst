@@ -95,9 +95,8 @@ Differences from Sphinx
 - An unknown directive is a warning. For Sphinx, it is an error, and the page
   does not show the content.
 - All warnings have a code.
-- The place of a warning is less exact in two cases. For a mistake in a formula,
-  it is the first line of the formula, and for one in a cell of a ``csv-table``
-  there is none.
+- The place of a warning about a mistake in a formula is less exact: it is the
+  first line of the formula.
 
 See also
 --------

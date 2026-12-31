@@ -5,19 +5,20 @@ use crate::directives::inline_text::parse_title_argument;
 use crate::directives::invocation::{DirectiveInvocation, ParseState, single};
 use crate::directives::spec::{Arguments, ContentRule, DirectiveSpec};
 use rinx_ast::{
-    Diagnostic, DiagnosticCode, Directive, InlineNode, Node, Span, TableCell, TableRow, TableSource,
+    Diagnostic, DiagnosticCode, Directive, IncludeSite, InlineNode, Node, Span, TableCell,
+    TableRow, TableSource,
 };
 
 use super::csv_dialect::{CsvDialect, CsvDialectOption, parse_csv_rows};
+use super::csv_text::{CsvField, CsvText};
 use super::options::{DataTableOption, SharedTableOptions, SharedTableReader};
 use crate::blocks::parse_blocks;
 use crate::context::ParseCtx;
-use crate::directives::body::join_body_lines;
 use crate::directives::error_node::malformed_node;
-use crate::directives::option_value::MultilineText;
 use crate::directives::options::{DirectiveOptions, classify_options, directive_options};
 use crate::directives::table_options::TableOption;
 use crate::directives::table_widths::widths_for_columns;
+use crate::embedded_text::EmbeddedText;
 use crate::section_levels::SectionLevels;
 
 /// The directive name, used throughout this module's diagnostics.
@@ -31,19 +32,17 @@ struct CsvSource {
     file: Option<String>,
     url: Option<String>,
     encoding: Option<String>,
-    /// `:header:` — extra header rows, given as CSV data in the option value
-    /// itself rather than in the directive body.
-    header: Option<String>,
 }
 
 impl CsvSource {
-    /// Applies one of the options saying where the data comes from.
+    /// Applies one of the options saying where the data comes from, but for
+    /// `:header:`, whose data is read with its places from the option itself.
     fn read_option(&mut self, option: CsvSourceOption) {
         let (field, value) = match option {
             CsvSourceOption::File(value) => (&mut self.file, value),
             CsvSourceOption::Url(value) => (&mut self.url, value),
             CsvSourceOption::Encoding(value) => (&mut self.encoding, value),
-            CsvSourceOption::Header(value) => (&mut self.header, value.0),
+            CsvSourceOption::Header => return,
         };
         *field = Some(value);
     }
@@ -59,7 +58,7 @@ directive_options! {
         /// `:encoding:`.
         Encoding(String) => (["encoding"], "The text encoding of the `:file:`."),
         /// `:header:`.
-        Header(MultilineText) => (["header"], "Header rows, as CSV data, above the content's."),
+        Header => (["header"], Text, "Header rows, as CSV data, above the content's."),
     }
 }
 
@@ -117,7 +116,7 @@ pub(in crate::directives) fn parse_csv_table(
     {
         match option {
             CsvTableOption::Source(option) => {
-                if matches!(option, CsvSourceOption::Header(_)) {
+                if option == CsvSourceOption::Header {
                     header_line = Some(line);
                 }
                 source.read_option(option);
@@ -133,63 +132,62 @@ pub(in crate::directives) fn parse_csv_table(
     }
     let options = reader.finish();
 
-    let mut content = invocation.content();
     // **Deliberate deviation from docutils:** it splits the rows after the
     // document's tabs were expanded, so `:delim: tab` silently makes one
     // column of the content. The tabs the author wrote are what separates the
     // fields.
-    if dialect.delimiter == b'\t' {
-        for (index, line) in content.lines.iter_mut().enumerate() {
-            *line = content.ctx.text_with_tabs(index, 0, line);
-        }
-        if let Some(line) = header_line {
-            source.header = Some(line.multiline_value_with_tabs(ctx));
-        }
-    }
-    let inline_data = join_body_lines(
-        &content
-            .lines
-            .iter()
-            .map(String::as_str)
-            .collect::<Vec<&str>>(),
-    );
-
-    // Every diagnostic about the table's *data* points at its first line, or
-    // the marker when the data comes from a `:file:`: even inline data has
-    // been through a CSV reader by the time a row is found wanting, so no
-    // finer source position survives.
-    let table_span = invocation.content_span();
-
-    let Some(data) = resolve_csv_data(&inline_data, &source, ctx, diagnostics, table_span) else {
-        return malformed_csv_table(invocation);
+    let with_tabs = dialect.delimiter == b'\t';
+    let content = invocation.content();
+    let inline_data = CsvData {
+        text: CsvText::of_content(&content, with_tabs),
+        ctx: content.ctx,
     };
-
-    let Some(rows) = collect_csv_rows(
-        &data,
-        source.header.as_deref(),
-        &dialect,
-        diagnostics,
-        table_span,
-    ) else {
-        return malformed_csv_table(invocation);
-    };
-    let header_rows = source.header.as_deref().map_or(0, |header| {
-        parse_csv_rows(header, &dialect).map_or(0, |rows| rows.len())
+    let header = header_line.map(|line| CsvData {
+        text: CsvText::of_option(line, ctx, with_tabs),
+        ctx: ctx.nested(0, 0),
     });
 
+    // Every diagnostic about the table's *data* as a whole points at its first
+    // line, or the marker when the data comes from a `:file:`.
+    let table_span = invocation.content_span();
+
+    let Some(data) = resolve_csv_data(inline_data, &source, invocation, diagnostics) else {
+        return malformed_csv_table(invocation);
+    };
+
+    let Some(rows) = collect_csv_rows(&data, header.as_ref(), &dialect, diagnostics, table_span)
+    else {
+        return malformed_csv_table(invocation);
+    };
+
     build_csv_table(
-        CsvTableSpec {
-            title,
-            options,
-            header_option_rows: header_rows,
-        },
+        CsvTableSpec { title, options },
         rows,
         section_levels,
         diagnostics,
-        ctx,
         table_span,
     )
     .unwrap_or_else(|| malformed_csv_table(invocation))
+}
+
+/// CSV data, and the context its places are counted in.
+struct CsvData<'c> {
+    text: CsvText,
+    ctx: ParseCtx<'c>,
+}
+
+/// The rows of a table, each as wide as the widest.
+struct CsvRows<'d> {
+    /// Those of the `:header:` option first.
+    rows: Vec<CsvRow<'d>>,
+    /// How many the `:header:` option gives.
+    of_header_option: usize,
+}
+
+/// One row, and the data it was read from.
+struct CsvRow<'d> {
+    data: &'d CsvData<'d>,
+    fields: Vec<CsvField>,
 }
 
 /// Obtains the CSV text, from the directive body or from `:file:`.
@@ -199,13 +197,14 @@ pub(in crate::directives) fn parse_csv_table(
 /// does not implement: fetching over the network inside a cached, sandboxed
 /// build action would make the build non-hermetic, so it is refused rather
 /// than silently ignored.
-fn resolve_csv_data(
-    inline_data: &str,
+fn resolve_csv_data<'c>(
+    inline_data: CsvData<'c>,
     source: &CsvSource,
-    ctx: &ParseCtx<'_>,
+    invocation: &DirectiveInvocation<'_, 'c>,
     diagnostics: &mut Diagnostics,
-    span: Option<Span>,
-) -> Option<String> {
+) -> Option<CsvData<'c>> {
+    let ctx = &invocation.ctx;
+    let span = invocation.content_span();
     if source.url.is_some() {
         diagnostics.push(Diagnostic::at(
             DiagnosticCode::CsvUrlUnsupported,
@@ -218,7 +217,7 @@ fn resolve_csv_data(
         return None;
     }
 
-    let has_inline = !inline_data.trim().is_empty();
+    let has_inline = !inline_data.text.as_str().trim().is_empty();
     match (&source.file, has_inline) {
         (Some(_), true) => {
             diagnostics.push(Diagnostic::at(
@@ -236,11 +235,22 @@ fn resolve_csv_data(
             ));
             None
         }
-        (None, true) => Some(inline_data.to_string()),
+        (None, true) => Some(inline_data),
         (Some(path), false) => {
             check_encoding(source.encoding.as_deref(), diagnostics, span)?;
+            ctx.note_included(path, ctx.current_file());
             match ctx.load_file(path, ctx.current_file()) {
-                Ok(loaded) => Some(loaded.text.clone()),
+                Ok(loaded) => {
+                    let file = diagnostics.intern_source_file(&loaded.id);
+                    diagnostics.record_include_site(IncludeSite {
+                        directive: invocation.span,
+                        file,
+                    });
+                    Some(CsvData {
+                        text: CsvText::of_file(&loaded.text),
+                        ctx: ctx.spliced(file),
+                    })
+                }
                 Err(message) => {
                     diagnostics.push(Diagnostic::at(
                         DiagnosticCode::CsvFileUnreadable,
@@ -290,44 +300,43 @@ fn check_encoding(
 ///
 /// Padding rather than rejecting matches docutils, which extends every short
 /// row to `max_cols` with empty cells.
-fn collect_csv_rows(
-    data: &str,
-    header: Option<&str>,
+fn collect_csv_rows<'d>(
+    data: &'d CsvData<'d>,
+    header: Option<&'d CsvData<'d>>,
     dialect: &CsvDialect,
     diagnostics: &mut Diagnostics,
     span: Option<Span>,
-) -> Option<Vec<Vec<String>>> {
-    let mut rows = Vec::new();
-    if let Some(header) = header {
-        match parse_csv_rows(header, dialect) {
-            Ok(header_rows) => rows.extend(header_rows),
-            Err(message) => {
-                diagnostics.push(Diagnostic::at(
-                    DiagnosticCode::CsvMalformedHeader,
-                    format!("{DIRECTIVE}: malformed :header: data: {message}"),
-                    span,
-                ));
-                return None;
-            }
-        }
-    }
-    match parse_csv_rows(data, dialect) {
-        Ok(data_rows) => rows.extend(data_rows),
+) -> Option<CsvRows<'d>> {
+    let mut read = |data: &'d CsvData<'d>, code, what| match parse_csv_rows(&data.text, dialect) {
+        Ok(rows) => Some(rows.into_iter().map(move |fields| CsvRow { data, fields })),
         Err(message) => {
             diagnostics.push(Diagnostic::at(
-                DiagnosticCode::CsvMalformedData,
-                format!("{DIRECTIVE}: malformed CSV data: {message}"),
+                code,
+                format!("{DIRECTIVE}: malformed {what} data: {message}"),
                 span,
             ));
-            return None;
+            None
         }
+    };
+    let mut rows = Vec::new();
+    if let Some(header) = header {
+        rows.extend(read(
+            header,
+            DiagnosticCode::CsvMalformedHeader,
+            ":header:",
+        )?);
     }
+    let of_header_option = rows.len();
+    rows.extend(read(data, DiagnosticCode::CsvMalformedData, "CSV")?);
 
-    let max_cols = rows.iter().map(Vec::len).max().unwrap_or(0);
+    let max_cols = rows.iter().map(|row| row.fields.len()).max().unwrap_or(0);
     for row in &mut rows {
-        row.resize(max_cols, String::new());
+        row.fields.resize(max_cols, CsvField::default());
     }
-    Some(rows)
+    Some(CsvRows {
+        rows,
+        of_header_option,
+    })
 }
 
 /// Turns the field strings into an AST node, re-parsing every field as
@@ -342,33 +351,24 @@ fn collect_csv_rows(
 /// What the author declared about a `.. csv-table::`, as opposed to the data
 /// it holds.
 ///
-/// Bundled because the three travel together and are all *claims* that the
-/// data may contradict: `header_option_rows` (the rows `:header:` supplied)
-/// adds to `options.header_rows`, and both are checked against the row count
-/// below.
+/// Bundled because they travel together and are *claims* that the data may
+/// contradict.
 struct CsvTableSpec {
     title: Option<Vec<InlineNode>>,
     options: SharedTableOptions,
-    /// Rows contributed by the `:header:` option, over and above
-    /// `options.header_rows`.
-    header_option_rows: usize,
 }
 
 fn build_csv_table(
     spec: CsvTableSpec,
-    field_rows: Vec<Vec<String>>,
+    field_rows: CsvRows<'_>,
     section_levels: &mut SectionLevels,
     diagnostics: &mut Diagnostics,
-    ctx: &ParseCtx<'_>,
     span: Option<Span>,
 ) -> Option<Directive> {
-    let CsvTableSpec {
-        title,
-        options,
-        header_option_rows,
-    } = spec;
-    let ncols = field_rows.first().map_or(0, Vec::len);
-    let header_rows = header_option_rows + options.header_rows;
+    let CsvTableSpec { title, options } = spec;
+    let header_rows = field_rows.of_header_option + options.header_rows;
+    let field_rows = field_rows.rows;
+    let ncols = field_rows.first().map_or(0, |row| row.fields.len());
 
     if header_rows > field_rows.len() {
         diagnostics.push(Diagnostic::at(
@@ -399,14 +399,15 @@ fn build_csv_table(
 
     let rows = field_rows
         .into_iter()
-        .map(|fields| TableRow {
-            cells: fields
-                .into_iter()
+        .map(|row| TableRow {
+            cells: row
+                .fields
+                .iter()
                 .map(|field| TableCell {
                     colspan: 1,
                     rowspan: 1,
                     align: None,
-                    content: parse_cell_content(&field, section_levels, diagnostics, ctx),
+                    content: parse_cell_content(field, row.data, section_levels, diagnostics),
                 })
                 .collect(),
         })
@@ -430,19 +431,19 @@ fn build_csv_table(
 /// lines (a quoted field can contain newlines), so it is split back into
 /// lines for the block parser.
 ///
-/// The nested parse runs under a *synthetic* context: a field is what the CSV
-/// reader produced, not a slice of the `.rst`, so its lines correspond to no
-/// source position — a `:file:`'s data is not even in this document. Anything
-/// diagnosed inside a cell is therefore reported without a span rather than
-/// against a line that does not contain it.
+/// The nested parse runs under a context that knows where each character of the
+/// field is written, which its line and column do not say: quotes and escapes
+/// are left out of a field, and its lines after the first start at the margin.
 fn parse_cell_content(
-    field: &str,
+    field: &CsvField,
+    data: &CsvData<'_>,
     section_levels: &mut SectionLevels,
     diagnostics: &mut Diagnostics,
-    ctx: &ParseCtx<'_>,
 ) -> Vec<Node> {
-    let lines: Vec<&str> = field.lines().collect();
-    parse_blocks(&lines, section_levels, diagnostics, &ctx.synthetic())
+    let lines: Vec<&str> = field.as_str().lines().collect();
+    let written = EmbeddedText::in_pieces(&data.ctx, field.written_lines(&data.text));
+    let ctx = data.ctx.in_csv_cell(&written);
+    parse_blocks(&lines, section_levels, diagnostics, &ctx)
 }
 
 /// The degraded node for a `.. csv-table::` whose data would not become a
@@ -1146,23 +1147,33 @@ mod tests {
         assert!(diagnostics.is_empty());
     }
 
+    /// `text` as the data of a table.
+    fn data(text: &str) -> CsvData<'static> {
+        CsvData {
+            text: CsvText::of_file(text),
+            ctx: ParseCtx::default(),
+        }
+    }
+
+    /// What the fields of `rows` say.
+    fn field_texts<'r>(rows: &'r CsvRows<'_>) -> Vec<Vec<&'r str>> {
+        let rows = rows.rows.iter();
+        rows.map(|row| row.fields.iter().map(CsvField::as_str).collect())
+            .collect()
+    }
+
     #[test]
     fn test_collect_csv_rows_pads_every_row_to_the_widest() {
         // Given
         let mut diagnostics = Diagnostics::default();
+        let body = data("a,b,c\nd\n");
 
         // When
-        let rows = collect_csv_rows(
-            "a,b,c\nd\n",
-            None,
-            &CsvDialect::default(),
-            &mut diagnostics,
-            None,
-        )
-        .expect("well-formed CSV");
+        let rows = collect_csv_rows(&body, None, &CsvDialect::default(), &mut diagnostics, None)
+            .expect("well-formed CSV");
 
         // Then
-        assert_eq!(rows, vec![vec!["a", "b", "c"], vec!["d", "", ""]]);
+        assert_eq!(field_texts(&rows), [["a", "b", "c"], ["d", "", ""]]);
         assert!(diagnostics.is_empty());
     }
 
@@ -1170,11 +1181,12 @@ mod tests {
     fn test_collect_csv_rows_puts_header_rows_first() {
         // Given
         let mut diagnostics = Diagnostics::default();
+        let (body, header) = (data("Apple,Red\n"), data("Fruit,Colour"));
 
         // When
         let rows = collect_csv_rows(
-            "Apple,Red\n",
-            Some("Fruit,Colour"),
+            &body,
+            Some(&header),
             &CsvDialect::default(),
             &mut diagnostics,
             None,
@@ -1182,8 +1194,8 @@ mod tests {
         .expect("well-formed CSV");
 
         // Then
-        assert_eq!(rows[0], vec!["Fruit", "Colour"]);
-        assert_eq!(rows[1], vec!["Apple", "Red"]);
+        assert_eq!(field_texts(&rows), [["Fruit", "Colour"], ["Apple", "Red"]]);
+        assert_eq!(rows.of_header_option, 1);
     }
 
     #[test]

@@ -43,8 +43,7 @@
 //! `.. needimport::` line itself — the line the author can actually act on —
 //! with the offending need's id in the message. Imported prose parses under
 //! [`ParseCtx::synthetic`], so a diagnostic from inside it is positionless
-//! rather than wrong, exactly as a `.. csv-table::`'s `:file:` rows already
-//! are.
+//! rather than wrong.
 
 use crate::directives::invocation::{DirectiveInvocation, ParseState};
 use crate::directives::spec::{Arguments, ContentRule, DirectiveSpec};

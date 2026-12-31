@@ -50,7 +50,9 @@ LSP's default `PositionEncodingKind` is UTF-16, so the future `rinx_lsp` crate c
 
 The consequence worth knowing: **any code that dedents or re-slices lines before parsing them must rebase the context by the same amount.** Every such site does — the directive dispatcher, all three list parsers, both table cell extractors, and the glossary. `normalize_cell_lines` and `collect_directive_body` were changed to *return* how much they trimmed rather than silently discarding it, precisely so their callers can.
 
-Content that corresponds to no source position at all — the rows a `.. csv-table::` builds out of CSV data, which may not even come from this file — parses under `ctx.synthetic()` and reports positionless diagnostics. Pointing at a line that does not contain the offending text would be worse than pointing nowhere.
+A cell of a `.. csv-table::` is not a slice of the source: quotes and escapes are left out of it, and a quoted one runs over several lines. The CSV reader is fed byte by byte, which shows which bytes give each character, and the cell is parsed under a context that maps a column through those pieces. Data from a `:file:` is attributed to that file, as an included fragment is.
+
+Content that corresponds to no source position at all — the prose a `.. needimport::` takes from JSON — parses under `ctx.synthetic()` and reports positionless diagnostics. Pointing at a line that does not contain the offending text would be worse than pointing nowhere.
 
 ### 4. Inline spans land in one place
 

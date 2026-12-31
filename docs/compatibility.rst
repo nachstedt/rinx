@@ -1243,8 +1243,8 @@ Diagnostics
      - 🔶
      - - Point at the body's first line, not the offending character.
    * - Positions inside ``.. csv-table::`` cells
-     - 🔶
-     - - Reported without a position.
+     - ✅ ℹ️
+     - - The exact place, also in a quoted cell and in the file of ``:file:``.
    * - :doc:`features/problems/noqa` (``.. noqa:``)
      - ✅ ℹ️
      - - An addition of rinx.

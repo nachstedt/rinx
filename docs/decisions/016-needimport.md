@@ -154,9 +154,8 @@ the message, since one document may import several files.
 
 Content parsed out of the JSON runs under `ParseCtx::synthetic()`, so a
 diagnostic from inside imported prose is **positionless** rather than pointed
-at a line of the document that has nothing to do with it. This follows
-`.. csv-table::`'s `:file:` exactly, and for the same reason: report no
-position rather than a wrong one.
+at a line of the document that has nothing to do with it: report no position
+rather than a wrong one.
 
 **Interning a `FileId` for the JSON, as `.. include::` does, was rejected.**
 An id is only worth having if a `Span` can be measured against the file, and
