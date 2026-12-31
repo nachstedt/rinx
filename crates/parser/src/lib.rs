@@ -57,7 +57,8 @@ pub use parser_config::{
     AnchorDepth, Checkboxes, Fault as MystFault, IgnoredRoleFault, IgnoredRoles,
     InvalidIgnoredRole, MystConfig, MystTable, ParserConfig, Setting as MystSetting,
     SettingValue as MystSettingValue, is_refused_myst_default, load_parser_config,
-    myst_extension_names, myst_setting_names, read_myst_settings, refused_myst_setting_names,
+    myst_setting_names, page_myst_setting_items, page_myst_setting_names, page_myst_setting_values,
+    read_myst_settings, refused_myst_setting_names,
 };
 pub use source_text::{source_text, without_byte_order_mark};
 pub use templating::rendered_source;

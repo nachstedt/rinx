@@ -5,7 +5,9 @@ use std::collections::BTreeMap;
 use rinx_markdown::{Feature, SubstitutionDelimiters, Syntax};
 use rinx_template::TemplateValue;
 
-use super::names::{read_bare_names, read_extensions, read_languages, read_rules};
+use super::names::{
+    myst_extension_names, myst_rules, read_bare_names, read_extensions, read_languages, read_rules,
+};
 use super::refused::{SETTINGS, refusal};
 use super::setting::{Setting, SettingValue};
 use super::url_schemes::read_url_schemes;
@@ -68,6 +70,45 @@ pub(crate) enum Scope {
     Page,
 }
 
+/// Whether `key` is a setting of a library that none of its pages can change.
+fn is_for_all_pages(key: &str) -> bool {
+    key == "heading_slug_func"
+}
+
+/// The names of the settings a page can have, under `myst` in its front matter.
+pub fn page_myst_setting_names() -> impl Iterator<Item = &'static str> {
+    READ.into_iter().filter(|name| !is_for_all_pages(name))
+}
+
+/// The values that a page can give its setting `name`, as YAML writes them, or
+/// none where they are not a fixed few.
+#[must_use]
+pub fn page_myst_setting_values(name: &str) -> Vec<String> {
+    let flags = [true, false].map(|flag| (flag.to_string(), SettingValue::Flag(flag)));
+    let numbers = (0..=AnchorDepth::MAX).map(|number| number.to_string());
+    let numbers = numbers.map(|number| (number.clone(), SettingValue::Number(number)));
+    let is_taken = |value| {
+        let setting = Setting { value, place: () };
+        let settings = std::iter::once((name, (), setting));
+        read_settings(settings, Scope::Page, &mut MystConfig::default()).is_empty()
+    };
+    let values = flags.into_iter().chain(numbers);
+    values
+        .filter_map(|(text, value)| is_taken(value).then_some(text))
+        .collect()
+}
+
+/// The names that a page can list in its setting `name`, or none where they are
+/// not a fixed few.
+#[must_use]
+pub fn page_myst_setting_items(name: &str) -> Vec<&'static str> {
+    match name {
+        "enable_extensions" => myst_extension_names().collect(),
+        "disable_syntax" => myst_rules().map(|(name, _)| name).collect(),
+        _ => Vec::new(),
+    }
+}
+
 /// Sets in `config` what `settings` say, each a key, its place and its value.
 /// What was set there is replaced, a list as a whole; `substitutions` are added
 /// to those that are there.
@@ -86,7 +127,7 @@ pub(crate) fn read_settings<'k, P: Copy>(
             let key = key.to_string();
             faults.push(Fault { place, key, reason });
         };
-        if scope == Scope::Page && key == "heading_slug_func" {
+        if scope == Scope::Page && is_for_all_pages(key) {
             let reason = "is the same for all pages, so front matter cannot set it";
             report(key_place, reason.to_string());
             continue;
@@ -354,6 +395,53 @@ mod tests {
             assert_eq!(faults.len(), 1);
             assert_eq!(faults[0].place, 1, "{name}: {faults:?}");
         }
+    }
+
+    #[test]
+    fn test_a_page_can_have_every_setting_but_those_of_all_pages() {
+        // Given / When
+        let names: Vec<&str> = page_myst_setting_names().collect();
+
+        // Then
+        for name in READ {
+            let (faults, _) = read(name, SettingValue::Other, Scope::Page);
+            let is_refused = faults.iter().any(|fault| fault.place == 1);
+            assert_eq!(names.contains(&name), !is_refused, "{name}");
+        }
+        assert!(is_for_all_pages("heading_slug_func") && !is_for_all_pages("substitutions"));
+    }
+
+    #[test]
+    fn test_the_values_of_a_setting_are_those_it_takes() {
+        // Given / When
+        let values = page_myst_setting_values;
+
+        // Then
+        assert_eq!(values("dmath_allow_space"), ["true", "false"]);
+        assert_eq!(values("heading_anchors").len(), 8);
+        for open in ["heading_slug_func", "sub_delimiters", "url_schemes", "a"] {
+            assert_eq!(values(open), Vec::<String>::new(), "{open}");
+        }
+    }
+
+    #[test]
+    fn test_the_items_of_a_setting_are_names_it_takes() {
+        for name in ["enable_extensions", "disable_syntax"] {
+            // Given
+            let items = page_myst_setting_items(name);
+            let listed = items.iter().map(|item| Setting {
+                value: SettingValue::Text((*item).to_string()),
+                place: 2,
+            });
+
+            // When
+            let (faults, _) = read(name, SettingValue::List(listed.collect()), Scope::Page);
+
+            // Then
+            assert!(!items.is_empty(), "{name}");
+            assert_eq!(faults, [], "{name}");
+        }
+        assert!(page_myst_setting_items("number_code_blocks").is_empty());
     }
 
     #[test]

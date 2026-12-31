@@ -18,7 +18,7 @@ use rinx_ast::{
     Diagnostic, DiagnosticCode, Document, SourceFormat, SourceMap, Span, retain_reportable,
     section_slug,
 };
-use rinx_parser::{ParseCtx, Parsed, PrefixParse, RejectParseFiles, SplicedText};
+use rinx_parser::{MystConfig, ParseCtx, Parsed, PrefixParse, RejectParseFiles, SplicedText};
 
 use crate::documents::DocumentStore;
 use crate::files::{FileReads, WorkspaceFiles};
@@ -52,6 +52,8 @@ pub struct ParsedSource {
     pub document: Document,
     /// Where the document's markup was written, which only this parse knows.
     pub source_map: SourceMap,
+    /// How the page is read, if it has settings of its own ([`Parsed`]).
+    pub page_myst: Option<MystConfig>,
     /// What the build fails on in the document because its library did not
     /// declare it — empty outside a Bazel project. Never subject to
     /// `.. noqa:`: the fault is the build file's, not the document's.
@@ -103,6 +105,7 @@ pub fn parse_source(
         Parsed {
             mut document,
             source_map,
+            page_myst,
         },
         reads,
     ) = parse_configured(uri, doc_path, source_root, settings, open, |name, ctx| {
@@ -119,6 +122,7 @@ pub fn parse_source(
     ParsedSource {
         document,
         source_map,
+        page_myst,
         undeclared,
         reads,
         text,

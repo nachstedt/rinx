@@ -13,6 +13,7 @@ fn test_parser_step() {
     let parser::Parsed {
         document: ast,
         source_map,
+        ..
     } = parser::parse("test.rst", input, &parser::ParseCtx::default());
     assert_eq!(ast.nodes.len(), 2);
     let ast::Node::Heading {

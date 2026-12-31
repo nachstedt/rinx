@@ -5,7 +5,7 @@ use rinx_markdown::{Feature, Syntax};
 use rinx_template::TemplateValue;
 use toml::{Table, Value};
 
-use super::names::EXTENSIONS_READ;
+use super::names::{EXTENSIONS_READ, myst_rules};
 use super::setting::template_value;
 use super::{AddressConversion, AddressTab, Checkboxes, MystConfig};
 
@@ -150,11 +150,10 @@ fn extension_names(syntax: Syntax) -> Vec<&'static str> {
 
 /// The rules that read all of `syntax` between them.
 fn rule_names(syntax: Syntax) -> Vec<&'static str> {
-    let names = Feature::ALL.into_iter().map(Feature::name);
-    // The one rule that is not named after what it reads.
-    let mut names: Vec<_> = names.chain(["attr"]).collect();
-    names.retain(|name| Feature::of_rule(name).is_some_and(|read| syntax.with_all(read) == syntax));
-    names
+    myst_rules()
+        .filter(|(_, read)| syntax.with_all(*read) == syntax)
+        .map(|(name, _)| name)
+        .collect()
 }
 
 /// What `conversion` says, empty when addresses stay as they are.

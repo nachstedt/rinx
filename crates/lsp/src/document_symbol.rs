@@ -422,6 +422,7 @@ mod tests {
         let Parsed {
             document,
             source_map,
+            ..
         } = rinx_parser::parse("guide.rst", text, &ParseCtx::with_domain(Domain::Py));
         document_outline(&document, &source_map, text, PositionEncoding::Utf16)
     }
@@ -842,6 +843,7 @@ API
         let Parsed {
             document,
             source_map,
+            ..
         } = rinx_parser::parse("guide.rst", text, &ParseCtx::with_domain(Domain::Py));
         let uri = Uri::from_str("file:///work/guide.rst").unwrap();
         let symbols = |shape| {

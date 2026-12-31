@@ -17,8 +17,9 @@ mod myst;
 
 pub use myst::{
     AddressConversion, AddressTab, AnchorDepth, Checkboxes, Fault, MystConfig, MystTable, Setting,
-    SettingValue, is_refused_myst_default, myst_extension_names, myst_setting_names,
-    read_myst_settings, refused_myst_setting_names,
+    SettingValue, is_refused_myst_default, myst_setting_names, page_myst_setting_items,
+    page_myst_setting_names, page_myst_setting_values, read_myst_settings,
+    refused_myst_setting_names,
 };
 pub(crate) use myst::{Scope, read_settings};
 
