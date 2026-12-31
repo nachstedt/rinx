@@ -81,6 +81,12 @@ pub trait ParseFileLoader {
         None
     }
 
+    /// Told of a file the document names to parse its text as part of itself,
+    /// `path` and `relative_to` being those of [`Self::load`]. It is told
+    /// before the file is read, and even when a mistake then keeps it out of
+    /// the document. A file that is only shown is not told of.
+    fn note_included(&self, _path: &str, _relative_to: Option<&str>) {}
+
     /// The path by which the project names the file that [`Self::load`] or
     /// [`Self::document_id`] calls `id`. It differs when a file lies elsewhere
     /// than where the project has it.
@@ -1353,6 +1359,12 @@ impl<'a> ParseCtx<'a> {
             Some(files) => files.get_or_read(path, relative_to, read),
             None => read().map(Rc::new),
         }
+    }
+
+    /// Tells the loader that the document includes the file `path` names, see
+    /// [`ParseFileLoader::note_included`].
+    pub(crate) fn note_included(&self, path: &str, relative_to: Option<&str>) {
+        self.files.note_included(path, relative_to);
     }
 
     /// Reads what [`Self::load_file`] gives.

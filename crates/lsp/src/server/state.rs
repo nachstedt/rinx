@@ -1285,7 +1285,7 @@ impl ServerState {
         let is_document = self
             .project_holding(&path)
             .is_some_and(|project| project.model().doc_path_of(&path).is_some());
-        if is_document || self.is_included(&path) {
+        if is_document || self.is_read(&path) {
             touched.extend(self.uri_of_path(&path));
         }
         let under: Vec<PathBuf> = if event.typ == FileChangeType::CREATED && is_directory(&path) {
@@ -1362,8 +1362,8 @@ impl ServerState {
         let mut includers: BTreeSet<Uri> = BTreeSet::new();
         for uri in &changed {
             if let Some(path) = file_path(uri) {
-                includers.extend(self.graph.includers_of(&path));
-                includers.extend(self.workspace_includers_of(&path));
+                includers.extend(self.graph.readers_of(&path));
+                includers.extend(self.workspace_readers_of(&path));
             }
         }
         let documents: Vec<&Uri> = changed
@@ -1408,7 +1408,7 @@ impl ServerState {
             .collect();
         let mut includers: BTreeSet<Uri> = BTreeSet::new();
         for path in &open {
-            includers.extend(self.workspace_includers_of(path));
+            includers.extend(self.workspace_readers_of(path));
         }
         let mut affected = BTreeSet::new();
         for includer in includers {
@@ -1433,12 +1433,12 @@ impl ServerState {
 
     /// The URI of every workspace document whose latest parse read the file
     /// at `path`.
-    fn workspace_includers_of(&self, path: &Path) -> Vec<Uri> {
+    fn workspace_readers_of(&self, path: &Path) -> Vec<Uri> {
         self.projects
             .values()
             .flat_map(|project| {
                 project
-                    .includers_of(path)
+                    .readers_of(path)
                     .into_iter()
                     .map(|doc_path| project.path_of(&doc_path))
             })
@@ -1643,8 +1643,8 @@ impl ServerState {
     }
 
     /// Whether the latest parse of any document read the file at `path`.
-    pub(super) fn is_included(&self, path: &Path) -> bool {
-        !self.graph.includers_of(path).is_empty() || !self.workspace_includers_of(path).is_empty()
+    pub(super) fn is_read(&self, path: &Path) -> bool {
+        !self.graph.readers_of(path).is_empty() || !self.workspace_readers_of(path).is_empty()
     }
 
     /// What is wrong with the file at `uri` for the other files that are the

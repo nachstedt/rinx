@@ -470,7 +470,7 @@ fn documents_with(
     let mut open = open.clone();
     for (path, text) in texts {
         changed.extend(project.doc_path_of(&path));
-        changed.extend(project.includers_of(&path));
+        changed.extend(project.readers_of(&path));
         if let Some(uri) = open.uri_of(&path).cloned().or_else(|| file_uri(&path)) {
             open.open(uri, 0, text);
         }

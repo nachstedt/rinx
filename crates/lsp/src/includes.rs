@@ -1,16 +1,18 @@
-//! Which open documents read which files, and what each file therefore shows.
+//! Which open documents include which files, and what each file therefore shows.
 //!
 //! Every open document is parsed on its own, and that parse may report on
 //! files it `.. include::`s. A file may be included by several open documents,
 //! and may itself be open — so what is published for a file is decided here,
 //! from the latest parse of every open document:
 //!
-//! - **A file some *other* open document reads shows what those documents found
-//!   in it**, merged and with duplicates removed. Its standalone parse is set
+//! - **A file some *other* open document includes shows what those documents
+//!   found in it**, merged and with duplicates removed. Its standalone parse is set
 //!   aside, because a fragment is not a document: on its own it lacks whatever
 //!   the includer defines before the `.. include::`, so it would report
 //!   problems the build never sees.
-//! - **Any other file shows its own parse**, as an open document always did.
+//! - **Any other file shows its own parse**, as an open document always did —
+//!   also one that another document reads without parsing it, as a
+//!   `.. literalinclude::` does: nothing was found in it there.
 //!
 //! Which documents count is "the open ones", so that choice depends on what the
 //! author has open until the server scans the workspace (roadmap step #4).
@@ -53,7 +55,7 @@ impl IncludeGraph {
     /// The open documents whose latest parse read the file at `path`, or a
     /// file under it when `path` is a directory.
     #[must_use]
-    pub fn includers_of(&self, path: &Path) -> Vec<Uri> {
+    pub fn readers_of(&self, path: &Path) -> Vec<Uri> {
         self.diagnoses
             .iter()
             .filter(|(_, diagnosis)| reads_at_or_under(&diagnosis.reads, path))
@@ -62,14 +64,16 @@ impl IncludeGraph {
     }
 
     /// The open documents whose diagnosis is what `uri` shows: the other
-    /// open documents reading it, or, when none does, its own.
+    /// open documents including it, or, when none does, its own.
     #[must_use]
     pub fn shown_from(&self, uri: &Uri) -> Vec<Uri> {
         let includers: Vec<Uri> = match file_path(uri) {
             Some(path) => self
                 .diagnoses
                 .iter()
-                .filter(|(producer, diagnosis)| *producer != uri && diagnosis.reads.contains(&path))
+                .filter(|(producer, diagnosis)| {
+                    *producer != uri && diagnosis.included.contains(&path)
+                })
                 .map(|(producer, _)| producer.clone())
                 .collect(),
             None => Vec::new(),
@@ -80,7 +84,13 @@ impl IncludeGraph {
         includers
     }
 
-    /// What to publish for `uri`: what the other open documents reading it
+    /// Whether another open document includes the file at `uri`.
+    #[must_use]
+    pub fn is_included(&self, uri: &Uri) -> bool {
+        self.shown_from(uri).iter().any(|producer| producer != uri)
+    }
+
+    /// What to publish for `uri`: what the other open documents including it
     /// found there, or, when none does, its own diagnosis.
     #[must_use]
     pub fn diagnostics_for(&self, uri: &Uri) -> Vec<lsp_types::Diagnostic> {
@@ -105,13 +115,18 @@ impl IncludeGraph {
     }
 
     /// The URIs whose published diagnostics `diagnosis` contributes to: every
-    /// file it reported on, and every open document whose file it read —
-    /// reading one is what sets that document's standalone parse aside.
+    /// file it reported on, and every open document whose file it included —
+    /// including one is what sets that document's standalone parse aside.
     fn affected_by(&self, diagnosis: &DocumentDiagnosis) -> BTreeSet<Uri> {
-        let read_open = self.diagnoses.keys().filter(|producer| {
-            file_path(producer).is_some_and(|path| diagnosis.reads.contains(&path))
+        let included_open = self.diagnoses.keys().filter(|producer| {
+            file_path(producer).is_some_and(|path| diagnosis.included.contains(&path))
         });
-        diagnosis.by_uri.keys().chain(read_open).cloned().collect()
+        diagnosis
+            .by_uri
+            .keys()
+            .chain(included_open)
+            .cloned()
+            .collect()
     }
 }
 
@@ -131,8 +146,8 @@ mod tests {
         }
     }
 
-    /// A diagnosis reporting `findings` per URI, having read `reads`.
-    fn diagnosis(findings: &[(&str, &[&str])], reads: &[&str]) -> DocumentDiagnosis {
+    /// A diagnosis reporting `findings` per URI, having included `included`.
+    fn diagnosis(findings: &[(&str, &[&str])], included: &[&str]) -> DocumentDiagnosis {
         DocumentDiagnosis {
             by_uri: findings
                 .iter()
@@ -140,7 +155,16 @@ mod tests {
                     (uri(target), messages.iter().map(|m| finding(m)).collect())
                 })
                 .collect(),
-            reads: reads.iter().map(PathBuf::from).collect(),
+            reads: included.iter().map(PathBuf::from).collect(),
+            included: included.iter().map(PathBuf::from).collect(),
+        }
+    }
+
+    /// A diagnosis finding nothing in `producer`, which only shows `shown`.
+    fn showing(producer: &str, shown: &str) -> DocumentDiagnosis {
+        DocumentDiagnosis {
+            reads: BTreeSet::from([PathBuf::from(shown)]),
+            ..diagnosis(&[(producer, &[])], &[])
         }
     }
 
@@ -202,6 +226,8 @@ mod tests {
         // When / Then
         assert_eq!(graph.shown_from(&uri(PART)), [uri(INDEX)]);
         assert_eq!(graph.shown_from(&uri(INDEX)), [uri(INDEX)]);
+        assert!(graph.is_included(&uri(PART)));
+        assert!(!graph.is_included(&uri(INDEX)));
     }
 
     #[test]
@@ -245,7 +271,7 @@ mod tests {
     }
 
     #[test]
-    fn test_record_reports_an_open_document_it_reads() {
+    fn test_record_reports_an_open_document_it_includes() {
         // Given a fragment that is open
         let mut graph = IncludeGraph::default();
         graph.record(uri(PART), diagnosis(&[(PART, &["standalone"])], &[]));
@@ -284,17 +310,17 @@ mod tests {
     }
 
     #[test]
-    fn test_includers_of_lists_the_documents_that_read_a_file() {
+    fn test_readers_of_lists_the_documents_that_read_a_file() {
         // Given
         let mut graph = IncludeGraph::default();
         graph.record(uri(INDEX), diagnosis(&[(INDEX, &[])], &["/docs/part.rst"]));
         graph.record(uri(GUIDE), diagnosis(&[(GUIDE, &[])], &[]));
 
         // When
-        let includers = graph.includers_of(Path::new("/docs/part.rst"));
+        let readers = graph.readers_of(Path::new("/docs/part.rst"));
 
         // Then
-        assert_eq!(includers, vec![uri(INDEX)]);
+        assert_eq!(readers, vec![uri(INDEX)]);
     }
 
     #[test]
@@ -325,5 +351,39 @@ mod tests {
 
         // Then
         assert_eq!(shown, vec![finding("cycle")]);
+    }
+
+    #[test]
+    fn test_a_document_that_another_only_shows_keeps_its_own_diagnosis() {
+        // Given
+        let mut graph = IncludeGraph::default();
+        graph.record(uri(PART), diagnosis(&[(PART, &["own"])], &[]));
+
+        // When
+        let affected = graph.record(uri(INDEX), showing(INDEX, "/docs/part.rst"));
+
+        // Then — though a change to it still reaches the one showing it
+        assert_eq!(affected, BTreeSet::from([uri(INDEX)]));
+        assert_eq!(graph.diagnostics_for(&uri(PART)), vec![finding("own")]);
+        assert_eq!(
+            graph.readers_of(Path::new("/docs/part.rst")),
+            vec![uri(INDEX)]
+        );
+    }
+
+    #[test]
+    fn test_a_document_one_includes_and_another_shows_is_shown_from_the_includer() {
+        // Given
+        let mut graph = IncludeGraph::default();
+        graph.record(uri(PART), diagnosis(&[(PART, &["standalone"])], &[]));
+        graph.record(uri(INDEX), showing(INDEX, "/docs/part.rst"));
+        graph.record(
+            uri(GUIDE),
+            diagnosis(&[(PART, &["in part"])], &["/docs/part.rst"]),
+        );
+
+        // When / Then
+        assert_eq!(graph.shown_from(&uri(PART)), [uri(GUIDE)]);
+        assert_eq!(graph.diagnostics_for(&uri(PART)), vec![finding("in part")]);
     }
 }

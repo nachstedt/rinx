@@ -35,7 +35,8 @@ pub(super) fn parse_warning(line: &str, document: &Path) -> Option<(PathBuf, Fin
 }
 
 /// The finding behind the rest of a warning line after `path:`, which is
-/// either ` code: message` (no position) or `line:column: code: message`.
+/// either ` code: message` (no position) or `line:column: code: message`, the
+/// column followed by ` (included from page)` in an included file.
 pub(super) fn parse_warning_location(rest: &str) -> Finding {
     if let Some(positionless) = rest.strip_prefix(' ') {
         let code = positionless.split(": ").next().unwrap_or_default();
@@ -44,7 +45,8 @@ pub(super) fn parse_warning_location(rest: &str) -> Finding {
     }
     let mut parts = rest.splitn(3, ':');
     let line: u32 = parts.next().and_then(|n| n.parse().ok()).expect("a line");
-    let column: u32 = parts.next().and_then(|n| n.parse().ok()).expect("a column");
+    let column = parts.next().and_then(|place| place.split(' ').next());
+    let column: u32 = column.and_then(|n| n.parse().ok()).expect("a column");
     let code = parts
         .next()
         .and_then(|after| after.trim_start().split(": ").next())

@@ -4,7 +4,6 @@
 use lsp_types::Uri;
 
 use super::state::ServerState;
-use crate::uri::file_path;
 
 impl ServerState {
     /// Whether the open file at `uri` is Markdown that no project holds and
@@ -16,9 +15,7 @@ impl ServerState {
     pub(super) fn is_foreign_markdown(&self, uri: &Uri) -> bool {
         self.scan.is_none()
             && self.tracked.get(uri).is_some_and(|tracked| {
-                tracked.project.is_none()
-                    && self.is_markdown(uri)
-                    && !file_path(uri).is_some_and(|path| self.is_included(&path))
+                tracked.project.is_none() && self.is_markdown(uri) && !self.graph.is_included(uri)
             })
     }
 }
@@ -33,10 +30,12 @@ mod tests {
 
     const PAGE: &str = "# Title\n\n```{note}\nText\n```\n";
 
-    /// A project in `docs/`, whose page includes `part.md`, with a README and
-    /// a change log in reStructuredText outside it; every file is open.
+    /// A project in `docs/`, whose page includes `part.md` and shows the source
+    /// of a README outside it, beside a change log in reStructuredText; every
+    /// file is open.
     fn opened(name: &str) -> (Workspace, ServerState) {
-        let index = "# Home\n\n```{include} ../part.md\n```\n";
+        let index = "# Home\n\n```{include} ../part.md\n```\n\n\
+                     ```{literalinclude} ../README.md\n```\n";
         let files = [
             ("README.md", PAGE),
             ("part.md", PAGE),
@@ -61,7 +60,7 @@ mod tests {
     }
 
     #[test]
-    fn test_only_markdown_that_nothing_reads_is_foreign() {
+    fn test_only_markdown_that_nothing_includes_is_foreign() {
         // Given
         let (workspace, state) = opened("foreign_which");
 
