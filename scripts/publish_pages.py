@@ -13,6 +13,8 @@ directory (docs/decisions/024-versioned-docs.md):
 Each version directory holds //docs:site at its root and //examples:site under
 `example-site/`, and the benchmark sites CI rendered, if any, under
 `benchmarks/<name>/` — kept on main, the previews and the newest release only.
+Previews give way when the site outgrows its budget, so that they never keep
+main or a release from being deployed.
 Everything outside the version directories is derived from them and
 regenerated on every run, so no run has to know what an earlier one wrote.
 
@@ -24,7 +26,7 @@ regenerated from the tree anyway, so re-applying the change is always exact.
     python3 scripts/publish_pages.py publish --pages-dir _pages \
         --base-url https://nachstedt.github.io/rinx/ --slot main \
         --docs bazel-bin/docs/site_site_out --examples bazel-bin/examples/site_site_out \
-        --benchmarks-dir _benchmarks
+        --benchmarks-dir _benchmarks --open 41 43
     python3 scripts/publish_pages.py remove --pages-dir _pages \
         --base-url https://nachstedt.github.io/rinx/ --slot pr/42
     python3 scripts/publish_pages.py prune-previews --pages-dir _pages \
@@ -83,6 +85,27 @@ BENCHMARKS_DIR = "benchmarks"
 BENCHMARK_REPORT = "report.txt"
 BENCHMARK_ENTRY = "entry.txt"
 BENCHMARK_NAME_PATTERN = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
+
+# What the branch may hold before previews are cut down. GitHub documents 1 GB
+# as the most a published site may have, and stops deploying it altogether at
+# some size above that:
+# https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits
+SITE_BUDGET_BYTES = 900_000_000
+# The most one preview may have, about twice what it does have: a pull request
+# chooses what it uploads, and must not cost all the others their previews.
+PREVIEW_MAX_BYTES = 200_000_000
+
+# Replaces a preview's benchmark sites when they are dropped to save room. The
+# link leads from pr/<N>/benchmarks/ to those of main.
+DROPPED_BENCHMARKS_PAGE = """\
+<!doctype html>
+<meta charset="utf-8">
+<title>Benchmarks</title>
+<h1>Benchmarks</h1>
+<p>This preview's benchmark sites were removed to make room for others. The
+pull request's next CI run publishes them again; until then, see
+<a href="../../../main/benchmarks/index.html">those of main</a>.</p>
+"""
 
 RELEASE_PATTERN = re.compile(r"v(\d+)\.(\d+)\.(\d+)")
 PREVIEW_PATTERN = re.compile(r"pr/([1-9]\d*)")
@@ -410,6 +433,93 @@ def stale_previews(root: Path, open_numbers: set[int]) -> list[Slot]:
     ]
 
 
+def remove_stale_previews(root: Path, open_numbers: set[int]) -> None:
+    """Deletes the preview of every pull request not in `open_numbers`."""
+    for slot in stale_previews(root, open_numbers):
+        print(f"Removing {slot.path}")
+        remove_slot(root, slot, force=False)
+
+
+def site_size(root: Path) -> int:
+    """The bytes of every file below `root`, leaving out a repository's `.git`."""
+    return sum(
+        (root / relative).stat().st_size
+        for relative in walk_files(root)
+        if relative.parts[0] != ".git"
+    )
+
+
+def drop_preview_benchmarks(preview: Path) -> None:
+    """Replaces a preview's benchmark sites with a page leading to those of main."""
+    benchmarks = preview / BENCHMARKS_DIR
+    shutil.rmtree(benchmarks)
+    benchmarks.mkdir()
+    (benchmarks / "index.html").write_text(DROPPED_BENCHMARKS_PAGE, encoding="utf-8")
+
+
+def refuse_oversized_preview(root: Path, published: Slot, budget: int) -> None:
+    """Checks that `published`, already placed below `root`, can stay if it is a preview.
+
+    Called before `trim_previews`, which would otherwise remove every other
+    preview for its sake, and then this one.
+
+    Raises:
+        PublishError: `published` is a preview larger than one may be, or too
+            large to fit into `budget` beside main and the releases even
+            without its benchmark sites.
+
+    """
+    if published.kind is not SlotKind.PREVIEW:
+        return
+    preview = root / published.path
+    size = site_size(preview)
+    if size > PREVIEW_MAX_BYTES:
+        msg = f"{published.path} has {size} bytes; a preview may have {PREVIEW_MAX_BYTES}"
+        raise PublishError(msg)
+    benchmarks = preview / BENCHMARKS_DIR
+    if benchmarks.is_dir():
+        size += len(DROPPED_BENCHMARKS_PAGE.encode()) - site_size(benchmarks)
+    room = budget - (site_size(root) - site_size(root / PREVIEWS_DIR))
+    if size > room:
+        msg = (
+            f"{published.path} has {size} bytes without its benchmarks, and main and "
+            f"the releases leave room for {max(room, 0)}"
+        )
+        raise PublishError(msg)
+
+
+def trim_previews(root: Path, published: Slot | None, budget: int) -> None:
+    """Cuts previews down until everything below `root` fits into `budget` bytes.
+
+    Their benchmark sites go first, being nearly all of a preview's size, and
+    whole previews only when that is not enough. Either way the lowest pull
+    request number loses its own first, and `published`, the slot this
+    run writes, last. main and the releases are never touched.
+    """
+    slots = [Slot(SlotKind.PREVIEW, f"{PREVIEWS_DIR}/{number}") for number in list_previews(root)]
+    # Stable, so the others stay in the order of their numbers.
+    slots.sort(key=lambda slot: slot == published)
+    size = site_size(root)
+    for slot in slots:
+        benchmarks = root / slot.path / BENCHMARKS_DIR
+        if size <= budget:
+            return
+        # A page of its own is all that is left once they were dropped.
+        if benchmarks.is_dir() and any(entry.is_dir() for entry in benchmarks.iterdir()):
+            print(f"Dropping the benchmarks of {slot.path} to save room")
+            size -= site_size(benchmarks)
+            drop_preview_benchmarks(root / slot.path)
+            size += site_size(benchmarks)
+    for slot in slots:
+        if size <= budget:
+            return
+        print(f"Removing {slot.path} to save room")
+        size -= site_size(root / slot.path)
+        remove_slot(root, slot, force=False)
+    if size > budget:
+        print(f"::warning::The site has {size} bytes without any preview; its budget is {budget}.")
+
+
 def is_version_directory(entry: Path) -> bool:
     """Whether `entry`, at the branch's root, holds published builds rather than derived files."""
     return entry.is_dir() and (
@@ -618,6 +728,13 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
         type=Path,
         help="a directory of exported benchmark sites, each published under benchmarks/<name>/",
     )
+    publish.add_argument(
+        "--open",
+        type=int,
+        nargs="*",
+        metavar="NUMBER",
+        help="the open pull requests; the previews of all others are removed, or none without it",
+    )
     publish.add_argument("--force", action="store_true")
 
     remove = commands.add_parser("remove", help="remove a version slot")
@@ -659,7 +776,8 @@ def run(args: argparse.Namespace) -> None:
             args.examples.resolve(),
             read_benchmark_sites(args.benchmarks_dir and args.benchmarks_dir.resolve()),
         )
-        change = publishing(slot, build, base_url, force=args.force)
+        open_numbers = None if args.open is None else set(args.open)
+        change = publishing(slot, build, base_url, force=args.force, open_numbers=open_numbers)
         message = f"Publish {slot.path}"
     else:
         change = removing(slot, base_url, force=args.force)
@@ -667,12 +785,22 @@ def run(args: argparse.Namespace) -> None:
     publish_change(repo, change, message)
 
 
-def publishing(slot: Slot, build: Build, base_url: str, *, force: bool) -> Callable[[Path], object]:
-    """The change publishing `build` into `slot`."""
+def publishing(
+    slot: Slot, build: Build, base_url: str, *, force: bool, open_numbers: set[int] | None
+) -> Callable[[Path], object]:
+    """The change publishing `build` into `slot`, and cleaning up the previews.
+
+    Those of pull requests not in `open_numbers` are removed in the same
+    commit, unless it is None: which are open is not known then.
+    """
 
     def change(root: Path) -> None:
+        if open_numbers is not None:
+            remove_stale_previews(root, open_numbers)
         place_build(root, slot, build, force=force)
         refresh_derived_files(root, base_url)
+        refuse_oversized_preview(root, slot, SITE_BUDGET_BYTES)
+        trim_previews(root, slot, SITE_BUDGET_BYTES)
 
     return change
 
@@ -691,10 +819,9 @@ def pruning(open_numbers: set[int], base_url: str) -> Callable[[Path], object]:
     """The change removing the preview of every pull request not in `open_numbers`."""
 
     def change(root: Path) -> None:
-        for slot in stale_previews(root, open_numbers):
-            print(f"Removing {slot.path}")
-            remove_slot(root, slot, force=False)
+        remove_stale_previews(root, open_numbers)
         refresh_derived_files(root, base_url)
+        trim_previews(root, None, SITE_BUDGET_BYTES)
 
     return change
 

@@ -6,8 +6,9 @@
 # and `pull_request` holds no write access for a pull request from a fork. A
 # sweep needs neither. It runs the default branch's code and takes nothing from
 # any pull request, only the list of open ones, so it also catches up on a
-# cleanup that was missed. A preview stays up to a day after its pull request
-# closes.
+# cleanup that was missed. Every publish (pages.yml, pages-preview.yml) sweeps
+# the same way, so after a merge the preview is usually gone once main is
+# published; this run covers the days without one.
 #
 # A preview published between the listing and this run's push is removed with
 # the rest; its pull request's next CI run publishes it again.

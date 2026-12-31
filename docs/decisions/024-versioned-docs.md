@@ -43,7 +43,7 @@ What other projects do:
 /latest/                redirects into the newest release
 /vX.Y.Z/                one per release, immutable
 /main/                  rebuilt on every merge to main
-/pr/<N>/                one per open pull request, removed within a day after it closes
+/pr/<N>/                one per open pull request, removed by the next publish or daily sweep after it closes
 /docs/…, /example-site/…  redirects for the URLs published before this
 ```
 
@@ -53,7 +53,7 @@ the two roots leading to the site's front page, which is where the switcher
 lands when a page does not exist in the version switched to.
 
 Since CI started running the benchmarks, `main/`, every `pr/<N>/` and the
-**newest release only** also hold the two benchmark corpora's rendered sites
+**newest release only** also hold the benchmark corpora's rendered sites
 under `benchmarks/<name>/`, with a landing page at `benchmarks/index.html`.
 They are a comparison point — how this version renders someone else's
 documentation — and only those three are worth comparing against, so the
@@ -78,12 +78,13 @@ Until a release is published, all of these lead to `main/`.
 
 The branch is storage, not history. A scheduled job squashes it into a single
 orphan commit monthly, so pull-request churn does not accumulate. One build is
-about 7 MB, almost all of it the example site — plus about 70 MB of benchmark
-sites, nearly all of it CPython's, for main, each open preview and the newest
-release. Pages refuses a site over 1 GB, which is why an older release keeps
-no benchmarks: that way their cost does not grow with the release count, only
-with the number of open pull requests. ADR-031 is how they got that small;
-CPython's site alone was 612 MB before the sidebar collapsed.
+about 6 MB, most of it the documentation — plus about 104 MB of benchmark
+sites, 71 MB of it CPython's, for main, each open preview and the newest
+release. GitHub documents 1 GB as the most a site may have, which is why an
+older release keeps no benchmarks: that way their cost does not grow with the release count, only
+with the number of open pull requests, which the size budget (§2) bounds.
+ADR-031 is how they got that small; CPython's site alone was 612 MB before the
+sidebar collapsed.
 
 ### 2. One script writes the branch
 
@@ -103,13 +104,31 @@ retry — up to ten attempts, each after a random wait growing with the attempt
 longer `main`'s tip publishes nothing, so a run finishing late cannot put an
 older `main/` back.
 
+**Previews give way to `main/` and the releases.** GitHub documents
+[1 GB as the most a published site may have](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits).
+In December 2026 it still deployed 3 GB but refused more than 10 GB, and 113
+previews of about 100 MB kept `main/` from being deployed. So every publish
+and sweep ends by cutting the previews down until the whole branch fits into
+900 MB: first the benchmark sites, about 95 % of a preview, from the lowest
+pull-request number up, and whole previews only when none are left. The
+preview just published comes last. `main/` and the releases are never cut. A
+preview's `benchmarks/index.html`, which the pull request's comment links,
+then leads to `main/`'s, until its next CI run publishes them again. That is
+room for about five previews with benchmarks, or a hundred without.
+
+A preview over 200 MB, or one that does not fit beside `main/` and the
+releases even without its benchmarks, is refused before anything is cut: the
+run fails, and the branch and the pull request's comment stay as they were.
+A pull request chooses what it uploads, so it must not cost all others their
+previews.
+
 | Trigger | Writes |
 |---|---|
 | CI succeeded on `main` (`pages.yml`) | `main/`, with the benchmark sites CI rendered |
 | the release workflow's `finalize` succeeded | `vX.Y.Z/` (and so `latest/`) |
 | `workflow_dispatch` with a tag | the same, to backfill a release (first: `v0.1.0`) |
 | CI succeeded on a pull request | `pr/<N>/`, with CI's benchmark sites, and a sticky comment linking it |
-| daily | removes `pr/<N>/` of every pull request no longer open |
+| daily, and with each publish above | removes `pr/<N>/` of every pull request no longer open |
 | monthly | squashes the branch |
 
 ### 3. Previews are built unprivileged and published privileged
@@ -121,13 +140,17 @@ number, as an artifact. A separate workflow triggered by `workflow_run`
 downloads that artifact and publishes it. It holds write permissions, but it
 never checks out or runs the pull request's code; it only copies static files.
 
-The cleanup is a daily sweep, not a reaction to a pull request closing. It
+The cleanup is a sweep, not a reaction to a pull request closing. It
 first used `pull_request_target`, which GitHub's default Actions policy has
 blocked on public repositories since December 2026, and `pull_request` holds
 no write access for a fork's pull request. The sweep runs the default branch's
 code and takes nothing from any pull request, only the list of open ones, from
-which it removes every other `pr/<N>/`. A preview therefore outlives its pull
-request by up to a day, and a cleanup that failed is caught up on the next run.
+which it removes every other `pr/<N>/`. It runs daily and as part of every
+publish, in the same commit, since each push deploys the whole site again and
+GitHub asks for at most ten such builds an hour. After a merge, the publish of
+`main/` therefore removes the preview; one closed on a quiet day outlives its
+pull request by up to a day. A publish that cannot list the open pull requests
+publishes without sweeping, and the next run catches up.
 
 On a pull request from a fork, CI runs the fork's own workflow files, so
 the artifact is entirely the fork's to choose. The files are acceptable: they are
@@ -190,5 +213,5 @@ The script:
   has no login, so a pull request's HTML can do nothing there that it could
   not do on any other page.
 - Each preview is an ordinary directory, so it can be linked, archived and
-  reviewed like the released site. The price is the branch's size, which the
-  monthly squash bounds.
+  reviewed like the released site. The price is the branch's size: the budget
+  bounds its tree, and the monthly squash its history.

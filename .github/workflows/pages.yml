@@ -10,7 +10,8 @@
 # Each version holds //docs:site at its root, //examples:site under
 # example-site/, and the benchmark sites (benchmarks.yml) under benchmarks/;
 # scripts/publish_pages.py regenerates latest/, versions.json and the
-# redirects around them, and drops a superseded release's benchmarks/.
+# redirects around them, and drops a superseded release's benchmarks/ and the
+# previews (pages-preview.yml) of pull requests closed since.
 #
 # The benchmark sites are not rebuilt here when CI already rendered them for
 # this commit: after CI on main they come from that run, and for a release from
@@ -137,6 +138,8 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: write
+      # Which previews to keep.
+      pull-requests: read
     # No concurrency group: GitHub keeps one pending run per group and cancels
     # the rest, which could drop a release's publish behind a preview's. The
     # publisher retries a push that lost a race instead.
@@ -176,12 +179,25 @@ jobs:
       env:
         FORCE: ${{ inputs.force && '--force' || '' }}
         BASE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
-      run: >-
-        python3 "$RUNNER_TEMP/publish_pages.py" publish
-        --pages-dir .
-        --base-url "$BASE_URL"
-        --slot "$VERSION"
-        --docs "$RUNNER_TEMP/sites/docs"
-        --examples "$RUNNER_TEMP/sites/examples"
-        --benchmarks-dir "$RUNNER_TEMP/sites/benchmarks"
-        $FORCE
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        # The previews of closed pull requests are removed in the same commit,
+        # since every push to gh-pages deploys the whole site again. Without
+        # the list, this publishes all the same and leaves them to the daily
+        # cleanup.
+        prune=()
+        if open=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls?state=open&per_page=100" --jq '.[].number'); then
+          # shellcheck disable=SC2206 # one argument per number
+          prune=(--open $open)
+        else
+          echo "::warning::Could not list the open pull requests; removing no previews."
+        fi
+        python3 "$RUNNER_TEMP/publish_pages.py" publish \
+          --pages-dir . \
+          --base-url "$BASE_URL" \
+          --slot "$VERSION" \
+          --docs "$RUNNER_TEMP/sites/docs" \
+          --examples "$RUNNER_TEMP/sites/examples" \
+          --benchmarks-dir "$RUNNER_TEMP/sites/benchmarks" \
+          "${prune[@]}" \
+          $FORCE
