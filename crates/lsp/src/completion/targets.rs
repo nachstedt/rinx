@@ -38,16 +38,29 @@ pub fn is_scoped(reference: &InlineNode) -> bool {
     )
 }
 
+/// How much of a text a probe parses.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum ProbeEnd {
+    /// Up to the cursor's line.
+    Line,
+    /// Up to the next blank line: all that inline markup can span.
+    Paragraph,
+    /// Every line, for a templated document a cut could break.
+    Document,
+}
+
 /// The text a probe of the line `line_index` of `text` parses: the lines
-/// above it, then `closed` in its place — or, `whole`, every line with
-/// `closed` in its place, for a templated document a cut could break.
+/// above it, `closed` in its place, and the lines below it up to `end`.
 #[must_use]
-pub fn probe_text(text: &str, line_index: usize, closed: &str, whole: bool) -> String {
+pub fn probe_text(text: &str, line_index: usize, closed: &str, end: ProbeEnd) -> String {
     let mut probe = String::with_capacity(text.len());
     for (at, line) in text.lines().enumerate() {
         if at == line_index {
             probe.push_str(closed);
-        } else if at < line_index || whole {
+        } else if at < line_index
+            || end == ProbeEnd::Document
+            || (end == ProbeEnd::Paragraph && !line.trim().is_empty())
+        {
             probe.push_str(line);
         } else {
             break;
@@ -147,16 +160,25 @@ mod tests {
     fn test_probe_text_closes_the_line_and_drops_what_follows() {
         // When / Then
         assert_eq!(
-            probe_text("a\n:ref:`in\nc\n", 1, ":ref:`x`", false),
+            probe_text("a\n:ref:`in\nc\n", 1, ":ref:`x`", ProbeEnd::Line),
             "a\n:ref:`x`\n"
         );
     }
 
     #[test]
-    fn test_probe_text_keeps_every_line_when_whole() {
+    fn test_probe_text_ends_a_paragraph_at_a_blank_line() {
         // When / Then
         assert_eq!(
-            probe_text("a\n:ref:`in\nc", 1, ":ref:`x`", true),
+            probe_text("a\n\nb\nc\n  \nd", 2, "x", ProbeEnd::Paragraph),
+            "a\n\nx\nc\n"
+        );
+    }
+
+    #[test]
+    fn test_probe_text_keeps_every_line_of_a_document() {
+        // When / Then
+        assert_eq!(
+            probe_text("a\n:ref:`in\nc", 1, ":ref:`x`", ProbeEnd::Document),
             "a\n:ref:`x`\nc\n"
         );
     }

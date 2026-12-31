@@ -4,7 +4,7 @@
 - `server/` follows the pure/IO split: handlers map state plus one message to the messages to send, tested directly and over `Connection::memory()`; `run.rs` is the thin loop.
 - `position.rs` is the one place rinx's 1-based columns become the protocol's 0-based UTF-16/UTF-32 ones.
 - `strictness.rs` is the one place a diagnostic's severity is decided, keyed on `DiagnosticSubject`, never the message.
-- Completion in Markdown asks the parser what stands at the cursor (`completion/markdown/`): the line is finished in place and parsed below the text above it. Do not decide it from the characters alone. What completes in one format has a twin in `server/markdown_completion_tests.rs`.
+- Completion in Markdown asks the parser what stands at the cursor (`completion/markdown/`): the line is finished in place and parsed with the text above it, and with the rest of its paragraph where code may end below. Do not decide it from the characters alone. What completes in one format has a twin in `server/markdown_completion_tests.rs`.
 - A rename is offered only after each file it changes was parsed again and reads as before but for the name (`server/renames.rs`), and each link of the project was resolved with the new texts and leads where it did (`project/index/link_change.rs`): ask that, not which kinds of things a name may clash with. A new place that writes a name gets a `NameForm`, not an exception there.
 - An editor hands the server every README. `server/foreign.rs` decides which Markdown is none of rinx's, and requests about it are answered with `null` in one place (`handle_request`), not in each feature.
 - The server never touches the network. Inventories are fetched by the client on request, and only when it opts in.

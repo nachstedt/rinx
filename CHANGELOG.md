@@ -341,6 +341,7 @@ incompatible ways.
   reStructuredText.
 - Completing the target of a role that is not closed yet leaves the text up to the
   next role or literal on the line. It was deleted.
+- No roles or targets are offered in an ``` ``literal`` ``` that starts on a line above.
 - The quick fix writing a `.. noqa:` for a finding inside a `.. figure::`,
   `.. table::`, `.. rst-example::` or `.. myst-example::` writes it above the
   directive. Inside, it took the place of the caption, made the table malformed or

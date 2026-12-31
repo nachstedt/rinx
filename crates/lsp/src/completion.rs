@@ -30,7 +30,7 @@ mod role_name_context;
 mod role_name_items;
 mod targets;
 
-pub use context::{RoleContext, WrittenRole, role_at};
+pub use context::{RoleContext, WrittenRole, is_probed_in_literal, role_at};
 pub use directive_context::{
     DirectiveContext, FenceRest, ValueContext, directive_at, identity_marker_line, on_option_marker,
 };
@@ -41,10 +41,11 @@ pub use file_items::file_items;
 pub use markdown::{
     Destination, DestinationContext, Opened, ProbedLink, embedded_rst, front_matter_at,
     front_matter_items, identity_line, is_fence_closed, is_readable_name, language_items,
-    longer_fences_around, markdown_role_insertion, openings, option_line, probed_link,
-    scheme_items, substitution_items, written_destination, written_value,
+    line_without_closers, longer_fences_around, longest_backtick_run, markdown_role_insertion,
+    openings, option_line, probed_link, scheme_items, substitution_items, written_destination,
+    written_value,
 };
 pub use noqa_codes::{noqa_code_at, noqa_code_items};
 pub use role_name_context::{RoleNameContext, role_name_at};
 pub use role_name_items::{RoleVocabulary, role_name_insertion, role_name_items};
-pub use targets::{PLACEHOLDER, TargetQuestion, is_scoped, probe_text, target_items};
+pub use targets::{PLACEHOLDER, ProbeEnd, TargetQuestion, is_scoped, probe_text, target_items};

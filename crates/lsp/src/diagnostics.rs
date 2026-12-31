@@ -149,15 +149,6 @@ pub fn parse_prefix(
     .0
 }
 
-/// `text` up to the end of its line `line` (0-based): what a probe of the
-/// cursor's line parses, the whole text when it has fewer lines.
-#[must_use]
-pub fn text_through_line(text: &str, line: usize) -> &str {
-    text.match_indices('\n')
-        .nth(line)
-        .map_or(text, |(end, _)| &text[..=end])
-}
-
 /// What `parse` returns under the context the document at `uri` is parsed
 /// in — its project's settings, its files through the overlay, its prolog
 /// and epilog — together with every file the parse read.
@@ -1753,14 +1744,6 @@ mod tests {
         )
         .remove(&index)
         .unwrap_or_default()
-    }
-
-    #[test]
-    fn test_text_through_line_ends_after_that_line() {
-        // When / Then
-        assert_eq!(text_through_line("a\nb\nc\n", 1), "a\nb\n");
-        assert_eq!(text_through_line("a\nb", 1), "a\nb");
-        assert_eq!(text_through_line("a\n", 4), "a\n");
     }
 
     #[test]

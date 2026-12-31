@@ -2,8 +2,11 @@
 //!
 //! [`openings`] reads the line alone, so it only says what is worth asking. Each
 //! [`Opening`] has the line that finishes the markup, whatever stands behind it
-//! staying there, and [`Opening::is_read_in`] tells from a parse with that line
+//! staying there, as do the backticks of what is replaced: they may end code that
+//! started before it. And [`Opening::is_read_in`] tells from a parse with that line
 //! whether the parser reads it as what it was taken for.
+
+use std::collections::BTreeSet;
 
 use rinx_ast::{
     AssetUri, BlockKind, Child, Document, InlineNode, MarkdownTarget, Position, TokenKind,
@@ -19,7 +22,7 @@ use crate::completion::directive_context::{
     DirectiveContext, FenceNameContext, FenceRest, file_argument,
 };
 use crate::completion::role_name_context::RoleNameContext;
-use crate::completion::targets;
+use crate::completion::targets::{self, ProbeEnd};
 
 /// What a finished line has for the destination of a link: a file no project
 /// has, by which its node is found.
@@ -59,8 +62,22 @@ pub enum ProbedLink {
 }
 
 impl Opening {
-    /// Whether `parsed`, a text ending in the finished line, which is its line
-    /// `line` from 0, has there what this was taken for.
+    /// How much of the text the parse has to have: a fence is read by its line,
+    /// but what stands in a paragraph may be in code or math that ends below.
+    #[must_use]
+    pub const fn probe_end(&self) -> ProbeEnd {
+        match self.opened {
+            Opened::Directive(_) | Opened::Language(_) => ProbeEnd::Line,
+            Opened::Target(_)
+            | Opened::Destination(_)
+            | Opened::Substitution(_)
+            | Opened::RoleName(_) => ProbeEnd::Paragraph,
+        }
+    }
+
+    /// Whether `parsed`, a text with the finished line for its line `line`, from
+    /// 0, and as much below it as [`Self::probe_end`] says, has there what this
+    /// was taken for.
     #[must_use]
     pub fn is_read_in(&self, parsed: &PrefixParse, line: usize) -> bool {
         let number = |at: usize| u32::try_from(at + 1).unwrap_or(u32::MAX);
@@ -87,13 +104,15 @@ impl Opening {
 
 /// What the characters of `line` before `cursor` may open, what is most likely
 /// first. A substitution stands between two of each of `delimiters`.
-/// `is_closed` says whether a directive that `line` opens has its closing fence.
+/// `is_closed` says whether a directive that `line` opens has its closing fence,
+/// and `longest_run` how many backticks stand in a row at most in the text.
 #[must_use]
 pub fn openings(
     line: &str,
     cursor: usize,
     delimiters: (char, char),
     is_closed: bool,
+    longest_run: usize,
 ) -> Vec<Opening> {
     let chars: Vec<char> = line.chars().collect();
     let cursor = cursor.min(chars.len());
@@ -103,7 +122,7 @@ pub fn openings(
         role_target(&chars, cursor),
         inline_destination(&chars, cursor),
         substitution(&chars, cursor, delimiters),
-        role_name(&chars, cursor),
+        role_name(&chars, cursor, longest_run + 1),
         autolink(&chars, cursor),
         definition(&chars, cursor),
         language(&chars, cursor),
@@ -145,6 +164,13 @@ pub fn probed_link(document: &Document) -> Option<ProbedLink> {
     found
 }
 
+/// How many backticks stand in a row in `text` at most.
+#[must_use]
+pub fn longest_backtick_run(text: &str) -> usize {
+    let runs = text.split(|c| c != '`').map(str::len);
+    runs.max().unwrap_or_default()
+}
+
 fn text(chars: &[char]) -> String {
     chars.iter().collect()
 }
@@ -168,17 +194,62 @@ fn name_brace(chars: &[char], cursor: usize) -> Option<usize> {
     (chars[brace] == '{').then_some(brace)
 }
 
+/// Where the characters end that stand behind `from`, if they are nothing but the
+/// `character` of the fence: an editor that closes what is typed put them there.
+fn paired_end(chars: &[char], from: usize, character: char) -> Option<usize> {
+    let rest = &chars[from..];
+    let is_paired = rest.iter().all(|&c| c == character || c.is_whitespace());
+    let last = rest.iter().rposition(|c| !c.is_whitespace());
+    is_paired.then(|| from + last.map_or(0, |at| at + 1))
+}
+
+/// What a finished line has for what stands behind `from`, on the line of a fence
+/// of `length` times `character`: nothing for what an editor put there by itself.
+/// Backticks among the rest make the line text, and code if as many close it.
+fn finished_info(chars: &[char], from: usize, character: char, length: usize) -> String {
+    if paired_end(chars, from, character).is_some() {
+        return String::new();
+    }
+    let rest = text(&chars[from..]);
+    let rest = rest.trim();
+    let before = rest.trim_end_matches('`');
+    let kept = if rest.len() - before.len() == length {
+        rest
+    } else {
+        before
+    };
+    // Apart from the name, which it would go on.
+    format!(" {kept}")
+}
+
+/// `line` with a finished name for the one typed at `cursor` behind a fence, if an
+/// editor closed that by itself: what it wrote keeps the parser from finding the
+/// end of the block.
+#[must_use]
+pub fn line_without_closers(line: &str, cursor: usize) -> Option<String> {
+    let chars: Vec<char> = line.chars().collect();
+    let cursor = cursor.min(chars.len());
+    let brace = name_brace(&chars, cursor)?;
+    let (_, character, _) = fence_before(&chars, brace)?;
+    let end = name_end(&chars, cursor);
+    let behind = end + usize::from(chars.get(end) == Some(&'}'));
+    let is_paired = paired_end(&chars, behind, character)? > behind;
+    is_paired.then(|| text(&chars[..brace]) + "{note}")
+}
+
 fn directive_name(chars: &[char], cursor: usize, is_closed: bool) -> Option<Opening> {
     let brace = name_brace(chars, cursor)?;
     let (fence, character, length) = fence_before(chars, brace)?;
     let end = name_end(chars, cursor);
-    let after = text(&chars[end..]);
-    // An editor puts the `}` there with the `{`. A block that has its end is
-    // made a directive by the name alone.
-    let (rest, replaced_end) = match after.trim_end() {
-        "" if !is_closed => (FenceRest::Nothing, end),
-        "}" if !is_closed => (FenceRest::Nothing, end + 1),
-        after if after.starts_with('}') => (FenceRest::Closed, end),
+    let has_brace = chars.get(end) == Some(&'}');
+    let behind = end + usize::from(has_brace);
+    // An editor puts the `}` there with the `{`, as it does the characters of
+    // the fence. A block that has its end is made a directive by the name alone.
+    let (rest, replaced_end) = match paired_end(chars, behind, character) {
+        Some(paired) if !is_closed => (FenceRest::Nothing, paired),
+        // They go, and the `}` with them.
+        Some(paired) if paired > behind => (FenceRest::Argument, paired),
+        _ if has_brace => (FenceRest::Closed, end),
         _ => (FenceRest::Argument, end),
     };
     let before = &chars[..fence];
@@ -193,13 +264,15 @@ fn directive_name(chars: &[char], cursor: usize, is_closed: bool) -> Option<Open
             margin: margin.collect(),
         })),
         start: brace,
-        finished_line: text(&chars[..brace]) + "{note}",
+        finished_line: text(&chars[..brace])
+            + "{note}"
+            + &finished_info(chars, behind, character, length),
     })
 }
 
 fn directive_argument(chars: &[char], cursor: usize) -> Option<Opening> {
     let brace = chars[..cursor].iter().position(|&c| c == '{')?;
-    fence_before(chars, brace)?;
+    let (_, character, length) = fence_before(chars, brace)?;
     let close = brace + chars[brace..].iter().position(|&c| c == '}')?;
     if cursor <= close {
         return None;
@@ -209,36 +282,28 @@ fn directive_argument(chars: &[char], cursor: usize) -> Option<Opening> {
     Some(Opening {
         opened: Opened::Directive(DirectiveContext::Argument(argument)),
         start: brace,
-        finished_line: text(&chars[..cursor]),
+        finished_line: text(&chars[..cursor]) + &finished_info(chars, cursor, character, length),
     })
 }
 
 /// The target of the last role before the cursor whose text is not closed there.
+/// Backticks that are no role's say nothing: they may close code of a line above.
 fn role_target(chars: &[char], cursor: usize) -> Option<Opening> {
-    let mut open = None;
-    let mut at = 0;
-    while at < cursor {
-        if chars[at] == '\\' {
-            at += 2;
-            continue;
-        }
+    let mut behind = BTreeSet::new();
+    let mut end = cursor;
+    let (brace, name_end, start, ticks) = loop {
         // An editor puts the closing ones there with the opening ones.
-        let ticks = ticks_at(&chars[..cursor], at);
-        if ticks == 0 {
-            at += 1;
-            continue;
+        let content = chars[..end].iter().rposition(|&c| c == '`')? + 1;
+        let before = chars[..content].iter().rposition(|&c| c != '`');
+        let at = before.map_or(0, |at| at + 1);
+        let ticks = content - at;
+        if behind.insert(ticks)
+            && let Some(brace) = role_brace(chars, at)
+        {
+            break (brace, at, content, ticks);
         }
-        let content = at + ticks;
-        if let Some(close) = closing_ticks(&chars[..cursor], content, ticks) {
-            at = close + ticks;
-            continue;
-        }
-        if let Some(brace) = role_brace(chars, at) {
-            open = Some((brace, at, content, ticks));
-        }
-        at = content;
-    }
-    let (brace, name_end, start, ticks) = open?;
+        end = at;
+    };
     let role = WrittenRole::Named(text(&chars[brace + 1..name_end - 1]));
     // Other backticks than those that opened the text do not end it, and those of
     // whole code or roles behind the cursor are not its own.
@@ -246,6 +311,7 @@ fn role_target(chars: &[char], cursor: usize) -> Option<Opening> {
         .filter(|&close| !ends_in_text(chars, cursor) || ends_in_text(chars, close + ticks));
     let context = target_in(chars, start..close.unwrap_or(cursor), cursor, role)?;
     let mut finished = text(&chars[..context.replace.start]) + targets::PLACEHOLDER;
+    finished.push_str(&backticks_of(&chars[context.replace.clone()]));
     let mut rest = context.replace.end;
     if context.angled {
         finished.push('>');
@@ -253,6 +319,8 @@ fn role_target(chars: &[char], cursor: usize) -> Option<Opening> {
     }
     if ticks_at(chars, rest) != ticks {
         finished.push_str(&"`".repeat(ticks));
+        // Kept apart from those that follow.
+        finished.push(' ');
     }
     finished.push_str(&text(&chars[rest..]));
     Some(Opening {
@@ -260,6 +328,16 @@ fn role_target(chars: &[char], cursor: usize) -> Option<Opening> {
         start: brace,
         finished_line: finished,
     })
+}
+
+/// What stands for `replaced` in a finished line: nothing, or its backticks where
+/// they were, as they may end code that started before it.
+fn backticks_of(replaced: &[char]) -> String {
+    if !replaced.contains(&'`') {
+        return String::new();
+    }
+    let kept = replaced.iter().map(|&c| if c == '`' { c } else { 'x' });
+    kept.collect()
 }
 
 /// How many backticks stand at `at`.
@@ -305,28 +383,31 @@ fn role_brace(chars: &[char], end: usize) -> Option<usize> {
     (chars[brace] == '{' && brace + 1 < close).then_some(brace)
 }
 
-fn role_name(chars: &[char], cursor: usize) -> Option<Opening> {
+/// A role's name. It is finished with a text between `unused` backticks, more than
+/// stand anywhere: fewer could close what is open above, though they are not
+/// written yet.
+fn role_name(chars: &[char], cursor: usize, unused: usize) -> Option<Opening> {
     let brace = name_brace(chars, cursor)?;
+    // Behind a fence it names a directive, though backticks follow it.
+    let margin = text(&chars[..brace]);
+    let margin = margin.trim_start_matches(|c: char| c.is_whitespace() || c == '>');
+    if margin.len() >= 3 && margin.chars().all(|c| c == '`') {
+        return None;
+    }
     let end = name_end(chars, cursor);
     let has_brace = chars.get(end) == Some(&'}');
     let closed = has_brace && chars.get(end + 1) == Some(&'`');
-    let mut finished = text(&chars[..brace]) + "{ref}";
-    if closed {
-        // The text of the role follows, as it is written.
-        finished.push_str(&text(&chars[end + 1..]));
-        if closing_ticks(
-            chars,
-            end + 1 + ticks_at(chars, end + 1),
-            ticks_at(chars, end + 1),
-        )
-        .is_none()
-        {
-            finished = text(&chars[..brace]) + "{ref}`x`";
-        }
+    let rest = end + usize::from(has_brace);
+    // Those that follow the name are the role's, and may not be closed yet.
+    let written = ticks_at(chars, rest);
+    let (ticks, rest) = if closed {
+        (written, rest + written)
     } else {
-        finished.push_str("`x`");
-        finished.push_str(&text(&chars[end + usize::from(has_brace)..]));
-    }
+        (unused, rest)
+    };
+    let ticks = "`".repeat(ticks);
+    let (before, rest) = (text(&chars[..brace]), text(&chars[rest..]));
+    let finished = format!("{before}{{ref}}{ticks}x{ticks} {rest}");
     Some(Opening {
         opened: Opened::RoleName(RoleNameContext {
             typed: text(&chars[brace + 1..cursor]),
@@ -392,8 +473,9 @@ fn destination_from(chars: &[char], start: usize, cursor: usize) -> Option<Desti
 /// again in its place, behind `scheme`.
 fn finished_destination(chars: &[char], context: &DestinationContext, scheme: &str) -> String {
     let before = text(&chars[..context.written.start]);
+    let kept = backticks_of(&chars[context.written.clone()]);
     let close = if context.angled { ">" } else { "" };
-    format!("{before}{scheme}{DESTINATION}{close}")
+    format!("{before}{scheme}{kept}{DESTINATION}{close}")
 }
 
 fn autolink(chars: &[char], cursor: usize) -> Option<Opening> {
@@ -479,7 +561,6 @@ fn substitution(chars: &[char], cursor: usize, (open, close): (char, char)) -> O
         (name..end, ends.clone())
     };
     let rest = if closers == 2 { after + 2 } else { replace.end };
-    let rest = if expression { chars.len() } else { rest };
     let before = text(&chars[..name]);
     Some(Opening {
         opened: Opened::Substitution(SubstitutionContext {
@@ -496,224 +577,19 @@ fn substitution(chars: &[char], cursor: usize, (open, close): (char, char)) -> O
 fn language(chars: &[char], cursor: usize) -> Option<Opening> {
     let is_part = |c: char| c.is_alphanumeric() || "+#-_.".contains(c);
     let start = chars[..cursor].iter().rposition(|&c| !is_part(c))? + 1;
-    let (fence, character, _) = fence_before(chars, start)?;
+    let (fence, character, length) = fence_before(chars, start)?;
     if character == ':' {
         return None;
     }
     let end = cursor + chars[cursor..].iter().take_while(|&&c| is_part(c)).count();
     Some(Opening {
-        opened: Opened::Language(start..end),
+        opened: Opened::Language(start..paired_end(chars, end, character).unwrap_or(end)),
         start: fence,
-        finished_line: text(&chars[..start]) + "python",
+        finished_line: text(&chars[..start])
+            + "python"
+            + &finished_info(chars, end, character, length),
     })
 }
 
 #[cfg(test)]
-mod tests {
-    use rinx_parser::{ParseCtx, load_parser_config, parse_prefix};
-
-    use super::*;
-
-    /// What is read at the `|` in the last line of `marked`, by name, what is
-    /// typed of it, and what a completion replaces.
-    fn read(marked: &str) -> Option<(&'static str, String, String)> {
-        let (before, last) = marked.rsplit_once('\n').unwrap_or(("", marked));
-        let cursor = last.chars().position(|c| c == '¦').expect("a cursor");
-        let line = last.replacen('¦', "", 1);
-        let extensions = r#"["colon_fence", "dollarmath", "substitution"]"#;
-        let config = format!("[myst]\nenable_extensions = {extensions}\n");
-        let config = load_parser_config(&config).expect("a valid configuration");
-        let ctx = ParseCtx::default().with_parser_config(&config);
-        let number = marked.matches('\n').count();
-        let found = openings(&line, cursor, ('{', '}'), false)
-            .into_iter()
-            .find(|opening| {
-                let text = if number == 0 {
-                    opening.finished_line.clone()
-                } else {
-                    format!("{before}\n{}", opening.finished_line)
-                };
-                opening.is_read_in(&parse_prefix("a.md", &text, &ctx), number)
-            })?;
-        let (name, typed, replace) = match found.opened {
-            Opened::Directive(DirectiveContext::Fence(it)) => ("directive", it.typed, it.replace),
-            Opened::Directive(DirectiveContext::Argument(it)) => ("file", it.typed, it.replace),
-            Opened::Directive(other) => panic!("no context of a fence: {other:?}"),
-            Opened::Target(it) => ("target", it.typed, it.replace),
-            Opened::Destination(it) => ("link", it.typed, it.written),
-            Opened::Substitution(it) => ("substitution", it.typed, it.replace),
-            Opened::RoleName(it) => ("role", it.typed, it.replace),
-            Opened::Language(replace) => ("language", String::new(), replace),
-        };
-        let replaced = line.chars().skip(replace.start).take(replace.len());
-        Some((name, typed, replaced.collect()))
-    }
-
-    #[test]
-    fn test_openings_are_read_where_markdown_reads_them() {
-        // Given
-        let cases = [
-            ("```{no¦", ("directive", "no", "no")),
-            ("```{¦}", ("directive", "", "}")),
-            ("> - :::{no¦te} x", ("directive", "no", "note")),
-            ("````{note}\n```{¦", ("directive", "", "")),
-            ("```{image} im¦g.png", ("file", "im", "img.png")),
-            ("a {re¦", ("role", "re", "re")),
-            ("a {re¦}", ("role", "re", "re}")),
-            ("a {re¦f}`x`", ("role", "re", "ref")),
-            ("- {¦} b", ("role", "", "}")),
-            ("a {ref}`na¦", ("target", "na", "na")),
-            ("é {ref}`na¦me` b", ("target", "na", "name")),
-            ("> {ref}`T <na¦", ("target", "na", "na")),
-            ("{ref}``na¦", ("target", "na", "na")),
-            ("```{note}\n{ref}`na¦", ("target", "na", "na")),
-            ("[a](pa¦", ("link", "pa", "pa")),
-            ("[a](pa¦ge.md) b", ("link", "pa", "page.md")),
-            ("[](<a b¦", ("link", "a b", "a b")),
-            ("![](im¦", ("link", "im", "im")),
-            ("a <proj¦", ("link", "proj", "proj")),
-            ("a <project:x¦y> b", ("link", "project:x", "project:xy")),
-            ("[a]: pa¦", ("link", "pa", "pa")),
-            ("a {{ na¦", ("substitution", "na", "na")),
-            ("{{¦}}", ("substitution", "", "")),
-            ("```py¦", ("language", "", "py")),
-            ("- ~~~ ¦", ("language", "", "")),
-        ];
-
-        for (marked, (name, typed, replaced)) in cases {
-            // When / Then
-            let expected = (name, typed.to_string(), replaced.to_string());
-            assert_eq!(read(marked), Some(expected), "{marked:?}");
-        }
-    }
-
-    #[test]
-    fn test_nothing_is_read_in_code_math_comments_or_prose() {
-        // Given
-        let cases = [
-            "```python\n{ref}`na¦",
-            "```python\n[a](¦",
-            "```python\n```{¦",
-            "`a {re¦` b",
-            "`` {ref}`na¦ ``",
-            "`[a](b¦)`",
-            "    {ref}`na¦",
-            "$a {re¦$",
-            "% {ref}`na¦",
-            "% [a](¦",
-            "a \\{re¦",
-            "a {ref}`b` c¦",
-            "a [b](c) d¦",
-            "a {ref} `b¦",
-            "a < b¦",
-            "[a](https://e.org) (¦",
-            "(label¦)=",
-            "```\nx\n```¦",
-            "::: py¦",
-            "text {#na¦",
-            "text {.na me¦",
-            "[^a]: b¦",
-            ":ref:`na¦",
-            ".. no¦",
-        ];
-
-        for marked in cases {
-            // When / Then
-            assert_eq!(read(marked), None, "{marked:?}");
-        }
-    }
-
-    /// The first opening of `line` with the cursor at its `¦`.
-    fn first(marked: &str, is_closed: bool) -> Opened {
-        let cursor = marked.chars().position(|c| c == '¦').expect("a cursor");
-        let line = marked.replacen('¦', "", 1);
-        let mut found = openings(&line, cursor, ('{', '}'), is_closed).into_iter();
-        found.next().expect("an opening").opened
-    }
-
-    /// How long the openings at the end of `line` take at best, `often` times.
-    fn shortest(line: &str, often: usize) -> std::time::Duration {
-        let cursor = line.chars().count();
-        let times = (0..often).map(|_| {
-            let start = std::time::Instant::now();
-            let _ = openings(line, cursor, ('{', '}'), false);
-            start.elapsed()
-        });
-        times.min().unwrap_or_default()
-    }
-
-    #[test]
-    fn test_a_long_line_takes_time_linear_in_its_length() {
-        // Given
-        for part in ["{a}`b", "{a}``b` ", "[a](", "`", "{", "{{ a", "<", "```{a"] {
-            let short = part.repeat(2_000);
-            let long = part.repeat(16_000);
-            let mut times = [std::time::Duration::MAX; 2];
-
-            // When — more rounds while a load may be to blame
-            for round in 0..50 {
-                if round >= 2 && times[1] < times[0] * 24 {
-                    break;
-                }
-                times[0] = times[0].min(shortest(&short, 8));
-                times[1] = times[1].min(shortest(&long, 1));
-            }
-
-            // Then
-            assert!(times[1] < times[0] * 24, "{part}: {times:?}");
-        }
-    }
-
-    #[test]
-    fn test_a_directive_name_says_what_is_still_to_be_written() {
-        // Given
-        let cases = [
-            ("```{no¦", false, FenceRest::Nothing, ""),
-            ("```{¦}", false, FenceRest::Nothing, ""),
-            ("```{no¦", true, FenceRest::Argument, ""),
-            ("```{¦}", true, FenceRest::Closed, ""),
-            ("  > ```{no¦}", false, FenceRest::Nothing, "> "),
-            ("```{no¦}", true, FenceRest::Closed, ""),
-            ("1. ```{no¦} a", false, FenceRest::Closed, "   "),
-            ("```{no¦ a", false, FenceRest::Argument, ""),
-        ];
-
-        for (marked, is_closed, rest, margin) in cases {
-            // When
-            let opened = first(marked, is_closed);
-
-            // Then
-            let Opened::Directive(DirectiveContext::Fence(name)) = opened else {
-                panic!("{marked}: {opened:?}");
-            };
-            assert_eq!(
-                (name.rest, name.margin.as_str()),
-                (rest, margin),
-                "{marked}"
-            );
-        }
-    }
-
-    #[test]
-    fn test_a_substitution_says_how_it_is_to_be_closed() {
-        // Given
-        let cases = [
-            ("{{¦", "}}", false),
-            ("{{ a¦", "}}", true),
-            ("{{ a¦ }}", "", true),
-            ("{{ a¦ | upper }}", "", true),
-        ];
-
-        for (marked, closing, is_spaced) in cases {
-            // When
-            let opened = first(marked, false);
-
-            // Then
-            let Opened::Substitution(context) = opened else {
-                panic!("{marked}: {opened:?}");
-            };
-            assert_eq!(context.closing, closing, "{marked}");
-            assert_eq!(context.is_spaced, is_spaced, "{marked}");
-        }
-    }
-}
+mod line_tests;

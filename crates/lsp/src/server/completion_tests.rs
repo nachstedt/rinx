@@ -64,7 +64,7 @@ fn shown(list: &CompletionList) -> Vec<(String, Option<String>)> {
 
 /// A scanned server over `setup.rst` and `guide/notes.rst`, with `notes`
 /// opened at `text`.
-fn server_with_notes(name: &str, text: &str) -> (Workspace, ServerState) {
+pub(super) fn server_with_notes(name: &str, text: &str) -> (Workspace, ServerState) {
     let workspace = Workspace::new(name, &[("setup.rst", SETUP), ("guide/notes.rst", NOTES)]);
     let (mut state, _) = workspace.server(false);
     state.on_scan_event(workspace.scanned());

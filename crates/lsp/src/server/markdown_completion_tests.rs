@@ -403,6 +403,221 @@ fn test_nothing_pops_up_in_prose_or_where_markdown_reads_no_markup() {
 }
 
 #[test]
+fn test_nothing_is_offered_in_a_code_span_wherever_it_starts_and_ends() {
+    // Given
+    let mut server = server("markdown_code_spans");
+    let cases = [
+        // It ends below, on the cursor's line, or both on this one.
+        "`a\n{¦\nb` c",
+        "`a {¦\nb` c",
+        "`a\n{¦ b` c",
+        "`a\n{re¦}`x`\nb` c",
+        "``a\n{re¦}`x\nb`` c",
+        "``a\n{re¦\n`b`\nc`` d",
+        "``a {re¦}`x b`` c",
+        "`\\`\\\n`a\n{¦\nb` c",
+        "> `a\n> {¦\n> b` c",
+        "- `a\n  {¦\n  b` c",
+        "- `a\n{¦\nb` c",
+        "`a\n{¦\nb` c\n===",
+        // What else completes.
+        "``a\n{ref}`in¦\nb`` c",
+        "``a\n{ref}`in¦`\nb`` c",
+        "``a {ref}`in¦b`` c`d",
+        "`a\n{{ pr¦\nb` c",
+        "`a {{ pr¦ | upper }}` c",
+        "`a\n[b](¦\nc` d",
+        "`a\n[b](#in¦)\nc` d",
+        "`[a](b¦` c",
+        "`<project:#in¦` c",
+        "`a\n<project:#in¦\nb` c",
+        "```{no¦te} text```",
+        "```{no¦} `x` b```",
+        "```{no¦} `x`",
+        "> ```{no¦} title `x` b",
+        "````{no¦te} a ``` b````",
+        "```{image} im¦g.png```",
+        "```py¦``` a",
+        // Math that ends below is no text either.
+        "$a\n{¦\nb$ c",
+    ];
+
+    for marked in cases {
+        // When
+        let items = items_in(&mut server, "sub/a.md", marked, None);
+
+        // Then
+        let labels: Vec<_> = items.iter().take(3).map(|item| &item.label).collect();
+        assert!(labels.is_empty(), "{marked:?}: {labels:?}");
+    }
+}
+
+#[test]
+fn test_what_is_chosen_takes_the_place_of_what_an_editor_closed() {
+    // Given
+    let mut server = server("markdown_replaced_closers");
+    let cases = [
+        ("```{no¦}`", "note", "```{note}\n$0\n```"),
+        ("```{no¦}```", "note", "```{note}\n$0\n```"),
+        (":::{no¦}:::", "note", ":::{note}\n$0\n:::"),
+        ("~~~{no¦}~~~", "note", "~~~{note}\n$0\n~~~"),
+        // A block that has its end below gets no second one.
+        ("```{no¦}`\na\n```", "note", "```{note}\na\n```"),
+        ("```{no¦}```\na\n```", "note", "```{note}\na\n```"),
+        ("```{no¦`\na\n```", "note", "```{note}\na\n```"),
+        ("~~~{no¦}~~~\na\n~~~", "note", "~~~{note}\na\n~~~"),
+        (":::{no¦}:::\na\n:::", "note", ":::{note}\na\n:::"),
+        ("> ```{no¦}`\n> a\n> ```", "note", "> ```{note}\n> a\n> ```"),
+        (
+            "````{tip}\n```{no¦}`\na\n```\n````",
+            "note",
+            "````{tip}\n```{note}\na\n```\n````",
+        ),
+        (
+            "::::{tip}\n:::{no¦}:::\na\n:::\n::::",
+            "note",
+            "::::{tip}\n:::{note}\na\n:::\n::::",
+        ),
+        // The end below is not its own.
+        (
+            "````{tip}\n```{no¦}`\n````",
+            "note",
+            "````{tip}\n```{note}\n$0\n```\n````",
+        ),
+        (
+            "```{no¦}`\n\n```python\na\n```",
+            "note",
+            "```{note}\n$0\n```\n\n```python\na\n```",
+        ),
+        ("```{no¦}`\n\na", "note", "```{note}\n$0\n```\n\na"),
+        ("~~~{no¦}~~~\n\na", "note", "~~~{note}\n$0\n~~~\n\na"),
+        (":::{no¦}:::\n\na", "note", ":::{note}\n$0\n:::\n\na"),
+        ("```py¦`", "python", "```python"),
+        ("```{image} m¦`", "my pic.png", "```{image} my pic.png"),
+    ];
+
+    for (marked, label, expected) in cases {
+        // When
+        let completed = chosen(&mut server, "sub/a.md", marked, label);
+
+        // Then
+        assert_eq!(completed.as_deref(), Some(expected), "{marked:?}");
+    }
+}
+
+#[test]
+fn test_what_an_editor_closes_by_itself_leaves_the_list_of_a_fence() {
+    // Given
+    let mut server = server("markdown_paired_fences");
+    // Helix and Emacs' markdown-ts-mode write one backtick behind three,
+    // nvim-autopairs three, and Emacs' gfm-mode a blank and a block's end.
+    let closers: fn(&str) -> &'static [&'static str] = |fence| match fence.chars().next() {
+        Some('~') => &["", "~~~"],
+        Some(':') => &["", ":::"],
+        _ => &["", "`", "``", "```", "````", " `"],
+    };
+
+    for fence in [
+        "```", "````", "~~~", "~~~~~", ":::", "::::", "``` ", "> ```", "- ```",
+    ] {
+        for closer in closers(fence.trim_start_matches(['>', '-', ' '])) {
+            for (typed, behind, label, trigger) in [
+                ("{", "}", "note", Some("{")),
+                ("{", "", "note", Some("{")),
+                ("{", "}", "note", None),
+                ("{no", "}", "note", None),
+                ("{no", "", "note", None),
+                ("{image} ", "", "my pic.png", Some(" ")),
+                ("{image} m", "", "my pic.png", None),
+                ("py", "", "python", None),
+            ] {
+                // Colons fence no code, and a name goes on with a colon.
+                if fence.starts_with(':') && (typed == "py" || behind.is_empty()) {
+                    continue;
+                }
+                let marked = format!("{fence}{typed}¦{behind}{closer}");
+
+                // When
+                let items = items_in(&mut server, "sub/a.md", &marked, trigger);
+
+                // Then
+                assert!(items.iter().any(|it| it.label == label), "{marked:?}");
+            }
+        }
+    }
+}
+
+#[test]
+fn test_a_directive_is_offered_in_front_of_what_follows_its_name() {
+    // Given
+    let mut server = server("markdown_named_fences");
+    let cases = [
+        "```{no¦}Title",
+        "```{¦}python",
+        "```{ima¦ge}a.png",
+        ":::{no¦}b",
+        "~~~{no¦}b",
+        // The backtick that the editor wrote is still there.
+        "```{ima¦ge} a.png`",
+        "``` {no¦}\n\n```",
+        "```{no¦}`\n\n```{tip}\n```",
+    ];
+
+    for marked in cases {
+        // When
+        let items = items_in(&mut server, "sub/a.md", marked, None);
+
+        // Then
+        assert!(items.iter().any(|it| it.label == "note"), "{marked:?}");
+    }
+}
+
+#[test]
+fn test_backticks_that_make_no_code_leave_what_is_offered() {
+    // Given
+    let mut server = server("markdown_no_code_spans");
+    let cases = [
+        // Nothing closes them, or something of another length.
+        ("a ` b {re¦", "ref"),
+        ("a ` b\n{re¦\nc", "ref"),
+        ("a `` b\n{re¦\nc ` d", "ref"),
+        ("a `` b\n{re¦}`x\nc ` d", "ref"),
+        ("a `` b\n{ref}`in¦\nc", "install"),
+        // The block ends before they do.
+        ("`a\n{re¦\n\nb`", "ref"),
+        ("`a\n\n{re¦\nb`", "ref"),
+        ("- `a\n- {re¦\n- b`", "ref"),
+        ("- a ` {re¦\n- b`", "ref"),
+        ("> a ` {re¦\n\nb`", "ref"),
+        ("# a ` {re¦\nb`", "ref"),
+        ("a `\n# {re¦\nb`", "ref"),
+        ("a ` {re¦\n# b`", "ref"),
+        // A backslash takes the first one away, but closes as any other does.
+        ("\\`a\n{re¦\nb` c", "ref"),
+        ("`a\\`\n{re¦\nb` c", "ref"),
+        // The code ends before the cursor or starts behind it.
+        ("`a\nb` {re¦", "ref"),
+        ("`a\nb` {ref}`in¦", "install"),
+        ("`a\nb` {ref}`in¦`\n`c`", "install"),
+        ("`a\nb` [c](#in¦", "install"),
+        ("`a\nb` {{ pr¦", "product"),
+        ("{re¦ `a\nb`", "ref"),
+        ("{re¦\n`a` b", "ref"),
+        ("{re¦}`a\nb` c", "ref"),
+        ("{ref}`in¦\n`a` b", "install"),
+        ("{{ pr¦ | upper }} `a`", "product"),
+    ];
+
+    for (marked, label) in cases {
+        // When
+        let items = items_in(&mut server, "sub/a.md", marked, None);
+
+        // Then
+        assert!(items.iter().any(|it| it.label == label), "{marked:?}");
+    }
+}
+
+#[test]
 fn test_a_trigger_opens_the_list_where_something_may_follow() {
     // Given
     let mut server = server("markdown_triggers");
@@ -593,7 +808,7 @@ fn test_no_cursor_in_the_repositorys_markdown_asks_for_many_parses() {
         for line in text.lines() {
             for cursor in 0..=line.chars().count() {
                 // When — each opening costs a parse
-                let found = crate::completion::openings(line, cursor, ('{', '}'), false);
+                let found = crate::completion::openings(line, cursor, ('{', '}'), false, 3);
 
                 // Then
                 assert!(found.len() <= 4, "{}: {line}", file.display());

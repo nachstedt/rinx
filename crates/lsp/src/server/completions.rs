@@ -12,13 +12,14 @@ use rinx_renderer::ReferenceResolver;
 use super::projects::ProjectId;
 use super::state::ServerState;
 use crate::completion::{
-    DirectiveContext, DirectiveVocabulary, PLACEHOLDER, RoleContext, RoleVocabulary,
-    TargetQuestion, WrittenRole, directive_at, directive_items, embedded_rst, is_scoped,
-    noqa_code_at, noqa_code_items, on_option_marker, probe_text, role_at, role_name_at,
+    DirectiveContext, DirectiveVocabulary, PLACEHOLDER, ProbeEnd, RoleContext, RoleVocabulary,
+    TargetQuestion, WrittenRole, directive_at, directive_items, embedded_rst, is_probed_in_literal,
+    is_scoped, noqa_code_at, noqa_code_items, on_option_marker, probe_text, role_at, role_name_at,
     role_name_insertion, role_name_items, target_items,
 };
-use crate::diagnostics::{parse_prefix, text_through_line};
+use crate::diagnostics::parse_prefix;
 use crate::position::{char_index_of, to_lsp_position};
+use crate::project::ParseSettings;
 use crate::reference_at::reference_at;
 use crate::uri::file_path;
 
@@ -50,6 +51,29 @@ pub(super) fn files_in(source_root: &Path, doc_path: &str, directory: &str) -> V
     names.sort();
     names.truncate(MOST_FILES);
     names
+}
+
+/// Whether the lines above the line `line_index` of `text`, up to the nearest
+/// blank one, hold the ` `` ` that a literal around the line would start with.
+/// Without it, no parse is needed to tell that there is none.
+fn has_literal_mark_above(text: &str, line_index: usize) -> bool {
+    let above: Vec<&str> = text.lines().take(line_index).collect();
+    let mut paragraph = above
+        .iter()
+        .rev()
+        .take_while(|line| !line.trim().is_empty());
+    paragraph.any(|line| line.contains("``"))
+}
+
+/// How much of a document read by `settings` a probe has: the paragraph of the
+/// cursor, as a literal may end below it. A templated one is probed whole: a cut
+/// could split a `{% … %}` block, and then nothing below it would render.
+const fn paragraph_end(settings: &ParseSettings) -> ProbeEnd {
+    if settings.jinja.is_some() {
+        ProbeEnd::Document
+    } else {
+        ProbeEnd::Paragraph
+    }
 }
 
 impl ServerState {
@@ -147,21 +171,20 @@ impl ServerState {
             let context = role_name_at(line, cursor)?;
             let range = lsp_types::Range::new(at(context.replace.start), at(context.replace.end));
             let source_root = &self.projects.get(&project)?.model().source_root;
-            let in_force = parse_prefix(
+            let written = text.lines().nth(line_index).unwrap_or_default();
+            let probed = context.probed_line(written);
+            let probe = parse_prefix(
                 uri,
                 Some(&doc_path),
                 Some(source_root),
-                // A templated document is probed whole: a cut could split a
-                // `{% … %}` block, and then nothing below it would render.
-                if settings.jinja.is_some() {
-                    text
-                } else {
-                    text_through_line(text, line_index)
-                },
+                &probe_text(text, line_index, &probed, paragraph_end(settings)),
                 settings,
                 &self.documents,
-            )
-            .roles;
+            );
+            if is_probed_in_literal(&probe.document) {
+                return None;
+            }
+            let in_force = probe.roles;
             let vocabulary = RoleVocabulary {
                 domain,
                 schema: &schema,
@@ -232,21 +255,24 @@ impl ServerState {
         {
             return None;
         }
-        let probe = match &named {
-            Some(reference) if !is_scoped(reference) => None,
-            _ => Some(parse_prefix(
+        let parse_with = |finished: &str| {
+            parse_prefix(
                 uri,
                 Some(doc_path),
                 Some(&model.source_root),
-                &probe_text(
-                    text,
-                    line_index,
-                    &context.closed_line(line, PLACEHOLDER),
-                    settings.jinja.is_some(),
-                ),
+                &probe_text(text, line_index, finished, paragraph_end(settings)),
                 settings,
                 &self.documents,
-            )),
+            )
+        };
+        if (settings.jinja.is_some() || has_literal_mark_above(text, line_index))
+            && is_probed_in_literal(&parse_with(&context.probed_line(line)).document)
+        {
+            return None;
+        }
+        let probe = match &named {
+            Some(reference) if !is_scoped(reference) => None,
+            _ => Some(parse_with(&context.closed_line(line, PLACEHOLDER))),
         };
         let probed = match &probe {
             Some(probe) => {
@@ -301,6 +327,15 @@ impl ServerState {
 mod tests {
     use super::super::test_support::Workspace;
     use super::*;
+
+    #[test]
+    fn test_has_literal_mark_above_looks_through_the_paragraph_alone() {
+        // When / Then
+        assert!(has_literal_mark_above("a ``b\nc\nd", 2));
+        assert!(!has_literal_mark_above("a ``b\n \nc\nd", 3));
+        assert!(!has_literal_mark_above("a\n``b\n``c", 1));
+        assert!(!has_literal_mark_above("`a`\nb", 1));
+    }
 
     #[test]
     fn test_files_in_lists_what_a_document_can_name() {
