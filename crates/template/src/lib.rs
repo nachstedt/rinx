@@ -86,12 +86,13 @@ mod scan;
 pub use environment::{describe_error, template_environment};
 pub use error::{TemplateError, TemplateErrorKind};
 pub use expression::{
-    EvaluatedExpression, ExpressionError, ExpressionEvaluator, PageFacts, TemplateValue,
-    UnreadValues,
+    EvaluatedExpression, ExpressionError, ExpressionEvaluator, PageFacts, SequenceItem,
+    TemplateValue, UnreadValues,
 };
 pub use filters::written_text;
 pub use loader::{LoadedTemplate, RejectTemplates, TemplateLoader};
 pub use marker::{ColumnMap, SourceLine};
 pub use moment::{Moment, TimeOfDay};
 pub use python_text::python_float;
+pub use python_values::SequenceKind;
 pub use render::{RenderedSource, render_source};

@@ -14,11 +14,11 @@
 //! it, and whether it ever runs is unknowable here.
 
 use crate::lexer::{Tokenized, tokenize};
-use crate::literal::{MAX_DEPTH, read_arguments, read_literal};
+use crate::literal::{MAX_DEPTH, read_literal};
+use crate::partial::read_partial_value;
 use crate::position::Span;
-use crate::reading::{Binding, BoundValue, EntryValue, ModuleReading, PartialDict};
+use crate::reading::{Binding, BoundValue, ModuleReading};
 use crate::token::{Token, TokenKind};
-use crate::value::Entries;
 
 /// Every augmented-assignment operator.
 const AUGMENTED: &[&str] = &[
@@ -261,9 +261,9 @@ impl Reader {
         let value = read_literal(value_tokens).map_or_else(
             || {
                 let span = statement_span(value_tokens).unwrap_or(span);
-                read_partial_dict(value_tokens, MAX_DEPTH).map_or(
+                read_partial_value(value_tokens, MAX_DEPTH).map_or(
                     BoundValue::Unread(span),
-                    |dict| BoundValue::Dict { dict, span },
+                    |value| BoundValue::Partial { value, span },
                 )
             },
             BoundValue::Literal,
@@ -559,16 +559,19 @@ fn closing_index(tokens: &[Token]) -> Option<usize> {
     None
 }
 
-fn is_opening(kind: &TokenKind) -> bool {
+pub(crate) fn is_opening(kind: &TokenKind) -> bool {
     kind.is_op("(") || kind.is_op("[") || kind.is_op("{")
 }
 
-fn is_closing(kind: &TokenKind) -> bool {
+pub(crate) fn is_closing(kind: &TokenKind) -> bool {
     kind.is_op(")") || kind.is_op("]") || kind.is_op("}")
 }
 
 /// The indices of the tokens outside every bracket that satisfy `wanted`.
-fn top_level_positions(tokens: &[Token], wanted: impl Fn(&TokenKind) -> bool) -> Vec<usize> {
+pub(crate) fn top_level_positions(
+    tokens: &[Token],
+    wanted: impl Fn(&TokenKind) -> bool,
+) -> Vec<usize> {
     let mut depth = 0usize;
     let mut found = Vec::new();
     for (index, token) in tokens.iter().enumerate() {
@@ -584,7 +587,7 @@ fn top_level_positions(tokens: &[Token], wanted: impl Fn(&TokenKind) -> bool) ->
 }
 
 /// `tokens` split at each top-level `op`.
-fn split_top_level<'a>(tokens: &'a [Token], op: &str) -> Vec<&'a [Token]> {
+pub(crate) fn split_top_level<'a>(tokens: &'a [Token], op: &str) -> Vec<&'a [Token]> {
     let mut parts = Vec::new();
     let mut start = 0;
     for index in top_level_positions(tokens, |kind| kind.is_op(op)) {
@@ -595,109 +598,8 @@ fn split_top_level<'a>(tokens: &'a [Token], op: &str) -> Vec<&'a [Token]> {
     parts
 }
 
-/// The dict display `tokens` spell, as far as it can be read, or `None` for
-/// anything else: no dict display, an empty one, a comprehension, or one in which
-/// more than `depth_left` dicts nest.
-fn read_partial_dict(tokens: &[Token], depth_left: usize) -> Option<PartialDict> {
-    let depth_left = depth_left.checked_sub(1)?;
-    let (open, rest) = tokens.split_first()?;
-    let (close, inner) = rest.split_last()?;
-    if !open.kind.is_op("{") || !close.kind.is_op("}") || !is_balanced(inner) {
-        return None;
-    }
-    let mut written = split_top_level(inner, ",");
-    if written.last().is_some_and(|entry| entry.is_empty()) {
-        written.pop();
-    }
-    let mut entries = Entries::new();
-    let mut unknown = Vec::new();
-    for entry in written {
-        let span = statement_span(entry)?;
-        if entry[0].kind.is_op("**") {
-            unknown.push(span);
-            continue;
-        }
-        if !top_level_positions(entry, |kind| kind.is_name("for")).is_empty() {
-            return None;
-        }
-        let colon = entry_colon(entry)?;
-        if colon + 1 == entry.len() {
-            return None;
-        }
-        match read_literal(&entry[..colon]) {
-            Some(key) => entries.insert(key, read_entry_value(&entry[colon + 1..], depth_left)),
-            None => unknown.push(span),
-        }
-    }
-    let entries = entries.into_vec();
-    let is_empty = entries.is_empty() && unknown.is_empty();
-    (!is_empty).then_some(PartialDict { entries, unknown })
-}
-
-/// Where the colon behind the key of `entry` stands: a `lambda` in the key has
-/// one of its own.
-fn entry_colon(entry: &[Token]) -> Option<usize> {
-    let mut lambdas = 0_usize;
-    let marks = top_level_positions(entry, |kind| kind.is_op(":") || kind.is_name("lambda"));
-    marks.into_iter().find(|&index| {
-        if entry[index].kind.is_name("lambda") {
-            lambdas += 1;
-            return false;
-        }
-        let is_of_lambda = lambdas > 0;
-        lambdas = lambdas.saturating_sub(1);
-        !is_of_lambda
-    })
-}
-
-/// The value of an entry that `tokens` spell, in which `depth_left` more dicts
-/// may nest.
-fn read_entry_value(tokens: &[Token], depth_left: usize) -> EntryValue {
-    read_literal(tokens)
-        .map(EntryValue::Literal)
-        .or_else(|| read_call(tokens))
-        .or_else(|| read_partial_dict(tokens, depth_left).map(EntryValue::Dict))
-        .unwrap_or(EntryValue::Unread)
-}
-
-/// The call `tokens` spell: a name with its dots, then literals in parentheses.
-fn read_call(tokens: &[Token]) -> Option<EntryValue> {
-    let open = tokens.iter().position(|token| token.kind.is_op("("))?;
-    let callee = &tokens[..open];
-    let mut name = String::new();
-    for (index, token) in callee.iter().enumerate() {
-        match &token.kind {
-            TokenKind::Name(part) if index % 2 == 0 => name.push_str(part),
-            TokenKind::Op(".") if index % 2 == 1 => name.push('.'),
-            _ => return None,
-        }
-    }
-    if callee.len().is_multiple_of(2) {
-        return None;
-    }
-    let arguments = read_arguments(&tokens[open + 1..])?;
-    Some(EntryValue::Call { name, arguments })
-}
-
-/// Whether every bracket `tokens` open they close, and none they close is
-/// opened before them.
-fn is_balanced(tokens: &[Token]) -> bool {
-    let mut depth = 0usize;
-    for token in tokens {
-        if is_opening(&token.kind) {
-            depth += 1;
-        } else if is_closing(&token.kind) {
-            let Some(shallower) = depth.checked_sub(1) else {
-                return false;
-            };
-            depth = shallower;
-        }
-    }
-    depth == 0
-}
-
 /// The range `tokens` cover, if any.
-fn statement_span(tokens: &[Token]) -> Option<Span> {
+pub(crate) fn statement_span(tokens: &[Token]) -> Option<Span> {
     Some(tokens.first()?.span.to(tokens.last()?.span))
 }
 

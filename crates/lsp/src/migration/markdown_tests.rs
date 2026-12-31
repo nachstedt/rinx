@@ -191,6 +191,52 @@ fn test_the_substitutions_that_can_be_read_are_carried_over() {
 }
 
 #[test]
+fn test_the_items_of_lists_that_can_be_read_are_carried_over() {
+    // Given
+    let root = temp_tree(
+        "partial_lists",
+        &[
+            (
+                "conf.py",
+                "extensions = [\n    'myst_parser',\n    'mine',\n    MORE,\n]\n\
+                 exclude_patterns = ['drafts', VENV]\n\
+                 myst_enable_extensions = ['deflist', X]\n\
+                 myst_substitutions = {'versions': ['1.0', release], 'name': 'Acme'}\n\
+                 modindex_common_prefix = ['a.', X]\n",
+            ),
+            ("index.md", "# Home\n"),
+            ("drafts/a.md", "# Draft\n"),
+        ],
+    );
+
+    // When
+    let plan = plan(&root);
+
+    // Then — a list without one of its items would be another one
+    assert_eq!(
+        created(&plan, &root, "rinx_parser.toml"),
+        "[myst]\nenable_extensions = [\"deflist\"]\n\n[myst.substitutions]\nname = \"Acme\"\n"
+    );
+    let build = created(&plan, &root, "BUILD.bazel");
+    assert!(build.contains("drafts"), "{build}");
+    let config = created(&plan, &root, "rinx.toml");
+    assert!(config.contains("[\"a.\"]"), "{config}");
+    let messages = messages(&plan, &root);
+    for (message, start) in messages.iter().zip([
+        "conf.py:4: rinx cannot read this item of `extensions`",
+        "conf.py:6: rinx cannot read this item of `exclude_patterns`",
+        "conf.py:7: rinx cannot read this item of `myst_enable_extensions`",
+        "conf.py:8: rinx cannot read the value of `versions[1]` in `myst_substitutions`",
+        "conf.py:9: this item of `modindex_common_prefix` is computed",
+        "conf.py:3: rinx does not know the extension `mine`",
+        "conf.py:8: not every item of the substitution `versions` can be read",
+    ]) {
+        assert!(message.starts_with(start), "{start}: {messages:#?}");
+    }
+    assert_eq!(messages.len(), 7, "{messages:#?}");
+}
+
+#[test]
 fn test_what_is_not_known_of_a_table_takes_no_default_from_it() {
     // Given
     let cases = [
@@ -200,6 +246,7 @@ fn test_what_is_not_known_of_a_table_takes_no_default_from_it() {
             "myst_url_schemes = {'https': None, 'wiki': BASE + '/{{path}}'}\n",
             "[myst.url_schemes.https]\n\n[myst.url_schemes.wiki]\n",
         ),
+        ("source_suffix = ['.txt', X]\n", ""),
         (
             "myst_url_schemes = {**base, 'wiki': 'w'}\n",
             "[myst.url_schemes.ftp]\n\n[myst.url_schemes.http]\n\n[myst.url_schemes.https]\n\n\
@@ -316,7 +363,7 @@ fn test_a_library_without_documents_is_not_written_in_silence() {
         ),
         (
             "empty_added",
-            "extensions = base + ['myst_parser']\n",
+            "extensions = found(['myst_parser'])\n",
             &["is not a literal", "1 `.md` file is not read", empty],
         ),
         (

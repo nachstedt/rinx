@@ -29,7 +29,7 @@ fn shortest_times(texts: &[String; 2]) -> [Duration; 2] {
                 let value = reading.binding("x").map(|binding| &binding.value);
                 assert!(matches!(
                     value,
-                    Some(BoundValue::Literal(_) | BoundValue::Dict { .. })
+                    Some(BoundValue::Literal(_) | BoundValue::Partial { .. })
                 ));
             }
         }
@@ -55,6 +55,7 @@ fn test_a_large_dict_or_set_is_read_in_linear_time() {
         written(|index| format!("'k{index}': {index}"), "'last': release"),
         written(|index| format!("('k', {index}): {index}"), ""),
         written(|index| format!("{index}"), ""),
+        written(|index| format!("{index}"), "release"),
     ];
 
     for texts in cases {

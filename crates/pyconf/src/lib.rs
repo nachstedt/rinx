@@ -26,7 +26,8 @@
 //! indentation, scanning every string literal (f-strings with nested fields
 //! included) so the module is read correctly past it. [`read_literal`]
 //! reads an expression that is a literal and refuses every other one, and
-//! [`read_module`] walks the statements and binds names.
+//! [`read_module`] walks the statements and binds names. Of a dict, list, tuple
+//! or set only some of which is a literal, it reads that part ([`PartialValue`]).
 //!
 //! # Guarantees
 //!
@@ -39,6 +40,7 @@ mod encoding;
 mod lexer;
 mod literal;
 mod module;
+mod partial;
 mod position;
 mod reading;
 mod token;
@@ -49,6 +51,9 @@ pub use lexer::{Tokenized, tokenize};
 pub use literal::read_literal;
 pub use module::read_module;
 pub use position::{Position, Span};
-pub use reading::{Binding, BoundValue, EntryValue, ModuleReading, PartialDict};
+pub use reading::{
+    Binding, BoundValue, EntryValue, ModuleReading, PartialDict, PartialSequence, PartialValue,
+    SequenceItem, SequenceKind,
+};
 pub use token::{SyntaxError, SyntaxErrorKind, Token, TokenKind};
 pub use value::{Value, ValueKind};

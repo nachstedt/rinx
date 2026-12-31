@@ -12,7 +12,9 @@ use crate::error::TemplateErrorKind;
 use crate::expression_limits::{MAX_BYTES, MAX_CHARACTERS, expression_environment, with_factors};
 use crate::moment::Moment;
 use crate::python_text::python_text;
-use crate::python_values::{PartialMapping, Set, noting_guesses};
+use crate::python_values::{
+    PartialItem, PartialMapping, PartialSequence, SequenceKind, Set, noting_guesses,
+};
 use crate::render::kind_of;
 
 /// The name of what MyST-Parser gives to an expression besides the values: the
@@ -75,23 +77,41 @@ impl TemplateValue {
         )))
     }
 
+    /// The sequence of `items`, some of which are not known. An expression that
+    /// depends on those gives [`ExpressionError::Unread`], as one that depends on
+    /// what is not known of a [`Self::partial_mapping`] does.
+    #[must_use]
+    pub fn partial_sequence(kind: SequenceKind, items: Vec<SequenceItem>) -> Self {
+        let items = items.into_iter().map(|item| match item {
+            SequenceItem::Known(value) => PartialItem::Known(value.0),
+            SequenceItem::Unknown => PartialItem::Unknown,
+            SequenceItem::More => PartialItem::More,
+        });
+        Self(Value::from_object(PartialSequence::new(
+            kind,
+            items.collect(),
+        )))
+    }
+
     /// The value as a configuration file has it, which knows lists alone and says
     /// nothing of what is not known: a tuple and a set as a list, and a mapping
-    /// with the values that are known.
+    /// with the values that are known. `None` for a sequence of which an item is
+    /// not known: without it, it would be another one.
     #[must_use]
-    pub fn as_data(&self) -> Self {
+    pub fn as_data(&self) -> Option<Self> {
+        if self.0.downcast_object_ref::<PartialSequence>().is_some() {
+            return None;
+        }
         if let Some(items) = self.items() {
-            return Self::list(items.iter().map(Self::as_data).collect());
+            let items: Option<_> = items.iter().map(Self::as_data).collect();
+            return items.map(Self::list);
         }
-        match self.pairs() {
-            Some(pairs) => Self::mapping(
-                pairs
-                    .iter()
-                    .map(|(key, value)| (key.as_data(), value.as_data()))
-                    .collect(),
-            ),
-            None => self.clone(),
-        }
+        let Some(pairs) = self.pairs() else {
+            return Some(self.clone());
+        };
+        let pairs = pairs.iter();
+        let known = pairs.filter_map(|(key, value)| Some((key.as_data()?, value.as_data()?)));
+        Some(Self::mapping(known.collect()))
     }
 
     /// Python's `str()` of it, with `…` for each part that is not known, or
@@ -122,10 +142,17 @@ impl TemplateValue {
         self.0.as_str()
     }
 
-    /// The items of the list, tuple or set it is, or `None` when it is something
-    /// else.
+    /// The items of the list, tuple or set it is, as far as they are known, or
+    /// `None` when it is something else.
     #[must_use]
     pub fn items(&self) -> Option<Vec<Self>> {
+        if let Some(partial) = self.0.downcast_object_ref::<PartialSequence>() {
+            let known = partial.items().iter().filter_map(|item| match item {
+                PartialItem::Known(value) => Some(Self(value.clone())),
+                PartialItem::Unknown | PartialItem::More => None,
+            });
+            return Some(known.collect());
+        }
         let is_list = matches!(self.0.kind(), ValueKind::Seq | ValueKind::Iterable);
         is_list.then(|| self.0.try_iter().into_iter().flatten().map(Self).collect())
     }
@@ -150,6 +177,17 @@ impl TemplateValue {
         });
         Some(pairs.collect())
     }
+}
+
+/// One part of a [`TemplateValue::partial_sequence`].
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum SequenceItem {
+    /// An item with its value.
+    Known(TemplateValue),
+    /// One item whose value is not known.
+    Unknown,
+    /// Any number of items that are not known.
+    More,
 }
 
 impl Serialize for TemplateValue {
@@ -777,10 +815,113 @@ mod tests {
             ("a".into(), TemplateValue::list(vec!["x".into(), list("y")])),
             ("in".into(), TemplateValue::mapping(vec![])),
         ]);
-        assert_eq!(value.as_data(), data);
+        assert_eq!(value.as_data(), Some(data));
         assert_eq!(
             TemplateValue::from("a").to_python_text().as_deref(),
             Some("a")
+        );
+    }
+
+    #[test]
+    fn test_evaluate_refuses_what_depends_on_an_item_that_is_not_known() {
+        // Given
+        use SequenceItem::{Known, More, Unknown};
+        let known = |text: &str| Known(text.into());
+        let partial = TemplateValue::partial_sequence;
+        let within = partial(SequenceKind::List, vec![known("x"), Unknown]);
+        let values = [
+            (
+                "l",
+                partial(
+                    SequenceKind::List,
+                    vec![known("a"), Unknown, known("c"), Known(within)],
+                ),
+            ),
+            ("m", partial(SequenceKind::List, vec![known("a"), More])),
+            ("t", partial(SequenceKind::Tuple, vec![known("a"), Unknown])),
+            ("s", partial(SequenceKind::Set, vec![known("a"), Unknown])),
+        ];
+        let values = values.map(|(name, value)| (name.to_string(), value));
+        let evaluator = ExpressionEvaluator::new(
+            &values.into(),
+            UnreadValues::default(),
+            &PageFacts::default(),
+        );
+
+        for (expression, expected) in [
+            ("l[0]", Some("a")),
+            ("l[2]", Some("c")),
+            ("l[-2]", Some("c")),
+            ("l|first", Some("a")),
+            ("l|length", Some("4")),
+            ("'a' in l", Some("True")),
+            ("l[3][0]", Some("x")),
+            ("l", None),
+            ("l[1]", None),
+            ("l[1]|default('x')", None),
+            ("l[3][1]", None),
+            ("l[3]", None),
+            ("l|join", None),
+            ("l + ['b']", None),
+            ("'b' in l", None),
+            ("l == ['a']", None),
+            ("m[0]", Some("a")),
+            ("m[1]", None),
+            ("m[-1]", None),
+            ("m|length", None),
+            ("t[0]", Some("a")),
+            ("t[:1]", None),
+            ("t", None),
+            ("s", None),
+            ("s|length", None),
+        ] {
+            // When
+            let found = evaluator.evaluate(expression);
+
+            // Then
+            match expected {
+                Some(text) => {
+                    assert_eq!(found.map(|it| it.text).as_deref(), Ok(text), "{expression}");
+                }
+                None => assert_eq!(found, Err(ExpressionError::Unread), "{expression}"),
+            }
+        }
+        // An index that is known not to be there is a mistake.
+        assert!(matches!(
+            evaluator.evaluate("l[4]"),
+            Err(ExpressionError::Invalid(TemplateErrorKind::Undefined(_)))
+        ));
+    }
+
+    #[test]
+    fn test_a_sequence_is_shown_as_far_as_it_is_known_and_is_no_data() {
+        // Given
+        let items = vec![
+            SequenceItem::Known("a".into()),
+            SequenceItem::Unknown,
+            SequenceItem::More,
+        ];
+        let partial = |kind| TemplateValue::partial_sequence(kind, items.clone());
+        let list = partial(SequenceKind::List);
+        let pairs = vec![
+            ("k".into(), Some(list.clone())),
+            ("n".into(), Some(true.into())),
+        ];
+
+        // When / Then
+        for (kind, text) in [
+            (SequenceKind::List, "['a', …, …]"),
+            (SequenceKind::Tuple, "('a', …, …)"),
+            (SequenceKind::Set, "{'a', …, …}"),
+        ] {
+            assert_eq!(partial(kind).to_python_text().as_deref(), Some(text));
+        }
+        assert_eq!(list.items(), Some(vec!["a".into()]));
+        assert_eq!(list.as_data(), None);
+        assert_eq!(TemplateValue::list(vec![list]).as_data(), None);
+        assert_eq!(
+            TemplateValue::partial_mapping(pairs, false).as_data(),
+            Some(TemplateValue::mapping(vec![("n".into(), true.into())]))
         );
     }
 }

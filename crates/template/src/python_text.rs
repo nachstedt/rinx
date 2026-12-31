@@ -6,7 +6,7 @@ use std::fmt::{self, Write};
 use minijinja::Value;
 use minijinja::value::{DynObject, ValueKind};
 
-use crate::python_values::{PartialMapping, Set};
+use crate::python_values::{PartialItem, PartialMapping, PartialSequence, SequenceKind, Set};
 
 /// Why a value has no text.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -53,6 +53,9 @@ const NOT_KNOWN: &str = "…";
 fn write_value(value: &Value, text: &mut Limited) -> fmt::Result {
     if let Some(plain) = value.as_str() {
         return write_quoted(plain, text);
+    }
+    if let Some(partial) = value.downcast_object_ref::<PartialSequence>() {
+        return write_partial_sequence(partial, text);
     }
     match value.kind() {
         ValueKind::None | ValueKind::Undefined => text.write_str("None"),
@@ -109,6 +112,27 @@ fn write_value(value: &Value, text: &mut Limited) -> fmt::Result {
         }
         _ => write!(text, "{value}"),
     }
+}
+
+/// Writes `sequence` as far as it is known.
+fn write_partial_sequence(sequence: &PartialSequence, text: &mut Limited) -> fmt::Result {
+    sequence.note_guess();
+    let (open, close) = match sequence.kind() {
+        SequenceKind::List => ('[', ']'),
+        SequenceKind::Tuple => ('(', ')'),
+        SequenceKind::Set => ('{', '}'),
+    };
+    text.write_char(open)?;
+    for (index, item) in sequence.items().iter().enumerate() {
+        if index > 0 {
+            text.write_str(", ")?;
+        }
+        match item {
+            PartialItem::Known(value) => write_value(value, text)?,
+            PartialItem::Unknown | PartialItem::More => text.write_str(NOT_KNOWN)?,
+        }
+    }
+    text.write_char(close)
 }
 
 /// Writes `plain` as `repr()` does, between single quotes unless it has some.

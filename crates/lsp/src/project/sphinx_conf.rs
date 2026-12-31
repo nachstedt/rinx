@@ -7,8 +7,8 @@
 //!
 //! - a value that is no literal keeps the setting's default
 //!   (`conf.unread-setting`);
-//! - of a dict some of which is no literal, the entries that are apply, and each
-//!   of the others is reported;
+//! - of a dict, list, tuple or set some of which is no literal, the entries or
+//!   items that are apply, and each of the others is reported;
 //! - a literal changed afterwards keeps the literal, and the change is
 //!   reported where it is made (`conf.modified-setting`) — Python's own
 //!   documentation appends to its `exclude_patterns` inside an `if`, and
@@ -34,20 +34,21 @@ use rinx_parser::{
     refused_myst_setting_names,
 };
 use rinx_pyconf::{
-    BoundValue, EntryValue, ModuleReading, PartialDict, Span as PySpan, Value, ValueKind,
-    read_module,
+    BoundValue, EntryValue, ModuleReading, PartialDict, PartialSequence, PartialValue,
+    SequenceItem, SequenceKind, Span as PySpan, Value, ValueKind, read_module,
 };
 use rinx_renderer::config::SiteLanguage;
 use rinx_template::UnreadValues;
 use std::borrow::Cow;
 use std::collections::{BTreeMap, BTreeSet};
 
-use super::conf_eval::{ConfValues, ExecutedValue, executed_dict, served_settings};
+use super::conf_eval::{ConfValues, ExecutedValue, executed_partial, served_settings};
 use super::conf_facts::read_conf_facts;
 use super::strictness::EXTLINKS_EXTENSION;
 
 use super::exclusion::{Exclusion, INCLUDE_EVERYTHING};
 use super::intersphinx::{DEFAULT_CACHE_LIMIT_DAYS, IntersphinxSettings, read_mapping};
+use super::known_items::known_items;
 use super::model::{ParseSettings, ProjectSettings, Splice};
 use super::myst_conf::{
     MARKDOWN_EXTENSIONS, MARKDOWN_FILETYPES, MYST_NB, MYST_PREFIX, MYST_SUBSTITUTIONS,
@@ -164,10 +165,11 @@ fn falls_short(module: &ModuleReading, has_parser_config: bool) -> bool {
                 module.binding(name).is_some_and(|binding| {
                     let is_unread = match &binding.value {
                         BoundValue::Literal(_) => false,
-                        BoundValue::Dict { dict, .. } => {
-                            name != EXTLINKS || !dict.unknown.is_empty()
-                        }
-                        BoundValue::Unread(_) => true,
+                        BoundValue::Partial {
+                            value: PartialValue::Dict(dict),
+                            ..
+                        } => name != EXTLINKS || !dict.unknown.is_empty(),
+                        BoundValue::Partial { .. } | BoundValue::Unread(_) => true,
                     };
                     is_unread || !binding.modifications.is_empty()
                 })
@@ -180,9 +182,26 @@ const PARSER_SETTINGS: [&str; 2] = ["smartquotes", "add_function_parentheses"];
 /// The setting of which only the keys are read, the names of roles.
 const EXTLINKS: &str = "extlinks";
 
-/// A setting bound to a dict not all of which is a literal.
-struct PartialSetting<'a> {
-    dict: Cow<'a, PartialDict>,
+/// The settings of MyST-Parser and sphinx-needs that mean something else if one
+/// item is missing: a pair, a path of keys and all the values that are allowed.
+const WHOLE_SETTINGS: [&str; 3] = [
+    "myst_sub_delimiters",
+    "needs_from_toml_table",
+    "needs_statuses",
+];
+
+/// Whether `module` says all that is in `extensions`. If not, one that is not seen
+/// there may be there all the same.
+pub(super) fn lists_all_extensions(module: &ModuleReading) -> bool {
+    let binding = module.binding("extensions");
+    binding.map_or(module.wildcard_imports.is_empty(), |binding| {
+        matches!(binding.value, BoundValue::Literal(_)) && binding.modifications.is_empty()
+    })
+}
+
+/// A setting bound to a display not all of which is a literal.
+struct PartialSetting<T = PartialValue> {
+    value: T,
     /// Where it is written.
     place: PySpan,
     /// What the parts of it that could not be read are reported as.
@@ -210,7 +229,7 @@ fn anchored_values(module: &ModuleReading, values: &ConfValues) -> BTreeMap<Stri
 }
 
 /// Where `module` assigns `name`, or the start of `conf.py`.
-fn anchor(module: &ModuleReading, name: &str) -> rinx_pyconf::Span {
+pub(super) fn anchor(module: &ModuleReading, name: &str) -> rinx_pyconf::Span {
     module.binding(name).map_or(
         rinx_pyconf::Span {
             start: rinx_pyconf::Position::START,
@@ -238,14 +257,54 @@ fn anchored(value: &Value, span: rinx_pyconf::Span) -> Value {
     Value { kind, span }
 }
 
-/// What a dict is taken to have where it cannot be read. A page must not be called
+/// What a dict or a list is taken to have where it cannot be read. A page must not be called
 /// wrong for want of an entry that may well be there.
 #[derive(Default)]
 struct AssumedEntries {
-    /// The keys it has by default, each with the meaning of `None`.
+    /// The keys it has by default, each with the meaning of `None`, or the items.
     defaults: Vec<String>,
     /// Whether an entry means something by its key alone, whatever its value.
     keeps_every_key: bool,
+    /// Which dicts within it are taken with those of their entries that are
+    /// literals.
+    dicts_within: DictsWithin,
+}
+
+/// Which of the dicts within a setting mean something without some of their
+/// entries.
+#[derive(Default, Clone, Copy, PartialEq, Eq)]
+enum DictsWithin {
+    #[default]
+    None,
+    /// The items of a list that have this key, whose value names them.
+    Named(&'static str),
+    /// The values of a dict, which are named by their keys.
+    Values,
+}
+
+impl DictsWithin {
+    /// Those of the setting `needs_<setting>`. A need type, a field or a link is
+    /// there whatever else is said of it, and its use must not be called wrong.
+    fn of_needs(setting: &str) -> Self {
+        match setting {
+            "types" => Self::Named("directive"),
+            "extra_options" => Self::Named("name"),
+            "extra_links" => Self::Named("option"),
+            "fields" | "links" => Self::Values,
+            _ => Self::None,
+        }
+    }
+
+    /// Whether `item`, one of a list, is taken.
+    fn takes_item(self, item: &PartialDict) -> bool {
+        let Self::Named(name) = self else {
+            return false;
+        };
+        item.entries.iter().any(|(key, value)| {
+            let is_text = matches!(value, EntryValue::Literal(value) if value.as_str().is_some());
+            is_text && key.as_str() == Some(name)
+        })
+    }
 }
 
 impl AssumedEntries {
@@ -253,26 +312,56 @@ impl AssumedEntries {
     fn has(&self, key: &str) -> bool {
         self.keeps_every_key || self.defaults.iter().any(|it| it == key)
     }
+
+    /// What is done about a part that may hold anything, as a finding says it.
+    fn outcome(&self) -> String {
+        if self.defaults.is_empty() {
+            return "leaves it out".to_string();
+        }
+        let defaults = self.defaults.iter().map(|it| format!("`{it}`"));
+        let defaults = defaults.collect::<Vec<_>>().join(", ");
+        format!("assumes the default there: {defaults}")
+    }
 }
 
-/// `dict`, and everything in it, positioned at `span`.
-fn anchored_dict(dict: &PartialDict, span: PySpan) -> PartialDict {
-    let all = |items: &[Value]| items.iter().map(|item| anchored(item, span)).collect();
-    let entries = dict.entries.iter().map(|(key, value)| {
-        let value = match value {
-            EntryValue::Literal(value) => EntryValue::Literal(anchored(value, span)),
-            EntryValue::Call { name, arguments } => EntryValue::Call {
-                name: name.clone(),
-                arguments: all(arguments),
-            },
-            EntryValue::Dict(dict) => EntryValue::Dict(anchored_dict(dict, span)),
-            EntryValue::Unread => EntryValue::Unread,
-        };
-        (anchored(key, span), value)
-    });
-    PartialDict {
-        entries: entries.collect(),
-        unknown: vec![span; dict.unknown.len()],
+/// `value`, and everything in it, positioned at `span`.
+pub(super) fn anchored_partial(value: &PartialValue, span: PySpan) -> PartialValue {
+    match value {
+        PartialValue::Dict(dict) => {
+            let entries = dict.entries.iter();
+            let entries =
+                entries.map(|(key, value)| (anchored(key, span), anchored_entry(value, span)));
+            PartialValue::Dict(PartialDict {
+                entries: entries.collect(),
+                unknown: vec![span; dict.unknown.len()],
+            })
+        }
+        PartialValue::Sequence(sequence) => {
+            let items = sequence.items.iter().map(|item| match item {
+                SequenceItem::One { value, .. } => SequenceItem::One {
+                    value: anchored_entry(value, span),
+                    span,
+                },
+                SequenceItem::Unknown(_) => SequenceItem::Unknown(span),
+            });
+            PartialValue::Sequence(PartialSequence {
+                kind: sequence.kind,
+                items: items.collect(),
+            })
+        }
+    }
+}
+
+/// `value`, and everything in it, positioned at `span`.
+fn anchored_entry(value: &EntryValue, span: PySpan) -> EntryValue {
+    match value {
+        EntryValue::Literal(value) => EntryValue::Literal(anchored(value, span)),
+        EntryValue::Call { name, arguments } => EntryValue::Call {
+            name: name.clone(),
+            arguments: arguments.iter().map(|it| anchored(it, span)).collect(),
+        },
+        EntryValue::Partial(value) => EntryValue::Partial(anchored_partial(value, span)),
+        EntryValue::Unread => EntryValue::Unread,
     }
 }
 
@@ -332,18 +421,38 @@ impl<'a> Reader<'a> {
         (settings, needs)
     }
 
-    /// The literal `needs_*` settings — read only when `extensions` declares
+    /// Whether the project uses one of the extensions `names`: `extensions` has it,
+    /// or may have it, since they could not all be read, and `conf.py` binds one of
+    /// `settings`, which nothing else reads.
+    fn uses_extension(&self, extensions: &[String], names: &[&str], settings: &[&str]) -> bool {
+        extensions.iter().any(|name| names.contains(&name.as_str()))
+            || (self.executed.is_none()
+                && !lists_all_extensions(self.module)
+                && settings.iter().any(|it| self.module.binding(it).is_some()))
+    }
+
+    /// The literal `needs_*` settings — read only when the project uses
     /// sphinx-needs, as Sphinx ignores them otherwise.
     fn needs(&mut self, extensions: &[String]) -> Option<NeedsDeclaration> {
-        if !extensions
-            .iter()
-            .any(|name| NEEDS_EXTENSIONS.contains(&name.as_str()))
-        {
+        let names: Vec<_> = conf_setting_names().collect();
+        let mut settings: Vec<_> = names.iter().map(|(_, name)| &**name).collect();
+        settings.push("needs_from_toml");
+        if !self.uses_extension(extensions, NEEDS_EXTENSIONS, &settings) {
             return None;
         }
-        let literals: Vec<(&str, &Value)> = conf_setting_names()
-            .filter_map(|(setting, name)| Some((setting, self.literal(&name)?)))
-            .collect();
+        let read = names
+            .iter()
+            .filter_map(|(setting, name)| {
+                let dicts_within = DictsWithin::of_needs(setting);
+                let assumed = AssumedEntries {
+                    keeps_every_key: dicts_within == DictsWithin::Values,
+                    dicts_within,
+                    ..AssumedEntries::default()
+                };
+                Some((*setting, self.readable(name, &assumed)?))
+            })
+            .collect::<Vec<_>>();
+        let literals: Vec<(&str, &Value)> = read.iter().map(|(name, it)| (*name, &**it)).collect();
         let from_toml = self.string("needs_from_toml");
         let toml_root = self.strings("needs_from_toml_table").unwrap_or_default();
         let anchor = self
@@ -394,7 +503,7 @@ impl<'a> Reader<'a> {
                 self.report_modifications(name, &binding.modifications);
                 Some(value)
             }
-            BoundValue::Dict { span, .. } | BoundValue::Unread(span) => {
+            BoundValue::Partial { span, .. } | BoundValue::Unread(span) => {
                 self.findings.push(Diagnostic::new(
                     DiagnosticCode::ConfUnreadSetting,
                     format!("`{name}` is not a literal, so rinx uses its default"),
@@ -426,8 +535,8 @@ impl<'a> Reader<'a> {
     fn dict_keys(&mut self, name: &str, expected: &str) -> Option<Vec<Value>> {
         if let Some(partial) = self.partial_dict(name) {
             self.report_unknown_keys(name, &partial, &AssumedEntries::default());
-            let entries = partial.dict.entries.iter();
-            return Some(entries.map(|(key, _)| key.clone()).collect());
+            let entries = partial.value.entries.into_iter();
+            return Some(entries.map(|(key, _)| key).collect());
         }
         let value = self.literal(name)?;
         if let ValueKind::Dict(items) = &value.kind {
@@ -503,15 +612,8 @@ impl<'a> Reader<'a> {
     /// not its notebooks.
     fn report_notebooks(&mut self) {
         let name = |value: &&Value| value.as_str() == Some(MYST_NB);
-        let extensions = match self.executed {
-            Some(_) => self.known("extensions"),
-            None => match self.module.binding("extensions").map(|it| &it.value) {
-                Some(BoundValue::Literal(value)) => Some(value),
-                _ => None,
-            },
-        };
-        let extensions = extensions.and_then(Value::as_sequence).unwrap_or_default();
-        if let Some(extension) = extensions.iter().find(name) {
+        let extensions = known_items(self.module, self.executed, "extensions").unwrap_or_default();
+        if let Some(extension) = extensions.values.iter().find(name) {
             let message = format!(
                 "rinx reads the pages of `{MYST_NB}` as MyST Markdown, but runs no code cells \
                  and reads no notebooks (`{NOTEBOOK_SUFFIX}`)"
@@ -523,9 +625,8 @@ impl<'a> Reader<'a> {
     /// Reports the warnings of MyST-Parser that `conf.py` suppresses by their
     /// names there.
     fn report_suppressed_warnings(&mut self) {
-        let suppressed = self.known(SUPPRESSED_WARNINGS);
-        let suppressed = suppressed.and_then(Value::as_sequence).unwrap_or_default();
-        for item in suppressed {
+        let suppressed = known_items(self.module, self.executed, SUPPRESSED_WARNINGS);
+        for item in &suppressed.unwrap_or_default().values {
             if let Some(name) = item.as_str().filter(|name| is_myst_warning(name)) {
                 let message = format!(
                     "`{SUPPRESSED_WARNINGS}` names `{name}`, which rinx does not have; a comment \
@@ -536,28 +637,28 @@ impl<'a> Reader<'a> {
         }
     }
 
-    /// The dict that `name` is bound to where not all of it is a literal, or
+    /// The display that `name` is bound to where not all of it is a literal, or
     /// `None` for anything else, of which nothing is reported. Changes made to it
     /// afterwards are.
-    fn partial_dict(&mut self, name: &str) -> Option<PartialSetting<'a>> {
+    fn partial(&mut self, name: &str) -> Option<PartialSetting> {
         let partial = if let Some(executed) = self.executed {
             let ExecutedValue::Unrepresentable(spelling) = executed.get(name)? else {
                 return None;
             };
             let place = anchor(self.module, name);
             PartialSetting {
-                dict: Cow::Owned(anchored_dict(&executed_dict(spelling)?, place)),
+                value: anchored_partial(&executed_partial(spelling)?, place),
                 place,
                 code: DiagnosticCode::ConfUnrepresentableValue,
             }
         } else {
             let binding = self.module.binding(name)?;
-            let BoundValue::Dict { dict, span } = &binding.value else {
+            let BoundValue::Partial { value, span } = &binding.value else {
                 return None;
             };
             self.report_modifications(name, &binding.modifications);
             PartialSetting {
-                dict: Cow::Borrowed(dict),
+                value: value.clone(),
                 place: *span,
                 code: DiagnosticCode::ConfUnreadSetting,
             }
@@ -566,30 +667,104 @@ impl<'a> Reader<'a> {
         Some(partial)
     }
 
-    /// The literal `name` is bound to, as [`Self::literal`] has it, or the entries
-    /// that are literals of a dict not all of which is one, along with what
-    /// `assumed` has for the others, which are reported.
-    fn literal_entries(&mut self, name: &str, assumed: &AssumedEntries) -> Option<Cow<'a, Value>> {
-        let Some(partial) = self.partial_dict(name) else {
+    /// The same where it is a dict, and nothing is reported of any other.
+    fn partial_dict(&mut self, name: &str) -> Option<PartialSetting<PartialDict>> {
+        if !self.is_partial_dict(name) {
+            return None;
+        }
+        let PartialSetting { value, place, code } = self.partial(name)?;
+        match value {
+            PartialValue::Dict(value) => Some(PartialSetting { value, place, code }),
+            PartialValue::Sequence(_) => None,
+        }
+    }
+
+    /// Whether `name` is bound to a dict not all of which is a literal.
+    fn is_partial_dict(&self, name: &str) -> bool {
+        if let Some(executed) = self.executed {
+            return matches!(
+                executed.get(name),
+                Some(ExecutedValue::Unrepresentable(spelling))
+                    if matches!(executed_partial(spelling), Some(PartialValue::Dict(_)))
+            );
+        }
+        let value = self.module.binding(name).map(|binding| &binding.value);
+        matches!(
+            value,
+            Some(BoundValue::Partial {
+                value: PartialValue::Dict(_),
+                ..
+            })
+        )
+    }
+
+    /// The literal `name` is bound to, as [`Self::literal`] has it, or of a display
+    /// not all of which is one the parts that are, along with what `assumed` has for
+    /// the others, which are reported.
+    fn readable(&mut self, name: &str, assumed: &AssumedEntries) -> Option<Cow<'a, Value>> {
+        if WHOLE_SETTINGS.contains(&name) {
+            return self.literal(name).map(Cow::Borrowed);
+        }
+        let Some(PartialSetting { value, place, code }) = self.partial(name) else {
             return self.literal(name).map(Cow::Borrowed);
         };
-        let none = |span| Value {
-            kind: ValueKind::None,
+        let kind = match value {
+            PartialValue::Dict(value) => {
+                let dict = PartialSetting { value, place, code };
+                ValueKind::Dict(self.readable_entries(name, &dict, assumed))
+            }
+            PartialValue::Sequence(value) => {
+                let kind = value.kind;
+                let sequence = PartialSetting { value, place, code };
+                let items = self.readable_items(name, sequence, assumed);
+                match kind {
+                    SequenceKind::List => ValueKind::List(items),
+                    SequenceKind::Tuple => ValueKind::Tuple(items),
+                    SequenceKind::Set => ValueKind::Set(items),
+                }
+            }
+        };
+        Some(Cow::Owned(Value { kind, span: place }))
+    }
+
+    /// The entries of `partial`, the dict `name` is bound to, that are literals, and
+    /// those that `assumed` has. The others are reported.
+    fn readable_entries(
+        &mut self,
+        name: &str,
+        partial: &PartialSetting<PartialDict>,
+        assumed: &AssumedEntries,
+    ) -> Vec<(Value, Value)> {
+        let takes_dicts = assumed.dicts_within == DictsWithin::Values;
+        let (nothing, shown_nothing) = if takes_dicts {
+            (ValueKind::Dict(Vec::new()), "{}")
+        } else {
+            (ValueKind::None, "None")
+        };
+        let nothing = |span| Value {
+            kind: nothing.clone(),
             span,
         };
         let mut entries = Vec::new();
-        for (key, value) in &partial.dict.entries {
+        for (key, value) in &partial.value.entries {
             if let EntryValue::Literal(value) = value {
                 entries.push((key.clone(), value.clone()));
+                continue;
+            }
+            if let EntryValue::Partial(PartialValue::Dict(dict)) = value
+                && takes_dicts
+            {
+                let value = self.known_part(name, dict, key.span, partial.code);
+                entries.push((key.clone(), value));
                 continue;
             }
             let shown = key.as_str().map(|key| format!("the value of `{key}`"));
             let shown = shown.unwrap_or_else(|| "this value".to_string());
             let outcome = if key.as_str().is_some_and(|key| assumed.has(key)) {
-                entries.push((key.clone(), none(key.span)));
-                "takes it for `None`"
+                entries.push((key.clone(), nothing(key.span)));
+                format!("takes it for `{shown_nothing}`")
             } else {
-                "leaves this entry out"
+                "leaves this entry out".to_string()
             };
             self.findings.push(Diagnostic::new(
                 partial.code,
@@ -597,23 +772,89 @@ impl<'a> Reader<'a> {
                 to_span(key.span),
             ));
         }
-        if !partial.dict.unknown.is_empty() {
+        if !partial.value.unknown.is_empty() {
             for default in &assumed.defaults {
                 let is_default = |key: &Value| key.as_str() == Some(default);
-                if !partial.dict.entries.iter().any(|(key, _)| is_default(key)) {
+                if !(partial.value.entries.iter()).any(|(key, _)| is_default(key)) {
                     let key = Value {
                         kind: ValueKind::Str(default.clone()),
                         span: partial.place,
                     };
-                    entries.push((key, none(partial.place)));
+                    entries.push((key, nothing(partial.place)));
                 }
             }
         }
-        self.report_unknown_keys(name, &partial, assumed);
-        Some(Cow::Owned(Value {
+        self.report_unknown_keys(name, partial, assumed);
+        entries
+    }
+
+    /// `dict`, which is at `place` within the setting `name`, with those of its
+    /// entries that are literals. The others are reported as `code`. A list or dict
+    /// among them that is known in part is left out as a whole: a field with some of
+    /// its allowed values would call the others wrong.
+    fn known_part(
+        &mut self,
+        name: &str,
+        dict: &PartialDict,
+        place: PySpan,
+        code: DiagnosticCode,
+    ) -> Value {
+        let dict = PartialSetting {
+            value: dict.clone(),
+            place,
+            code,
+        };
+        let entries = self.readable_entries(name, &dict, &AssumedEntries::default());
+        Value {
             kind: ValueKind::Dict(entries),
-            span: partial.place,
-        }))
+            span: place,
+        }
+    }
+
+    /// The items of `partial`, the list, tuple or set `name` is bound to, that are
+    /// literals, and those of `assumed` that are not among them. The others are
+    /// reported.
+    fn readable_items(
+        &mut self,
+        name: &str,
+        partial: PartialSetting<PartialSequence>,
+        assumed: &AssumedEntries,
+    ) -> Vec<Value> {
+        let mut items = Vec::new();
+        for item in partial.value.items {
+            let (what, place) = match item {
+                SequenceItem::One {
+                    value: EntryValue::Literal(value),
+                    ..
+                } => {
+                    items.push(value);
+                    continue;
+                }
+                SequenceItem::One {
+                    value: EntryValue::Partial(PartialValue::Dict(dict)),
+                    span,
+                } if assumed.dicts_within.takes_item(&dict) => {
+                    items.push(self.known_part(name, &dict, span, partial.code));
+                    continue;
+                }
+                SequenceItem::One { span, .. } => ("read this item of", span),
+                SequenceItem::Unknown(span) => ("tell which items this adds to", span),
+            };
+            self.findings.push(Diagnostic::new(
+                partial.code,
+                format!("rinx cannot {what} `{name}`, so it {}", assumed.outcome()),
+                to_span(place),
+            ));
+        }
+        for default in &assumed.defaults {
+            if !items.iter().any(|item| item.as_str() == Some(default)) {
+                items.push(Value {
+                    kind: ValueKind::Str(default.clone()),
+                    span: partial.place,
+                });
+            }
+        }
+        items
     }
 
     /// Reports each entry of `partial`, the dict `name` is bound to, whose keys
@@ -621,24 +862,15 @@ impl<'a> Reader<'a> {
     fn report_unknown_keys(
         &mut self,
         name: &str,
-        partial: &PartialSetting<'_>,
+        partial: &PartialSetting<PartialDict>,
         assumed: &AssumedEntries,
     ) {
-        let defaults: Vec<_> = assumed
-            .defaults
-            .iter()
-            .map(|it| format!("`{it}`"))
-            .collect();
-        let outcome = if defaults.is_empty() {
-            "leaves it out".to_string()
-        } else {
-            format!("assumes the default there: {}", defaults.join(", "))
-        };
-        for place in &partial.dict.unknown {
+        for place in &partial.value.unknown {
             self.findings.push(Diagnostic::new(
                 partial.code,
                 format!(
-                    "rinx cannot tell what this adds to `{name}` or replaces in it, so it {outcome}"
+                    "rinx cannot tell what this adds to `{name}` or replaces in it, so it {}",
+                    assumed.outcome()
                 ),
                 to_span(*place),
             ));
@@ -649,8 +881,8 @@ impl<'a> Reader<'a> {
     /// could be read, and what is known of the rest, which is reported. `None` for
     /// anything else, of which nothing is reported.
     fn partial_substitutions(&mut self) -> Option<(MystSetting<PySpan>, UnreadValues)> {
-        let PartialSetting { dict, place, code } = self.partial_dict(MYST_SUBSTITUTIONS)?;
-        let (value, unread, parts) = readable_substitutions(&dict, self.executed.is_some());
+        let PartialSetting { value, place, code } = self.partial_dict(MYST_SUBSTITUTIONS)?;
+        let (value, unread, parts) = readable_substitutions(&value, self.executed.is_some());
         let findings = parts
             .iter()
             .map(|part| Diagnostic::new(code, part.message(), to_span(part.place())));
@@ -663,7 +895,9 @@ impl<'a> Reader<'a> {
     fn may_have_more(&self, name: &str) -> bool {
         if let Some(executed) = self.executed {
             return match executed.get(name) {
-                Some(ExecutedValue::Unrepresentable(spelling)) => executed_dict(spelling).is_none(),
+                Some(ExecutedValue::Unrepresentable(spelling)) => {
+                    executed_partial(spelling).is_none()
+                }
                 Some(ExecutedValue::Literal(_)) | None => false,
             };
         }
@@ -688,13 +922,7 @@ impl<'a> Reader<'a> {
         if extensions.any(|name| MARKDOWN_EXTENSIONS.contains(&name.as_str())) {
             return true;
         }
-        let is_known = match self.module.binding("extensions") {
-            Some(binding) => {
-                matches!(binding.value, BoundValue::Literal(_)) && binding.modifications.is_empty()
-            }
-            None => self.module.wildcard_imports.is_empty(),
-        };
-        if self.executed.is_some() || is_known {
+        if self.executed.is_some() || lists_all_extensions(self.module) {
             return false;
         }
         let is_markdown = |parser: &Value| {
@@ -702,7 +930,10 @@ impl<'a> Reader<'a> {
             name.is_some_and(|name| MARKDOWN_FILETYPES.contains(&name))
         };
         match self.module.binding("source_suffix").map(|it| &it.value) {
-            Some(BoundValue::Dict { dict, .. }) => dict.entries.iter().any(
+            Some(BoundValue::Partial {
+                value: PartialValue::Dict(dict),
+                ..
+            }) => dict.entries.iter().any(
                 |(_, parser)| matches!(parser, EntryValue::Literal(parser) if is_markdown(parser)),
             ),
             Some(BoundValue::Literal(value)) => match &value.kind {
@@ -725,6 +956,7 @@ impl<'a> Reader<'a> {
                 .map(str::to_string)
                 .collect(),
             keeps_every_key: true,
+            ..AssumedEntries::default()
         };
         for name in myst_setting_names() {
             let conf_name = conf_name(name);
@@ -738,7 +970,7 @@ impl<'a> Reader<'a> {
             {
                 settings.push((name, setting.place, setting));
                 unread_substitutions = unread;
-            } else if let Some(value) = self.literal_entries(&conf_name, assumed) {
+            } else if let Some(value) = self.readable(&conf_name, assumed) {
                 settings.push((name, anchor(self.module, &conf_name), myst_setting(&value)));
             }
         }
@@ -792,14 +1024,13 @@ impl<'a> Reader<'a> {
         None
     }
 
-    /// `intersphinx_mapping` and `intersphinx_cache_limit` — read only when
-    /// `extensions` declares intersphinx, as Sphinx ignores them otherwise.
+    /// `intersphinx_mapping` and `intersphinx_cache_limit` — read only when the
+    /// project uses intersphinx, as Sphinx ignores them otherwise.
     fn intersphinx(&mut self, extensions: &[String]) -> IntersphinxSettings {
-        if !extensions.iter().any(|name| name == INTERSPHINX) {
+        if !self.uses_extension(extensions, &[INTERSPHINX], &["intersphinx_mapping"]) {
             return IntersphinxSettings::default();
         }
-        let entries = match self.literal_entries("intersphinx_mapping", &AssumedEntries::default())
-        {
+        let entries = match self.readable("intersphinx_mapping", &AssumedEntries::default()) {
             Some(mapping) => {
                 let findings = &mut self.findings;
                 read_mapping(
@@ -824,14 +1055,14 @@ impl<'a> Reader<'a> {
         }
     }
 
-    /// The role names `extlinks` defines, its keys — read only when
-    /// `extensions` declares the extension, as Sphinx ignores it otherwise.
+    /// The role names `extlinks` defines, its keys — read only when the project
+    /// uses the extension, as Sphinx ignores it otherwise.
     /// In lower case, as docutils registers a role.
     /// What each links to is not read, so a value that is no literal, as
     /// the `SOURCE_URI` of `CPython`'s is, costs nothing: the roles are only told
     /// apart from mistakes.
     fn extlinks(&mut self, extensions: &[String]) -> BTreeSet<String> {
-        if !extensions.iter().any(|name| name == EXTLINKS_EXTENSION) {
+        if !self.uses_extension(extensions, &[EXTLINKS_EXTENSION], &[EXTLINKS]) {
             return BTreeSet::new();
         }
         let Some(keys) = self.dict_keys(EXTLINKS, "a dict from a role name to `(url, caption)`")
@@ -866,8 +1097,13 @@ impl<'a> Reader<'a> {
     /// The strings of the list or tuple `name` is bound to, each other
     /// element reported and left out.
     fn strings(&mut self, name: &str) -> Option<Vec<String>> {
-        let value = self.literal(name)?;
-        self.strings_in(value, name)
+        self.strings_or(name, &AssumedEntries::default())
+    }
+
+    /// The same, with what `assumed` has where an item cannot be read.
+    fn strings_or(&mut self, name: &str, assumed: &AssumedEntries) -> Option<Vec<String>> {
+        let value = self.readable(name, assumed)?;
+        self.strings_in(&value, name)
     }
 
     /// The strings of `value`, the list or tuple `name` is bound to.
@@ -895,9 +1131,9 @@ impl<'a> Reader<'a> {
         // The one of Markdown is added where it is not named.
         let assumed = AssumedEntries {
             defaults: vec![SourceFormat::Rst.suffix().to_string()],
-            keeps_every_key: false,
+            ..AssumedEntries::default()
         };
-        let suffixes = self.literal_entries("source_suffix", &assumed);
+        let suffixes = self.readable("source_suffix", &assumed);
         let suffixes = suffixes.and_then(|value| {
             // Of one that says nothing for certain, the default is as good.
             let is_unread = matches!(&value, Cow::Owned(Value { kind: ValueKind::Dict(entries), .. })
@@ -925,9 +1161,14 @@ impl<'a> Reader<'a> {
         ] {
             excluded.extend(self.strings(name).unwrap_or_default());
         }
+        // Of a file that may be a document, a link to it must not be called wrong.
+        let everything = AssumedEntries {
+            defaults: vec![INCLUDE_EVERYTHING.to_string()],
+            ..AssumedEntries::default()
+        };
         let included = self
-            .strings("include_patterns")
-            .unwrap_or_else(|| vec![INCLUDE_EVERYTHING.to_string()]);
+            .strings_or("include_patterns", &everything)
+            .unwrap_or(everything.defaults);
         Exclusion::sphinx(&excluded, &included)
     }
 
@@ -1694,6 +1935,152 @@ extlinks = {1: ('u', 'c'), 'pypi': ('u', 'c')}
     }
 
     #[test]
+    fn test_a_list_keeps_the_items_that_can_be_read() {
+        // Given
+        let text = "extensions = [\n    'sphinx.ext.autodoc',\n    MINE,\n    *more,\n]\n\
+                    exclude_patterns = ['drafts/*', VENV + '/*']\n\
+                    templates_path = ('_templates/*', f())\n\
+                    html_static_path = ['_static/*'] + theme.static\n\
+                    html_extra_path = [f()]\n";
+
+        // When
+        let reading = read_sphinx_conf(text);
+
+        // Then
+        let declared = reading.settings.strictness.declared_extensions();
+        assert_eq!(declared, [("sphinx.ext.autodoc", true)]);
+        for file in ["drafts/a.rst", "_templates/a.rst", "_static/a.rst"] {
+            assert!(!considers(&reading.settings, file), "{file}");
+        }
+        assert!(considers(&reading.settings, "a.rst"));
+        let unread = [3, 4, 6, 7, 8, 9].map(|line| ("conf.unread-setting", line));
+        assert_eq!(findings(text), unread);
+        assert_eq!(
+            reading.findings[0].message,
+            "rinx cannot read this item of `extensions`, so it leaves it out"
+        );
+        assert_eq!(
+            reading.findings[1].message,
+            "rinx cannot tell which items this adds to `extensions`, so it leaves it out"
+        );
+        assert!(reading.falls_short);
+    }
+
+    #[test]
+    fn test_a_list_changed_afterwards_keeps_the_items_that_can_be_read() {
+        // Given
+        let text = "exclude_patterns = ['drafts/*', X]\nexclude_patterns += ['a']\n\
+                    exclude_patterns.append('b')\nexclude_patterns.extend(Y)\n";
+
+        // When / Then
+        assert!(!considers(&settings(text), "drafts/a.rst"));
+        let modified = "conf.modified-setting";
+        assert_eq!(
+            findings(text),
+            [
+                ("conf.unread-setting", 1),
+                (modified, 2),
+                (modified, 3),
+                (modified, 4)
+            ]
+        );
+    }
+
+    #[test]
+    fn test_no_file_is_left_out_that_an_unread_pattern_may_include() {
+        for written in ["['docs/**', X]", "['docs/**'] + X", "[X]"] {
+            // When
+            let text = format!("include_patterns = {written}\n");
+
+            // Then
+            assert!(considers(&settings(&text), "other.rst"), "{written}");
+            let [finding] = &read_sphinx_conf(&text).findings[..] else {
+                panic!("one finding: {written}");
+            };
+            assert!(finding.message.ends_with("assumes the default there: `**`"));
+        }
+    }
+
+    #[test]
+    fn test_an_extension_that_is_not_seen_may_be_there() {
+        // Given — settings that nothing but an extension reads
+        let settings = "intersphinx_mapping = {'a': ('https://a.org', None)}\n\
+                        extlinks = {'issue': ('https://a.org/%s', None)}\n\
+                        needs_types = [{'directive': 'req'}]\n\
+                        source_suffix = {'.rst': None, '.md': 'markdown'}\n";
+        let uses = |extensions: &str| {
+            let reading = read_sphinx_conf(&format!("{extensions}\n{settings}"));
+            [
+                !reading.settings.intersphinx.entries.is_empty(),
+                extlinks_defines(&reading.settings, "issue"),
+                reading.needs.is_some(),
+                suffixes(&reading.settings).contains(&(".md", true)),
+            ]
+        };
+
+        // When / Then
+        for unknown in [
+            "extensions = ['sphinx.ext.autodoc', X]",
+            "extensions = ['sphinx.ext.autodoc'] + X",
+            "extensions = X",
+            "extensions = []\nextensions.append(X)",
+        ] {
+            assert_eq!(uses(unknown), [true; 4], "{unknown}");
+        }
+        assert_eq!(uses("extensions = ['sphinx.ext.autodoc']"), [false; 4]);
+        let none = read_sphinx_conf("extensions = [X]\n");
+        assert!(none.needs.is_none() && none.settings.intersphinx.entries.is_empty());
+    }
+
+    #[test]
+    fn test_the_needs_settings_keep_what_can_be_read() {
+        // Given — the values allowed for a status are known all together or not
+        let text = "extensions = ['sphinx_needs']\n\
+                    needs_types = [\n    {'directive': 'req'},\n    dict(directive='spec'),\n]\n\
+                    needs_fields = {'a': {}, 'b': {'schema': f()}}\n\
+                    needs_statuses = [{'name': 'open'}, DONE]\n\
+                    needs_from_toml_table = ['tool', X]\n";
+
+        // When
+        let needs = read_sphinx_conf(text).needs.expect("sphinx-needs");
+
+        // Then
+        let types: Vec<_> = needs.config.types.iter().map(|it| &*it.directive).collect();
+        assert_eq!(types, ["req"]);
+        assert!(needs.config.all_fields().contains_key("a"));
+        assert!(needs.config.all_fields().contains_key("b"));
+        assert!(needs.config.statuses.is_empty());
+        assert!(needs.toml_root.is_empty());
+        let unread = [4, 6, 7, 8].map(|line| ("conf.unread-setting", line));
+        assert_eq!(findings(text), unread);
+    }
+
+    #[test]
+    fn test_a_run_keeps_the_items_of_a_list_that_it_can_read() {
+        // Given
+        let text = "extensions = found()\n\nexclude_patterns = found()\n";
+        let values = executed(&[
+            ("extensions", "['sphinx.ext.autodoc', <E at 0x1>]"),
+            ("exclude_patterns", "['drafts/*', PosixPath('venv')]"),
+        ]);
+
+        // When
+        let reading = read_executed_sphinx_conf(text, &values);
+
+        // Then
+        assert!(!considers(&reading.settings, "drafts/a.rst"));
+        let declared = reading.settings.strictness.declared_extensions();
+        assert_eq!(declared, [("sphinx.ext.autodoc", true)]);
+        let found: Vec<_> = reading
+            .findings
+            .iter()
+            .map(|it| (it.code, it.span.map(|span| span.start.line)))
+            .collect();
+        let code = DiagnosticCode::ConfUnrepresentableValue;
+        assert_eq!(found, [(code, Some(1)), (code, Some(3))]);
+    }
+
+    #[test]
     fn test_no_default_suffix_is_missing_that_may_be_there() {
         // Given
         let (rst, md, other) = ((".rst", false), (".md", true), (".txt", false));
@@ -1704,6 +2091,10 @@ extlinks = {1: ('u', 'c'), 'pypi': ('u', 'c')}
             ("{'.txt': None, '.x': parser}", vec![other, md]),
             ("{'.x': parser}", vec![rst, md]),
             ("{'.rst': None, name: None}", vec![rst, md]),
+            ("['.txt', X]", vec![other, rst, md]),
+            ("['.rst', X]", vec![rst, md]),
+            ("['.txt'] + X", vec![other, rst, md]),
+            ("[X]", vec![rst, md]),
         ];
 
         for (written, expected) in cases {

@@ -137,8 +137,8 @@ fn format_of(suffix: &str, filetype: &str, reads_markdown: bool) -> Result<Sourc
         Ok(SourceFormat::Markdown)
     } else {
         Err(format!(
-            "`{suffix}` files are not documents, since `extensions` does not list `{MYST_PARSER}`, \
-             which reads Markdown"
+            "`{suffix}` files are not documents, since rinx does not see `{MYST_PARSER}`, which \
+             reads Markdown, in `extensions`"
         ))
     }
 }

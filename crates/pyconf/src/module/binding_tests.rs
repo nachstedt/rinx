@@ -3,7 +3,7 @@
 
 use super::test_support::*;
 use crate::position::Position;
-use crate::reading::{BoundValue, EntryValue};
+use crate::reading::{BoundValue, EntryValue, PartialValue};
 use crate::value::ValueKind;
 
 #[test]
@@ -249,7 +249,11 @@ fn test_read_module_reads_a_dict_with_keys_it_does_not_know() {
         let reading = read_module(&format!("d = {value}\n"));
 
         // Then
-        let Some(BoundValue::Dict { dict, .. }) = reading.binding("d").map(|it| &it.value) else {
+        let Some(BoundValue::Partial {
+            value: PartialValue::Dict(dict),
+            ..
+        }) = reading.binding("d").map(|it| &it.value)
+        else {
             panic!("no dict: {value}");
         };
         let read: Vec<_> = dict.entries.iter().map(|(key, _)| key.as_str()).collect();
@@ -265,12 +269,16 @@ fn test_read_module_reads_a_dict_within_a_dict_as_far_as_it_can() {
     let nested = |depth: usize| format!("x = {}f(){}\n", "{'a': ".repeat(depth), "}".repeat(depth));
     let levels = |source: &str| {
         let reading = read_module(source);
-        let Some(BoundValue::Dict { dict, .. }) = reading.binding("x").map(|it| &it.value) else {
+        let Some(BoundValue::Partial {
+            value: PartialValue::Dict(dict),
+            ..
+        }) = reading.binding("x").map(|it| &it.value)
+        else {
             panic!("no dict");
         };
         let mut levels = 1;
         let mut dict = dict;
-        while let EntryValue::Dict(inner) = &dict.entries[0].1 {
+        while let EntryValue::Partial(PartialValue::Dict(inner)) = &dict.entries[0].1 {
             levels += 1;
             dict = inner;
         }
@@ -317,7 +325,11 @@ fn test_read_module_reads_the_entries_of_a_dict_it_can_read() {
     let reading = read_module(source);
 
     // Then
-    let Some(BoundValue::Dict { dict, .. }) = reading.binding("x").map(|it| &it.value) else {
+    let Some(BoundValue::Partial {
+        value: PartialValue::Dict(dict),
+        ..
+    }) = reading.binding("x").map(|it| &it.value)
+    else {
         panic!("no dict");
     };
     let shown: Vec<String> = dict
@@ -330,7 +342,10 @@ fn test_read_module_reads_the_entries_of_a_dict_it_can_read() {
                 EntryValue::Call { name, arguments } => {
                     format!("{key} {name} {}", arguments.len())
                 }
-                EntryValue::Dict(dict) => format!("{key} dict {}", dict.entries.len()),
+                EntryValue::Partial(PartialValue::Dict(dict)) => {
+                    format!("{key} dict {}", dict.entries.len())
+                }
+                EntryValue::Partial(PartialValue::Sequence(_)) => format!("{key} sequence"),
                 EntryValue::Unread => format!("{key} unread"),
             }
         })

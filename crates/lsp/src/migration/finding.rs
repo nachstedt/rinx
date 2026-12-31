@@ -22,6 +22,8 @@ pub enum MigrationFinding {
         /// the reading saw it.
         path: PathBuf,
         line: Option<u32>,
+        /// Whether it is one item of a list that is left out, not all of it.
+        is_item: bool,
     },
     /// What the editor reports in `conf.py`: a setting that could not be
     /// read, or that rinx refuses.
@@ -42,6 +44,13 @@ pub enum MigrationFinding {
     },
     /// An entry of `myst_substitutions` whose value TOML cannot hold.
     Substitution {
+        name: String,
+        path: PathBuf,
+        line: Option<u32>,
+    },
+    /// A list, tuple or set in `myst_substitutions` of which an item is not known,
+    /// so that it is left out as a whole.
+    UnreadSubstitution {
         name: String,
         path: PathBuf,
         line: Option<u32>,
@@ -159,12 +168,19 @@ impl MigrationFinding {
                 setting,
                 path,
                 line,
-            } => format!(
-                "{}: `{setting}` is computed in conf.py or has a value rinx does not take, so the \
-                 written files leave it at its default; set it in rinx.toml, or run init with \
-                 --python",
-                place(path, *line)
-            ),
+                is_item,
+            } => {
+                let (what, outcome) = if *is_item {
+                    ("this item of ", "leave it out; add it")
+                } else {
+                    ("", "leave it at its default; set it")
+                };
+                format!(
+                    "{}: {what}`{setting}` is computed in conf.py or has a value rinx does not \
+                     take, so the written files {outcome} in rinx.toml, or run init with --python",
+                    place(path, *line)
+                )
+            }
             Self::Configuration {
                 path,
                 line,
@@ -186,6 +202,11 @@ impl MigrationFinding {
             Self::Substitution { name, path, line } => format!(
                 "{}: the substitution `{name}` has a value TOML cannot hold, such as `None`, so \
                  it is not in rinx_parser.toml; give it a text there",
+                place(path, *line)
+            ),
+            Self::UnreadSubstitution { name, path, line } => format!(
+                "{}: not every item of the substitution `{name}` can be read, so all of it is \
+                 left out of rinx_parser.toml; write it there, or run init with --python",
                 place(path, *line)
             ),
             Self::ConfRunFailed { message } => {
@@ -400,9 +421,20 @@ mod tests {
                 setting: "version".to_string(),
                 path: PathBuf::from("/x/conf.py"),
                 line: Some(2),
+                is_item: false,
             }
             .message()
             .starts_with("/x/conf.py:2: `version`")
+        );
+        assert!(
+            MigrationFinding::UnreadSetting {
+                setting: "modindex_common_prefix".to_string(),
+                path: PathBuf::from("/x/conf.py"),
+                line: Some(2),
+                is_item: true,
+            }
+            .message()
+            .starts_with("/x/conf.py:2: this item of `modindex_common_prefix`")
         );
         let taken = MigrationFinding::SearchPageTaken {
             path: PathBuf::from("/x/search.rst"),

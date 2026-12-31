@@ -9,7 +9,10 @@
 //! alike.
 
 use rinx_parser::{MystSetting, MystSettingValue};
-use rinx_pyconf::{EntryValue, PartialDict, Span, Value, ValueKind};
+use rinx_pyconf::{
+    EntryValue, PartialDict, PartialSequence, PartialValue, SequenceItem, SequenceKind, Span,
+    Value, ValueKind,
+};
 use rinx_template::{Moment, TemplateValue, TimeOfDay, UnreadValues};
 use std::collections::BTreeSet;
 
@@ -120,13 +123,17 @@ pub(crate) enum UnreadPart {
     /// What the entry at `place` adds to the value of the path `of`, or to the
     /// substitutions themselves.
     Keys { of: Option<String>, place: Span },
+    /// What stands at `place` adds to the list, tuple or set of the path `of`.
+    Items { of: String, place: Span },
 }
 
 impl UnreadPart {
     /// Where the part is written.
     pub(crate) const fn place(&self) -> Span {
         match self {
-            Self::Value { place, .. } | Self::Keys { place, .. } => *place,
+            Self::Value { place, .. } | Self::Keys { place, .. } | Self::Items { place, .. } => {
+                *place
+            }
         }
     }
 
@@ -146,6 +153,9 @@ impl UnreadPart {
                 "rinx cannot tell which keys this adds to `{path}` in `{MYST_SUBSTITUTIONS}` or replaces in it, \
                  {shown}"
             ),
+            Self::Items { of, .. } => format!(
+                "rinx cannot tell which items this adds to `{of}` in `{MYST_SUBSTITUTIONS}`, {shown}"
+            ),
         }
     }
 }
@@ -156,10 +166,11 @@ fn path_within(path: &str, key: &Value) -> String {
     format!("{path}.{key}")
 }
 
-/// The value of the entry at `path`, whose key is at `place`, or `None` when
+/// The value of the entry or item at `path`, whose key, or which itself, is at
+/// `place`, or `None` when
 /// nothing of it could be read. What could not is added to `unread`.
 ///
-/// It goes as deep as the dicts within each other, which is bounded when they are
+/// It goes as deep as the displays within each other, which is bounded when they are
 /// read.
 fn entry_value(
     value: &EntryValue,
@@ -174,7 +185,7 @@ fn entry_value(
             ("set", []) => Some(TemplateValue::set(Vec::new())),
             _ => moment(name, arguments).map(TemplateValue::from),
         },
-        EntryValue::Dict(dict) => {
+        EntryValue::Partial(PartialValue::Dict(dict)) => {
             let entries = dict.entries.iter();
             let pairs = entries.map(|(key, value)| {
                 let path = path_within(path, key);
@@ -192,6 +203,9 @@ fn entry_value(
                 !dict.unknown.is_empty(),
             ));
         }
+        EntryValue::Partial(PartialValue::Sequence(sequence)) => {
+            return Some(sequence_value(sequence, path, is_repr, unread));
+        }
         EntryValue::Call { .. } | EntryValue::Unread => None,
     };
     if read.is_none() {
@@ -201,6 +215,48 @@ fn entry_value(
         });
     }
     read
+}
+
+/// The value of `sequence`, which is at `path`, as far as it could be read. What
+/// could not is added to `unread`.
+fn sequence_value(
+    sequence: &PartialSequence,
+    path: &str,
+    is_repr: bool,
+    unread: &mut Vec<UnreadPart>,
+) -> TemplateValue {
+    let kind = match sequence.kind {
+        SequenceKind::List => rinx_template::SequenceKind::List,
+        SequenceKind::Tuple => rinx_template::SequenceKind::Tuple,
+        SequenceKind::Set => rinx_template::SequenceKind::Set,
+    };
+    // A set has no places, and behind items that are not known no place is.
+    let mut has_places = kind != rinx_template::SequenceKind::Set;
+    let mut items = Vec::new();
+    for (index, item) in sequence.items.iter().enumerate() {
+        items.push(match item {
+            SequenceItem::One { value, span } => {
+                let path = if has_places {
+                    format!("{path}[{index}]")
+                } else {
+                    format!("{path}[…]")
+                };
+                entry_value(value, &path, *span, is_repr, unread).map_or(
+                    rinx_template::SequenceItem::Unknown,
+                    rinx_template::SequenceItem::Known,
+                )
+            }
+            SequenceItem::Unknown(place) => {
+                has_places = false;
+                unread.push(UnreadPart::Items {
+                    of: path.to_string(),
+                    place: *place,
+                });
+                rinx_template::SequenceItem::More
+            }
+        });
+    }
+    TemplateValue::partial_sequence(kind, items)
 }
 
 /// The date that calling `name` with `arguments` gives, as `repr` writes one
@@ -498,6 +554,65 @@ mod tests {
         for ((message, line, column), (part, at_line, at_column)) in findings.iter().zip(expected) {
             assert!(message.contains(part), "{message}");
             assert_eq!((*line, *column), (at_line, at_column), "{message}");
+        }
+    }
+
+    #[test]
+    fn test_a_list_within_the_substitutions_gives_what_it_can() {
+        // Given
+        let text = "myst_substitutions = {\n    'versions': ['1.0', release, {'a': f()}],\n    \
+                    'pair': ('x', *more, f()),\n    'names': {'x', f()},\n}";
+
+        // When
+        let (config, findings) = myst(text);
+
+        // Then
+        let shown = |name: &str| config.substitutions[name].to_python_text();
+        assert_eq!(shown("versions").as_deref(), Some("['1.0', …, {'a': …}]"));
+        assert_eq!(shown("pair").as_deref(), Some("('x', …, …)"));
+        assert_eq!(shown("names").as_deref(), Some("{'x', …}"));
+        let expected = [
+            ("the value of `versions[1]` in", 3, 25),
+            ("the value of `versions[2].a` in", 3, 35),
+            ("which items this adds to `pair` in", 4, 19),
+            ("the value of `pair[…]` in", 4, 26),
+            ("the value of `names[…]` in", 5, 20),
+        ];
+        assert_eq!(findings.len(), expected.len(), "{findings:?}");
+        for ((message, line, column), (part, at_line, at_column)) in findings.iter().zip(expected) {
+            assert!(message.contains(part), "{message}");
+            assert_eq!((*line, *column), (at_line, at_column), "{message}");
+        }
+    }
+
+    #[test]
+    fn test_a_list_of_a_setting_applies_as_far_as_it_can_be_read() {
+        for (python, toml, count) in [
+            (
+                "myst_enable_extensions = {'deflist', X}",
+                "enable_extensions = ['deflist']",
+                1,
+            ),
+            (
+                "myst_enable_extensions = ['deflist'] + X",
+                "enable_extensions = ['deflist']",
+                1,
+            ),
+            ("myst_enable_extensions = [X, Y]", "", 2),
+            (
+                "myst_url_schemes = ['wiki', X]",
+                "url_schemes = ['wiki', 'http', 'https', 'mailto', 'ftp']",
+                1,
+            ),
+            // A pair without one half is none.
+            ("myst_sub_delimiters = ('|', X)", "", 1),
+        ] {
+            // When
+            let (config, findings) = myst(python);
+
+            // Then
+            assert_eq!(config, table(toml), "{python}");
+            assert_eq!(findings.len(), count, "{python}: {findings:?}");
         }
     }
 
