@@ -33,9 +33,11 @@
 //! each document it touches — a source under a folder, a file a document
 //! reads, or every document under a directory created or deleted — while an
 //! open file's event is ignored, its buffer being the truth. Everything else
-//! the client reports (build output, above all) is dropped. A document whose
-//! file is gone leaves its project's index, so the references to it render
-//! broken. An event touching a `conf.py` finds the folder's projects again.
+//! the client reports (build output, above all) is dropped, but for one look
+//! at which files are there that documents only name (`file_presence`). A
+//! document whose file is gone leaves its project's index, so the references
+//! to it render broken. An event touching a `conf.py` finds the folder's
+//! projects again.
 //! A client without dynamic registration sees none of this until the
 //! document is opened.
 
@@ -61,6 +63,7 @@ use rayon::prelude::*;
 use super::bazel_manifests::{BazelManifests, ManifestSource};
 use super::byte_order_mark::to_client_columns;
 use super::conf_runs::{ConfExecution, ConfRunEvent, ConfRuns};
+use super::file_presence::{FilePresence, embedded_on_disk};
 use super::handlers::publish_diagnostics;
 use super::inventories::InventoryFetches;
 use super::missed_changes::WatchStart;
@@ -87,12 +90,12 @@ use crate::preview::{
 use crate::preview_link::{PageHref, PreviewLinkKind, PreviewLinkResult, resolve_page_href};
 use crate::progress::{IndexState, ScanProgress};
 use crate::project::{
-    DiscoveredProject, IndexedDocument, ParseSettings, Project, ScannedProject, Strictness,
-    UseTarget, is_visible_under, sources_under,
+    BundledFiles, DiscoveredProject, IndexedDocument, ParseSettings, Project, ScannedProject,
+    Strictness, UseTarget, is_visible_under, sources_under,
 };
 use crate::reference_at::{reference_at, toc_entry_at};
 use crate::references::{ordered_locations, use_location};
-use crate::render::{RenderFindings, RenderSettings, images_on_disk, render_diagnostics};
+use crate::render::{RenderFindings, RenderSettings, render_diagnostics};
 use crate::semantic_tokens::semantic_tokens;
 use crate::uri::{file_path, file_uri};
 use crate::workspace_symbol::{best_matches, workspace_symbol};
@@ -148,6 +151,8 @@ pub struct ServerState {
     watched_files: bool,
     /// Whether changes made before the client watched are still to be found.
     pub(super) watch_start: WatchStart,
+    /// Whether the files that documents name have to be looked for again.
+    pub(super) file_presence: FilePresence,
     /// The scan's progress while one runs.
     pub(super) scan: Option<RunningScan>,
     /// The id the next request the server sends will carry.
@@ -170,19 +175,25 @@ pub(super) struct TrackedDocument {
     pub(super) project: Option<ProjectId>,
     /// Which parse this is, counted over every document.
     parse: u64,
-    rendered: Option<Rendered>,
+    pub(super) rendered: Option<Rendered>,
 }
 
 /// What rendering a document found — with what folding its project found
 /// about it, which the render read — and what it rendered.
 #[derive(Debug)]
-struct Rendered {
+pub(super) struct Rendered {
     key: RenderKey,
     findings: RenderFindings,
+    /// The pictures it embedded because the disk has them; `None` where the
+    /// build says which there are.
+    pub(super) embedded: Option<BundledFiles>,
+    /// Whether the disk has others of its pictures by now.
+    pub(super) is_outdated: bool,
 }
 
 /// The inputs of a render: one parse of the document, and one version of its
-/// folder's index. A render is due when either changed.
+/// folder's index. A render is due when either changed, or the pictures the
+/// disk has did.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 struct RenderKey {
     parse: u64,
@@ -242,6 +253,7 @@ impl ServerState {
             },
             watched_files: false,
             watch_start: WatchStart::default(),
+            file_presence: FilePresence::default(),
             scan: None,
             next_request_id: 1,
             fetches: InventoryFetches::default(),
@@ -1223,6 +1235,9 @@ impl ServerState {
     /// An event touching a `conf.py` — the file itself, or a directory
     /// created or deleted with one inside — finds its folder's projects
     /// again first, since which files are documents may have changed.
+    ///
+    /// A file that is named but not read parses nothing again, only renders:
+    /// see [`Self::note_files_changed`].
     pub(super) fn on_watched_files(&mut self, changes: &[FileEvent]) -> Vec<Message> {
         self.note_watching();
         let paths: Vec<PathBuf> = changes
@@ -1243,15 +1258,8 @@ impl ServerState {
             .iter()
             .flat_map(|event| self.touched_by(event))
             .collect();
-        if touched.is_empty() {
-            return messages;
-        }
-        let affected = self.rediagnose(&touched);
-        messages.extend(
-            affected
-                .into_iter()
-                .filter_map(|uri| self.publish(uri, false)),
-        );
+        messages.extend(self.rediagnose_and_publish(&touched));
+        self.note_files_changed();
         messages
     }
 
@@ -1692,9 +1700,10 @@ impl ServerState {
     }
 
     /// Whether a document the server shows has not been rendered against its
-    /// latest parse and its project's current index.
+    /// latest parse and its project's current index, or may turn out so once
+    /// the files that documents name are looked for.
     pub(super) fn has_pending_renders(&self) -> bool {
-        self.pending_render().is_some()
+        self.file_presence == FilePresence::LookupDue || self.pending_render().is_some()
     }
 
     /// Renders the document most recently parsed among those due, and
@@ -1704,6 +1713,7 @@ impl ServerState {
     /// renders: a render reads the current parse and index whenever it runs,
     /// so no render's result can be stale when it is recorded.
     pub(super) fn render_next(&mut self) -> Vec<Message> {
+        self.look_for_named_files();
         let Some((uri, project, key)) = self.pending_render() else {
             return Vec::new();
         };
@@ -1725,23 +1735,15 @@ impl ServerState {
             .parse_settings(Some(&document.path))
             .declarations
             .as_ref()
-            .map_or_else(
-                || {
-                    let root = project.root();
-                    let above_root =
-                        model.files_above_root(&document.path, &required_declarations(document));
-                    Arc::new(images_on_disk(document, &|path| {
-                        let file = root.join(path);
-                        above_root.contains_key(&file) || file.is_file()
-                    }))
-                },
-                |declared| Arc::clone(&declared.bundled),
-            );
+            .map(|declared| Arc::clone(&declared.bundled));
+        let embedded = bundled
+            .is_none()
+            .then(|| embedded_on_disk(document, project));
         let settings = RenderSettings {
             config: &config,
             schema: &schema,
             strict_links,
-            bundled: Some(&bundled),
+            bundled: bundled.as_deref().or(embedded.as_ref()),
         };
         let mut findings = render_diagnostics(document, project.project_index(), &settings);
         // What only the whole project reveals about the document is found by
@@ -1754,7 +1756,12 @@ impl ServerState {
         findings
             .failing
             .extend_from_slice(project.index_failures(&document.path));
-        tracked.rendered = Some(Rendered { key, findings });
+        tracked.rendered = Some(Rendered {
+            key,
+            findings,
+            embedded,
+            is_outdated: false,
+        });
         self.record_diagnosis(&uri)
             .into_iter()
             .filter_map(|uri| self.publish(uri, false))
@@ -1776,7 +1783,7 @@ impl ServerState {
                 let due = tracked
                     .rendered
                     .as_ref()
-                    .is_none_or(|rendered| rendered.key != key);
+                    .is_none_or(|rendered| rendered.is_outdated || rendered.key != key);
                 due.then(|| (uri.clone(), id, key))
             })
             .max_by_key(|(_, _, key)| key.parse)

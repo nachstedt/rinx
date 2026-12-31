@@ -78,8 +78,9 @@ pub struct ProjectIndexBuild {
     /// both whatever a `.. noqa:` says, which could not keep one page from
     /// overwriting the other.
     pub failures: Vec<super::DocumentDiagnostics>,
-    /// The paths Markdown links name that are no document.
-    maybe_files: BTreeSet<String>,
+    /// The paths Markdown links name that are no document, among which
+    /// [`Self::link_files`] chooses.
+    pub maybe_files: BTreeSet<String>,
 }
 
 impl ProjectIndexBuild {
