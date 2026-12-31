@@ -14,7 +14,7 @@ use super::finding::MigrationFinding;
 use super::plan::{MigrationOptions, MigrationPlan, plan_migration};
 use crate::project::{
     CONF_RUN_TIMEOUT, ConfEvaluation, ConfEvaluations, Project, ProjectSource,
-    discover_projects_with, run_conf, scan_projects,
+    discover_projects_with, read_conf_source, run_conf, scan_projects,
 };
 
 /// The file that makes a directory a Sphinx project.
@@ -42,7 +42,8 @@ pub fn init_from_sphinx(directory: &Path, options: &InitOptions) -> Result<Migra
     let mut run_failure = None;
     let mut evaluations = ConfEvaluations::new();
     if let Some(python) = &options.python {
-        let conf_text = std::fs::read_to_string(&conf)?;
+        // The text discovery reads, so that it takes this run for the file's.
+        let conf_text = read_conf_source(&conf).text;
         let outcome = run_conf(python, &conf, CONF_RUN_TIMEOUT);
         if let Err(failure) = &outcome {
             run_failure = Some(MigrationFinding::ConfRunFailed {
@@ -88,11 +89,45 @@ mod tests {
     use super::*;
     use crate::migration::plan::PlannedContent;
     use crate::migration::test_support::{created, temp_tree, written};
+    #[cfg(unix)]
+    use crate::test_scripts::write_executable_script;
+    #[cfg(unix)]
+    use std::fs;
 
     const INDEX: &str = "Home\n====\n\n.. toctree::\n\n   guide\n\n\
         .. include:: includes/snippet.rst\n\n\
         .. image:: _static/logo.png\n\n\
         :download:`data <data/a.csv>`\n";
+
+    #[cfg(unix)]
+    #[test]
+    fn test_init_from_sphinx_takes_the_run_of_a_conf_py_it_cannot_decode() {
+        // Given — a `conf.py` only Python reads, and an interpreter printing
+        // what running it would
+        let root = temp_tree("undecodable_conf", &[("index.rst", "Home\n====\n")]);
+        fs::write(
+            root.join("conf.py"),
+            b"# coding: iso-8859-15\nproject = 'Caf\xe9'\n",
+        )
+        .expect("conf.py");
+        let python = root.join("python");
+        write_executable_script(
+            &python,
+            "#!/bin/sh\nprintf '{\"values\": {\"project\": \"%s\"}, \"imported\": []}' \"'Ran'\"\n",
+        );
+        let options = InitOptions {
+            python: Some(python),
+            ..InitOptions::default()
+        };
+
+        // When
+        let plan = init_from_sphinx(&root, &options).expect("a plan");
+
+        // Then
+        let site = created(&plan, &root, "rinx.toml");
+        assert!(site.contains("project = \"Ran\"\n"), "{site}");
+        assert!(plan.findings.is_empty(), "{:?}", plan.findings);
+    }
 
     #[test]
     fn test_init_from_sphinx_declares_what_the_documents_read_show_and_link() {

@@ -20,6 +20,7 @@ mod build_file;
 mod compatibility_links;
 mod conf_eval;
 mod conf_facts;
+mod conf_source;
 mod constructs;
 mod declarations;
 mod dependency_fix;
@@ -49,6 +50,7 @@ pub use compatibility_links::{CompatibilityLink, CompatibilityLinks};
 pub use conf_eval::ConfValues;
 pub use conf_eval::{CONF_RUN_TIMEOUT, ConfEvaluation, ConfEvaluations, run_conf};
 pub use conf_facts::{ConfFacts, ConvertedNeeds};
+pub(crate) use conf_source::read_conf_source;
 #[cfg(test)]
 pub use constructs::ConstructSite;
 pub use constructs::{ConstructCount, ConstructTally};
