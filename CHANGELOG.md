@@ -246,6 +246,9 @@ incompatible ways.
 
 ### Fixed
 
+- The default theme no longer styles a definition list, option list or other
+  list inside an object description, glossary or option list as the outer one,
+  whose terms showed as signature boxes or glossary headings.
 - `.. sourcecode::`, Sphinx's other name for `.. code-block::`, shows a code block instead
   of being reported as an unknown directive.
 - `.. uml:: file.puml` draws the diagram in that file, as sphinxcontrib-plantuml does,

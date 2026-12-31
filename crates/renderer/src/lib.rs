@@ -20,6 +20,8 @@ mod chart;
 mod class_attribute;
 pub mod config;
 mod copied_content;
+#[cfg(test)]
+mod default_stylesheet_tests;
 mod embedded_assets;
 mod empty_listing_error;
 mod highlight;
