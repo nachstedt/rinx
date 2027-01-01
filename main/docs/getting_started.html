@@ -323,7 +323,9 @@ have, such as <code>html_theme</code>, an extension that rinx does not know, and
 <code>.md</code> (rename them), <code>.md</code> files that are not read, an
 <code>intersphinx_mapping</code> entry (declare it as a <code>rinx_inventory</code>), or a file
 a document reads, shows or links from outside the directory (declare it by the
-label that the finding gives, or copy it if it lies outside the Bazel module). <code>--python &lt;exe&gt;</code> runs
+label that the finding gives; without one, it lies outside the Bazel module, where no
+build reads a file, so move it into the directory and change the path in the document).
+<code>--python &lt;exe&gt;</code> runs
 <code>conf.py</code> for the settings it computes, <code>--jinja</code> renders every document
 as a Jinja template first (what a <code>source-read</code> hook does, which reading
 <code>conf.py</code> cannot see), and <code>--dry-run</code> only reports. In VS Code, the

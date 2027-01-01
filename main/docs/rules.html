@@ -292,6 +292,8 @@ the build.</p>
 <code>.. literalinclude::</code> splice in, the diagram a <code>.. uml::</code> names, and
 the templates a Jinja <code>{% include %}</code> reads. A path resolves relative to the file the
 directive is written in, or to the source root with a leading <code>/</code>.
+One that leads above the source root, which is the root of the workspace,
+fails the build, here as in <code>images</code> and <code>downloads</code>.
 A file a Bazel rule generates is named by its path in the workspace,
 as if it lay beside its source.
 A document included this way must not also be in <code>srcs</code>, or it

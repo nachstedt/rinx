@@ -531,11 +531,31 @@ is there: otherwise the link is as broken as any other;</p>
 <li><p>an unconverted sphinx-needs construct.</p>
 </li>
 </ul>
-<p>For a file outside the source root, the finding also names where the build
-looks for it, from the root of the workspace. In a package below that root, that is
-mostly where the file is, so the finding gives the label to declare. Only a path
-that climbs above the workspace, where the build’s parser stops, needs a copy.
-For a Sphinx project, the editor resolves <code>..</code> on the disk, as Sphinx does.</p>
+<p>For a file outside <code>conf.py</code>’s directory but in the Bazel workspace, the finding
+gives the label to declare, since the build reads it by the same path. That is not
+true for a <code>/</code>-rooted one (<code>/../a.txt</code>): <code>/</code> is <code>conf.py</code>’s directory to Sphinx and
+the editor, but the workspace to a build, which refuses it (#422). A path that
+leads above the workspace is refused: no label can name the file. The finding then
+says to have the file below the source root and to change the path in the document.</p>
+<h3 id="a-path-above-the-source-root-is-refused">A path above the source root is refused</h3>
+<p><code>rinx_ast::resolve_from_document</code> resolves the path of every file that a document
+names, and fails for one that leads above the source root, also for one that comes
+back (<code>../docs/a.png</code>), since nothing says what the root is called. Each construct
+reports it as it reports a missing file: the build fails, and no <code>.. noqa:</code> changes
+that. <code>image.above-source-root</code> and <code>download.above-source-root</code> are found while
+parsing, so a plain <code>rinx parse</code> has them too.</p>
+<p>The build used to drop each <code>..</code> above the root and read what was there, without a
+word. So a migration could copy the file into the root and leave the documents as
+they were, but a page could also show another file of that name. A wrong file is
+worse than an edited path, so the edit is now part of the migration. Names of
+documents (<code>:doc:</code>, toctrees) still stop at the root, as in Sphinx’s
+<code>docname_join</code>; its <code>relfn2path</code>, for files, does not.</p>
+<p>The editor applies the rule to a Sphinx project too, before it is migrated. The
+root is then that of the build it would get: the enclosing Bazel workspace, or else
+<code>conf.py</code>’s directory. In an opened folder without a <code>conf.py</code>, it is the enclosing
+workspace, or else the directory of the nearest <code>conf.py</code> above, since the folder
+may be only a part of a project. Where there is neither, and for a document of no
+project, the root is unknown, and paths are followed on the disk.</p>
 <p>The settings only a migration needs (<code>project</code>, <code>version</code>/<code>release</code>,
 <code>html_domain_indices</code>, <code>pep_base_url</code>, <code>rfc_base_url</code>,
 <code>modindex_common_prefix</code>) are read quietly in <code>ConfFacts</code>. A computed one is
@@ -550,7 +570,7 @@ whose <code>search.rst</code> lies in the workspace’s root gets <code>search =
 that document and the search page would be one file (ADR-053), and a finding
 says so.</p>
 <p><code>init</code> never overwrites a file, and <code>--dry-run</code> reports without writing. The
-entity benchmark uses that to copy its outside sources in before migrating.</p>
+entity benchmark uses that to bring its outside sources in before migrating.</p>
 <h2 id="consequences">Consequences</h2>
 <ul>
 <li><p>A <code>source-read</code> hook is invisible to reading <code>conf.py</code>, so <code>--jinja</code> says

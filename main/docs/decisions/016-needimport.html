@@ -614,7 +614,9 @@ root with a leading <code>/</code>. Anchoring at the <code>entities.toml</code> 
 relocatable together with the data files beside it, and takes sphinx-needs’ own
 <code>/needs_import.json</code> spelling verbatim, so the benchmark’s converter copies the
 value across untouched. <code>rinx_entity</code> keeps the values <strong>as written</strong>
-and the worker resolves them once — only it knows where the schema file is.</p>
+and the worker adds the path of the schema file, which only it knows. The file
+loader resolves the two as it does a path in an included file, so a message names
+the path as written.</p>
 <p><code>[import_keys]</code> is deliberately <strong>excluded from the schema fingerprint</strong>. That
 hash exists so a library and the site agree on the vocabulary the <em>index</em> and
 the <em>renderer</em> read, and an import key is read only while parsing; including it

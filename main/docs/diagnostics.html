@@ -303,6 +303,11 @@
           </li>
         
           <li class="toctree-l2">
+            <a href="diagnostics.html#download-1">download</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
             <a href="diagnostics.html#figure-md">figure-md</a>
             
           </li>
@@ -1053,6 +1058,16 @@ bundle.</p>
 file that never reached the site’s <code>_images/</code> directory — in a Bazel build, a
 file missing from the <code>images</code> attribute of every library of the site. Fails
 the build: the page would otherwise show a broken picture.</p>
+<h3 id="image-above-source-root">image.above-source-root</h3>
+<p>A <code>.. image::</code>, <code>.. figure::</code>, <code>.. |name| image::</code> or Markdown image
+whose path leads above the source root (<code>../logo.png</code> in a page at the root),
+where no build reads a file. Move the file below the root and change the path.
+Fails the build, and no <code>.. noqa:</code> suppresses it: the page would show a
+broken picture, or another one of that name.</p>
+<h2 id="download-1">download</h2>
+<h3 id="download-above-source-root">download.above-source-root</h3>
+<p>A <code>:download:</code> or a Markdown link to a <code>path:</code> that leads above the source
+root, as <code>image.above-source-root</code> is for a picture.</p>
 <h2 id="figure-md">figure-md</h2>
 <h3 id="figure-md-invalid-content">figure-md.invalid-content</h3>
 <p>Content of a <code>{figure-md}</code> that is not one image and, below it, one paragraph
