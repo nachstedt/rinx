@@ -1,0 +1,16 @@
+"""A project with documentation of its own, which `main` includes in its site."""
+
+module(name = "extdocs", version = "1.0")
+
+bazel_dep(name = "rinx", version = "1.0")
+
+local_repository = use_repo_rule("@bazel_tools//tools/build_defs/repo:local.bzl", "local_repository")
+
+# Files of a repository that is no module.
+local_repository(
+    name = "assets",
+    path = "../assets",
+)
+
+generated = use_extension("//:extension.bzl", "generated")
+use_repo(generated, "generated_docs")

@@ -392,7 +392,12 @@ impl ProjectModel {
     /// [`SourceLimit`].
     #[must_use]
     pub fn file_at(&self, path: &Path) -> Option<PathBuf> {
-        self.settings.parse.limit.file_at(path, &self.source_root)
+        let mut libraries = self.settings.libraries.iter();
+        // What the site bundles is the same for each of its libraries.
+        libraries
+            .find_map(|library| library.parse.declarations.as_ref())
+            .and_then(|declared| declared.bundled.locations.get(path).cloned())
+            .or_else(|| self.settings.parse.limit.file_at(path, &self.source_root))
     }
 
     /// The project of a folder with no configuration, at `root`.
@@ -571,6 +576,22 @@ impl ProjectModel {
             .fold(self.source_root.clone(), |path, component| {
                 path.join(component)
             })
+    }
+
+    /// The directory with the repository of the document `doc_path`, and the
+    /// document's path in it. That is the source root but for a document of
+    /// another module, which lies where the build says.
+    #[must_use]
+    pub fn in_repository<'a>(&self, doc_path: &'a str) -> (PathBuf, &'a str) {
+        let (root, inside) = doc_path.split_at(rinx_ast::repository_root(doc_path).len());
+        let file = self.source_path(doc_path);
+        let directory = file.ancestors().nth(Path::new(inside).components().count());
+        match directory {
+            Some(directory) if !root.is_empty() && file.ends_with(inside) => {
+                (directory.to_path_buf(), inside)
+            }
+            _ => (self.source_root.clone(), doc_path),
+        }
     }
 
     /// The configuration the server renders this project's documents with,
@@ -957,6 +978,29 @@ mod tests {
             model.source_path("guide/setup.md"),
             PathBuf::from("/work/docs/guide/setup.md")
         );
+    }
+
+    #[test]
+    fn test_in_repository_finds_that_of_another_module() {
+        // Given
+        let mut model = bazel();
+        let Membership::Listed(listing) = &mut model.settings.membership else {
+            panic!("a listed project");
+        };
+        let file = PathBuf::from("/cache/external/extdocs+/guide/a.rst");
+        listing.insert("_external/extdocs/guide/a.rst".to_string(), file, 0);
+
+        // When / Then
+        assert_eq!(
+            model.in_repository("_external/extdocs/guide/a.rst"),
+            (PathBuf::from("/cache/external/extdocs+"), "guide/a.rst")
+        );
+        for elsewhere in ["guide/a.rst", "_external/a.rst"] {
+            assert_eq!(
+                model.in_repository(elsewhere),
+                (model.source_root.clone(), elsewhere)
+            );
+        }
     }
 
     #[test]

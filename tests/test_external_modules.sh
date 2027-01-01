@@ -1,0 +1,296 @@
+#!/bin/bash
+# test_external_modules.sh
+# Tests a site that includes the library of another module (ADR-057): its pages
+# lie below _external/<module>/, a path in its documents starts in its own
+# repository, two sites can share it, and it builds the same in its own
+# repository and, as a site of its own, from elsewhere. Tests the errors about
+# what has no such address, too.
+#
+# tests/external_modules/ holds the modules, which are copied before they are
+# built. They need this repository's rules in a module that is not the root, and
+# there Bazel would compile rinx again. Their `rinx` therefore has the real rules
+# and the binary built here, and stand-ins for PlantUML and Pagefind.
+
+set -euo pipefail
+
+# Resolve from PATH rather than hardcoding an install location.
+BAZEL=${BAZEL:-$(command -v bazel)}
+
+$BAZEL build //:rinx > /dev/null 2>&1
+RINX=$PWD/$($BAZEL cquery --output=files //:rinx 2>/dev/null | grep -v -- "-exec/" | head -n 1)
+
+WORK=$(mktemp -d)
+MODULES=$WORK/modules
+cleanup() {
+    for module in main extdocs; do
+        (cd "$MODULES/$module" && $BAZEL clean --expunge > /dev/null 2>&1) || true
+    done
+    chmod -R u+w "$WORK"
+    rm -rf "$WORK"
+}
+trap cleanup EXIT
+
+cp -r tests/external_modules "$MODULES"
+mkdir "$MODULES/rinx/rules"
+cp -r assets templates defs.bzl providers.bzl "$MODULES/rinx/"
+cp rules/*.bzl "$MODULES/rinx/rules/"
+touch "$MODULES/rinx/rules/BUILD.bazel"
+mkdir "$MODULES/rinx/scripts"
+touch "$MODULES/rinx/scripts/BUILD.bazel"
+mv "$MODULES/rinx_pagefind" "$MODULES/rinx/rules/pagefind"
+cp "$RINX" "$MODULES/rinx/rinx_binary"
+for module in main extdocs; do
+    cp .bazelversion "$MODULES/$module/"
+done
+
+fail() {
+    echo "ERROR: $1"
+    [ $# -lt 2 ] || tail -40 <<< "$2"
+    exit 1
+}
+
+# build <what it shows> <bazel arguments...>, in the current directory.
+build() {
+    local what=$1 output
+    shift
+    output=$($BAZEL build "$@" 2>&1) || fail "$what does not build:" "$output"
+}
+
+# expect_failure <text> <target>: the build fails, saying <text>.
+expect_failure() {
+    local output
+    if output=$($BAZEL build --nobuild "$2" 2>&1); then
+        fail "$2 builds, but should fail with: $1"
+    fi
+    grep -qF -- "$1" <<< "$output" || fail "$2 fails, but does not say: $1" "$output"
+}
+
+expect_file() {
+    [ -f "$1" ] || fail "there is no $1"
+}
+
+expect_text() {
+    grep -qF -- "$2" "$1" || fail "$1 does not have: $2, but:" "$(tail -c 2000 "$1")"
+}
+
+# check_pages <directory>: the pages of extdocs, below <directory> of a site,
+# have everything their paths name.
+check_pages() {
+    local root=$1 page text
+    for page in index guide/paths guide/written guide/made guide/drawn; do
+        expect_file "$root/$page.html"
+    done
+    for text in FROM-THE-ROOT FROM-A-NEIGHBOUR FROM-BESIDE FROM-A-TEMPLATE FROM-THE-PROLOG \
+        cella cellb 'href="../index.html"' 'href="written.html"' 'src="data:image/svg+xml;base64,'; do
+        expect_text "$root/guide/paths.html" "$text"
+    done
+    for text in FROM-THE-ROOT 'href="../index.html"' 'href="paths.html"'; do
+        expect_text "$root/guide/written.html" "$text"
+    done
+}
+
+# check_assets <site> <directory>: the files of extdocs are bundled below it.
+check_assets() {
+    local file
+    for file in _images/$2img/{a,b,made}.svg _downloads/$2data/{a,b}.csv; do
+        expect_file "$1/$file"
+    done
+}
+
+cd "$MODULES/main"
+CANONICAL=$($BAZEL mod dump_repo_mapping "" 2>/dev/null | python3 -c 'import json, sys; print(json.load(sys.stdin)["assets"])')
+THEIRS=$($BAZEL mod dump_repo_mapping "extdocs+" 2>/dev/null | python3 -c 'import json, sys; print(json.load(sys.stdin)["assets"])')
+sed -i.tmp "s|CANONICAL|$CANONICAL|" index.rst
+sed -i.tmp "s|CANONICAL|$THEIRS|" ../extdocs/foreign/index.rst
+rm index.rst.tmp ../extdocs/foreign/index.rst.tmp
+
+echo "=== Testing a site with the library of another module ==="
+build "the site" //:site --output_groups=+warnings,+lsp_manifest
+SITE=bazel-bin/site_site_out
+check_pages "$SITE/_external/extdocs"
+check_assets "$SITE" _external/extdocs/
+expect_file "$SITE/guide/index.html"
+expect_text "$SITE/index.html" 'href="_external/extdocs/guide/paths.html#ext-paths"'
+expect_text "$SITE/index.html" FROMELSEWHERE
+expect_text "$SITE/guide/index.html" 'src="../_images/guide/a.svg"'
+expect_text "$SITE/_external/extdocs/guide/paths.html" 'src="../../../_images/_external/extdocs/img/a.svg"'
+expect_text "$SITE/_external/extdocs/guide/paths.html" 'href="../../../_downloads/_external/extdocs/data/a.csv"'
+expect_text "$SITE/_external/extdocs/foreign/index.html" FROMELSEWHERE
+expect_file "$SITE/_downloads/_external/extdocs/external/$THEIRS/rows.csv"
+expect_text "$SITE/_search/pages.txt" _external/extdocs/guide/paths.html
+[ -n "$(find "$SITE/_images" -maxdepth 1 -name '*.svg')" ] || fail "the diagram is not bundled"
+[ ! -s bazel-bin/site.warnings.txt ] || fail "the site has warnings:" "$(cat bazel-bin/site.warnings.txt)"
+if [ -n "$(find "$SITE/" -name '*renamed*' -o -name 'extdocs+')" ] ||
+    grep -rlE '(href|src)="[^"]*(renamed|extdocs\+/)' "$SITE" --include=*.html --include=*.js; then
+    fail "an address has a name other than the one the module gives itself"
+fi
+echo "SUCCESS: its pages are below _external/extdocs/, with all that they name."
+
+echo "=== Testing the language server reads that site as it is built ==="
+# The server finds other repositories under the execution root, which is the
+# workspace for --check.
+VIEW=$WORK/view
+mkdir "$VIEW"
+cp -r MODULE.bazel BUILD.bazel index.rst guide "$VIEW/"
+ln -s "$($BAZEL info output_base 2>/dev/null)/external" "$VIEW/external"
+ln -s "$PWD/bazel-out" "$VIEW/bazel-out"
+REPORT=$("$RINX" lsp --check "$VIEW" --manifest bazel-bin/site.lsp_manifest.json)
+python3 - "$REPORT" <<'PY' || fail "the language server reports:" "$REPORT"
+import json
+import sys
+
+report = json.loads(sys.argv[1])
+# Every document of the site: two here, six there.
+sys.exit(report["documents"] != 8 or any(report["published"].values()))
+PY
+echo "SUCCESS: the server finds no problem either."
+
+echo "=== Testing a second site with the same library ==="
+build "the second site" //:site //other:site --output_groups=+warnings
+check_pages bazel-bin/other/site_site_out/_external/extdocs
+# A glob in it that matched pages of extdocs would list those a second time.
+[ ! -s bazel-bin/other/site.warnings.txt ] ||
+    fail "the second site has warnings:" "$(cat bazel-bin/other/site.warnings.txt)"
+echo "SUCCESS: both sites build, and a glob stays in its own repository."
+
+echo "=== Testing the other module's own site, built from here ==="
+build "the site of extdocs" @renamed//:site --output_groups=+lsp_manifest
+OWN=bazel-bin/external/extdocs+/site_site_out
+check_pages "$OWN"
+check_assets "$OWN" ""
+[ ! -e "$OWN/_external" ] || fail "the pages of the site's own module are not at its root"
+python3 - bazel-bin/external/extdocs+/site.lsp_manifest.json <<'PY' || fail "the manifest names documents otherwise"
+import json
+import sys
+
+(library,) = json.load(open(sys.argv[1]))["libraries"]
+names = [src["path"] for src in library["srcs"]] + library["images"] + library["allowed_docs"]
+sys.exit(any(name.startswith("_external") for name in names) or "guide/paths.rst" not in names)
+PY
+echo "SUCCESS: its pages keep their addresses."
+
+echo "=== Testing what has no address ==="
+expect_failure "is no module of its own" //:no_module_site
+expect_failure "bazel_dep" //:extension_site
+mkdir _external
+echo '<svg/>' > _external/a.svg
+sed -i.tmp 's|"guide/a.svg"|"guide/a.svg", "_external/a.svg"|' BUILD.bazel
+expect_failure "'_external/a.svg' is in the top-level directory '_external'" //:site
+mv BUILD.bazel.tmp BUILD.bazel
+echo "SUCCESS: a repository that is no module and a directory _external are refused."
+
+echo "=== Testing what messages call a file of the other module ==="
+cp -r ../extdocs ../extdocs_unchanged
+sed -i.tmp 's|strict_links = True|strict_links = False|' BUILD.bazel ../extdocs/BUILD.bazel
+printf '\n.. nonsense::\n' >> ../extdocs/guide/paths.rst
+printf '\n:ref:`nowhere`\n' >> ../extdocs/from_root.txt
+printf '\n.. _ext-home:\n\nAgain\n-----\n' >> ../extdocs/guide/drawn.rst
+# expect_report <site> <report>: both the build and its report name the files so.
+expect_report() {
+    local output text
+    output=$($BAZEL build "$1" --output_groups=+warnings 2>&1) || fail "$1 does not build:" "$output"
+    for text in \
+        "warning: external/extdocs+/guide/paths.rst:28:1: directive.unknown" \
+        "warning: external/extdocs+/from_root.txt:5:1 (included from external/extdocs+/guide/paths.rst): link.broken-ref" \
+        "warning: external/extdocs+/index.rst: target.duplicate-name: Target 'ext-home' is also defined in 'external/extdocs+/guide/drawn.rst'"; do
+        expect_text "$2" "$text"
+    done
+    if grep -F _external/ "$2"; then
+        fail "a warning names a file that is nowhere"
+    fi
+    # The parse is shared by the sites, so only the first one prints its warning.
+    grep -qF "warning: external/extdocs+/index.rst: target.duplicate-name" <<< "$output" ||
+        fail "the index of $1 prints another path:" "$output"
+}
+expect_report //:site bazel-bin/site.warnings.txt
+# Its own files are in another repository for the site of extdocs, too.
+expect_report @renamed//:site bazel-bin/external/extdocs+/site.warnings.txt
+if grep -rlF 'extdocs+/' bazel-bin/site.project.index bazel-bin/site_site_out \
+    bazel-bin/external/extdocs+/{index.ast,guide/paths.ast}; then
+    fail "a path of Bazel's reached an output"
+fi
+# expect_error <text>: the site fails, saying <text>.
+expect_error() {
+    local output
+    if output=$($BAZEL build //:site 2>&1); then
+        fail "the site builds, but should fail with: $1"
+    fi
+    grep -qF -- "$1" <<< "$output" || fail "the site fails, but does not say: $1" "$output"
+}
+printf '\n.. image:: none.svg\n' >> ../extdocs/guide/drawn.rst
+expect_error "error: external/extdocs+/guide/drawn.rst:13:1: image.undeclared: image external/extdocs+/guide/none.svg"
+printf '\n.. toctree::\n\n   /_external/extdocs/none\n' >> ../extdocs/guide/drawn.rst
+expect_error "error: external/extdocs+/guide/drawn.rst:17:4: toctree.undeclared-dependency: toctree entry '/_external/extdocs/none'"
+rm -r ../extdocs
+mv ../extdocs_unchanged ../extdocs
+mv BUILD.bazel.tmp BUILD.bazel
+echo "SUCCESS: they have Bazel's path, and an author's own paths stay as written."
+
+echo "=== Testing a path above the repository of the other module ==="
+echo '.. image:: ../../extdocs/img/a.svg' >> ../extdocs/guide/paths.rst
+if OUTPUT=$($BAZEL build //:site 2>&1); then
+    fail "a path above the other repository builds"
+fi
+grep -q 'error: external/extdocs+/guide/paths.rst:[0-9:]* image.above-source-root' <<< "$OUTPUT" ||
+    fail "the build fails, but not with image.above-source-root:" "$OUTPUT"
+sed -i.tmp '$d' ../extdocs/guide/paths.rst
+rm ../extdocs/guide/paths.rst.tmp
+echo "SUCCESS: it is refused, as one above the main repository is."
+
+echo "=== Testing two versions of one module ==="
+REGISTRY=$WORK/registry
+for version in 1.0 2.0; do
+    entry=$REGISTRY/modules/extdocs/$version
+    mkdir -p "$entry"
+    cp -r ../extdocs "../extdocs_$version"
+    sed "s|^module(.*|module(name = \"extdocs\", version = \"$version\")|" ../extdocs/MODULE.bazel |
+        grep -v 'extension\|use_repo(' > "$entry/MODULE.bazel"
+    cp "$entry/MODULE.bazel" "../extdocs_$version/MODULE.bazel"
+    echo "{\"type\": \"local_path\", \"path\": \"$MODULES/extdocs_$version\"}" > "$entry/source.json"
+done
+echo '{}' > "$REGISTRY/bazel_registry.json"
+python3 - <<'PY'
+import re
+
+with open("MODULE.bazel") as file:
+    module = file.read()
+module = re.sub(r'local_path_override\(\s*module_name = "extdocs",[^)]*\)', """
+multiple_version_override(
+    module_name = "extdocs",
+    versions = ["1.0", "2.0"],
+)
+bazel_dep(name = "extdocs", version = "2.0", repo_name = "newer")
+""", module)
+module = re.sub(r"generated = use_extension.*", "", module, flags=re.S)
+with open("MODULE.bazel", "w") as file:
+    file.write(module)
+with open("BUILD.bazel") as file:
+    build = file.read()
+build = build.replace('"@renamed//:docs"', '"@renamed//:docs", "@newer//:docs"')
+build = build[: build.index("# Each fails")]
+with open("BUILD.bazel", "w") as file:
+    file.write(build)
+PY
+echo "common --registry=file://$REGISTRY --registry=https://bcr.bazel.build" > .bazelrc
+expect_failure "two versions of the module 'extdocs'" //:site
+echo "SUCCESS: two versions are refused."
+
+echo "=== Testing the module in its own repository ==="
+cd "$MODULES/extdocs"
+cat >> MODULE.bazel <<'MODULE'
+
+local_path_override(
+    module_name = "rinx",
+    path = "../rinx",
+)
+MODULE
+build "the module's own site" //:site
+check_pages bazel-bin/site_site_out
+check_assets bazel-bin/site_site_out ""
+# A main repository needs no name for that.
+sed -i.tmp 's|^module(name = "extdocs", version = "1.0")$|module()|' MODULE.bazel
+grep -q '^module()$' MODULE.bazel || fail "the module still has its name"
+build "the site of a main repository without a name" //:site
+echo "SUCCESS: it builds unchanged, and with no name as well."
+
+exit 0

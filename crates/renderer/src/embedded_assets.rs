@@ -92,6 +92,12 @@ impl EmbeddedAssets {
         self.0.get(&path_key(path)).map(String::as_str)
     }
 
+    /// Every embedded asset: its path and its `data:` URI.
+    pub fn iter(&self) -> impl Iterator<Item = (&str, &str)> {
+        let assets = self.0.iter();
+        assets.map(|(path, data_uri)| (path.as_str(), data_uri.as_str()))
+    }
+
     /// Whether nothing at all was embedded.
     #[must_use]
     pub fn is_empty(&self) -> bool {

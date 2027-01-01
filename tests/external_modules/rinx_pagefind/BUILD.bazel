@@ -1,0 +1,8 @@
+load("//:prebuilt.bzl", "prebuilt_tool")
+
+# Lists the pages it was given in place of an index.
+prebuilt_tool(
+    name = "pagefind",
+    src = "fake_pagefind.sh",
+    visibility = ["//visibility:public"],
+)

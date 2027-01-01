@@ -1,0 +1,36 @@
+"""The project whose site includes the documentation of `extdocs`."""
+
+module(name = "maindocs")
+
+bazel_dep(name = "rinx", version = "1.0")
+local_path_override(
+    module_name = "rinx",
+    path = "../rinx",
+)
+
+# Neither this name nor Bazel's own may appear in an address.
+bazel_dep(
+    name = "extdocs",
+    version = "1.0",
+    repo_name = "renamed",
+)
+local_path_override(
+    module_name = "extdocs",
+    path = "../extdocs",
+)
+
+local_repository = use_repo_rule("@bazel_tools//tools/build_defs/repo:local.bzl", "local_repository")
+
+local_repository(
+    name = "assets",
+    path = "../assets",
+)
+
+# The same project, but not as a module.
+local_repository(
+    name = "no_module",
+    path = "../extdocs",
+)
+
+generated = use_extension("@renamed//:extension.bzl", "generated")
+use_repo(generated, "generated_docs")

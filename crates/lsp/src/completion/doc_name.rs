@@ -6,7 +6,7 @@
 
 use std::path::{Component, Path};
 
-use rinx_ast::SourceFormat;
+use rinx_ast::{SourceFormat, repository_root};
 
 /// The name the document at `doc_path` reads the document at `target` by:
 /// relative to the directory of `doc_path`, without its suffix, with
@@ -32,11 +32,21 @@ pub fn relative_path(doc_path: &str, target: &str) -> String {
         .join("/")
 }
 
-/// The name of the document at `target` from the source root: `/` and its
-/// path without its suffix.
+/// The path of the file at `target` from the root of the repository of
+/// `doc_path`, or `None` when it is not below that root, above which no path
+/// written in the document leads.
 #[must_use]
-pub fn absolute_doc_name(target: &str) -> String {
-    format!("/{}", written_stem(target))
+pub fn path_in_repository<'a>(doc_path: &str, target: &'a str) -> Option<&'a str> {
+    target.strip_prefix(repository_root(doc_path))
+}
+
+/// The name the document at `doc_path` reads the document at `target` by from
+/// the root of its repository: `/` and its path without its suffix. `None` as
+/// for [`path_in_repository`].
+#[must_use]
+pub fn absolute_doc_name(doc_path: &str, target: &str) -> Option<String> {
+    let target = path_in_repository(doc_path, target)?;
+    Some(format!("/{}", written_stem(target)))
 }
 
 /// The document path `target` as a name is written: without its suffix —
@@ -104,7 +114,28 @@ mod tests {
     #[test]
     fn test_absolute_doc_name_starts_at_the_source_root() {
         // When / Then
-        assert_eq!(absolute_doc_name("guide/setup.rst"), "/guide/setup");
+        assert_eq!(
+            absolute_doc_name("index.rst", "guide/setup.rst").as_deref(),
+            Some("/guide/setup")
+        );
+    }
+
+    #[test]
+    fn test_absolute_doc_name_starts_at_the_root_of_the_documents_repository() {
+        let other = "_external/extdocs/guide/setup.rst";
+        for (doc_path, target, expected) in [
+            ("_external/extdocs/index.rst", other, Some("/guide/setup")),
+            ("index.rst", other, Some("/_external/extdocs/guide/setup")),
+            // No path in a document leads out of its repository
+            ("_external/extdocs/index.rst", "index.rst", None),
+            ("_external/extdocs/index.rst", "_external/b/a.rst", None),
+        ] {
+            // Given / When
+            let name = absolute_doc_name(doc_path, target);
+
+            // Then
+            assert_eq!(name.as_deref(), expected, "{target} in {doc_path}");
+        }
     }
 
     #[test]
@@ -158,7 +189,7 @@ mod tests {
             );
 
             // When
-            let name = absolute_doc_name(&target);
+            let name = absolute_doc_name(&doc_path, &target).unwrap();
 
             // Then
             prop_assert_eq!(resolved(&doc_path, &name, &target), Some(target));

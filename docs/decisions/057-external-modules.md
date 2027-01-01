@@ -1,0 +1,163 @@
+# 57. Libraries of other modules
+
+## Status
+
+Accepted. This record covers the whole design of issue #631. Implemented so far are the
+addresses of pages and the paths within a module (#1042). Each point below that is still to
+come names its issue.
+
+## Context
+
+A `rinx_site` could name a library of another repository in `deps`, but no phase agreed
+with another on what its documents are called. The parser said `external/extdocs+/a.rst`,
+where the file is in the sandbox, and the rules `../extdocs+/a.rst`, its `short_path`. A
+toctree in such a library failed, and its pages were written beside the site.
+
+Whatever name they agree on is the address of the page. Bazel's own, `extdocs+`, is not an
+API, and becomes `extdocs+1.2` when a second version enters the build.
+
+## Decision
+
+**A library of another module goes into `deps` like a local one, and its documents are pages
+of the site.** Two kinds of prefix say where something belongs, and both are the name of the
+module by default:
+
+| | Identified by | Example |
+|---|---|---|
+| Pages and files | module name and path | `extdocs:/other` |
+| Labels, terms, domain objects, entities | namespace and name | `extdocs:installation` |
+
+### Addresses
+
+- **A page of another module is at `_external/<module>/<path>.html`.** The directory is
+  reserved, as `_images/` is, so a module cannot clash with a directory of the site's own
+  repository. A file of a library in a top-level directory of that name is an error, in
+  every repository, as each may have a site. Pages of the module whose site is built have no
+  prefix, also when it is not the main repository.
+- **`<module>` is the name in `module(name = ...)`.** A rule cannot ask for it, so
+  `rinx_library` is a small macro that passes `native.module_name()` on.
+- **A repository that is no module is an error**, which points to `bazel_dep`. Bazel
+  8.7 and 9.2 report an empty name for one added with `use_repo_rule`. For one that a module
+  extension creates, they report the module that has the extension. It is told apart by its
+  canonical name: that of a module is `<module>+` or `<module>+<version>`, and that of a
+  generated repository has more parts. Should Bazel change this format,
+  the libraries of other modules fail with the error, rather than get other addresses.
+- **Two versions of one module in a site are an error.** Their pages would have the same
+  addresses.
+
+### Paths
+
+| Written | Starts at |
+|---|---|
+| `other` | the document's directory |
+| `/other` | the root of the document's own repository |
+| `extdocs:/other` | the root of the module `extdocs` (#1043) |
+
+- This holds for pages, images, downloads and everything the parser reads. A library
+  therefore builds the same in its own repository and in a site that includes it, and
+  nothing is looked up in two places. A path that climbs above its own repository is refused,
+  as one above the main repository is.
+- **The root is read from the document's name.** `rinx_ast::repository_root` takes
+  `_external/<module>/` from it, and all paths are resolved in that file, so no phase has
+  to be told of a root.
+- Until #1043, a document here names a page there as `/_external/extdocs/other`. A file of a
+  repository that is no module, such as an `http_file`, stays
+  `/external/<Bazel's name>/...`, in the document of any module.
+
+### One name for a library that several sites share
+
+A library is parsed once, whichever sites it is in, so its `.ast` cannot know which module's
+site will read it. No single name fits both a site of the main repository, where the page is
+`_external/extdocs/a`, and one of `extdocs` itself, where it is `a`.
+
+- **The `.ast` has the name for a site of the main repository.** Nearly every site is one,
+  and it needs no further action.
+- **A site of another repository renames its documents** with a cheap action for each,
+  `RinxRenameDocument`, before it indexes them. It changes the document's name, those of the
+  files it includes and the keys of its embedded images. What the author wrote is stored as
+  written and resolved later, so nothing else changes, and no later phase knows of two names.
+- `rules/project_path.bzl` gives every file its name, for the parser, the site and the
+  manifest of the language server alike. Libraries hand on a path within their repository
+  and the repository, and the site puts them together.
+
+- **A toctree glob stays in the repository it starts in.** `/**` would otherwise match
+  `_external/extdocs/a` in one site and not in another.
+
+### Messages
+
+- **A message names a file by Bazel's path, `external/extdocs+/a.rst:3:1`.** The project path
+  exists nowhere, and this one can be opened from the execution root, or from a checkout
+  with a link to the output base's `external`.
+- That path is no stable name, so it must not reach the `.ast`, the index or a page. The
+  rules pass where each repository is with `--repository`, and the worker puts it in as it
+  words a message (`shown_paths.rs`). They pass nothing for a repository whose files are at
+  their project paths, so a site without other modules has the same actions as before.
+- **What an author wrote stays as written**, such as a toctree entry. As it can look like a
+  project path, a finding says which files its message names (`Diagnostic::files`). Only the
+  parser's messages are searched for them, as an author in a module does not write its root.
+- A generated file is named as if it lay beside its source, as in the main repository.
+
+### Names
+
+Until the issues named here are done, names are shared by the whole site, as before.
+
+- **Every `rinx_library` has a `namespace`, by default the name of its module** (#1045, for
+  entities #1046). Within it, a name is written as it is, and from outside with the
+  namespace in front: `` :ref:`extdocs:installation` ``, or
+  `` :external+extdocs:ref:`installation` ``, as for an inventory. The rule is the same for
+  local and external libraries. By default a module has one namespace, so nothing changes
+  within a project. A library can have its own, such as one per team, and those that set the
+  same one share it, also across modules. A namespace and an inventory of one name are an error.
+- **Paths do not use the namespace.** `` :external+extdocs:doc:`other` `` means
+  `extdocs:/other`, and so takes the name of the module.
+- **`unprefixed_types` in `rinx.toml` lists the types that need no prefix from another
+  namespace** (#1044 for inventories, then #1045 and #1046). An entry is a domain (`py`) or a
+  type (`py:class`, `std:label`, `entity:req`); `entity` alone is refused. The list is empty
+  by default and applies to namespaces and inventories alike. This amends ADR 023.
+- A reference searches its own namespace first, then the listed types of the others, then
+  those of the inventories. A bare `:any:` finds only the listed types outside its
+  namespace. `:numref:` and `:eq:` take the prefix too. `:numref:` works without it if
+  `std:label` is listed.
+- **No name may be defined twice within what a reference without a prefix can search.** Two
+  namespaces may both have a label `installation` unless labels are listed (#1045). This amends
+  ADR 039.
+- Entity tables, diagrams and `entity-update` see what such a reference sees. As a relation
+  states no type, all entity types share one search (#1046).
+
+## Considered
+
+- *`external/extdocs+/a.html`, Bazel's name.* Least work, but an address that Bazel may
+  change.
+- *`extdocs/a.html`.* Adding a module could clash with a directory that is there.
+- *An attribute for the module's name in paths.* Each library of a module would have to
+  repeat it, and two modules could choose the same one. It can be added if repositories
+  without a module name need support.
+- *The namespace for pages and files, too.* Libraries can share one, so it has no single
+  directory to start from, included files and images belong to none, and published addresses
+  would change with it.
+- *The module's name as the only prefix for names.* Local libraries would be treated
+  differently from external ones, and renaming a module would break references to its labels.
+- *A namespace's own name hiding a listed one of another.* Deleting it would silently move
+  references to the other.
+- *The list of types on `rinx_library`.* Uniqueness is a property of the whole site, and one
+  clash would be an error for one library and none for another.
+- *`/other` from the root of the site.* A library using it would build in one place only.
+- *A flag telling the index, the renders and the checks which module's site they are for.*
+  Each would have to rename what it reads. One that forgets would fail only in a site of
+  another repository, which is rarely built.
+- *Project paths in messages.* They say which module and which path in it, but no editor or
+  terminal can open them.
+- *Names unique across the whole site, without prefixes.* A label defined both here and in an
+  included module would break references in files the site's author does not own.
+- *Requiring `deps` for links.* Documentation links in both directions, which Bazel
+  rejects as a cycle.
+
+## Consequences
+
+- The command line of a parse names each file the library of another module reads, as none lies
+  at its project path. Adding one parses the library again, which a new input does anyway.
+- The language server takes the name of a directory `_external/<name>/` at the source root for
+  that of a module in a Sphinx project, too, where Sphinx has no such rule.
+- The manifest for the language server has version 3: paths are project paths, and it locates
+  each file that lies elsewhere. The server reads other repositories in the output base, as
+  a build removes those it does not need from the execution root.

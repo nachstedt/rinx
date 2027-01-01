@@ -61,6 +61,7 @@ pub fn duplicate_docname(doc_path: &str, file: &str, other: &str) -> Diagnostic 
         // build and the editor alike (`rinx_ast::Suppression::suppresses`).
         None,
     )
+    .naming([file, other])
 }
 
 #[cfg(test)]

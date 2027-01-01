@@ -1,0 +1,6 @@
+"""rinx as `tests/test_external_modules.sh` uses it: its rules, and no build."""
+
+module(name = "rinx", version = "1.0")
+
+# For `rules/doctest.bzl`, which `defs.bzl` loads.
+bazel_dep(name = "rules_python", version = "2.0.0")

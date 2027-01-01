@@ -16,7 +16,7 @@
       "parse_data": [],
       "rst_epilog": null,
       "rst_prolog": null,
-      "srcs": [{ "source": "other/index.rst" }]
+      "srcs": [{ "source": "other/index.rst", "path": "other/index.rst" }]
     },
     {
       "allowed_docs": ["reqs/index.rst"],
@@ -25,7 +25,7 @@
       "deps": [],
       "diagrams": false,
       "downloads": [],
-      "entity_schema": { "source": "reqs/entities.toml" },
+      "entity_schema": { "source": "reqs/entities.toml", "path": "reqs/entities.toml" },
       "images": [],
       "jinja": false,
       "jinja_context": {},
@@ -33,7 +33,7 @@
       "parse_data": [],
       "rst_epilog": null,
       "rst_prolog": null,
-      "srcs": [{ "source": "reqs/index.rst" }]
+      "srcs": [{ "source": "reqs/index.rst", "path": "reqs/index.rst" }]
     },
     {
       "allowed_docs": ["templated/index.rst"],
@@ -50,7 +50,7 @@
       "parse_data": ["templated/_header.rst"],
       "rst_epilog": null,
       "rst_prolog": null,
-      "srcs": [{ "source": "templated/index.rst" }]
+      "srcs": [{ "source": "templated/index.rst", "path": "templated/index.rst" }]
     }
   ],
   "site": {
@@ -64,5 +64,5 @@
     "strict_links": false,
     "template": { "source": "page.html" }
   },
-  "version": 2
+  "version": 3
 }

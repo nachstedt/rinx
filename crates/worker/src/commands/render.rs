@@ -13,6 +13,7 @@ use super::diagnostics::{WarningOrigin, check_broken_links_strict};
 use rinx_ast::{Reported, retain_reportable};
 
 use super::entity_schema::{load_entity_schema, load_entity_templates};
+use super::shown_paths::ShownPaths;
 
 /// One rendered page, plus everything the caller reports about it.
 ///
@@ -190,18 +191,19 @@ pub(crate) fn cmd_render(args: &[String]) -> Result<()> {
 
     // Warnings name the `.rst` the document came from, not the site-relative
     // `doc_path` — a `file:line:column` is only useful if the file opens.
+    let shown = ShownPaths::from_args(args)?;
     for message in &page.entity_template_errors {
         eprintln!("error: {message}");
     }
     if !page.entity_template_errors.is_empty() {
         return Err(anyhow::anyhow!(
             "{}: {} entity template(s) could not be used",
-            page.source_path,
+            shown.of(&page.source_path),
             page.entity_template_errors.len()
         ));
     }
 
-    let origin = WarningOrigin::new(&page.source_path, &page.source_files);
+    let origin = WarningOrigin::new(&page.source_path, &page.source_files, &shown);
     let warnings = page_warnings(&page, &origin);
     print_warnings(&warnings);
     write_warnings_sidecar(args, &warnings)?;
@@ -479,7 +481,7 @@ mod tests {
         // Then
         assert_eq!(page.broken_links.len(), 1);
         assert_eq!(page.broken_links[0].target, "missing");
-        let warnings = page_warnings(&page, &WarningOrigin::new("test.rst", &[]));
+        let warnings = page_warnings(&page, &WarningOrigin::document_only("test.rst"));
         assert_eq!(warnings.len(), 1);
         assert!(warnings[0].message.contains("missing"), "{warnings:?}");
     }

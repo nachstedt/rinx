@@ -29,17 +29,17 @@ pub(super) const MARKDOWN_TRIGGERS: [&str; 3] = ["{", "(", "#"];
 /// How many names of files one answer holds at most.
 const MOST_FILES: usize = 1000;
 
-/// The files and directories in the directory that the document at `doc_path`
-/// names `directory`, sorted, a directory with a `/` behind its name. None are
-/// listed outside of the source root, nor hidden ones.
-pub(super) fn files_in(source_root: &Path, doc_path: &str, directory: &str) -> Vec<String> {
+/// The files and directories in the directory that the document at `doc_path` in
+/// `repository` names `directory`, sorted, a directory with a `/` behind its
+/// name. None are listed outside of `repository`, nor hidden ones.
+pub(super) fn files_in(repository: &Path, doc_path: &str, directory: &str) -> Vec<String> {
     let Ok(inside) = resolve_from_document(directory, doc_path) else {
         return Vec::new();
     };
     if inside.is_absolute() {
         return Vec::new();
     }
-    let Ok(entries) = std::fs::read_dir(source_root.join(inside)) else {
+    let Ok(entries) = std::fs::read_dir(repository.join(inside)) else {
         return Vec::new();
     };
     let mut names: Vec<String> = entries
@@ -156,8 +156,8 @@ impl ServerState {
         } else if let Some(context) = directive_at(&lines, line_index, cursor) {
             let style = self.completion;
             let project = self.projects.get_mut(&project)?;
-            let source_root = project.model().source_root.clone();
-            let files = |directory: &str| files_in(&source_root, &doc_path, directory);
+            let (repository, path) = project.model().in_repository(&doc_path);
+            let files = |directory: &str| files_in(&repository, path, directory);
             let index = project.project_index();
             let vocabulary = DirectiveVocabulary {
                 domain,

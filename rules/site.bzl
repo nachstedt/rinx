@@ -6,16 +6,78 @@ one to HTML (Phase 3: render) using the rinx worker binary.
 """
 
 load("//:providers.bzl", "RinxInfo", "RinxInventoryInfo")
-load("//rules:lsp_manifest.bzl", "lsp_file", "lsp_label")
+load("//rules:lsp_manifest.bzl", "lsp_file", "lsp_label", "lsp_libraries_in_site")
 load("//rules:pagefind.bzl", "run_pagefind")
+load("//rules:project_path.bzl", "project_root", "project_root_in_site", "refuse_two_versions", "shown_path_args")
 
 def _pagefind_label(search):
     """The default of `_pagefind`: none where it would be downloaded for nothing."""
     return Label("//rules/pagefind") if search else None
 
-def _short_path(file):
-    """The path a document names `file` by, from the source root."""
-    return file.short_path
+def _rename_document(ctx, document, root, root_in_site):
+    """Gives a document the name it has in this site, which is not its `.ast`'s.
+
+    A library's `.ast` is the same for every site, so it names a document as a
+    site of the main repository does. Only one of another repository, whose own
+    pages have no prefix while those of the main one do, renames them.
+
+    Args:
+      ctx: the site's context.
+      document: a struct as `RinxInfo.documents` has them.
+      root: where the document's repository is in the `.ast`.
+      root_in_site: where it is in this site.
+
+    Returns:
+      The renamed `.ast` and sidecar of embedded images.
+    """
+    out = ctx.label.name + "_documents/" + root_in_site + document.path
+    ast = ctx.actions.declare_file(out + ".ast")
+    embeds = ctx.actions.declare_file(out + ".embeds.json")
+    args = ctx.actions.args()
+    args.add("rename_document")
+    args.add("--input", document.ast)
+    args.add("--embeds", document.embeds)
+    args.add("--output", ast)
+    args.add("--embeds-output", embeds)
+    args.add("--from-root", root)
+    args.add("--to-root", root_in_site)
+    ctx.actions.run(
+        executable = ctx.executable._worker,
+        arguments = [args],
+        inputs = [document.ast, document.embeds],
+        outputs = [ast, embeds],
+        mnemonic = "RinxRenameDocument",
+        progress_message = "Placing %s in %s" % (document.ast.short_path, ctx.label),
+    )
+    return ast, embeds
+
+def _documents_in_site(ctx, root_of):
+    """Every document of the site, by where its page is.
+
+    Args:
+      ctx: the site's context.
+      root_of: a function from a project to where its files are in this site.
+
+    Returns:
+      A list of structs: the `path` of the page without its suffix, the `ast`,
+      the `embeds` sidecar, whether it may have `diagrams`, and the library
+      (`owner`) it is from.
+    """
+    documents = depset(transitive = [dep[RinxInfo].documents for dep in ctx.attr.deps]).to_list()
+    placed = []
+    for document in documents:
+        root, root_in_site = project_root(document.project), root_of(document.project)
+        ast, embeds = document.ast, document.embeds
+        if root != root_in_site:
+            ast, embeds = _rename_document(ctx, document, root, root_in_site)
+        placed.append(struct(
+            path = root_in_site + document.path,
+            ast = ast,
+            embeds = embeds,
+            diagrams = document.diagrams,
+            owner = document.ast.owner,
+        ))
+    return placed
 
 def _compile_diagrams(ctx, plantuml, puml_dir, doc_path):
     """Compiles one document's diagram sources to SVG, returning the SVG dir.
@@ -102,11 +164,18 @@ def _rinx_site_impl(ctx):
         domain_index_args.extend(["--domain-index", name])
 
     # ── Phase 2: index ────────────────────────────────────────────────────────
-    # Collect every .ast file transitively from all deps.
-    all_ast_files = depset(
-        transitive = [dep[RinxInfo].ast_files for dep in ctx.attr.deps],
-    )
-    ast_list = all_ast_files.to_list()
+    # Collect every document transitively from all deps, each under the name it
+    # has in this site. From here on, only that name is used.
+    projects = depset(transitive = [dep[RinxInfo].projects for dep in ctx.attr.deps]).to_list()
+    refuse_two_versions(ctx.label, projects)
+
+    def root_of(project):
+        return project_root_in_site(ctx.label, project)
+
+    shown_args = shown_path_args(ctx, [(root_of(project), project) for project in projects])
+
+    documents = _documents_in_site(ctx, root_of)
+    ast_list = [document.ast for document in documents]
 
     # A document owns its page's name. Refused here because Bazel's own
     # message, two actions writing one file, would name neither the document
@@ -114,20 +183,20 @@ def _rinx_site_impl(ctx):
     if ctx.attr.search:
         # Without the search, a site may have one file from two libraries.
         owners = {}
-        for ast_file in ast_list:
-            if ast_file.short_path in owners:
+        for document in documents:
+            if document.path in owners:
                 fail(("%s: %s and %s both have a document '%s', which would be one page. A `.rst` and " +
                       "a `.md` document of one name are that, too. Rename or remove one of them.") %
-                     (ctx.label, owners[ast_file.short_path], ast_file.owner, ast_file.short_path.removesuffix(".ast")))
-            owners[ast_file.short_path] = ast_file.owner
-            if ast_file.short_path == "search.ast":
+                     (ctx.label, owners[document.path], document.owner, document.path))
+            owners[document.path] = document.owner
+            if document.path == "search":
                 fail(("%s: the document 'search' in the workspace's root is written to search.html, " +
                       "where the site's search page goes. Rename the document, or set `search = False` " +
                       "on the rinx_site.") % ctx.label)
-            if ast_file.short_path.startswith("_search/"):
+            if document.path.startswith("_search/"):
                 fail(("%s: the document '%s' is written into _search/, which holds the site's search " +
                       "index. Move the document, or set `search = False` on the rinx_site.") %
-                     (ctx.label, ast_file.short_path.removesuffix(".ast")))
+                     (ctx.label, document.path))
 
     template_file = ctx.file.template
     config_file = ctx.file.config
@@ -183,16 +252,19 @@ def _rinx_site_impl(ctx):
 
     # The paths a link in Markdown may name a file by. The files themselves are
     # no input, so editing one does not index the site again.
-    all_download_files = depset(
-        transitive = [dep[RinxInfo].download_files for dep in ctx.attr.deps],
-    ).to_list()
-    index_args.add_all(all_download_files, before_each = "--download", map_each = _short_path)
+    def files_in_site(files):
+        """Each declared file, by where a page of this site looks for it."""
+        return {root_of(declared.project) + declared.path: declared.file for declared in files.to_list()}
+
+    all_downloads = files_in_site(depset(transitive = [dep[RinxInfo].downloads for dep in ctx.attr.deps]))
+    for path in all_downloads:
+        index_args.add("--download", path)
     index_args.add("--inputs")
     index_args.add_all(ast_list)
 
     ctx.actions.run(
         executable = worker,
-        arguments = [index_args],
+        arguments = [index_args, shown_args],
         inputs = ast_list + [config_file] + schema_inputs + [inventory.file for inventory in inventories],
         outputs = [index_out, index_warnings],
         mnemonic = "RinxIndex",
@@ -312,12 +384,6 @@ def _rinx_site_impl(ctx):
     # would in a project that had never heard of diagrams. That is the whole of
     # "pay only for what you use" here, because Bazel cannot know before
     # reading a document whether it holds a diagram — the library has to say.
-    diagram_asts = {
-        f: True
-        for f in depset(
-            transitive = [dep[RinxInfo].diagram_ast_files for dep in ctx.attr.deps],
-        ).to_list()
-    }
     plantuml = ctx.executable._plantuml
     svg_dirs = []
     puml_dirs = []
@@ -326,18 +392,12 @@ def _rinx_site_impl(ctx):
     # Each page takes only its own document's embedded-asset sidecar, never the
     # site's images — that is what keeps an image edit from re-rendering every
     # page (see rules/library.bzl's embed action).
-    embeds_by_doc = {
-        sidecar.short_path.removesuffix(".embeds.json"): sidecar
-        for sidecar in depset(
-            transitive = [dep[RinxInfo].embed_sidecars for dep in ctx.attr.deps],
-        ).to_list()
-    }
-
     html_files = []
     warnings_files = []
     search_pages = []
-    for ast_file in ast_list:
-        doc_path = ast_file.short_path.removesuffix(".ast")
+    for document in documents:
+        ast_file = document.ast
+        doc_path = document.path
         html_out = ctx.actions.declare_file(
             ctx.label.name + "_site_out/" + doc_path + ".html",
         )
@@ -389,7 +449,7 @@ def _rinx_site_impl(ctx):
         # did not change the .puml bytes are identical, so the compile below
         # keeps its action key and no JVM starts.
         puml_dir = None
-        if ast_file in diagram_asts:
+        if document.diagrams:
             puml_dir = ctx.actions.declare_directory(ctx.label.name + "_puml/" + doc_path)
             render_args.extend(["--diagram-outdir", puml_dir.path])
             render_outputs.append(puml_dir)
@@ -403,20 +463,17 @@ def _rinx_site_impl(ctx):
             render_args.extend(["--search-output", search_file.path])
             render_outputs.append(search_file)
             search_pages.append(struct(search_file = search_file, site_path = doc_path + ".html"))
-        embeds_file = embeds_by_doc.get(doc_path)
-        if embeds_file:
-            render_args.extend(["--embeds", embeds_file.path])
-            render_inputs.append(embeds_file)
+        render_args.extend(["--embeds", document.embeds.path])
+        render_inputs.append(document.embeds)
 
-        # Last on the command line: this flag is variadic, so anything after it
-        # would be swallowed as another template path.
+        # Only another flag may follow: this one is variadic.
         if entity_templates:
             render_args.append("--entity-templates")
             render_args.extend([t.path for t in entity_templates])
 
         ctx.actions.run(
             executable = worker,
-            arguments = render_args,
+            arguments = render_args + [shown_args],
             inputs = render_inputs,
             outputs = render_outputs,
             mnemonic = "RinxRender",
@@ -454,14 +511,12 @@ def _rinx_site_impl(ctx):
     # order-dependent across libraries and hostile to per-action caching;
     # keeping the path makes collisions impossible without any global pass.
     # See docs/decisions/007-image-assets.md.
-    all_image_files = depset(
-        transitive = [dep[RinxInfo].image_files for dep in ctx.attr.deps],
-    ).to_list()
+    all_images = files_in_site(depset(transitive = [dep[RinxInfo].images for dep in ctx.attr.deps]))
 
     final_outputs = html_files + index_pages + search_outputs + [inventory_out]
 
     images_out = None
-    if all_svg_dirs or all_image_files:
+    if all_svg_dirs or all_images:
         images_out = ctx.actions.declare_directory(ctx.label.name + "_site_out/_images")
 
         args = ctx.actions.args()
@@ -469,11 +524,11 @@ def _rinx_site_impl(ctx):
         args.add(str(len(all_svg_dirs)))
         for svg_dir in all_svg_dirs:
             args.add(svg_dir.path)
-        for image in all_image_files:
+        for path, image in all_images.items():
             # Both halves: where to read it from now, and where it must land
             # inside `_images/`.
             args.add(image.path)
-            args.add(image.short_path)
+            args.add(path)
 
         # $1 is images_out and $2 the number of diagram directories that
         # follow; the rest are (source, site-relative destination) pairs.
@@ -490,7 +545,7 @@ while [ "$DIR_COUNT" -gt 0 ]; do
 done
 """ + _COPY_PAIRS,
             arguments = [args],
-            inputs = all_svg_dirs + all_image_files,
+            inputs = all_svg_dirs + all_images.values(),
             outputs = [images_out],
             mnemonic = "RinxBundleImages",
             progress_message = "Bundling Site Images",
@@ -505,13 +560,13 @@ done
     # inputs: a page's href follows from the path alone, so editing a
     # downloadable file re-runs only this copy.
     downloads_out = None
-    if all_download_files:
+    if all_downloads:
         downloads_out = ctx.actions.declare_directory(ctx.label.name + "_site_out/_downloads")
         args = ctx.actions.args()
         args.add(downloads_out.path)
-        for download in all_download_files:
+        for path, download in all_downloads.items():
             args.add(download.path)
-            args.add(download.short_path)
+            args.add(path)
         ctx.actions.run_shell(
             command = """
 set -euo pipefail
@@ -519,7 +574,7 @@ OUT="$1"; shift
 mkdir -p "$OUT"
 """ + _COPY_PAIRS,
             arguments = [args],
-            inputs = all_download_files,
+            inputs = all_downloads.values(),
             outputs = [downloads_out],
             mnemonic = "RinxBundleDownloads",
             progress_message = "Bundling Site Downloads",
@@ -563,7 +618,7 @@ mkdir -p "$OUT"
 
     ctx.actions.run(
         executable = worker,
-        arguments = [val_args],
+        arguments = [val_args, shown_args],
         inputs = val_inputs,
         outputs = [validation_sentinel],
         mnemonic = "RinxValidateAssets",
@@ -615,20 +670,18 @@ mkdir -p "$OUT"
     # schema and inventories (ADR-038 §2). Pure Starlark, written while
     # analyzing, and in a non-default group, so building the site never
     # writes it; the editor asks with `--output_groups=lsp_manifest`.
-    # Libraries are sorted by label so the bytes do not depend on `deps`'
-    # order.
-    lsp_libraries = sorted(
+    lsp_libraries = lsp_libraries_in_site(
         [
             json.decode(library)
             for library in depset(
                 transitive = [dep[RinxInfo].lsp_libraries for dep in ctx.attr.deps],
             ).to_list()
         ],
-        key = lambda library: library["label"],
+        root_of,
     )
     lsp_manifest = ctx.actions.declare_file(ctx.label.name + ".lsp_manifest.json")
     ctx.actions.write(lsp_manifest, json.encode_indent(struct(
-        version = 2,
+        version = 3,
         site = struct(
             label = lsp_label(ctx.label),
             config = lsp_file(config_file),

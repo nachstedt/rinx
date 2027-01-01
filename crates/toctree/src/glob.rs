@@ -6,7 +6,7 @@
 //! On top of it, [`matching_documents`] excludes the document the toctree is
 //! written in, as Sphinx does.
 
-use rinx_ast::SourceFormat;
+use rinx_ast::{SourceFormat, repository_root};
 
 use crate::pattern::SphinxPattern;
 
@@ -19,6 +19,9 @@ use crate::pattern::SphinxPattern;
 /// paths too, as a plain entry may be written with its suffix: `api/*.md`
 /// picks the Markdown documents.
 ///
+/// A pattern stays in the repository that it starts in: `**` in a document here
+/// matches none of another module, whose documents lie in the same tree.
+///
 /// The result is sorted because a glob's expansion order is otherwise the
 /// arbitrary order documents happened to be indexed in, and that order decides
 /// navigation order, page order and section numbers. Sphinx sorts for the same
@@ -30,11 +33,12 @@ pub fn matching_documents<'a>(
     owner: &str,
 ) -> Vec<&'a str> {
     let matcher = SphinxPattern::new(pattern);
+    let repository = repository_root(pattern);
     let names_a_format = SourceFormat::of_path(pattern).is_some();
 
     let mut hits: Vec<&str> = universe
         .into_iter()
-        .filter(|path| *path != owner)
+        .filter(|path| *path != owner && repository_root(path) == repository)
         .filter(|path| {
             matcher.is_match(SourceFormat::docname(path))
                 || (names_a_format && matcher.is_match(path))
@@ -60,6 +64,19 @@ mod tests {
 
     fn matches(pattern: &str) -> Vec<&'static str> {
         matching_documents(pattern, UNIVERSE, "index.rst")
+    }
+
+    #[test]
+    fn test_a_pattern_matches_no_document_of_another_repository() {
+        // Given
+        let universe = ["a.rst", "_external/b/a.rst", "_external/c/a.rst"];
+        let matched = |pattern| matching_documents(pattern, universe, "index.rst");
+
+        // When / Then
+        assert_eq!(matched("**"), ["a.rst"]);
+        assert_eq!(matched("_external/**"), Vec::<&str>::new());
+        assert_eq!(matched("_external/b/**"), ["_external/b/a.rst"]);
+        assert_eq!(matched("_external/b/*.rst"), ["_external/b/a.rst"]);
     }
 
     #[test]

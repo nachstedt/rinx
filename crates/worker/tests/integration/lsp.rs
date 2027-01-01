@@ -1633,7 +1633,13 @@ fn test_lsp_refuses_a_request_before_initialize() {
 /// The codes `rinx lsp --check` shows for `file` of the fixture
 /// `crates/worker/tests/bazel_project/`, checked with `args` after it.
 fn bazel_project_codes(args: &[&str], file: &str) -> Vec<String> {
-    let project = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/bazel_project");
+    checked_codes("tests/bazel_project", args, file)
+}
+
+/// The codes `rinx lsp --check` shows for `file` of `project`, a directory
+/// given from this crate's, checked with `args` after it.
+fn checked_codes(project: &str, args: &[&str], file: &str) -> Vec<String> {
+    let project = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join(project);
     let output = Command::new(env!("CARGO_BIN_EXE_rinx"))
         .args(["lsp", "--check", project.to_str().expect("a UTF-8 path")])
         .args(args)
@@ -1702,6 +1708,23 @@ fn test_lsp_check_reads_each_library_of_a_bazel_manifest_as_the_build_does() {
 }
 
 #[test]
+fn test_lsp_check_reads_the_manifest_of_the_vscode_tests() {
+    // Given — the manifest of the extension's own tests, written by hand too.
+    // Only CI runs those, and an outdated manifest fails there as a timeout.
+    let project = "../../editors/vscode/test-fixtures/bazel/workspace";
+
+    // When
+    let codes = checked_codes(
+        project,
+        &["--manifest", "site.lsp_manifest.json"],
+        "reqs/index.rst",
+    );
+
+    // Then — its `.. req::` is known, by a schema that only the manifest names
+    assert_eq!(codes, Vec::<String>::new());
+}
+
+#[test]
 fn test_lsp_refuses_an_unknown_argument() {
     // Given / When
     let output = Command::new(env!("CARGO_BIN_EXE_rinx"))
@@ -1727,13 +1750,13 @@ fn test_lsp_offers_the_missing_dependency_of_a_toctree_entry() {
     let build = "rinx_library(\n    name = \"index\",\n    srcs = [\"index.rst\"],\n)\n";
     let library = |label: &str, src: &str, allowed: &[&str]| {
         json!({
-            "label": label, "srcs": [{"source": src}], "allowed_docs": allowed,
+            "label": label, "srcs": [{"source": src, "path": src}], "allowed_docs": allowed,
             "default_domain": "py", "default_role": null, "rst_prolog": null,
             "rst_epilog": null, "entity_schema": null,
         })
     };
     let manifest = json!({
-        "version": 2,
+        "version": 3,
         "site": {"label": "//:site", "config": {"source": "rinx.toml"}, "entity_schema": null},
         "inventories": [],
         "libraries": [

@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "site": {
     "label": "//:site",
     "config": {"source": "rinx.toml"},
@@ -10,7 +10,7 @@
   "libraries": [
     {
       "label": "//:drawn",
-      "srcs": [{"source": "drawn.rst"}],
+      "srcs": [{"source": "drawn.rst", "path": "drawn.rst"}],
       "allowed_docs": ["drawn.rst"],
       "default_domain": "py",
       "default_role": null,
@@ -20,7 +20,7 @@
     },
     {
       "label": "//:guide",
-      "srcs": [{"source": "guide.rst"}],
+      "srcs": [{"source": "guide.rst", "path": "guide.rst"}],
       "allowed_docs": ["guide.rst"],
       "images": ["logo.png"],
       "default_domain": "py",
@@ -31,7 +31,7 @@
     },
     {
       "label": "//:index",
-      "srcs": [{"source": "index.rst"}],
+      "srcs": [{"source": "index.rst", "path": "index.rst"}],
       "allowed_docs": ["index.rst"],
       "default_domain": "py",
       "default_role": null,
@@ -41,7 +41,7 @@
     },
     {
       "label": "//:links",
-      "srcs": [{"source": "links.md"}],
+      "srcs": [{"source": "links.md", "path": "links.md"}],
       "allowed_docs": ["links.md"],
       "downloads": ["table.csv"],
       "default_domain": "py",
@@ -52,7 +52,7 @@
     },
     {
       "label": "//:templated",
-      "srcs": [{"source": "templated.rst"}],
+      "srcs": [{"source": "templated.rst", "path": "templated.rst"}],
       "parse_data": ["_templates/header.rst"],
       "allowed_docs": ["templated.rst"],
       "jinja": true,

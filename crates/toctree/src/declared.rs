@@ -52,6 +52,7 @@ pub fn undeclared_toctree_entries(doc: &Document, declared: &DeclaredDocuments) 
                 // No dependency would help: the document is declared.
                 Some(other) => {
                     Diagnostic::at(code, other_format_message(&entry, other), entry.span)
+                        .naming([&other.doc_path])
                 }
                 None => missing_dependency(code, entry),
             });

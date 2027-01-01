@@ -12,7 +12,7 @@ use crate::span::Span;
 /// a plain `Vec` threaded through the parse, and end in
 /// [`Document::diagnostics`](crate::Document).
 ///
-/// The three fields answer three different questions, and no consumer needs
+/// The first three fields answer three different questions, and no consumer needs
 /// all three: `code` is what a `.. noqa:` matches and what the benchmark
 /// aggregates by, `span` is what an editor underlines, and `message` is the
 /// prose a human reads. Keeping the code out of the message is what makes the
@@ -38,6 +38,11 @@ pub struct Diagnostic {
     /// see [`DiagnosticSubject`]. `None` for every other finding.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub subject: Option<DiagnosticSubject>,
+    /// The files `message` names as places to look at, each by the project path
+    /// that is in it. Not the paths an author wrote, which are not theirs to
+    /// change: what prints a diagnostic may show where a file is instead.
+    #[serde(default, skip_serializing_if = "<[String]>::is_empty")]
+    pub files: Box<[String]>,
 }
 
 impl Diagnostic {
@@ -49,6 +54,7 @@ impl Diagnostic {
             message: message.into(),
             span: Some(span),
             subject: None,
+            files: Box::default(),
         }
     }
 
@@ -61,6 +67,7 @@ impl Diagnostic {
             message: message.into(),
             span: None,
             subject: None,
+            files: Box::default(),
         }
     }
 
@@ -75,6 +82,7 @@ impl Diagnostic {
             message: message.into(),
             span,
             subject: None,
+            files: Box::default(),
         }
     }
 
@@ -83,6 +91,15 @@ impl Diagnostic {
     pub fn about(self, subject: DiagnosticSubject) -> Self {
         Self {
             subject: Some(subject),
+            ..self
+        }
+    }
+
+    /// This diagnostic, its message naming `files` — see [`Self::files`].
+    #[must_use]
+    pub fn naming(self, files: impl IntoIterator<Item = impl Into<String>>) -> Self {
+        Self {
+            files: files.into_iter().map(Into::into).collect(),
             ..self
         }
     }
@@ -159,6 +176,19 @@ mod tests {
 
         // Then
         assert_eq!(diagnostic, deserialized);
+    }
+
+    #[test]
+    fn test_naming_records_the_files() {
+        // Given
+        let diagnostic = Diagnostic::new(DiagnosticCode::CsvNoData, "see 'a.rst'", a_span());
+
+        // When
+        let diagnostic = diagnostic.naming(["a.rst"]);
+
+        // Then
+        assert_eq!(*diagnostic.files, ["a.rst"]);
+        assert_eq!(diagnostic.message, "see 'a.rst'");
     }
 
     #[test]

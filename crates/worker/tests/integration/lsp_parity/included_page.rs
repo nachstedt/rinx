@@ -12,7 +12,7 @@ const DOCUMENTS: [&str; 3] = ["home.rst", "a.rst", "part.rst"];
 
 /// The manifest of a site of [`DOCUMENTS`], in one library.
 fn manifest() -> String {
-    let sources = DOCUMENTS.map(|document| json!({ "source": document }));
+    let sources = DOCUMENTS.map(|document| json!({ "source": document, "path": document }));
     json!({
         "inventories": [],
         "libraries": [{
@@ -43,7 +43,7 @@ fn manifest() -> String {
             "strict_links": false,
             "template": { "source": "default.html" },
         },
-        "version": 2,
+        "version": 3,
     })
     .to_string()
 }

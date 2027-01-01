@@ -1,0 +1,3 @@
+FROM-THE-ROOT, which includes its neighbour:
+
+.. include:: nested.txt

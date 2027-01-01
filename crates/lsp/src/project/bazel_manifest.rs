@@ -25,9 +25,12 @@
 //! [`Presentation`], which the preview renders with (#22). Unknown fields are
 //! ignored, and only the `version` guards the shape.
 //!
-//! Every file the manifest names is a source file, named by its path in the
-//! workspace, or a generated one, named by its path under the execution root,
-//! the only place it exists.
+//! Every file the manifest names is a source file, named by its path in its
+//! repository, or a generated one, named by its path under the execution root,
+//! the only place it exists. What documents name has its project path as well,
+//! from the site's root, where the files of another module lie below
+//! `_external/<module>/` (ADR-057). The server takes that root for the workspace's,
+//! and is told of each file that does not lie at its project path there.
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::io;
@@ -56,8 +59,9 @@ use super::strictness::Strictness;
 
 /// The manifest version this server reads; `rules/site.bzl` writes it. It
 /// rises whenever a value changes its meaning: version 2 writes
-/// `allowed_docs` as document paths, suffix included.
-pub const MANIFEST_VERSION: u64 = 2;
+/// `allowed_docs` as document paths, suffix included, and version 3 writes
+/// every path a document names as a project path.
+pub const MANIFEST_VERSION: u64 = 3;
 
 /// Where a manifest's files are found: a source file under the workspace, a
 /// generated one under the execution root.
@@ -66,8 +70,23 @@ pub struct BazelRoots {
     /// The directory holding `MODULE.bazel` — what a document is named
     /// relative to, since `rinx_library` names one by its path there.
     pub workspace: PathBuf,
-    /// `bazel info execution_root`.
+    /// `bazel info execution_root`, or the workspace, which has links to it.
     pub execution: PathBuf,
+}
+
+impl BazelRoots {
+    /// The directory with the source files of every other repository.
+    ///
+    /// The execution root, `<output base>/execroot/_main`, has an `external`
+    /// too, but each build leaves only the repositories there that it needs.
+    fn external(&self) -> PathBuf {
+        let output_base = self
+            .execution
+            .parent()
+            .filter(|parent| parent.ends_with("execroot"))
+            .and_then(Path::parent);
+        output_base.unwrap_or(&self.execution).join("external")
+    }
 }
 
 /// What the client said about one workspace folder's Bazel sites: where the
@@ -201,25 +220,22 @@ struct ManifestInventory {
 #[derive(Debug, Deserialize)]
 struct ManifestLibrary {
     label: String,
-    srcs: Vec<ManifestFile>,
+    srcs: Vec<ManifestDocument>,
     /// The labels of the libraries in its `deps`.
     #[serde(default)]
     deps: Vec<String>,
     #[serde(default)]
     parse_data: Vec<String>,
-    /// Where each of its `parse_data` a rule generated lies, by its path in
-    /// the workspace; the group builds them with the manifest.
+    /// Where those of its `parse_data`, `images` and `downloads` lie that are no
+    /// source files of the workspace, by their project path. The group builds
+    /// the generated ones with the manifest, but for the downloads.
     #[serde(default)]
-    generated_parse_data: BTreeMap<String, ManifestFile>,
-    /// The documents its toctrees may name, without their `.rst`.
+    relocated: BTreeMap<String, ManifestFile>,
+    /// The documents its toctrees may name.
     #[serde(default)]
     allowed_docs: Vec<String>,
     #[serde(default)]
     images: Vec<String>,
-    /// Where each of its `images` a rule generated lies, by its path in the
-    /// workspace.
-    #[serde(default)]
-    generated_images: BTreeMap<String, ManifestFile>,
     #[serde(default)]
     downloads: Vec<String>,
     #[serde(default)]
@@ -232,7 +248,7 @@ struct ManifestLibrary {
     default_role: Option<String>,
     rst_prolog: Option<ManifestFile>,
     rst_epilog: Option<ManifestFile>,
-    entity_schema: Option<ManifestFile>,
+    entity_schema: Option<ManifestDocument>,
     /// Its `parse_config`, the `rinx_parser.toml` every parse action reads.
     #[serde(default)]
     parse_config: Option<ManifestFile>,
@@ -249,6 +265,16 @@ enum ManifestFile {
     Generated(String),
 }
 
+/// A file whose text names others, as `lsp_document` writes it.
+#[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
+struct ManifestDocument {
+    /// Its project path: the name the build gives a document, and what the
+    /// paths written in the file resolve against.
+    path: String,
+    #[serde(flatten)]
+    file: ManifestFile,
+}
+
 impl ManifestFile {
     /// The path as the build's actions see it — what a flag passes.
     fn as_written(&self) -> &str {
@@ -258,46 +284,21 @@ impl ManifestFile {
     }
 
     /// Where the file is on the disk: a source file of another repository,
-    /// whose path starts `../<repository>/`, under the execution root's
-    /// `external/`, where Bazel puts that repository.
+    /// whose path starts `../<repository>/`, where Bazel puts that repository.
     fn path(&self, roots: &BazelRoots) -> PathBuf {
         match self {
             Self::Source(path) => match path.strip_prefix("../") {
-                Some(external) => join(&roots.execution.join("external"), external),
+                Some(external) => join(&roots.external(), external),
                 None => join(&roots.workspace, path),
             },
             Self::Generated(path) => join(&roots.execution, path),
         }
     }
-
-    /// The file's path in the workspace, which is the name `rinx_library`
-    /// gives a document and what a path written in it resolves against: under `bazel-out/<configuration>/bin/` for a
-    /// generated one — or `None` for one of another repository, which is
-    /// no file of this workspace.
-    fn workspace_path(&self) -> Option<String> {
-        let name = match self {
-            Self::Source(path) => path.as_str(),
-            Self::Generated(path) => {
-                let mut components = path.splitn(4, '/');
-                match (
-                    components.next(),
-                    components.next(),
-                    components.next(),
-                    components.next(),
-                ) {
-                    (Some("bazel-out"), Some(_), Some("bin"), Some(rest)) => rest,
-                    _ => return None,
-                }
-            }
-        };
-        (!name.starts_with("../")).then(|| name.to_string())
-    }
 }
 
 /// What a site of `libraries` bundles: every library's images and
-/// downloads, by their paths in the workspace — the source root, which a
-/// document's asset resolves against — and where under `roots` each
-/// generated image lies.
+/// downloads, by their project paths, which a document's asset resolves to,
+/// and where under `roots` each lies that does not lie there.
 fn bundled_files(libraries: &[ManifestLibrary], roots: &BazelRoots) -> BundledFiles {
     BundledFiles {
         images: libraries
@@ -312,8 +313,8 @@ fn bundled_files(libraries: &[ManifestLibrary], roots: &BazelRoots) -> BundledFi
             .collect(),
         locations: libraries
             .iter()
-            .flat_map(|library| &library.generated_images)
-            .map(|(image, file)| (PathBuf::from(image), file.path(roots)))
+            .flat_map(|library| &library.relocated)
+            .map(|(path, file)| (PathBuf::from(path), file.path(roots)))
             .collect(),
     }
 }
@@ -392,10 +393,8 @@ impl Reader<'_> {
         for library in parsed.libraries {
             let index = libraries.len();
             for src in &library.srcs {
-                let Some(doc_path) = src.workspace_path() else {
-                    continue;
-                };
-                let path = src.path(self.roots);
+                let doc_path = src.path.clone();
+                let path = src.file.path(self.roots);
                 if listing.insert(doc_path.clone(), path.clone(), index) {
                     sources.push((doc_path, path));
                 }
@@ -459,7 +458,7 @@ impl Reader<'_> {
 
     /// One library's parse settings, in a site bundling `bundled`.
     fn library(&mut self, library: ManifestLibrary, bundled: &Arc<BundledFiles>) -> LibraryModel {
-        let schema = self.schema(library.entity_schema.as_ref());
+        let schema = self.schema(library.entity_schema.as_ref().map(|schema| &schema.file));
         let domain = library.default_domain.parse().unwrap_or_else(|()| {
             self.invalid(format!(
                 "`{}` sets `default_domain = \"{}\"`, which is no domain; it reads `py`",
@@ -488,28 +487,25 @@ impl Reader<'_> {
             .entity_schema
             .as_ref()
             .map(|file| {
-                let written_in = file.workspace_path();
-                let written_in = written_in.as_deref().unwrap_or(file.as_written());
-                let written_in = join(&self.roots.workspace, written_in);
+                let written_in = join(&self.roots.workspace, &file.path);
                 schema.import_keys_written_in(&written_in.to_string_lossy())
             })
             .unwrap_or_default();
         let in_workspace = |path: &String| join(&self.roots.workspace, path);
-        // A generated document is read where it lies, but the paths written
-        // in it resolve against its path in the workspace.
-        let generated_documents = library.srcs.iter().filter_map(|src| match src {
-            ManifestFile::Generated(_) => {
-                Some((in_workspace(&src.workspace_path()?), src.path(self.roots)))
-            }
-            ManifestFile::Source(_) => None,
-        });
+        // A document is read where it lies, but the paths written in it resolve
+        // against its project path.
+        let relocated_documents = library
+            .srcs
+            .iter()
+            .map(|src| (in_workspace(&src.path), src.file.path(self.roots)))
+            .filter(|(path, file)| path != file);
         let parse_data = DeclaredReads::new(
             library.parse_data.iter().map(in_workspace).collect(),
             library
-                .generated_parse_data
+                .relocated
                 .iter()
                 .map(|(path, file)| (in_workspace(path), file.path(self.roots)))
-                .chain(generated_documents)
+                .chain(relocated_documents)
                 .collect(),
         );
         LibraryModel {
@@ -536,11 +532,7 @@ impl Reader<'_> {
                     bundled: Arc::clone(bundled),
                 }),
             },
-            documents: library
-                .srcs
-                .iter()
-                .filter_map(ManifestFile::workspace_path)
-                .collect(),
+            documents: library.srcs.iter().map(|src| src.path.clone()).collect(),
             deps: library.deps,
             label: library.label,
         }
@@ -712,7 +704,7 @@ mod tests {
     fn library(label: &str, srcs: &[&str], extra: serde_json::Value) -> serde_json::Value {
         let mut library = json!({
             "label": label,
-            "srcs": srcs.iter().map(|src| json!({"source": src})).collect::<Vec<_>>(),
+            "srcs": srcs.iter().map(|src| json!({"source": src, "path": src})).collect::<Vec<_>>(),
             "parse_data": [],
             "default_domain": "py",
             "default_role": null,
@@ -861,10 +853,10 @@ mod tests {
                 &["a/index.rst"],
                 json!({
                     "parse_data": ["a/rows.csv"],
-                    "generated_parse_data": {
+                    "relocated": {
                         "a/rows.csv": {"generated": "bazel-out/k8-fastbuild/bin/a/rows.csv"},
                     },
-                    "entity_schema": {"generated": schema},
+                    "entity_schema": {"generated": schema, "path": "a/entities.toml"},
                 }),
             )],
             json!({}),
@@ -1044,7 +1036,7 @@ mod tests {
                 &["a/index.rst"],
                 json!({
                     "images": ["a/chart.svg"],
-                    "generated_images": {
+                    "relocated": {
                         "a/chart.svg": {"generated": "bazel-out/k8-fastbuild/bin/a/chart.svg"}
                     },
                 }),
@@ -1205,7 +1197,7 @@ mod tests {
             vec![library(
                 "//e:docs",
                 &["e/index.rst"],
-                json!({"entity_schema": {"source": "e/entities.toml"}}),
+                json!({"entity_schema": {"source": "e/entities.toml", "path": "e/entities.toml"}}),
             )],
             json!({"entity_schema": {"source": "e/entities.toml"}}),
         );
@@ -1278,7 +1270,10 @@ mod tests {
             vec![library(
                 "//g:docs",
                 &[],
-                json!({"srcs": [{"generated": "bazel-out/k8-fastbuild/bin/g/made.rst"}]}),
+                json!({"srcs": [{
+                    "generated": "bazel-out/k8-fastbuild/bin/g/made.rst",
+                    "path": "g/made.rst",
+                }]}),
             )],
             json!({}),
         );
@@ -1337,27 +1332,84 @@ mod tests {
     }
 
     #[test]
-    fn test_a_source_file_of_another_repository_is_found_under_the_execution_root() {
+    fn test_a_source_file_of_another_repository_is_found_in_the_output_base() {
         // Given — what `rinx_site`'s default template is in a consuming module
         let file = ManifestFile::Source("../rinx+/templates/default.html".to_string());
 
         // When / Then
         assert_eq!(
             file.path(&roots()),
-            PathBuf::from("/cache/execroot/_main/external/rinx+/templates/default.html")
+            PathBuf::from("/cache/external/rinx+/templates/default.html")
+        );
+        // Of a workspace alone, its own links are all there is.
+        let workspace = BazelRoots {
+            execution: PathBuf::from("/work"),
+            ..roots()
+        };
+        assert_eq!(
+            file.path(&workspace),
+            PathBuf::from("/work/external/rinx+/templates/default.html")
         );
     }
 
     #[test]
-    fn test_a_document_of_another_repository_is_not_listed() {
-        // Given
+    fn test_a_library_of_another_module_is_listed_by_its_project_paths() {
+        // Given a library of the module `extdocs`, as `rinx_site` describes it
         let text = manifest(
-            vec![library("//x:docs", &["../dep/index.rst"], json!({}))],
+            vec![library(
+                "@@extdocs+//:docs",
+                &[],
+                json!({
+                    "srcs": [{"source": "../extdocs+/a.rst", "path": "_external/extdocs/a.rst"}],
+                    "parse_data": ["_external/extdocs/part.rst"],
+                    "images": ["_external/extdocs/a.png"],
+                    "downloads": ["_external/extdocs/a.csv"],
+                    "relocated": {
+                        "_external/extdocs/part.rst": {"source": "../extdocs+/part.rst"},
+                        "_external/extdocs/a.png": {"source": "../extdocs+/a.png"},
+                        "_external/extdocs/a.csv": {"source": "../extdocs+/a.csv"},
+                    },
+                    "allowed_docs": ["_external/extdocs/a.rst"],
+                }),
+            )],
             json!({}),
         );
 
-        // When / Then
-        assert!(read(&text, &[CONFIG]).sources.is_empty());
+        // When
+        let reading = read(&text, &[CONFIG]);
+
+        // Then every document and file has the name the build gives it, and is
+        // where Bazel put the other repository
+        let repository = Path::new("/cache/external/extdocs+");
+        let document = repository.join("a.rst");
+        let model = &reading.model;
+        assert_eq!(
+            reading.sources,
+            [("_external/extdocs/a.rst".to_string(), document.clone())]
+        );
+        assert_eq!(
+            model.doc_path_of(&document).as_deref(),
+            Some("_external/extdocs/a.rst")
+        );
+        let parse = &model.settings.libraries[0].parse;
+        let in_site = Path::new("/work/_external/extdocs");
+        assert_eq!(
+            parse.parse_data,
+            Some(DeclaredReads::new(
+                BTreeSet::from([in_site.join("part.rst")]),
+                ["a.rst", "part.rst", "a.png", "a.csv"]
+                    .map(|name| (in_site.join(name), repository.join(name)))
+                    .into(),
+            ))
+        );
+        for name in ["a.png", "a.csv"] {
+            let path = Path::new("_external/extdocs").join(name);
+            assert_eq!(model.file_at(&path), Some(repository.join(name)));
+        }
+        assert_eq!(
+            model.file_at(Path::new("b.csv")),
+            Some(PathBuf::from("/work/b.csv"))
+        );
     }
 
     #[test]
@@ -1396,7 +1448,7 @@ mod tests {
                 json!({
                     "default_domain": "rust",
                     "default_role": "no-such-role",
-                    "entity_schema": {"source": "a/entities.toml"},
+                    "entity_schema": {"source": "a/entities.toml", "path": "a/entities.toml"},
                     "rst_epilog": {"source": "a/missing.rst"},
                 }),
             )],
@@ -1444,7 +1496,8 @@ mod tests {
 
     #[test]
     fn test_no_json_and_the_wrong_shape_are_refused() {
-        for text in ["{", r#"{"version": 2}"#, r#"{"site": {}}"#] {
+        let only_a_version = json!({"version": MANIFEST_VERSION}).to_string();
+        for text in ["{", &only_a_version, r#"{"site": {}}"#] {
             // When
             let refused = read_bazel_manifest(Path::new("/m.json"), text, &roots(), &disk(&[]));
 
@@ -1537,21 +1590,5 @@ mod tests {
         let later = &projects[1].model;
         assert_eq!(later.doc_path_of(Path::new("/work/shared.rst")), None);
         assert!(later.settings.libraries[0].documents.contains("shared.rst"));
-    }
-
-    #[test]
-    fn test_workspace_path_strips_the_output_directory_of_a_generated_file() {
-        assert_eq!(
-            ManifestFile::Generated("bazel-out/k8-opt/bin/a/b.rst".to_string()).workspace_path(),
-            Some("a/b.rst".to_string())
-        );
-        assert_eq!(
-            ManifestFile::Generated("elsewhere/b.rst".to_string()).workspace_path(),
-            None
-        );
-        assert_eq!(
-            ManifestFile::Source("a/b.rst".to_string()).workspace_path(),
-            Some("a/b.rst".to_string())
-        );
     }
 }

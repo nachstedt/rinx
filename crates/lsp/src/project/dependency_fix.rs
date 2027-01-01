@@ -27,6 +27,10 @@ pub enum NoFix {
     /// The library writing the entry is in another repository, whose build
     /// file is not this workspace's to edit.
     ExternalLibrary,
+    /// The library the entry needs is another module's. Its label in the manifest
+    /// has Bazel's own name for that repository, which belongs in no build file,
+    /// and what this workspace calls it is not known.
+    NeedsExternalLibrary,
 }
 
 /// The labels to add to the `deps` of `libraries[from]`, which writes the
@@ -76,6 +80,9 @@ pub fn missing_deps(
                 .collect()
         }
     };
+    if collected.iter().any(|label| label.starts_with('@')) {
+        return Err(NoFix::NeedsExternalLibrary);
+    }
     let from_outside = match needed {
         UndeclaredEntry::Document(name) if collected.is_empty() => {
             // A `srcs` may also list a target, `:guide`, which `outside` would
@@ -323,6 +330,23 @@ mod tests {
 
         // Then
         assert_eq!(labels, Err(NoFix::ExternalLibrary));
+    }
+
+    #[test]
+    fn test_no_label_of_another_repository_is_added() {
+        // Given the library listing `api/a` as another module's
+        let mut libraries = site();
+        for library in &mut libraries {
+            if library.label == "//api:a" {
+                library.label = "@@extdocs+//api:a".to_string();
+            }
+        }
+
+        // When
+        let labels = missing_deps(&libraries, 0, "docs/index.rst", &document("api/a"), &none);
+
+        // Then
+        assert_eq!(labels, Err(NoFix::NeedsExternalLibrary));
     }
 
     #[test]
