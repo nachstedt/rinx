@@ -37,9 +37,9 @@ code-role.unknown-language: 5
 interpreted.unknown-role: 3
 interpreted.unsupported-role: 2
 setting: 1
+image.scale-no-dimensions: 1
 substitution.undefined: 1
 attribute.unused: 1
-image.scale-no-dimensions: 1
 grid.unexpected-child: 1
 link.broken-object: 1
 link.broken-markdown: 1
