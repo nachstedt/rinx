@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 210" width="400" height="210" role="img" aria-label="Bars for five days" font-family="sans-serif" font-size="13" text-anchor="middle">
+  <line x1="20" y1="180.5" x2="380" y2="180.5" stroke="#808890"/>
+  <rect x="40" y="66" width="40" height="114" rx="3" fill="#4c8bb8"/>
+  <text x="60" y="58" fill="#808890">52</text>
+  <text x="60" y="199" fill="#808890">Mon</text>
+  <rect x="110" y="46" width="40" height="134" rx="3" fill="#4c8bb8"/>
+  <text x="130" y="38" fill="#808890">61</text>
+  <text x="130" y="199" fill="#808890">Tue</text>
+  <rect x="180" y="52" width="40" height="128" rx="3" fill="#4c8bb8"/>
+  <text x="200" y="44" fill="#808890">58</text>
+  <text x="200" y="199" fill="#808890">Wed</text>
+  <rect x="250" y="39" width="40" height="141" rx="3" fill="#4c8bb8"/>
+  <text x="270" y="31" fill="#808890">64</text>
+  <text x="270" y="199" fill="#808890">Thu</text>
+  <rect x="320" y="72" width="40" height="108" rx="3" fill="#4c8bb8"/>
+  <text x="340" y="64" fill="#808890">49</text>
+  <text x="340" y="199" fill="#808890">Fri</text>
+</svg>
