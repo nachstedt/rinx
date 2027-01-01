@@ -9,8 +9,8 @@ use crate::span::Span;
 /// The parser never fails on bad input — it degrades the construct and pushes
 /// a `Diagnostic`, leaving the build step to decide whether that is fatal (see
 /// `guidelines.md`'s diagnostics section). Diagnostics therefore accumulate in
-/// a plain `Vec` threaded through the parse, and ride on
-/// [`Document::diagnostics`](crate::Document) into the `.ast` file.
+/// a plain `Vec` threaded through the parse, and end in
+/// [`Document::diagnostics`](crate::Document).
 ///
 /// The three fields answer three different questions, and no consumer needs
 /// all three: `code` is what a `.. noqa:` matches and what the benchmark

@@ -7,13 +7,14 @@ use rinx_renderer::{self as renderer, config};
 use std::fs;
 
 use super::artifact_json::read_artifact;
+use super::build_warning::{BuildWarning, WarningLocation, print_warnings, write_warnings_sidecar};
 use super::cli_args::flag_value;
 
 /// The page, plus the warning for a site that enabled the index without
 /// documenting a single module.
 pub(super) struct RenderedModindex {
     pub html: String,
-    pub warning: Option<String>,
+    pub warning: Option<BuildWarning>,
 }
 
 pub(super) fn process_modindex(
@@ -26,13 +27,13 @@ pub(super) fn process_modindex(
     // Still written: Bazel declared the page before any document was read, so
     // the action must produce it — but an empty index is almost certainly a
     // `domain_indices` entry left over or copied from another site.
-    let warning = index.modules.is_empty().then(|| {
-        format!(
-            "warning: {}: domain_indices enables '{}', but no document defines a \
-             `py:module`, so the page is empty",
-            renderer::MODINDEX_PATH,
+    let warning = index.modules.is_empty().then(|| BuildWarning {
+        location: WarningLocation::file(renderer::MODINDEX_PATH),
+        code: None,
+        message: format!(
+            "domain_indices enables '{}', but no document defines a `py:module`, so the page is empty",
             DomainIndex::PyModindex
-        )
+        ),
     });
     Ok(RenderedModindex { html, warning })
 }
@@ -53,9 +54,8 @@ pub(crate) fn cmd_modindex(args: &[String]) -> Result<()> {
         .with_context(|| format!("Error reading template '{template_path}'"))?;
 
     let page = process_modindex(&index_json, &site_config, &template_str)?;
-    if let Some(warning) = &page.warning {
-        eprintln!("{warning}");
-    }
+    print_warnings(page.warning.as_slice());
+    write_warnings_sidecar(args, page.warning.as_slice())?;
     fs::write(&output, page.html).with_context(|| format!("Error writing '{output}'"))?;
     Ok(())
 }
@@ -114,7 +114,10 @@ mod tests {
 
         // Then — the page is still written, and the warning names the switch
         assert!(page.html.contains("Python Module Index"));
-        let warning = page.warning.expect("an empty index is reported");
+        let warning = page
+            .warning
+            .expect("an empty index is reported")
+            .to_string();
         assert!(
             warning.starts_with("warning: py-modindex.html: domain_indices enables 'py-modindex'")
         );

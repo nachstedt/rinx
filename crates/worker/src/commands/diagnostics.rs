@@ -1,8 +1,8 @@
 //! Warning formatting and the `--strict-links` enforcement, shared by the
 //! `parse` and `render` subcommands.
 //!
-//! Every warning this crate prints goes through one of the formatters here,
-//! so they all read the same way:
+//! Every finding this crate prints is placed here, so they all read the same
+//! way:
 //!
 //! ```text
 //! warning: guide/intro.rst:42:18: link.broken-ref: broken ref 'missing'
@@ -30,6 +30,8 @@
 use anyhow::{Result, anyhow};
 use rinx_ast::{Diagnostic, Reported, Span};
 use rinx_renderer::{self as renderer};
+
+use super::build_warning::{BuildWarning, WarningLocation, WarningPosition};
 
 /// The document a batch of warnings is about, plus the files it included —
 /// between them, everything needed to turn a [`Span`] into a path a reader can
@@ -65,14 +67,15 @@ impl<'a> WarningOrigin<'a> {
         Self::new(doc_path, &[])
     }
 
-    /// The `file:line:column:` prefix every warning opens with — or just
-    /// `path:` when there is no span, and with `(included from …)` when the
-    /// span belongs to a file this document included.
-    fn location(&self, span: Option<Span>) -> String {
+    /// Where `span` is: in this document, or in a file it included.
+    fn location(&self, span: Option<Span>) -> WarningLocation {
         let Some(span) = span else {
-            return format!("{}:", self.doc_path);
+            return WarningLocation::file(self.doc_path);
         };
-        let position = format!("{}:{}", span.start.line, span.start.column);
+        let position = Some(WarningPosition {
+            line: span.start.line as usize,
+            column: Some(span.start.column as usize),
+        });
         match span
             .file
             .and_then(|file| self.source_files.get(file.index()))
@@ -81,35 +84,35 @@ impl<'a> WarningOrigin<'a> {
             // document with no position: an `.ast` written by another version
             // of the parser should cost a warning its precision, never make it
             // lie about a line.
-            None if span.file.is_some() => format!("{}:", self.doc_path),
-            None => format!("{}:{position}:", self.doc_path),
-            Some(included) => format!("{included}:{position} (included from {}):", self.doc_path),
+            None if span.file.is_some() => WarningLocation::file(self.doc_path),
+            None => WarningLocation {
+                position,
+                ..WarningLocation::file(self.doc_path)
+            },
+            Some(included) => WarningLocation {
+                position,
+                included_from: Some(self.doc_path.to_string()),
+                ..WarningLocation::file(included)
+            },
+        }
+    }
+
+    /// The warning about anything a phase reported — a parse diagnostic or one
+    /// of the renderer's findings.
+    ///
+    /// The message is the finding's own [`Reported::message`], the wording the
+    /// language server shows too, so the editor and the build cannot drift
+    /// apart. Whether a finding is shown at all is decided before, by
+    /// [`rinx_ast::retain_reportable`].
+    pub(super) fn warning(&self, finding: &impl Reported) -> BuildWarning {
+        BuildWarning {
+            location: self.location(finding.span()),
+            code: Some(finding.code()),
+            message: finding.message().into_owned(),
         }
     }
 }
 
-/// Formats anything a phase reported — a parse diagnostic or one of the
-/// renderer's findings — as a human-readable warning line.
-///
-/// The message is the finding's own [`Reported::message`], the wording the
-/// language server shows too, so the editor and the build cannot drift apart.
-pub(super) fn format_diagnostic(origin: &WarningOrigin<'_>, finding: &impl Reported) -> String {
-    format!(
-        "warning: {} {}: {}",
-        origin.location(finding.span()),
-        finding.code(),
-        finding.message()
-    )
-}
-
-/// Prints one parse diagnostic to stderr.
-///
-/// Printing lives here rather than in `rinx_parser` — where it used to
-/// happen, inside `parse` — because the parser must only *record*
-/// what went wrong. Deciding whether a diagnostic is shown at all is the
-/// build step's business, and a parser that printed as it went could not
-/// honour a `.. noqa:` comment appearing anywhere in the document. Which
-/// diagnostics reach here is [`super::suppression`]'s decision.
 /// Formats a diagnostic that fails the build, in the same shape as a warning.
 ///
 /// One shape for both, so an editor or CI log parser that understands one line
@@ -126,10 +129,6 @@ pub(super) fn format_error_diagnostic(
     )
 }
 
-pub(super) fn report_diagnostic(origin: &WarningOrigin<'_>, diagnostic: &Diagnostic) {
-    eprintln!("{}", format_diagnostic(origin, diagnostic));
-}
-
 /// Returns an error listing every broken link when `strict` is true and
 /// `broken_links` is non-empty. Diagnostics are always reported to stderr by
 /// the caller regardless of `strict` — this only controls whether they also
@@ -144,7 +143,7 @@ pub(super) fn check_broken_links_strict(
     }
     let messages: Vec<String> = broken_links
         .iter()
-        .map(|link| format_diagnostic(origin, link))
+        .map(|link| origin.warning(link).to_string())
         .collect();
     Err(anyhow!(
         "Broken link validation failed:\n{}",
@@ -164,7 +163,7 @@ mod tests {
     }
 
     #[test]
-    fn test_format_diagnostic_of_a_broken_link_names_the_position_code_kind_and_target() {
+    fn test_warning_of_a_broken_link_names_the_position_code_kind_and_target() {
         // Given a broken reference the parser could place
         let link = renderer::BrokenLink {
             kind: renderer::BrokenLinkKind::Reference,
@@ -173,7 +172,9 @@ mod tests {
         };
 
         // When
-        let message = format_diagnostic(&WarningOrigin::document_only("guide/intro.rst"), &link);
+        let message = WarningOrigin::document_only("guide/intro.rst")
+            .warning(&link)
+            .to_string();
 
         // Then — the span's *start* is shown, not the range
         assert_eq!(
@@ -183,7 +184,7 @@ mod tests {
     }
 
     #[test]
-    fn test_format_diagnostic_of_a_broken_link_names_a_broken_doc_reference() {
+    fn test_warning_of_a_broken_link_names_a_broken_doc_reference() {
         // Given
         let link = renderer::BrokenLink {
             kind: renderer::BrokenLinkKind::DocReference,
@@ -192,7 +193,9 @@ mod tests {
         };
 
         // When
-        let message = format_diagnostic(&WarningOrigin::document_only("guide/intro.rst"), &link);
+        let message = WarningOrigin::document_only("guide/intro.rst")
+            .warning(&link)
+            .to_string();
 
         // Then
         assert_eq!(
@@ -202,7 +205,7 @@ mod tests {
     }
 
     #[test]
-    fn test_format_diagnostic_of_a_broken_link_explains_each_numref_problem() {
+    fn test_warning_of_a_broken_link_explains_each_numref_problem() {
         // Given one link per `:numref:` problem
         let cases = [
             (
@@ -231,7 +234,9 @@ mod tests {
             };
 
             // When
-            let message = format_diagnostic(&WarningOrigin::document_only("guide.rst"), &link);
+            let message = WarningOrigin::document_only("guide.rst")
+                .warning(&link)
+                .to_string();
 
             // Then
             assert!(message.contains(expected), "{message}");
@@ -239,7 +244,7 @@ mod tests {
     }
 
     #[test]
-    fn test_format_diagnostic_of_a_broken_link_lists_the_roles_an_ambiguous_any_could_be() {
+    fn test_warning_of_a_broken_link_lists_the_roles_an_ambiguous_any_could_be() {
         // Given
         let link = renderer::BrokenLink {
             kind: renderer::BrokenLinkKind::AmbiguousAnyReference {
@@ -253,7 +258,9 @@ mod tests {
         };
 
         // When
-        let message = format_diagnostic(&WarningOrigin::document_only("guide/intro.rst"), &link);
+        let message = WarningOrigin::document_only("guide/intro.rst")
+            .warning(&link)
+            .to_string();
 
         // Then
         assert_eq!(
@@ -264,7 +271,7 @@ mod tests {
     }
 
     #[test]
-    fn test_format_diagnostic_of_a_broken_link_names_an_undeclared_inventory() {
+    fn test_warning_of_a_broken_link_names_an_undeclared_inventory() {
         // Given an `:external+numpy:` role in a site that declared no `numpy`
         let link = renderer::BrokenLink {
             kind: renderer::BrokenLinkKind::UnknownInventory(
@@ -275,7 +282,9 @@ mod tests {
         };
 
         // When
-        let message = format_diagnostic(&WarningOrigin::document_only("guide/intro.rst"), &link);
+        let message = WarningOrigin::document_only("guide/intro.rst")
+            .warning(&link)
+            .to_string();
 
         // Then
         assert_eq!(
@@ -286,7 +295,7 @@ mod tests {
     }
 
     #[test]
-    fn test_format_diagnostic_of_a_broken_link_omits_the_position_when_there_is_none() {
+    fn test_warning_of_a_broken_link_omits_the_position_when_there_is_none() {
         // Given a reference from generated content, which has no source line
         let link = renderer::BrokenLink {
             kind: renderer::BrokenLinkKind::Reference,
@@ -295,7 +304,9 @@ mod tests {
         };
 
         // When
-        let message = format_diagnostic(&WarningOrigin::document_only("guide/intro.rst"), &link);
+        let message = WarningOrigin::document_only("guide/intro.rst")
+            .warning(&link)
+            .to_string();
 
         // Then — the document is still named; no line is invented for it
         assert_eq!(
@@ -305,7 +316,7 @@ mod tests {
     }
 
     #[test]
-    fn test_format_diagnostic_names_the_position_code_and_message() {
+    fn test_warning_names_the_position_code_and_message() {
         // Given a parse-time diagnostic
         let diagnostic = Diagnostic::new(
             DiagnosticCode::TableGridNoBodyRows,
@@ -314,10 +325,9 @@ mod tests {
         );
 
         // When
-        let message = format_diagnostic(
-            &WarningOrigin::document_only("guide/tables.rst"),
-            &diagnostic,
-        );
+        let message = WarningOrigin::document_only("guide/tables.rst")
+            .warning(&diagnostic)
+            .to_string();
 
         // Then
         assert_eq!(
@@ -349,16 +359,15 @@ mod tests {
     }
 
     #[test]
-    fn test_format_diagnostic_omits_the_position_when_there_is_none() {
+    fn test_warning_omits_the_position_when_there_is_none() {
         // Given a diagnostic about content with no source position
         let diagnostic =
             Diagnostic::without_span(DiagnosticCode::CsvMalformedData, "csv-table: malformed row");
 
         // When
-        let message = format_diagnostic(
-            &WarningOrigin::document_only("guide/tables.rst"),
-            &diagnostic,
-        );
+        let message = WarningOrigin::document_only("guide/tables.rst")
+            .warning(&diagnostic)
+            .to_string();
 
         // Then
         assert_eq!(
@@ -368,7 +377,7 @@ mod tests {
     }
 
     #[test]
-    fn test_format_diagnostic_names_the_included_file_and_its_includer() {
+    fn test_warning_names_the_included_file_and_its_includer() {
         // Given a problem found inside a fragment the document included
         let files = ["shared/params.rst".to_string()];
         let origin = WarningOrigin::new("guide/api.rst", &files);
@@ -380,7 +389,7 @@ mod tests {
         );
 
         // When
-        let message = format_diagnostic(&origin, &diagnostic);
+        let message = origin.warning(&diagnostic).to_string();
 
         // Then — the fragment is named first: it is the file to open, and its
         // line 7 is the line to edit.
@@ -392,7 +401,7 @@ mod tests {
     }
 
     #[test]
-    fn test_format_diagnostic_of_a_broken_link_names_the_included_file() {
+    fn test_warning_of_a_broken_link_names_the_included_file() {
         // Given a `:ref:` inside an included fragment that resolves nowhere —
         // found at *render* time, long after the fragment was spliced in
         let files = ["shared/params.rst".to_string()];
@@ -404,7 +413,7 @@ mod tests {
         };
 
         // When
-        let message = format_diagnostic(&origin, &link);
+        let message = origin.warning(&link).to_string();
 
         // Then
         assert_eq!(
@@ -422,7 +431,7 @@ mod tests {
         let diagnostic = Diagnostic::new(DiagnosticCode::CsvNoData, "no data", a_span());
 
         // When the problem is in the document's own text
-        let message = format_diagnostic(&origin, &diagnostic);
+        let message = origin.warning(&diagnostic).to_string();
 
         // Then — no parenthetical, exactly as before includes existed
         assert_eq!(
@@ -442,7 +451,7 @@ mod tests {
         );
 
         // When
-        let message = format_diagnostic(&origin, &diagnostic);
+        let message = origin.warning(&diagnostic).to_string();
 
         // Then — line 42 belongs to a file we cannot name, so naming the
         // document at line 42 would point confidently at the wrong text
@@ -464,7 +473,7 @@ mod tests {
         );
 
         // When
-        let message = format_diagnostic(&origin, &diagnostic);
+        let message = origin.warning(&diagnostic).to_string();
 
         // Then — ids index the table, so the second entry is the second file
         assert!(
@@ -571,7 +580,7 @@ mod tests {
     }
 
     #[test]
-    fn test_format_diagnostic_of_a_type_mismatch_includes_name_and_types() {
+    fn test_warning_of_a_type_mismatch_includes_name_and_types() {
         // Given
         let mismatch = renderer::ObjectTypeMismatch {
             name: "fault".to_string(),
@@ -581,10 +590,9 @@ mod tests {
         };
 
         // When
-        let message = format_diagnostic(
-            &WarningOrigin::document_only("xmlrpc.client.rst"),
-            &mismatch,
-        );
+        let message = WarningOrigin::document_only("xmlrpc.client.rst")
+            .warning(&mismatch)
+            .to_string();
 
         // Then
         assert_eq!(

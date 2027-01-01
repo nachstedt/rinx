@@ -11,6 +11,9 @@ incompatible ways.
 
 ### Added
 
+- `bazel build //docs:site --output_groups=+warnings` writes every warning of a
+  site to `<name>.warnings.txt`, also those Bazel does not print again because
+  nothing changed.
 - Documents in MyST Markdown: `rinx_library` takes `.md` files in `srcs`, beside
   `.rst` ones. All of CommonMark, tables, comments and raw HTML work, and these
   pages are in the toctrees, the navigation and the search of the site.

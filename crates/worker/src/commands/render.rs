@@ -7,8 +7,9 @@ use rinx_renderer::{self as renderer, config};
 use std::fs;
 
 use super::artifact_json::read_artifact;
+use super::build_warning::{BuildWarning, print_warnings, write_warnings_sidecar};
 use super::cli_args::{flag_value, flag_value_opt};
-use super::diagnostics::{WarningOrigin, check_broken_links_strict, format_diagnostic};
+use super::diagnostics::{WarningOrigin, check_broken_links_strict};
 use rinx_ast::{Reported, retain_reportable};
 
 use super::entity_schema::{load_entity_schema, load_entity_templates};
@@ -201,9 +202,9 @@ pub(crate) fn cmd_render(args: &[String]) -> Result<()> {
     }
 
     let origin = WarningOrigin::new(&page.source_path, &page.source_files);
-    for warning in warning_lines(&page, &origin) {
-        eprintln!("{warning}");
-    }
+    let warnings = page_warnings(&page, &origin);
+    print_warnings(&warnings);
+    write_warnings_sidecar(args, &warnings)?;
 
     // Emit the structured domain-object warning sidecar when requested. Written
     // unconditionally (even with zero warnings) and before the strict-links
@@ -235,21 +236,21 @@ pub(crate) fn cmd_render(args: &[String]) -> Result<()> {
     Ok(())
 }
 
-/// Every warning about `page`, a line for each, naming the file `origin` knows.
-fn warning_lines(page: &RenderedPage, origin: &WarningOrigin<'_>) -> Vec<String> {
-    fn lines<'a, T: Reported + 'a>(
+/// Every warning about `page`, naming the file `origin` knows.
+fn page_warnings(page: &RenderedPage, origin: &WarningOrigin<'_>) -> Vec<BuildWarning> {
+    fn of<'a, T: Reported + 'a>(
         found: &'a [T],
         origin: &'a WarningOrigin<'_>,
-    ) -> impl Iterator<Item = String> + 'a {
-        found.iter().map(|item| format_diagnostic(origin, item))
+    ) -> impl Iterator<Item = BuildWarning> + 'a {
+        found.iter().map(|item| origin.warning(item))
     }
-    lines(&page.broken_links, origin)
-        .chain(lines(&page.object_type_mismatches, origin))
-        .chain(lines(&page.math_errors, origin))
-        .chain(lines(&page.empty_listing_errors, origin))
-        .chain(lines(&page.diagram_errors, origin))
-        .chain(lines(&page.highlight_errors, origin))
-        .chain(lines(&page.image_errors, origin))
+    of(&page.broken_links, origin)
+        .chain(of(&page.object_type_mismatches, origin))
+        .chain(of(&page.math_errors, origin))
+        .chain(of(&page.empty_listing_errors, origin))
+        .chain(of(&page.diagram_errors, origin))
+        .chain(of(&page.highlight_errors, origin))
+        .chain(of(&page.image_errors, origin))
         .collect()
 }
 
@@ -478,9 +479,9 @@ mod tests {
         // Then
         assert_eq!(page.broken_links.len(), 1);
         assert_eq!(page.broken_links[0].target, "missing");
-        let warnings = warning_lines(&page, &WarningOrigin::new("test.rst", &[]));
+        let warnings = page_warnings(&page, &WarningOrigin::new("test.rst", &[]));
         assert_eq!(warnings.len(), 1);
-        assert!(warnings[0].contains("missing"), "{warnings:?}");
+        assert!(warnings[0].message.contains("missing"), "{warnings:?}");
     }
 
     #[test]

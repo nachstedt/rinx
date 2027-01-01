@@ -149,6 +149,13 @@ def _rinx_site_impl(ctx):
     index_args.add("index")
     index_args.add("--output", index_out.path)
 
+    # What each phase prints as a warning, for the `warnings` report below.
+    # Declared outside _site_out/, which is published, and never an input of
+    # anything but the merge: every line number is in them.
+    index_warnings = ctx.actions.declare_file(ctx.label.name + ".index_warnings.json")
+    index_args.add("--warnings-sidecar", index_warnings.path)
+    site_warnings = [index_warnings]
+
     # The index action reads the config for `root_doc`, which decides where
     # navigation, page order and section numbering start. `--inputs` is
     # variadic, so every other flag has to precede it.
@@ -187,7 +194,7 @@ def _rinx_site_impl(ctx):
         executable = worker,
         arguments = [index_args],
         inputs = ast_list + [config_file] + schema_inputs + [inventory.file for inventory in inventories],
-        outputs = [index_out],
+        outputs = [index_out, index_warnings],
         mnemonic = "RinxIndex",
         progress_message = "Indexing %s docs" % len(ast_list),
     )
@@ -226,11 +233,14 @@ def _rinx_site_impl(ctx):
         modindex_args.add("--output", modindex_out.path)
         modindex_args.add("--config", config_file.path)
         modindex_args.add("--template", template_file.path)
+        modindex_warnings = ctx.actions.declare_file(ctx.label.name + ".modindex_warnings.json")
+        modindex_args.add("--warnings-sidecar", modindex_warnings.path)
+        site_warnings.append(modindex_warnings)
         ctx.actions.run(
             executable = worker,
             arguments = [modindex_args],
             inputs = [index_out, template_file, config_file],
-            outputs = [modindex_out],
+            outputs = [modindex_out, modindex_warnings],
             mnemonic = "RinxModIndex",
             progress_message = "Generating py-modindex.html for %s" % ctx.label.name,
         )
@@ -341,6 +351,14 @@ def _rinx_site_impl(ctx):
             ctx.label.name + "_warnings/" + doc_path + ".warnings.json",
         )
 
+        # Every warning of this render, not only those about domain objects.
+        # Its name must not end in `.warnings.json`, which the benchmark script
+        # takes for the file above.
+        render_warnings = ctx.actions.declare_file(
+            ctx.label.name + ".render_warnings/" + doc_path + ".json",
+        )
+        site_warnings.append(render_warnings)
+
         render_args = [
             "render",
             "--input", ast_file.path,
@@ -353,12 +371,13 @@ def _rinx_site_impl(ctx):
         ] if entity_schema else []) + [
             "--template", template_file.path,
             "--warnings-output", warnings_out.path,
+            "--warnings-sidecar", render_warnings.path,
         ]
         if ctx.attr.strict_links:
             render_args.append("--strict-links")
 
         render_inputs = [ast_file, index_out, template_file, config_file] + schema_inputs + entity_templates
-        render_outputs = [html_out, warnings_out]
+        render_outputs = [html_out, warnings_out, render_warnings]
 
         # The render writes each diagram's PlantUML text itself: it already
         # expands every diagram to get the hash its `<img>` names, so a
@@ -567,6 +586,29 @@ mkdir -p "$OUT"
     if ctx.attr.search:
         final_outputs.append(_copy_to_site_root(ctx, ctx.file._search_js, "search.js", "RinxCopySearch"))
 
+    # ── The report of all warnings ────────────────────────────────────────────
+    # Bazel shows what an action printed only when it runs, so a build with
+    # nothing to do shows no warning. This file has them all, whatever was
+    # cached (ADR-056). In a non-default group, so building the site never
+    # merges it.
+    warnings_report = ctx.actions.declare_file(ctx.label.name + ".warnings.txt")
+    all_warnings = depset(
+        site_warnings,
+        transitive = [dep[RinxInfo].parse_warnings for dep in ctx.attr.deps],
+    )
+    merge_args = ctx.actions.args()
+    merge_args.add("merge_warnings")
+    merge_args.add("--output", warnings_report)
+    merge_args.add_all("--inputs", all_warnings)
+    ctx.actions.run(
+        executable = worker,
+        arguments = [merge_args],
+        inputs = all_warnings,
+        outputs = [warnings_report],
+        mnemonic = "RinxMergeWarnings",
+        progress_message = "Collecting the warnings of %s" % ctx.label.name,
+    )
+
     # ── The language server's manifest ───────────────────────────────────────
     # Everything the server needs to read this site's documents as the build
     # does: each library's sources and parse settings, the site's config,
@@ -617,6 +659,9 @@ mkdir -p "$OUT"
         DefaultInfo(files = depset(final_outputs)),
         OutputGroupInfo(
             domain_warnings = depset(warnings_files),
+            # Every warning of the site, in one text file:
+            # `--output_groups=+warnings`.
+            warnings = depset([warnings_report]),
             # The expanded PlantUML source of every diagram, one directory per
             # document — sphinx-needs' `needs_build_needumls`, as an output
             # group rather than a config flag.
@@ -731,6 +776,10 @@ Assembles a complete documentation site from rinx_library deps.
 Performs Phase 2 (global index, one action) and Phase 3 (per-file HTML
 render, one action per .ast file).  All actions are individually cacheable
 by Bazel.
+
+The non-default `warnings` output group writes `<name>.warnings.txt`: every
+warning about the site, also those of actions Bazel did not run again and
+therefore printed nothing for.
 
 The non-default `lsp_manifest` output group writes `<name>.lsp_manifest.json`,
 which tells the language server every library's sources and parse settings,

@@ -395,9 +395,7 @@ def parse_build_warnings(log_text: str) -> list[WarningEntry]:
 
     The log is the only place render-time entity diagnostics
     (`entity.unknown-target`, `entity.role-type-mismatch`) can be read from: the
-    `--warnings-output` sidecar carries domain-object warnings only. Parse-time
-    diagnostics are in the `.ast` files too, but taking both from one source
-    keeps them in one table.
+    `--warnings-output` sidecar carries domain-object warnings only.
 
     Note this only works because every corpus action re-runs on every benchmark
     run — the workspace is re-cloned and `discard_stale_corpus_outputs` drops

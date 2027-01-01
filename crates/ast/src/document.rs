@@ -13,7 +13,10 @@ pub struct Document {
     /// What went wrong while parsing, recorded rather than raised — the
     /// parser degrades bad input and lets the build step decide whether any
     /// of this is fatal.
-    #[serde(default)]
+    ///
+    /// The build takes them out before it writes the `.ast`, whose bytes are a
+    /// cache key: where each was found moves with the lines above it.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub diagnostics: Vec<Diagnostic>,
     /// The `.. noqa:` comments this document carries, already resolved to the
     /// line ranges they cover.
