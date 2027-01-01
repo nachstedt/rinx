@@ -291,6 +291,9 @@ jobs:
     - name: Run strict links test
       run: ./tests/test_strict_links.sh
 
+    - name: Run warnings report test
+      run: ./tests/test_warnings_report.sh
+
     - name: Run parse data test
       run: ./tests/test_parse_data.sh
 

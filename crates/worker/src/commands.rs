@@ -7,12 +7,13 @@
 //! single Phase 2 merge;
 //! [`render`], [`genindex`], [`modindex`], [`inventory`], [`search_page`] and
 //! [`search_symbols`] are Phase 3, [`validate_assets`] checks the
-//! bundled images and downloads after it, and [`lsp`] serves the language
+//! bundled images and downloads after it, [`merge_warnings`] makes one report of
+//! the [`build_warning`]s every phase wrote beside its output, and [`lsp`] serves the language
 //! server over stdio, the editor's preview included. [`artifact_json`] reads an
 //! earlier phase's output back, [`cli_args`] holds the flag parsing
 //! they share, [`site_targets`] what [`inventory`] and [`search_symbols`]
-//! both list, [`diagnostics`] the warning formatting [`parse`] and
-//! [`render`] share — each filtering through `rinx_ast::retain_reportable`
+//! both list, [`diagnostics`] how [`parse`], [`index`] and
+//! [`render`] place what they found — each filtering through `rinx_ast::retain_reportable`
 //! first, the `.. noqa:` filter the language server shares — and
 //! [`parse_files`] the filesystem loader that resolves `.. csv-table::`'s
 //! `:file:` option for both of them. [`relocated_files`] locates what a Bazel
@@ -23,6 +24,7 @@
 //! such a project's whole build.
 
 mod artifact_json;
+mod build_warning;
 mod cli_args;
 mod command_line;
 mod diagnostic_codes_rst;
@@ -36,6 +38,7 @@ mod index;
 mod init;
 mod inventory;
 mod lsp;
+mod merge_warnings;
 mod modindex;
 mod needs_schema;
 mod parse;
@@ -61,6 +64,7 @@ use index::cmd_index;
 use init::cmd_init;
 use inventory::cmd_inventory;
 use lsp::cmd_lsp;
+use merge_warnings::cmd_merge_warnings;
 use modindex::cmd_modindex;
 use needs_schema::cmd_needs_schema;
 use parse::cmd_parse;

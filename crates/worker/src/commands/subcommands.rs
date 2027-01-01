@@ -5,9 +5,9 @@ use anyhow::Result;
 
 use super::{
     cmd_diagnostic_codes_rst, cmd_embed_assets, cmd_entity_json_schema, cmd_extract_doctests,
-    cmd_genindex, cmd_index, cmd_init, cmd_inventory, cmd_lsp, cmd_modindex, cmd_needs_schema,
-    cmd_parse, cmd_render, cmd_search_page, cmd_search_symbols, cmd_validate_assets,
-    cmd_validate_toctree,
+    cmd_genindex, cmd_index, cmd_init, cmd_inventory, cmd_lsp, cmd_merge_warnings, cmd_modindex,
+    cmd_needs_schema, cmd_parse, cmd_render, cmd_search_page, cmd_search_symbols,
+    cmd_validate_assets, cmd_validate_toctree,
 };
 
 /// One flag a subcommand knows.
@@ -84,6 +84,8 @@ const CONFIG: Flag = Flag::required("--config", "<config.toml>");
 const TEMPLATE: Flag = Flag::required("--template", "<template.html>");
 const INPUTS: Flag = Flag::required("--inputs", "<file.ast>...");
 const ENTITY_SCHEMA: Flag = Flag::optional("--entity-schema", "<entities.toml>");
+/// Where the phase writes the warnings it prints, for `merge_warnings`.
+const WARNINGS_SIDECAR: Flag = Flag::optional("--warnings-sidecar", "<warnings.json>");
 /// What every page of the site's own is written from.
 const SITE_PAGE: &[Flag] = &[INDEX, OUTPUT, CONFIG, TEMPLATE];
 
@@ -104,6 +106,7 @@ pub(crate) const SUBCOMMANDS: &[Subcommand] = &[
             Flag::optional("--parse-config", "<parse.toml>"),
             Flag::repeated("--parse-file", "<project_path> <file>"),
             Flag::optional("--dump-rendered", "<file>"),
+            WARNINGS_SIDECAR,
         ],
         run: cmd_parse,
     },
@@ -137,6 +140,7 @@ pub(crate) const SUBCOMMANDS: &[Subcommand] = &[
             Flag::repeated("--domain-index", "<name>"),
             Flag::repeated("--download", "<path>"),
             Flag::optional("--search", ""),
+            WARNINGS_SIDECAR,
         ],
         run: cmd_index,
     },
@@ -156,6 +160,7 @@ pub(crate) const SUBCOMMANDS: &[Subcommand] = &[
             Flag::optional("--search-output", "<file.html>"),
             Flag::optional("--strict-links", ""),
             Flag::optional("--warnings-output", "<file.warnings.json>"),
+            WARNINGS_SIDECAR,
         ],
         run: cmd_render,
     },
@@ -166,7 +171,7 @@ pub(crate) const SUBCOMMANDS: &[Subcommand] = &[
     },
     Subcommand {
         name: "modindex",
-        flags: SITE_PAGE,
+        flags: &[INDEX, OUTPUT, CONFIG, TEMPLATE, WARNINGS_SIDECAR],
         run: cmd_modindex,
     },
     Subcommand {
@@ -194,6 +199,11 @@ pub(crate) const SUBCOMMANDS: &[Subcommand] = &[
             Flag::optional("--diagram-dirs", "<puml_dir>..."),
         ],
         run: cmd_validate_assets,
+    },
+    Subcommand {
+        name: "merge_warnings",
+        flags: &[Flag::required("--inputs", "<warnings.json>..."), OUTPUT],
+        run: cmd_merge_warnings,
     },
     // The language server, for an editor rather than a build phase.
     Subcommand {

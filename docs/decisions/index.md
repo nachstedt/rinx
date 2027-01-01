@@ -64,5 +64,6 @@ describes that moment, so the guides and {ref}`compatibility` say how rinx behav
 53. Site search <053-search>
 54. MyST Markdown <054-myst-markdown>
 55. Both formats <055-markup-example>
+56. Report of all warnings <056-warnings-report>
 *
 ```

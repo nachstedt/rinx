@@ -124,6 +124,8 @@ target's name. Open its ``index.html``, or serve the directory:
 
 A broken cross-reference is a warning by default. Set ``strict_links = True``
 on the site to make it fail the build instead.
+Bazel shows a warning only when it builds the page again; the
+:ref:`report <warnings-report>` always has all of them.
 
 .. _init-from-sphinx:
 

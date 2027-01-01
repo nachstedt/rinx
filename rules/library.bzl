@@ -115,6 +115,7 @@ def _rinx_library_impl(ctx):
     ast_files = []
     doctest_plans = []
     embed_sidecars = []
+    parse_warnings = []
 
     # With their suffixes, which say what format each document is in.
     local_doc_names = [src.short_path for src in ctx.files.srcs]
@@ -130,6 +131,12 @@ def _rinx_library_impl(ctx):
         # Phase 1: parse
         ast_raw = ctx.actions.declare_file(_stem(src) + ".ast.raw", sibling = src)
 
+        # The warnings this action prints, for the site's `warnings` report:
+        # Bazel does not print them again while the action is cached. They name
+        # lines, so no action but the one merging them may take this file.
+        warnings_out = ctx.actions.declare_file(_stem(src) + ".parse_warnings.json", sibling = src)
+        parse_warnings.append(warnings_out)
+
         ctx.actions.run(
             executable = worker,
             # A generated source is located like any other generated file, by
@@ -139,6 +146,7 @@ def _rinx_library_impl(ctx):
                 "parse",
                 "--input", src.path,
                 "--output", ast_raw.path,
+                "--warnings-sidecar", warnings_out.path,
                 "--default-domain", ctx.attr.default_domain,
             ] + schema_args + diagram_args + jinja_args + default_role_args + splice_args + parse_config_args + (_relocated_parse_file_args(src) or []) + [parse_file_args],
             # `parse_data` files join the parse action's inputs because the
@@ -155,7 +163,7 @@ def _rinx_library_impl(ctx):
             # re-parses and re-renders every document that includes it. That is
             # correct — the page really did change.
             inputs = [src] + ctx.files.parse_data + schema_inputs + splice_inputs + parse_config_inputs,
-            outputs = [ast_raw],
+            outputs = [ast_raw, warnings_out],
             mnemonic = "RinxParse",
             progress_message = "Parsing %s" % src.short_path,
         )
@@ -295,6 +303,10 @@ def _rinx_library_impl(ctx):
             # parsed, rendered or embedded, so it only rides to the site.
             download_files = depset(ctx.files.downloads, transitive = transitive_downloads),
             embed_sidecars = depset(embed_sidecars, transitive = transitive_embeds),
+            parse_warnings = depset(
+                parse_warnings,
+                transitive = [dep[RinxInfo].parse_warnings for dep in ctx.attr.deps],
+            ),
             lsp_libraries = depset(
                 [lsp_library],
                 transitive = [dep[RinxInfo].lsp_libraries for dep in ctx.attr.deps],

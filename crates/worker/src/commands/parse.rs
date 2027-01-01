@@ -6,8 +6,9 @@ use rinx_parser as parser;
 use std::fs;
 use std::path::Path;
 
+use super::build_warning::{BuildWarning, print_warnings, write_warnings_sidecar};
 use super::cli_args::{flag_value, flag_value_opt};
-use super::diagnostics::{WarningOrigin, format_error_diagnostic, report_diagnostic};
+use super::diagnostics::{WarningOrigin, format_error_diagnostic};
 use super::entity_schema::{import_keys_from_args, load_entity_schema};
 use super::parse_files::DocumentRelativeFiles;
 use super::parse_inputs::{
@@ -41,21 +42,32 @@ impl DiagramSupport {
     }
 }
 
+/// A document parsed, and what the caller reports about it.
+#[derive(Debug)]
+pub(super) struct ParsedDocument {
+    /// The `.ast`. It holds no diagnostic: where one was found moves with the
+    /// lines above it, which must not reach the key of a later action.
+    pub json: String,
+    /// What the document's own `.. noqa:` comments leave of the diagnostics.
+    pub warnings: Vec<BuildWarning>,
+    /// An `error:` line for each diagram of a library without diagrams. Any
+    /// fails the build.
+    pub disabled_diagrams: Vec<String>,
+}
+
 /// `parse_files` is injected rather than built here so this stays the pure,
 /// I/O-free half of the subcommand: a test can hand in a loader that reads
 /// nothing, while `cmd_parse` hands in the real filesystem one.
 ///
 /// # Errors
 ///
-/// Fails when `diagrams` is [`DiagramSupport::Disabled`] and the document holds
-/// a diagram. That is strict where the parser is resilient, for the reason an
-/// unreadable file is: the alternative ships a page with a picture missing.
+/// Fails when the document cannot be serialized.
 pub(super) fn process_parse(
     path: &str,
     rst_content: &str,
     inputs: &ParseInputs<'_>,
     diagrams: DiagramSupport,
-) -> Result<String> {
+) -> Result<ParsedDocument> {
     let parser::Parsed {
         document: mut doc,
         source_map,
@@ -73,24 +85,41 @@ pub(super) fn process_parse(
     doc.entity_schema_hash = inputs.schema_hash();
     // The document's own `.. noqa:` comments decide what is worth showing.
     let origin = WarningOrigin::new(path, &doc.source_files);
-    for diagnostic in ast::retain_reportable(&doc.diagnostics, &doc.suppressions) {
-        report_diagnostic(&origin, diagnostic);
-    }
+    let warnings = ast::retain_reportable(&doc.diagnostics, &doc.suppressions)
+        .map(|diagnostic| origin.warning(diagnostic))
+        .collect();
     // Not subject to `.. noqa:`: a suppressed opt-in check would still leave
     // the page pointing at an SVG nothing compiled.
-    if diagrams == DiagramSupport::Disabled {
-        let disabled = rinx_analyzer::disabled_diagrams(&doc);
-        if !disabled.is_empty() {
-            for diagnostic in &disabled {
-                eprintln!("{}", format_error_diagnostic(&origin, diagnostic));
-            }
-            return Err(anyhow!(
-                "{path}: {} diagram(s) in a library without `diagrams = True`",
-                disabled.len()
-            ));
-        }
+    let disabled_diagrams = match diagrams {
+        DiagramSupport::Enabled => Vec::new(),
+        DiagramSupport::Disabled => rinx_analyzer::disabled_diagrams(&doc)
+            .iter()
+            .map(|diagnostic| format_error_diagnostic(&origin, diagnostic))
+            .collect(),
+    };
+    doc.diagnostics.clear();
+    Ok(ParsedDocument {
+        json: serde_json::to_string(&doc).context("Serialization error")?,
+        warnings,
+        disabled_diagrams,
+    })
+}
+
+/// Fails the build over the diagrams of a library without diagrams, if any.
+///
+/// That is strict where the parser is resilient, for the reason an unreadable
+/// file is: the alternative ships a page with a picture missing.
+fn refuse_disabled_diagrams(doc_path: &str, errors: &[String]) -> Result<()> {
+    if errors.is_empty() {
+        return Ok(());
     }
-    serde_json::to_string(&doc).context("Serialization error")
+    for error in errors {
+        eprintln!("{error}");
+    }
+    Err(anyhow!(
+        "{doc_path}: {} diagram(s) in a library without `diagrams = True`",
+        errors.len()
+    ))
 }
 
 /// Parses the optional `--default-domain` flag, defaulting to `py` — this is
@@ -173,7 +202,9 @@ pub(crate) fn cmd_parse(args: &[String]) -> Result<()> {
         config: &config,
     };
     dump_rendered_source(args, &rst, &inputs)?;
-    let json = process_parse(&doc_path, &rst, &inputs, DiagramSupport::from_args(args))?;
+    let parsed = process_parse(&doc_path, &rst, &inputs, DiagramSupport::from_args(args))?;
+    print_warnings(&parsed.warnings);
+    refuse_disabled_diagrams(&doc_path, &parsed.disabled_diagrams)?;
 
     // A file that could not be read means a whole table or section is missing
     // from the page, so the build fails rather than shipping the gap — the
@@ -191,7 +222,8 @@ pub(crate) fn cmd_parse(args: &[String]) -> Result<()> {
         ));
     }
 
-    fs::write(&output, json).with_context(|| format!("Error writing '{output}'"))?;
+    write_warnings_sidecar(args, &parsed.warnings)?;
+    fs::write(&output, parsed.json).with_context(|| format!("Error writing '{output}'"))?;
     Ok(())
 }
 
@@ -229,16 +261,18 @@ mod tests {
             },
             DiagramSupport::Enabled,
         )
-        .unwrap();
+        .unwrap()
+        .json;
 
         // Then
         assert!(json.contains("Title"));
         assert!(json.contains(r#""path":"team_a/index.rst""#));
     }
 
-    /// Parses `rst` with diagrams switched as `diagrams` says.
-    fn parse_with_diagrams(rst: &str, diagrams: DiagramSupport) -> Result<String> {
-        process_parse(
+    /// Parses `rst` with diagrams switched as `diagrams` says, and fails as the
+    /// subcommand does.
+    fn parse_with_diagrams(rst: &str, diagrams: DiagramSupport) -> Result<ParsedDocument> {
+        let parsed = process_parse(
             "index.rst",
             rst,
             &ParseInputs {
@@ -252,21 +286,50 @@ mod tests {
                 config: ParserConfig::empty_ref(),
             },
             diagrams,
-        )
+        )?;
+        refuse_disabled_diagrams("index.rst", &parsed.disabled_diagrams)?;
+        Ok(parsed)
     }
 
     #[test]
-    fn test_process_parse_keeps_a_warning_on_a_glossary_term_defined_twice() {
+    fn test_process_parse_warns_about_a_glossary_term_defined_twice() {
         // Given
         let rst = ".. glossary::\n\n   foo\n      First.\n\n   foo\n      Second.\n";
 
         // When
-        let json = parse_with_diagrams(rst, DiagramSupport::Disabled).unwrap();
+        let parsed = parse_with_diagrams(rst, DiagramSupport::Disabled).unwrap();
 
-        // Then — in the `.ast`, as every other parse warning is
-        let doc: ast::Document = serde_json::from_str(&json).unwrap();
-        let codes: Vec<&str> = doc.diagnostics.iter().map(|d| d.code.as_str()).collect();
-        assert_eq!(codes, ["glossary.duplicate-term"]);
+        // Then
+        let codes: Vec<_> = parsed.warnings.iter().map(|w| w.code).collect();
+        assert_eq!(codes, [Some(ast::DiagnosticCode::GlossaryDuplicateTerm)]);
+    }
+
+    #[test]
+    fn test_process_parse_keeps_a_warning_that_only_moved_out_of_the_ast() {
+        // Given one warning, in two places
+        let above = "Intro.\n\n.. nonsense::\n";
+        let below = "Intro.\n\n\n\n.. nonsense::\n";
+
+        // When
+        let [above, below] =
+            [above, below].map(|rst| parse_with_diagrams(rst, DiagramSupport::Disabled).unwrap());
+
+        // Then
+        assert_eq!(above.warnings.len(), 1);
+        assert_ne!(above.warnings, below.warnings);
+        assert_eq!(above.json, below.json);
+    }
+
+    #[test]
+    fn test_process_parse_leaves_out_a_warning_the_document_suppresses() {
+        // Given
+        let rst = ".. noqa: directive.unknown\n.. nonsense::\n";
+
+        // When
+        let parsed = parse_with_diagrams(rst, DiagramSupport::Disabled).unwrap();
+
+        // Then
+        assert_eq!(parsed.warnings, []);
     }
 
     #[test]
@@ -351,7 +414,8 @@ mod tests {
             },
             DiagramSupport::Enabled,
         )
-        .unwrap();
+        .unwrap()
+        .json;
 
         // Then
         assert!(json.contains(r#""CFunction""#));
@@ -495,10 +559,9 @@ mod tests {
         let doc = parser::parse("docs/doc.rst", "Text.\n", &inputs.ctx()).document;
 
         // When
-        let warning = crate::commands::diagnostics::format_diagnostic(
-            &WarningOrigin::new(&doc.path, &doc.source_files),
-            &doc.diagnostics[0],
-        );
+        let warning = WarningOrigin::new(&doc.path, &doc.source_files)
+            .warning(&doc.diagnostics[0])
+            .to_string();
 
         // Then
         assert!(
@@ -519,10 +582,9 @@ mod tests {
         .document;
 
         // When
-        let warning = crate::commands::diagnostics::format_diagnostic(
-            &WarningOrigin::new(&doc.path, &doc.source_files),
-            &doc.diagnostics[0],
-        );
+        let warning = WarningOrigin::new(&doc.path, &doc.source_files)
+            .warning(&doc.diagnostics[0])
+            .to_string();
 
         // Then — the directive's line, not the blank line below it
         assert!(

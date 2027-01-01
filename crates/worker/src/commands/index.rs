@@ -12,18 +12,19 @@ use rinx_index::{DomainIndex, ExternalInventory};
 use rinx_inventory::{InventoryName, MalformedLine, read_inventory};
 
 use super::artifact_json::read_artifact;
+use super::build_warning::{
+    BuildWarning, WarningLocation, WarningPosition, print_warnings, write_warnings_sidecar,
+};
 use super::cli_args::{flag_groups, flag_value, flag_value_opt, flag_values, read_domain_indices};
-use super::diagnostics::{WarningOrigin, format_diagnostic, format_error_diagnostic};
+use super::diagnostics::{WarningOrigin, format_error_diagnostic};
 use super::entity_schema::load_entity_schema;
 use super::written_references::{written_inventory_filters, written_reference_targets};
 
 /// The serialized index, plus the warnings the caller should print.
 pub(super) struct IndexedProject {
     pub json: String,
-    /// Already filtered through each document's own `.. noqa:` suppressions —
-    /// see [`super::suppression`] for why that happens here rather than where
-    /// the diagnostics are found.
-    pub warnings: Vec<String>,
+    /// Already filtered through each document's own `.. noqa:` suppressions.
+    pub warnings: Vec<BuildWarning>,
 }
 
 /// What the build says of the site besides its documents, stored on the index
@@ -98,7 +99,7 @@ pub(super) fn process_index(
                 .unwrap_or(empty_files),
         );
         for diagnostic in ast::retain_reportable(&reported.diagnostics, doc_suppressions) {
-            warnings.push(format_diagnostic(&origin, diagnostic));
+            warnings.push(origin.warning(diagnostic));
         }
     }
 
@@ -163,10 +164,8 @@ pub(crate) fn cmd_index(args: &[String]) -> Result<()> {
             })
         })
         .collect::<Result<Vec<_>>>()?;
-    let (external_inventories, inventory_warnings) = read_external_inventories(declared)?;
-    for warning in &inventory_warnings {
-        eprintln!("{warning}");
-    }
+    let (external_inventories, mut warnings) = read_external_inventories(declared)?;
+    print_warnings(&warnings);
 
     let settings = analyzer::IndexSettings {
         root_doc: &site_config.root_doc,
@@ -187,9 +186,9 @@ pub(crate) fn cmd_index(args: &[String]) -> Result<()> {
                 .collect(),
         },
     )?;
-    for warning in &indexed.warnings {
-        eprintln!("{warning}");
-    }
+    print_warnings(&indexed.warnings);
+    warnings.extend(indexed.warnings);
+    write_warnings_sidecar(args, &warnings)?;
     fs::write(&output, indexed.json).with_context(|| format!("Error writing '{output}'"))?;
     Ok(())
 }
@@ -214,7 +213,7 @@ pub(super) struct DeclaredInventory {
 /// show.
 pub(super) fn read_external_inventories(
     declared: Vec<DeclaredInventory>,
-) -> Result<(Vec<ExternalInventory>, Vec<String>)> {
+) -> Result<(Vec<ExternalInventory>, Vec<BuildWarning>)> {
     let mut inventories: Vec<ExternalInventory> = Vec::new();
     let mut warnings = Vec::new();
     for DeclaredInventory {
@@ -241,13 +240,19 @@ pub(super) fn read_external_inventories(
     Ok((inventories, warnings))
 }
 
-/// The warning for one inventory line Sphinx would have skipped, in the
-/// `warning: path:line: message` shape every other warning here takes.
-fn malformed_line_warning(path: &str, malformed: &MalformedLine) -> String {
-    format!(
-        "warning: {path}:{}: {}: `{}`",
-        malformed.line, malformed.reason, malformed.text
-    )
+/// The warning for one inventory line Sphinx would have skipped.
+fn malformed_line_warning(path: &str, malformed: &MalformedLine) -> BuildWarning {
+    BuildWarning {
+        location: WarningLocation {
+            position: Some(WarningPosition {
+                line: malformed.line,
+                column: None,
+            }),
+            ..WarningLocation::file(path)
+        },
+        code: None,
+        message: format!("{}: `{}`", malformed.reason, malformed.text),
+    }
 }
 
 #[cfg(test)]
@@ -284,11 +289,17 @@ mod tests {
         // Then
         assert_eq!(indexed.warnings.len(), 1, "{:?}", indexed.warnings);
         assert!(
-            indexed.warnings[0].contains("toctree.missing-document"),
+            indexed.warnings[0]
+                .to_string()
+                .contains("toctree.missing-document"),
             "{:?}",
             indexed.warnings
         );
-        assert!(indexed.warnings[0].starts_with("warning: index.rst:"));
+        assert!(
+            indexed.warnings[0]
+                .to_string()
+                .starts_with("warning: index.rst:")
+        );
     }
 
     #[test]
@@ -368,8 +379,12 @@ mod tests {
 
         // Then
         assert_eq!(indexed.warnings.len(), 1, "{:?}", indexed.warnings);
-        assert!(indexed.warnings[0].contains("toctree.orphan-document"));
-        assert!(indexed.warnings[0].contains("stray.rst"));
+        assert!(
+            indexed.warnings[0]
+                .to_string()
+                .contains("toctree.orphan-document")
+        );
+        assert!(indexed.warnings[0].to_string().contains("stray.rst"));
     }
 
     #[test]
@@ -505,7 +520,7 @@ mod tests {
         };
 
         // When
-        let warning = malformed_line_warning("python.inv", &malformed);
+        let warning = malformed_line_warning("python.inv", &malformed).to_string();
 
         // Then
         assert_eq!(warning, "warning: python.inv:6: not five fields: `garbage`");
