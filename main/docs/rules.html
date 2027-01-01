@@ -548,6 +548,25 @@ diagrams, and copies the images, the downloads and the stylesheet. The output is
 <code>&lt;name&gt;_site_out</code>. The site also writes an <code>objects.inv</code>, the inventory
 other Sphinx or rinx sites link into it through, available as the target’s
 <code>inventory</code> output group.</p>
+<a id="warnings-report"></a>
+<p>Bazel shows a warning only when the step that found it runs, so a second build
+without changes shows none. The <code>warnings</code> output group writes all of them to
+<code>bazel-bin/&lt;package&gt;/&lt;name&gt;.warnings.txt</code>, whether or not anything had to be
+built again:</p>
+<div class="highlight-console notranslate">
+<div class="highlight hl-code"><pre>
+$ bazel build //docs:site --output_groups=+warnings
+$ cat bazel-bin/docs/site.warnings.txt
+warning: docs/index.rst:12:1: directive.unknown: unknown directive type 'nonsense'
+warning: docs/index.rst:30:5: link.broken-ref: broken ref 'missing'</pre></div>
+</div>
+<p>The file has the warnings about every document of the site, from parsing,
+indexing and rendering, in the words the build prints and sorted by file and
+line. It is empty when there are none. A warning silenced by <code>.. noqa:</code> is not
+in it. Nor are errors, which fail the build, so that no report is written: with
+<code>strict_links</code>, broken links are shown by every build until they are repaired.
+Messages of the tools rinx runs, PlantUML and Pagefind, and the results of
+doctests are not in it either.</p>
 <p>The <code>lsp_manifest</code> output group writes <code>&lt;name&gt;.lsp_manifest.json</code>, which
 tells the language server every library’s sources and parse settings, and the
 site’s configuration, schema and inventories, so the editor reads each

@@ -275,7 +275,9 @@ target’s name. Open its <code>index.html</code>, or serve the directory:</p>
 <span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">python3</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"><span class="hl-variable hl-parameter hl-option hl-shell"><span class="hl-punctuation hl-definition hl-parameter hl-shell"> -</span>m</span> http.server<span class="hl-variable hl-parameter hl-option hl-shell"><span class="hl-punctuation hl-definition hl-parameter hl-shell"> --</span>directory</span> bazel-bin/site_site_out</span></span></pre></div>
 </div>
 <p>A broken cross-reference is a warning by default. Set <code>strict_links = True</code>
-on the site to make it fail the build instead.</p>
+on the site to make it fail the build instead.
+Bazel shows a warning only when it builds the page again; the
+<a href="rules.html#warnings-report">report</a> always has all of them.</p>
 <a id="init-from-sphinx"></a>
 <h2 id="from-a-sphinx-project">From a Sphinx project</h2>
 <p>An existing Sphinx project needs no hand-written build. In the directory
