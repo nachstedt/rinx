@@ -131,7 +131,7 @@ details of a single construct belong in its ADR.
 - Give each phase its own configuration file, and put a setting in the latest phase that needs it, so editing it never invalidates earlier phases' cached work.
 - Decide which files a tool reads from explicit configuration, never from another tool's convention such as `.gitignore`.
 - Be strict by default, and let configuration list what is allowed rather than what is forbidden.
-- Let a library of another repository be used as a local one, with only its name saying which project it belongs to, as in Bazel labels.
+- Let a library of another repository be used exactly as a local one.
 
 ## Build, examples and documentation
 
