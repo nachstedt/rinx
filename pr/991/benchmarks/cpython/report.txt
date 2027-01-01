@@ -32,7 +32,6 @@ container: 1
 epigraph: 1
 limited-api-list: 1
 miscnews: 1
-sourcecode: 1
 versionremoved: 1
 
 Malformed Directives Summary:
@@ -94,7 +93,7 @@ Toctree Options Exercised Summary:
 Parser Diagnostics Summary:
 ---------------------------
 interpreted.unsupported-role: 3663
-directive.unknown: 1764
+directive.unknown: 1763
 interpreted.unknown-role: 354
 c-decl.unparsed: 108
 substitution.undefined: 22
@@ -106,7 +105,7 @@ default-role.unknown-role: 1
 
 Language Server Warnings Summary:
 ---------------------------------
-directive.unknown: 1735
+directive.unknown: 1734
 link.type-mismatch: 220
 c-decl.unparsed: 108
 substitution.undefined: 22

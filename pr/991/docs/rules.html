@@ -289,8 +289,8 @@ the build.</p>
 </td>
 <td><p>Files the documents read while they are parsed: the file behind a
 <code>.. csv-table:: :file:</code>, the sources <code>.. include::</code> and
-<code>.. literalinclude::</code> splice in, and the templates a Jinja
-<code>{% include %}</code> reads. A path resolves relative to the file the
+<code>.. literalinclude::</code> splice in, the diagram a <code>.. uml::</code> names, and
+the templates a Jinja <code>{% include %}</code> reads. A path resolves relative to the file the
 directive is written in, or to the source root with a leading <code>/</code>.
 A file a Bazel rule generates is named by its path in the workspace,
 as if it lay beside its source.

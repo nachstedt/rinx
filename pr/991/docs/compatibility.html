@@ -868,7 +868,8 @@ gives an empty link.</p>
 </td>
 </tr>
 <tr>
-<td><p><a class="reference internal" href="features/code/code_blocks.html"><span class="doc">Code blocks</span></a> (<code>.. code-block::</code>)</p>
+<td><p><a class="reference internal" href="features/code/code_blocks.html"><span class="doc">Code blocks</span></a> (<code>.. code-block::</code>,
+<code>.. sourcecode::</code>)</p>
 </td>
 <td><p>✅ ℹ️</p>
 </td>
@@ -1074,6 +1075,10 @@ formula nested deeper is reported and shown as written.</p>
 <li><p><code>\eqref</code> finds only a <code>\label</code> of the same formula, on a line with a
 <code>\tag</code> or a number of its own, which an equation that rinx numbers
 does not have; any other is reported.</p>
+</li>
+<li><p>Text in a formula (<code>\text</code>, <code>\mbox</code> and the like) holds no <code>$…$</code>,
+and <code>\textnormal</code> and <code>\textup</code> do not stand inside it; either is
+reported.</p>
 </li>
 </ul>
 </td>
@@ -1462,6 +1467,9 @@ sphinxcontrib-plantuml)</p>
 </td>
 <td><ul>
 <li><p>Needs <code>diagrams = True</code> on the library.</p>
+</li>
+<li><p>A file with a diagram must be declared in <code>parse_data</code>, and cannot
+<code>!include</code> another file of the project.</p>
 </li>
 <li><p><code>:alt:</code>, <code>:height:</code>, <code>:max-width:</code>, <code>:html_format:</code> and
 <code>:latex_format:</code> are not supported.</p>
@@ -3044,10 +3052,10 @@ column and a code</p>
 <tr>
 <td><p>Positions inside <code>.. csv-table::</code> cells</p>
 </td>
-<td><p>🔶</p>
+<td><p>✅ ℹ️</p>
 </td>
 <td><ul>
-<li><p>Reported without a position.</p>
+<li><p>The exact place, also in a quoted cell and in the file of <code>:file:</code>.</p>
 </li>
 </ul>
 </td>

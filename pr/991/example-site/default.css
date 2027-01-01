@@ -2018,7 +2018,7 @@ dl.glossary {
   display: block;
 }
 
-dl.glossary dt {
+dl.glossary > dt {
   font-family: 'Outfit', sans-serif;
   font-size: 1.15rem;
   font-weight: 600;
@@ -2034,11 +2034,11 @@ dl.glossary dt {
   max-width: 100%;
 }
 
-dl.glossary dt:first-of-type {
+dl.glossary > dt:first-of-type {
   margin-top: 0.5rem;
 }
 
-dl.glossary dd {
+dl.glossary > dd {
   margin-left: 1.5rem;
   margin-bottom: 1.75rem;
   padding-left: 1rem;
@@ -2051,12 +2051,13 @@ dl.glossary > dd:last-child {
   margin-bottom: 0;
 }
 
-dl.glossary dd p:last-child {
+/* The paragraphs of a plain list written in a definition keep their space. */
+dl.glossary > dd p:last-child:where(:not(dl.glossary dd dl:not(.glossary) *)) {
   margin-bottom: 0;
 }
 
 /* Hover effect on glossary terms to show link anchor */
-dl.glossary dt::after {
+dl.glossary > dt::after {
   content: ' #';
   color: var(--primary);
   opacity: 0;
@@ -2068,20 +2069,20 @@ dl.glossary dt::after {
   pointer-events: none;
 }
 
-dl.glossary dt:hover::after {
+dl.glossary > dt:hover::after {
   opacity: 0.6;
   transform: translateX(2px);
 }
 
 /* Active targeted term via #term-xyz in URL */
-dl.glossary dt:target {
+dl.glossary > dt:target {
   color: var(--primary);
   background-color: #eff6ff;
   padding-left: 0.75rem;
   padding-right: 0.75rem;
 }
 
-dl.glossary dt:target + dd {
+dl.glossary > dt:target + dd {
   border-left-color: var(--primary);
   background: linear-gradient(90deg, #eff6ff 0%, transparent 100%);
   padding-top: 0.5rem;
@@ -2130,7 +2131,7 @@ dl.py, dl.c {
   display: block;
 }
 
-dl.py dt, dl.c dt {
+dl.py > dt, dl.c > dt {
   font-weight: 600;
   color: var(--text-header);
   padding: 0.5rem 0.75rem;
@@ -2143,7 +2144,7 @@ dl.py dt, dl.c dt {
 }
 
 /* Hover-reveal permalink, mirrors dl.glossary dt::after */
-dl.py dt::after, dl.c dt::after {
+dl.py > dt::after, dl.c > dt::after {
   content: ' #';
   color: var(--primary);
   opacity: 0;
@@ -2155,25 +2156,25 @@ dl.py dt::after, dl.c dt::after {
   pointer-events: none;
 }
 
-dl.py dt:hover::after, dl.c dt:hover::after {
+dl.py > dt:hover::after, dl.c > dt:hover::after {
   opacity: 0.6;
   transform: translateX(2px);
 }
 
 /* Active targeted definition via #py:... in the URL, mirrors dl.glossary */
-dl.py dt:target, dl.c dt:target {
+dl.py > dt:target, dl.c > dt:target {
   color: var(--primary);
   background-color: #eff6ff;
   border-color: var(--primary);
 }
 
-dl.py dt:target + dd, dl.c dt:target + dd {
+dl.py > dt:target + dd, dl.c > dt:target + dd {
   border-left-color: var(--primary);
   background: linear-gradient(90deg, #eff6ff 0%, transparent 100%);
   border-radius: 0 var(--radius) var(--radius) 0;
 }
 
-dl.py dd, dl.c dd {
+dl.py > dd, dl.c > dd {
   margin-left: 1.5rem;
   margin-top: 0.75rem;
   margin-bottom: 1.25rem;
@@ -2183,18 +2184,18 @@ dl.py dd, dl.c dd {
 }
 
 /* An object without a description, such as a module, has no bar to show. */
-dl.py dd:empty, dl.c dd:empty { display: none; }
+dl.py > dd:empty, dl.c > dd:empty { display: none; }
 
-dl.py dd > :first-child, dl.c dd > :first-child { margin-top: 0; }
-dl.py dd > :last-child, dl.c dd > :last-child { margin-bottom: 0; }
+dl.py > dd > :first-child, dl.c > dd > :first-child { margin-top: 0; }
+dl.py > dd > :last-child, dl.c > dd > :last-child { margin-bottom: 0; }
 
 /* Nested domain-object dl's cascade automatically via normal block flow —
  * each level of class/method/attribute nesting adds another indent and
  * border-left with no depth-tracking needed on the Rust side. Tighten
  * spacing so a nested definition reads as "inside" its parent rather than
  * as a new top-level section. */
-dl.py dd dl.py, dl.py dd dl.c,
-dl.c dd dl.py, dl.c dd dl.c {
+dl.py > dd dl.py, dl.py > dd dl.c,
+dl.c > dd dl.py, dl.c > dd dl.c {
   margin: 0.75rem 0;
 }
 
@@ -2211,7 +2212,7 @@ dl.py em.property, dl.c em.property {
 
 /* Signature name/params sit inline in a heading-like <dt>, not as inline
  * code in body text — override the generic pill-style `.document code`. */
-dl.py dt code.sig-name, dl.c dt code.sig-name {
+dl.py > dt code.sig-name, dl.c > dt code.sig-name {
   background: none;
   border: none;
   padding: 0;
@@ -2222,9 +2223,9 @@ dl.py dt code.sig-name, dl.c dt code.sig-name {
 
 /* Type-specific option paragraphs: py:data/py:attribute's
  * type/value/canonical. A py:module's options are never printed (ADR-032). */
-dl.py dd > p.type,
-dl.py dd > p.value,
-dl.py dd > p.canonical {
+dl.py > dd > p.type,
+dl.py > dd > p.value,
+dl.py > dd > p.canonical {
   font-size: 0.9rem;
   color: var(--text-muted);
   font-family: 'JetBrains Mono', monospace;
@@ -2590,15 +2591,15 @@ dl.option-list {
   display: block;
 }
 
-dl.option-list dt {
+dl.option-list > dt {
   margin-top: 1rem;
 }
 
-dl.option-list dt:first-of-type {
+dl.option-list > dt:first-of-type {
   margin-top: 0;
 }
 
-dl.option-list dt kbd {
+dl.option-list > dt kbd {
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.9em;
   background: #f1f5f9;
@@ -2608,12 +2609,12 @@ dl.option-list dt kbd {
   border: 1px solid var(--border);
 }
 
-dl.option-list dt var {
+dl.option-list > dt var {
   font-style: normal;
   color: var(--primary);
 }
 
-dl.option-list dd {
+dl.option-list > dd {
   margin-left: 1.5rem;
   margin-top: 0.5rem;
   margin-bottom: 1.25rem;
@@ -2622,8 +2623,8 @@ dl.option-list dd {
   color: #475569;
 }
 
-dl.option-list dd > :first-child { margin-top: 0; }
-dl.option-list dd > :last-child { margin-bottom: 0; }
+dl.option-list > dd > :first-child { margin-top: 0; }
+dl.option-list > dd > :last-child { margin-bottom: 0; }
 
 /* ── Tables ────────────────────────────────────────────────────────── */
 

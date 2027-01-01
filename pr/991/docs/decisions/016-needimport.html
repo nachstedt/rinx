@@ -561,9 +561,8 @@ the line the author can act on — with the file and the offending need’s id i
 the message, since one document may import several files.</p>
 <p>Content parsed out of the JSON runs under <code>ParseCtx::synthetic()</code>, so a
 diagnostic from inside imported prose is <strong>positionless</strong> rather than pointed
-at a line of the document that has nothing to do with it. This follows
-<code>.. csv-table::</code>’s <code>:file:</code> exactly, and for the same reason: report no
-position rather than a wrong one.</p>
+at a line of the document that has nothing to do with it: report no position
+rather than a wrong one.</p>
 <p><strong>Interning a <code>FileId</code> for the JSON, as <code>.. include::</code> does, was rejected.</strong>
 An id is only worth having if a <code>Span</code> can be measured against the file, and
 none can be here — the result would be spans that name a file but carry a line
