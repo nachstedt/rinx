@@ -79,7 +79,8 @@ impl AssetUri {
     /// it, or that it leads above that root. `None` for [`Self::External`],
     /// which names no project file.
     ///
-    /// A leading `/` means "from the source root" in docutils, not "from the
+    /// A leading `/` means "from the source root" in docutils, which is the root
+    /// of the document's repository ([`crate::repository_root`]), not "from the
     /// filesystem root"; anything else resolves against the directory holding
     /// `doc_path`. `..` components are resolved here, so the result is a key
     /// the bundler, the validator and the renderer all agree on.

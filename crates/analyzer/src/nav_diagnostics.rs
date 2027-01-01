@@ -69,17 +69,17 @@ pub(super) fn collect_nav_diagnostics(
                 let count = referenced.entry(doc_path.clone()).or_default();
                 *count += 1;
                 if *count == 2 {
-                    by_document
-                        .entry(owner.clone())
-                        .or_default()
-                        .push(Diagnostic::at(
+                    by_document.entry(owner.clone()).or_default().push(
+                        Diagnostic::at(
                             DiagnosticCode::ToctreeDuplicateEntry,
                             format!(
-                                "Document '{doc_path}' is already listed by another toctree; \
-                                 it will appear twice in the navigation."
+                                "Document '{doc_path}' is already listed by another \
+                                     toctree; it will appear twice in the navigation."
                             ),
                             span,
-                        ));
+                        )
+                        .naming([doc_path]),
+                    );
                 }
             }
         }
@@ -105,17 +105,17 @@ pub(super) fn collect_nav_diagnostics(
         .into_iter()
         .map(|path| (path, ambiguous_front_page_message(path)));
     for (path, message) in unreachable.chain(ambiguous) {
-        by_document
-            .entry(path.clone())
-            .or_default()
-            .push(Diagnostic::at(
+        by_document.entry(path.clone()).or_default().push(
+            Diagnostic::at(
                 DiagnosticCode::ToctreeOrphanDocument,
                 message,
                 // The problem is the *absence* of a line, in a different
                 // file, so there is no position to point at. Reporting none
                 // is better than inventing one.
                 None,
-            ));
+            )
+            .naming([path]),
+        );
     }
 
     by_document
@@ -147,6 +147,7 @@ fn unmatched_diagnostic(entry: &UnmatchedEntry) -> Diagnostic {
         None => format!("{what}."),
     };
     Diagnostic::at(code, message, entry.span)
+        .naming(entry.other_format.iter().map(|other| &other.doc_path))
 }
 
 /// What is said about the unreachable document at `path`, in terms of its format.

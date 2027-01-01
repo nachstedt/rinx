@@ -29,11 +29,14 @@ pub(super) fn collect_duplicate_definition_diagnostics(
                 return;
             }
             for document in claimants {
-                let others = claimants.iter().filter(|other| *other != document);
+                let others: Vec<&String> = claimants
+                    .iter()
+                    .filter(|other| *other != document)
+                    .collect();
                 by_document
                     .entry(document.clone())
                     .or_default()
-                    .push(Diagnostic::at(code, message(&quote_all(others)), None));
+                    .push(Diagnostic::at(code, message(&quote_all(&others)), None).naming(others));
             }
         };
 
@@ -111,8 +114,11 @@ pub(super) fn collect_duplicate_definition_diagnostics(
 
 /// `documents`, each quoted, joined into a phrase: `'a.rst'`,
 /// `'a.rst' and 'b.rst'`, `'a.rst', 'b.rst' and 'c.rst'`.
-fn quote_all<'a>(documents: impl Iterator<Item = &'a String>) -> String {
-    let quoted: Vec<String> = documents.map(|document| format!("'{document}'")).collect();
+fn quote_all(documents: &[&String]) -> String {
+    let quoted: Vec<String> = documents
+        .iter()
+        .map(|document| format!("'{document}'"))
+        .collect();
     match quoted.split_last() {
         Some((last, rest)) if !rest.is_empty() => format!("{} and {last}", rest.join(", ")),
         Some((last, _)) => last.clone(),
@@ -313,8 +319,14 @@ mod tests {
         let three = claimants(&["a.rst", "b.rst", "c.rst"]);
 
         // When / Then
-        assert_eq!(quote_all(one.iter()), "'a.rst'");
-        assert_eq!(quote_all(two.iter()), "'a.rst' and 'b.rst'");
-        assert_eq!(quote_all(three.iter()), "'a.rst', 'b.rst' and 'c.rst'");
+        assert_eq!(quote_all(&one.iter().collect::<Vec<_>>()), "'a.rst'");
+        assert_eq!(
+            quote_all(&two.iter().collect::<Vec<_>>()),
+            "'a.rst' and 'b.rst'"
+        );
+        assert_eq!(
+            quote_all(&three.iter().collect::<Vec<_>>()),
+            "'a.rst', 'b.rst' and 'c.rst'"
+        );
     }
 }

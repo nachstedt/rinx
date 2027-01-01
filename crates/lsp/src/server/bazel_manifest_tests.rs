@@ -17,7 +17,7 @@ const REQ_DOC: &str = "Requirements\n============\n\n.. req::\n   :id: R_1\n";
 pub(super) fn library(label: &str, srcs: &[&str], extra: &serde_json::Value) -> serde_json::Value {
     let mut library = serde_json::json!({
         "label": label,
-        "srcs": srcs.iter().map(|src| serde_json::json!({"source": src})).collect::<Vec<_>>(),
+        "srcs": srcs.iter().map(|src| serde_json::json!({"source": src, "path": src})).collect::<Vec<_>>(),
         "parse_data": [],
         "default_domain": "py",
         "default_role": null,
@@ -34,7 +34,7 @@ pub(super) fn library(label: &str, srcs: &[&str], extra: &serde_json::Value) -> 
 /// The manifest of the site `label`, collecting `libraries`.
 pub(super) fn manifest(label: &str, libraries: Vec<serde_json::Value>) -> String {
     serde_json::json!({
-        "version": 2,
+        "version": 3,
         "site": {"label": label, "config": {"source": "rinx.toml"}, "entity_schema": null},
         "inventories": [],
         "libraries": serde_json::Value::Array(libraries),
@@ -161,7 +161,7 @@ fn test_an_answer_parses_each_document_with_its_librarys_settings() {
                         library(
                             "//reqs:docs",
                             &["reqs/index.rst"],
-                            &serde_json::json!({"entity_schema": {"source": "reqs/entities.toml"}}),
+                            &serde_json::json!({"entity_schema": {"source": "reqs/entities.toml", "path": "reqs/entities.toml"}}),
                         ),
                         library("//other:docs", &["other/index.rst"], &serde_json::json!({})),
                     ],
@@ -362,7 +362,7 @@ fn test_a_mistake_in_a_generated_fragment_is_shown_in_the_generated_file() {
                         &["a/index.rst"],
                         &serde_json::json!({
                             "parse_data": ["a/part.rst"],
-                            "generated_parse_data": {"a/part.rst": {"generated": generated}},
+                            "relocated": {"a/part.rst": {"generated": generated}},
                         }),
                     )],
                 ),
@@ -410,10 +410,13 @@ fn test_a_generated_document_is_named_and_read_from_its_workspace_path() {
                         "//a:docs",
                         &["a/index.rst"],
                         &serde_json::json!({
-                            "srcs": [{"source": "a/index.rst"}, {"generated": generated}],
+                            "srcs": [
+                                {"source": "a/index.rst", "path": "a/index.rst"},
+                                {"generated": generated, "path": "a/made.rst"},
+                            ],
                             "allowed_docs": ["a/index.rst", "a/made.rst"],
                             "parse_data": ["a/part.rst", "a/rows.csv"],
-                            "generated_parse_data": {"a/rows.csv": {"generated": rows}},
+                            "relocated": {"a/rows.csv": {"generated": rows}},
                         }),
                     )],
                 ),
@@ -432,6 +435,59 @@ fn test_a_generated_document_is_named_and_read_from_its_workspace_path() {
     // Then — only the file the build would not find is reported
     assert_eq!(index_codes, Vec::<String>::new());
     assert_eq!(made_codes, ["include.file-unreadable"]);
+}
+
+#[test]
+fn test_a_site_with_a_library_of_another_module_is_read_as_it_is_built() {
+    // Given the document `guide/a.rst` of `extdocs`, whose paths start in its
+    // own repository, and a page here linking to it
+    let theirs = "A\n=\n\n.. _theirs:\n\nPart\n----\n\n:doc:`/b` :doc:`../b` :doc:`/index`\n\n\
+                  .. image:: /a.png\n\n.. image:: ../ours.png\n\n.. include:: /part.rst\n";
+    let index = "Home\n====\n\n:ref:`theirs` :ref:`lost`\n\n.. toctree::\n\n   \
+                 /_external/extdocs/guide/a\n";
+    let located = |path: &str| {
+        serde_json::json!({
+            "source": format!("../extdocs+/{path}"), "path": format!("_external/extdocs/{path}"),
+        })
+    };
+    let extdocs = serde_json::json!({
+        "srcs": [located("guide/a.rst"), located("b.rst")],
+        "parse_data": ["_external/extdocs/part.rst"],
+        "images": ["_external/extdocs/a.png"],
+        "relocated": {"_external/extdocs/part.rst": {"source": "../extdocs+/part.rst"}},
+        "allowed_docs": ["_external/extdocs/guide/a.rst", "_external/extdocs/b.rst"],
+    });
+    let ours = serde_json::json!({
+        "images": ["ours.png"],
+        "allowed_docs": ["index.rst", "_external/extdocs/guide/a.rst"],
+    });
+    let libraries = vec![
+        library("//:docs", &["index.rst"], &ours),
+        library("@@extdocs+//:docs", &[], &extdocs),
+    ];
+    let workspace = bazel_workspace(
+        "bazel_another_module",
+        &[
+            ("index.rst", index),
+            ("external/extdocs+/guide/a.rst", theirs),
+            ("external/extdocs+/b.rst", "B\n=\n\n:doc:`guide/a`\n"),
+            ("external/extdocs+/part.rst", "Part.\n"),
+            ("site.lsp_manifest.json", &manifest("//:site", libraries)),
+        ],
+    );
+    let mut state = granted(&workspace);
+
+    // When
+    let their_file = "external/extdocs+/guide/a.rst";
+    handle_notification(&mut state, workspace.open("index.rst", index));
+    handle_notification(&mut state, workspace.open(their_file, theirs));
+    let rendered = render_all(&mut state);
+    let codes = |file: &str| workspace.codes_for(&rendered, file).expect("a report");
+
+    // Then — what leads nowhere is the label nobody defines, the page that only
+    // this repository has, and the picture that only this one declares
+    assert_eq!(codes("index.rst"), ["link.broken-ref"]);
+    assert_eq!(codes(their_file), ["link.broken-doc", "image.undeclared"]);
 }
 
 #[test]
@@ -881,7 +937,7 @@ fn test_a_broken_reference_is_an_error_where_the_site_sets_strict_links() {
     let text = "See :ref:`nowhere`.\n";
     let site = |strict: bool| {
         serde_json::json!({
-            "version": 2,
+            "version": 3,
             "site": {
                 "label": "//:site",
                 "config": {"source": "rinx.toml"},
@@ -1160,20 +1216,22 @@ fn completed_labels(
 fn test_a_document_completes_the_entity_types_of_its_own_library_only() {
     // Given — the site and one library name the schema, the other library
     // does not, as `docs/features/` has it
-    let schema = serde_json::json!({"source": "reqs/entities.toml"});
+    let schema = serde_json::json!({
+        "source": "reqs/entities.toml", "path": "reqs/entities.toml",
+    });
     let mut site = serde_json::from_str::<serde_json::Value>(&manifest(
         "//:site",
         vec![
             library(
                 "//reqs:docs",
                 &["reqs/index.rst"],
-                &serde_json::json!({"entity_schema": schema}),
+                &serde_json::json!({ "entity_schema": schema }),
             ),
             library("//other:docs", &["other/index.rst"], &serde_json::json!({})),
         ],
     ))
     .expect("a manifest");
-    site["site"]["entity_schema"] = schema;
+    site["site"]["entity_schema"] = serde_json::json!({"source": "reqs/entities.toml"});
     let workspace = bazel_workspace(
         "bazel_completion_schema",
         &[

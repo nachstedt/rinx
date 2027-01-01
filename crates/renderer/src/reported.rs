@@ -62,6 +62,10 @@ impl Reported for BrokenLink {
     fn subject(&self) -> Option<DiagnosticSubject> {
         self.kind.subject()
     }
+
+    fn files(&self) -> Vec<&str> {
+        self.kind.files()
+    }
 }
 
 /// A mismatch has no code of its own to delegate to: there is one kind.

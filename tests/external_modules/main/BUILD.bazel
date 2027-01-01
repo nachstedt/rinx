@@ -1,0 +1,34 @@
+load("@rinx//:defs.bzl", "rinx_library", "rinx_site")
+
+rinx_library(
+    name = "docs",
+    srcs = [
+        "guide/index.rst",
+        "index.rst",
+    ],
+    images = ["guide/a.svg"],
+    parse_data = ["@assets//:rows.csv"],
+    deps = [
+        "@renamed//:docs",
+        "@renamed//foreign",
+    ],
+)
+
+rinx_site(
+    name = "site",
+    strict_links = True,
+    deps = [":docs"],
+)
+
+# Each fails, and says what to do.
+rinx_site(
+    name = "no_module_site",
+    tags = ["manual"],
+    deps = ["@no_module//:docs"],
+)
+
+rinx_site(
+    name = "extension_site",
+    tags = ["manual"],
+    deps = ["@generated_docs//:docs"],
+)

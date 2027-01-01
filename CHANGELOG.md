@@ -11,6 +11,13 @@ incompatible ways.
 
 ### Added
 
+- A `rinx_site` can include the library of another Bazel module, as
+  `deps = ["@extdocs//:docs"]`. Its pages are published below
+  `_external/extdocs/`, and a path in its documents starts in its own
+  repository, so the library builds the same in both places. Before, a toctree
+  in such a library failed the build, and its pages were written outside the
+  site. Warnings name its files where Bazel has them, and the guide shows how to
+  open these paths.
 - `bazel build //docs:site --output_groups=+warnings` writes every warning of a
   site to `<name>.warnings.txt`, also those Bazel does not print again because
   nothing changed.

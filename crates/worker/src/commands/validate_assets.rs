@@ -36,6 +36,7 @@ use std::path::Path;
 use super::artifact_json::read_artifact;
 use super::cli_args::{flag_value_opt, flag_values, flag_values_opt};
 use super::diagnostics::{WarningOrigin, format_error_diagnostic};
+use super::shown_paths::ShownPaths;
 
 /// Text found only in the pictures `PlantUML` draws *instead of* a diagram while
 /// still exiting 0 — so the compile action succeeds and only the file tells.
@@ -128,6 +129,7 @@ pub(super) fn process_validate_assets(
     ast_jsons: &[String],
     diagram_dirs: &[String],
     bundles: Bundles<'_>,
+    shown: &ShownPaths,
 ) -> Result<()> {
     let mut missing = Vec::new();
 
@@ -140,7 +142,7 @@ pub(super) fn process_validate_assets(
 
     for json in ast_jsons {
         let doc: ast::Document = read_artifact(json, "AST")?;
-        let origin = WarningOrigin::new(&doc.path, &doc.source_files);
+        let origin = WarningOrigin::new(&doc.path, &doc.source_files, shown);
         missing.extend(
             undeclared_assets(&doc, &bundles)
                 .iter()
@@ -176,6 +178,7 @@ pub(crate) fn cmd_validate_assets(args: &[String]) -> Result<()> {
             images: image_dir.as_deref().map(Path::new),
             downloads: download_dir.as_deref().map(Path::new),
         },
+        &ShownPaths::from_args(args)?,
     )?;
 
     if let Some(out_path) = output {
@@ -212,6 +215,7 @@ mod tests {
                 images: Some(Path::new(image_dir)),
                 downloads: None,
             },
+            &ShownPaths::default(),
         )
     }
 
@@ -224,6 +228,7 @@ mod tests {
                 images: None,
                 downloads: download_dir,
             },
+            &ShownPaths::default(),
         )
     }
 
@@ -299,6 +304,7 @@ mod tests {
                 images: Some(&images),
                 downloads: None,
             },
+            &ShownPaths::default(),
         );
 
         // Then
@@ -323,6 +329,7 @@ mod tests {
                 images: Some(&images),
                 downloads: None,
             },
+            &ShownPaths::default(),
         );
 
         // Then
@@ -347,6 +354,7 @@ mod tests {
                 images: Some(&images),
                 downloads: None,
             },
+            &ShownPaths::default(),
         );
 
         // Then
@@ -412,6 +420,7 @@ mod tests {
                 images: Some(&images),
                 downloads: None,
             },
+            &ShownPaths::default(),
         );
 
         // Then
@@ -516,6 +525,7 @@ mod tests {
             &[serde_json::to_string(&doc).unwrap()],
             &[],
             Bundles::default(),
+            &ShownPaths::default(),
         );
 
         // Then

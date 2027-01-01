@@ -18,6 +18,7 @@ use super::build_warning::{
 use super::cli_args::{flag_groups, flag_value, flag_value_opt, flag_values, read_domain_indices};
 use super::diagnostics::{WarningOrigin, format_error_diagnostic};
 use super::entity_schema::load_entity_schema;
+use super::shown_paths::ShownPaths;
 use super::written_references::{written_inventory_filters, written_reference_targets};
 
 /// The serialized index, plus the warnings the caller should print.
@@ -37,6 +38,8 @@ pub(super) struct SiteInputs {
     pub search: bool,
     /// The files the site serves for download, from the source root.
     pub downloads: BTreeSet<String>,
+    /// Where a message shows the site's files. Nothing of it gets on the index.
+    pub shown: ShownPaths,
 }
 
 /// `settings` carries the configured root document (without its `.rst`
@@ -54,7 +57,7 @@ pub(super) fn process_index(
         .collect::<Result<_>>()?;
 
     let mut build = analyzer::build_project_index_reporting(&docs, settings, schema);
-    refuse_failures(&build.failures)?;
+    refuse_failures(&build.failures, &site.shown)?;
     build.link_files(|path| site.downloads.contains(path));
     let written = written_reference_targets(ast_jsons)?;
     let filters = written_inventory_filters(&docs);
@@ -97,6 +100,7 @@ pub(super) fn process_index(
                 .get(reported.source_path.as_str())
                 .copied()
                 .unwrap_or(empty_files),
+            &site.shown,
         );
         for diagnostic in ast::retain_reportable(&reported.diagnostics, doc_suppressions) {
             warnings.push(origin.warning(diagnostic));
@@ -111,14 +115,14 @@ pub(super) fn process_index(
 
 /// Fails with one `error:` line per diagnostic of `failures`, when there is
 /// any. No `.. noqa:` is consulted: none could make the site buildable.
-fn refuse_failures(failures: &[analyzer::DocumentDiagnostics]) -> Result<()> {
+fn refuse_failures(failures: &[analyzer::DocumentDiagnostics], shown: &ShownPaths) -> Result<()> {
     if failures.is_empty() {
         return Ok(());
     }
     let lines: Vec<String> = failures
         .iter()
         .flat_map(|reported| {
-            let origin = WarningOrigin::new(&reported.source_path, &[]);
+            let origin = WarningOrigin::new(&reported.source_path, &[], shown);
             reported
                 .diagnostics
                 .iter()
@@ -184,6 +188,7 @@ pub(crate) fn cmd_index(args: &[String]) -> Result<()> {
                 .into_iter()
                 .flatten()
                 .collect(),
+            shown: ShownPaths::from_args(args)?,
         },
     )?;
     print_warnings(&indexed.warnings);
@@ -326,6 +331,37 @@ mod tests {
     }
 
     #[test]
+    fn test_process_index_shows_where_a_document_of_another_module_is_but_in_the_index() {
+        // Given
+        let args = ["--repository", "_external/extdocs/", "external/extdocs+/"];
+        let shown = ShownPaths::from_args(&args.map(str::to_string)).unwrap();
+        let docs = vec![
+            ast_json("index.rst", ""),
+            ast_json("_external/extdocs/a.rst", ""),
+        ];
+
+        // When
+        let indexed = process_index(
+            &docs,
+            &analyzer::IndexSettings::new("index"),
+            &EntitySchema::empty(),
+            SiteInputs {
+                shown,
+                ..SiteInputs::default()
+            },
+        )
+        .unwrap();
+
+        // Then
+        let warning = indexed.warnings[0].to_string();
+        let expected = "warning: external/extdocs+/a.rst: toctree.orphan-document: \
+                        Document 'external/extdocs+/a.rst' is in no toctree";
+        assert!(warning.starts_with(expected), "{warning}");
+        assert!(indexed.json.contains("_external/extdocs/a"));
+        assert!(!indexed.json.contains("extdocs+"), "{}", indexed.json);
+    }
+
+    #[test]
     fn test_process_index_refuses_two_documents_of_one_name() {
         // Given
         let docs = vec![ast_json("a.rst", ""), ast_json("a.md", "")];
@@ -356,7 +392,7 @@ mod tests {
     #[test]
     fn test_refuse_failures_accepts_a_site_without_any() {
         // When / Then
-        assert!(refuse_failures(&[]).is_ok());
+        assert!(refuse_failures(&[], &ShownPaths::default()).is_ok());
     }
 
     #[test]

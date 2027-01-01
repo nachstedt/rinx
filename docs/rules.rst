@@ -76,6 +76,62 @@ teams, so it depends on their libraries. The site needs only this one:
 - **A link does not.** The teams link to each other's pages as they like, without
   depending on each other.
 
+.. _external-modules:
+
+Documentation of another module
+-------------------------------
+
+A site can include the documentation of another Bazel module. Depend on the
+module, and name its library in ``deps`` like one of your own:
+
+.. code-block:: python
+   :caption: MODULE.bazel
+
+   bazel_dep(name = "extdocs", version = "1.0")
+
+.. code-block:: python
+   :caption: BUILD.bazel
+
+   rinx_library(
+       name = "docs",
+       srcs = ["index.rst"],
+       deps = ["@extdocs//:docs"],
+   )
+
+Its pages are then part of the site, below ``_external/`` and the name of the
+module: ``guide.rst`` of ``extdocs`` is ``_external/extdocs/guide.html``. The
+pages of the module whose site is built keep their addresses. A toctree of yours
+names a page there from the root, and its labels are referenced like your own:
+
+.. code-block:: rst
+
+   .. toctree::
+
+      /_external/extdocs/guide
+
+- **A path starts in the document's own repository.** In a document of
+  ``extdocs``, ``/guide`` is the ``guide`` of ``extdocs``, and so for images,
+  downloads and included files. The same library therefore builds in its own
+  repository and in every site that includes it. No path in it leads to a file
+  of your repository.
+- **The name is the one the module gives itself** with ``module(name = ...)``. A
+  ``repo_name`` in your ``MODULE.bazel`` changes no address.
+- **It has to be a module.** The library of a repository added by other means,
+  such as ``http_archive`` or a module extension, fails the build. ``bazel_dep``
+  also works for a project in no registry, with an ``archive_override`` or a
+  ``git_override`` beside it.
+- **One version of a module.** Two in one site would have the same addresses, and
+  fail the build.
+- **A glob stays in its repository.** ``/**`` in a toctree with ``:glob:`` matches
+  no page of another module. ``/_external/extdocs/**`` matches those of ``extdocs``.
+- **Warnings name the file itself**, such as ``external/extdocs+/guide.rst``; see
+  :ref:`warnings-report` on how to open it.
+- **The directory is reserved.** A file of a library in a top-level directory
+  ``_external`` fails the build. Rename the directory.
+
+To link to documentation that is published elsewhere instead, see
+:ref:`intersphinx`.
+
 rinx_library
 ------------
 
@@ -91,7 +147,8 @@ Parses a set of documents, in reStructuredText or :ref:`Markdown
    * - ``srcs``
      - The ``.rst`` and ``.md`` documents this library owns. Each becomes a page
        of the site, at its path in the workspace, so ``a.rst`` and ``a.md``
-       cannot both be there. A document a Bazel rule generates
+       cannot both be there. Those of :ref:`another module <external-modules>`
+       are below ``_external/``. A document a Bazel rule generates
        has the path it would have beside its source, and what it names, such as
        an image or a toctree entry, resolves relative to that.
    * - ``deps``
@@ -106,7 +163,7 @@ Parses a set of documents, in reStructuredText or :ref:`Markdown
        ``.. literalinclude::`` splice in, the diagram a ``.. uml::`` names, and
        the templates a Jinja ``{% include %}`` reads. A path resolves relative to the file the
        directive is written in, or to the source root with a leading ``/``.
-       One that leads above the source root, which is the root of the workspace,
+       One that leads above the source root, which is the root of the library's repository,
        fails the build, here as in ``images`` and ``downloads``.
        A file a Bazel rule generates is named by its path in the workspace,
        as if it lay beside its source.
@@ -343,6 +400,30 @@ in it. Nor are errors, which fail the build, so that no report is written: with
 ``strict_links``, broken links are shown by every build until they are repaired.
 Messages of the tools rinx runs, PlantUML and Pagefind, and the results of
 doctests are not in it either.
+
+Every path in a warning or an error starts at Bazel's execution root. For a file
+of your repository, that is the path in your checkout. A file of :ref:`another
+module <external-modules>` has the path where Bazel keeps that module, which
+differs from the address of its page:
+
+.. code-block:: text
+
+   warning: external/extdocs+/guide.rst:12:1: directive.unknown: unknown directive type 'nonsense'
+
+To open such a path from your checkout, by a click in a terminal or an editor,
+create this link once in the root of the workspace:
+
+.. code-block:: console
+
+   $ ln -s bazel-out/../../../external external
+
+It leads to the directory in which Bazel keeps every external repository. The
+``external`` directory of the execution root itself is no replacement, since a
+build leaves only the repositories there that it needs. Add ``/external``, without
+a slash at the end, to ``.gitignore``. ``.bazelignore`` needs no entry, as
+``bazel build //...`` does not look into this directory. A file that a Bazel rule
+generates is named as if it lay beside its source, in every module, and so is not
+found under its path.
 
 The ``lsp_manifest`` output group writes ``<name>.lsp_manifest.json``, which
 tells the language server every library's sources and parse settings, and the

@@ -1,0 +1,20 @@
+load(":prebuilt.bzl", "prebuilt_tool")
+
+exports_files(glob([
+    "assets/*",
+    "templates/*",
+]))
+
+# The binary `//:rinx` of this repository, built before.
+prebuilt_tool(
+    name = "rinx",
+    src = "rinx_binary",
+    visibility = ["//visibility:public"],
+)
+
+# Draws an empty picture for each diagram.
+prebuilt_tool(
+    name = "plantuml_tool",
+    src = "fake_plantuml.sh",
+    visibility = ["//visibility:public"],
+)

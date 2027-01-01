@@ -36,7 +36,7 @@ def check(condition, message):
         print(f"ERROR: {message}")
         sys.exit(1)
 
-check(manifest["version"] == 2, f"version is {manifest['version']}, not 2")
+check(manifest["version"] == 3, f"version is {manifest['version']}, not 3")
 check(manifest["site"]["label"] == "//docs:site", f"site is {manifest['site']['label']}")
 check(libraries["//docs/features/text/default_role:configured_docs"]["default_role"] == "any",
       "configured_docs' default_role is not 'any'")
@@ -44,18 +44,19 @@ check(libraries["//docs/features/structure/rst_prolog:docs"]["rst_prolog"] == {"
       "rst_prolog's prolog is not recorded")
 check(libraries["//docs/features/problems/ignored_roles:docs"]["parse_config"] == {"source": "docs/features/problems/ignored_roles/rinx_parser.toml"},
       "ignored_roles' parse_config is not recorded")
-check(libraries["//docs/entities:docs"]["entity_schema"] == {"source": "docs/entities/entities.toml"},
+check(libraries["//docs/entities:docs"]["entity_schema"] == {"source": "docs/entities/entities.toml", "path": "docs/entities/entities.toml"},
       "the entities library's schema is not recorded")
 check(libraries["//docs/features/structure/jinja:docs"]["jinja"], "the jinja library is not recorded as templated")
 check("docs/features/shared/picking_rules.rst" in libraries["//docs/features:features"]["parse_data"],
       "the features library's parse_data is not recorded")
-check(set(libraries["//docs/features:features"]["generated_parse_data"]) ==
-      {"docs/features/data/generated_harvest.csv", "docs/features/structure/generated/generated_note.rst"},
-      "the features library's generated parse_data is not located")
-check(set(libraries["//docs/features:features"]["generated_images"]) == {"docs/features/data/generated_apple.svg"},
-      "the features library's generated image is not located")
-generated_docs = [src["generated"] for src in libraries["//docs/features/structure/generated:docs"]["srcs"] if "generated" in src]
-check(len(generated_docs) == 1 and generated_docs[0].endswith("/bin/docs/features/structure/generated/catalog.rst"),
+relocated = libraries["//docs/features:features"]["relocated"]
+check({path for path, file in relocated.items() if "generated" in file} ==
+      {"docs/features/data/generated_harvest.csv", "docs/features/structure/generated/generated_note.rst",
+       "docs/features/data/generated_apple.svg"},
+      "the features library's generated files are not located")
+generated_docs = [(src["path"], src["generated"]) for src in libraries["//docs/features/structure/generated:docs"]["srcs"] if "generated" in src]
+check(len(generated_docs) == 1 and generated_docs[0][0] == "docs/features/structure/generated/catalog.rst" and
+      generated_docs[0][1].endswith("/bin/docs/features/structure/generated/catalog.rst"),
       "the generated document is not located")
 check(manifest["site"]["entity_schema"] == {"source": "docs/entities/entities.toml"},
       "the site's schema is not recorded")
@@ -66,7 +67,7 @@ check(all(name.endswith((".rst", ".md")) for library in manifest["libraries"] fo
 check(list(libraries) == sorted(libraries), "the libraries are not sorted by label")
 
 def files(value):
-    if isinstance(value, dict) and set(value) <= {"source", "generated"} and len(value) == 1:
+    if isinstance(value, dict) and len({"source", "generated"} & set(value)) == 1:
         yield value
     elif isinstance(value, dict):
         for item in value.values():

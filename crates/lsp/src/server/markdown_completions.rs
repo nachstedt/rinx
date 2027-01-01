@@ -228,7 +228,7 @@ impl ServerState {
     ) -> Option<Items> {
         let style = self.completion;
         let project = self.projects.get_mut(&place.project)?;
-        let source_root = project.model().source_root.clone();
+        let (repository, path) = project.model().in_repository(place.doc_path);
         let settings = project.model().parse_settings(Some(place.doc_path));
         let (domain, schema) = (settings.domain, Arc::clone(&settings.schema));
         let vocabulary = DirectiveVocabulary {
@@ -236,7 +236,7 @@ impl ServerState {
             schema: &schema,
             index: project.project_index(),
             format: SourceFormat::Markdown,
-            files: &|directory| files_in(&source_root, place.doc_path, directory),
+            files: &|directory| files_in(&repository, path, directory),
         };
         let at = |index: usize| (place.range)(&(index..index)).start;
         let (mut items, incomplete) = directive_items(context, &vocabulary, &at, style);
@@ -302,16 +302,11 @@ impl ServerState {
         context: &DestinationContext,
         link: ProbedLink,
     ) -> Option<Items> {
-        let source_root = self
-            .projects
-            .get(&place.project)?
-            .model()
-            .source_root
-            .clone();
+        let model = self.projects.get(&place.project)?.model();
+        let (repository, path) = model.in_repository(place.doc_path);
         let files = |typed: &str, range| {
-            let list = |directory: &str| {
-                files_in(&source_root, place.doc_path, &directory.replace("%20", " "))
-            };
+            let list =
+                |directory: &str| files_in(&repository, path, &directory.replace("%20", " "));
             file_items(typed, range, &list)
         };
         let (mut items, incomplete) = match (link, context.destination()?) {

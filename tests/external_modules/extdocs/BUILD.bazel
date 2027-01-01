@@ -1,0 +1,44 @@
+load("@rinx//:defs.bzl", "rinx_library", "rinx_site")
+
+rinx_library(
+    name = "docs",
+    srcs = [
+        "guide/drawn.rst",
+        "guide/made.rst",
+        "guide/paths.rst",
+        "guide/written.md",
+        "index.rst",
+    ],
+    diagrams = True,
+    downloads = glob(["data/*"]),
+    images = glob(["img/*"]) + [":made_picture"],
+    jinja = True,
+    parse_data = glob([
+        "data/*",
+        "guide/*.txt",
+        "*.txt",
+    ]),
+    rst_prolog = "prolog.txt",
+    visibility = ["//visibility:public"],
+)
+
+genrule(
+    name = "made_page",
+    outs = ["guide/made.rst"],
+    cmd = "printf 'Made\\n====\\n\\n:doc:`/index` :doc:`paths`\\n\\n.. image:: ../img/made.svg\\n' > $@",
+)
+
+genrule(
+    name = "made_picture",
+    srcs = ["img/a.svg"],
+    outs = ["img/made.svg"],
+    cmd = "cp $< $@",
+)
+
+# The documentation as the project publishes it itself.
+rinx_site(
+    name = "site",
+    strict_links = True,
+    visibility = ["//visibility:public"],
+    deps = [":docs"],
+)

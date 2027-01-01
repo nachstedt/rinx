@@ -1,19 +1,19 @@
 """
 RinxInfo provider.
 
-Carries the depset of compiled .ast files produced by rinx_library
+Carries the documents compiled by rinx_library
 and consumed by rinx_site for indexing and rendering.
 """
 
 RinxInfo = provider(
-    doc = "Carries compiled .ast files from a rinx_library target.",
+    doc = "Carries the compiled documents of a rinx_library target, and what a site needs with them.",
     fields = {
-        "ast_files": "A depset of compiled .ast File objects.",
-        "diagram_ast_files": "A depset of the .ast File objects whose library set `diagrams = True` — a subset of `ast_files`. The site creates diagram actions for exactly these documents, which is what keeps a library that draws nothing free of the diagram pipeline's cost.",
-        "direct_doc_names": "A list of the documents directly explicitly exported by just this library, each a string: its path from the source root, suffix included (`guide/intro.rst`).",
-        "image_files": "A depset of authored image File objects, declared via rinx_library's `images` attribute. These are files the author wrote and referenced with `.. image::`/`.. figure::`, as opposed to the diagrams the site rule compiles, which never pass through a library at all.",
-        "download_files": "A depset of the File objects this library's documents link with `:download:`, declared via rinx_library's `downloads` attribute. Copied into the site's `_downloads/` directory at their source-root-relative path and read by no other action, so editing one re-renders no page.",
-        "embed_sidecars": "A depset of per-document .embeds.json File objects, mapping each `:loading: embed` image to its data: URI. Consumed by the render action of the document it belongs to.",
+        "project": "The project this library itself belongs to, as in `projects`.",
+        "projects": "A depset of the projects the libraries in the transitive closure belong to, each a struct of its `repository`, \"\" for the main one, and its `module` (`rules/project_path.bzl`).",
+        "documents": "A depset of structs, one per document: its `project`, its `path` from the root of that repository without the suffix (`guide/intro`), the compiled `ast` File, the `embeds` File mapping each `:loading: embed` image to its data: URI, and whether its library set `diagrams = True`. The site creates diagram actions for exactly those, which is what keeps a library that draws nothing free of the diagram pipeline's cost.",
+        "direct_doc_names": "A list of the documents directly explicitly exported by just this library, each a string: the name the parser knows it by, suffix included (`guide/intro.rst`, `_external/extdocs/intro.rst`).",
+        "images": "A depset of structs of each authored image declared via rinx_library's `images` attribute: the `project` of the library, the `path` its documents name it by from the root of their repository, and the `file`. These are files the author wrote and referenced with `.. image::`/`.. figure::`, as opposed to the diagrams the site rule compiles, which never pass through a library at all.",
+        "downloads": "A depset of structs like those of `images`, of the files this library's documents link with `:download:`, declared via rinx_library's `downloads` attribute. Copied into the site's `_downloads/` directory and read by no other action, so editing one re-renders no page.",
         "parse_warnings": "A depset of per-document .parse_warnings.json File objects: the warnings parsing each document printed, as data. They hold line numbers, so they are an input of the action merging the site's `warnings` report and of no other.",
         "lsp_libraries": "A depset of JSON strings, one per rinx_library in the transitive closure, each describing that library's sources and parse settings for the language server. The site writes them into its `lsp_manifest` output group.",
         "lsp_inputs": "A depset of the File objects the language server reads for these libraries — sources, schema, prolog and epilog — so the site's `lsp_manifest` output group materializes any that are generated.",

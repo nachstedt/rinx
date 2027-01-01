@@ -1,0 +1,9 @@
+load("@rinx//:defs.bzl", "rinx_library")
+
+rinx_library(
+    name = "foreign",
+    srcs = ["index.rst"],
+    downloads = ["@assets//:rows.csv"],
+    parse_data = ["@assets//:rows.csv"],
+    visibility = ["//visibility:public"],
+)

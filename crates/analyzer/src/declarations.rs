@@ -54,15 +54,18 @@ pub fn undeclared_assets(doc: &Document, declared: &dyn DeclaredFiles) -> Vec<Di
         if let Ok(path) = path
             && !declared.has_image(&path)
         {
-            found.push(Diagnostic::at(
-                DiagnosticCode::ImageUndeclared,
-                format!(
-                    "image {} was not bundled — if this is a Bazel build, add it to the \
+            found.push(
+                Diagnostic::at(
+                    DiagnosticCode::ImageUndeclared,
+                    format!(
+                        "image {} was not bundled — if this is a Bazel build, add it to the \
                      library's images attribute",
-                    shown_path(&path)
-                ),
-                span,
-            ));
+                        shown_path(&path)
+                    ),
+                    span,
+                )
+                .naming([shown_path(&path)]),
+            );
         }
     }
     for (path, span) in download_paths(doc) {
@@ -77,7 +80,7 @@ pub fn undeclared_assets(doc: &Document, declared: &dyn DeclaredFiles) -> Vec<Di
                     shown_path(&path)
                 ),
                 span,
-            ));
+            ).naming([shown_path(&path)]));
         }
     }
     found

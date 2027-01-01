@@ -226,7 +226,8 @@ pub(crate) fn collect_schema_mismatches(
                 ),
                 // About the whole document, so no line of it.
                 None,
-            )],
+            )
+            .naming([*path])],
         })
         .collect()
 }

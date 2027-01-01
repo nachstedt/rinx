@@ -32,6 +32,7 @@ use rinx_ast::{Diagnostic, Reported, Span};
 use rinx_renderer::{self as renderer};
 
 use super::build_warning::{BuildWarning, WarningLocation, WarningPosition};
+use super::shown_paths::ShownPaths;
 
 /// The document a batch of warnings is about, plus the files it included —
 /// between them, everything needed to turn a [`Span`] into a path a reader can
@@ -45,14 +46,21 @@ use super::build_warning::{BuildWarning, WarningLocation, WarningPosition};
 pub(super) struct WarningOrigin<'a> {
     doc_path: &'a str,
     source_files: &'a [String],
+    shown: &'a ShownPaths,
 }
 
 impl<'a> WarningOrigin<'a> {
-    /// The origin for a document that included `source_files`.
-    pub(super) const fn new(doc_path: &'a str, source_files: &'a [String]) -> Self {
+    /// The origin for a document that included `source_files`, all of them
+    /// project paths, whose files are where `shown` says.
+    pub(super) const fn new(
+        doc_path: &'a str,
+        source_files: &'a [String],
+        shown: &'a ShownPaths,
+    ) -> Self {
         Self {
             doc_path,
             source_files,
+            shown,
         }
     }
 
@@ -63,14 +71,17 @@ impl<'a> WarningOrigin<'a> {
     /// the two should not be spelled the same way at a call site. Only tests
     /// need it: every production caller has the document's include table.
     #[cfg(test)]
-    pub(super) const fn document_only(doc_path: &'a str) -> Self {
-        Self::new(doc_path, &[])
+    pub(super) fn document_only(doc_path: &'a str) -> Self {
+        static AT_PROJECT_PATHS: std::sync::LazyLock<ShownPaths> =
+            std::sync::LazyLock::new(ShownPaths::default);
+        Self::new(doc_path, &[], &AT_PROJECT_PATHS)
     }
 
     /// Where `span` is: in this document, or in a file it included.
     fn location(&self, span: Option<Span>) -> WarningLocation {
+        let document = self.shown.of(self.doc_path);
         let Some(span) = span else {
-            return WarningLocation::file(self.doc_path);
+            return WarningLocation::file(document);
         };
         let position = Some(WarningPosition {
             line: span.start.line as usize,
@@ -84,17 +95,22 @@ impl<'a> WarningOrigin<'a> {
             // document with no position: an `.ast` written by another version
             // of the parser should cost a warning its precision, never make it
             // lie about a line.
-            None if span.file.is_some() => WarningLocation::file(self.doc_path),
+            None if span.file.is_some() => WarningLocation::file(document),
             None => WarningLocation {
                 position,
-                ..WarningLocation::file(self.doc_path)
+                ..WarningLocation::file(document)
             },
             Some(included) => WarningLocation {
                 position,
-                included_from: Some(self.doc_path.to_string()),
-                ..WarningLocation::file(included)
+                included_from: Some(document),
+                ..WarningLocation::file(self.shown.of(included))
             },
         }
+    }
+
+    /// What `finding` says, naming each file where it is.
+    fn message(&self, finding: &impl Reported) -> String {
+        self.shown.in_message(&finding.message(), &finding.files())
     }
 
     /// The warning about anything a phase reported — a parse diagnostic or one
@@ -108,7 +124,7 @@ impl<'a> WarningOrigin<'a> {
         BuildWarning {
             location: self.location(finding.span()),
             code: Some(finding.code()),
-            message: finding.message().into_owned(),
+            message: self.message(finding),
         }
     }
 }
@@ -125,7 +141,7 @@ pub(super) fn format_error_diagnostic(
         "error: {} {}: {}",
         origin.location(diagnostic.span),
         diagnostic.code,
-        diagnostic.message
+        origin.message(diagnostic)
     )
 }
 
@@ -380,7 +396,8 @@ mod tests {
     fn test_warning_names_the_included_file_and_its_includer() {
         // Given a problem found inside a fragment the document included
         let files = ["shared/params.rst".to_string()];
-        let origin = WarningOrigin::new("guide/api.rst", &files);
+        let shown = ShownPaths::default();
+        let origin = WarningOrigin::new("guide/api.rst", &files, &shown);
         let diagnostic = Diagnostic::new(
             DiagnosticCode::TableGridNoBodyRows,
             "grid table: has no body rows",
@@ -405,7 +422,8 @@ mod tests {
         // Given a `:ref:` inside an included fragment that resolves nowhere —
         // found at *render* time, long after the fragment was spliced in
         let files = ["shared/params.rst".to_string()];
-        let origin = WarningOrigin::new("guide/api.rst", &files);
+        let shown = ShownPaths::default();
+        let origin = WarningOrigin::new("guide/api.rst", &files, &shown);
         let link = renderer::BrokenLink {
             kind: renderer::BrokenLinkKind::Reference,
             target: "missing-section".to_string(),
@@ -427,7 +445,8 @@ mod tests {
     fn test_a_span_in_the_document_is_unaffected_by_a_source_file_table() {
         // Given a document that includes a fragment
         let files = ["shared/params.rst".to_string()];
-        let origin = WarningOrigin::new("guide/api.rst", &files);
+        let shown = ShownPaths::default();
+        let origin = WarningOrigin::new("guide/api.rst", &files, &shown);
         let diagnostic = Diagnostic::new(DiagnosticCode::CsvNoData, "no data", a_span());
 
         // When the problem is in the document's own text
@@ -465,7 +484,8 @@ mod tests {
             "shared/params.rst".to_string(),
             "shared/returns.rst".to_string(),
         ];
-        let origin = WarningOrigin::new("guide/api.rst", &files);
+        let shown = ShownPaths::default();
+        let origin = WarningOrigin::new("guide/api.rst", &files, &shown);
         let diagnostic = Diagnostic::new(
             DiagnosticCode::CsvNoData,
             "no data",
@@ -599,5 +619,29 @@ mod tests {
             message,
             "warning: xmlrpc.client.rst:42:18: link.type-mismatch: domain object 'fault' referenced as 'py:exception' but defined as 'py:class'"
         );
+    }
+
+    #[test]
+    fn test_a_finding_in_another_module_names_every_file_where_bazel_has_it() {
+        // Given
+        let args = ["--repository", "_external/extdocs/", "external/extdocs+/"];
+        let shown = ShownPaths::from_args(&args.map(str::to_string)).unwrap();
+        let files = ["_external/extdocs/part.rst".to_string()];
+        let origin = WarningOrigin::new("_external/extdocs/a.rst", &files, &shown);
+        let span = a_span().with_file(Some(rinx_ast::FileId::new(0)));
+        let message = "Entry '_external/extdocs/c' and '_external/extdocs/b.rst'";
+        let diagnostic = Diagnostic::new(DiagnosticCode::ToctreeDuplicateEntry, message, span)
+            .naming(["_external/extdocs/b.rst"]);
+
+        // When
+        let error = format_error_diagnostic(&origin, &diagnostic);
+        let warning = origin.warning(&diagnostic).to_string();
+
+        // Then the message keeps the path that is not said to be a file
+        let expected = ": external/extdocs+/part.rst:42:18 (included from external/extdocs+/a.rst): \
+                        toctree.duplicate-entry: \
+                        Entry '_external/extdocs/c' and 'external/extdocs+/b.rst'";
+        assert_eq!(error, format!("error{expected}"));
+        assert_eq!(warning, format!("warning{expected}"));
     }
 }

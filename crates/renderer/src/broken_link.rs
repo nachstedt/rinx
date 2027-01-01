@@ -285,6 +285,15 @@ impl BrokenLink {
 }
 
 impl BrokenLinkKind {
+    /// The documents [`Self::explanation`] names.
+    pub(crate) fn files(&self) -> Vec<&str> {
+        match self {
+            Self::AmbiguousTarget { documents } => documents.iter().map(String::as_str).collect(),
+            Self::LinkIntoDocument { document } => vec![document],
+            _ => Vec::new(),
+        }
+    }
+
     /// The parenthetical a broken link's message ends with, with its leading
     /// space — or nothing, for a kind whose code and target say it all.
     fn explanation(&self) -> String {
@@ -790,5 +799,34 @@ mod tests {
             assert_eq!(kind.subject(), Some(DiagnosticSubject::AnyReference));
         }
         assert_eq!(BrokenLinkKind::LinkToDocument.subject(), None);
+    }
+
+    #[test]
+    fn test_files_are_the_documents_the_message_names() {
+        // Given
+        let a = "a.rst".to_string();
+        let cases = [
+            (
+                BrokenLinkKind::AmbiguousTarget {
+                    documents: vec![a.clone(), "b.rst".to_string()],
+                },
+                vec!["a.rst", "b.rst"],
+            ),
+            (
+                BrokenLinkKind::LinkIntoDocument { document: a },
+                vec!["a.rst"],
+            ),
+            (BrokenLinkKind::DocReference, vec![]),
+        ];
+
+        for (kind, expected) in cases {
+            // When / Then
+            assert_eq!(kind.files(), expected);
+            assert!(
+                expected
+                    .iter()
+                    .all(|file| kind.explanation().contains(file))
+            );
+        }
     }
 }

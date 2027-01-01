@@ -14,6 +14,7 @@ use std::fs;
 use super::artifact_json::read_artifact;
 use super::cli_args::{flag_value, flag_values_opt};
 use super::diagnostics::{WarningOrigin, format_error_diagnostic};
+use super::shown_paths::ShownPaths;
 
 /// Checks the document serialized as `ast_json` against `declared`.
 ///
@@ -21,13 +22,17 @@ use super::diagnostics::{WarningOrigin, format_error_diagnostic};
 ///
 /// Fails when the JSON is no document, or naming every undeclared entry, one
 /// `error:` line each.
-fn process_validate_toctree(ast_json: &str, declared: &DeclaredDocuments) -> Result<()> {
+fn process_validate_toctree(
+    ast_json: &str,
+    declared: &DeclaredDocuments,
+    shown: &ShownPaths,
+) -> Result<()> {
     let doc: ast::Document = read_artifact(ast_json, "AST")?;
     let undeclared = undeclared_toctree_entries(&doc, declared);
     if undeclared.is_empty() {
         return Ok(());
     }
-    let origin = WarningOrigin::new(&doc.path, &doc.source_files);
+    let origin = WarningOrigin::new(&doc.path, &doc.source_files, shown);
     let lines: Vec<String> = undeclared
         .iter()
         .map(|diagnostic| format_error_diagnostic(&origin, diagnostic))
@@ -43,7 +48,7 @@ pub(crate) fn cmd_validate_toctree(args: &[String]) -> Result<()> {
 
     let ast_json =
         fs::read_to_string(&input).with_context(|| format!("Error reading '{input}'"))?;
-    process_validate_toctree(&ast_json, &declared)?;
+    process_validate_toctree(&ast_json, &declared, &ShownPaths::from_args(args)?)?;
     fs::write(&output, &ast_json).with_context(|| format!("Error writing '{output}'"))?;
     Ok(())
 }
@@ -79,7 +84,8 @@ mod tests {
         let declared = DeclaredDocuments::at_paths(["docs/team_a/index.rst"]);
 
         // When
-        let result = process_validate_toctree(&index_listing_team_a(), &declared);
+        let result =
+            process_validate_toctree(&index_listing_team_a(), &declared, &ShownPaths::default());
 
         // Then
         assert!(result.is_ok(), "{result:?}");
@@ -88,8 +94,11 @@ mod tests {
     #[test]
     fn test_process_validate_toctree_fails_with_an_error_line_per_entry() {
         // Given / When
-        let result =
-            process_validate_toctree(&index_listing_team_a(), &DeclaredDocuments::default());
+        let result = process_validate_toctree(
+            &index_listing_team_a(),
+            &DeclaredDocuments::default(),
+            &ShownPaths::default(),
+        );
 
         // Then
         let message = result.expect_err("an undeclared entry fails").to_string();
@@ -115,7 +124,8 @@ mod tests {
         let json = serde_json::to_string(&doc).unwrap();
 
         // When
-        let result = process_validate_toctree(&json, &DeclaredDocuments::default());
+        let result =
+            process_validate_toctree(&json, &DeclaredDocuments::default(), &ShownPaths::default());
 
         // Then
         assert!(result.is_err());

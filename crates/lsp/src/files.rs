@@ -13,7 +13,8 @@
 //! which a diagnostic found inside it is placed.
 //!
 //! A `/`-rooted path resolves against the source root of the document's
-//! project, as the build resolves it; a document belonging to no project has
+//! project, or for a document of another module against the root of its
+//! repository, as the build resolves it; a document belonging to no project has
 //! none, and such a path is refused rather than resolved against something it
 //! is not.
 //!
@@ -26,11 +27,11 @@
 //! loader refuses any other file — even one open in the editor — so an
 //! undeclared `.. include::` fails here as it fails there.
 //!
-//! A declared file a Bazel rule generates is written by its path in the
-//! workspace but lies under the execution root. It is loaded, and named to the
+//! A declared file that a Bazel rule generates, or that is another module's, is
+//! written by its path in the site but lies under the execution root. It is loaded, and named to the
 //! parser, by where it lies, so what is found in it is shown in the file that
 //! exists; the paths written *in* it still resolve against the workspace. So
-//! do those written in a document a rule generates.
+//! do those written in such a document.
 
 use std::cell::RefCell;
 use std::collections::{BTreeMap, BTreeSet};
@@ -82,19 +83,20 @@ pub struct DeclaredReads {
     /// Every declared file or directory, by its absolute path in the
     /// workspace.
     declared: BTreeSet<PathBuf>,
-    /// Where each file a rule generated lies: those declared, and the
-    /// library's own documents, which being here does not declare.
-    generated: BTreeMap<PathBuf, PathBuf>,
+    /// Where each file lies that is no source file of the workspace: those
+    /// declared, and the library's own documents, which being here does not
+    /// declare.
+    relocated: BTreeMap<PathBuf, PathBuf>,
 }
 
 impl DeclaredReads {
-    /// The files at `declared`; one in `generated`, or a document of the
+    /// The files at `declared`; one in `relocated`, or a document of the
     /// library in it, lies where that says.
     #[must_use]
-    pub fn new(declared: BTreeSet<PathBuf>, generated: BTreeMap<PathBuf, PathBuf>) -> Self {
+    pub fn new(declared: BTreeSet<PathBuf>, relocated: BTreeMap<PathBuf, PathBuf>) -> Self {
         Self {
             declared,
-            generated,
+            relocated,
         }
     }
 
@@ -104,7 +106,7 @@ impl DeclaredReads {
         let declared = path
             .ancestors()
             .find(|ancestor| self.declared.contains(*ancestor))?;
-        Some(match self.generated.get(declared) {
+        Some(match self.relocated.get(declared) {
             Some(location) => rebased(path, declared, location)?,
             None => path.to_path_buf(),
         })
@@ -112,9 +114,9 @@ impl DeclaredReads {
 
     /// The path in the workspace of the file lying at `location`.
     fn workspace_path_of(&self, location: &Path) -> PathBuf {
-        self.generated
+        self.relocated
             .iter()
-            .find_map(|(path, generated)| rebased(location, generated, path))
+            .find_map(|(path, file)| rebased(location, file, path))
             .unwrap_or_else(|| location.to_path_buf())
     }
 }
@@ -201,14 +203,6 @@ impl WorkspaceFiles<'_> {
     /// The directory from which `path`, written in the file `relative_to`, is
     /// resolved, and that file from there.
     fn start_of(&self, path: &str, relative_to: Option<&str>) -> Result<(PathBuf, String), String> {
-        if path.starts_with('/') {
-            let Some(root) = &self.source_root else {
-                return Err(format!(
-                    "cannot read '{path}': the document belongs to no project, so it has no source root"
-                ));
-            };
-            return Ok((root.clone(), String::new()));
-        }
         // A directive inside an included fragment resolves against that
         // fragment, whose id is the absolute path this loader returned
         // for it.
@@ -218,6 +212,17 @@ impl WorkspaceFiles<'_> {
             Some(declared) => declared.workspace_path_of(&anchor),
             None => anchor,
         };
+        if path.starts_with('/') {
+            let Some(root) = &self.source_root else {
+                return Err(format!(
+                    "cannot read '{path}': the document belongs to no project, so it has no source root"
+                ));
+            };
+            // Of the file, only the repository matters, which is the one at the
+            // source root for a file outside of it.
+            let anchor = anchor.strip_prefix(root).unwrap_or(Path::new(""));
+            return Ok((root.clone(), anchor.to_string_lossy().into_owned()));
+        }
         // A file outside of the limit is in no root above which a path could
         // lead.
         let limit = self.limit.directory(self.source_root.as_deref());
@@ -285,7 +290,7 @@ impl ParseFileLoader for WorkspaceFiles<'_> {
         let text = read.map_err(|error| {
             if location != resolved && error.kind() == ErrorKind::NotFound {
                 format!(
-                    "cannot read '{written}': a Bazel rule generates it, and it is not built yet \
+                    "cannot read '{written}': Bazel generates or fetches it, and it is not there yet \
                      — build the library to create it"
                 )
             } else {
@@ -480,6 +485,43 @@ mod tests {
     }
 
     #[test]
+    fn test_a_path_in_a_document_of_another_module_starts_in_its_repository() {
+        // Given the document `guide/a.rst` of `extdocs`, and the main
+        // repository with a file of the same name as one there
+        let root = temp_directory(
+            "another_module",
+            &[
+                ("external/extdocs+/guide/a.rst", ""),
+                ("external/extdocs+/part.rst", "theirs"),
+                ("part.rst", "ours"),
+            ],
+        );
+        let repository = root.join("external/extdocs+");
+        let in_site = root.join("_external/extdocs");
+        let declared = DeclaredReads::new(
+            BTreeSet::from([in_site.join("part.rst")]),
+            ["guide/a.rst", "part.rst"]
+                .map(|path| (in_site.join(path), repository.join(path)))
+                .into(),
+        );
+        let open = DocumentStore::default();
+        let files =
+            WorkspaceFiles::for_document(&repository.join("guide/a.rst"), Some(&root), &open)
+                .restricted_to(Some(&declared));
+
+        // When / Then
+        for path in ["/part.rst", "../part.rst"] {
+            let loaded = files.load(path, None).unwrap();
+            assert_eq!(loaded.text, "theirs", "{path}");
+            assert_eq!(loaded.id, repository.join("part.rst").to_string_lossy());
+        }
+        for path in ["/../part.rst", "../../part.rst", "../../../part.rst"] {
+            let error = files.load(path, None).err().expect(path);
+            assert!(error.contains("above the source root"), "{error}");
+        }
+    }
+
+    #[test]
     fn test_a_path_above_the_source_root_is_refused() {
         // Given — a file above the project, and its namesake below
         let dir = temp_directory(
@@ -598,7 +640,7 @@ mod tests {
         let error = loader.load("data.csv", None).err().expect("an error");
 
         // Then — and building it later changes the parse
-        assert!(error.contains("not built yet"), "{error}");
+        assert!(error.contains("not there yet"), "{error}");
         assert!(!error.contains("parse_data"), "{error}");
         assert!(
             loader

@@ -558,28 +558,19 @@ fn report_conflict<M: EarlierMutation>(
     field: &str,
     earlier: &M,
 ) {
-    report(
-        by_document,
-        site.doc_path,
-        DiagnosticCode::EntityUpdateConflictingUpdate,
-        format!(
+    let mut conflict = |document: &str, other: &str, span| {
+        let message = format!(
             "entity-update: '{target_id}:{field}' is set here, conflicting with a different \
-             value set by an entity-update in '{}'",
-            earlier.doc_path()
-        ),
-        site.span,
-    );
-    report(
-        by_document,
-        earlier.doc_path(),
-        DiagnosticCode::EntityUpdateConflictingUpdate,
-        format!(
-            "entity-update: '{target_id}:{field}' is set here, conflicting with a different \
-             value set by an entity-update in '{}'",
-            site.doc_path
-        ),
-        earlier.span(),
-    );
+             value set by an entity-update in '{other}'"
+        );
+        let code = DiagnosticCode::EntityUpdateConflictingUpdate;
+        by_document
+            .entry(document.to_string())
+            .or_default()
+            .push(Diagnostic::at(code, message, span).naming([other]));
+    };
+    conflict(site.doc_path, earlier.doc_path(), site.span);
+    conflict(earlier.doc_path(), site.doc_path, earlier.span());
 }
 
 /// The doc path/span an [`AppliedFieldUpdate`]/[`AppliedRelationUpdate`]

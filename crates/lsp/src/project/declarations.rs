@@ -37,8 +37,8 @@ pub struct BuildDeclarations {
 pub struct BundledFiles {
     pub images: BTreeSet<PathBuf>,
     pub downloads: BTreeSet<PathBuf>,
-    /// Where an image the build generates lies on the disk, by its path from
-    /// the source root: under the execution root, the only place it exists.
+    /// Where a file the build generates or another module has lies on the disk, by
+    /// its path from the source root: under the execution root.
     pub locations: BTreeMap<PathBuf, PathBuf>,
 }
 

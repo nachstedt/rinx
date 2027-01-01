@@ -45,10 +45,16 @@ pub trait Reported {
         None
     }
 
+    /// The files [`Self::message`] names — see [`Diagnostic::files`].
+    fn files(&self) -> Vec<&str> {
+        Vec::new()
+    }
+
     /// This finding as a plain [`Diagnostic`], for a front end that needs
     /// nothing beyond what any diagnostic carries.
     fn to_diagnostic(&self) -> Diagnostic {
-        let diagnostic = Diagnostic::at(self.code(), self.message(), self.span());
+        let diagnostic =
+            Diagnostic::at(self.code(), self.message(), self.span()).naming(self.files());
         match self.subject() {
             Some(subject) => diagnostic.about(subject),
             None => diagnostic,
@@ -71,6 +77,10 @@ impl Reported for Diagnostic {
 
     fn subject(&self) -> Option<DiagnosticSubject> {
         self.subject.clone()
+    }
+
+    fn files(&self) -> Vec<&str> {
+        self.files.iter().map(String::as_str).collect()
     }
 }
 
@@ -271,10 +281,11 @@ mod tests {
     }
 
     #[test]
-    fn test_to_diagnostic_keeps_the_subject() {
+    fn test_to_diagnostic_keeps_the_subject_and_the_files() {
         // Given
         let diagnostic = Diagnostic::new(DiagnosticCode::DirectiveUnknown, "unknown", span_on(4))
-            .about(DiagnosticSubject::Directive("todo".to_string()));
+            .about(DiagnosticSubject::Directive("todo".to_string()))
+            .naming(["a.rst"]);
 
         // When / Then
         assert_eq!(diagnostic.to_diagnostic(), diagnostic);

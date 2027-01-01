@@ -116,10 +116,10 @@ pub fn resolve_document<T>(
 /// the document containing it into a normalized path from the source root,
 /// with a suffix only where one was written.
 ///
-/// A leading `/` makes the name absolute — relative to the source root rather
-/// than to the referencing document — which is Sphinx's rule. Everything else
-/// is relative to the referencing document's directory. Also as in Sphinx, a
-/// name does not climb above the source root.
+/// A leading `/` makes the name absolute — relative to the root of the
+/// document's repository rather than to the referencing document — which is
+/// Sphinx's rule. Everything else is relative to the referencing document's
+/// directory. Also as in Sphinx, a name does not climb above that root.
 fn name_from_root(referencing_doc: &str, written: &str) -> String {
     resolve_document_name(written, referencing_doc)
         .to_string_lossy()

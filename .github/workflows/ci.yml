@@ -288,6 +288,9 @@ jobs:
     - name: Run strict dependencies test
       run: ./tests/test_strict_deps.sh
 
+    - name: Run external modules test
+      run: ./tests/test_external_modules.sh
+
     - name: Run strict links test
       run: ./tests/test_strict_links.sh
 

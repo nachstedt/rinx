@@ -18,7 +18,9 @@ use rinx_entity::EntitySchema;
 use rinx_index::{ExternalInventory, ProjectIndex};
 use rinx_renderer::{InventoryEntryTypes, inventory_entry_types};
 
-use crate::completion::doc_name::{absolute_doc_name, relative_doc_name, relative_path};
+use crate::completion::doc_name::{
+    absolute_doc_name, path_in_repository, relative_doc_name, relative_path,
+};
 
 /// One target a role's text may be completed with.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -144,15 +146,16 @@ fn document_names(index: &ProjectIndex) -> BTreeSet<&String> {
     index.documents.iter().chain(titled).collect()
 }
 
-/// Every document, named as the asking document reads it.
+/// Every document a path in the asking one leads to, named as it reads it.
 fn documents(index: &ProjectIndex, asking: &Asking<'_>, found: &mut Vec<Candidate>) {
-    found.extend(document_names(index).into_iter().map(|target| {
+    found.extend(document_names(index).into_iter().filter_map(|target| {
+        let absolute = absolute_doc_name(asking.doc_path, target)?;
         let name = if asking.absolute {
-            absolute_doc_name(target)
+            absolute
         } else {
             relative_doc_name(asking.doc_path, target)
         };
-        single(&name, CompletionItemKind::FILE)
+        Some(single(&name, CompletionItemKind::FILE))
     }));
 }
 
@@ -213,15 +216,17 @@ fn labels_of(index: &ProjectIndex, doc_path: &str, before: &str, found: &mut Vec
     );
 }
 
-/// Every document by the path of its file, as a link names it.
+/// Every document a path in the asking one leads to, by the path of its file,
+/// as a link names it.
 fn document_paths(index: &ProjectIndex, asking: &Asking<'_>, found: &mut Vec<Candidate>) {
-    found.extend(document_names(index).into_iter().map(|target| {
+    found.extend(document_names(index).into_iter().filter_map(|target| {
+        let in_repository = path_in_repository(asking.doc_path, target)?;
         let path = if asking.absolute {
-            format!("/{target}")
+            format!("/{in_repository}")
         } else {
             relative_path(asking.doc_path, target)
         };
-        single(&path, CompletionItemKind::FILE)
+        Some(single(&path, CompletionItemKind::FILE))
     }));
 }
 

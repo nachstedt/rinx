@@ -16,6 +16,7 @@ use super::parse_inputs::{
     splices_from_args,
 };
 use super::relocated_files::RelocatedFiles;
+use super::shown_paths::{ShownPaths, paths_below};
 
 /// Whether the library a document belongs to opted in to diagrams.
 ///
@@ -70,6 +71,7 @@ pub(super) fn process_parse(
     rst_content: &str,
     inputs: &ParseInputs<'_>,
     diagrams: DiagramSupport,
+    shown: &ShownPaths,
 ) -> Result<ParsedDocument> {
     let parser::Parsed {
         document: mut doc,
@@ -82,12 +84,17 @@ pub(super) fn process_parse(
     // phase has.
     let duplicates = rinx_analyzer::report_duplicate_definitions(&doc, &source_map);
     doc.diagnostics.extend(duplicates);
+    let root = ast::repository_root(path);
+    for diagnostic in &mut doc.diagnostics {
+        let files = paths_below(root, &diagnostic.message);
+        diagnostic.files = files.into_iter().map(str::to_string).collect();
+    }
     // Stamped here rather than inside the parser: it identifies the *build's*
     // schema, and only the worker knows which file that came from. The index
     // phase compares it against its own.
     doc.entity_schema_hash = inputs.schema_hash();
     // The document's own `.. noqa:` comments decide what is worth showing.
-    let origin = WarningOrigin::new(path, &doc.source_files);
+    let origin = WarningOrigin::new(path, &doc.source_files, shown);
     let warnings = ast::retain_reportable(&doc.diagnostics, &doc.suppressions)
         .map(|diagnostic| origin.warning(diagnostic))
         .collect();
@@ -211,11 +218,14 @@ pub(crate) fn cmd_parse(args: &[String]) -> Result<()> {
         config: &config,
     };
     dump_rendered_source(args, &rst, &inputs)?;
-    let parsed = process_parse(&doc_path, &rst, &inputs, DiagramSupport::from_args(args))?;
+    let shown = ShownPaths::from_args(args)?;
+    let diagrams = DiagramSupport::from_args(args);
+    let parsed = process_parse(&doc_path, &rst, &inputs, diagrams, &shown)?;
+    let shown_path = shown.of(&doc_path);
     print_warnings(&parsed.warnings);
-    refuse(&doc_path, &parsed.disabled_diagrams, DISABLED_DIAGRAMS)?;
+    refuse(&shown_path, &parsed.disabled_diagrams, DISABLED_DIAGRAMS)?;
     refuse(
-        &doc_path,
+        &shown_path,
         &parsed.assets_above_root,
         "image(s) or download(s) above the source root",
     )?;
@@ -228,10 +238,12 @@ pub(crate) fn cmd_parse(args: &[String]) -> Result<()> {
     let failures = parse_files.failures();
     if !failures.is_empty() {
         for failure in &failures {
-            eprintln!("error: {doc_path}: {failure}");
+            let files = paths_below(ast::repository_root(&doc_path), failure);
+            let failure = shown.in_message(failure, &files);
+            eprintln!("error: {shown_path}: {failure}");
         }
         return Err(anyhow!(
-            "{doc_path}: {} file(s) named by a directive could not be read",
+            "{shown_path}: {} file(s) named by a directive could not be read",
             failures.len()
         ));
     }
@@ -274,6 +286,7 @@ mod tests {
                 config: ParserConfig::empty_ref(),
             },
             DiagramSupport::Enabled,
+            &ShownPaths::default(),
         )
         .unwrap()
         .json;
@@ -300,9 +313,53 @@ mod tests {
                 config: ParserConfig::empty_ref(),
             },
             diagrams,
+            &ShownPaths::default(),
         )?;
         refuse("index.rst", &parsed.disabled_diagrams, DISABLED_DIAGRAMS)?;
         Ok(parsed)
+    }
+
+    #[test]
+    fn test_process_parse_shows_where_a_file_of_another_module_is_but_in_the_ast() {
+        // Given a document that includes itself
+        let args = ["--repository", "_external/extdocs/", "external/extdocs+/"];
+        let shown = ShownPaths::from_args(&args.map(str::to_string)).unwrap();
+        let dir = std::env::temp_dir().join(format!("rinx_shown_{}", std::process::id()));
+        fs::create_dir_all(&dir).unwrap();
+        let file = dir.join("a.rst").to_string_lossy().into_owned();
+        let text = "A\n=\n\n.. include:: a.rst\n";
+        fs::write(&file, text).unwrap();
+        let path = "_external/extdocs/a.rst";
+        let relocated = ["--parse-file".to_string(), path.to_string(), file];
+        let relocated = RelocatedFiles::from_args(&relocated, "--parse-file").unwrap();
+
+        // When
+        let parsed = process_parse(
+            path,
+            text,
+            &ParseInputs {
+                default_domain: ast::Domain::Py,
+                default_role: &rinx_parser::DefaultRole::TITLE_REFERENCE,
+                files: &DocumentRelativeFiles::for_document(path, relocated),
+                schema: &rinx_entity::EntitySchema::empty(),
+                jinja: None,
+                import_keys: &BTreeMap::new(),
+                splices: &DocumentSplices::default(),
+                config: ParserConfig::empty_ref(),
+            },
+            DiagramSupport::Disabled,
+            &shown,
+        )
+        .unwrap();
+        fs::remove_dir_all(&dir).unwrap();
+
+        // Then
+        assert_eq!(
+            parsed.warnings[0].to_string(),
+            "warning: external/extdocs+/a.rst:4:1: include.cycle: include: 'a.rst' includes \
+             itself: external/extdocs+/a.rst -> external/extdocs+/a.rst"
+        );
+        assert!(!parsed.json.contains("extdocs+"), "{}", parsed.json);
     }
 
     #[test]
@@ -449,6 +506,7 @@ mod tests {
                 config: ParserConfig::empty_ref(),
             },
             DiagramSupport::Enabled,
+            &ShownPaths::default(),
         )
         .unwrap()
         .json;
@@ -595,7 +653,7 @@ mod tests {
         let doc = parser::parse("docs/doc.rst", "Text.\n", &inputs.ctx()).document;
 
         // When
-        let warning = WarningOrigin::new(&doc.path, &doc.source_files)
+        let warning = WarningOrigin::new(&doc.path, &doc.source_files, &ShownPaths::default())
             .warning(&doc.diagnostics[0])
             .to_string();
 
@@ -618,7 +676,7 @@ mod tests {
         .document;
 
         // When
-        let warning = WarningOrigin::new(&doc.path, &doc.source_files)
+        let warning = WarningOrigin::new(&doc.path, &doc.source_files, &ShownPaths::default())
             .warning(&doc.diagnostics[0])
             .to_string();
 

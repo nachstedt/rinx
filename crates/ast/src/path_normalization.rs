@@ -78,15 +78,37 @@ impl fmt::Display for AboveSourceRoot {
 
 impl std::error::Error for AboveSourceRoot {}
 
+/// The directory at the source root that holds the files of other modules, each
+/// in a directory of its name. `rules/project_path.bzl` names them so, and
+/// refuses a directory of this name in a repository (ADR-057).
+const EXTERNAL_DIRECTORY: &str = "_external/";
+
+/// Where the repository of the file at `path` starts, from the source root:
+/// `_external/<module>/` for one of another module, and otherwise nothing.
+///
+/// What a leading `/` in that file stands for, and above which no path written
+/// in it leads.
+#[must_use]
+pub fn repository_root(path: &str) -> &str {
+    let module = path
+        .strip_prefix(EXTERNAL_DIRECTORY)
+        .and_then(|rest| rest.find('/'));
+    match module {
+        Some(length) if length > 0 => &path[..=EXTERNAL_DIRECTORY.len() + length],
+        _ => "",
+    }
+}
+
 /// Resolves the path of a file that an author wrote inside `doc_path` into a
 /// path from the source root.
 ///
 /// docutils' rule, and the one every file-naming construct in this crate
-/// follows: a leading `/` means "from the source root", not "from the
-/// filesystem root"; anything else resolves against the directory holding
-/// `doc_path`. `..` components are resolved, so the result is a key that the
-/// bundler, the validator, the renderer, the include loader and the embedder
-/// all agree on.
+/// follows: a leading `/` means "from the root of the document's repository"
+/// ([`repository_root`]), which is the source root for all but the documents of
+/// another module, not "from the filesystem root"; anything else resolves
+/// against the directory holding `doc_path`. `..` components are resolved, so
+/// the result is a key that the bundler, the validator, the renderer, the
+/// include loader and the embedder all agree on.
 ///
 /// Shared rather than reimplemented per construct because disagreement here is
 /// invisible and expensive: two phases resolving `../shared/logo.png`
@@ -98,9 +120,11 @@ impl std::error::Error for AboveSourceRoot {}
 ///
 /// # Errors
 ///
-/// Fails for a path that leads above the source root, if only on its way.
+/// Fails for a path that leads above the root of the document's repository, if
+/// only on its way.
 pub fn resolve_from_document(written: &str, doc_path: &str) -> Result<PathBuf, AboveSourceRoot> {
-    let path = normalize_path(&from_source_root(written, doc_path));
+    let (root, doc_path) = doc_path.split_at(repository_root(doc_path).len());
+    let path = normalize_path(&from_repository_root(written, doc_path));
     let is_above = |path: &Path| path.components().next() == Some(Component::ParentDir);
     let knows_root = written.starts_with('/') || !is_above(&normalize_path(Path::new(doc_path)));
     if knows_root && is_above(&path) {
@@ -109,23 +133,37 @@ pub fn resolve_from_document(written: &str, doc_path: &str) -> Result<PathBuf, A
             path,
         });
     }
-    Ok(path)
+    Ok(below(root, path))
 }
 
 /// Resolves the name of a document that an author wrote inside `doc_path` into
-/// a path from the source root, at which it stops climbing: Sphinx's
-/// `docname_join`. A file's path does not stop there, so it is for
-/// [`resolve_from_document`].
+/// a path from the source root. It stops climbing at the root of the document's
+/// repository: Sphinx's `docname_join`. A file's path does not stop there, so it
+/// is for [`resolve_from_document`].
 #[must_use]
 pub fn resolve_document_name(written: &str, doc_path: &str) -> PathBuf {
-    normalize_path(&from_source_root(written, doc_path))
+    let (root, doc_path) = doc_path.split_at(repository_root(doc_path).len());
+    let path = normalize_path(&from_repository_root(written, doc_path))
         .components()
         .filter(|component| *component != Component::ParentDir)
+        .collect();
+    below(root, path)
+}
+
+/// `path` from `root`, a [`repository_root`].
+fn below(root: &str, path: PathBuf) -> PathBuf {
+    if root.is_empty() {
+        return path;
+    }
+    Path::new(root)
+        .components()
+        .chain(path.components())
         .collect()
 }
 
-/// `written` from the source root, its `.` and `..` left in it.
-fn from_source_root(written: &str, doc_path: &str) -> PathBuf {
+/// `written` in the document at `doc_path`, a path from the root of its
+/// repository, from that root, its `.` and `..` left in it.
+fn from_repository_root(written: &str, doc_path: &str) -> PathBuf {
     match written.strip_prefix('/') {
         Some(from_root) => PathBuf::from(from_root),
         None => Path::new(doc_path)
@@ -334,5 +372,94 @@ mod tests {
 
         // Then
         assert_eq!(resolved, Ok(PathBuf::from("logo.png")));
+    }
+
+    #[test]
+    fn test_repository_root_is_the_directory_of_another_module() {
+        for (path, expected) in [
+            ("_external/extdocs/guide/a.rst", "_external/extdocs/"),
+            ("_external/extdocs/a.rst", "_external/extdocs/"),
+            // No file of a module, which is a directory there
+            ("_external/a.rst", ""),
+            ("_external//a.rst", ""),
+            // Elsewhere, the name means nothing
+            ("docs/_external/extdocs/a.rst", ""),
+            ("_externals/extdocs/a.rst", ""),
+            ("/_external/extdocs/a.rst", ""),
+            ("a.rst", ""),
+            ("", ""),
+        ] {
+            // Given / When / Then
+            assert_eq!(repository_root(path), expected, "{path}");
+        }
+    }
+
+    #[test]
+    fn test_a_path_in_a_document_of_another_module_stays_in_its_repository() {
+        for (written, expected) in [
+            ("b.png", "_external/extdocs/guide/b.png"),
+            ("../b.png", "_external/extdocs/b.png"),
+            ("/b.png", "_external/extdocs/b.png"),
+            ("/img/../b.png", "_external/extdocs/b.png"),
+            (
+                "/external/logo+/b.png",
+                "_external/extdocs/external/logo+/b.png",
+            ),
+        ] {
+            // Given
+            let doc_path = "_external/extdocs/guide/a.rst";
+
+            // When
+            let resolved = resolve_from_document(written, doc_path);
+            let named = resolve_document_name(written, doc_path);
+
+            // Then
+            assert_eq!(resolved, Ok(PathBuf::from(expected)), "{written}");
+            assert_eq!(named, PathBuf::from(expected), "{written}");
+        }
+    }
+
+    #[test]
+    fn test_a_file_above_the_repository_of_another_module_is_refused() {
+        for written in [
+            "../../b.png",
+            "/../b.png",
+            "../../extdocs/b.png",
+            "../../../b.png",
+        ] {
+            // Given / When
+            let above = resolve_from_document(written, "_external/extdocs/guide/a.rst");
+
+            // Then
+            let above = above.expect_err(written);
+            assert!(above.path().starts_with(".."), "{written}");
+        }
+    }
+
+    #[test]
+    fn test_the_name_of_a_document_stops_climbing_at_the_root_of_its_repository() {
+        // Given / When
+        let named = resolve_document_name("../../../b", "_external/extdocs/guide/a.rst");
+
+        // Then
+        assert_eq!(named, PathBuf::from("_external/extdocs/b"));
+    }
+
+    #[test]
+    fn test_the_root_of_a_repository_has_no_slash_behind_it() {
+        // Given / When
+        let root = resolve_from_document("/", "_external/extdocs/a.rst").unwrap();
+
+        // Then
+        assert_eq!(root.to_string_lossy(), "_external/extdocs");
+    }
+
+    #[test]
+    fn test_a_path_of_the_main_repository_reaches_another_module() {
+        // Given / When
+        let resolved = resolve_from_document("/_external/extdocs/b.png", "guide/a.rst");
+
+        // Then
+        assert_eq!(resolved, Ok(PathBuf::from("_external/extdocs/b.png")));
     }
 }

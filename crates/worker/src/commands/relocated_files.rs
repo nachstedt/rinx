@@ -1,8 +1,9 @@
 //! Where Bazel put the files a document names, when not where it names them.
 //!
-//! A document names a file by its project path. An authored file lies there in
-//! an action's sandbox, but one a Bazel rule generates lies below
-//! `bazel-out/<configuration>/bin/`, so the build says where. Only a project
+//! A document names a file by its project path. An authored file of the main
+//! repository lies there in an action's sandbox, but one a Bazel rule generates
+//! lies below `bazel-out/<configuration>/bin/`, and one of another module below
+//! `external/`, so the build says where. Only a project
 //! path may enter what an action writes: the output directory's name must not
 //! reach a file other actions are keyed on.
 
@@ -34,11 +35,17 @@ impl RelocatedFiles {
         Ok(Self { locations })
     }
 
-    /// Where the file at `project_path` lies.
-    pub(super) fn locate<'a>(&'a self, project_path: &'a Path) -> &'a Path {
-        self.locations
-            .get(project_path)
-            .map_or(project_path, PathBuf::as_path)
+    /// Where the file at `project_path` lies, which the build may have named as
+    /// one in a directory.
+    pub(super) fn locate(&self, project_path: &Path) -> PathBuf {
+        project_path
+            .ancestors()
+            .find_map(|named| {
+                let location = self.locations.get(named)?;
+                let inside = project_path.strip_prefix(named).ok()?;
+                Some(location.components().chain(inside.components()).collect())
+            })
+            .unwrap_or_else(|| project_path.to_path_buf())
     }
 
     /// The project path of the file lying at `location` — what the paths
@@ -110,6 +117,31 @@ mod tests {
     }
 
     #[test]
+    fn test_locate_finds_a_file_in_a_directory_the_build_named() {
+        // Given
+        let args = strings(&[
+            "--parse-file",
+            "_external/extdocs/data",
+            "external/extdocs+/data",
+        ]);
+        let files = RelocatedFiles::from_args(&args, "--parse-file").unwrap();
+
+        // When / Then
+        for (path, expected) in [
+            (
+                "_external/extdocs/data/a/b.csv",
+                "external/extdocs+/data/a/b.csv",
+            ),
+            (
+                "_external/extdocs/data2/b.csv",
+                "_external/extdocs/data2/b.csv",
+            ),
+        ] {
+            assert_eq!(files.locate(Path::new(path)), Path::new(expected));
+        }
+    }
+
+    #[test]
     fn test_project_path_of_is_the_reverse_of_locate() {
         // Given
         let files = two_generated();
@@ -117,7 +149,7 @@ mod tests {
         // When / Then
         for name in ["docs/a.svg", "docs/logo.svg"] {
             let path = Path::new(name);
-            assert_eq!(files.project_path_of(files.locate(path)), path);
+            assert_eq!(files.project_path_of(&files.locate(path)), path);
         }
     }
 }

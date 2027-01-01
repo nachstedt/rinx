@@ -237,7 +237,7 @@ pub use open_sections::OpenSections;
 pub use option_list_item::{OptionArgument, OptionArgumentDelimiter, OptionListItem, OptionSpec};
 pub use page_blocks::{PageBlock, page_blocks, page_headings, page_title};
 pub use path_normalization::{
-    AboveSourceRoot, normalize_path, resolve_document_name, resolve_from_document,
+    AboveSourceRoot, normalize_path, repository_root, resolve_document_name, resolve_from_document,
 };
 pub use py_version_spec::{PyVersionClause, PyVersionSpec, PythonVersion, VersionComparison};
 pub use raw_html::is_start_tag;
