@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# wait-ci: waits until the check that `main` requires, "CI result", has ended for every open
+# pull request of the stack. For a background command; it gives up after two hours.
+. "$(dirname "$0")/common.sh"
+read_stack
+[ "${#LAYERS[@]}" -gt 0 ] || { echo "no open layer in this stack"; exit 1; }
+for _ in $(seq 80); do
+  failed='' pending=''
+  for layer in "${LAYERS[@]}"; do
+    checks=$(gh-agent pr checks "$layer" --json name,bucket 2> /dev/null)
+    result=$(jq -r '[.[] | select(.name == "CI result") | .bucket] | first // empty' <<< "${checks:-[]}" 2> /dev/null)
+    case $result in
+      pass) ;;
+      fail | cancel | skipping)
+        failed+="$layer: $(jq -r '[.[] | select(.bucket == "fail" or .bucket == "cancel") | .name] | join("; ")' <<< "$checks")"$'\n' ;;
+      *) pending+=" $layer" ;;
+    esac
+  done
+  [ -z "$failed" ] || { printf 'FAILED\n%s' "$failed"; exit 1; }
+  [ -n "$pending" ] || { echo "CI passed for all ${#LAYERS[@]} layers"; exit 0; }
+  sleep 90
+done
+echo "no result after two hours (is the pull request open?):$pending"; exit 1

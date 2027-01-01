@@ -1,0 +1,60 @@
+#!/usr/bin/env bash
+# check <issue>: the tests, lints, sites and shell tests of CI, overlapped within one `heavy`.
+# Left to CI: coverage floors, the VS Code extension and the other editors, packaging, the
+# benchmarks, `//tests/pagefind` and other platforms. Prints what failed and a summary. If every step passed on a
+# clean, unchanged tree, it notes the commit, and `publish` takes no other.
+. "$(dirname "$0")/common.sh"
+ISSUE=${1:?usage: check <issue>}
+[ -n "${RINX_HEAVY:-}" ] || exec "$SCRIPTS/heavy" "$SCRIPTS/check" "$ISSUE"
+LOG=$STATE/$ISSUE; mkdir -p "$LOG"; rm -f "$LOG/passed"; : > "$LOG/summary" || exit 1
+clean_tree || exit 1
+HEAD=$(git rev-parse HEAD); unset VIRTUAL_ENV
+BAZEL=(--jobs=3 "--local_resources=memory=HOST_RAM*.3")
+mapfile -t SHELL_TESTS < <(sed -nE 's|^ *run: \./tests/(test_[a-z0-9_]+)\.sh$|\1|p' .github/workflows/ci.yml)
+STEPS=(fmt fmt-fuzz ruff-format ruff ty sites bazel-tests "${SHELL_TESTS[@]}"
+  tests clippy-tests clippy doc clippy-fuzz pytest)
+[ "${#SHELL_TESTS[@]}" -gt 0 ] || { echo "no shell tests found in ci.yml"; exit 1; }
+
+run() { # <name> <command...>
+  local name=$1 begin=$SECONDS; shift
+  if "$@" > "$LOG/$name.log" 2>&1; then
+    echo "ok $name $((SECONDS - begin))s" >> "$LOG/summary"
+  else
+    { echo "FAIL $name ($LOG/$name.log)"
+      grep -E '^(error|warning|ERROR|FAIL|test .*FAILED|---)' "$LOG/$name.log" | head -8
+      tail -6 "$LOG/$name.log"; } >> "$LOG/summary"
+  fi
+}
+in_fuzz() ( cd fuzz && "$@" )
+
+run fmt cargo fmt --all -- --check &
+run fmt-fuzz in_fuzz cargo fmt --check &
+run ruff-format uv run ruff format --check &
+run ruff uv run ruff check &
+run ty uv run ty check &
+{ run sites bazel build "${BAZEL[@]}" //docs:site //examples:site
+  run bazel-tests bazel test "${BAZEL[@]}" //scripts:all //tests/js:all //rules/plantuml:all; } &
+bazel_builds=$!
+run pytest uv run pytest -q &
+pytest=$!
+run tests "$SCRIPTS/all-tests" "$LOG/tests"
+# The shell tests edit files of the repository for a moment, which other tests read.
+wait $bazel_builds $pytest
+{ for test in "${SHELL_TESTS[@]}"; do run "$test" bash "tests/$test.sh"; done
+  bazel shutdown; } &
+{ run clippy-tests "$SCRIPTS/cargo" clippy --workspace --tests -- -D warnings
+  run clippy "$SCRIPTS/cargo" clippy --workspace -- -D warnings
+  run doc "$SCRIPTS/cargo" doc --workspace --no-deps; } &
+run clippy-fuzz in_fuzz cargo clippy -j 2 --all-targets -- -D warnings &
+wait
+
+missing=0
+for step in "${STEPS[@]}"; do
+  grep -q "^ok $step " "$LOG/summary" && continue
+  missing=$((missing + 1)); grep -q "^FAIL $step " "$LOG/summary" || echo "FAIL $step: it never ended"
+done
+grep -v '^ok' "$LOG/summary"
+grep -E '^RETRY' "$LOG/tests.log"; tail -1 "$LOG/tests.log"
+echo "$((${#STEPS[@]} - missing)) of ${#STEPS[@]} ok, ${SECONDS}s"
+[ "$HEAD" = "$(git rev-parse HEAD)" ] && clean_tree || { echo "the tree changed during the checks; run them again"; exit 1; }
+[ "$missing" = 0 ] && echo "$HEAD" > "$LOG/passed"

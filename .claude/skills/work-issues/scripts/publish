@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+# publish <issue>: pushes the branch checked out and opens its pull request, ready for review,
+# on top of the stack, with the subject of its commit and the text in the issue's pr.md.
+# Only if `check` passed on exactly this commit. Run again, it updates the pull request.
+. "$(dirname "$0")/common.sh"
+LOG=$STATE/${1:?usage: publish <issue>}; BRANCH=$(git branch --show-current)
+refuse() { echo "not published: $1"; exit 1; }
+clean_tree || exit 1
+[ "$(cat "$LOG/passed" 2> /dev/null)" = "$(git rev-parse HEAD)" ] || refuse "no passed check of this commit"
+[ -s "$LOG/pr.md" ] || refuse "$LOG/pr.md is missing"
+read_stack
+BASE='' found=''
+for layer in "${LAYERS[@]}"; do
+  [ "$layer" != "$BRANCH" ] || { found=1; break; }
+  BASE=$layer
+done
+[ -n "$found" ] || refuse "$BRANCH is in no stack; next-layer starts one"
+git fetch -q origin main || exit 1
+[ "$(git rev-list --count "${BASE:-origin/main}..$BRANCH")" = 1 ] ||
+  refuse "a layer is one commit on ${BASE:-main}; if a layer below was merged, run 'gh-agent stack sync' first"
+
+# Without `gh-agent stack submit`, which walks through every pull request of the stack.
+git push -q --force-with-lease -u origin "$BRANCH" || exit 1
+TITLE=$(git log -1 --format=%s)
+if gh-agent pr view "$BRANCH" --json number > /dev/null 2>&1; then
+  gh-agent pr edit "$BRANCH" --title "$TITLE" --body-file "$LOG/pr.md" > /dev/null || exit 1
+else
+  gh-agent pr create --head "$BRANCH" --base "${BASE:-main}" --title "$TITLE" --body-file "$LOG/pr.md" > /dev/null || exit 1
+fi
+PR=$(gh-agent pr view "$BRANCH" --json number --jq .number) || exit 1
+if [ -n "$BASE" ]; then
+  BELOW=$(gh-agent pr view "$BASE" --json number --jq .number) || exit 1
+  STACK=$(gh-agent api "repos/{owner}/{repo}/pulls/$BELOW" --jq '.stack.number // empty') || exit 1
+  gh-agent stack link "${STACK:-$BELOW}" "$PR" || { echo "#$PR is open, but not linked to the stack"; exit 1; }
+fi
+gh-agent pr view "$PR" --json url,title,baseRefName --jq '"\(.url) on \(.baseRefName): \(.title)"'
