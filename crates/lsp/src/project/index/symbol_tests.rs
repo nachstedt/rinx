@@ -93,7 +93,7 @@ fn test_symbols_place_an_included_definition_in_its_fragment() {
             PathBuf::from("/work/docs/guide.rst"),
             &document,
             &source_map,
-            BTreeSet::new(),
+            &crate::files::FileReads::default(),
             &ProjectModel::folder(PathBuf::from("/work/docs")),
         ),
     );

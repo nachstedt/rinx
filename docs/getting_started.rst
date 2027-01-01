@@ -171,7 +171,9 @@ have, such as ``html_theme``, an extension that rinx does not know, and
 ``.md`` (rename them), ``.md`` files that are not read, an
 ``intersphinx_mapping`` entry (declare it as a ``rinx_inventory``), or a file
 a document reads, shows or links from outside the directory (declare it by the
-label that the finding gives, or copy it if it lies outside the Bazel module). ``--python <exe>`` runs
+label that the finding gives; without one, it lies outside the Bazel module, where no
+build reads a file, so move it into the directory and change the path in the document).
+``--python <exe>`` runs
 ``conf.py`` for the settings it computes, ``--jinja`` renders every document
 as a Jinja template first (what a ``source-read`` hook does, which reading
 ``conf.py`` cannot see), and ``--dry-run`` only reports. In VS Code, the

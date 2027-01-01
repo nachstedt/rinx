@@ -431,6 +431,7 @@ fn test_preview_finds_what_lies_above_the_folder_of_conf_py() {
     let (workspace, mut state) = scanned(
         "preview_above",
         &[
+            ("MODULE.bazel", ""),
             ("logo.png", ""),
             ("a.txt", "A\n"),
             ("b.txt", "B\n"),
@@ -446,9 +447,9 @@ fn test_preview_finds_what_lies_above_the_folder_of_conf_py() {
     // When
     let response = handle_request(&mut state, request);
     let linked = [
-        "_downloads/a.txt",
-        "_downloads/b.txt",
-        "_downloads/gone.txt",
+        "_downloads/_above/a.txt",
+        "_downloads/_above/b.txt",
+        "_downloads/_above/gone.txt",
     ]
     .map(|href| state.preview_link(&uri, href).expect("an open document"));
 
@@ -457,8 +458,8 @@ fn test_preview_finds_what_lies_above_the_folder_of_conf_py() {
     let image = workspace.uri("logo.png");
     let src = format!("src=\"https://webview{}", image.path().as_str());
     assert!(page.contains(&src), "{page}");
-    assert!(page.contains("href=\"_downloads/a.txt\""), "{page}");
-    assert!(!page.contains("_downloads/gone.txt"), "{page}");
+    assert!(page.contains("href=\"_downloads/_above/a.txt\""), "{page}");
+    assert!(!page.contains("_above/gone.txt"), "{page}");
     let files = linked.map(|link| link.map(|link| link.uri));
     let expected = [
         Some(workspace.uri("a.txt")),
@@ -477,6 +478,7 @@ fn test_rendering_finds_what_lies_above_the_folder_of_conf_py() {
     let (workspace, mut state) = scanned(
         "render_above",
         &[
+            ("MODULE.bazel", ""),
             ("logo.png", ""),
             ("a.txt", "A\n"),
             ("docs/conf.py", "extensions = ['myst_parser']\n"),
@@ -500,12 +502,13 @@ fn test_rendering_finds_what_lies_above_the_folder_of_conf_py() {
 }
 
 #[test]
-fn test_preview_keeps_a_file_beside_the_page_from_its_namesake_above() {
+fn test_preview_shows_a_file_beside_the_page_and_its_namesake_above() {
     // Given — a page naming both files of each name
     let page = "# Home\n\n![in](top.png) ![up](../top.png) [in](a.txt) [up](../a.txt)\n";
     let (workspace, mut state) = scanned(
         "preview_namesakes",
         &[
+            ("MODULE.bazel", ""),
             ("top.png", ""),
             ("a.txt", "A\n"),
             ("docs/top.png", ""),
@@ -521,17 +524,50 @@ fn test_preview_keeps_a_file_beside_the_page_from_its_namesake_above() {
 
     // When
     let response = handle_request(&mut state, request);
+    let linked = ["_downloads/a.txt", "_downloads/_above/a.txt"]
+        .map(|href| state.preview_link(&uri, href).expect("an open document"));
+
+    // Then
+    let page = page_of(&response);
+    for file in ["docs/top.png", "top.png"] {
+        let image = workspace.uri(file);
+        let src = format!("src=\"https://webview{}", image.path().as_str());
+        assert!(page.contains(&src), "{page}");
+    }
+    let files = linked.map(|link| link.map(|link| link.uri));
+    assert_eq!(
+        files,
+        ["docs/a.txt", "a.txt"].map(|file| Some(workspace.uri(file)))
+    );
+}
+
+#[test]
+fn test_preview_shows_nothing_from_above_the_source_root() {
+    // Given — no Bazel workspace holds the project, and each file is there
+    let page = "# Home\n\n![logo](../logo.png) [a](../a.txt) [b](path:../b.txt)\n";
+    let (workspace, mut state) = scanned(
+        "preview_refused",
+        &[
+            ("logo.png", ""),
+            ("a.txt", "A\n"),
+            ("b.txt", "B\n"),
+            ("docs/conf.py", "extensions = ['myst_parser']\n"),
+            ("docs/index.md", page),
+        ],
+    );
+    let uri = workspace.uri("docs/index.md");
+    handle_notification(&mut state, workspace.open("docs/index.md", page));
+    let mut request = preview(uri.clone());
+    request.params["resourceRoot"] = serde_json::json!("https://webview/");
+
+    // When
+    let response = handle_request(&mut state, request);
     let linked = state
-        .preview_link(&uri, "_downloads/a.txt")
+        .preview_link(&uri, "_downloads/_above/b.txt")
         .expect("an open document");
 
     // Then
     let page = page_of(&response);
-    let image = workspace.uri("docs/top.png");
-    let src = format!("src=\"https://webview{}", image.path().as_str());
-    assert!(page.contains(&src), "{page}");
-    assert_eq!(
-        linked.map(|link| link.uri),
-        Some(workspace.uri("docs/a.txt"))
-    );
+    assert!(!page.contains("https://webview/"), "{page}");
+    assert!(linked.is_none());
 }

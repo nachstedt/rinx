@@ -853,7 +853,6 @@ class MigrationFinding(TypedDict, total=False):
     name: str
     path: str
     base_url: str
-    build_path: str
     entry: dict[str, str]
 
 

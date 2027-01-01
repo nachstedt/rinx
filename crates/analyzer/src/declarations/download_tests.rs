@@ -85,8 +85,7 @@ fn test_required_files_above_the_root_keep_their_climb() {
     // Then
     let paths = ["../data.csv", "b.csv"].map(PathBuf::from);
     assert_eq!(required.downloads, BTreeSet::from(paths));
-    let above: Vec<&Path> = required.above_root().collect();
-    assert_eq!(above, ["../data.csv", "../c.txt"].map(Path::new));
+    assert_eq!(required.links, BTreeSet::from([PathBuf::from("../c.txt")]));
 }
 
 #[test]
@@ -121,14 +120,17 @@ fn test_written_files_keep_their_order_and_each_place_once() {
 
     // When
     for (path, line) in [("b", 1), ("a", 2), ("b", 1), ("b", 3)] {
-        files.add(PathBuf::from(path), Some(span_on(line)));
+        files.add(Ok(PathBuf::from(path)), Some(span_on(line)));
     }
 
     // Then
     let written: Vec<_> = files
         .paths
         .iter()
-        .map(|(path, span)| (path.to_str(), span.map(|span| span.start.line)))
+        .map(|(path, span)| {
+            let path = path.as_ref().ok().and_then(|path| path.to_str());
+            (path, span.map(|span| span.start.line))
+        })
         .collect();
     assert_eq!(
         written,
@@ -157,10 +159,10 @@ fn test_download_paths_find_a_role_nested_in_a_container() {
     );
 
     // When
-    let paths = download_paths(&doc, resolve_from_document);
+    let paths = download_paths(&doc);
 
     // Then
-    assert_eq!(paths, [(PathBuf::from("data/a.csv"), Some(span_on(3)))]);
+    assert_eq!(paths, [(Ok(PathBuf::from("data/a.csv")), Some(span_on(3)))]);
 }
 
 #[test]
@@ -181,7 +183,7 @@ fn test_download_paths_skip_external_urls_and_the_bang_form() {
     );
 
     // When / Then
-    assert!(download_paths(&doc, resolve_from_document).is_empty());
+    assert!(download_paths(&doc).is_empty());
 }
 
 #[test]
@@ -202,8 +204,8 @@ fn test_download_paths_report_a_substituted_role_once_where_it_was_written() {
     );
 
     // When
-    let paths = download_paths(&doc, resolve_from_document);
+    let paths = download_paths(&doc);
 
     // Then
-    assert_eq!(paths, [(PathBuf::from("a.csv"), Some(span_on(1)))]);
+    assert_eq!(paths, [(Ok(PathBuf::from("a.csv")), Some(span_on(1)))]);
 }

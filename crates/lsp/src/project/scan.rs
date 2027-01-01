@@ -76,7 +76,7 @@ pub fn scan_projects(
                                 path.to_path_buf(),
                                 &parsed.document,
                                 &parsed.source_map,
-                                parsed.reads.paths,
+                                &parsed.reads,
                                 &projects[project].model,
                             ),
                         )

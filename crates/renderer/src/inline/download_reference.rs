@@ -9,7 +9,7 @@
 
 use std::fmt::Write as _;
 
-use rinx_ast::AssetUri;
+use rinx_ast::{AboveSourceRoot, AssetUri, resolve_from_document};
 
 use crate::asset_href::{AssetDir, relative_asset_href};
 use crate::link::LinkWriter;
@@ -53,9 +53,10 @@ pub(super) fn render_inline_download_reference(
     }
     let (locality, href) = match target {
         AssetUri::External(uri) => ("external", uri.clone()),
-        AssetUri::Document(_) => {
-            // `resolve` answers `None` only for an external URI.
-            let resolved = target.resolve(written_in).unwrap_or_default();
+        AssetUri::Document(written) => {
+            // The build refused one above the source root while parsing.
+            let resolved = resolve_from_document(written, written_in)
+                .unwrap_or_else(AboveSourceRoot::into_path);
             (
                 "internal",
                 relative_asset_href(AssetDir::Downloads, &resolved, doc_path),

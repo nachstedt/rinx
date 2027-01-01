@@ -17,6 +17,10 @@
 //! none, and such a path is refused rather than resolved against something it
 //! is not.
 //!
+//! No file above the source root is read, as the build reads none. That root is
+//! the one the build has: of a Sphinx project that lies in a Bazel workspace, the
+//! workspace's.
+//!
 //! A Bazel library's documents may read only the files its `parse_data`
 //! declares, since nothing else reaches the build's parse action. Such a
 //! loader refuses any other file — even one open in the editor — so an
@@ -33,9 +37,11 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::io::ErrorKind;
 use std::path::{Path, PathBuf};
 
+use rinx_ast::AboveSourceRoot;
 use rinx_parser::{LoadedFile, ParseFileLoader};
 
 use crate::documents::DocumentStore;
+use crate::project::SourceLimit;
 
 /// What one parse asked its loader for.
 #[derive(Debug, Default, Clone, PartialEq, Eq)]
@@ -46,6 +52,9 @@ pub struct FileReads {
     /// Those of [`Self::paths`] the document names to parse their text as part
     /// of itself, read or not, rather than to show it or take data from it.
     pub included: BTreeSet<PathBuf>,
+    /// Every file above the workspace that a directive named, by where it is
+    /// on the disk. None is read, as the build reads none.
+    pub refused: BTreeSet<PathBuf>,
     /// The text of every file that was read, as the parser saw it.
     pub texts: BTreeMap<PathBuf, String>,
 }
@@ -122,6 +131,8 @@ fn rebased(path: &Path, from: &Path, to: &Path) -> Option<PathBuf> {
 pub struct WorkspaceFiles<'a> {
     document: PathBuf,
     source_root: Option<PathBuf>,
+    /// Above which no file is read.
+    limit: SourceLimit,
     open: &'a DocumentStore,
     declared: Option<&'a DeclaredReads>,
     reads: RefCell<FileReads>,
@@ -140,6 +151,7 @@ impl<'a> WorkspaceFiles<'a> {
         Self {
             document: document.to_path_buf(),
             source_root: source_root.map(Path::to_path_buf),
+            limit: SourceLimit::SourceRoot,
             open,
             declared: None,
             reads: RefCell::default(),
@@ -151,6 +163,14 @@ impl<'a> WorkspaceFiles<'a> {
     #[must_use]
     pub fn restricted_to(self, declared: Option<&'a DeclaredReads>) -> Self {
         Self { declared, ..self }
+    }
+
+    /// This loader, reading the files above the source root too that lie below
+    /// `limit`.
+    #[must_use]
+    pub fn limited_to(self, limit: &SourceLimit) -> Self {
+        let limit = limit.clone();
+        Self { limit, ..self }
     }
 
     /// Everything this loader was asked for.
@@ -178,36 +198,56 @@ struct Located {
 }
 
 impl WorkspaceFiles<'_> {
-    /// Where `path`, written in the file `relative_to`, leads.
-    fn locate(&self, path: &str, relative_to: Option<&str>) -> Result<Located, String> {
-        let resolved = if let Some(rooted) = path.strip_prefix('/') {
+    /// The directory from which `path`, written in the file `relative_to`, is
+    /// resolved, and that file from there.
+    fn start_of(&self, path: &str, relative_to: Option<&str>) -> Result<(PathBuf, String), String> {
+        if path.starts_with('/') {
             let Some(root) = &self.source_root else {
                 return Err(format!(
                     "cannot read '{path}': the document belongs to no project, so it has no source root"
                 ));
             };
-            root.join(rooted)
-        } else {
-            // A directive inside an included fragment resolves against that
-            // fragment, whose id is the absolute path this loader returned
-            // for it.
-            let anchor = relative_to.map_or_else(|| self.document.clone(), PathBuf::from);
-            let anchor = match self.declared {
-                Some(declared) => declared.workspace_path_of(&anchor),
-                None => anchor,
-            };
-            // A build's path stops climbing at the root of the workspace.
-            let root = self
-                .source_root
-                .as_deref()
-                .filter(|_| self.declared.is_some());
-            match root.and_then(|root| Some((root, anchor.strip_prefix(root).ok()?))) {
-                Some((root, anchor)) => root.join(rinx_ast::resolve_from_document(
-                    path,
-                    &anchor.to_string_lossy(),
-                )),
-                None => rinx_ast::resolve_from_document(path, &anchor.to_string_lossy()),
+            return Ok((root.clone(), String::new()));
+        }
+        // A directive inside an included fragment resolves against that
+        // fragment, whose id is the absolute path this loader returned
+        // for it.
+        let anchor = relative_to.map_or_else(|| self.document.clone(), PathBuf::from);
+        let anchor = rinx_ast::normalize_path(&anchor);
+        let anchor = match self.declared {
+            Some(declared) => declared.workspace_path_of(&anchor),
+            None => anchor,
+        };
+        // A file outside of the limit is in no root above which a path could
+        // lead.
+        let limit = self.limit.directory(self.source_root.as_deref());
+        let below = limit.and_then(|root| Some((root, anchor.strip_prefix(root).ok()?)));
+        let (from, anchor) = below.unwrap_or((Path::new(""), &anchor));
+        Ok((from.to_path_buf(), anchor.to_string_lossy().into_owned()))
+    }
+
+    /// Where `path`, written in the file `relative_to`, leads.
+    fn locate(&self, path: &str, relative_to: Option<&str>) -> Result<Located, String> {
+        let (from, written_in) = self.start_of(path, relative_to)?;
+        let resolved = match rinx_ast::resolve_from_document(path, &written_in) {
+            Ok(resolved) => {
+                let resolved = from.join(resolved);
+                // A schema may lie above the limit, and name its neighbours.
+                let limit = self.limit.directory(self.source_root.as_deref());
+                let is_above = limit.is_some_and(|limit| !resolved.starts_with(limit));
+                if self.declared.is_none() && is_above {
+                    self.reads.borrow_mut().refused.insert(resolved.clone());
+                    let above = AboveSourceRoot::named_from_above(resolved);
+                    return Err(format!("cannot read {above}"));
+                }
+                resolved
             }
+            // From the source root, a path may still stay below the limit.
+            Err(above) => self.limit.file_at(above.path(), &from).ok_or_else(|| {
+                let file = rinx_ast::normalize_path(&from.join(above.path()));
+                self.reads.borrow_mut().refused.insert(file);
+                format!("cannot read {above}")
+            })?,
         };
         let location = match self.declared {
             // The document itself is always in its parse action's sandbox.
@@ -440,22 +480,93 @@ mod tests {
     }
 
     #[test]
-    fn test_a_path_stops_climbing_at_the_root_of_a_build_alone() {
-        // Given a file in the root, named with one `..` too many
-        let dir = temp_directory("climbing", &[("shared/a.txt", "A.\n")]);
+    fn test_a_path_above_the_source_root_is_refused() {
+        // Given — a file above the project, and its namesake below
+        let dir = temp_directory(
+            "above",
+            &[("a.txt", "Above.\n"), ("docs/a.txt", "Below.\n")],
+        );
+        let (open, root) = (DocumentStore::default(), dir.join("docs"));
+        let declared = declaring(&[root.join("a.txt"), dir.join("a.txt")]);
+        let document = root.join("index.rst");
+        let fragment = root.join("parts/b.rst");
+
+        for (path, relative_to, declared) in [
+            ("../a.txt", None, None),
+            ("../a.txt", None, Some(&declared)),
+            ("/../a.txt", None, None),
+            ("../docs/../a.txt", None, None),
+            ("../../a.txt", fragment.to_str(), None),
+        ] {
+            // When
+            let loader =
+                WorkspaceFiles::for_document(&document, Some(&root), &open).restricted_to(declared);
+            let message = loader.load(path, relative_to).err().expect("no file");
+
+            // Then
+            assert!(
+                message.starts_with(&format!("cannot read '{path}': the path leads above")),
+                "{message}"
+            );
+            let reads = loader.into_reads();
+            assert_eq!(reads.refused, BTreeSet::from([dir.join("a.txt")]));
+            assert!(reads.paths.is_empty());
+        }
+    }
+
+    #[test]
+    fn test_a_path_above_the_source_root_is_read_within_the_workspace() {
+        // Given — a Sphinx project in a folder of a Bazel workspace
+        let dir = temp_directory("in_workspace", &[("w/a.txt", "A.\n"), ("b.txt", "B.\n")]);
         let open = DocumentStore::default();
-        let declared = declaring(&[dir.join("shared/a.txt")]);
-        let document = dir.join("docs/index.rst");
-        let loader = || WorkspaceFiles::for_document(&document, Some(&dir), &open);
-        let written = "../../shared/a.txt";
+        let (workspace, root) = (dir.join("w"), dir.join("w/docs"));
+        let loader = WorkspaceFiles::for_document(&root.join("index.rst"), Some(&root), &open)
+            .limited_to(&SourceLimit::Directory(workspace));
+
+        // When / Then
+        for path in ["../a.txt", "/../a.txt", "../docs/../a.txt"] {
+            assert_eq!(loader.load(path, None).expect("the file").text, "A.\n");
+        }
+        for path in ["../../b.txt", "/../../b.txt", "../../w/a.txt"] {
+            assert!(loader.load(path, None).is_err(), "{path}");
+        }
+    }
+
+    #[test]
+    fn test_a_schema_above_the_limit_names_no_neighbour() {
+        // Given — a schema above the project, and one in it
+        let dir = temp_directory("schema_above", &[("n.json", "{}"), ("p/n.json", "{}")]);
+        let open = DocumentStore::default();
+        let root = dir.join("p");
+        let named_in = |schema: &str| {
+            let loader = WorkspaceFiles::for_document(&root.join("i.rst"), Some(&root), &open);
+            let schema = root.join(schema).to_string_lossy().into_owned();
+            let found = loader.load("n.json", Some(&schema));
+            (found, loader.into_reads().refused)
+        };
 
         // When
-        let built = loader().restricted_to(Some(&declared)).load(written, None);
-        let sphinx = loader().load(written, None);
+        let (above, refused) = named_in("../schema.toml");
+        let (beside, _) = named_in("schema.toml");
 
         // Then
-        assert_eq!(built.expect("the file").text, "A.\n");
-        assert!(sphinx.is_err());
+        assert!(above.is_err_and(|message| message.contains("the path leads above")));
+        assert_eq!(refused, BTreeSet::from([dir.join("n.json")]));
+        assert!(beside.is_ok());
+    }
+
+    #[test]
+    fn test_a_document_of_no_project_reads_what_is_on_the_disk() {
+        // Given
+        let dir = temp_directory("no_project", &[("a.txt", "A.\n")]);
+        let open = DocumentStore::default();
+        let loader = WorkspaceFiles::for_document(&dir.join("docs/index.rst"), None, &open);
+
+        // When / Then
+        assert_eq!(
+            loader.load("../a.txt", None).expect("the file").text,
+            "A.\n"
+        );
     }
 
     #[test]

@@ -11,14 +11,19 @@
 //!
 //! None of these is subject to `.. noqa:`: each is a fault of the build file,
 //! which no comment in a document should be able to hide.
+//!
+//! A picture or a download above the source root ([`assets_above_root`]) is a
+//! fault of the document, which no declaration mends. No comment hides it
+//! either, as none hides a file that could not be read: the page would lack it.
 
 use std::collections::BTreeSet;
 use std::path::{Path, PathBuf};
 
 use rinx_ast::{
-    AssetUri, Diagnostic, DiagnosticCode, Directive, Document, ImageLoading, ImageOptions,
-    InlineNode, MarkdownTarget, Node, Span, SubstitutionKind, escape_control_characters,
-    for_each_inline_list, inline_nodes, resolve_from_document, resolve_keeping_climb, walk_nodes,
+    AboveSourceRoot, AssetUri, Diagnostic, DiagnosticCode, Directive, Document, ImageLoading,
+    ImageOptions, InlineNode, MarkdownTarget, Node, Span, SubstitutionKind,
+    escape_control_characters, for_each_inline_list, inline_nodes, resolve_from_document,
+    walk_nodes,
 };
 
 /// The files a site bundles, as paths from the source root — what
@@ -39,13 +44,16 @@ pub trait DeclaredFiles {
 /// construct.
 ///
 /// External URLs and the `!` form of `:download:` name nothing to bundle and
-/// are skipped. A role a `replace::` substitution copies into several places
-/// is reported once, where it was written.
+/// are skipped, and so is a file above the source root, which
+/// [`assets_above_root`] reports. A role a `replace::` substitution copies into
+/// several places is reported once, where it was written.
 #[must_use]
 pub fn undeclared_assets(doc: &Document, declared: &dyn DeclaredFiles) -> Vec<Diagnostic> {
     let mut found = Vec::new();
-    for (path, span) in image_paths(doc, resolve_from_document) {
-        if !declared.has_image(&path) {
+    for (path, span) in image_paths(doc) {
+        if let Ok(path) = path
+            && !declared.has_image(&path)
+        {
             found.push(Diagnostic::at(
                 DiagnosticCode::ImageUndeclared,
                 format!(
@@ -57,8 +65,10 @@ pub fn undeclared_assets(doc: &Document, declared: &dyn DeclaredFiles) -> Vec<Di
             ));
         }
     }
-    for (path, span) in download_paths(doc, resolve_from_document) {
-        if !declared.has_download(&path) {
+    for (path, span) in download_paths(doc) {
+        if let Ok(path) = path
+            && !declared.has_download(&path)
+        {
             found.push(Diagnostic::at(
                 DiagnosticCode::DownloadUndeclared,
                 format!(
@@ -71,6 +81,35 @@ pub fn undeclared_assets(doc: &Document, declared: &dyn DeclaredFiles) -> Vec<Di
         }
     }
     found
+}
+
+/// One error per picture, per linked `:download:` and per Markdown link to a
+/// `path:` in `doc` that names a file above the source root, at the construct.
+/// Where `is_reachable` says that the build gets there all the same, there is
+/// none: a Sphinx project may lie in a folder of a Bazel workspace, whose root
+/// is that of its build.
+///
+/// A plain Markdown link is not here, but a broken link where it leads out.
+#[must_use]
+pub fn assets_above_root(
+    doc: &Document,
+    is_reachable: &dyn Fn(&AboveSourceRoot) -> bool,
+) -> Vec<Diagnostic> {
+    let images = image_paths(doc).into_iter().map(|(path, span)| {
+        let code = DiagnosticCode::ImageAboveSourceRoot;
+        (code, "image", path, span)
+    });
+    let downloads = download_paths(doc).into_iter().map(|(path, span)| {
+        let code = DiagnosticCode::DownloadAboveSourceRoot;
+        (code, "download file", path, span)
+    });
+    images
+        .chain(downloads)
+        .filter_map(|(code, what, path, span)| {
+            let above = path.err().filter(|above| !is_reachable(above))?;
+            Some(Diagnostic::at(code, format!("{what} {above}"), span))
+        })
+        .collect()
 }
 
 /// `path`, from the source root, as a message names it: on one line, and the
@@ -89,7 +128,7 @@ fn shown_path(path: &Path) -> String {
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub struct RequiredDeclarations {
     /// The project files its pictures show, as paths from the source root. One
-    /// above it starts with `..` ([`resolve_keeping_climb`]).
+    /// above it starts with `..` ([`AboveSourceRoot::path`]).
     pub images: BTreeSet<PathBuf>,
     /// The project files its linked `:download:` roles and its `path:` links
     /// name, as paths like those of the images.
@@ -101,33 +140,23 @@ pub struct RequiredDeclarations {
     pub diagrams: bool,
 }
 
-impl RequiredDeclarations {
-    /// The files of all kinds above the source root, as paths from there that
-    /// start with `..`.
-    pub fn above_root(&self) -> impl Iterator<Item = &Path> {
-        [&self.images, &self.downloads, &self.links]
-            .into_iter()
-            .flatten()
-            .map(PathBuf::as_path)
-            .filter(|path| path.starts_with(".."))
-    }
-}
-
 /// What `doc` needs its library to declare.
 #[must_use]
 pub fn required_declarations(doc: &Document) -> RequiredDeclarations {
     RequiredDeclarations {
-        images: image_paths(doc, resolve_keeping_climb)
-            .into_iter()
-            .map(|(path, _)| path)
-            .collect(),
-        downloads: download_paths(doc, resolve_keeping_climb)
-            .into_iter()
-            .map(|(path, _)| path)
-            .collect(),
+        images: paths_from_root(image_paths(doc)),
+        downloads: paths_from_root(download_paths(doc)),
         links: plain_links(doc),
         diagrams: !disabled_diagrams(doc).is_empty(),
     }
+}
+
+/// The paths of `files`, one above the source root starting with `..`.
+fn paths_from_root(files: Vec<WrittenFile>) -> BTreeSet<PathBuf> {
+    files
+        .into_iter()
+        .map(|(path, _)| path.unwrap_or_else(AboveSourceRoot::into_path))
+        .collect()
 }
 
 /// What the Markdown links of `doc` to a path without a scheme name.
@@ -138,36 +167,38 @@ fn plain_links(doc: &Document) -> BTreeSet<PathBuf> {
             if let InlineNode::MarkdownLink(link) = inline
                 && let MarkdownTarget::Path(path) = &link.target
             {
-                paths.insert(resolve_keeping_climb(&path.path, &doc.path));
+                let path = resolve_from_document(&path.path, &doc.path);
+                paths.insert(path.unwrap_or_else(AboveSourceRoot::into_path));
             }
         }
     });
     paths
 }
 
-/// How a path written in a document, the second argument, is resolved.
-type Resolve = fn(&str, &str) -> PathBuf;
+/// A file that a document names, from the source root, and where it does.
+type WrittenFile = (Result<PathBuf, AboveSourceRoot>, Option<Span>);
 
 /// The project file each `.. image::`, `.. figure::`, `.. |name| image::` and
 /// image in a text of `doc` shows, with where it was written, once per place.
-fn image_paths(doc: &Document, resolve: Resolve) -> Vec<(PathBuf, Option<Span>)> {
+fn image_paths(doc: &Document) -> Vec<WrittenFile> {
     let mut files = WrittenFiles::default();
     for_each_image(doc, &mut |options, fallback| {
-        if let AssetUri::Document(written) = &options.uri {
-            files.add(resolve(written, &doc.path), options.span.or(fallback));
+        if let Some(path) = options.uri.resolve(&doc.path) {
+            files.add(path, options.span.or(fallback));
         }
     });
     files.paths
 }
 
 /// The project file each picture in `doc` written with `:loading: embed`
-/// shows, once each — the files whose bytes its page inlines.
+/// shows, once each — the files whose bytes its page inlines, or that one leads
+/// above the source root.
 ///
 /// An external URL is skipped: embedding one would mean fetching it, which
 /// the parser already reports. The build's `embed_assets` action reads these
 /// files; the language server asks which of them it could read.
 #[must_use]
-pub fn embedded_image_paths(doc: &Document) -> Vec<PathBuf> {
+pub fn embedded_image_paths(doc: &Document) -> Vec<Result<PathBuf, AboveSourceRoot>> {
     let mut paths = Vec::new();
     for_each_image(doc, &mut |options, _| {
         if options.loading == ImageLoading::Embed
@@ -225,12 +256,12 @@ fn for_each_image(doc: &Document, visit: &mut dyn FnMut(&ImageOptions, Option<Sp
 /// A Markdown link to a path without that scheme is not here: whether it means
 /// a file, only the index knows, and there it is a broken link when none is
 /// declared.
-fn download_paths(doc: &Document, resolve: Resolve) -> Vec<(PathBuf, Option<Span>)> {
+fn download_paths(doc: &Document) -> Vec<WrittenFile> {
     let mut files = WrittenFiles::default();
     let mut record = |inlines: &Vec<InlineNode>| {
         for inline in inline_nodes(inlines) {
             if let Some((path, span)) = named_download(inline) {
-                files.add(resolve(path, &doc.path), span);
+                files.add(resolve_from_document(path, &doc.path), span);
             }
         }
     };
@@ -272,13 +303,13 @@ fn named_download(inline: &InlineNode) -> Option<(&str, Option<Span>)> {
 /// Files a document names, in the order in which it does, each once per place.
 #[derive(Debug, Default)]
 struct WrittenFiles {
-    paths: Vec<(PathBuf, Option<Span>)>,
-    seen: BTreeSet<(PathBuf, Option<Span>)>,
+    paths: Vec<WrittenFile>,
+    seen: BTreeSet<WrittenFile>,
 }
 
 impl WrittenFiles {
     /// Adds `path`, written at `span`, unless it was added from there before.
-    fn add(&mut self, path: PathBuf, span: Option<Span>) {
+    fn add(&mut self, path: Result<PathBuf, AboveSourceRoot>, span: Option<Span>) {
         let entry = (path, span);
         if self.seen.insert(entry.clone()) {
             self.paths.push(entry);

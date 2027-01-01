@@ -3,12 +3,11 @@
 
 use std::collections::BTreeSet;
 use std::fs;
-use std::path::{Path, PathBuf};
+use std::path::Path;
 
 use rinx_ast::SourceFormat;
 
 use super::finding::ExportedFile;
-use super::module_bazel::MODULE_FILE;
 
 /// The files that make a directory a Bazel package of its own.
 const BUILD_FILES: [&str; 2] = ["BUILD", "BUILD.bazel"];
@@ -74,16 +73,6 @@ fn walk(directory: &Path, relative: &str, listing: &mut PackageListing) {
     }
 }
 
-/// The `MODULE.bazel` of the Bazel workspace holding `directory`: the
-/// nearest at or above it.
-#[must_use]
-pub(crate) fn enclosing_module(directory: &Path) -> Option<PathBuf> {
-    directory
-        .ancestors()
-        .map(|ancestor| ancestor.join(MODULE_FILE))
-        .find(|module| module.is_file())
-}
-
 /// How the package that holds `file`, a path in `workspace`, exports it — `None`
 /// for a file outside. That is the nearest package above the file, or the root of
 /// the workspace where none is.
@@ -119,6 +108,8 @@ pub(crate) fn relative_to(path: &Path, root: &Path) -> Option<String> {
 
 #[cfg(test)]
 mod tests {
+    use std::path::PathBuf;
+
     use super::*;
 
     fn temp_tree(name: &str, files: &[&str]) -> PathBuf {
@@ -184,18 +175,6 @@ mod tests {
             BTreeSet::from(["link".to_string()])
         );
         assert!(!listing.source_files.contains("link/a.rst"));
-    }
-
-    #[test]
-    fn test_enclosing_module_finds_the_nearest_module_above() {
-        // Given
-        let root = temp_tree("module", &["MODULE.bazel", "Doc/conf.py"]);
-
-        // When / Then
-        assert_eq!(
-            enclosing_module(&root.join("Doc")),
-            Some(root.join("MODULE.bazel"))
-        );
     }
 
     #[test]

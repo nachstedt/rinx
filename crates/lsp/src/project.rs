@@ -62,6 +62,7 @@ pub use discover::{
     DiscoveredProject, contains_conf, discover_projects, discover_projects_with, is_conf,
     is_visible_under, sources_under,
 };
+pub(crate) use discover::{MODULE_FILE, enclosing_module};
 pub use extension_profile::ExtensionProfiles;
 pub use index::{
     ChangedLink, DefinitionLocation, Definitions, IndexedDocument, LinkChange, Project,
@@ -74,7 +75,8 @@ pub use model::ProjectSettings;
 #[cfg(test)]
 pub use model::{LibraryModel, Listing};
 pub use model::{
-    Membership, PageFile, ParseSettings, Presentation, ProjectModel, ProjectSource, Splice,
+    Membership, PageFile, ParseSettings, Presentation, ProjectModel, ProjectSource, SourceLimit,
+    Splice,
 };
 #[cfg(test)]
 pub use references::LinkDestination;

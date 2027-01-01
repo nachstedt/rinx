@@ -37,6 +37,7 @@ mod tests {
         let index = "# Home\n\n```{include} ../part.md\n```\n\n\
                      ```{literalinclude} ../README.md\n```\n";
         let files = [
+            ("MODULE.bazel", ""),
             ("README.md", PAGE),
             ("part.md", PAGE),
             ("CHANGES.rst", "Title\n=====\n\n.. note::\n\n   Text\n"),
@@ -44,7 +45,10 @@ mod tests {
             ("docs/index.md", index),
         ];
         let (workspace, mut state) = scanned(name, &files);
-        for (file, text) in files.iter().filter(|(file, _)| !is_conf(Path::new(file))) {
+        for (file, text) in files[1..]
+            .iter()
+            .filter(|(file, _)| !is_conf(Path::new(file)))
+        {
             handle_notification(&mut state, workspace.open(file, text));
         }
         (workspace, state)

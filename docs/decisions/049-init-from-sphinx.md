@@ -95,11 +95,35 @@ since it runs Bazel wherever it is asked to.
 - a document that is no `.rst`;
 - an unconverted sphinx-needs construct.
 
-For a file outside the source root, the finding also names where the build
-looks for it, from the root of the workspace. In a package below that root, that is
-mostly where the file is, so the finding gives the label to declare. Only a path
-that climbs above the workspace, where the build's parser stops, needs a copy.
-For a Sphinx project, the editor resolves `..` on the disk, as Sphinx does.
+For a file outside `conf.py`'s directory but in the Bazel workspace, the finding
+gives the label to declare, since the build reads it by the same path. That is not
+true for a `/`-rooted one (`/../a.txt`): `/` is `conf.py`'s directory to Sphinx and
+the editor, but the workspace to a build, which refuses it (#422). A path that
+leads above the workspace is refused: no label can name the file. The finding then
+says to have the file below the source root and to change the path in the document.
+
+### A path above the source root is refused
+
+`rinx_ast::resolve_from_document` resolves the path of every file that a document
+names, and fails for one that leads above the source root, also for one that comes
+back (`../docs/a.png`), since nothing says what the root is called. Each construct
+reports it as it reports a missing file: the build fails, and no `.. noqa:` changes
+that. `image.above-source-root` and `download.above-source-root` are found while
+parsing, so a plain `rinx parse` has them too.
+
+The build used to drop each `..` above the root and read what was there, without a
+word. So a migration could copy the file into the root and leave the documents as
+they were, but a page could also show another file of that name. A wrong file is
+worse than an edited path, so the edit is now part of the migration. Names of
+documents (`:doc:`, toctrees) still stop at the root, as in Sphinx's
+`docname_join`; its `relfn2path`, for files, does not.
+
+The editor applies the rule to a Sphinx project too, before it is migrated. The
+root is then that of the build it would get: the enclosing Bazel workspace, or else
+`conf.py`'s directory. In an opened folder without a `conf.py`, it is the enclosing
+workspace, or else the directory of the nearest `conf.py` above, since the folder
+may be only a part of a project. Where there is neither, and for a document of no
+project, the root is unknown, and paths are followed on the disk.
 
 The settings only a migration needs (`project`, `version`/`release`,
 `html_domain_indices`, `pep_base_url`, `rfc_base_url`,
@@ -118,7 +142,7 @@ that document and the search page would be one file (ADR-053), and a finding
 says so.
 
 `init` never overwrites a file, and `--dry-run` reports without writing. The
-entity benchmark uses that to copy its outside sources in before migrating.
+entity benchmark uses that to bring its outside sources in before migrating.
 
 ## Consequences
 

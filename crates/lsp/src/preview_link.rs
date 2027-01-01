@@ -14,6 +14,7 @@
 use lsp_types::{TextDocumentIdentifier, Uri};
 use percent_encoding::percent_decode_str;
 use rinx_ast::SourceFormat;
+use rinx_renderer::ABOVE_SOURCE_ROOT;
 use serde::{Deserialize, Serialize};
 
 /// The request asking where a link of the preview leads.
@@ -61,7 +62,8 @@ pub enum PageHref {
         docname: String,
         fragment: Option<String>,
     },
-    /// A `:download:` file, at its path under the source root.
+    /// A `:download:` file, at its path from the source root, which starts with
+    /// `..` when it lies above.
     Download { source_relative: String },
 }
 
@@ -87,10 +89,14 @@ pub fn resolve_page_href(doc_path: &str, href: &str) -> Option<PageHref> {
     }
     let address = percent_decode_str(address).decode_utf8().ok()?;
     let path = join_normalized(doc_path, &address)?;
-    if let Some(source_relative) = path.strip_prefix("_downloads/") {
-        return Some(PageHref::Download {
-            source_relative: source_relative.to_string(),
-        });
+    if let Some(mut file) = path.strip_prefix("_downloads/") {
+        let mut source_relative = String::new();
+        while let Some((ABOVE_SOURCE_ROOT, below)) = file.split_once('/') {
+            source_relative.push_str("../");
+            file = below;
+        }
+        source_relative.push_str(file);
+        return Some(PageHref::Download { source_relative });
     }
     let docname = path.strip_suffix(".html")?;
     if docname == SourceFormat::docname(doc_path) {
@@ -178,6 +184,21 @@ mod tests {
 
         // Then
         assert_eq!(resolved, Some(document("index", None)));
+    }
+
+    #[test]
+    fn test_resolve_page_href_leads_to_a_download_above_the_source_root() {
+        // Given / When / Then
+        for (href, expected) in [
+            ("../_downloads/_above/_above/a.txt", "../../a.txt"),
+            ("../_downloads/b/_above/a.txt", "b/_above/a.txt"),
+        ] {
+            let source_relative = expected.to_string();
+            assert_eq!(
+                resolve_page_href("guide/intro.rst", href),
+                Some(PageHref::Download { source_relative })
+            );
+        }
     }
 
     #[test]

@@ -226,7 +226,6 @@ fn described(target: &ReferenceTarget) -> String {
 mod tests {
     use super::super::test_support::*;
     use super::*;
-    use std::collections::BTreeSet;
 
     use rinx_ast::TargetName;
 
@@ -241,7 +240,7 @@ mod tests {
             path,
             &parsed.document,
             &parsed.source_map,
-            BTreeSet::new(),
+            &crate::files::FileReads::default(),
             &crate::project::ProjectModel::folder(PathBuf::from("/work/docs")),
         )
     }

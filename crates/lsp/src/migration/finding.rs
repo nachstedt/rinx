@@ -62,14 +62,13 @@ pub enum MigrationFinding {
     /// fetching it.
     Inventory { name: String, base_url: String },
     /// A file a document reads, shows or links that lies outside `conf.py`'s
-    /// directory, so that no path in the package can name it.
+    /// directory, or that it names by a path leading out of it, so that no path
+    /// in the package can name it.
     OutsideSourceRoot {
         path: PathBuf,
-        /// Where the build looks for it, from the root of the workspace: a path
-        /// climbing above that stays there, as docutils' does not.
-        build_path: PathBuf,
-        /// The label that names it, when it is where the build looks. Otherwise
-        /// only a copy helps.
+        /// The label that names it in the Bazel workspace that has both. `None`
+        /// where the path leads above that workspace: the build refuses it, and
+        /// the document has to change.
         #[serde(skip_serializing_if = "Option::is_none")]
         label: Option<ExportedFile>,
     },
@@ -116,8 +115,8 @@ pub struct ExportedFile {
 }
 
 /// What to do about the file at `path`, outside the directory of `conf.py`, which
-/// the build looks for at `build_path` and which `label` names if it is there.
-fn outside_message(path: &Path, build_path: &Path, label: Option<&ExportedFile>) -> String {
+/// `label` names if it lies in the workspace.
+fn outside_message(path: &Path, label: Option<&ExportedFile>) -> String {
     let path = path.display();
     match label {
         Some(ExportedFile { package, name }) => format!(
@@ -126,9 +125,9 @@ fn outside_message(path: &Path, build_path: &Path, label: Option<&ExportedFile>)
              `//{package}` (create a BUILD.bazel there if it has none)"
         ),
         None => format!(
-            "{path} lies outside conf.py's directory, so the build cannot read it; copy it to {} \
-             in the root of the workspace, where the build looks for it, and declare it",
-            build_path.display()
+            "a document names {path} by a path that leads above the source root of the build, \
+             which refuses it; have the file below conf.py's directory, and change the path in the \
+             document"
         ),
     }
 }
@@ -216,11 +215,7 @@ impl MigrationFinding {
                 "intersphinx inventory `{name}` is not migrated; declare it as a pinned \
                  rinx_inventory for {base_url} in the site's `inventories`"
             ),
-            Self::OutsideSourceRoot {
-                path,
-                build_path,
-                label,
-            } => outside_message(path, build_path, label.as_ref()),
+            Self::OutsideSourceRoot { path, label } => outside_message(path, label.as_ref()),
             Self::MissingFile { path } => {
                 format!("{} does not exist, so it is not declared", path.display())
             }
@@ -308,22 +303,16 @@ mod tests {
     use super::*;
 
     #[test]
-    fn test_outside_message_gives_the_label_or_else_the_place_for_a_copy() {
+    fn test_outside_message_gives_the_label_or_else_says_to_change_the_path() {
         // Given
         let label = ExportedFile {
             package: "assets".to_string(),
             name: "a.png".to_string(),
         };
-        let message = |label| {
-            outside_message(
-                Path::new("/w/assets/a.png"),
-                Path::new("assets/a.png"),
-                label,
-            )
-        };
+        let message = |label| outside_message(Path::new("/w/assets/a.png"), label);
 
         // When
-        let (labelled, copied) = (message(Some(&label)), message(None));
+        let (labelled, refused) = (message(Some(&label)), message(None));
 
         // Then
         assert!(labelled.contains("`//assets:a.png`"), "{labelled}");
@@ -332,8 +321,9 @@ mod tests {
             "{labelled}"
         );
         assert!(
-            copied.contains("copy it to assets/a.png in the root of the workspace,"),
-            "{copied}"
+            refused.contains("/w/assets/a.png")
+                && refused.contains("change the path in the document"),
+            "{refused}"
         );
     }
 
@@ -387,7 +377,6 @@ mod tests {
         // Given
         let finding = MigrationFinding::OutsideSourceRoot {
             path: PathBuf::from("/x/a.txt"),
-            build_path: PathBuf::from("a.txt"),
             label: None,
         };
 
@@ -400,7 +389,6 @@ mod tests {
             serde_json::json!({
                 "kind": "outside-source-root",
                 "path": "/x/a.txt",
-                "build_path": "a.txt",
             })
         );
     }

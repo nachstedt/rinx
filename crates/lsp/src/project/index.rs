@@ -49,6 +49,7 @@ use super::model::{DEFAULT_ROOT_DOC, ProjectModel, ProjectSource};
 use super::references::{DocumentUses, Resolution, UseSite, UseTarget, html_link_to, resolve_uses};
 use super::strictness::Strictness;
 use super::symbols::{DocumentSymbols, SymbolCandidate};
+use crate::files::FileReads;
 use crate::files::reads_at_or_under;
 
 mod link_change;
@@ -67,6 +68,9 @@ pub struct IndexedDocument {
     /// Every file the document's latest parse read, so an edit to one of
     /// them re-analyses the document.
     pub reads: BTreeSet<PathBuf>,
+    /// Every file above the workspace that a directive names, which the parse
+    /// does not read: a migration says so.
+    pub refused_reads: BTreeSet<PathBuf>,
     /// What the document wrote that uses a definition, which no fold reads.
     pub uses: DocumentUses,
     /// What the document defines, as a workspace search lists it.
@@ -80,14 +84,14 @@ pub struct IndexedDocument {
 
 impl IndexedDocument {
     /// What the project records for `document`, the file at `path`, whose
-    /// parse left `source_map` beside it and read `reads`. `model` is the
+    /// parse left `source_map` beside it and asked for `reads`. `model` is the
     /// project's.
     #[must_use]
     pub fn of(
         path: PathBuf,
         document: &Document,
         source_map: &SourceMap,
-        reads: BTreeSet<PathBuf>,
+        reads: &FileReads,
         model: &ProjectModel,
     ) -> Self {
         // The server's loader names an included file by its absolute path, the
@@ -100,7 +104,8 @@ impl IndexedDocument {
             path,
             symbols: DocumentSymbols::of(document, &analysis),
             analysis,
-            reads,
+            reads: reads.paths.clone(),
+            refused_reads: reads.refused.clone(),
             uses: DocumentUses::of(document, source_map),
             constructs: DocumentConstructs::of(document, source_map),
             required: required_declarations(document),
@@ -463,7 +468,6 @@ impl Project {
             recorded.path == indexed.path
                 && recorded.reads == indexed.reads
                 && recorded.analysis.folds_like(&indexed.analysis)
-                && names_above_root_alike(&recorded.required, &indexed.required)
         });
         self.uses.remove(&doc_path);
         self.documents.insert(doc_path, indexed);
@@ -574,10 +578,9 @@ impl Project {
         let Some(fold) = self.fold.as_mut().filter(|it| !it.maybe_files.is_empty()) else {
             return;
         };
-        let above = files_above_root(&self.documents, &self.model);
         let paths = fold.maybe_files.iter();
         let linked: BTreeSet<String> = paths
-            .filter(|path| is_linked_file(path, &self.model, &above))
+            .filter(|path| is_linked_file(path, &self.model))
             .cloned()
             .collect();
         if linked != fold.index.linked_files {
@@ -831,8 +834,7 @@ fn fold_documents<'f>(
             &model.index_settings(root_doc),
             &model.settings.parse.schema,
         );
-        let above = files_above_root(documents, model);
-        build.link_files(|path| is_linked_file(path, model, &above));
+        build.link_files(|path| is_linked_file(path, model));
         let mut index = build.index;
         index
             .domain_indices
@@ -850,32 +852,10 @@ fn fold_documents<'f>(
     })
 }
 
-/// Whether two versions of a document lead to the same files above the source
-/// root. The analysis does not tell: in it, a path stops climbing at the root.
-/// Where one climbs further, the other files named count too, since one of
-/// them may keep its name ([`ProjectModel::files_above_root`]).
-fn names_above_root_alike(one: &RequiredDeclarations, other: &RequiredDeclarations) -> bool {
-    let stays_below = |required: &RequiredDeclarations| required.above_root().next().is_none();
-    one == other || (stays_below(one) && stays_below(other))
-}
-
-/// The files above the source root that any of `documents` names, by where the
-/// index has them ([`ProjectModel::files_above_root`]).
-fn files_above_root(
-    documents: &BTreeMap<String, IndexedDocument>,
-    model: &ProjectModel,
-) -> BTreeMap<PathBuf, PathBuf> {
-    documents
-        .iter()
-        .flat_map(|(doc_path, indexed)| model.files_above_root(doc_path, &indexed.required))
-        .collect()
-}
-
 /// Whether a Markdown link to `path`, which is no document, leads to a file:
-/// one the build declares or, where none does, one on the disk or `above` the
-/// source root.
-fn is_linked_file(path: &str, model: &ProjectModel, above: &BTreeMap<PathBuf, PathBuf>) -> bool {
-    model.serves_download(path, |file| file.is_file() || above.contains_key(file))
+/// one the build declares or, where none does, one on the disk.
+fn is_linked_file(path: &str, model: &ProjectModel) -> bool {
+    model.serves_download(path, Path::is_file)
 }
 
 /// `reported`, collected by the document each finding is about.

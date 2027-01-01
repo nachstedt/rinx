@@ -1,23 +1,85 @@
+//! How a path an author writes becomes one from the source root.
+
+use std::fmt;
 use std::path::{Component, Path, PathBuf};
 
-/// Normalizes a path, resolving `.` and `..` components.
+use crate::control_characters::escape_control_characters;
+
+/// Normalizes a path, resolving `.` and `..` components as POSIX does: a `..`
+/// that climbs above the start of a relative path stays at its front, and one
+/// at the root of the file system goes nowhere.
 #[must_use]
 pub fn normalize_path(path: &Path) -> PathBuf {
     let mut normalized = PathBuf::new();
     for component in path.components() {
         match component {
-            Component::ParentDir => {
-                normalized.pop();
-            }
             Component::CurDir => {}
+            Component::ParentDir => match normalized.components().next_back() {
+                Some(Component::Normal(_)) => {
+                    normalized.pop();
+                }
+                None | Some(Component::ParentDir) => normalized.push(component),
+                Some(_) => {}
+            },
             _ => normalized.push(component),
         }
     }
     normalized
 }
 
-/// Resolves a path an author wrote inside `doc_path` into a path from the
-/// source root.
+/// A path an author wrote that leads above the source root, where no build
+/// reads a file: no label of a repository names one outside of it.
+///
+/// One that climbs above the root and comes back (`../docs/a.png`) is such a
+/// path too, since nothing in the project says what its root is called.
+#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord)]
+pub struct AboveSourceRoot {
+    written: String,
+    path: PathBuf,
+}
+
+impl AboveSourceRoot {
+    /// For the file at `path` above the source root, which a file up there, such
+    /// as an entity schema, names without climbing itself.
+    #[must_use]
+    pub fn named_from_above(path: PathBuf) -> Self {
+        Self {
+            written: path.to_string_lossy().into_owned(),
+            path,
+        }
+    }
+
+    /// Where the path leads from the source root: normalized, starting with
+    /// `..`.
+    #[must_use]
+    pub fn path(&self) -> &Path {
+        &self.path
+    }
+
+    /// [`Self::path`], owned.
+    #[must_use]
+    pub fn into_path(self) -> PathBuf {
+        self.path
+    }
+}
+
+/// The path as written and what is wrong with it, to follow what it is for:
+/// `cannot read {}`, `image {}`.
+impl fmt::Display for AboveSourceRoot {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        write!(
+            formatter,
+            "'{}': the path leads above the source root, where no build reads a file — have the \
+             file below that root and change the path",
+            escape_control_characters(&self.written)
+        )
+    }
+}
+
+impl std::error::Error for AboveSourceRoot {}
+
+/// Resolves the path of a file that an author wrote inside `doc_path` into a
+/// path from the source root.
 ///
 /// docutils' rule, and the one every file-naming construct in this crate
 /// follows: a leading `/` means "from the source root", not "from the
@@ -29,51 +91,63 @@ pub fn normalize_path(path: &Path) -> PathBuf {
 /// Shared rather than reimplemented per construct because disagreement here is
 /// invisible and expensive: two phases resolving `../shared/logo.png`
 /// differently means one of them silently looks at the wrong file.
-#[must_use]
-pub fn resolve_from_document(written: &str, doc_path: &str) -> PathBuf {
-    if let Some(from_root) = written.strip_prefix('/') {
-        return normalize_path(Path::new(from_root));
+///
+/// A document named by an absolute path, or by one that itself starts with
+/// `..`, says nothing about where its source root is. A path relative to it
+/// then leads wherever it does on the disk.
+///
+/// # Errors
+///
+/// Fails for a path that leads above the source root, if only on its way.
+pub fn resolve_from_document(written: &str, doc_path: &str) -> Result<PathBuf, AboveSourceRoot> {
+    let path = normalize_path(&from_source_root(written, doc_path));
+    let is_above = |path: &Path| path.components().next() == Some(Component::ParentDir);
+    let knows_root = written.starts_with('/') || !is_above(&normalize_path(Path::new(doc_path)));
+    if knows_root && is_above(&path) {
+        return Err(AboveSourceRoot {
+            written: written.to_string(),
+            path,
+        });
     }
-    let directory = Path::new(doc_path)
-        .parent()
-        .unwrap_or_else(|| Path::new(""));
-    normalize_path(&directory.join(written))
+    Ok(path)
 }
 
-/// The path from the source root that an author wrote inside `doc_path`, as
-/// [`resolve_from_document`] gives it, but with the `..` that climb above that
-/// root, which it drops.
-///
-/// A build looks for no file here. This is for a source root that lies in a
-/// larger tree, such as the folder of a `conf.py` in a Bazel workspace: from it,
-/// the path leads to the file on the disk, and from the root of the tree
-/// ([`resolve_from_document`] again) to where the build looks.
+/// Resolves the name of a document that an author wrote inside `doc_path` into
+/// a path from the source root, at which it stops climbing: Sphinx's
+/// `docname_join`. A file's path does not stop there, so it is for
+/// [`resolve_from_document`].
 #[must_use]
-pub fn resolve_keeping_climb(written: &str, doc_path: &str) -> PathBuf {
-    let from_root = match written.strip_prefix('/') {
+pub fn resolve_document_name(written: &str, doc_path: &str) -> PathBuf {
+    normalize_path(&from_source_root(written, doc_path))
+        .components()
+        .filter(|component| *component != Component::ParentDir)
+        .collect()
+}
+
+/// `written` from the source root, its `.` and `..` left in it.
+fn from_source_root(written: &str, doc_path: &str) -> PathBuf {
+    match written.strip_prefix('/') {
         Some(from_root) => PathBuf::from(from_root),
         None => Path::new(doc_path)
             .parent()
             .unwrap_or_else(|| Path::new(""))
             .join(written),
-    };
-    let mut climbs = 0;
-    let mut below = Vec::new();
-    for component in from_root.components() {
-        match component {
-            Component::ParentDir if below.pop().is_none() => climbs += 1,
-            Component::Normal(_) => below.push(component),
-            _ => {}
-        }
     }
-    std::iter::repeat_n(Component::ParentDir, climbs)
-        .chain(below)
-        .collect()
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn test_a_file_named_from_above_is_called_by_its_path() {
+        // Given / When
+        let above = AboveSourceRoot::named_from_above(PathBuf::from("../cfg/a.txt"));
+
+        // Then
+        assert_eq!(above.path(), Path::new("../cfg/a.txt"));
+        assert!(above.to_string().starts_with("'../cfg/a.txt': the path"));
+    }
 
     #[test]
     fn test_normalize_path_basic() {
@@ -141,8 +215,8 @@ mod tests {
         let normalized3 = normalize_path(path3);
 
         // Then
-        assert_eq!(normalized1, std::path::PathBuf::from("a"));
-        assert_eq!(normalized2, std::path::PathBuf::from("b"));
+        assert_eq!(normalized1, std::path::PathBuf::from("../a"));
+        assert_eq!(normalized2, std::path::PathBuf::from("../b"));
         assert_eq!(normalized3, std::path::PathBuf::from("/a"));
     }
     #[test]
@@ -152,25 +226,74 @@ mod tests {
         assert_eq!(normalize_path(Path::new("a/b/c")), PathBuf::from("a/b/c"));
 
         // Edge cases with excessive ParentDir
-        assert_eq!(normalize_path(Path::new("..")), PathBuf::from(""));
-        assert_eq!(normalize_path(Path::new("a/../../b")), PathBuf::from("b"));
-        assert_eq!(normalize_path(Path::new("../a/b")), PathBuf::from("a/b"));
+        assert_eq!(normalize_path(Path::new("..")), PathBuf::from(".."));
+        assert_eq!(
+            normalize_path(Path::new("a/../../../b")),
+            PathBuf::from("../../b")
+        );
+        assert_eq!(normalize_path(Path::new("a/..")), PathBuf::from(""));
     }
 
     #[test]
-    fn test_resolve_keeping_climb_drops_none_above_the_root() {
-        // Given / When / Then
+    fn test_resolve_from_document_refuses_what_leads_above_the_source_root() {
+        // Given / When / Then — the last two come back into a folder that
+        // only looks like the root
         for (written, doc_path, expected) in [
             ("../a.txt", "index.md", "../a.txt"),
+            ("../a.txt", "./index.md", "../a.txt"),
             ("../../x/./a.txt", "guide/index.md", "../x/a.txt"),
             ("/../a.txt", "guide/index.md", "../a.txt"),
+            ("/../a.txt", "/work/docs/index.md", "../a.txt"),
             ("x/../../../a.txt", "index.md", "../../a.txt"),
-            ("../a.txt", "guide/index.md", "a.txt"),
-            ("/a.txt", "guide/index.md", "a.txt"),
-            ("", "index.md", ""),
+            ("..", "index.md", ".."),
+            ("../docs/a.txt", "index.md", "../docs/a.txt"),
+            ("../../guide/a.txt", "guide/index.md", "../guide/a.txt"),
+        ] {
+            let above = resolve_from_document(written, doc_path).expect_err(written);
+            assert_eq!(above.path(), Path::new(expected), "{written} in {doc_path}");
+            assert!(above.to_string().starts_with(&format!("'{written}': ")));
+            assert_eq!(above.into_path(), PathBuf::from(expected));
+        }
+    }
+
+    #[test]
+    fn test_resolve_from_document_follows_the_disk_where_the_root_is_unknown() {
+        // Given / When / Then
+        for (written, doc_path, expected) in [
+            ("../a.txt", "/work/docs/index.md", "/work/a.txt"),
+            ("../../../../a.txt", "/work/docs/index.md", "/a.txt"),
+            ("a.txt", "../docs/index.md", "../docs/a.txt"),
+            ("../../a.txt", "../docs/index.md", "../../a.txt"),
         ] {
             assert_eq!(
-                resolve_keeping_climb(written, doc_path),
+                resolve_from_document(written, doc_path),
+                Ok(PathBuf::from(expected)),
+                "{written} in {doc_path}"
+            );
+        }
+    }
+
+    #[test]
+    fn test_above_source_root_is_told_on_one_line() {
+        // Given
+        let above = resolve_from_document("../a\nb", "index.rst").expect_err("above");
+
+        // When / Then
+        assert!(above.to_string().starts_with("'../a\\nb': "), "{above}");
+    }
+
+    #[test]
+    fn test_resolve_document_name_stops_at_the_source_root() {
+        // Given / When / Then
+        for (written, doc_path, expected) in [
+            ("../setup", "index.rst", "setup"),
+            ("../../../a/setup", "guide/index.rst", "a/setup"),
+            ("/../setup", "guide/index.rst", "setup"),
+            ("../setup", "guide/index.rst", "setup"),
+            ("setup", "guide/index.rst", "guide/setup"),
+        ] {
+            assert_eq!(
+                resolve_document_name(written, doc_path),
                 PathBuf::from(expected),
                 "{written} in {doc_path}"
             );
@@ -183,7 +306,7 @@ mod tests {
         let resolved = resolve_from_document("logo.png", "guide/intro.rst");
 
         // Then
-        assert_eq!(resolved, PathBuf::from("guide/logo.png"));
+        assert_eq!(resolved, Ok(PathBuf::from("guide/logo.png")));
     }
 
     #[test]
@@ -192,7 +315,7 @@ mod tests {
         let resolved = resolve_from_document("/shared/logo.png", "guide/intro.rst");
 
         // Then
-        assert_eq!(resolved, PathBuf::from("shared/logo.png"));
+        assert_eq!(resolved, Ok(PathBuf::from("shared/logo.png")));
     }
 
     #[test]
@@ -201,7 +324,7 @@ mod tests {
         let resolved = resolve_from_document("../shared/logo.png", "guide/intro.rst");
 
         // Then
-        assert_eq!(resolved, PathBuf::from("shared/logo.png"));
+        assert_eq!(resolved, Ok(PathBuf::from("shared/logo.png")));
     }
 
     #[test]
@@ -210,6 +333,6 @@ mod tests {
         let resolved = resolve_from_document("logo.png", "index.rst");
 
         // Then
-        assert_eq!(resolved, PathBuf::from("logo.png"));
+        assert_eq!(resolved, Ok(PathBuf::from("logo.png")));
     }
 }

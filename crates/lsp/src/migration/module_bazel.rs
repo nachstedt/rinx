@@ -7,9 +7,6 @@
 //! build names each document, and resolves each `/`-rooted path, from where
 //! Sphinx does.
 
-/// The file declaring a Bazel module.
-pub(crate) const MODULE_FILE: &str = "MODULE.bazel";
-
 /// The module name a project whose own name makes none gets.
 const FALLBACK_MODULE_NAME: &str = "docs";
 

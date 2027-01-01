@@ -16,12 +16,12 @@ fn test_image_paths_resolve_against_the_document() {
     );
 
     // When
-    let paths = image_paths(&doc, resolve_from_document);
+    let paths = image_paths(&doc);
 
     // Then
     assert_eq!(
         paths,
-        [(PathBuf::from("guide/images/logo.png"), Some(span_on(2)))]
+        [(Ok(PathBuf::from("guide/images/logo.png")), Some(span_on(2)))]
     );
 }
 
@@ -37,7 +37,7 @@ fn test_image_paths_skip_an_external_url() {
     );
 
     // When / Then
-    assert!(image_paths(&doc, resolve_from_document).is_empty());
+    assert!(image_paths(&doc).is_empty());
 }
 
 #[test]
@@ -60,14 +60,14 @@ fn test_image_paths_find_a_figure_and_a_substitution_image() {
     );
 
     // When
-    let paths = image_paths(&doc, resolve_from_document);
+    let paths = image_paths(&doc);
 
     // Then — the definition's own line stands in for the image's
     assert_eq!(
         paths,
         [
-            (PathBuf::from("logo.png"), Some(span_on(1))),
-            (PathBuf::from("biohazard.png"), Some(span_on(5))),
+            (Ok(PathBuf::from("logo.png")), Some(span_on(1))),
+            (Ok(PathBuf::from("biohazard.png")), Some(span_on(5))),
         ]
     );
 }
@@ -100,10 +100,10 @@ fn test_image_paths_find_an_image_in_a_text_at_any_depth() {
     );
 
     // When
-    let paths = image_paths(&doc, resolve_from_document);
+    let paths = image_paths(&doc);
 
     // Then
-    let a = PathBuf::from("guide/a.png");
+    let a = Ok(PathBuf::from("guide/a.png"));
     assert_eq!(
         paths,
         [(a.clone(), Some(span_on(1))), (a, Some(span_on(3)))]
@@ -118,15 +118,15 @@ fn test_image_paths_find_a_substituted_image_once_where_it_is_defined() {
     let doc = rinx_parser::parse("page.rst", source, &ctx).document;
 
     // When
-    let paths = image_paths(&doc, resolve_from_document);
+    let paths = image_paths(&doc);
 
     // Then
     let [(path, Some(span))] = paths.as_slice() else {
         panic!("one image at its place: {paths:?}");
     };
     assert_eq!(
-        (path.as_path(), span.start.line),
-        (Path::new("logo.png"), 3)
+        (path.as_deref(), span.start.line),
+        (Ok(Path::new("logo.png")), 3)
     );
 }
 
@@ -141,7 +141,7 @@ fn test_embedded_image_paths_find_an_image_in_a_text() {
     let doc = document("index.md", vec![Node::paragraph(text)]);
 
     // When / Then
-    assert_eq!(embedded_image_paths(&doc), [PathBuf::from("logo.png")]);
+    assert_eq!(embedded_image_paths(&doc), [Ok(PathBuf::from("logo.png"))]);
 }
 
 #[test]
@@ -158,7 +158,7 @@ fn test_embedded_image_paths_resolve_against_the_document() {
     let paths = embedded_image_paths(&doc);
 
     // Then
-    assert_eq!(paths, [PathBuf::from("guide/logo.svg")]);
+    assert_eq!(paths, [Ok(PathBuf::from("guide/logo.svg"))]);
 }
 
 #[test]
@@ -213,9 +213,9 @@ fn test_embedded_image_paths_find_a_figure_a_substitution_and_a_nested_image() {
     assert_eq!(
         paths,
         [
-            PathBuf::from("figure.svg"),
-            PathBuf::from("logo.svg"),
-            PathBuf::from("nested.svg"),
+            Ok(PathBuf::from("figure.svg")),
+            Ok(PathBuf::from("logo.svg")),
+            Ok(PathBuf::from("nested.svg")),
         ]
     );
 }
@@ -232,5 +232,5 @@ fn test_embedded_image_paths_list_one_image_once() {
     );
 
     // When / Then — both resolve to the same project path
-    assert_eq!(embedded_image_paths(&doc), [PathBuf::from("logo.svg")]);
+    assert_eq!(embedded_image_paths(&doc), [Ok(PathBuf::from("logo.svg"))]);
 }

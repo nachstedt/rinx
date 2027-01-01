@@ -20,7 +20,7 @@ use std::path::PathBuf;
 
 use serde::{Deserialize, Serialize};
 
-use crate::path_normalization::resolve_from_document;
+use crate::path_normalization::{AboveSourceRoot, resolve_from_document};
 
 /// Whether `raw` names a resource outside this project.
 ///
@@ -76,14 +76,15 @@ impl AssetUri {
     }
 
     /// This URI as a path from the source root, given the document that wrote
-    /// it. `None` for [`Self::External`], which names no project file.
+    /// it, or that it leads above that root. `None` for [`Self::External`],
+    /// which names no project file.
     ///
     /// A leading `/` means "from the source root" in docutils, not "from the
     /// filesystem root"; anything else resolves against the directory holding
     /// `doc_path`. `..` components are resolved here, so the result is a key
     /// the bundler, the validator and the renderer all agree on.
     #[must_use]
-    pub fn resolve(&self, doc_path: &str) -> Option<PathBuf> {
+    pub fn resolve(&self, doc_path: &str) -> Option<Result<PathBuf, AboveSourceRoot>> {
         let Self::Document(written) = self else {
             return None;
         };
@@ -164,7 +165,7 @@ mod tests {
         let resolved = uri.resolve("guide/intro.rst");
 
         // Then
-        assert_eq!(resolved, Some(PathBuf::from("guide/images/logo.png")));
+        assert_eq!(resolved, Some(Ok(PathBuf::from("guide/images/logo.png"))));
     }
 
     #[test]
@@ -176,7 +177,7 @@ mod tests {
         let resolved = uri.resolve("index.rst");
 
         // Then
-        assert_eq!(resolved, Some(PathBuf::from("logo.png")));
+        assert_eq!(resolved, Some(Ok(PathBuf::from("logo.png"))));
     }
 
     #[test]
@@ -188,7 +189,22 @@ mod tests {
         let resolved = uri.resolve("deep/nested/page.rst");
 
         // Then
-        assert_eq!(resolved, Some(PathBuf::from("shared/logo.png")));
+        assert_eq!(resolved, Some(Ok(PathBuf::from("shared/logo.png"))));
+    }
+
+    #[test]
+    fn test_resolve_refuses_a_file_above_the_source_root() {
+        // Given
+        let uri = AssetUri::new("../logo.png");
+
+        // When
+        let resolved = uri.resolve("index.rst").expect("a project file");
+
+        // Then
+        assert_eq!(
+            resolved.map_err(AboveSourceRoot::into_path),
+            Err(PathBuf::from("../logo.png"))
+        );
     }
 
     #[test]
@@ -200,7 +216,7 @@ mod tests {
         let resolved = uri.resolve("guide/intro.rst");
 
         // Then
-        assert_eq!(resolved, Some(PathBuf::from("shared/logo.png")));
+        assert_eq!(resolved, Some(Ok(PathBuf::from("shared/logo.png"))));
     }
 
     #[test]

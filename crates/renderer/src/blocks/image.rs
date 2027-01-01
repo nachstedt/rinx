@@ -9,7 +9,10 @@
 
 use std::fmt::Write as _;
 
-use rinx_ast::{AssetUri, ImageAlign, ImageLoading, ImageOptions, ImageTarget};
+use rinx_ast::{
+    AboveSourceRoot, AssetUri, ImageAlign, ImageLoading, ImageOptions, ImageTarget,
+    resolve_from_document,
+};
 
 use crate::RenderCtx;
 use crate::image_error::ImageError;
@@ -32,11 +35,14 @@ fn image_src(options: &ImageOptions, ctx: &mut RenderCtx) -> String {
         return options.uri.as_written().to_string();
     };
 
-    let Some(resolved) = options.uri.resolve(ctx.original_doc_path) else {
-        // Unreachable for a `Document` URI, but falling back to the written
-        // text keeps a `src` pointing somewhere plausible either way.
-        return written.clone();
+    // The build refused one above the source root while parsing; the editor's
+    // locator knows whether its project can reach it.
+    let resolved = resolve_from_document(written, ctx.original_doc_path);
+    let hint = match &resolved {
+        Ok(_) => " — in a Bazel build, add the file to the library's images attribute",
+        Err(_) => "",
     };
+    let resolved = resolved.unwrap_or_else(AboveSourceRoot::into_path);
 
     if options.loading == ImageLoading::Embed {
         if let Some(data_uri) = ctx.embedded_assets.get(&resolved) {
@@ -45,8 +51,8 @@ fn image_src(options: &ImageOptions, ctx: &mut RenderCtx) -> String {
         ctx.image_errors.push(ImageError {
             uri: written.clone(),
             message: format!(
-                "the bytes for '{written}' were not available to embed, so it is linked instead \
-                 — in a Bazel build, add the file to the library's images attribute"
+                "the bytes for '{written}' were not available to embed, so it is linked \
+                 instead{hint}"
             ),
             span: options.span,
         });

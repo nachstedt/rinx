@@ -662,6 +662,15 @@ diagnostic_codes! {
     /// the site. Fails the build: the page would otherwise show a broken
     /// picture.
     ImageUndeclared => "image.undeclared",
+    /// A `.. image::`, `.. figure::`, `.. |name| image::` or Markdown image
+    /// whose path leads above the source root (`../logo.png` in a page at the
+    /// root), where no build reads a file. Move the file below the root and
+    /// change the path. Fails the build, and no `.. noqa:` suppresses it: the
+    /// page would show a broken picture, or another one of that name.
+    ImageAboveSourceRoot => "image.above-source-root",
+    /// A `:download:` or a Markdown link to a `path:` that leads above the
+    /// source root, as ``image.above-source-root`` is for a picture.
+    DownloadAboveSourceRoot => "download.above-source-root",
 
     /// Content of a `{figure-md}` that is not one image and, below it, one
     /// paragraph as its caption. The directive is shown as written.

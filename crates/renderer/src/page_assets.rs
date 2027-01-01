@@ -17,8 +17,9 @@ use crate::EmbeddedAssets;
 /// Where a page finds an authored image, when not in the site's `_images/`.
 pub trait ImageLocator {
     /// The address of the image at `resolved` — its path from the source
-    /// root, as [`rinx_ast::AssetUri::resolve`] returns it — or `None` to
-    /// link it into `_images/` as the build does.
+    /// root, as [`rinx_ast::AssetUri::resolve`] returns it, or starting with
+    /// `..` when it leads above that root — or `None` to link it into
+    /// `_images/` as the build does.
     fn image_href(&self, resolved: &Path) -> Option<String>;
 }
 

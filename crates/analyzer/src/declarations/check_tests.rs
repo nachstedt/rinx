@@ -78,6 +78,59 @@ fn test_undeclared_assets_does_not_take_an_image_for_a_download() {
 }
 
 #[test]
+fn test_assets_above_root_reports_each_at_its_construct_and_nothing_else_does() {
+    // Given — a picture and a download above, whose namesakes the site bundles
+    let doc = document(
+        "guide/intro.rst",
+        vec![
+            Node::directive(Directive::Image(Box::new(image("../../logo.png", 1)))),
+            Node::directive(Directive::Image(Box::new(image("../logo.png", 2)))),
+            Node::paragraph(vec![download("/../a.csv", 3), download("/a.csv", 4)]),
+        ],
+    );
+    let bundled = Bundled {
+        images: vec!["logo.png"],
+        downloads: vec!["a.csv"],
+    };
+
+    // When
+    let found = assets_above_root(&doc, &|_| false);
+
+    // Then
+    assert_eq!(
+        codes(&found),
+        [
+            DiagnosticCode::ImageAboveSourceRoot,
+            DiagnosticCode::DownloadAboveSourceRoot
+        ]
+    );
+    assert_eq!(lines(&found), [1, 3]);
+    assert!(
+        found[0].message.starts_with("image '../../logo.png': "),
+        "{found:?}"
+    );
+    assert!(undeclared_assets(&doc, &bundled).is_empty());
+}
+
+#[test]
+fn test_assets_above_root_leaves_out_what_the_build_reaches() {
+    // Given — pages one folder below the root of their build
+    let doc = document(
+        "index.rst",
+        vec![Node::paragraph(vec![
+            download("../a.csv", 1),
+            download("../../a.csv", 2),
+        ])],
+    );
+
+    // When
+    let found = assets_above_root(&doc, &|above| above.path() == Path::new("../a.csv"));
+
+    // Then
+    assert_eq!(lines(&found), [2]);
+}
+
+#[test]
 fn test_disabled_diagrams_reports_each_diagram_at_its_own_line() {
     // Given — one at top level and one nested in an admonition
     let uml = |source, line| {

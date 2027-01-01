@@ -33,8 +33,10 @@ const MOST_FILES: usize = 1000;
 /// names `directory`, sorted, a directory with a `/` behind its name. None are
 /// listed outside of the source root, nor hidden ones.
 pub(super) fn files_in(source_root: &Path, doc_path: &str, directory: &str) -> Vec<String> {
-    let inside = resolve_from_document(directory, doc_path);
-    if inside.is_absolute() || inside.starts_with("..") {
+    let Ok(inside) = resolve_from_document(directory, doc_path) else {
+        return Vec::new();
+    };
+    if inside.is_absolute() {
         return Vec::new();
     }
     let Ok(entries) = std::fs::read_dir(source_root.join(inside)) else {
@@ -353,7 +355,8 @@ mod tests {
         assert_eq!(listed(""), ["b.md", "img/"]);
         assert_eq!(listed("img/"), ["x.png"]);
         assert_eq!(listed("/"), ["a/", "c.txt"]);
-        assert_eq!(listed("../../"), listed("/"));
+        assert_eq!(listed("../"), listed("/"));
+        assert_eq!(listed("../../"), Vec::<String>::new());
         assert_eq!(listed("none/"), Vec::<String>::new());
     }
 }

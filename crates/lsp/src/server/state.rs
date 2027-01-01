@@ -48,7 +48,6 @@ use lsp_types::{
     FileEvent, FileSystemWatcher, FoldingRange, GlobPattern, GotoDefinitionResponse, Hover, Range,
     Registration, RegistrationParams, SemanticTokens, Uri,
 };
-use rinx_analyzer::required_declarations;
 use rinx_ast::{DiagnosticCode, EntityId, SourceFormat, TargetName, find_docname};
 use rinx_index::DefinitionKey;
 use rinx_renderer::{Destination, ReferenceResolver, ReferenceTarget};
@@ -705,14 +704,14 @@ impl ServerState {
             .declarations
             .as_ref()
             .map(|declared| Arc::clone(&declared.bundled));
-        let above_root = model.files_above_root(&document.path, &required_declarations(document));
+        let limit = model.settings.parse.limit.clone();
         let settings = PreviewSettings {
             config: &config,
             schema: &schema,
             presentation: &presentation,
             bundled: bundled.as_deref(),
             source_root: &source_root,
-            above_root: &above_root,
+            limit: &limit,
             resources: resource_root.map(|address| ResourceRoot::new(address, &self.folders)),
             read_image: &|path: &Path| std::fs::read(path),
             file_modified: &|path: &Path| std::fs::metadata(path)?.modified(),
@@ -762,14 +761,9 @@ impl ServerState {
                 })
             }
             (PageHref::Download { source_relative }, Some(project)) => {
-                let path = project.root().join(source_relative);
-                let above_root = project
-                    .model()
-                    .files_above_root(&document.path, &required_declarations(document));
-                let path = above_root.get(&path).cloned().unwrap_or(path);
-                path.is_file()
-                    .then(|| file_uri(&path))
-                    .flatten()
+                let path = project.model().file_at(Path::new(&source_relative));
+                path.filter(|path| path.is_file())
+                    .and_then(|path| file_uri(&path))
                     .map(|uri| PreviewLinkResult {
                         kind: PreviewLinkKind::File,
                         uri,
@@ -1531,7 +1525,7 @@ impl ServerState {
                 path,
                 &parsed.document,
                 &parsed.source_map,
-                parsed.reads.paths.clone(),
+                &parsed.reads,
                 project.model(),
             );
             project.record(doc_path, indexed);

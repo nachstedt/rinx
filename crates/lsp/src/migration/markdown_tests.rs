@@ -455,7 +455,8 @@ fn test_the_dropped_file_of_a_pair_declares_nothing() {
 
 #[test]
 fn test_a_link_to_a_file_outside_the_directory_is_named() {
-    // Given — a file above, one that is not there, a directory, and a way back in
+    // Given — a file above, one that is not there, a directory, and a way back
+    // in, which the build does not take either
     let outside = temp_tree("linked_outside", &[("LICENSE.txt", "MIT\n")]);
     let root = temp_tree(
         "links_out",
@@ -477,11 +478,8 @@ fn test_a_link_to_a_file_outside_the_directory_is_named() {
     // Then
     assert_eq!(
         plan.findings,
-        [MigrationFinding::OutsideSourceRoot {
-            path: outside.join("LICENSE.txt"),
-            build_path: "rinx_lsp_init_linked_outside/LICENSE.txt".into(),
-            label: None,
-        }]
+        [outside.join("LICENSE.txt"), root.join("index.md")]
+            .map(|path| MigrationFinding::OutsideSourceRoot { path, label: None })
     );
     assert!(!created(&plan, &root, "BUILD.bazel").contains("downloads"));
 }
@@ -511,36 +509,48 @@ fn test_the_prolog_is_no_document_where_txt_files_are() {
 }
 
 #[test]
-fn test_a_linked_file_copied_to_where_the_build_looks_is_declared_alone() {
-    // Given — the copy helps at the root of a module, not in a package below it
+fn test_each_file_named_by_a_path_out_of_the_module_is_reported() {
+    // Given — no path of them is one the build takes, whether the file has a
+    // namesake inside (`a.png`) or lies inside itself (`b.csv`)
     let files = [
-        ("LICENSE.txt", "MIT\n"),
-        ("docs/LICENSE.txt", "MIT\n"),
+        ("a.png", ""),
+        ("docs/a.png", ""),
+        ("docs/b.csv", ""),
+        ("c.txt", ""),
+        ("d.rst", ""),
         ("docs/conf.py", "extensions = ['myst_parser']\n"),
-        ("docs/index.md", "# Home\n\n[License](../LICENSE.txt)\n"),
+        (
+            "docs/index.md",
+            "# Home\n\n![a](../a.png) [b](path:../docs/b.csv) [c](../c.txt) ![gone](../gone.png)\n\n\
+             ```{include} ../d.rst\n```\n",
+        ),
     ];
-    let alone = temp_tree("copied_alone", &files);
-    let module = ("MODULE.bazel", "module(name = \"m\")\n");
-    let below = temp_tree("copied_below", &[&files[..], &[module]].concat());
+    let top = temp_tree("out_of_module", &files);
 
     // When
-    let plans = [&alone, &below].map(|top| plan(&top.join("docs")));
+    let plan = plan(&top.join("docs"));
 
     // Then
-    let build = created(&plans[0], &alone.join("docs"), "BUILD.bazel");
-    assert!(build.contains("downloads = [\"LICENSE.txt\"]"), "{build}");
-    assert_eq!(plans[0].findings, []);
+    let outside = |name: &str| MigrationFinding::OutsideSourceRoot {
+        path: top.join(name),
+        label: None,
+    };
     assert_eq!(
-        plans[1].findings,
-        [MigrationFinding::OutsideSourceRoot {
-            path: below.join("LICENSE.txt"),
-            build_path: "LICENSE.txt".into(),
-            label: Some(ExportedFile {
-                package: String::new(),
-                name: "LICENSE.txt".into(),
-            }),
-        }]
+        plan.findings,
+        [
+            outside("a.png"),
+            outside("c.txt"),
+            outside("d.rst"),
+            outside("docs/b.csv"),
+            MigrationFinding::MissingFile {
+                path: top.join("gone.png")
+            },
+        ]
     );
+    let build = created(&plan, &top.join("docs"), "BUILD.bazel");
+    for attribute in ["images", "downloads", "parse_data"] {
+        assert!(!build.contains(attribute), "{build}");
+    }
 }
 
 #[test]

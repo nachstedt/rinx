@@ -106,6 +106,8 @@ Parses a set of documents, in reStructuredText or :ref:`Markdown
        ``.. literalinclude::`` splice in, the diagram a ``.. uml::`` names, and
        the templates a Jinja ``{% include %}`` reads. A path resolves relative to the file the
        directive is written in, or to the source root with a leading ``/``.
+       One that leads above the source root, which is the root of the workspace,
+       fails the build, here as in ``images`` and ``downloads``.
        A file a Bazel rule generates is named by its path in the workspace,
        as if it lay beside its source.
        A document included this way must not also be in ``srcs``, or it
