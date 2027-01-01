@@ -19,7 +19,7 @@ use rinx_index::{ExternalInventory, ProjectIndex};
 use rinx_renderer::{InventoryEntryTypes, inventory_entry_types};
 
 use crate::completion::doc_name::{
-    absolute_doc_name, path_in_repository, relative_doc_name, relative_path,
+    absolute_doc_name, absolute_path, relative_doc_name, relative_path,
 };
 
 /// One target a role's text may be completed with.
@@ -146,12 +146,13 @@ fn document_names(index: &ProjectIndex) -> BTreeSet<&String> {
     index.documents.iter().chain(titled).collect()
 }
 
-/// Every document a path in the asking one leads to, named as it reads it.
+/// Every document a path in the asking one leads to, named as it reads it: one of
+/// another module with the name of that.
 fn documents(index: &ProjectIndex, asking: &Asking<'_>, found: &mut Vec<Candidate>) {
     found.extend(document_names(index).into_iter().filter_map(|target| {
-        let absolute = absolute_doc_name(asking.doc_path, target)?;
-        let name = if asking.absolute {
-            absolute
+        let is_near = index.written_in(asking.doc_path).is_near(target);
+        let name = if asking.absolute || !is_near {
+            absolute_doc_name(index.written_in(asking.doc_path), target)?
         } else {
             relative_doc_name(asking.doc_path, target)
         };
@@ -177,7 +178,7 @@ fn link_targets(
         }
         MarkdownTarget::Document(_) | MarkdownTarget::Path(_) => {
             if let Some((path, _)) = asking.typed.split_once('#') {
-                if let Ok(named) = resolve_from_document(path, asking.doc_path)
+                if let Ok(named) = resolve_from_document(path, index.written_in(asking.doc_path))
                     && let Some(document) = index.find_document(&named.to_string_lossy())
                 {
                     let before = format!("{path}#");
@@ -220,9 +221,9 @@ fn labels_of(index: &ProjectIndex, doc_path: &str, before: &str, found: &mut Vec
 /// as a link names it.
 fn document_paths(index: &ProjectIndex, asking: &Asking<'_>, found: &mut Vec<Candidate>) {
     found.extend(document_names(index).into_iter().filter_map(|target| {
-        let in_repository = path_in_repository(asking.doc_path, target)?;
-        let path = if asking.absolute {
-            format!("/{in_repository}")
+        let is_near = index.written_in(asking.doc_path).is_near(target);
+        let path = if asking.absolute || !is_near {
+            absolute_path(index.written_in(asking.doc_path), target)?
         } else {
             relative_path(asking.doc_path, target)
         };
@@ -453,6 +454,29 @@ mod tests {
             absolute: false,
             typed: "",
         }
+    }
+
+    #[test]
+    fn test_a_document_of_another_module_is_named_with_its_name() {
+        // Given
+        let mut index = ProjectIndex::default();
+        for doc in ["guide/a.md", "_external/extdocs/b.md"] {
+            index.documents.insert(doc.to_string());
+        }
+        let target = || MarkdownTarget::Path(rinx_ast::FragmentedPath::new(""));
+        let (mut names, mut paths) = (Vec::new(), Vec::new());
+
+        // When
+        documents(&index, &asking(), &mut names);
+        for typed in ["", "/"] {
+            paths.push(link_forms(target(), typed, &index).concat());
+        }
+
+        // Then
+        let names: Vec<_> = names.into_iter().flat_map(|found| found.forms).collect();
+        assert_eq!(names, ["extdocs:/b", "a"]);
+        assert_eq!(paths[0], ["extdocs:/b.md", "a.md"]);
+        assert_eq!(paths[1], ["extdocs:/b.md", "/guide/a.md"]);
     }
 
     /// What a link of the kind of `target` in `asking` may name, by its spellings.

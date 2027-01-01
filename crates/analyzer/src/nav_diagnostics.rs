@@ -48,7 +48,8 @@ pub(super) fn collect_nav_diagnostics(
 
     for (owner, toctrees) in &index.toctrees {
         for placed in toctrees {
-            let (targets, unmatched) = expand_toctree(&placed.toctree, owner, &universe);
+            let (targets, unmatched) =
+                expand_toctree(&placed.toctree, index.written_in(owner), &universe);
 
             for entry in unmatched {
                 by_document
@@ -142,9 +143,10 @@ fn unmatched_diagnostic(entry: &UnmatchedEntry) -> Diagnostic {
             format!("Toctree glob '{}' matched no document", entry.text),
         ),
     };
-    let message = match &entry.other_format {
-        Some(other) => format!("{what}: {}.", other.advice()),
-        None => format!("{what}."),
+    let message = match (&entry.path_fault, &entry.other_format) {
+        (Some(fault), _) => format!("{what}: {}.", fault.message()),
+        (None, Some(other)) => format!("{what}: {}.", other.advice()),
+        (None, None) => format!("{what}."),
     };
     Diagnostic::at(code, message, entry.span)
         .naming(entry.other_format.iter().map(|other| &other.doc_path))
@@ -242,6 +244,7 @@ mod tests {
             kind: UnmatchedKind::MissingDocument,
             text: "gone".to_string(),
             resolved: "gone".to_string(),
+            path_fault: None,
             other_format: None,
             span: None,
         };

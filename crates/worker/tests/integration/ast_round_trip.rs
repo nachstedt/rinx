@@ -58,8 +58,11 @@ impl DiskFiles {
 
 impl ParseFileLoader for DiskFiles {
     fn load(&self, path: &str, relative_to: Option<&str>) -> Result<LoadedFile, String> {
-        let resolved = rinx_ast::resolve_from_document(path, relative_to.unwrap_or(&self.document))
-            .map_err(|above| above.to_string())?;
+        let resolved = rinx_ast::resolve_from_document(
+            path,
+            rinx_ast::WrittenIn::new(relative_to.unwrap_or(&self.document), None),
+        )
+        .map_err(|above| above.to_string())?;
         let id = resolved.to_string_lossy().into_owned();
         std::fs::read_to_string(&resolved)
             .map(|text| LoadedFile { id, text })

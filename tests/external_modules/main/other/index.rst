@@ -3,5 +3,5 @@ Another site
 
 .. toctree::
 
-   /_external/extdocs/index
+   extdocs:/index
    page

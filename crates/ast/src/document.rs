@@ -2,7 +2,9 @@ use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 
 use crate::diagnostic::Diagnostic;
+use crate::module_path::SiteModule;
 use crate::node::Node;
+use crate::path_normalization::WrittenIn;
 use crate::span::{FileId, Span};
 use crate::suppression::Suppression;
 
@@ -64,6 +66,11 @@ pub struct Document {
     /// document in a project that does not use entities.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub entity_schema_hash: Option<String>,
+    /// The module whose files are at the source root, which a path may name:
+    /// `maindocs:/guide`. Only the build knows it, so it is set beside the schema's
+    /// hash.
+    #[serde(default, skip_serializing_if = "SiteModule::is_unnamed")]
+    pub site_module: SiteModule,
 }
 
 /// The fields of a document's metadata that leave it out of the search,
@@ -82,7 +89,14 @@ impl Document {
             metadata: BTreeMap::new(),
             source_files: Vec::new(),
             entity_schema_hash: None,
+            site_module: SiteModule::Unnamed,
         }
+    }
+
+    /// What decides where a path written in this document starts.
+    #[must_use]
+    pub fn written_in(&self) -> WrittenIn<'_> {
+        self.site_module.written_in(&self.path)
     }
 
     /// Whether the document opens with `:no-search:`, so that a search finds

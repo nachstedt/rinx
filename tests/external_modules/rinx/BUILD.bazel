@@ -1,4 +1,7 @@
+load(":module_name_cases.bzl", "check_module_names")
 load(":prebuilt.bzl", "prebuilt_tool")
+
+check_module_names()
 
 exports_files(glob([
     "assets/*",

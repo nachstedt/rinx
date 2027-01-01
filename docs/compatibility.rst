@@ -121,7 +121,8 @@ Inline markup
        - Terms and labels without a title are found; Sphinx misses them.
    * - :ref:`Links to pages <doc-role>` (``:doc:``)
      - ✅ ℹ️
-     - - A leading ``/`` stands for the root of the workspace.
+     - - A leading ``/`` stands for the root of the workspace, and ``extdocs:/`` for that
+         of :ref:`another module <external-modules>`, as in every path.
        - The path may end in ``.rst`` or ``.md``.
    * - :doc:`features/media/downloads` (``:download:``)
      - ✅ ℹ️

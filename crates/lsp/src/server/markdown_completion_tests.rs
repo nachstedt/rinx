@@ -38,7 +38,7 @@ fn server(name: &str) -> (Workspace, ServerState) {
 }
 
 /// The items at the `¦` of `marked`, the text of `file`, when `trigger` was typed.
-fn items_in(
+pub(super) fn items_in(
     (workspace, state): &mut (Workspace, ServerState),
     file: &str,
     marked: &str,
@@ -740,7 +740,7 @@ fn test_a_space_behind_the_delimiters_of_a_page_opens_the_list() {
 }
 
 /// The labels of `items`, sorted.
-fn labels(items: Vec<CompletionItem>) -> Vec<String> {
+pub(super) fn labels(items: Vec<CompletionItem>) -> Vec<String> {
     let mut labels: Vec<String> = items.into_iter().map(|item| item.label).collect();
     labels.sort();
     labels

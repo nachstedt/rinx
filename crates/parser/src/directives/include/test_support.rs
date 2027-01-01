@@ -1,5 +1,6 @@
 //! Documents parsed with files at hand, for the tests of `.. include::`.
 
+use rinx_ast::{WrittenIn, resolve_from_document};
 use std::cell::Cell;
 use std::collections::HashMap;
 
@@ -42,8 +43,8 @@ impl FakeFiles {
 impl ParseFileLoader for FakeFiles {
     fn load(&self, path: &str, relative_to: Option<&str>) -> Result<LoadedFile, String> {
         self.loads.set(self.loads.get() + 1);
-        let written_in = relative_to.unwrap_or(&self.document);
-        let id = rinx_ast::resolve_from_document(path, written_in)
+        let written_in = WrittenIn::new(relative_to.unwrap_or(&self.document), None);
+        let id = resolve_from_document(path, written_in)
             .map_err(|above| format!("cannot read {above}"))?;
         let id = id.to_string_lossy().into_owned();
         self.files

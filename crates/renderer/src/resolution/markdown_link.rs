@@ -10,14 +10,16 @@ use std::collections::BTreeSet;
 use std::path::{Path, PathBuf};
 
 use rinx_ast::{
-    AboveSourceRoot, FragmentedPath, InventoryFilter, InventoryName, InventorySelector,
-    MarkdownTarget, SourceFormat, TargetName, resolve_from_document,
+    FragmentedPath, InventoryFilter, InventoryName, InventorySelector, MarkdownTarget, RefusedPath,
+    SourceFormat, TargetName, resolve_from_document,
 };
 use rinx_index::ProjectIndex;
 use rinx_scope::Scope;
 
-use super::{AnyHit, AnyResolution, AnyResolver, ExternalHit, LinkPlace, LinkPlaces};
-use crate::BrokenLinkKind;
+use super::{
+    AnyHit, AnyResolution, AnyResolver, ExternalHit, LinkPlace, LinkPlaces, unless_path_fault,
+};
+use crate::broken_link::{BrokenLinkKind, PathConstruct};
 
 /// How many listings with different addresses a message names.
 const NAMED_LISTINGS: usize = 3;
@@ -57,15 +59,17 @@ impl<'a> MarkdownLinkResolver<'_, 'a> {
             MarkdownTarget::Name(name) => self.name(name),
             MarkdownTarget::Document(path) => self.document(path).unwrap_or_else(|| {
                 Err(match self.source_path(&path.path) {
-                    Ok(_) => BrokenLinkKind::LinkToDocument,
-                    Err(_) => BrokenLinkKind::LinkAboveSourceRoot,
+                    Err(refused) if refused.is_above_source_root() => {
+                        BrokenLinkKind::LinkAboveSourceRoot
+                    }
+                    _ => self.missed_path(BrokenLinkKind::LinkToDocument, &path.path),
                 })
             }),
             MarkdownTarget::Path(path) => self.path(path),
             // The build refused one above the source root while parsing.
             MarkdownTarget::File(path) => Ok(LinkedThing::File(
                 self.source_path(path)
-                    .unwrap_or_else(AboveSourceRoot::into_path),
+                    .unwrap_or_else(RefusedPath::into_path),
             )),
             MarkdownTarget::Inventory(filter) => self.listing(filter),
         }
@@ -76,8 +80,14 @@ impl<'a> MarkdownLinkResolver<'_, 'a> {
     }
 
     /// The path from the source root that `written` stands for.
-    fn source_path(&self, written: &str) -> Result<PathBuf, AboveSourceRoot> {
-        resolve_from_document(written, self.written_in)
+    fn source_path(&self, written: &str) -> Result<PathBuf, RefusedPath> {
+        resolve_from_document(written, self.index().written_in(self.written_in))
+    }
+
+    /// Why `written` leads nowhere: `missed`, unless its path is to blame.
+    fn missed_path(&self, missed: BrokenLinkKind, written: &str) -> BrokenLinkKind {
+        let construct = PathConstruct::Link;
+        unless_path_fault(missed, construct, self.index(), self.written_in, written)
     }
 
     /// `#name`: a label or slug of this page, what `:any:` finds, or an id of
@@ -196,8 +206,14 @@ impl<'a> MarkdownLinkResolver<'_, 'a> {
             return found;
         }
         let (file, missed) = match self.source_path(&path.path) {
-            Ok(file) => (file, BrokenLinkKind::LinkToPath),
-            Err(above) => (above.into_path(), BrokenLinkKind::LinkAboveSourceRoot),
+            Ok(file) => (
+                file,
+                self.missed_path(BrokenLinkKind::LinkToPath, &path.path),
+            ),
+            Err(refused) if refused.is_above_source_root() => {
+                (refused.into_path(), BrokenLinkKind::LinkAboveSourceRoot)
+            }
+            Err(_) => return Err(self.missed_path(BrokenLinkKind::LinkToPath, &path.path)),
         };
         if self.serves(&file) {
             return Ok(LinkedThing::File(file));
@@ -338,6 +354,34 @@ mod tests {
 
     fn path(path: &str) -> MarkdownTarget {
         MarkdownTarget::Path(FragmentedPath::new(path))
+    }
+
+    #[test]
+    fn test_a_path_in_another_module_is_followed_for_pages_and_files() {
+        // Given
+        let mut index = ProjectIndex::default();
+        let page = "_external/extdocs/a.md";
+        index.documents.insert(page.to_string());
+        index
+            .linked_files
+            .insert("_external/extdocs/a.csv".to_string());
+        let file = MarkdownTarget::File("extdocs:/a.csv".to_string());
+        let code = |target: &MarkdownTarget| resolved(&index, target).unwrap_err();
+
+        // When / Then
+        let found = resolved(&index, &path("extdocs:/a.md"));
+        assert_eq!(found, Ok(format!("document {page}")));
+        let found_file = Ok("file _external/extdocs/a.csv".to_string());
+        assert_eq!(resolved(&index, &path("extdocs:/a.csv")), found_file);
+        assert_eq!(resolved(&index, &file), found_file);
+        assert_eq!(code(&path("extdocs:/b.md")), BrokenLinkKind::LinkToPath);
+        for wrong in ["typo:/a.md", "/external/extdocs+/a.md"] {
+            let document = MarkdownTarget::Document(FragmentedPath::new(wrong));
+            for target in [path(wrong), document] {
+                let kind = code(&target);
+                assert!(matches!(kind, BrokenLinkKind::WrongPath { .. }), "{kind:?}");
+            }
+        }
     }
 
     /// Documents in either format, with a label, a slug and a title that has

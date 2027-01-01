@@ -21,7 +21,7 @@ use std::collections::BTreeMap;
 use std::fs;
 use std::path::{Path, PathBuf};
 
-use rinx_ast::{AboveSourceRoot, Diagnostic, DiagnosticCode, Span};
+use rinx_ast::{Diagnostic, DiagnosticCode, RefusedPath, Span, WrittenIn};
 use rinx_entity::needs_conf::{
     NEEDS_SETTINGS, NeedsConfig, ReportEntry, SchemaProvenance, SchemasFile, convert_needs,
     render_schema_toml,
@@ -171,9 +171,9 @@ pub(crate) fn resolve_needs(
             // `conf.py`'s own file, which no build reads: where Sphinx does.
             let relative = rinx_ast::resolve_from_document(
                 &written,
-                &anchor_of("schema_definitions_from_json"),
+                WrittenIn::without_build(&anchor_of("schema_definitions_from_json")),
             )
-            .unwrap_or_else(AboveSourceRoot::into_path);
+            .unwrap_or_else(RefusedPath::into_path);
             let path = conf_dir.join(relative);
             files.push(path.clone());
             let text = fs::read_to_string(&path)

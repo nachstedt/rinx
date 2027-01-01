@@ -25,7 +25,7 @@
 
 use std::path::Path;
 
-use rinx_ast::{AboveSourceRoot, Diagnostic, Document, Reported};
+use rinx_ast::{Diagnostic, Document, RefusedPath, Reported};
 use rinx_entity::EntitySchema;
 use rinx_index::ProjectIndex;
 use rinx_renderer::config::SiteConfig;
@@ -112,7 +112,7 @@ pub(crate) fn images_on_disk(document: &Document, exists: &dyn Fn(&Path) -> bool
     BundledFiles {
         images: rinx_analyzer::embedded_image_paths(document)
             .into_iter()
-            .map(|path| path.unwrap_or_else(AboveSourceRoot::into_path))
+            .map(|path| path.unwrap_or_else(RefusedPath::into_path))
             .filter(|path| exists(path))
             .collect(),
         ..BundledFiles::default()

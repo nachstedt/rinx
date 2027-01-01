@@ -134,7 +134,7 @@ pub(crate) fn render_inline(
                     title: display.as_deref(),
                     target,
                     link: *link,
-                    written_in: ctx.written_in(),
+                    written_in: ctx.index.written_in(ctx.written_in()),
                 },
                 ctx.doc_path,
             );

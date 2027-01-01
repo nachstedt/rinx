@@ -2,7 +2,7 @@
 
 use super::*;
 use rinx_ast::{AssetUri, FragmentedPath, ListItem, MarkdownLink, SubstitutionDefinition};
-use test_support::{Bundled, codes, document, download, lines, span_on};
+use test_support::{Bundled, codes, document, download, lines, placed, span_on};
 
 /// A Markdown link to `target`, written on `line`.
 fn markdown_link(target: MarkdownTarget, line: u32) -> InlineNode {
@@ -120,16 +120,16 @@ fn test_written_files_keep_their_order_and_each_place_once() {
 
     // When
     for (path, line) in [("b", 1), ("a", 2), ("b", 1), ("b", 3)] {
-        files.add(Ok(PathBuf::from(path)), Some(span_on(line)));
+        files.add(path, Ok(PathBuf::from(path)), Some(span_on(line)));
     }
 
     // Then
     let written: Vec<_> = files
         .paths
         .iter()
-        .map(|(path, span)| {
-            let path = path.as_ref().ok().and_then(|path| path.to_str());
-            (path, span.map(|span| span.start.line))
+        .map(|file| {
+            let path = file.path.as_ref().ok().and_then(|path| path.to_str());
+            (path, file.span.map(|span| span.start.line))
         })
         .collect();
     assert_eq!(
@@ -159,7 +159,7 @@ fn test_download_paths_find_a_role_nested_in_a_container() {
     );
 
     // When
-    let paths = download_paths(&doc);
+    let paths = placed(download_paths(&doc));
 
     // Then
     assert_eq!(paths, [(Ok(PathBuf::from("data/a.csv")), Some(span_on(3)))]);
@@ -204,7 +204,7 @@ fn test_download_paths_report_a_substituted_role_once_where_it_was_written() {
     );
 
     // When
-    let paths = download_paths(&doc);
+    let paths = placed(download_paths(&doc));
 
     // Then
     assert_eq!(paths, [(Ok(PathBuf::from("a.csv")), Some(span_on(1)))]);

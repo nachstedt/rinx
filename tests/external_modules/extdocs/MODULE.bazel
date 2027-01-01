@@ -4,6 +4,9 @@ module(name = "extdocs", version = "1.0")
 
 bazel_dep(name = "rinx", version = "1.0")
 
+# Two modules may depend on each other, and their documents name each other.
+bazel_dep(name = "maindocs")
+
 local_repository = use_repo_rule("@bazel_tools//tools/build_defs/repo:local.bzl", "local_repository")
 
 # Files of a repository that is no module.

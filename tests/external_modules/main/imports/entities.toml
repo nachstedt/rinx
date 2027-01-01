@@ -1,0 +1,12 @@
+[import_keys]
+theirs = "extdocs:/shared/needs.json"
+
+[[entity_type]]
+name = "req"
+label = "Requirement"
+argument = { fields = ["title"] }
+
+[[entity_type.attribute]]
+name = "title"
+label = "Title"
+type = "string"

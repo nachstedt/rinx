@@ -33,8 +33,8 @@ mod project_index;
 mod section_numbering;
 
 pub use declarations::{
-    DeclaredFiles, RequiredDeclarations, assets_above_root, disabled_diagrams,
-    embedded_image_paths, required_declarations, undeclared_assets,
+    DeclaredFiles, RequiredDeclarations, disabled_diagrams, embedded_image_paths, refused_assets,
+    required_declarations, undeclared_assets,
 };
 pub use document_analysis::DocumentAnalysis;
 pub use document_duplicates::report_duplicate_definitions;

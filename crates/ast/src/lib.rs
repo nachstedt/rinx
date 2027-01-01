@@ -98,6 +98,7 @@ mod list_item;
 mod markdown_link;
 mod markup_example;
 mod module_options;
+mod module_path;
 mod named;
 mod node;
 mod non_empty_vector;
@@ -223,6 +224,9 @@ pub use list_item::{Checkbox, ListItem};
 pub use markdown_link::{FragmentedPath, MarkdownLink, MarkdownTarget};
 pub use markup_example::MarkupExample;
 pub use module_options::{ModuleFlag, ModuleOptions};
+pub use module_path::{
+    InvalidModuleName, ModuleName, ModulePath, SiteModule, unknown_module_message,
+};
 pub use named::{NameId, Named};
 pub use node::Node;
 pub use non_empty_vector::NonEmptyVector;
@@ -237,7 +241,8 @@ pub use open_sections::OpenSections;
 pub use option_list_item::{OptionArgument, OptionArgumentDelimiter, OptionListItem, OptionSpec};
 pub use page_blocks::{PageBlock, page_blocks, page_headings, page_title};
 pub use path_normalization::{
-    AboveSourceRoot, normalize_path, repository_root, resolve_document_name, resolve_from_document,
+    RefusedPath, WrittenIn, module_of, module_root, normalize_path, repository_root,
+    resolve_document_name, resolve_from_document,
 };
 pub use py_version_spec::{PyVersionClause, PyVersionSpec, PythonVersion, VersionComparison};
 pub use raw_html::is_start_tag;

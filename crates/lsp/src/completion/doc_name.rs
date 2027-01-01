@@ -6,7 +6,7 @@
 
 use std::path::{Component, Path};
 
-use rinx_ast::{SourceFormat, repository_root};
+use rinx_ast::{ModulePath, SourceFormat, WrittenIn, module_of};
 
 /// The name the document at `doc_path` reads the document at `target` by:
 /// relative to the directory of `doc_path`, without its suffix, with
@@ -32,21 +32,26 @@ pub fn relative_path(doc_path: &str, target: &str) -> String {
         .join("/")
 }
 
-/// The path of the file at `target` from the root of the repository of
-/// `doc_path`, or `None` when it is not below that root, above which no path
-/// written in the document leads.
+/// The path of the file at `target` from the root of its repository, as a document
+/// `written_in` the same one writes it, `/guide/setup.rst`, or one of another
+/// module, `extdocs:/guide/setup.rst`. `None` for a file of a module that no path
+/// can name: one without a name, or whose name a path reads as something else.
 #[must_use]
-pub fn path_in_repository<'a>(doc_path: &str, target: &'a str) -> Option<&'a str> {
-    target.strip_prefix(repository_root(doc_path))
+pub fn absolute_path(written_in: WrittenIn<'_>, target: &str) -> Option<String> {
+    let root = written_in.repository_root_of(target);
+    let path = target.strip_prefix(root)?;
+    if written_in.is_near(target) {
+        return Some(format!("/{path}"));
+    }
+    let module = module_of(target).or_else(|| written_in.site_module())?;
+    let path = format!("{module}:/{path}");
+    ModulePath::parse(&path).is_some().then_some(path)
 }
 
-/// The name the document at `doc_path` reads the document at `target` by from
-/// the root of its repository: `/` and its path without its suffix. `None` as
-/// for [`path_in_repository`].
+/// The name that [`absolute_path`] has without the document's suffix.
 #[must_use]
-pub fn absolute_doc_name(doc_path: &str, target: &str) -> Option<String> {
-    let target = path_in_repository(doc_path, target)?;
-    Some(format!("/{}", written_stem(target)))
+pub fn absolute_doc_name(written_in: WrittenIn<'_>, target: &str) -> Option<String> {
+    absolute_path(written_in, written_stem(target))
 }
 
 /// The document path `target` as a name is written: without its suffix —
@@ -72,13 +77,14 @@ mod tests {
         assert_eq!(relative_path("a.md", "b.md"), "b.md");
     }
     use proptest::prelude::*;
+    use rinx_ast::ModuleName;
     use rinx_toctree::resolve_document;
     use std::collections::BTreeSet;
 
     /// What `name` names in `doc_path`, in a project of these two documents.
     fn resolved(doc_path: &str, name: &str, target: &str) -> Option<String> {
         let known = BTreeSet::from([doc_path, target]);
-        resolve_document(doc_path, name, |path| {
+        resolve_document(WrittenIn::new(doc_path, None), name, |path| {
             known.get(path).map(ToString::to_string)
         })
     }
@@ -115,7 +121,7 @@ mod tests {
     fn test_absolute_doc_name_starts_at_the_source_root() {
         // When / Then
         assert_eq!(
-            absolute_doc_name("index.rst", "guide/setup.rst").as_deref(),
+            absolute_doc_name(WrittenIn::new("index.rst", None), "guide/setup.rst").as_deref(),
             Some("/guide/setup")
         );
     }
@@ -125,13 +131,26 @@ mod tests {
         let other = "_external/extdocs/guide/setup.rst";
         for (doc_path, target, expected) in [
             ("_external/extdocs/index.rst", other, Some("/guide/setup")),
-            ("index.rst", other, Some("/_external/extdocs/guide/setup")),
-            // No path in a document leads out of its repository
-            ("_external/extdocs/index.rst", "index.rst", None),
-            ("_external/extdocs/index.rst", "_external/b/a.rst", None),
+            ("index.rst", other, Some("extdocs:/guide/setup")),
+            (
+                "_external/extdocs/index.rst",
+                "index.rst",
+                Some("maindocs:/index"),
+            ),
+            (
+                "_external/extdocs/index.rst",
+                "_external/b2/a.rst",
+                Some("b2:/a"),
+            ),
+            // A path reads this as a drive
+            ("index.rst", "_external/b/a.rst", None),
         ] {
-            // Given / When
-            let name = absolute_doc_name(doc_path, target);
+            // Given
+            let site_module = ModuleName::new("maindocs").unwrap();
+            let written_in = WrittenIn::new(doc_path, Some(&site_module));
+
+            // When
+            let name = absolute_doc_name(written_in, target);
 
             // Then
             assert_eq!(name.as_deref(), expected, "{target} in {doc_path}");
@@ -189,7 +208,7 @@ mod tests {
             );
 
             // When
-            let name = absolute_doc_name(&doc_path, &target).unwrap();
+            let name = absolute_doc_name(WrittenIn::new(&doc_path, None), &target).unwrap();
 
             // Then
             prop_assert_eq!(resolved(&doc_path, &name, &target), Some(target));

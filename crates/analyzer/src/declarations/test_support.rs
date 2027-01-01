@@ -16,6 +16,9 @@ impl DeclaredFiles for Bundled {
     fn has_download(&self, path: &Path) -> bool {
         self.downloads.iter().any(|file| Path::new(file) == path)
     }
+    fn has_module(&self, module: &str) -> bool {
+        module == "extdocs"
+    }
 }
 
 /// A site bundling nothing.
@@ -24,6 +27,12 @@ pub(super) fn nothing_bundled() -> Bundled {
         images: Vec::new(),
         downloads: Vec::new(),
     }
+}
+
+/// Where each of `files` is from the source root, and where it was written.
+pub(super) fn placed(files: Vec<WrittenFile>) -> Vec<(Result<PathBuf, RefusedPath>, Option<Span>)> {
+    let placed = files.into_iter().map(|file| (file.path, file.span));
+    placed.collect()
 }
 
 pub(super) fn span_on(line: u32) -> Span {

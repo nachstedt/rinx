@@ -14,7 +14,9 @@ incompatible ways.
 - A `rinx_site` can include the library of another Bazel module, as
   `deps = ["@extdocs//:docs"]`. Its pages are published below
   `_external/extdocs/`, and a path in its documents starts in its own
-  repository, so the library builds the same in both places. Before, a toctree
+  repository, so the library builds the same in both places. A path names a
+  file of another module as `extdocs:/guide`, in every construct that takes one
+  and from either module. Before, a toctree
   in such a library failed the build, and its pages were written outside the
   site. Warnings name its files where Bazel has them, and the guide shows how to
   open these paths.
@@ -158,6 +160,14 @@ incompatible ways.
 
 ### Changed
 
+- A file of another module is named `extdocs:/guide.txt`. The former
+  `/external/extdocs+/guide.txt`, which has Bazel's name for the repository, fails
+  the build, and the message has the path to write. It remains for a file of a
+  repository that is no module, such as an `http_file`.
+- `<tel:/12>` in Markdown, where one slash follows the scheme, is read as a path in a
+  module `tel` and reported as `link.broken-markdown`, as `[a](tel:/12)` was before. To
+  keep it an address, list the scheme in `url_schemes` under `[myst]`, beside `https`
+  and the others in use, as the setting replaces those known without it.
 - A path that leads above the source root, such as `.. include:: ../note.txt` in a page
   at the root of the workspace, fails the build, in every directive, role and Markdown
   link that names a file. Before, the `..` was dropped without a word, and the page got

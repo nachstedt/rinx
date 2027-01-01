@@ -3,7 +3,7 @@
 ## Status
 
 Accepted. This record covers the whole design of issue #631. Implemented so far are the
-addresses of pages and the paths within a module (#1042). Each point below that is still to
+addresses of pages (#1042) and the paths within a module and into another (#1042, #1043). Each point below that is still to
 come names its issue.
 
 ## Context
@@ -51,7 +51,7 @@ module by default:
 |---|---|
 | `other` | the document's directory |
 | `/other` | the root of the document's own repository |
-| `extdocs:/other` | the root of the module `extdocs` (#1043) |
+| `extdocs:/other` | the root of the module `extdocs` |
 
 - This holds for pages, images, downloads and everything the parser reads. A library
   therefore builds the same in its own repository and in a site that includes it, and
@@ -60,9 +60,23 @@ module by default:
 - **The root is read from the document's name.** `rinx_ast::repository_root` takes
   `_external/<module>/` from it, and all paths are resolved in that file, so no phase has
   to be told of a root.
-- Until #1043, a document here names a page there as `/_external/extdocs/other`. A file of a
-  repository that is no module, such as an `http_file`, stays
-  `/external/<Bazel's name>/...`, in the document of any module.
+- **`ModulePath::parse` alone reads `extdocs:/other`**, in every construct that takes a path.
+  It takes a name that Bazel allows for a module, `:` and one `/`. `https://...` has two, a
+  drive one letter, and the schemes that are written with one slash (`file:/`, `mailto:`)
+  are never a module. What follows the prefix is never passed on as a link: an unknown module
+  is reported by its name.
+- **It works in both directions**, and a module may name itself. `maindocs:/x` in `extdocs` is
+  at the root in a site of `maindocs`, and at `_external/maindocs/x` in one of a third module.
+  The path stays in the `.ast` as written. What resolves it is the document's name together
+  with `Document::site_module`, the module that has the root (`WrittenIn`).
+- **`/_external/extdocs/x` and `/external/extdocs+/x` are refused**, with the path to write.
+  The first is an address and the second Bazel's name, and a path that works beside the
+  right one would be written.
+- **A file of a repository that is no module**, such as an `http_file`, has no name for a path.
+  It stays `/external/<Bazel's name>/...`, in the document of any module. What should replace
+  this is open.
+- **A toctree glob stays in the repository it starts in.** `/**` would otherwise match
+  `_external/extdocs/a` in one site and not in another. `extdocs:/**` starts in `extdocs`.
 
 ### One name for a library that several sites share
 
@@ -71,17 +85,20 @@ site will read it. No single name fits both a site of the main repository, where
 `_external/extdocs/a`, and one of `extdocs` itself, where it is `a`.
 
 - **The `.ast` has the name for a site of the main repository.** Nearly every site is one,
-  and it needs no further action.
+  and it needs no further action. The parser is told the main module's name with
+  `--site-module`, as the files it reads may be in that module.
+- **The repository rule `rules/main_module.bzl` reads that name** from the main
+  `MODULE.bazel`, for the libraries of other modules. `native.module_name()` is that of the library's own module, and a module
+  extension sees only the modules that use it. Renaming the main module parses all
+  libraries again.
 - **A site of another repository renames its documents** with a cheap action for each,
-  `RinxRenameDocument`, before it indexes them. It changes the document's name, those of the
-  files it includes and the keys of its embedded images. What the author wrote is stored as
+  `RinxRenameDocument`, before it indexes them. It changes the module that has the root, the
+  document's name, those of the files it includes and the keys of its embedded images. What the author wrote is stored as
   written and resolved later, so nothing else changes, and no later phase knows of two names.
 - `rules/project_path.bzl` gives every file its name, for the parser, the site and the
-  manifest of the language server alike. Libraries hand on a path within their repository
-  and the repository, and the site puts them together.
-
-- **A toctree glob stays in the repository it starts in.** `/**` would otherwise match
-  `_external/extdocs/a` in one site and not in another.
+  manifest of the language server alike. Libraries hand on each file with its path and
+  the repository it is in, which may be another one than the library's, and the site puts
+  them together.
 
 ### Messages
 
@@ -145,6 +162,8 @@ Until the issues named here are done, names are shared by the whole site, as bef
 - *A flag telling the index, the renders and the checks which module's site they are for.*
   Each would have to rename what it reads. One that forgets would fail only in a site of
   another repository, which is rarely built.
+- *Replacing `maindocs:/x` by its project path when parsing.* The `.ast` would still have to
+  say which module has the root, and messages could not show what the author wrote.
 - *Project paths in messages.* They say which module and which path in it, but no editor or
   terminal can open them.
 - *Names unique across the whole site, without prefixes.* A label defined both here and in an
@@ -156,8 +175,12 @@ Until the issues named here are done, names are shared by the whole site, as bef
 
 - The command line of a parse names each file the library of another module reads, as none lies
   at its project path. Adding one parses the library again, which a new input does anyway.
-- The language server takes the name of a directory `_external/<name>/` at the source root for
-  that of a module in a Sphinx project, too, where Sphinx has no such rule.
+- A path such as `img:/a.png` from a directory `img:` is now read as one of a module. So is
+  an autolink in Markdown whose scheme is followed by one slash, such as `<tel:/12>`, which
+  was an address. `url_schemes` under `[myst]` keeps it one.
+- Only a Bazel build has modules. In a project the language server knows no build of, such as
+  a Sphinx project, `_external/` and `external/` are directories like any other, and a path
+  that names a module is refused (`SiteModule::NoBuild`).
 - The manifest for the language server has version 3: paths are project paths, and it locates
   each file that lies elsewhere. The server reads other repositories in the output base, as
   a build removes those it does not need from the execution root.

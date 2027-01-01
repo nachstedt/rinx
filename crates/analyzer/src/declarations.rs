@@ -12,18 +12,19 @@
 //! None of these is subject to `.. noqa:`: each is a fault of the build file,
 //! which no comment in a document should be able to hide.
 //!
-//! A picture or a download above the source root ([`assets_above_root`]) is a
+//! A picture or a download above the source root ([`refused_assets`]) is a
 //! fault of the document, which no declaration mends. No comment hides it
 //! either, as none hides a file that could not be read: the page would lack it.
 
 use std::collections::BTreeSet;
+use std::fmt::Write as _;
 use std::path::{Path, PathBuf};
 
 use rinx_ast::{
-    AboveSourceRoot, AssetUri, Diagnostic, DiagnosticCode, Directive, Document, ImageLoading,
-    ImageOptions, InlineNode, MarkdownTarget, Node, Span, SubstitutionKind,
+    AssetUri, Diagnostic, DiagnosticCode, Directive, Document, ImageLoading, ImageOptions,
+    InlineNode, MarkdownTarget, ModulePath, Node, RefusedPath, Span, SubstitutionKind,
     escape_control_characters, for_each_inline_list, inline_nodes, resolve_from_document,
-    walk_nodes,
+    unknown_module_message, walk_nodes,
 };
 
 /// The files a site bundles, as paths from the source root — what
@@ -37,6 +38,9 @@ pub trait DeclaredFiles {
     fn has_image(&self, path: &Path) -> bool;
     /// Whether the site bundles `path` into `_downloads/`.
     fn has_download(&self, path: &Path) -> bool;
+    /// Whether the site has anything of `module`, whose own files are not at the
+    /// source root.
+    fn has_module(&self, module: &str) -> bool;
 }
 
 /// One error per picture, per linked `:download:` and per Markdown link to a
@@ -45,72 +49,121 @@ pub trait DeclaredFiles {
 ///
 /// External URLs and the `!` form of `:download:` name nothing to bundle and
 /// are skipped, and so is a file above the source root, which
-/// [`assets_above_root`] reports. A role a `replace::` substitution copies into
+/// [`refused_assets`] reports. A role a `replace::` substitution copies into
 /// several places is reported once, where it was written.
 #[must_use]
 pub fn undeclared_assets(doc: &Document, declared: &dyn DeclaredFiles) -> Vec<Diagnostic> {
-    let mut found = Vec::new();
-    for (path, span) in image_paths(doc) {
-        if let Ok(path) = path
-            && !declared.has_image(&path)
-        {
-            found.push(
-                Diagnostic::at(
-                    DiagnosticCode::ImageUndeclared,
-                    format!(
-                        "image {} was not bundled — if this is a Bazel build, add it to the \
-                     library's images attribute",
-                        shown_path(&path)
-                    ),
-                    span,
-                )
-                .naming([shown_path(&path)]),
-            );
+    let images = image_paths(doc)
+        .into_iter()
+        .filter(|file| !matches!(&file.path, Ok(path) if declared.has_image(path)))
+        .filter_map(|file| undeclared_asset(doc, declared, &file, AssetKind::Image));
+    let downloads = download_paths(doc)
+        .into_iter()
+        .filter(|file| !matches!(&file.path, Ok(path) if declared.has_download(path)))
+        .filter_map(|file| undeclared_asset(doc, declared, &file, AssetKind::Download));
+    images.chain(downloads).collect()
+}
+
+/// What a document names a file for.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum AssetKind {
+    Image,
+    Download,
+}
+
+impl AssetKind {
+    /// What a message calls the file.
+    const fn name(self) -> &'static str {
+        match self {
+            Self::Image => "image",
+            Self::Download => "download file",
         }
     }
-    for (path, span) in download_paths(doc) {
-        if let Ok(path) = path
-            && !declared.has_download(&path)
-        {
-            found.push(Diagnostic::at(
-                DiagnosticCode::DownloadUndeclared,
-                format!(
-                    "download file {} was not bundled — if this is a Bazel build, add it to the \
-                     library's downloads attribute",
-                    shown_path(&path)
-                ),
-                span,
-            ).naming([shown_path(&path)]));
+
+    /// The attribute of a library that declares it.
+    const fn attribute(self) -> &'static str {
+        match self {
+            Self::Image => "images",
+            Self::Download => "downloads",
         }
     }
-    found
+
+    /// The code of one that the site does not have.
+    const fn undeclared(self) -> DiagnosticCode {
+        match self {
+            Self::Image => DiagnosticCode::ImageUndeclared,
+            Self::Download => DiagnosticCode::DownloadUndeclared,
+        }
+    }
+
+    /// The code of one whose path no build follows, for the reason in `refused`.
+    const fn refused(self, refused: &RefusedPath) -> DiagnosticCode {
+        match self {
+            _ if !refused.is_above_source_root() => self.undeclared(),
+            Self::Image => DiagnosticCode::ImageAboveSourceRoot,
+            Self::Download => DiagnosticCode::DownloadAboveSourceRoot,
+        }
+    }
+}
+
+/// The error for `file`, which the site does not have, unless its path is refused.
+fn undeclared_asset(
+    doc: &Document,
+    declared: &dyn DeclaredFiles,
+    file: &WrittenFile,
+    kind: AssetKind,
+) -> Option<Diagnostic> {
+    let path = file.path.as_ref().ok()?;
+    let attribute = kind.attribute();
+    let mut remedy =
+        format!("if this is a Bazel build, add it to the library's {attribute} attribute");
+    let has_module = |module: &str| declared.has_module(module);
+    if let Some(module) = doc.written_in().unknown_module(&file.written, has_module) {
+        let _ = write!(
+            remedy,
+            "; {}",
+            unknown_module_message(module, kind.attribute())
+        );
+    }
+    // One in a module is called as its author does, and else by where it is.
+    let named = ModulePath::parse(&file.written)
+        .is_none()
+        .then(|| shown_path(path));
+    let shown = named
+        .clone()
+        .unwrap_or_else(|| escape_control_characters(&file.written).into_owned());
+    let message = format!("{} {shown} was not bundled — {remedy}", kind.name());
+    Some(Diagnostic::at(kind.undeclared(), message, file.span).naming(named))
 }
 
 /// One error per picture, per linked `:download:` and per Markdown link to a
-/// `path:` in `doc` that names a file above the source root, at the construct.
-/// Where `is_reachable` says that the build gets there all the same, there is
+/// `path:` in `doc` whose path no build follows, at the construct: it names a file
+/// above the source root, or one of another module without naming the module.
+/// Where `is_reachable` says that the build may get there all the same, there is
 /// none: a Sphinx project may lie in a folder of a Bazel workspace, whose root
-/// is that of its build.
+/// is that of its build, and without a build, nobody knows what a module has.
 ///
 /// A plain Markdown link is not here, but a broken link where it leads out.
 #[must_use]
-pub fn assets_above_root(
+pub fn refused_assets(
     doc: &Document,
-    is_reachable: &dyn Fn(&AboveSourceRoot) -> bool,
+    is_reachable: &dyn Fn(&RefusedPath) -> bool,
 ) -> Vec<Diagnostic> {
-    let images = image_paths(doc).into_iter().map(|(path, span)| {
-        let code = DiagnosticCode::ImageAboveSourceRoot;
-        (code, "image", path, span)
-    });
-    let downloads = download_paths(doc).into_iter().map(|(path, span)| {
-        let code = DiagnosticCode::DownloadAboveSourceRoot;
-        (code, "download file", path, span)
-    });
+    let of_kind = |kind| move |file| (kind, file);
+    let images = image_paths(doc).into_iter().map(of_kind(AssetKind::Image));
+    let downloads = download_paths(doc)
+        .into_iter()
+        .map(of_kind(AssetKind::Download));
     images
         .chain(downloads)
-        .filter_map(|(code, what, path, span)| {
-            let above = path.err().filter(|above| !is_reachable(above))?;
-            Some(Diagnostic::at(code, format!("{what} {above}"), span))
+        .filter_map(|(kind, file): (AssetKind, WrittenFile)| {
+            let refused = file.path.err()?;
+            let is_spelled_right = refused.is_above_source_root() || refused.names_unknown_module();
+            if is_spelled_right && is_reachable(&refused) {
+                return None;
+            }
+            let message = format!("{} {refused}", kind.name());
+            Some(Diagnostic::at(kind.refused(&refused), message, file.span))
         })
         .collect()
 }
@@ -131,7 +184,7 @@ fn shown_path(path: &Path) -> String {
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub struct RequiredDeclarations {
     /// The project files its pictures show, as paths from the source root. One
-    /// above it starts with `..` ([`AboveSourceRoot::path`]).
+    /// above it starts with `..` ([`RefusedPath::path`]).
     pub images: BTreeSet<PathBuf>,
     /// The project files its linked `:download:` roles and its `path:` links
     /// name, as paths like those of the images.
@@ -158,7 +211,7 @@ pub fn required_declarations(doc: &Document) -> RequiredDeclarations {
 fn paths_from_root(files: Vec<WrittenFile>) -> BTreeSet<PathBuf> {
     files
         .into_iter()
-        .map(|(path, _)| path.unwrap_or_else(AboveSourceRoot::into_path))
+        .map(|file| file.path.unwrap_or_else(RefusedPath::into_path))
         .collect()
 }
 
@@ -170,24 +223,30 @@ fn plain_links(doc: &Document) -> BTreeSet<PathBuf> {
             if let InlineNode::MarkdownLink(link) = inline
                 && let MarkdownTarget::Path(path) = &link.target
             {
-                let path = resolve_from_document(&path.path, &doc.path);
-                paths.insert(path.unwrap_or_else(AboveSourceRoot::into_path));
+                let path = resolve_from_document(&path.path, doc.written_in());
+                paths.insert(path.unwrap_or_else(RefusedPath::into_path));
             }
         }
     });
     paths
 }
 
-/// A file that a document names, from the source root, and where it does.
-type WrittenFile = (Result<PathBuf, AboveSourceRoot>, Option<Span>);
+/// A file that a document names, as written and from the source root, and where it
+/// does.
+#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord)]
+struct WrittenFile {
+    written: String,
+    path: Result<PathBuf, RefusedPath>,
+    span: Option<Span>,
+}
 
 /// The project file each `.. image::`, `.. figure::`, `.. |name| image::` and
 /// image in a text of `doc` shows, with where it was written, once per place.
 fn image_paths(doc: &Document) -> Vec<WrittenFile> {
     let mut files = WrittenFiles::default();
     for_each_image(doc, &mut |options, fallback| {
-        if let Some(path) = options.uri.resolve(&doc.path) {
-            files.add(path, options.span.or(fallback));
+        if let Some(path) = options.uri.resolve(doc.written_in()) {
+            files.add(options.uri.as_written(), path, options.span.or(fallback));
         }
     });
     files.paths
@@ -201,11 +260,11 @@ fn image_paths(doc: &Document) -> Vec<WrittenFile> {
 /// the parser already reports. The build's `embed_assets` action reads these
 /// files; the language server asks which of them it could read.
 #[must_use]
-pub fn embedded_image_paths(doc: &Document) -> Vec<Result<PathBuf, AboveSourceRoot>> {
+pub fn embedded_image_paths(doc: &Document) -> Vec<Result<PathBuf, RefusedPath>> {
     let mut paths = Vec::new();
     for_each_image(doc, &mut |options, _| {
         if options.loading == ImageLoading::Embed
-            && let Some(resolved) = options.uri.resolve(&doc.path)
+            && let Some(resolved) = options.uri.resolve(doc.written_in())
             && !paths.contains(&resolved)
         {
             paths.push(resolved);
@@ -264,7 +323,7 @@ fn download_paths(doc: &Document) -> Vec<WrittenFile> {
     let mut record = |inlines: &Vec<InlineNode>| {
         for inline in inline_nodes(inlines) {
             if let Some((path, span)) = named_download(inline) {
-                files.add(resolve_from_document(path, &doc.path), span);
+                files.add(path, resolve_from_document(path, doc.written_in()), span);
             }
         }
     };
@@ -311,9 +370,14 @@ struct WrittenFiles {
 }
 
 impl WrittenFiles {
-    /// Adds `path`, written at `span`, unless it was added from there before.
-    fn add(&mut self, path: Result<PathBuf, AboveSourceRoot>, span: Option<Span>) {
-        let entry = (path, span);
+    /// Adds `path`, `written` at `span`, unless it was added from there before.
+    fn add(&mut self, written: &str, path: Result<PathBuf, RefusedPath>, span: Option<Span>) {
+        let written = written.to_string();
+        let entry = WrittenFile {
+            written,
+            path,
+            span,
+        };
         if self.seen.insert(entry.clone()) {
             self.paths.push(entry);
         }

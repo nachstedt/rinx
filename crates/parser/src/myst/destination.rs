@@ -1,6 +1,6 @@
 //! What the destination of a link means, as far as its text says.
 
-use rinx_ast::{FragmentedPath, InventoryFilter, LinkAddress, MarkdownTarget};
+use rinx_ast::{FragmentedPath, InventoryFilter, LinkAddress, MarkdownTarget, ModulePath};
 use rinx_markdown::{normalize_link, normalize_link_text, unescape_all};
 
 use crate::parser_config::AddressConversion;
@@ -32,7 +32,7 @@ impl Destination<'_> {
 /// MyST-Parser's order (`render_link`).
 ///
 /// `is_autolink` is whether it stands for itself, mostly in angle brackets, where an unknown
-/// scheme makes it an address: `<tel:123>`.
+/// scheme makes it an address, `<tel:123>`, unless it is a path in a module.
 pub(super) fn project_target(destination: &str, is_autolink: bool) -> Option<MarkdownTarget> {
     let destination = readable(destination);
     if let Some(name) = destination.strip_prefix('#') {
@@ -48,7 +48,8 @@ pub(super) fn project_target(destination: &str, is_autolink: bool) -> Option<Mar
             || MarkdownTarget::Document(FragmentedPath::new(path)),
             |name| MarkdownTarget::Name(name.to_string()),
         ),
-        _ if is_autolink => return None,
+        // Not an address, though MyST-Parser would take it for one.
+        _ if is_autolink && ModulePath::parse(&destination).is_none() => return None,
         _ => MarkdownTarget::Path(FragmentedPath::new(&destination)),
     };
     Some(target)
@@ -133,7 +134,13 @@ mod tests {
     #[test]
     fn test_project_target_takes_an_unknown_scheme_in_an_autolink_for_an_address() {
         // Given
-        let cases = [("tel:123", false), ("inv:#a", true), ("project:#a", true)];
+        let cases = [
+            ("tel:123", false),
+            ("inv:#a", true),
+            ("project:#a", true),
+            ("extdocs:/a.md", true),
+            ("file:/a.md", false),
+        ];
 
         // When / Then
         for (destination, is_target) in cases {

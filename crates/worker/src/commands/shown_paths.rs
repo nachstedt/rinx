@@ -10,9 +10,13 @@ use anyhow::Result;
 use std::cmp::Reverse;
 
 use super::cli_args::flag_groups;
+use rinx_ast::RefusedPath;
 
 /// The directory in Bazel's execution root with the other repositories.
 const EXTERNAL: &str = "external/";
+
+/// The directory at the source root with the files of other modules.
+const MODULES: &str = "_external/";
 
 /// How Bazel names the main repository where it names it at all.
 const MAIN_REPOSITORY: &str = "external/_main/";
@@ -55,6 +59,13 @@ impl ShownPaths {
         }
     }
 
+    /// Whether the site has anything of the module `name`, whose own files are not
+    /// at the source root.
+    pub(super) fn has_module(&self, name: &str) -> bool {
+        let of_module = rinx_ast::module_root(name);
+        self.repositories.iter().any(|(root, _)| *root == of_module)
+    }
+
     /// `message` with each of `files`, project paths it has, where it is.
     ///
     /// Only what the finding says is a file is replaced. A path the author
@@ -89,25 +100,27 @@ impl ShownPaths {
     }
 }
 
-/// The paths in `message` below `root`, which is that of another module. The
-/// parser names its files nowhere but in its messages, and in a document of a
-/// module no author writes a path that starts with the module's own root.
-pub(super) fn paths_below<'a>(root: &str, message: &'a str) -> Vec<&'a str> {
-    if root.is_empty() {
-        return Vec::new();
-    }
+/// The project paths in `message` of the files of other modules, all of which are
+/// below one directory. The parser names its files nowhere but in its messages. One
+/// behind a `/`, or refused for how it is written, is a path of the author's.
+pub(super) fn paths_in_modules(message: &str) -> Vec<&str> {
     message
-        .match_indices(root)
-        .map(|(start, _)| {
+        .match_indices(MODULES)
+        .filter(|(start, _)| !message[..*start].ends_with('/'))
+        .filter_map(|(start, _)| {
             let path = &message[start..];
             let end = path.find(|it: char| it.is_whitespace() || it == '\'');
-            path[..end.unwrap_or(path.len())].trim_end_matches([':', ';', ',', '.'])
+            let (path, behind) = path.split_at(end.unwrap_or(path.len()));
+            let is_refused = behind
+                .strip_prefix("': ")
+                .is_some_and(|reason| reason.starts_with(RefusedPath::NAMES_NO_MODULE));
+            (!is_refused).then(|| path.trim_end_matches([':', ';', ',', '.']))
         })
         .collect()
 }
 
 /// `path`, from the root of a repository, where that names a file of yet another
-/// one, as `path_in_project` of `rules/project_path.bzl` does: by Bazel's path.
+/// one, as `declare_file` of `rules/project_path.bzl` does: by Bazel's path.
 /// Every name Bazel gives a repository but the main one has a `+`, which tells
 /// it from a directory `external` in the repository.
 fn in_another_repository(path: &str) -> Option<&str> {
@@ -162,6 +175,13 @@ mod tests {
     }
 
     #[test]
+    fn test_has_module_knows_those_with_a_directory() {
+        assert!(in_main().has_module("extdocs"));
+        assert!(!in_main().has_module("extdocs2"));
+        assert!(in_extdocs().has_module("main"));
+    }
+
+    #[test]
     fn test_of_is_the_path_of_bazel() {
         // Given
         let cases = [
@@ -210,22 +230,35 @@ mod tests {
     }
 
     #[test]
-    fn test_paths_below_finds_each_path_in_a_message() {
+    fn test_paths_in_modules_leaves_a_refused_path_as_it_is_written() {
         // Given
-        let root = "_external/extdocs/";
+        let written_in = rinx_ast::WrittenIn::new("index.rst", None);
+        let refused =
+            rinx_ast::resolve_from_document("_external/extdocs/a.txt", written_in).unwrap_err();
+
+        // When / Then
+        let message = format!("cannot read {refused}");
+        assert_eq!(paths_in_modules(&message), Vec::<&str>::new());
+    }
+
+    #[test]
+    fn test_paths_in_modules_finds_each_path_in_a_message() {
+        // Given
         let message = "'/a.rst' includes itself: _external/extdocs/a.rst -> \
-                       _external/extdocs/b.rst; see '_external/extdocs/c d.rst'";
+                       _external/extdocs/b.rst; see '_external/extdocs/c d.rst', \
+                       not '/_external/extdocs/d.rst'";
 
         // When
-        let files = paths_below(root, message);
+        let files = paths_in_modules(message);
 
         // Then
         assert_eq!(
             in_main().in_message(message, &files),
             "'/a.rst' includes itself: external/extdocs+/a.rst -> \
-             external/extdocs+/b.rst; see 'external/extdocs+/c d.rst'"
+             external/extdocs+/b.rst; see 'external/extdocs+/c d.rst', \
+             not '/_external/extdocs/d.rst'"
         );
-        assert!(paths_below("", message).is_empty());
+        assert!(paths_in_modules("cannot read 'guide/a.rst'").is_empty());
     }
 
     #[test]

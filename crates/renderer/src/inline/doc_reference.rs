@@ -9,9 +9,10 @@ use rinx_index::{ProjectIndex, relative_doc_href};
 use super::external_link::write_external_link;
 use crate::link::LinkWriter;
 use crate::resolution::{
-    DOC_ENTRY_TYPE, ExternalHit, resolve_document, resolve_external, unresolved_kind,
+    DOC_ENTRY_TYPE, ExternalHit, resolve_document, resolve_external, unless_path_fault,
+    unresolved_kind,
 };
-use crate::{BrokenLink, BrokenLinkKind, ReferenceTarget};
+use crate::{BrokenLink, BrokenLinkKind, PathConstruct, ReferenceTarget};
 
 /// What Sphinx shows for a document that has no title.
 const NO_TITLE: &str = "<no title>";
@@ -124,7 +125,13 @@ fn resolve_doc<'a>(
     DocResolution::Unresolved(unresolved_kind(
         inventory,
         &index.external_inventories,
-        BrokenLinkKind::DocReference,
+        unless_path_fault(
+            BrokenLinkKind::DocReference,
+            PathConstruct::Doc,
+            index,
+            written_in,
+            target,
+        ),
     ))
 }
 

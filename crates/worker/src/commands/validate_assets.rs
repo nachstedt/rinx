@@ -115,13 +115,23 @@ pub(super) struct Bundles<'a> {
     pub(super) downloads: Option<&'a Path>,
 }
 
-impl DeclaredFiles for Bundles<'_> {
+/// What a site has, as its bundles and the repositories of its files say.
+struct SiteFiles<'a> {
+    bundles: Bundles<'a>,
+    shown: &'a ShownPaths,
+}
+
+impl DeclaredFiles for SiteFiles<'_> {
     fn has_image(&self, path: &Path) -> bool {
-        is_bundled(self.images, path)
+        is_bundled(self.bundles.images, path)
     }
 
     fn has_download(&self, path: &Path) -> bool {
-        is_bundled(self.downloads, path)
+        is_bundled(self.bundles.downloads, path)
+    }
+
+    fn has_module(&self, module: &str) -> bool {
+        self.shown.has_module(module)
     }
 }
 
@@ -144,7 +154,7 @@ pub(super) fn process_validate_assets(
         let doc: ast::Document = read_artifact(json, "AST")?;
         let origin = WarningOrigin::new(&doc.path, &doc.source_files, shown);
         missing.extend(
-            undeclared_assets(&doc, &bundles)
+            undeclared_assets(&doc, &SiteFiles { bundles, shown })
                 .iter()
                 .map(|diagnostic| format_error_diagnostic(&origin, diagnostic)),
         );

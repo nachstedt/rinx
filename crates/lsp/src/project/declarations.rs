@@ -40,6 +40,9 @@ pub struct BundledFiles {
     /// Where a file the build generates or another module has lies on the disk, by
     /// its path from the source root: under the execution root.
     pub locations: BTreeMap<PathBuf, PathBuf>,
+    /// The modules that the site has anything of, but for the one whose files are
+    /// at its root.
+    pub modules: BTreeSet<String>,
 }
 
 impl DeclaredFiles for BundledFiles {
@@ -49,6 +52,10 @@ impl DeclaredFiles for BundledFiles {
 
     fn has_download(&self, path: &Path) -> bool {
         self.downloads.contains(path)
+    }
+
+    fn has_module(&self, module: &str) -> bool {
+        self.modules.contains(module)
     }
 }
 
