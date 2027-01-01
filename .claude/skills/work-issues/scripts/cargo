@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# cargo <args...>: cargo through `heavy`, with settings that keep target/ small and the
+# slow tests fast. `check` uses the same ones, so both share their build output.
+export CARGO_INCREMENTAL=0 CARGO_PROFILE_DEV_DEBUG=line-tables-only
+export CARGO_BUILD_JOBS=${CARGO_BUILD_JOBS:-4}
+exec "$(dirname "$0")/heavy" cargo --config 'profile.dev.package."*".opt-level=2' "$@"

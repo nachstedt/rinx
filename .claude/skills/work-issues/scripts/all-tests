@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+# all-tests <log-dir>: every Rust test of the workspace, the test binaries side by side.
+# What fails runs once more alone, as a test that measures time can fail because of what
+# runs beside it; that is printed as RETRY. Exit code 1 unless every binary ran to its end
+# and every test passed, at the latest alone.
+LOG=$(realpath -m "${1:?usage: all-tests <log-dir>}")
+. "$(dirname "$0")/common.sh"
+rm -rf "$LOG"; mkdir -p "$LOG" || exit 1; export LOG
+"$SCRIPTS/cargo" test --workspace --no-run --message-format=json > "$LOG/build.json" 2> "$LOG/build.err" ||
+  { echo "the tests do not build"; jq -r 'select(.message.level? == "error") | .message.rendered' "$LOG/build.json" | head -40; exit 1; }
+# As cargo runs them: in the directory of the package, and told where that is.
+jq -r 'select(.reason == "compiler-artifact" and .executable != null and .profile.test)
+  | [(.manifest_path | rtrimstr("/Cargo.toml")), .executable] | @tsv' "$LOG/build.json" > "$LOG/binaries"
+[ -s "$LOG/binaries" ] || { echo "no test binaries found"; exit 1; }
+
+# A run that succeeded leaves an `.ok`; whatever goes wrong leaves none.
+one() {
+  local dir=${1%%$'\t'*} exe=${1#*$'\t'} name
+  name=$(basename "$exe")
+  cd "$dir" && CARGO_MANIFEST_DIR=$dir "$exe" > "$LOG/$name.log" 2>&1 && touch "$LOG/$name.ok"
+}
+export -f one
+{ "$SCRIPTS/cargo" test --workspace --doc > "$LOG/doc.log" 2>&1 && touch "$LOG/doc.ok"; } &
+xargs -a "$LOG/binaries" -d '\n' -P 6 -I{} bash -c 'one "$1"; true' _ {}
+wait
+
+bad=0
+[ -e "$LOG/doc.ok" ] || { bad=1; echo "the documentation tests failed"; grep -E 'FAILED|^error' "$LOG/doc.log" | head; }
+while IFS=$'\t' read -r dir exe; do
+  log=$LOG/$(basename "$exe").log
+  [ -e "${log%.log}.ok" ] && grep -q '^test result: ok' "$log" && continue
+  mapfile -t tests < <(sed -nE 's/^test (\S+)( - should panic)? \.\.\. FAILED$/\1/p' "$log")
+  failed=$(sed -nE 's/^test result: FAILED\. .* ([0-9]+) failed;.*/\1/p' "$log")
+  if [ "${failed:-0}" = 0 ] || [ "$failed" != "${#tests[@]}" ]; then
+    bad=1; echo "$(basename "$exe") did not run to its end"; tail -5 "$log"; continue
+  fi
+  for test in "${tests[@]}"; do
+    if (cd "$dir" && CARGO_MANIFEST_DIR=$dir "$exe" --exact "$test") 2>&1 | grep -q '^test result: ok. 1 passed'; then
+      echo "RETRY $test: passes alone"
+    else
+      bad=1; echo "RETRY $test: fails alone too"; grep -A4 "^---- $test stdout" "$log"
+    fi
+  done
+done < "$LOG/binaries"
+cat "$LOG"/*.log | awk '/^test result:/ {p += $4; f += $6; i += $8} END {print p+0 " passed, " f+0 " failed, " i+0 " ignored"}'
+exit $bad

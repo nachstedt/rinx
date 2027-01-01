@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+# next-layer <branch>: starts the branch of the next issue, on top of the stack checked out,
+# or on `main` if that is merged or there is none. A top layer without a commit of its own
+# (its issue turned out to need a decision) is dropped first.
+. "$(dirname "$0")/common.sh"
+NEW=${1:?usage: next-layer <branch>}
+clean_tree || exit 1
+! git show-ref -q --verify "refs/heads/$NEW" || { echo "$NEW exists already"; exit 1; }
+[ -n "$(git for-each-ref --contains HEAD refs/heads refs/remotes)" ] ||
+  { echo "the commit checked out is on no branch; give it one first"; exit 1; }
+git fetch -q origin main || exit 1
+read_stack
+[ -n "$IN_STACK" ] || [ -z "$(git branch --show-current)" ] || [ "$(git rev-list --count origin/main..HEAD)" = 0 ] ||
+  { echo "$(git branch --show-current) has commits but is in no stack: 'gh-agent stack init --base main <its layers, bottom first>',"
+    echo "or 'git switch --detach origin/main' to start without it"; exit 1; }
+
+if [ "${#LAYERS[@]}" -gt 0 ]; then
+  top=${LAYERS[-1]}; below=origin/main
+  [ "${#LAYERS[@]}" = 1 ] || below=${LAYERS[-2]}
+  git switch -q "$top" || exit 1
+  if [ "$(git rev-list --count "$below..$top")" = 0 ]; then
+    echo "drops $top, which has no commit"
+    quietly gh-agent stack unstack --local || exit 1
+    unset 'LAYERS[-1]'
+    if [ "${#LAYERS[@]}" -gt 0 ]; then
+      git switch -q "$below" && quietly gh-agent stack init --base main "${LAYERS[@]}" || exit 1
+    else
+      git switch -q --detach origin/main || exit 1
+    fi
+    git branch -q -D "$top"
+  fi
+fi
+
+if [ "${#LAYERS[@]}" -gt 0 ]; then
+  echo "on top of ${LAYERS[-1]}"
+  quietly gh-agent stack add "$NEW" || exit 1
+else
+  echo "on main, as the first layer of a stack"
+  git switch -q --no-track -c "$NEW" origin/main || exit 1
+  quietly gh-agent stack init --base main "$NEW" ||
+    { git switch -q --detach && git branch -q -D "$NEW"; exit 1; }
+fi
+[ "$(git branch --show-current)" = "$NEW" ] || { echo "$NEW was not created"; exit 1; }
+# Each commit leaves build output under new names: drop that of rinx's own crates once old.
+[ ! -d target/debug/deps ] || find target/debug/deps -maxdepth 1 -type f -mmin +60 \
+  -regextype posix-extended -regex '.*/(lib)?rinx[a-z_]*-[0-9a-f]{16}(\..*)?' -delete
+git log --oneline -1
+df -h . | awk 'NR == 2 {print "free disk: " $4}'

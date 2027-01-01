@@ -180,6 +180,8 @@ details of a single construct belong in its ADR.
 - Until the first stable release, choose the right behaviour over compatibility: changed URLs, output, rules and options need no fallback for the old form.
 - Give every commit a conventional-commit subject and a body summarizing what it does and the notable decisions behind it.
 - File a GitHub issue for every problem discovered but not resolved in the current change.
+- Track every piece of work, feature or bug, as a GitHub issue, and give each bug the label `priority: high` or `priority: low`.
+- Aim for no open high-priority bugs rather than for no open bugs.
 - Resolve a bug at its cause, in every phase that shows it, rather than patching the one symptom reported.
 - Give every new GitHub issue an issue type (Bug, Feature or Task, e.g. `gh issue create --type Bug`) rather than a type label such as `bug` or `enhancement`.
 - Ship a construct together with any sibling syntax whose absence would make existing input render worse, and leave a sibling case out only for a concrete technical reason.

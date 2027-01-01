@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# heavy <command> [args...]: runs one heavy command at a time, across all sessions on this
+# machine, and with its memory capped (HEAVY_MEM, 8G), so that a runaway build is killed
+# alone instead of taking the editor with it. Within itself it just runs the command.
+set -euo pipefail
+[ -n "${RINX_HEAVY:-}" ] && exec "$@"
+export RINX_HEAVY=1
+cap=()
+if systemctl --user show-environment > /dev/null 2>&1; then
+  cap=(systemd-run --user --scope --quiet --collect
+    -p "MemoryMax=${HEAVY_MEM:-8G}" -p MemorySwapMax=0 -p CPUWeight=50 --)
+fi
+# -o: a daemon the command starts (a Bazel server) does not keep the lock.
+exec flock -o /tmp/rinx-heavy-build.lock "${cap[@]}" nice -n 10 "$@"
