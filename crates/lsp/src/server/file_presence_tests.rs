@@ -78,7 +78,11 @@ fn test_a_directory_with_a_linked_file_created_or_deleted_updates_the_link() {
 fn test_a_linked_file_above_the_source_root_updates_the_link() {
     // Given
     let text = "# Guide\n\n[x](../../LICENSE)\n";
-    let files = [("docs/conf.py", CONF), ("docs/guide/a.md", text)];
+    let files = [
+        ("MODULE.bazel", ""),
+        ("docs/conf.py", CONF),
+        ("docs/guide/a.md", text),
+    ];
     let (workspace, mut state) = scanned("presence_above", &files);
     handle_notification(&mut state, workspace.open("docs/guide/a.md", text));
     render_all(&mut state);
@@ -286,6 +290,7 @@ fn test_embedded_on_disk_has_the_pictures_there_above_the_source_root_too() {
     let embeds = ["a.png", "../b.png", "gone.png"].map(embed).concat();
     let text = format!("Home\n====\n\n{embeds}.. image:: linked.png\n");
     let files = [
+        ("MODULE.bazel", ""),
         ("docs/conf.py", ""),
         ("docs/index.rst", &*text),
         ("docs/a.png", ""),
@@ -301,7 +306,7 @@ fn test_embedded_on_disk_has_the_pictures_there_above_the_source_root_too() {
     let found = embedded_on_disk(&tracked.parsed.document, project);
 
     // Then
-    let expected = ["a.png", "b.png"].map(std::path::PathBuf::from);
+    let expected = ["../b.png", "a.png"].map(std::path::PathBuf::from);
     assert_eq!(found.images, expected.into());
 }
 
@@ -373,10 +378,11 @@ fn test_a_file_reported_as_changed_may_be_a_new_one() {
 
 #[test]
 fn test_correcting_how_far_a_link_climbs_mends_it() {
-    // Given — either path stops at the source root, so the index has one name
+    // Given — the file is above the source root, in the workspace
     let wrong = "# Guide\n\n[x](../../../LICENSE)\n";
     let right = "# Guide\n\n[x](../../LICENSE)\n";
     let files = [
+        ("MODULE.bazel", ""),
         ("docs/conf.py", CONF),
         ("docs/guide/a.md", wrong),
         ("LICENSE", "MIT\n"),

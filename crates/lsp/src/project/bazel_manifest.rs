@@ -50,7 +50,7 @@ use super::discover::DiscoveredProject;
 use super::intersphinx::{IntersphinxEntry, IntersphinxSettings, InventorySource};
 use super::model::{
     LibraryModel, Listing, Membership, PageFile, ParseSettings, Presentation, ProjectModel,
-    ProjectSettings, ProjectSource, Splice,
+    ProjectSettings, ProjectSource, SourceLimit, Splice,
 };
 use super::strictness::Strictness;
 
@@ -489,7 +489,9 @@ impl Reader<'_> {
             .as_ref()
             .map(|file| {
                 let written_in = file.workspace_path();
-                schema.resolved_import_keys(written_in.as_deref().unwrap_or(file.as_written()))
+                let written_in = written_in.as_deref().unwrap_or(file.as_written());
+                let written_in = join(&self.roots.workspace, written_in);
+                schema.import_keys_written_in(&written_in.to_string_lossy())
             })
             .unwrap_or_default();
         let in_workspace = |path: &String| join(&self.roots.workspace, path);
@@ -520,6 +522,7 @@ impl Reader<'_> {
                 schema,
                 import_keys,
                 parse_data: Some(parse_data),
+                limit: SourceLimit::SourceRoot,
                 // As `library.bzl` passes it: the context only with `--jinja`,
                 // in the order of its names.
                 jinja: library
@@ -895,7 +898,12 @@ mod tests {
                 .collect()
             ))
         );
-        assert_eq!(settings.import_keys["up"], "/a/up.json");
+        let up = &settings.import_keys["up"];
+        assert_eq!(up.path, "up.json");
+        assert_eq!(
+            Path::new(&up.written_in),
+            Path::new("/work/a/entities.toml")
+        );
     }
 
     #[test]

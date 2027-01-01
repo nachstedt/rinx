@@ -7,7 +7,7 @@
 //! what a missing `--entity-schema` means.
 
 use anyhow::{Context, Result, anyhow};
-use rinx_entity::EntitySchema;
+use rinx_entity::{EntitySchema, ImportKey};
 use rinx_renderer::EntityTemplates;
 use std::collections::BTreeMap;
 use std::fs;
@@ -46,7 +46,7 @@ pub(super) fn parse_entity_schema(text: &str, path: &str) -> Result<EntitySchema
         .map_err(|errors| anyhow!("Invalid entity schema '{path}':\n{errors}"))
 }
 
-/// The schema's import keys, resolved against the project path of the file
+/// The schema's import keys, written in the project path of the file
 /// `--entity-schema` pointed to, which `relocated` knows for a generated one.
 ///
 /// Reads the flag a second time rather than being handed the path, so a caller
@@ -56,11 +56,11 @@ pub(super) fn import_keys_from_args(
     args: &[String],
     schema: &EntitySchema,
     relocated: &RelocatedFiles,
-) -> BTreeMap<String, String> {
+) -> BTreeMap<String, ImportKey> {
     flag_value_opt(args, "--entity-schema")
         .map(|path| {
             let project_path = relocated.project_path_of(Path::new(&path));
-            schema.resolved_import_keys(&project_path.to_string_lossy())
+            schema.import_keys_written_in(&project_path.to_string_lossy())
         })
         .unwrap_or_default()
 }
@@ -205,7 +205,7 @@ mod tests {
             let keys = import_keys_from_args(&args, &schema, &relocated);
 
             // Then
-            assert_eq!(keys["up"], "/docs/up.json", "{path}");
+            assert_eq!(keys["up"].written_in, "docs/entities.toml", "{path}");
         }
     }
 }

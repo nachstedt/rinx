@@ -76,7 +76,8 @@ impl<'t> Files<'t> {
 
 impl ParseFileLoader for Files<'_> {
     fn load(&self, path: &str, relative_to: Option<&str>) -> Result<LoadedFile, String> {
-        let id = resolve_from_document(path, relative_to.unwrap_or(self.path));
+        let id = resolve_from_document(path, relative_to.unwrap_or(self.path))
+            .map_err(|above| above.to_string())?;
         let id = id.to_string_lossy().into_owned();
         let text = self.text(&id).ok_or_else(|| format!("no file '{id}'"))?;
         Ok(LoadedFile {

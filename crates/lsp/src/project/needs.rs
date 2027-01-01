@@ -21,12 +21,12 @@ use std::collections::BTreeMap;
 use std::fs;
 use std::path::{Path, PathBuf};
 
-use rinx_ast::{Diagnostic, DiagnosticCode, Span};
+use rinx_ast::{AboveSourceRoot, Diagnostic, DiagnosticCode, Span};
 use rinx_entity::needs_conf::{
     NEEDS_SETTINGS, NeedsConfig, ReportEntry, SchemaProvenance, SchemasFile, convert_needs,
     render_schema_toml,
 };
-use rinx_entity::{EntitySchema, load_raw_schema};
+use rinx_entity::{EntitySchema, ImportKey, load_raw_schema};
 use rinx_pyconf::{Value, ValueKind};
 use serde::Deserialize;
 
@@ -111,8 +111,8 @@ pub(crate) fn conf_setting_names() -> impl Iterator<Item = (&'static str, String
 #[derive(Debug, Clone, PartialEq)]
 pub struct ResolvedNeeds {
     pub schema: EntitySchema,
-    /// The schema's import keys, resolved for the parser.
-    pub import_keys: BTreeMap<String, String>,
+    /// The schema's import keys, for the parser.
+    pub import_keys: BTreeMap<String, ImportKey>,
     /// The files read besides `conf.py`, existing or not.
     pub files: Vec<PathBuf>,
     /// The schema as a migration writes it.
@@ -168,10 +168,12 @@ pub(crate) fn resolve_needs(
         .schema_definitions_from_json
         .clone()
         .and_then(|written| {
+            // `conf.py`'s own file, which no build reads: where Sphinx does.
             let relative = rinx_ast::resolve_from_document(
                 &written,
                 &anchor_of("schema_definitions_from_json"),
-            );
+            )
+            .unwrap_or_else(AboveSourceRoot::into_path);
             let path = conf_dir.join(relative);
             files.push(path.clone());
             let text = fs::read_to_string(&path)
@@ -197,7 +199,8 @@ pub(crate) fn resolve_needs(
                 (EntitySchema::empty(), ConvertedNeeds::Invalid)
             }
         };
-    let import_keys = schema.resolved_import_keys(&anchor_of("import_keys"));
+    let written_in = conf_dir.join(anchor_of("import_keys"));
+    let import_keys = schema.import_keys_written_in(&written_in.to_string_lossy());
     ResolvedNeeds {
         schema,
         import_keys,
@@ -388,10 +391,9 @@ mod tests {
             .entity_type("req")
             .and_then(|t| t.id.pattern.as_ref());
         assert_eq!(pattern.map(rinx_entity::ValuePattern::as_str), Some("^R"));
-        assert_eq!(
-            needs.import_keys.get("up").map(String::as_str),
-            Some("/config/up.json")
-        );
+        let up = &needs.import_keys["up"];
+        assert_eq!(up.path, "up.json");
+        assert_eq!(Path::new(&up.written_in), dir.join("config/ubproject.toml"));
         assert!(needs.files.contains(&dir.join("config/schemas.json")));
     }
 

@@ -1,7 +1,7 @@
 use std::collections::HashMap;
 
 use rinx_ast::{AttributeValue, DiagnosticCode, Directive, Document, Domain, EntityBody, Node};
-use rinx_entity::{EntitySchema, NoReservedNames, load_schema};
+use rinx_entity::{EntitySchema, ImportKey, NoReservedNames, load_schema};
 
 use crate::context::{LoadedFile, ParseCtx, ParseFileLoader};
 
@@ -142,13 +142,19 @@ fn parse_with(files: &[(&str, &str)], rst: &str) -> Document {
 }
 
 /// Parses `rst` with `files` available and `keys` declared as the schema's
-/// `[import_keys]`, already resolved the way the worker resolves them.
+/// `[import_keys]`.
 fn parse_with_keys(files: &[(&str, &str)], keys: &[(&str, &str)], rst: &str) -> Document {
     let schema = schema();
     let loader = FakeFiles::with(files);
-    let import_keys: std::collections::BTreeMap<String, String> = keys
+    let import_keys: std::collections::BTreeMap<String, ImportKey> = keys
         .iter()
-        .map(|(alias, path)| ((*alias).to_string(), (*path).to_string()))
+        .map(|(alias, path)| {
+            let key = ImportKey {
+                path: (*path).to_string(),
+                written_in: "entities.toml".to_string(),
+            };
+            ((*alias).to_string(), key)
+        })
         .collect();
     let ctx = ParseCtx::new(Domain::Py, &loader)
         .with_schema(&schema)
@@ -940,6 +946,46 @@ fn an_unreadable_file_behind_a_key_is_still_a_build_failure() {
     // fine, so this must reach the loader and fail the build like every other
     // undeclared parse-time read
     assert_eq!(codes(&document), [DiagnosticCode::NeedImportFileUnreadable]);
+    let message = messages(&document);
+    assert!(
+        message.contains("needimport: key 'upstream' of [import_keys]: "),
+        "{message}"
+    );
+}
+
+#[test]
+fn a_url_behind_a_key_is_refused_as_a_url() {
+    // Given / When
+    let keys = [("upstream", "https://example.org/needs.json")];
+    let document = parse_with_keys(&[], &keys, ".. needimport:: upstream\n");
+
+    // Then
+    assert_eq!(codes(&document), [DiagnosticCode::NeedImportRemoteSource]);
+    let message = messages(&document);
+    assert!(
+        message.contains("key 'upstream' of [import_keys]: 'https://example.org/needs.json' is"),
+        "{message}"
+    );
+    assert!(message.contains("name its path in the schema"), "{message}");
+}
+
+#[test]
+fn a_key_whose_path_is_no_json_file_is_not_called_undeclared() {
+    // Given / When
+    let keys = [("upstream", "needs.txt")];
+    let document = parse_with_keys(&[], &keys, ".. needimport:: upstream\n");
+
+    // Then
+    assert_eq!(
+        codes(&document),
+        [DiagnosticCode::NeedImportUnsupportedImportKey]
+    );
+    let message = messages(&document);
+    assert!(
+        message.contains("key 'upstream' of [import_keys]: 'needs.txt' does not end in .json"),
+        "{message}"
+    );
+    assert!(!message.contains("declares"), "{message}");
 }
 
 #[test]

@@ -151,6 +151,22 @@ incompatible ways.
 
 ### Changed
 
+- A path that leads above the source root, such as `.. include:: ../note.txt` in a page
+  at the root of the workspace, fails the build, in every directive, role and Markdown
+  link that names a file. Before, the `..` was dropped without a word, and the page got
+  the file of that name in the root, if there was one. Move the file below the root and
+  change the path in the document; a copy in the root alone no longer helps. Pictures
+  and downloads are reported as `image.above-source-root` and
+  `download.above-source-root`, and a plain Markdown link as `link.broken-markdown`.
+  The language server reports the same and reads no such file, also in a Sphinx project
+  not yet migrated, where the root is that of the enclosing Bazel workspace, or else the
+  directory of the nearest `conf.py`; in a folder with neither, paths are followed on the
+  disk. `rinx init --from-sphinx` names these files, pictures and
+  downloads included, and its `outside-source-root` findings have no `build_path`
+  any more.
+- `.. needimport::` of a name in `[import_keys]` names that key and its path as written
+  when the file cannot be used. A URL behind a key warns as `needimport.remote-source`,
+  like a URL in the page, where it failed the build as an unreadable file before.
 - `rinx` refuses a flag a subcommand does not know, a stray argument, a flag without its value and one given twice that takes effect only once, naming it and the closest known flag, instead of ignoring it.
 - A directive that needs content and is written without any warns as
   `directive.missing-content`, as Sphinx refuses it: the admonitions, `..
@@ -244,6 +260,8 @@ incompatible ways.
 
 ### Removed
 
+- `--parse-data` of `rinx init --from-sphinx`, which declared a copy of a file above
+  the source root. Once the document names the copy, it is declared without.
 - The diagnostic codes `table.grid.no-rows` and `table.grid.no-columns`, which
   no input could raise.
 

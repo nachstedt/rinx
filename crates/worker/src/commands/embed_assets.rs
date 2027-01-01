@@ -103,7 +103,11 @@ pub(super) fn process_embed_assets(
     let doc: ast::Document = read_artifact(ast_json, "AST")?;
 
     let mut assets = EmbeddedAssets::new();
-    for path in rinx_analyzer::embedded_image_paths(&doc) {
+    // One above the source root fails the parse, so no `.ast` names it.
+    for path in rinx_analyzer::embedded_image_paths(&doc)
+        .into_iter()
+        .flatten()
+    {
         if let Some(data_uri) = embed_image(&images.locate(&path))? {
             assets.insert(&path, data_uri);
         }

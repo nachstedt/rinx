@@ -23,6 +23,7 @@ Run it with `bazel run //scripts:benchmark_entities`.
 import argparse
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -134,28 +135,43 @@ def generate_bazel_project(rinx_root: str) -> None:
     benchmark_common.generate_warmup_package(workspace, rinx_root)
 
 
-def copy_outside_sources(workspace: Path, outside: Iterable[tuple[str, Path]]) -> list[Path]:
-    """Place each source that lives outside the source root where the build looks for it.
+def bring_in_outside_sources(workspace: Path, outside: Iterable[Path]) -> None:
+    """Copy each source that lies above the source root into it, and name the copy instead.
 
-    `outside` pairs that place, relative to `workspace`, with the source: what
-    `rinx init` reports as `outside-source-root`. The parser resolves `..` by
-    popping, so a `.. literalinclude:: ../pharaoh.toml` written in a
-    root-level document is looked for at `pharaoh.toml` — inside the source
-    root. Returns the copies, which the migration then declares.
-
-    The alternative would be editing the corpus' own `.. literalinclude::`
-    arguments, which would make the benchmark measure a document set nobody
-    wrote. The generated workspace is disposable, so adding a file to it is the
-    same kind of scaffolding as the generated BUILD file next to it.
+    `outside` is what `rinx init` reports as `outside-source-root`. rinx refuses
+    a path that leads above the source root, as `.. literalinclude::
+    ../pharaoh.toml` does in a document at the root, so this is what its message
+    tells an author to do: the file goes into the root, and every path to it is
+    changed. The corpus is the clone's but for these paths, and the clone is made
+    anew by every run.
     """
-    copies = []
-    for destination, source in outside:
-        target = workspace / destination
-        target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_bytes(Path(source).read_bytes())
-        print(f"Copied {source} -> {target} (spliced in from outside the source root).")
-        copies.append(target)
-    return copies
+    for source in outside:
+        target = workspace / source.name
+        if target.exists():
+            message = f"{source} cannot be copied to {target}, which is there already."
+            raise FileExistsError(message)
+        target.write_bytes(source.read_bytes())
+        changed = [
+            document
+            for document in sorted(workspace.rglob("*.rst"))
+            if rename_path(document, source, target)
+        ]
+        if not changed:
+            message = f"No document names {source}, which rinx init reported."
+            raise ValueError(message)
+        names = ", ".join(str(document.relative_to(workspace)) for document in changed)
+        print(f"Copied {source} -> {target}, and changed the path to it in {names}.")
+
+
+def rename_path(document: Path, old: Path, new: Path) -> bool:
+    """Whether `document` has the path to `old` written in it, which now leads to `new`."""
+    old_path, new_path = (os.path.relpath(path, document.parent) for path in (old, new))
+    text = document.read_text()
+    path = rf"(?<![\w./-]){re.escape(old_path)}(?![\w/-])"
+    renamed = re.sub(path, lambda _: new_path, text)
+    if renamed != text:
+        document.write_text(renamed)
+    return renamed != text
 
 
 # ── Build ─────────────────────────────────────────────────────────────────────
@@ -240,10 +256,9 @@ def migrate(binary: Path) -> Report | None:
     """Migrate the corpus with `rinx init --from-sphinx`.
 
     A dry run first names the sources the corpus splices in from outside its
-    source root, which are copied to where the build looks for them and
-    declared; the migration's report of sphinx-needs constructs the entity
-    model has no vocabulary for — half the point of the whole benchmark — is
-    returned. None when the migration failed.
+    source root, which are brought into it; the migration's report of
+    sphinx-needs constructs the entity model has no vocabulary for — half the
+    point of the whole benchmark — is returned. None when the migration failed.
     """
     workspace = corpus_workspace()
     # `rinx init` writes the root package's build file and overwrites none,
@@ -252,13 +267,9 @@ def migrate(binary: Path) -> Report | None:
     preview = benchmark_common.migrate_corpus(binary, workspace, INIT_ARGS, dry_run=True)
     if preview is None:
         return None
-    outside = [
-        (finding["build_path"], Path(finding["path"]))
-        for finding in preview.of_kind("outside-source-root")
-    ]
-    copies = copy_outside_sources(workspace, outside)
-    parse_data = [arg for copy in copies for arg in ("--parse-data", str(copy))]
-    migration = benchmark_common.migrate_corpus(binary, workspace, [*INIT_ARGS, *parse_data])
+    outside = [Path(finding["path"]) for finding in preview.of_kind("outside-source-root")]
+    bring_in_outside_sources(workspace, outside)
+    migration = benchmark_common.migrate_corpus(binary, workspace, INIT_ARGS)
     if migration is None:
         return None
     return [

@@ -18,7 +18,7 @@ pub(super) fn labelled(doc_path: &str, label: &str) -> IndexedDocument {
         Path::new("/work/docs").join(doc_path),
         &parsed.document,
         &parsed.source_map,
-        BTreeSet::new(),
+        &crate::files::FileReads::default(),
         &ProjectModel::folder(PathBuf::from("/work/docs")),
     )
 }

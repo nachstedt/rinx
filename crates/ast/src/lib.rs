@@ -27,7 +27,7 @@
 //! live here because [`Document`] carries them and every later phase both
 //! produces and forwards them.
 //!
-//! `path_normalization` is the odd one out: a plain `.`/`..` resolver with no
+//! `path_normalization` is the odd one out: a resolver of written paths with no
 //! document vocabulary in it at all. It lives here because both
 //! [`AssetUri::resolve`] and `rinx_toctree` need it and the toctree
 //! crate already depends on this one, so this is the only place the two can
@@ -236,7 +236,9 @@ pub use object_type::{CObjectType, ObjectType, PyObjectType, StdObjectType};
 pub use open_sections::OpenSections;
 pub use option_list_item::{OptionArgument, OptionArgumentDelimiter, OptionListItem, OptionSpec};
 pub use page_blocks::{PageBlock, page_blocks, page_headings, page_title};
-pub use path_normalization::{normalize_path, resolve_from_document, resolve_keeping_climb};
+pub use path_normalization::{
+    AboveSourceRoot, normalize_path, resolve_document_name, resolve_from_document,
+};
 pub use py_version_spec::{PyVersionClause, PyVersionSpec, PythonVersion, VersionComparison};
 pub use raw_html::is_start_tag;
 pub use registry_target::{

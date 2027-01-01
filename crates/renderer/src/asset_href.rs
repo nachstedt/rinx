@@ -9,7 +9,7 @@
 //! private copy of this arithmetic was the only correct one. Flat at the crate
 //! root because `blocks/` (images) and `inline/` (downloads) both reach it.
 
-use std::path::Path;
+use std::path::{Component, Path, PathBuf};
 
 /// A site directory bundled assets are copied into.
 ///
@@ -43,14 +43,40 @@ impl AssetDir {
 /// is the source path of the page doing the linking.
 ///
 /// The path is percent-encoded, as [`rinx_index::relative_href`] says.
+///
+/// Each `..` that `asset_path` starts with is an [`ABOVE_SOURCE_ROOT`], so the
+/// address stays within `dir`. Only the editor's preview has such a path, since
+/// it fails a build.
 pub(crate) fn relative_asset_href(dir: AssetDir, asset_path: &Path, doc_path: &str) -> String {
-    rinx_index::relative_href(&Path::new(dir.name()).join(asset_path), doc_path)
+    let within_dir: PathBuf = asset_path
+        .components()
+        .map(|component| match component {
+            Component::ParentDir => Component::Normal(ABOVE_SOURCE_ROOT.as_ref()),
+            other => other,
+        })
+        .collect();
+    rinx_index::relative_href(&Path::new(dir.name()).join(within_dir), doc_path)
 }
+
+/// What the address of a file above the source root has for each `..`.
+pub const ABOVE_SOURCE_ROOT: &str = "_above";
 
 #[cfg(test)]
 mod tests {
     use super::*;
     use std::path::PathBuf;
+
+    #[test]
+    fn test_a_file_above_the_source_root_has_an_address_of_its_own() {
+        // Given
+        let asset = PathBuf::from("../../logo.svg");
+
+        // When
+        let href = relative_asset_href(AssetDir::Images, &asset, "guide/index.rst");
+
+        // Then
+        assert_eq!(href, "../_images/_above/_above/logo.svg");
+    }
 
     #[test]
     fn test_links_from_a_root_level_page() {

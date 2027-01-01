@@ -238,7 +238,7 @@ fn written(doc_path: &str, text: &str) -> IndexedDocument {
         Path::new("/work/docs").join(doc_path),
         &parsed.document,
         &parsed.source_map,
-        BTreeSet::new(),
+        &crate::files::FileReads::default(),
         &ProjectModel::folder(PathBuf::from("/work/docs")),
     )
 }
@@ -323,27 +323,4 @@ fn test_project_index_knows_the_search_page_as_the_settings_say() {
     // When / Then
     assert!(with.project_index().special_page(&search).is_some());
     assert!(without.project_index().special_page(&search).is_none());
-}
-
-#[test]
-fn test_names_above_root_alike_compares_all_files_once_a_path_climbs() {
-    // Given
-    let required = |images: &[&str], links: &[&str]| RequiredDeclarations {
-        images: images.iter().map(PathBuf::from).collect(),
-        links: links.iter().map(PathBuf::from).collect(),
-        ..RequiredDeclarations::default()
-    };
-    let below = required(&[], &["a.txt"]);
-    let climbing = required(&[], &["../a.txt"]);
-
-    // When / Then
-    for (other, expected) in [
-        (&climbing, true),
-        (&required(&[], &["../../a.txt"]), false),
-        (&required(&["a.txt"], &["../a.txt"]), false),
-        (&below, false),
-    ] {
-        assert_eq!(names_above_root_alike(&climbing, other), expected);
-    }
-    assert!(names_above_root_alike(&below, &required(&["b.png"], &[])));
 }

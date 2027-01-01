@@ -174,8 +174,9 @@ fn link_targets(
         }
         MarkdownTarget::Document(_) | MarkdownTarget::Path(_) => {
             if let Some((path, _)) = asking.typed.split_once('#') {
-                let named = resolve_from_document(path, asking.doc_path);
-                if let Some(document) = index.find_document(&named.to_string_lossy()) {
+                if let Ok(named) = resolve_from_document(path, asking.doc_path)
+                    && let Some(document) = index.find_document(&named.to_string_lossy())
+                {
                     let before = format!("{path}#");
                     slugs(index, document, &before, found);
                     labels_of(index, document, &before, found);

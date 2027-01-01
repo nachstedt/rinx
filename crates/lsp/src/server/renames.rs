@@ -493,7 +493,7 @@ fn documents_with(
             path,
             &parsed.document,
             &parsed.source_map,
-            parsed.reads.paths,
+            &parsed.reads,
             model,
         );
         Some((doc_path, indexed))

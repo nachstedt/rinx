@@ -23,7 +23,7 @@ use rinx_lsp::{
 };
 use serde::Serialize;
 
-use super::cli_args::{flag_groups, flag_value_opt};
+use super::cli_args::flag_value_opt;
 
 /// What `rinx init` prints: the files it writes, those it would have to
 /// overwrite, and what it leaves out.
@@ -75,23 +75,17 @@ fn process_init(plan: &MigrationPlan, written: bool) -> Result<String> {
 }
 
 /// The options after `init --from-sphinx <dir>`.
-fn read_options(args: &[String]) -> Result<InitOptions> {
-    let parse_data = flag_groups(args, "--parse-data", 1)?
-        .into_iter()
-        .flatten()
-        .map(|path| fs::canonicalize(&path).with_context(|| format!("init: cannot find '{path}'")))
-        .collect::<Result<Vec<PathBuf>>>()?;
-    Ok(InitOptions {
+fn read_options(args: &[String]) -> InitOptions {
+    InitOptions {
         python: flag_value_opt(args, "--python").map(PathBuf::from),
         migration: MigrationOptions {
             jinja: args.iter().any(|arg| arg == "--jinja"),
-            parse_data,
         },
-    })
+    }
 }
 
 /// `rinx init --from-sphinx <dir> [--python <exe>] [--jinja]
-/// [--parse-data <file>]... [--dry-run]`.
+/// [--dry-run]`.
 ///
 /// # Errors
 ///
@@ -103,7 +97,7 @@ pub(crate) fn cmd_init(args: &[String]) -> Result<()> {
     };
     let directory =
         fs::canonicalize(&directory).with_context(|| format!("init: cannot find '{directory}'"))?;
-    let plan = init_from_sphinx(&directory, &read_options(args)?)?;
+    let plan = init_from_sphinx(&directory, &read_options(args))?;
     let write = !args.iter().any(|arg| arg == "--dry-run");
     let report = process_init(&plan, write)?;
     for file in plan.files.iter().filter(|_| write) {
@@ -192,30 +186,22 @@ mod tests {
     #[test]
     fn test_read_options_reads_every_flag() {
         // Given
-        let file = std::env::temp_dir().join("rinx_init_parse_data_file.txt");
-        fs::write(&file, "").unwrap();
         let args: Vec<String> = [
             "--from-sphinx",
             "docs",
             "--python",
             "/usr/bin/python3",
             "--jinja",
-            "--parse-data",
-            file.to_str().unwrap(),
         ]
         .iter()
         .map(|arg| (*arg).to_string())
         .collect();
 
         // When
-        let options = read_options(&args).expect("options");
+        let options = read_options(&args);
 
         // Then
         assert_eq!(options.python, Some(PathBuf::from("/usr/bin/python3")));
         assert!(options.migration.jinja);
-        assert_eq!(
-            options.migration.parse_data,
-            [fs::canonicalize(&file).unwrap()]
-        );
     }
 }

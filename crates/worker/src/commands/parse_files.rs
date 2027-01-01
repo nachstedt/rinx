@@ -20,6 +20,7 @@
 //! [`DocumentRelativeFiles::failures`] is what lets the `parse` subcommand
 //! turn that into a failed build, the same way a missing diagram image does.
 
+use rinx_ast::AboveSourceRoot;
 use rinx_parser::{self as parser, LoadedFile, ParseFileLoader};
 use std::cell::RefCell;
 use std::io::ErrorKind;
@@ -66,7 +67,20 @@ impl ParseFileLoader for DocumentRelativeFiles {
         // fragment, so a fragment can name its neighbours without knowing
         // which document pulled it in.
         let anchor = relative_to.unwrap_or(&self.doc_path);
-        let resolved = rinx_ast::resolve_from_document(path, anchor);
+        let resolved = rinx_ast::resolve_from_document(path, anchor).and_then(|resolved| {
+            // A schema may lie above the source root, and name its neighbours.
+            let is_above = resolved.starts_with("..")
+                && !rinx_ast::normalize_path(Path::new(&self.doc_path)).starts_with("..");
+            if is_above {
+                return Err(AboveSourceRoot::named_from_above(resolved));
+            }
+            Ok(resolved)
+        });
+        let resolved = resolved.map_err(|above| {
+            let message = format!("cannot read {above}");
+            self.failures.borrow_mut().push(message.clone());
+            message
+        })?;
         let id = resolved.to_string_lossy().into_owned();
         match std::fs::read_to_string(self.relocated.locate(&resolved)) {
             Ok(text) => Ok(LoadedFile { id, text }),
@@ -235,6 +249,41 @@ mod tests {
 
         // Then
         assert_eq!(fragment.text, "text\n");
+    }
+
+    #[test]
+    fn test_load_refuses_a_path_above_the_source_root() {
+        // Given — `Cargo.toml` is there, where the climb would end
+        let loader = || DocumentRelativeFiles::for_document("index.rst", RelocatedFiles::default());
+
+        // When / Then — in the document, and in a file it includes
+        for (path, written_in) in [
+            ("../Cargo.toml", None),
+            ("/../Cargo.toml", None),
+            ("../../Cargo.toml", Some("shared/part.rst")),
+        ] {
+            let loader = loader();
+            let message = loader.load(path, written_in).err().expect("no file");
+            assert!(
+                message.starts_with(&format!("cannot read '{path}': the path leads above")),
+                "{message}"
+            );
+            assert_eq!(loader.failures(), [message]);
+        }
+    }
+
+    #[test]
+    fn test_load_reads_beside_a_document_outside_of_the_working_directory() {
+        // Given — a document named by a path that starts with `..`
+        let loader =
+            DocumentRelativeFiles::for_document("../worker/index.rst", RelocatedFiles::default());
+
+        // When
+        let file = loader.load("Cargo.toml", None).expect("read the file");
+
+        // Then
+        assert_eq!(file.id, "../worker/Cargo.toml");
+        assert_eq!(loader.document_id().as_deref(), Some("../worker/index.rst"));
     }
 
     #[test]

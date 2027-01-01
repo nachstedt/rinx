@@ -229,7 +229,6 @@ pub(crate) const SUBCOMMANDS: &[Subcommand] = &[
             Flag::required("--from-sphinx", "<dir>"),
             Flag::optional("--python", "<exe>"),
             Flag::optional("--jinja", ""),
-            Flag::repeated("--parse-data", "<file>"),
             Flag::optional("--dry-run", ""),
         ],
         run: cmd_init,

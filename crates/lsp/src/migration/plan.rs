@@ -20,12 +20,13 @@ use toml::{Table, Value};
 use super::build_file::{BuildFile, SiteSearch};
 use super::finding::MigrationFinding;
 use super::left_out::left_out_findings;
-use super::module_bazel::{MODULE_FILE, appended_dependency, depends_on_rinx, new_module};
-use super::package::{PackageListing, enclosing_module, exported_file, list_package, relative_to};
+use super::module_bazel::{appended_dependency, depends_on_rinx, new_module};
+use super::package::{PackageListing, exported_file, list_package, relative_to};
 use super::rinx_toml::SiteSettings;
 use super::srcs::{formats_of, srcs_excludes};
 use crate::project::{
-    ConfFacts, ConvertedNeeds, PARSER_CONFIG_FILE, Project, ProjectSource, SourceSuffix, UnreadFact,
+    ConfFacts, ConvertedNeeds, IndexedDocument, MODULE_FILE, PARSER_CONFIG_FILE, Project,
+    ProjectModel, ProjectSource, SourceSuffix, UnreadFact, enclosing_module,
 };
 
 /// The build file a migration writes beside `conf.py`.
@@ -47,9 +48,6 @@ pub struct MigrationOptions {
     /// Render every document as a Jinja template first — what a
     /// `source-read` hook in `conf.py` does, which reading it cannot see.
     pub jinja: bool,
-    /// Further files the documents read at parse time, absolute: copies of
-    /// what [`MigrationFinding::OutsideSourceRoot`] named.
-    pub parse_data: Vec<PathBuf>,
 }
 
 /// The files a migration writes, and what it could not carry over.
@@ -195,16 +193,12 @@ pub fn plan_migration(project: &mut Project, options: &MigrationOptions) -> Opti
     };
 
     let mut documents = BTreeSet::new();
-    let mut reads = BTreeSet::new();
-    let mut images = BTreeSet::new();
-    let named = |path: &PathBuf| named_file(path, &root, &workspace);
-    // The index also has the files above the root, which the documents tell.
-    let mut downloads: BTreeSet<PathBuf> = linked_files
-        .iter()
-        .map(|path| root.join(path))
-        .filter(|path| path.is_file())
-        .collect();
-    let mut diagrams = false;
+    let mut named = NamedFiles::default();
+    for path in &linked_files {
+        named.add(Path::new(path), project.model(), |named| {
+            &mut named.downloads
+        });
+    }
     for indexed in project.indexed() {
         if let Some(source) = project.model().source_suffix_of(&indexed.path) {
             match planner.document(&indexed.path, source) {
@@ -215,16 +209,8 @@ pub fn plan_migration(project: &mut Project, options: &MigrationOptions) -> Opti
                 Placement::Double => continue,
             }
         }
-        reads.extend(indexed.reads.iter().cloned());
-        images.extend(indexed.required.images.iter().map(named));
-        downloads.extend(indexed.required.downloads.iter().map(named));
-        // Such a link to no file is as broken as any other.
-        let links = indexed.required.links.iter();
-        let links = links.filter(|path| path.starts_with("..")).map(named);
-        downloads.extend(links.filter(|path| path.is_file()));
-        diagrams |= indexed.required.diagrams;
+        named.add_all_of(indexed, project.model());
     }
-    reads.extend(options.parse_data.iter().cloned());
     planner.report_renamed();
 
     let search = match document_on_the_search_page(&documents, &package) {
@@ -337,18 +323,19 @@ pub fn plan_migration(project: &mut Project, options: &MigrationOptions) -> Opti
                 }),
         );
 
+    planner.report_refused(&named.refused);
     let build = BuildFile {
         formats,
         srcs_excludes,
-        parse_data: planner.declared(&reads),
-        images: planner.declared(&images),
-        downloads: planner.declared(&downloads),
+        parse_data: planner.declared(&named.reads),
+        images: planner.declared(&named.images),
+        downloads: planner.declared(&named.downloads),
         default_domain: (settings.parse.domain != Domain::Py)
             .then(|| settings.parse.domain.as_str().to_string()),
         default_role: settings.parse.default_role.role_name().map(str::to_string),
         rst_prolog,
         rst_epilog,
-        diagrams,
+        diagrams: named.diagrams,
         jinja: options.jinja || settings.parse.jinja.is_some(),
         entity_schema,
         parse_config,
@@ -366,6 +353,58 @@ pub fn plan_migration(project: &mut Project, options: &MigrationOptions) -> Opti
         files,
         findings: planner.findings,
     })
+}
+
+/// The files that the documents of a project name, absolute.
+#[derive(Debug, Default)]
+struct NamedFiles {
+    /// Those their parses read.
+    reads: BTreeSet<PathBuf>,
+    images: BTreeSet<PathBuf>,
+    downloads: BTreeSet<PathBuf>,
+    /// Those of every kind that the build refuses, since their paths lead above
+    /// the workspace.
+    refused: BTreeSet<PathBuf>,
+    /// Whether a document draws a diagram.
+    diagrams: bool,
+}
+
+impl NamedFiles {
+    /// Adds all that the document `indexed` of the project `model` names.
+    fn add_all_of(&mut self, indexed: &IndexedDocument, model: &ProjectModel) {
+        self.reads.extend(indexed.reads.iter().cloned());
+        self.refused.extend(indexed.refused_reads.iter().cloned());
+        for path in &indexed.required.images {
+            self.add(path, model, |named| &mut named.images);
+        }
+        for path in &indexed.required.downloads {
+            self.add(path, model, |named| &mut named.downloads);
+        }
+        // The index has the files below the source root that a plain link names.
+        // Such a link to no file is as broken as any other.
+        for path in &indexed.required.links {
+            if path.starts_with("..") && model.source_root.join(path).is_file() {
+                self.add(path, model, |named| &mut named.downloads);
+            }
+        }
+        self.diagrams |= indexed.required.diagrams;
+    }
+
+    /// Adds the file at `path`, from the source root of `model`, to those of its
+    /// kind, or to the refused ones.
+    fn add(
+        &mut self,
+        path: &Path,
+        model: &ProjectModel,
+        of_kind: impl Fn(&mut Self) -> &mut BTreeSet<PathBuf>,
+    ) {
+        if let Some(file) = model.file_at(path) {
+            of_kind(self).insert(file);
+        } else {
+            let on_disk = normalize_path(&model.source_root.join(path));
+            self.refused.insert(on_disk);
+        }
+    }
 }
 
 /// The site settings `conf.py` sets, its root document named from the
@@ -409,35 +448,6 @@ fn module_file(module: Option<PathBuf>, root: &Path, facts: &ConfFacts) -> Optio
         content: PlannedContent::Append(appended_dependency(&text)),
         path: module,
     })
-}
-
-/// Where, from `workspace`, its root, the build looks for `path`, a file that a
-/// document names: a path climbing above that root is resolved as if it stopped
-/// there, so what follows the climb — `path` below its nearest common ancestor
-/// with `workspace` — is read from the root.
-fn build_path_of(path: &Path, workspace: &Path) -> PathBuf {
-    workspace
-        .ancestors()
-        .find_map(|ancestor| path.strip_prefix(ancestor).ok())
-        .map_or_else(|| path.to_path_buf(), Path::to_path_buf)
-}
-
-/// The file that `path` names, a path from the package at `root` that may climb
-/// above it: where the build looks for it, which is from `workspace`. A file on
-/// the disk outside the workspace is named itself unless there is a copy of it
-/// where the build looks.
-fn named_file(path: &Path, root: &Path, workspace: &Path) -> PathBuf {
-    let on_disk = normalize_path(&root.join(path));
-    if !path.starts_with("..") {
-        return on_disk;
-    }
-    let package = root.strip_prefix(workspace).unwrap_or(Path::new(""));
-    let of_build = workspace.join(normalize_path(&package.join(path)));
-    if on_disk.starts_with(workspace) || of_build.is_file() {
-        of_build
-    } else {
-        on_disk
-    }
 }
 
 /// `file`, or its name without the suffix in a project whose documents
@@ -539,7 +549,6 @@ impl Planner<'_> {
                 _ if !path.is_file() => MigrationFinding::MissingFile { path: path.clone() },
                 None => MigrationFinding::OutsideSourceRoot {
                     path: path.clone(),
-                    build_path: build_path_of(path, self.workspace),
                     label: exported_file(path, self.workspace),
                 },
                 Some(relative) if self.listing.in_subpackage(&relative) => {
@@ -550,18 +559,35 @@ impl Planner<'_> {
                     continue;
                 }
             };
-            if !self.findings.contains(&finding) {
-                self.findings.push(finding);
-            }
+            self.report_once(finding);
         }
         declared.sort();
         declared
+    }
+
+    /// Reports each of `paths`, absolute, that a document names by a path which
+    /// the build refuses, since it leads above the workspace.
+    fn report_refused(&mut self, paths: &BTreeSet<PathBuf>) {
+        for path in paths {
+            let path = path.clone();
+            self.report_once(if path.is_file() {
+                MigrationFinding::OutsideSourceRoot { path, label: None }
+            } else {
+                MigrationFinding::MissingFile { path }
+            });
+        }
+    }
+
+    /// Adds `finding`, unless it is there already.
+    fn report_once(&mut self, finding: MigrationFinding) {
+        if !self.findings.contains(&finding) {
+            self.findings.push(finding);
+        }
     }
 }
 
 #[cfg(test)]
 mod tests {
-    use super::super::test_support::temp_tree;
     use super::*;
 
     #[test]
@@ -628,39 +654,6 @@ mod tests {
             document_on_the_search_page(&documents(&["guide/search.rst"]), ""),
             None
         );
-    }
-
-    #[test]
-    fn test_build_path_of_is_what_follows_the_climb_above_the_root() {
-        // When / Then — `../pharaoh.toml` from the root, `../../shared/a.txt`
-        // from a document one level down
-        assert_eq!(
-            build_path_of(Path::new("/w/pharaoh.toml"), Path::new("/w/docs")),
-            PathBuf::from("pharaoh.toml")
-        );
-        assert_eq!(
-            build_path_of(Path::new("/w/shared/a.txt"), Path::new("/w/docs")),
-            PathBuf::from("shared/a.txt")
-        );
-    }
-
-    #[test]
-    fn test_named_file_is_where_the_build_looks_if_it_has_one_there() {
-        // Given
-        let top = temp_tree("named_file", &[("a.txt", ""), ("docs/b.txt", "")]);
-        let docs = top.join("docs");
-
-        // When / Then — `docs` as a package of a workspace, then as one itself
-        for (path, below, alone) in [
-            ("../a.txt", "a.txt", "a.txt"),
-            ("../docs/b.txt", "docs/b.txt", "docs/docs/b.txt"),
-            ("../b.txt", "b.txt", "docs/b.txt"),
-            ("b.txt", "docs/b.txt", "docs/b.txt"),
-        ] {
-            let path = Path::new(path);
-            assert_eq!(named_file(path, &docs, &top), top.join(below), "{path:?}");
-            assert_eq!(named_file(path, &docs, &docs), top.join(alone), "{path:?}");
-        }
     }
 
     #[test]

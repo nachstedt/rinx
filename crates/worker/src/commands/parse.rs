@@ -53,6 +53,9 @@ pub(super) struct ParsedDocument {
     /// An `error:` line for each diagram of a library without diagrams. Any
     /// fails the build.
     pub disabled_diagrams: Vec<String>,
+    /// An `error:` line for each picture and download above the source root.
+    /// Any fails the build.
+    pub assets_above_root: Vec<String>,
 }
 
 /// `parse_files` is injected rather than built here so this stays the pure,
@@ -90,37 +93,43 @@ pub(super) fn process_parse(
         .collect();
     // Not subject to `.. noqa:`: a suppressed opt-in check would still leave
     // the page pointing at an SVG nothing compiled.
-    let disabled_diagrams = match diagrams {
-        DiagramSupport::Enabled => Vec::new(),
-        DiagramSupport::Disabled => rinx_analyzer::disabled_diagrams(&doc)
+    let errors = |found: Vec<ast::Diagnostic>| {
+        found
             .iter()
             .map(|diagnostic| format_error_diagnostic(&origin, diagnostic))
-            .collect(),
+            .collect()
     };
+    let disabled_diagrams = match diagrams {
+        DiagramSupport::Enabled => Vec::new(),
+        DiagramSupport::Disabled => errors(rinx_analyzer::disabled_diagrams(&doc)),
+    };
+    let assets_above_root = errors(rinx_analyzer::assets_above_root(&doc, &|_| false));
     doc.diagnostics.clear();
     Ok(ParsedDocument {
         json: serde_json::to_string(&doc).context("Serialization error")?,
         warnings,
         disabled_diagrams,
+        assets_above_root,
     })
 }
 
-/// Fails the build over the diagrams of a library without diagrams, if any.
+/// Fails the build over `errors`, if any, each printed first; `failure` says of
+/// how many what is wrong.
 ///
 /// That is strict where the parser is resilient, for the reason an unreadable
 /// file is: the alternative ships a page with a picture missing.
-fn refuse_disabled_diagrams(doc_path: &str, errors: &[String]) -> Result<()> {
+fn refuse(doc_path: &str, errors: &[String], failure: &str) -> Result<()> {
     if errors.is_empty() {
         return Ok(());
     }
     for error in errors {
         eprintln!("{error}");
     }
-    Err(anyhow!(
-        "{doc_path}: {} diagram(s) in a library without `diagrams = True`",
-        errors.len()
-    ))
+    Err(anyhow!("{doc_path}: {} {failure}", errors.len()))
 }
+
+/// What fails the build over the diagrams of a library without diagrams.
+const DISABLED_DIAGRAMS: &str = "diagram(s) in a library without `diagrams = True`";
 
 /// Parses the optional `--default-domain` flag, defaulting to `py` — this is
 /// how `rinx_library`'s Bazel attribute reaches the `parse` subcommand (see
@@ -204,7 +213,12 @@ pub(crate) fn cmd_parse(args: &[String]) -> Result<()> {
     dump_rendered_source(args, &rst, &inputs)?;
     let parsed = process_parse(&doc_path, &rst, &inputs, DiagramSupport::from_args(args))?;
     print_warnings(&parsed.warnings);
-    refuse_disabled_diagrams(&doc_path, &parsed.disabled_diagrams)?;
+    refuse(&doc_path, &parsed.disabled_diagrams, DISABLED_DIAGRAMS)?;
+    refuse(
+        &doc_path,
+        &parsed.assets_above_root,
+        "image(s) or download(s) above the source root",
+    )?;
 
     // A file that could not be read means a whole table or section is missing
     // from the page, so the build fails rather than shipping the gap — the
@@ -287,8 +301,30 @@ mod tests {
             },
             diagrams,
         )?;
-        refuse_disabled_diagrams("index.rst", &parsed.disabled_diagrams)?;
+        refuse("index.rst", &parsed.disabled_diagrams, DISABLED_DIAGRAMS)?;
         Ok(parsed)
+    }
+
+    #[test]
+    fn test_process_parse_refuses_pictures_and_downloads_above_the_root_despite_noqa() {
+        // Given — `index.rst` lies at the source root
+        let rst = ".. noqa: image.above-source-root, download.above-source-root\n\n\
+                   .. image:: ../logo.png\n\n:download:`a <../a.csv>`\n";
+
+        // When
+        let parsed = parse_with_diagrams(rst, DiagramSupport::Disabled).unwrap();
+
+        // Then
+        let errors = &parsed.assets_above_root;
+        assert_eq!(errors.len(), 2, "{errors:?}");
+        for (error, parts) in errors.iter().zip([
+            ["index.rst:3", " image.above-source-root: ", "'../logo.png'"],
+            ["index.rst:5", " download.above-source-root: ", "'../a.csv'"],
+        ]) {
+            assert!(parts.iter().all(|part| error.contains(part)), "{error}");
+        }
+        assert!(refuse("index.rst", errors, "x").is_err());
+        assert!(refuse("index.rst", &[], "x").is_ok());
     }
 
     #[test]

@@ -98,6 +98,9 @@ pub enum BrokenLinkKind {
     /// A Markdown link to a path that names no document, no file the site
     /// serves and nothing else.
     LinkToPath,
+    /// A Markdown link to a path above the source root, where the site has
+    /// nothing.
+    LinkAboveSourceRoot,
     /// A Markdown link with `project:` to a document this site does not have.
     LinkToDocument,
     /// A Markdown link to a place that `document` does not have.
@@ -175,6 +178,7 @@ impl BrokenLinkKind {
             }
             Self::Link
             | Self::LinkToPath
+            | Self::LinkAboveSourceRoot
             | Self::LinkToDocument
             | Self::LinkIntoDocument { .. } => DiagnosticCode::LinkBrokenMarkdown,
             Self::InventoryLink => DiagnosticCode::LinkBrokenInventory,
@@ -230,6 +234,7 @@ impl BrokenLinkKind {
             Self::AmbiguousTermReference { .. } => "ambiguous term",
             Self::Link
             | Self::LinkToPath
+            | Self::LinkAboveSourceRoot
             | Self::LinkToDocument
             | Self::LinkIntoDocument { .. }
             | Self::InventoryLink => "link",
@@ -311,6 +316,9 @@ impl BrokenLinkKind {
             Self::Link => " (no label, heading or anything else has this name)".to_string(),
             Self::LinkToPath => " (there is no such document or name; a file has to be in the \
                                  library's downloads)"
+                .to_string(),
+            Self::LinkAboveSourceRoot => " (the path leads above the source root, where no build \
+                                          reads a file)"
                 .to_string(),
             Self::LinkToDocument => " (there is no such document)".to_string(),
             Self::LinkIntoDocument { document } => {
@@ -716,6 +724,12 @@ mod tests {
                 "link.broken-markdown",
                 "broken link 'x' (there is no such document or name; a file has to be in the \
                  library's downloads)",
+            ),
+            (
+                BrokenLinkKind::LinkAboveSourceRoot,
+                "link.broken-markdown",
+                "broken link 'x' (the path leads above the source root, where no build reads a \
+                 file)",
             ),
             (
                 BrokenLinkKind::LinkToDocument,

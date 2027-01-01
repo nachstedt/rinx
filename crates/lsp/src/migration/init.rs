@@ -376,7 +376,6 @@ mod tests {
                 },
                 MigrationFinding::OutsideSourceRoot {
                     path: outside.join("shared.txt"),
-                    build_path: PathBuf::from("rinx_lsp_init_outside_file/shared.txt"),
                     label: None,
                 },
                 MigrationFinding::MissingFile {
@@ -398,10 +397,7 @@ mod tests {
             ],
         );
         let options = InitOptions {
-            migration: MigrationOptions {
-                jinja: true,
-                ..MigrationOptions::default()
-            },
+            migration: MigrationOptions { jinja: true },
             ..InitOptions::default()
         };
 

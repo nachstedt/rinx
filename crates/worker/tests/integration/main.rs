@@ -1,5 +1,6 @@
 //! Integration tests for Rinx public API.
 
+mod above_source_root;
 mod anchor_ids;
 mod anonymous_references;
 mod any_role;

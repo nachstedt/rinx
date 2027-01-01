@@ -10,8 +10,8 @@ use std::collections::BTreeSet;
 use std::path::{Path, PathBuf};
 
 use rinx_ast::{
-    FragmentedPath, InventoryFilter, InventoryName, InventorySelector, MarkdownTarget,
-    SourceFormat, TargetName, resolve_from_document,
+    AboveSourceRoot, FragmentedPath, InventoryFilter, InventoryName, InventorySelector,
+    MarkdownTarget, SourceFormat, TargetName, resolve_from_document,
 };
 use rinx_index::ProjectIndex;
 use rinx_scope::Scope;
@@ -30,6 +30,7 @@ pub(crate) enum LinkedThing<'a> {
     /// A heading or a label.
     Place(LinkPlace),
     /// A file the site serves for download, by its path from the source root.
+    /// One above that root starts with `..`, which only an editor finds.
     File(PathBuf),
     /// What `:any:` finds, or a label of the page.
     Named(AnyHit<'a>),
@@ -54,11 +55,18 @@ impl<'a> MarkdownLinkResolver<'_, 'a> {
     ) -> Result<LinkedThing<'a>, BrokenLinkKind> {
         match target {
             MarkdownTarget::Name(name) => self.name(name),
-            MarkdownTarget::Document(path) => self
-                .document(path)
-                .unwrap_or(Err(BrokenLinkKind::LinkToDocument)),
+            MarkdownTarget::Document(path) => self.document(path).unwrap_or_else(|| {
+                Err(match self.source_path(&path.path) {
+                    Ok(_) => BrokenLinkKind::LinkToDocument,
+                    Err(_) => BrokenLinkKind::LinkAboveSourceRoot,
+                })
+            }),
             MarkdownTarget::Path(path) => self.path(path),
-            MarkdownTarget::File(path) => Ok(LinkedThing::File(self.source_path(path))),
+            // The build refused one above the source root while parsing.
+            MarkdownTarget::File(path) => Ok(LinkedThing::File(
+                self.source_path(path)
+                    .unwrap_or_else(AboveSourceRoot::into_path),
+            )),
             MarkdownTarget::Inventory(filter) => self.listing(filter),
         }
     }
@@ -68,7 +76,7 @@ impl<'a> MarkdownLinkResolver<'_, 'a> {
     }
 
     /// The path from the source root that `written` stands for.
-    fn source_path(&self, written: &str) -> PathBuf {
+    fn source_path(&self, written: &str) -> Result<PathBuf, AboveSourceRoot> {
         resolve_from_document(written, self.written_in)
     }
 
@@ -147,7 +155,7 @@ impl<'a> MarkdownLinkResolver<'_, 'a> {
     /// The document that `path` names and the place in it, if there is such a
     /// document. `page.md#` is the document itself, as in MyST-Parser.
     fn document(&self, path: &FragmentedPath) -> Option<Result<LinkedThing<'a>, BrokenLinkKind>> {
-        let named = self.source_path(&path.path);
+        let named = self.source_path(&path.path).ok()?;
         let document = self.index().find_document(&named.to_string_lossy())?;
         let Some(fragment) = path.fragment.as_deref().filter(|it| !it.is_empty()) else {
             return Some(Ok(LinkedThing::Document(document)));
@@ -187,12 +195,22 @@ impl<'a> MarkdownLinkResolver<'_, 'a> {
         if let Some(found) = self.document(path) {
             return found;
         }
-        let file = self.source_path(&path.path);
+        let (file, missed) = match self.source_path(&path.path) {
+            Ok(file) => (file, BrokenLinkKind::LinkToPath),
+            Err(above) => (above.into_path(), BrokenLinkKind::LinkAboveSourceRoot),
+        };
         if self.serves(&file) {
             return Ok(LinkedThing::File(file));
         }
+        // `:any:` finds a document by a name that climbs too far, as Sphinx's
+        // does, but there the name has no suffix, and with one is a file's.
+        if missed == BrokenLinkKind::LinkAboveSourceRoot
+            && SourceFormat::of_path(&path.path).is_some()
+        {
+            return Err(missed);
+        }
         match self.anything(&path.to_string()) {
-            Err(BrokenLinkKind::Link) => Err(BrokenLinkKind::LinkToPath),
+            Err(BrokenLinkKind::Link) => Err(missed),
             found => found,
         }
     }
@@ -460,6 +478,44 @@ mod tests {
             Err(BrokenLinkKind::LinkIntoDocument {
                 document: "sub/b.md".to_string()
             })
+        );
+    }
+
+    #[test]
+    fn test_a_path_above_the_source_root_is_neither_a_document_nor_a_name_below_it() {
+        // Given — each has a namesake below the root, where the climb would end
+        let mut index = index();
+        index.linked_files.insert("x.txt".to_string());
+        let document = |path| MarkdownTarget::Document(FragmentedPath::new(path));
+
+        // When / Then
+        for target in [
+            path("../../c.rst"),
+            path("../../c.rst#title"),
+            path("/../c.rst"),
+            path("../../x.txt"),
+            document("../../c.rst"),
+        ] {
+            assert_eq!(
+                resolved(&index, &target),
+                Err(BrokenLinkKind::LinkAboveSourceRoot),
+                "{target}"
+            );
+        }
+
+        // When / Then — the name of a document stops there, as Sphinx's does
+        assert_eq!(
+            resolved(&index, &path("../../c")),
+            Ok("any c.rst".to_string())
+        );
+
+        // When an editor finds the file there
+        index.linked_files.insert("../x.txt".to_string());
+
+        // Then
+        assert_eq!(
+            resolved(&index, &path("../../x.txt")),
+            Ok("file ../x.txt".to_string())
         );
     }
 

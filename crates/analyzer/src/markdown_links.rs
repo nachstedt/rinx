@@ -4,8 +4,8 @@
 use std::collections::{BTreeMap, BTreeSet};
 
 use rinx_ast::{
-    Document, FragmentedPath, InlineNode, MarkdownTarget, for_each_inline_list, inline_nodes,
-    resolve_from_document,
+    AboveSourceRoot, Document, FragmentedPath, InlineNode, MarkdownTarget, for_each_inline_list,
+    inline_nodes, resolve_from_document,
 };
 use rinx_index::{LinkedHeading, ProjectIndex};
 
@@ -61,9 +61,11 @@ impl MarkdownLinks {
 }
 
 /// The path from the source root that `written` names in the document at
-/// `doc_path`.
+/// `doc_path`. One that leads above that root starts with `..`, as nothing of
+/// the project is called.
 fn linked_path(written: &str, doc_path: &str) -> String {
     resolve_from_document(written, doc_path)
+        .unwrap_or_else(AboveSourceRoot::into_path)
         .to_string_lossy()
         .into_owned()
 }

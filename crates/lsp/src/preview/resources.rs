@@ -5,15 +5,14 @@
 //! under its execution root. For a client serving no files, the images a
 //! document embeds itself are read here too.
 
-use std::collections::BTreeMap;
 use std::io;
 use std::path::{Path, PathBuf};
 use std::time::SystemTime;
 
-use rinx_ast::Document;
+use rinx_ast::{AboveSourceRoot, Document};
 use rinx_renderer::{EmbeddedAssets, ImageLocator, image_data_uri, image_media_type};
 
-use crate::project::BundledFiles;
+use crate::project::{BundledFiles, SourceLimit};
 use crate::uri::file_uri;
 
 /// Where a client serves the file system: under the address
@@ -62,8 +61,8 @@ impl<'a> ResourceRoot<'a> {
 #[derive(Clone, Copy)]
 pub(crate) struct ImageFiles<'a> {
     pub(crate) source_root: &'a Path,
-    /// The files above `source_root`, by where they would be under it.
-    pub(crate) above_root: &'a BTreeMap<PathBuf, PathBuf>,
+    /// Above which directory a build has no files.
+    pub(crate) limit: &'a SourceLimit,
     /// The images the site bundles, and where each one the build generates
     /// lies, when the build declares them.
     pub(crate) bundled: Option<&'a BundledFiles>,
@@ -73,16 +72,13 @@ pub(crate) struct ImageFiles<'a> {
 
 impl ImageFiles<'_> {
     /// The file of the image at `resolved`, a path from the source root:
-    /// where the build generated it, else where it lies above the source root or
-    /// under it.
-    fn file_of(&self, resolved: &Path) -> PathBuf {
+    /// where the build generated it, else where it lies under the source root or
+    /// above it — `None` above the limit, where no build has files.
+    fn file_of(&self, resolved: &Path) -> Option<PathBuf> {
         self.bundled
             .and_then(|bundled| bundled.locations.get(resolved))
             .cloned()
-            .unwrap_or_else(|| {
-                let file = self.source_root.join(resolved);
-                self.above_root.get(&file).cloned().unwrap_or(file)
-            })
+            .or_else(|| self.limit.file_at(resolved, self.source_root))
     }
 
     /// The image `file` as a `data:` address, as the build embeds one —
@@ -101,10 +97,14 @@ impl ImageFiles<'_> {
     pub(crate) fn embedded_assets(&self, document: &Document) -> EmbeddedAssets {
         let mut assets = EmbeddedAssets::new();
         for path in rinx_analyzer::embedded_image_paths(document) {
+            let path = path.unwrap_or_else(AboveSourceRoot::into_path);
             let available = self
                 .bundled
                 .is_none_or(|bundled| bundled.images.contains(&path));
-            if available && let Some(data_uri) = self.embedded(&self.file_of(&path)) {
+            if available
+                && let Some(file) = self.file_of(&path)
+                && let Some(data_uri) = self.embedded(&file)
+            {
                 assets.insert(&path, data_uri);
             }
         }
@@ -137,7 +137,7 @@ fn versioned(href: String, modified: io::Result<SystemTime>) -> String {
 
 impl ImageLocator for SourceImages<'_> {
     fn image_href(&self, resolved: &Path) -> Option<String> {
-        let file = self.files.file_of(resolved);
+        let file = self.files.file_of(resolved)?;
         self.resources
             .versioned_href(&file, self.file_modified)
             .or_else(|| self.files.embedded(&file))
@@ -146,7 +146,7 @@ impl ImageLocator for SourceImages<'_> {
 
 #[cfg(test)]
 mod tests {
-    use std::collections::BTreeSet;
+    use std::collections::{BTreeMap, BTreeSet};
     use std::time::Duration;
 
     use super::*;
@@ -223,7 +223,7 @@ mod tests {
     ) -> ImageFiles<'a> {
         ImageFiles {
             source_root: Path::new("/work/docs"),
-            above_root: const { &BTreeMap::new() },
+            limit: &SourceLimit::SourceRoot,
             bundled,
             read,
         }
@@ -252,7 +252,29 @@ mod tests {
         let file = files.file_of(Path::new("img/logo.png"));
 
         // Then
-        assert_eq!(file, PathBuf::from("/work/docs/img/logo.png"));
+        assert_eq!(file, Some(PathBuf::from("/work/docs/img/logo.png")));
+    }
+
+    #[test]
+    fn test_image_files_find_an_image_above_the_source_root_within_the_workspace() {
+        // Given
+        let read = one_image("/work/docs/logo.png", b"PNG");
+        let alone = files_of(None, &read);
+        let workspace = SourceLimit::Directory(PathBuf::from("/work"));
+        let in_workspace = ImageFiles {
+            limit: &workspace,
+            ..files_of(None, &read)
+        };
+
+        // When / Then
+        for (files, path, expected) in [
+            (&alone, "../logo.png", None),
+            (&in_workspace, "../logo.png", Some("/work/logo.png")),
+            (&in_workspace, "../../logo.png", None),
+        ] {
+            let file = files.file_of(Path::new(path));
+            assert_eq!(file, expected.map(PathBuf::from), "{path}");
+        }
     }
 
     #[test]
@@ -272,7 +294,10 @@ mod tests {
         let file = files.file_of(Path::new("img/chart.svg"));
 
         // Then
-        assert_eq!(file, PathBuf::from("/exec/bazel-out/k8/bin/img/chart.svg"));
+        assert_eq!(
+            file,
+            Some(PathBuf::from("/exec/bazel-out/k8/bin/img/chart.svg"))
+        );
     }
 
     #[test]

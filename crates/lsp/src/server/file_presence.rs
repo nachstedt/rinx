@@ -15,10 +15,8 @@
 //! rendered or a request answered, since some clients send a notification for
 //! each file and a build writes many.
 
-use std::cell::LazyCell;
 use std::path::Path;
 
-use rinx_analyzer::required_declarations;
 use rinx_ast::Document;
 
 use super::state::ServerState;
@@ -69,13 +67,8 @@ impl ServerState {
 /// The pictures that `document` embeds and the disk has, in a `project` that no
 /// build describes: it embeds what lies in its source tree.
 pub(super) fn embedded_on_disk(document: &Document, project: &Project) -> BundledFiles {
-    let above_root = LazyCell::new(|| {
-        project
-            .model()
-            .files_above_root(&document.path, &required_declarations(document))
-    });
     images_on_disk(document, &|path: &Path| {
-        let file = project.root().join(path);
-        file.is_file() || above_root.contains_key(&file)
+        let file = project.model().file_at(path);
+        file.is_some_and(|file| file.is_file())
     })
 }

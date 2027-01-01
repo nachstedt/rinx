@@ -12,7 +12,7 @@
 
 use anyhow::{Result, anyhow};
 use rinx_ast as ast;
-use rinx_entity::EntitySchema;
+use rinx_entity::{EntitySchema, ImportKey};
 use rinx_parser::{DefaultRole, ParseCtx, ParserConfig, SplicedText, load_parser_config};
 use std::collections::BTreeMap;
 use std::path::Path;
@@ -35,13 +35,13 @@ pub(super) struct ParseInputs<'a> {
     /// The names a Jinja template may read, when the library asked for its
     /// sources to be templated, and `None` when it did not.
     pub jinja: Option<&'a [(String, String)]>,
-    /// The schema's `[import_keys]`, already resolved to source-root-relative
-    /// paths — what a `.. needimport::` looks its argument up in.
+    /// The schema's `[import_keys]`, each with the file it is written in —
+    /// what a `.. needimport::` looks its argument up in.
     ///
-    /// Beside the schema rather than taken from it because the resolution
-    /// needs the schema *file's* location, which only the caller that read it
-    /// knows; see `entity_schema::resolve_import_keys`.
-    pub import_keys: &'a BTreeMap<String, String>,
+    /// Beside the schema rather than taken from it because only the caller
+    /// that read the schema knows that file; see
+    /// `EntitySchema::import_keys_written_in`.
+    pub import_keys: &'a BTreeMap<String, ImportKey>,
     /// The text added to the start and the end of every document.
     pub splices: &'a DocumentSplices,
     /// The library's parse configuration: the roles it ignores.

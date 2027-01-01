@@ -15,9 +15,9 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
-use rinx_analyzer::{IndexSettings, RequiredDeclarations, duplicate_docname};
+use rinx_analyzer::{IndexSettings, duplicate_docname};
 use rinx_ast::{Diagnostic, Domain, ResolvedLanguage, SourceFormat, normalize_path};
-use rinx_entity::EntitySchema;
+use rinx_entity::{EntitySchema, ImportKey};
 use rinx_index::DomainIndex;
 use rinx_parser::{DefaultRole, ParserConfig};
 use rinx_renderer::config::{SiteConfig, SiteLanguage};
@@ -94,8 +94,8 @@ pub struct ParseSettings {
     /// and the project's index read the one schema.
     pub schema: Arc<EntitySchema>,
     /// The names a `.. needimport::` may write for a file, each resolved to
-    /// a `/`-rooted path the source root resolves — `needs_import_keys`.
-    pub import_keys: BTreeMap<String, String>,
+    /// its path and the file that path is written in — `needs_import_keys`.
+    pub import_keys: BTreeMap<String, ImportKey>,
     /// The only files a directive may read, when the build declares them —
     /// a library's `parse_data` — and `None` when any file may be.
     pub parse_data: Option<DeclaredReads>,
@@ -104,6 +104,8 @@ pub struct ParseSettings {
     /// `jinja = True` — and `None` when it is not: always outside a Bazel
     /// project, since a `source-read` hook cannot be seen (ADR-038 §5).
     pub jinja: Option<Vec<(String, String)>>,
+    /// Above which directory no file that a document names is read.
+    pub limit: SourceLimit,
     /// What the document's library declared, whose absence fails the build
     /// — `None` outside a Bazel project, which declares nothing.
     pub declarations: Option<BuildDeclarations>,
@@ -122,6 +124,7 @@ impl Default for ParseSettings {
             import_keys: BTreeMap::new(),
             parse_data: None,
             jinja: None,
+            limit: SourceLimit::SourceRoot,
             declarations: None,
         }
     }
@@ -322,6 +325,44 @@ impl Default for ProjectSettings {
     }
 }
 
+/// The directory above which a build reads no file that a document names.
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+pub enum SourceLimit {
+    /// The project's source root, which is that of the build.
+    #[default]
+    SourceRoot,
+    /// This directory, at or above the source root, for a project that no build
+    /// describes yet: the root its build would have.
+    Directory(PathBuf),
+    /// Nothing says where the source root of a build would be, so each path leads
+    /// where it does on the disk.
+    Unknown,
+}
+
+impl SourceLimit {
+    /// The directory, for a project at `source_root` — `None` where it is unknown.
+    #[must_use]
+    pub fn directory<'a>(&'a self, source_root: Option<&'a Path>) -> Option<&'a Path> {
+        match self {
+            Self::SourceRoot => source_root,
+            Self::Directory(directory) => Some(directory),
+            Self::Unknown => None,
+        }
+    }
+
+    /// The file at `path` from `source_root`, or `None` when the path leads above
+    /// the limit.
+    #[must_use]
+    pub fn file_at(&self, path: &Path, source_root: &Path) -> Option<PathBuf> {
+        let Some(limit) = self.directory(Some(source_root)) else {
+            return Some(normalize_path(&source_root.join(path)));
+        };
+        let from_limit = source_root.strip_prefix(limit).ok()?.join(path);
+        let from_limit = normalize_path(&from_limit);
+        (!from_limit.starts_with("..")).then(|| limit.join(from_limit))
+    }
+}
+
 impl ProjectModel {
     /// Whether a build says which files the project has, so that the disk has no
     /// say in it.
@@ -337,44 +378,21 @@ impl ProjectModel {
     #[must_use]
     pub fn serves_download(&self, path: &str, is_file: impl Fn(&Path) -> bool) -> bool {
         if !self.declares_files() {
-            return is_file(&self.source_root.join(path));
+            return self
+                .file_at(Path::new(path))
+                .is_some_and(|file| is_file(&file));
         }
         let libraries = self.settings.libraries.iter();
         let mut declarations = libraries.filter_map(|library| library.parse.declarations.as_ref());
         declarations.any(|declared| declared.bundled.downloads.contains(Path::new(path)))
     }
 
-    /// The files above the source root that `document` shows or links, by where
-    /// they would be if a path stopped climbing at the root, which is what a
-    /// page and the index name them by. Where `document` also names the file
-    /// there, that one keeps the name.
-    ///
-    /// None where a build describes the project: its source root is that of the
-    /// workspace, above which a path does not climb. A Sphinx project may lie
-    /// in a folder of that workspace, and its files beside it.
+    /// The file at `path` from the source root, above which a path starting
+    /// with `..` leads — or `None` where the build gets no file: above the
+    /// [`SourceLimit`].
     #[must_use]
-    pub fn files_above_root(
-        &self,
-        doc_path: &str,
-        required: &RequiredDeclarations,
-    ) -> BTreeMap<PathBuf, PathBuf> {
-        if self.parse_settings(Some(doc_path)).declarations.is_some() {
-            return BTreeMap::new();
-        }
-        let named_there = |stopped: &Path| {
-            [&required.images, &required.downloads, &required.links]
-                .iter()
-                .any(|paths| paths.contains(stopped))
-        };
-        required
-            .above_root()
-            .filter(|path| !named_there(&normalize_path(path)))
-            .map(|path| {
-                let stopped = self.source_root.join(normalize_path(path));
-                (stopped, normalize_path(&self.source_root.join(path)))
-            })
-            .filter(|(_, file)| file.is_file())
-            .collect()
+    pub fn file_at(&self, path: &Path) -> Option<PathBuf> {
+        self.settings.parse.limit.file_at(path, &self.source_root)
     }
 
     /// The project of a folder with no configuration, at `root`.
@@ -627,6 +645,33 @@ mod tests {
     use super::*;
     use crate::project::declarations::BundledFiles;
     use rinx_toctree::DeclaredDocuments;
+
+    #[test]
+    fn test_a_source_limit_has_no_file_above_it() {
+        // Given
+        let root = Path::new("/w/docs");
+        let (own, unknown) = (SourceLimit::SourceRoot, SourceLimit::Unknown);
+        let workspace = SourceLimit::Directory(PathBuf::from("/w"));
+
+        // When / Then
+        for (path, limit, expected) in [
+            ("a.txt", &own, Some("/w/docs/a.txt")),
+            ("../a.txt", &own, None),
+            ("../docs/a.txt", &own, None),
+            ("../a.txt", &workspace, Some("/w/a.txt")),
+            ("../docs/a.txt", &workspace, Some("/w/docs/a.txt")),
+            ("../../a.txt", &workspace, None),
+            ("../../w/a.txt", &workspace, None),
+            ("../../a.txt", &unknown, Some("/a.txt")),
+            ("../../../a.txt", &unknown, Some("/a.txt")),
+        ] {
+            assert_eq!(
+                limit.file_at(Path::new(path), root),
+                expected.map(PathBuf::from),
+                "{path} in {limit:?}"
+            );
+        }
+    }
 
     #[test]
     fn test_source_suffix_of_is_the_one_the_file_ends_with() {

@@ -112,6 +112,7 @@ fn test_a_markdown_file_that_a_document_includes_shows_what_that_finds() {
     let index = "# Home\n\n```{include} ../README.md\n```\n";
     let settings = conf("");
     let files = [
+        ("MODULE.bazel", ""),
         ("README.md", WRONG),
         ("docs/conf.py", &*settings),
         ("docs/index.md", index),

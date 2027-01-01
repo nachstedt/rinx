@@ -125,7 +125,7 @@ Inline markup
        - The path may end in ``.rst`` or ``.md``.
    * - :doc:`features/media/downloads` (``:download:``)
      - ✅ ℹ️
-     - - The file must be declared in ``downloads``.
+     - - The file must be declared in ``downloads``, and lie below the source root.
        - It keeps its path under ``_downloads/``.
    * - :doc:`Links by number <features/links/numref>` (``:numref:``)
      - ✅ ℹ️
@@ -331,7 +331,7 @@ Directives
      -
    * - :doc:`features/media/images` (``.. image::``)
      - ✅ ℹ️
-     - - The file must be declared in ``images``.
+     - - The file must be declared in ``images``, and lie below the source root.
        - ``:scale:`` needs a ``:width:`` or ``:height:``.
        - The ``logo.*`` wildcard is not supported.
    * - :doc:`features/media/figures` (``.. figure::``)
@@ -343,12 +343,13 @@ Directives
          ``:encoding:`` is UTF-8 only.
        - The path of an include within an included file starts at the folder of
          that file.
-       - The file must be declared in ``parse_data``, and not in ``srcs``.
+       - The file must be declared in ``parse_data``, and not in ``srcs``, and lie below
+         the source root.
    * - :doc:`Code from a file <features/code/literalinclude>`
        (``.. literalinclude::``)
      - ✅ ℹ️
      - - ``:pyobject:`` is not supported.
-       - The file must be declared in ``parse_data``.
+       - The file must be declared in ``parse_data``, and lie below the source root.
    * - :doc:`Tested examples <features/code/doctests>`
        (``sphinx.ext.doctest``: ``.. doctest::``, ``.. testcode::``,
        ``.. testoutput::``, ``.. testsetup::``, ``.. testcleanup::``)

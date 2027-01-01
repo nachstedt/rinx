@@ -15,7 +15,7 @@
 
 use rinx_ast::{
     SourceFormat, Span, TocEntry, Toctree, ToctreeFlag, find_docname, find_named_document,
-    resolve_from_document,
+    resolve_document_name,
 };
 use std::collections::BTreeSet;
 
@@ -118,9 +118,10 @@ pub fn resolve_document<T>(
 ///
 /// A leading `/` makes the name absolute — relative to the source root rather
 /// than to the referencing document — which is Sphinx's rule. Everything else
-/// is relative to the referencing document's directory.
+/// is relative to the referencing document's directory. Also as in Sphinx, a
+/// name does not climb above the source root.
 fn name_from_root(referencing_doc: &str, written: &str) -> String {
-    resolve_from_document(written, referencing_doc)
+    resolve_document_name(written, referencing_doc)
         .to_string_lossy()
         .replace('\\', "/")
 }

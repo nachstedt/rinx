@@ -52,7 +52,7 @@ fn test_path_of_finds_a_recorded_documents_own_file() {
             PathBuf::from("/work/docs/intro.txt"),
             &document,
             &rinx_ast::SourceMap::default(),
-            BTreeSet::new(),
+            &crate::files::FileReads::default(),
             &ProjectModel::folder(PathBuf::from("/work/docs")),
         ),
     );

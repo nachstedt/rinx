@@ -208,7 +208,9 @@ root with a leading `/`. Anchoring at the `entities.toml` keeps a schema
 relocatable together with the data files beside it, and takes sphinx-needs' own
 `/needs_import.json` spelling verbatim, so the benchmark's converter copies the
 value across untouched. `rinx_entity` keeps the values **as written**
-and the worker resolves them once — only it knows where the schema file is.
+and the worker adds the path of the schema file, which only it knows. The file
+loader resolves the two as it does a path in an included file, so a message names
+the path as written.
 
 `[import_keys]` is deliberately **excluded from the schema fingerprint**. That
 hash exists so a library and the site agree on the vocabulary the *index* and

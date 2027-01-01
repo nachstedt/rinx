@@ -90,6 +90,7 @@ details of a single construct belong in its ADR.
 
 - Keep the resilient parser and the strict build separate: the parser degrades bad input and records what went wrong, and the build decides whether it is fatal.
 - Build a feature's diagnostics with the feature, port every check the reference makes on a construct, and add your own wherever it silently degrades valid-looking input.
+- Never use another file than the one a path names; a path that cannot be followed fails loudly at the construct that wrote it.
 - Report a malformed value in the earliest phase that reads the author's text.
 - Every diagnostic carries a span and a stable code from an enum, never formatted into the message; a code names the construct, not the spelling or code path that read it.
 - Report a mistake in the grammar all directives share under one code everywhere.

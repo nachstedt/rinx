@@ -55,8 +55,8 @@ use rinx_ast::{
     Node, Span,
 };
 use rinx_entity::{
-    EntityType, NeedsVersion, RawNeed, field_is_list, field_is_null, field_text, is_internal_field,
-    parse_attribute_value, read_needs_json, split_list,
+    EntityType, ImportKey, NeedsVersion, RawNeed, field_is_list, field_is_null, field_text,
+    is_internal_field, parse_attribute_value, read_needs_json, split_list,
 };
 use rinx_filter::{Expr, FieldName, FieldValue, FilterSubject};
 
@@ -146,14 +146,14 @@ pub(in crate::directives) fn parse_needimport(
     let directive_span = invocation.span;
     let content = invocation.content_with_enclosing_titles();
     let ctx = &content.ctx;
-    let path = match resolve_argument(invocation, diagnostics, ctx) {
-        Ok(path) => path,
+    let source = match resolve_argument(invocation, diagnostics, ctx) {
+        Ok(source) => source,
         Err(refusal) => return vec![*refusal],
     };
 
     let options = parse_options(&invocation.options, diagnostics, &invocation.ctx);
 
-    let file = match load_needs_file(path, ctx) {
+    let file = match load_needs_file(source, ctx) {
         Ok(file) => file,
         Err((code, message)) => {
             return vec![refuse(invocation, code, message, diagnostics)];
@@ -213,21 +213,33 @@ struct NeedsSource {
     contents: rinx_entity::NeedsFile,
 }
 
+/// What the argument of a `.. needimport::` is.
+#[derive(Clone, Copy)]
+enum Argument<'a> {
+    /// A path, from the file the directive is written in.
+    Path(&'a str),
+    /// A name of the schema's `[import_keys]`, and what it stands for.
+    Key(&'a str, &'a ImportKey),
+}
+
 /// Reads and deserializes the file, or says which of the two failed.
 ///
 /// Returns the code and message rather than reporting, so the one caller
 /// builds the node a reader sees and the diagnostic a log records from the
 /// same string.
 fn load_needs_file(
-    path: &str,
+    argument: Argument<'_>,
     ctx: &ParseCtx<'_>,
 ) -> Result<NeedsSource, (DiagnosticCode, String)> {
-    let file = ctx.load_file(path, ctx.current_file()).map_err(|message| {
-        (
-            DiagnosticCode::NeedImportFileUnreadable,
-            format!("{DIRECTIVE}: {message}"),
-        )
-    })?;
+    let file = match argument {
+        Argument::Path(path) => ctx
+            .load_file(path, ctx.current_file())
+            .map_err(|message| format!("{DIRECTIVE}: {message}")),
+        Argument::Key(name, key) => ctx
+            .load_file(&key.path, Some(&key.written_in))
+            .map_err(|message| format!("{DIRECTIVE}: key '{name}' of [import_keys]: {message}")),
+    };
+    let file = file.map_err(|message| (DiagnosticCode::NeedImportFileUnreadable, message))?;
     let contents = read_needs_json(&file.text).map_err(|message| {
         (
             DiagnosticCode::NeedImportMalformedJson,
@@ -257,14 +269,14 @@ fn resolve_argument<'a>(
     invocation: &'a DirectiveInvocation<'_, '_>,
     diagnostics: &mut Diagnostics,
     ctx: &'a ParseCtx<'_>,
-) -> Result<&'a str, Box<Node>> {
+) -> Result<Argument<'a>, Box<Node>> {
     let written = invocation.argument(0).trim();
     // Looked up *before* every other check on the argument, which is the order
     // sphinx-needs itself resolves in: a key may legally be spelled with a
     // `.json` suffix, and it then wins over a file of that name.
-    let path = match ctx.import_keys.get(written) {
-        Some(resolved) => resolved.as_str(),
-        None => written,
+    let (path, argument) = match ctx.import_keys.get(written) {
+        Some(key) => (key.path.as_str(), Argument::Key(written, key)),
+        None => (written, Argument::Path(written)),
     };
     if path.is_empty() {
         // The reader has reported the missing argument.
@@ -277,11 +289,18 @@ fn resolve_argument<'a>(
         return Err(Box::new(refuse(
             invocation,
             DiagnosticCode::NeedImportRemoteSource,
-            format!(
-                "{DIRECTIVE}: '{path}' is a URL, and nothing is fetched while building — \
-                 save the file next to the document and declare it in the library's \
-                 parse_data attribute"
-            ),
+            match argument {
+                Argument::Path(_) => format!(
+                    "{DIRECTIVE}: '{path}' is a URL, and nothing is fetched while building — \
+                     save the file next to the document and declare it in the library's \
+                     parse_data attribute"
+                ),
+                Argument::Key(name, _) => format!(
+                    "{DIRECTIVE}: key '{name}' of [import_keys]: '{path}' is a URL, and nothing \
+                     is fetched while building — save the file, name its path in the schema and \
+                     declare it in the library's parse_data attribute"
+                ),
+            },
             diagnostics,
         )));
     }
@@ -290,16 +309,21 @@ fn resolve_argument<'a>(
         return Err(Box::new(refuse(
             invocation,
             DiagnosticCode::NeedImportUnsupportedImportKey,
-            format!(
-                "{DIRECTIVE}: '{path}' is neither a path to a .json file nor a name the \
-                 schema's [import_keys] table declares{}",
-                describe_declared_keys(ctx)
-            ),
+            match argument {
+                Argument::Path(_) => format!(
+                    "{DIRECTIVE}: '{path}' is neither a path to a .json file nor a name the \
+                     schema's [import_keys] table declares{}",
+                    describe_declared_keys(ctx)
+                ),
+                Argument::Key(name, _) => format!(
+                    "{DIRECTIVE}: key '{name}' of [import_keys]: '{path}' does not end in .json"
+                ),
+            },
             diagnostics,
         )));
     }
 
-    Ok(path)
+    Ok(argument)
 }
 
 /// Whether the argument names something this build would have to fetch.
@@ -313,16 +337,16 @@ fn is_url(path: &str) -> bool {
 
 /// Whether the argument names a file this directive could read.
 ///
-/// Reached only for an argument that matched no `[import_keys]` alias, and the
-/// discriminator is the `.json` suffix — because what is left to separate out
-/// is not a path at all but a *name*, and the likeliest cause is a key the
+/// For an argument that matched no `[import_keys]` alias, the discriminator is
+/// the `.json` suffix — because what is left to separate out is not a path at
+/// all but a *name*, and the likeliest cause is a key the
 /// schema forgot to declare. Opening that as a file and reporting it missing
 /// would blame the filesystem for a missing declaration, and would fail the
 /// build under the `parse_data` contract; naming the real fault costs a
 /// warning instead.
 ///
-/// An alias spelled with a `.json` suffix never reaches here: the lookup runs
-/// first, exactly as it does in sphinx-needs.
+/// For an alias, this is asked of the path it stands for, not of its name: the
+/// lookup runs first, exactly as it does in sphinx-needs.
 fn names_a_json_file(path: &str) -> bool {
     path.to_ascii_lowercase().ends_with(".json")
 }

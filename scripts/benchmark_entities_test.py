@@ -16,35 +16,64 @@ def write(path: Path, text: str) -> None:
     path.write_text(text)
 
 
-class TestCopyOutsideSources:
-    def test_the_file_is_placed_where_the_parser_will_look_for_it(self, tmp_path: Path) -> None:
-        # Given a source outside the source root and the path the parser clamps
-        # its reference to
+class TestBringInOutsideSources:
+    def test_the_file_is_copied_and_each_path_to_it_changed(self, tmp_path: Path) -> None:
+        # Given a source beside the source root, named from two depths
         workspace = tmp_path / "docs"
-        workspace.mkdir()
         source = tmp_path / "pharaoh.toml"
-        source.write_text("[tool]\n")
+        write(source, "[tool]\n")
+        write(workspace / "index.rst", ".. literalinclude:: ../pharaoh.toml\n")
+        write(
+            workspace / "a" / "b.rst", "See ../pharaoh.toml.\n\n.. include:: ../../pharaoh.toml\n"
+        )
 
         # When
-        copies = benchmark_entities.copy_outside_sources(workspace, [("pharaoh.toml", source)])
-
-        # Then the corpus itself is untouched; only the disposable generated
-        # workspace gains a file, which the migration is told about
-        assert (workspace / "pharaoh.toml").read_text() == "[tool]\n"
-        assert copies == [workspace / "pharaoh.toml"]
-
-    def test_a_nested_destination_has_its_directories_created(self, tmp_path: Path) -> None:
-        # Given a destination inside a directory that does not exist yet
-        workspace = tmp_path / "docs"
-        workspace.mkdir()
-        source = tmp_path / "cars.csv"
-        source.write_text("a,b\n")
-
-        # When
-        benchmark_entities.copy_outside_sources(workspace, [("data/cars.csv", source)])
+        benchmark_entities.bring_in_outside_sources(workspace, [source])
 
         # Then
-        assert (workspace / "data" / "cars.csv").read_text() == "a,b\n"
+        assert (workspace / "pharaoh.toml").read_text() == "[tool]\n"
+        assert (workspace / "index.rst").read_text() == ".. literalinclude:: pharaoh.toml\n"
+        assert (workspace / "a" / "b.rst").read_text() == (
+            "See ../pharaoh.toml.\n\n.. include:: ../pharaoh.toml\n"
+        )
+
+    def test_a_file_of_that_name_in_the_root_is_not_overwritten(self, tmp_path: Path) -> None:
+        # Given
+        workspace = tmp_path / "docs"
+        write(tmp_path / "a.csv", "outside")
+        write(workspace / "a.csv", "inside")
+
+        # When / Then
+        with pytest.raises(FileExistsError):
+            benchmark_entities.bring_in_outside_sources(workspace, [tmp_path / "a.csv"])
+        assert (workspace / "a.csv").read_text() == "inside"
+
+    def test_a_file_no_document_names_is_an_error(self, tmp_path: Path) -> None:
+        # Given
+        workspace = tmp_path / "docs"
+        write(workspace / "index.rst", ".. include:: a.csv\n")
+        write(tmp_path / "a.csv", "outside")
+
+        # When / Then
+        with pytest.raises(ValueError, match="No document names"):
+            benchmark_entities.bring_in_outside_sources(workspace, [tmp_path / "a.csv"])
+
+
+class TestRenamePath:
+    def test_a_longer_path_is_left_alone(self, tmp_path: Path) -> None:
+        # Given
+        document = tmp_path / "docs" / "index.rst"
+        text = "../a.csv-old x../a.csv ../../a.csv"
+        write(document, text)
+
+        # When
+        renamed = benchmark_entities.rename_path(
+            document, tmp_path / "a.csv", tmp_path / "docs" / "a.csv"
+        )
+
+        # Then
+        assert not renamed
+        assert document.read_text() == text
 
 
 class TestDiscardStaleCorpusOutputs:
@@ -229,12 +258,12 @@ class TestSummaryRows:
 
 
 class TestMigrate:
-    def test_copies_the_outside_sources_a_dry_run_names_then_migrates_declaring_them(
+    def test_brings_in_the_outside_sources_a_dry_run_names_then_migrates(
         self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
     ) -> None:
         # Given a source outside the corpus, which the dry run names
         workspace = tmp_path / "docs"
-        workspace.mkdir()
+        write(workspace / "index.rst", ".. literalinclude:: ../pharaoh.toml\n")
         outside = tmp_path / "pharaoh.toml"
         outside.write_text("[tool]\n")
         monkeypatch.setattr(benchmark_entities, "corpus_workspace", lambda: workspace)
@@ -247,7 +276,6 @@ class TestMigrate:
             outside_finding: benchmark_common.MigrationFinding = {
                 "kind": "outside-source-root",
                 "path": str(outside),
-                "build_path": "pharaoh.toml",
                 "message": "m",
             }
             unconverted: benchmark_common.MigrationFinding = {
@@ -267,10 +295,8 @@ class TestMigrate:
         # Then — an earlier run's build file made way for the migration's
         assert not (workspace / "BUILD.bazel").exists()
         assert (workspace / "pharaoh.toml").read_text() == "[tool]\n"
-        assert calls == [
-            (["--jinja"], True),
-            (["--jinja", "--parse-data", str(workspace / "pharaoh.toml")], False),
-        ]
+        assert (workspace / "index.rst").read_text() == ".. literalinclude:: pharaoh.toml\n"
+        assert calls == [(["--jinja"], True), (["--jinja"], False)]
         assert report == [("variants", "field a")]
 
     def test_is_none_when_the_migration_fails(

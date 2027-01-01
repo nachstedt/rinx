@@ -72,5 +72,5 @@ pub use needs_json::{
 pub use pattern::ValuePattern;
 pub use relation::RelationSpec;
 pub use role::{BUILTIN_ROLE, RoleSpec};
-pub use schema::EntitySchema;
+pub use schema::{EntitySchema, ImportKey};
 pub use section::SectionSpec;

@@ -32,7 +32,7 @@ use rinx_parser::{ParserConfig, load_parser_config};
 
 use super::conf_eval::{ConfEvaluation, ConfEvaluations};
 use super::conf_source::{ConfSource, read_conf_source};
-use super::model::{ProjectModel, ProjectSource};
+use super::model::{ProjectModel, ProjectSource, SourceLimit};
 use super::needs::resolve_needs;
 use super::sphinx_conf::read_conf;
 use super::unread_markdown::{Found, unread_markdown};
@@ -42,6 +42,34 @@ pub(crate) const CONF_FILE: &str = "conf.py";
 /// The file beside `conf.py` holding what a Bazel library's `parse_config`
 /// names: the project's parse configuration.
 pub(crate) const PARSER_CONFIG_FILE: &str = "rinx_parser.toml";
+/// The file that makes a directory the root of a Bazel workspace.
+pub(crate) const MODULE_FILE: &str = "MODULE.bazel";
+
+/// The `MODULE.bazel` of the Bazel workspace holding `directory`: the
+/// nearest at or above it.
+#[must_use]
+pub(crate) fn enclosing_module(directory: &Path) -> Option<PathBuf> {
+    directory
+        .ancestors()
+        .map(|ancestor| ancestor.join(MODULE_FILE))
+        .find(|module| module.is_file())
+}
+
+/// The limit of a project in `directory`, which no build describes yet: the
+/// Bazel workspace that holds it, or else the nearest `conf.py`, beside which a
+/// migration puts the workspace. The opened folder alone says nothing, since it
+/// may be part of a project.
+fn source_limit(directory: &Path) -> SourceLimit {
+    let conf = || {
+        let mut ancestors = directory.ancestors();
+        ancestors.find(|ancestor| ancestor.join(CONF_FILE).is_file())
+    };
+    let module = enclosing_module(directory);
+    let root = module.as_deref().and_then(Path::parent).or_else(conf);
+    root.map_or(SourceLimit::Unknown, |root| {
+        SourceLimit::Directory(root.to_path_buf())
+    })
+}
 
 /// One project of a workspace folder, as found on the disk: its model, what
 /// reading its `conf.py` found, and its documents, before any is parsed.
@@ -65,8 +93,11 @@ impl DiscoveredProject {
     /// documents are found.
     #[must_use]
     pub fn folder(root: PathBuf) -> Self {
+        let limit = source_limit(&root);
+        let mut model = ProjectModel::folder(root);
+        model.settings.parse.limit = limit;
         Self {
-            model: ProjectModel::folder(root),
+            model,
             findings: Vec::new(),
             conf_text: String::new(),
             sources: Vec::new(),
@@ -233,6 +264,7 @@ fn sphinx_project_at(directory: &Path, evaluations: &ConfEvaluations) -> Option<
             facts.needs = Some(needs.converted);
         }
     }
+    reading.settings.parse.limit = source_limit(directory);
     // Watched whether or not it exists, so creating one finds the project again.
     let parser_config = directory.join(PARSER_CONFIG_FILE);
     reading.settings.config_files.push(parser_config);
@@ -423,6 +455,81 @@ mod tests {
             fs::write(&path, text).expect("write");
         }
         root
+    }
+
+    #[test]
+    fn test_enclosing_module_finds_the_nearest_module_above() {
+        // Given
+        let root = temp_tree("module", &[("MODULE.bazel", ""), ("Doc/conf.py", "")]);
+
+        // When / Then
+        assert_eq!(
+            enclosing_module(&root.join("Doc")),
+            Some(root.join("MODULE.bazel"))
+        );
+    }
+
+    #[test]
+    fn test_the_limit_of_a_project_is_its_workspace_or_else_the_nearest_conf_py() {
+        for (name, files, opened, expected) in [
+            // The workspace, above and below a `conf.py`
+            (
+                "workspace",
+                &["MODULE.bazel", "docs/conf.py"][..],
+                "",
+                &[Some(""), Some("")][..],
+            ),
+            (
+                "conf_below",
+                &["MODULE.bazel", "d/conf.py", "d/a/x"],
+                "d/a",
+                &[Some("")],
+            ),
+            (
+                "conf_above",
+                &["conf.py", "w/MODULE.bazel", "w/a/x"],
+                "w/a",
+                &[Some("w")],
+            ),
+            // A folder with a `conf.py` of its own, and one in such a project
+            ("own_conf", &["conf.py", "d/conf.py"], "d", &[Some("d")]),
+            (
+                "part",
+                &["conf.py", "d/conf.py", "d/a/b/x"],
+                "d/a/b",
+                &[Some("d")],
+            ),
+            // A folder above several projects, and one of none
+            (
+                "above",
+                &["a/conf.py", "b/conf.py", "x"],
+                "",
+                &[None, Some("a"), Some("b")],
+            ),
+            ("no_project", &["a/b/x"], "a/b", &[None]),
+        ] {
+            // Given
+            let files: Vec<_> = files.iter().map(|file| (*file, "")).collect();
+            let root = temp_tree(&format!("limit_{name}"), &files);
+
+            // When
+            let projects = discover_projects(&root.join(opened));
+
+            // Then
+            let limits: Vec<_> = projects
+                .into_iter()
+                .map(|project| project.model.settings.parse.limit)
+                .collect();
+            let expected: Vec<_> = expected
+                .iter()
+                .map(|directory| match directory {
+                    Some("") => SourceLimit::Directory(root.clone()),
+                    Some(directory) => SourceLimit::Directory(root.join(directory)),
+                    None => SourceLimit::Unknown,
+                })
+                .collect();
+            assert_eq!(limits, expected, "{name}");
+        }
     }
 
     fn names(project: &DiscoveredProject) -> Vec<&str> {

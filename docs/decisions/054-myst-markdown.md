@@ -724,7 +724,8 @@ the MiniJinja that renders templates, and the parser does the rest
    candidates. MyST-Parser takes the first and warns.
 6. A link to a file needs the file declared in `downloads`; MyST-Parser looks
    at the disk. A path to an undeclared file is reported as a broken link,
-   since the renderer cannot tell it from a typing error.
+   since the renderer cannot tell it from a typing error. So is a path above
+   the source root, also to a file that is there (ADR-049).
 7. A flag may have a value, as MyST-Parser allows, but one that says no
    (`:hidden: false`) is reported: the flag applies all the same.
 8. `a.rst` beside `a.md` is an error. Sphinx warns and builds one of them.

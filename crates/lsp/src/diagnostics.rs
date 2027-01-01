@@ -14,6 +14,7 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
 
 use lsp_types::{CodeDescription, NumberOrString, Range, Uri};
+use rinx_analyzer::assets_above_root;
 use rinx_ast::{
     Diagnostic, DiagnosticCode, Document, SourceFormat, SourceMap, Span, retain_reportable,
     section_slug,
@@ -61,8 +62,8 @@ pub struct ParsedSource {
     /// How the page is read, if it has settings of its own ([`Parsed`]).
     pub page_myst: Option<MystConfig>,
     /// What the build fails on in the document because its library did not
-    /// declare it — empty outside a Bazel project. Never subject to
-    /// `.. noqa:`: the fault is the build file's, not the document's.
+    /// declare it, which only a Bazel project can, or cannot, since it lies above
+    /// the source root. Never subject to `.. noqa:`.
     pub undeclared: Vec<Diagnostic>,
     pub reads: FileReads,
     /// The text with the protocol's line endings, which positions count in.
@@ -120,11 +121,17 @@ pub fn parse_source(
     // What `rinx parse` adds to the parser's own warnings, so the two agree.
     let duplicates = rinx_analyzer::report_duplicate_definitions(&document, &source_map);
     document.diagnostics.extend(duplicates);
-    let undeclared = settings
+    let mut undeclared = settings
         .declarations
         .as_ref()
         .map(|declared| undeclared_uses(&document, declared))
         .unwrap_or_default();
+    // A document of no project has no source root to lead out of.
+    if let Some(source_root) = source_root {
+        undeclared.extend(assets_above_root(&document, &|above| {
+            settings.limit.file_at(above.path(), source_root).is_some()
+        }));
+    }
     ParsedSource {
         document,
         source_map,
@@ -170,6 +177,7 @@ fn parse_configured<T>(
     let epilog = splice_text(settings.epilog.as_ref(), RST_EPILOG, open);
     let (parsed, mut reads) = if let Some(path) = file_path(uri) {
         let files = WorkspaceFiles::for_document(&path, source_root, open)
+            .limited_to(&settings.limit)
             .restricted_to(settings.parse_data.as_ref());
         let name = doc_path.map_or_else(|| path.to_string_lossy(), Cow::Borrowed);
         let ctx = configured(

@@ -22,7 +22,7 @@ use rinx_ast::{
     BlockId, BlockKind, Domain, EntityId, FileId, ListedId, NameId, Position, SourceFormat, Span,
     SuppressionSite, TokenKind, TokenModifiers,
 };
-use rinx_entity::{EntitySchema, EntityType};
+use rinx_entity::{EntitySchema, EntityType, ImportKey};
 use rinx_markdown::{Feature, Syntax};
 
 use crate::default_role::DefaultRole;
@@ -271,14 +271,13 @@ pub struct ParseCtx<'a> {
     /// collects the sources written there. Only that content's own directives
     /// ask: what is written inside any of them is no part of the pair.
     example_pair: Option<&'a ExamplePair>,
-    /// Names a `.. needimport::` may write instead of a path, each already
-    /// resolved to a source-root-relative file — the schema's `[import_keys]`
-    /// table, which is sphinx-needs' `needs_import_keys`.
+    /// Names a `.. needimport::` may write instead of a path — the schema's
+    /// `[import_keys]` table, which is sphinx-needs' `needs_import_keys`.
     ///
-    /// Resolved before it gets here: the values are written relative to the
-    /// schema file, and only the worker knows where that is. This crate reads
-    /// a map it can hand straight to [`ParseFileLoader::load`] with no anchor.
-    pub import_keys: &'a BTreeMap<String, String>,
+    /// Each has the file its path is written in, which only the worker and the
+    /// language server know: [`ParseFileLoader::load`] resolves the path from
+    /// there.
+    pub import_keys: &'a BTreeMap<String, ImportKey>,
     /// The library's `rinx_parser.toml`: the roles it ignores, and whether
     /// its prose is set in smart typography.
     config: &'a ParserConfig,
@@ -387,8 +386,8 @@ pub struct ParseCtx<'a> {
 ///
 /// A borrowed field needs something to borrow, and allocating an empty map per
 /// context would be waste — the same reason [`EntitySchema::empty_ref`] exists.
-fn empty_import_keys() -> &'static BTreeMap<String, String> {
-    static EMPTY: std::sync::OnceLock<BTreeMap<String, String>> = std::sync::OnceLock::new();
+fn empty_import_keys() -> &'static BTreeMap<String, ImportKey> {
+    static EMPTY: std::sync::OnceLock<BTreeMap<String, ImportKey>> = std::sync::OnceLock::new();
     EMPTY.get_or_init(BTreeMap::new)
 }
 
@@ -842,15 +841,14 @@ impl<'a> ParseCtx<'a> {
         Self { schema, ..self }
     }
 
-    /// The same context, with the schema's `[import_keys]` resolved for a
+    /// The same context, with the schema's `[import_keys]` for a
     /// `.. needimport::` to look an alias up in.
     ///
     /// Separate from [`Self::with_schema`] even though the table is declared
-    /// in the schema file, because what belongs here is the *resolved* map and
-    /// the schema holds the values as written — see
-    /// `commands::entity_schema::resolve_import_keys`.
+    /// in the schema file, because the schema does not know which file that is —
+    /// see [`EntitySchema::import_keys_written_in`].
     #[must_use]
-    pub fn with_import_keys(self, import_keys: &'a BTreeMap<String, String>) -> Self {
+    pub fn with_import_keys(self, import_keys: &'a BTreeMap<String, ImportKey>) -> Self {
         Self {
             import_keys,
             ..self

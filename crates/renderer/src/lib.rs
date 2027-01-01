@@ -47,6 +47,7 @@ mod test_support;
 mod uml_error;
 mod written_reference;
 
+pub use asset_href::ABOVE_SOURCE_ROOT;
 pub use blocks::{EntityTemplates, load_entity_templates};
 pub use broken_link::{BrokenLink, BrokenLinkKind, ObjectTypeMismatch};
 pub use embedded_assets::{EmbeddedAssets, IMAGE_MEDIA_TYPES, image_data_uri, image_media_type};

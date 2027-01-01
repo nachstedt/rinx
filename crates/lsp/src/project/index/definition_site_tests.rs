@@ -12,7 +12,7 @@ fn indexed(doc_path: &str, source: &str) -> IndexedDocument {
         Path::new("/work/docs").join(doc_path),
         &parsed.document,
         &parsed.source_map,
-        BTreeSet::new(),
+        &crate::files::FileReads::default(),
         &ProjectModel::folder(PathBuf::from("/work/docs")),
     )
 }
@@ -161,7 +161,7 @@ fn with_fragment() -> Project {
             PathBuf::from("/work/docs/guide.rst"),
             &document,
             &source_map,
-            BTreeSet::new(),
+            &crate::files::FileReads::default(),
             &ProjectModel::folder(PathBuf::from("/work/docs")),
         ),
     );
