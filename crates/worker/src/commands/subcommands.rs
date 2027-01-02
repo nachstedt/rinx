@@ -109,6 +109,7 @@ pub(crate) const SUBCOMMANDS: &[Subcommand] = &[
             Flag::repeated("--parse-file", "<project_path> <file>"),
             Flag::optional("--dump-rendered", "<file>"),
             Flag::optional("--site-module", "<module>"),
+            Flag::optional("--namespace", "<name>"),
             REPOSITORY,
             WARNINGS_SIDECAR,
         ],

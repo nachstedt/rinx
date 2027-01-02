@@ -11,8 +11,8 @@ use std::collections::BTreeSet;
 
 use lsp_types::CompletionItemKind;
 use rinx_ast::{
-    CObjectType, InlineNode, InventoryFilter, InventorySelector, MarkdownTarget, Namespace,
-    ObjectType, PyObjectType, StdObjectType, resolve_from_document,
+    CObjectType, InlineNode, InventoryFilter, InventorySelector, MarkdownTarget, ObjectType,
+    PyObjectType, StdObjectType, resolve_from_document,
 };
 use rinx_entity::EntitySchema;
 use rinx_index::{ExternalInventory, NamesView, ProjectIndex};
@@ -74,7 +74,7 @@ fn local_candidates(
     asking: &Asking<'_>,
     found: &mut Vec<Candidate>,
 ) {
-    let names = index.names_seen_from(&Namespace::UNNAMED);
+    let names = index.names_seen_in(asking.doc_path);
     match reference {
         InlineNode::Reference { .. } => labels(names, found),
         InlineNode::DocReference { .. } => documents(index, asking, found),
@@ -120,23 +120,22 @@ fn local_candidates(
 
 const CMDOPTION: ObjectType = ObjectType::Std(StdObjectType::Cmdoption);
 
-/// Every label, as a `:ref:` names it.
+/// Every label of the namespace, as a `:ref:` names it.
 fn labels(names: NamesView<'_>, found: &mut Vec<Candidate>) {
     found.extend(
         names
-            .targets()
-            .map(|(label, _)| label)
-            .map(|label| single(label.as_str(), CompletionItemKind::REFERENCE)),
+            .own_labels()
+            .map(|label| single(label.name().as_str(), CompletionItemKind::REFERENCE)),
     );
 }
 
 /// Every label but the `:name:`s that [`equations`] offers as well.
 fn labels_beside_equations(names: NamesView<'_>, found: &mut Vec<Candidate>) {
-    let labels = names.targets().map(|(label, _)| label);
     found.extend(
-        labels
-            .filter(|label| names.named_equation(label).is_none())
-            .map(|label| single(label.as_str(), CompletionItemKind::REFERENCE)),
+        names
+            .own_labels()
+            .filter(|label| label.equation().is_none())
+            .map(|label| single(label.name().as_str(), CompletionItemKind::REFERENCE)),
     );
 }
 
@@ -168,7 +167,7 @@ fn link_targets(
     asking: &Asking<'_>,
     found: &mut Vec<Candidate>,
 ) {
-    let names = index.names_seen_from(&Namespace::UNNAMED);
+    let names = index.names_seen_in(asking.doc_path);
     match target {
         MarkdownTarget::Name(_) => {
             slugs(index, asking.doc_path, "", found);
@@ -184,7 +183,7 @@ fn link_targets(
                 {
                     let before = format!("{path}#");
                     slugs(index, document, &before, found);
-                    labels_of(names, document, &before, found);
+                    labels_of(index, document, &before, found);
                 }
             } else {
                 document_paths(index, asking, found);
@@ -205,12 +204,12 @@ fn slugs(index: &ProjectIndex, doc_path: &str, before: &str, found: &mut Vec<Can
 
 /// Every label of the document at `doc_path`, behind `before`, that is no slug of
 /// it too.
-fn labels_of(names: NamesView<'_>, doc_path: &str, before: &str, found: &mut Vec<Candidate>) {
-    let slugs = names.index().heading_slugs.get(doc_path);
+fn labels_of(index: &ProjectIndex, doc_path: &str, before: &str, found: &mut Vec<Candidate>) {
+    let slugs = index.heading_slugs.get(doc_path);
     let is_slug = |name: &str| slugs.is_some_and(|slugs| slugs.contains_key(name));
-    let targets = names.targets();
-    let names = targets.filter(|(_, defining)| *defining == doc_path);
-    let names = names.map(|(name, _)| name.as_str());
+    let labels = index.names_seen_in(doc_path).own_labels();
+    let labels = labels.filter(|label| label.doc_path() == doc_path);
+    let names = labels.map(|label| label.name().as_str());
     found.extend(
         names
             .filter(|name| !is_slug(name))

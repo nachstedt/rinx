@@ -1,7 +1,7 @@
 Main
 ====
 
-:ref:`ext-paths`
+:ref:`extdocs:ext-paths`
 
 .. literalinclude:: /external/CANONICAL/rows.csv
 

@@ -16,7 +16,9 @@ use super::download_reference::download_literal;
 use super::render_inlines;
 use crate::asset_href::{AssetDir, relative_asset_href};
 use crate::link::{render_broken_address, render_link};
-use crate::resolution::{AnyHit, AnyResolver, LinkedThing, MarkdownLinkResolver};
+use crate::resolution::{
+    AnyHit, AnyResolver, LinkedThing, MarkdownLinkResolver, without_namespace,
+};
 use crate::{BrokenLink, ReferenceTarget, RenderCtx};
 
 /// Renders `link`, or reports that it leads nowhere. Then a path or a name
@@ -98,7 +100,7 @@ fn attributes(
         LinkedThing::File(_) => " download=\"\"",
         _ => "",
     };
-    let href = href(found, names, doc_path);
+    let href = href(found, doc_path);
     let mut attributes = format!(
         "class=\"{classes}\"{download} href=\"{}\"",
         html_escape::encode_double_quoted_attribute(&href)
@@ -124,7 +126,7 @@ fn attributes(
 
 /// The address by which the page at `doc_path` links `found`: only the
 /// fragment, for a place on that page.
-fn href(found: &LinkedThing<'_>, names: NamesView<'_>, doc_path: &str) -> String {
+fn href(found: &LinkedThing<'_>, doc_path: &str) -> String {
     let href = match found {
         LinkedThing::Document(document) => relative_doc_href(document, doc_path),
         LinkedThing::Place(place) => {
@@ -132,7 +134,7 @@ fn href(found: &LinkedThing<'_>, names: NamesView<'_>, doc_path: &str) -> String
             format!("{page}#{}", place.id)
         }
         LinkedThing::File(path) => relative_asset_href(AssetDir::Downloads, path, doc_path),
-        LinkedThing::Named(hit) => hit_href(hit, names, doc_path),
+        LinkedThing::Named(hit) => hit_href(hit, doc_path),
         LinkedThing::External(hit) => return hit.href(doc_path),
     };
     let own_place = href
@@ -157,8 +159,13 @@ fn written_name(target: &MarkdownTarget) -> String {
 /// MyST-Parser, of `#name` only a label shows the `#`.
 fn hit_name(hit: &AnyHit<'_>, target: &MarkdownTarget) -> String {
     match (hit, target) {
-        (AnyHit::Label { name, .. }, _) => Some(written_name(target))
-            .filter(|written| TargetName::new(written) == *name)
+        (AnyHit::Label(label), MarkdownTarget::Name(name))
+            if TargetName::new(name) != *label.name() =>
+        {
+            format!("#{}", without_namespace(name, *label))
+        }
+        (AnyHit::Label(label), _) => Some(written_name(target))
+            .filter(|written| TargetName::new(written) == *label.name())
             .unwrap_or_else(|| target.to_string()),
         (_, MarkdownTarget::Name(name)) => name.clone(),
         _ => target.to_string(),
@@ -215,7 +222,7 @@ pub(super) fn markdown_link_target(
 
 #[cfg(test)]
 mod tests {
-    use crate::test_support::{names_mut, seen};
+    use crate::test_support::{define_label, names_mut, own_label, seen};
     use rinx_ast::{FragmentedPath, ResolvedLanguage};
     use rinx_index::DefinitionKey;
     use rinx_index::ProjectIndex;
@@ -451,7 +458,7 @@ mod tests {
             ("[](path:c.txt)", "sub/a.md", "../_downloads/sub/c.txt"),
         ] {
             // Given / When
-            let href = with_found(source, |found, _, index| href(found, seen(index), on_page));
+            let href = with_found(source, |found, _, _| href(found, on_page));
 
             // Then
             assert_eq!(href, expected, "{source} on {on_page}");
@@ -495,10 +502,11 @@ mod tests {
     #[test]
     fn test_hit_name_is_the_whole_destination_where_all_of_it_names_a_label() {
         // Given
-        let label = |name| AnyHit::Label {
-            name: TargetName::new(name),
-            doc_path: "a.md",
-        };
+        let mut index = ProjectIndex::default();
+        for name in ["b", "a#b"] {
+            define_label(&mut index, name, "a.md");
+        }
+        let label = |name| AnyHit::Label(own_label(&index, name));
         let path = MarkdownTarget::Path(FragmentedPath::new("a#B"));
         let name = MarkdownTarget::Name("b".to_string());
 

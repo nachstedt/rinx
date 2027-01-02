@@ -419,6 +419,7 @@ mod tests {
         // Given — a numbered section, which needs no `numfig`
         let mut index = ProjectIndex::default();
         let usage = SectionId::from_title("Usage");
+        crate::test_support::define_label(&mut index, "usage", "setup.rst");
         names_mut(&mut index).numref_targets.insert(
             TargetName::new("usage"),
             NumrefTarget {

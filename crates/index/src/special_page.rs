@@ -50,11 +50,12 @@ impl NamesView<'_> {
     /// build reports the link broken instead. `search` exists only for a site
     /// with [`ProjectIndex::search`](crate::ProjectIndex::search), for the same reason.
     ///
-    /// A label one document defines wins over a special page of its name, which
-    /// is `None` here then. One several documents define does not.
+    /// A label of the page's own namespace wins over a special page of its name,
+    /// which is `None` here then. One contested there does not, nor does one of
+    /// another namespace, so that including a module changes no such link.
     #[must_use]
     pub fn special_page(self, name: &TargetName) -> Option<SpecialPage> {
-        if self.target(name).is_some() {
+        if self.own_label(name).is_some() {
             return None;
         }
         let modindex = DomainIndex::PyModindex;

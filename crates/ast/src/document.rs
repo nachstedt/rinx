@@ -3,6 +3,7 @@ use std::collections::BTreeMap;
 
 use crate::diagnostic::Diagnostic;
 use crate::module_path::SiteModule;
+use crate::namespace::Namespace;
 use crate::node::Node;
 use crate::path_normalization::WrittenIn;
 use crate::span::{FileId, Span};
@@ -71,6 +72,10 @@ pub struct Document {
     /// hash.
     #[serde(default, skip_serializing_if = "SiteModule::is_unnamed")]
     pub site_module: SiteModule,
+    /// The namespace that the document defines its names in and that its
+    /// references start from: its library's. Not written where it has no name.
+    #[serde(default, skip_serializing_if = "Namespace::is_unnamed")]
+    pub namespace: Namespace,
 }
 
 /// The fields of a document's metadata that leave it out of the search,
@@ -90,6 +95,7 @@ impl Document {
             source_files: Vec::new(),
             entity_schema_hash: None,
             site_module: SiteModule::Unnamed,
+            namespace: Namespace::UNNAMED,
         }
     }
 

@@ -8,7 +8,9 @@ use rinx_renderer::config;
 use std::collections::BTreeSet;
 use std::fs;
 
-use rinx_index::{DomainIndex, ExternalInventory, UnprefixedEntry, UnprefixedTypes};
+use rinx_index::{
+    DomainIndex, ExternalInventory, UnprefixedEntry, UnprefixedTypes, name_shared_with_inventory,
+};
 use rinx_inventory::{InventoryName, MalformedLine, read_inventory};
 
 use super::artifact_json::read_artifact;
@@ -58,17 +60,23 @@ pub(super) fn process_index(
         .map(|json| read_artifact(json, "AST"))
         .collect::<Result<_>>()?;
 
-    let mut build = analyzer::build_project_index_reporting(&docs, settings, schema);
+    refuse_shared_names(&docs, &site)?;
+
+    // Before the inventories lose what no document names, as their types are
+    // among those that may be listed.
+    let unprefixed_types =
+        UnprefixedTypes::listed(&site.unprefixed_types, schema, &site.external_inventories)?;
+    let settings = analyzer::IndexSettings {
+        unprefixed_types: Some(&unprefixed_types),
+        ..*settings
+    };
+    let mut build = analyzer::build_project_index_reporting(&docs, &settings, schema);
     refuse_failures(&build.failures, &site.shown)?;
     build.link_files(|path| site.downloads.contains(path));
     let written = written_reference_targets(ast_jsons)?;
     let filters = written_inventory_filters(&docs);
     build.index.domain_indices = site.domain_indices;
     build.index.search = site.search;
-    // Before the inventories lose what no document names, as their types are
-    // among those that may be listed.
-    build.index.unprefixed_types =
-        UnprefixedTypes::listed(&site.unprefixed_types, schema, &site.external_inventories)?;
     build.index.external_inventories = site
         .external_inventories
         .into_iter()
@@ -117,6 +125,18 @@ pub(super) fn process_index(
         json: serde_json::to_string(&build.index).context("Serialization error")?,
         warnings,
     })
+}
+
+/// Fails when an inventory is called as the namespace of one of `docs`, either of
+/// which a prefix could mean.
+fn refuse_shared_names(docs: &[ast::Document], site: &SiteInputs) -> Result<()> {
+    for inventory in &site.external_inventories {
+        let name = inventory.name.as_str();
+        if let Some(doc) = docs.iter().find(|doc| doc.namespace.name() == Some(name)) {
+            bail!(name_shared_with_inventory(name, &site.shown.of(&doc.path)));
+        }
+    }
+    Ok(())
 }
 
 /// Fails with one `error:` line per diagnostic of `failures`, when there is
@@ -181,6 +201,8 @@ pub(crate) fn cmd_index(args: &[String]) -> Result<()> {
         root_doc: &site_config.root_doc,
         numfig_secnum_depth: site_config.numfig_secnum_depth,
         asks_for_root_doc: true,
+        // Known once the schema and the inventories are, in `process_index`.
+        unprefixed_types: None,
     };
     let indexed = process_index(
         &files,
@@ -366,6 +388,82 @@ mod tests {
         assert!(warning.starts_with(expected), "{warning}");
         assert!(indexed.json.contains("_external/extdocs/a"));
         assert!(!indexed.json.contains("extdocs+"), "{}", indexed.json);
+    }
+
+    #[test]
+    fn test_process_index_refuses_an_inventory_called_as_a_namespace() {
+        // Given
+        let docs = vec![
+            ast_json("index.rst", ""),
+            r#"{"path":"a.rst","nodes":[],"namespace":"extdocs"}"#.to_string(),
+        ];
+        let with_inventory = |name: &str| {
+            let inventory = ExternalInventory::new(
+                InventoryName::new(name).unwrap(),
+                "https://example.com/".to_string(),
+                rinx_inventory::Inventory {
+                    project: String::new(),
+                    version: String::new(),
+                    entries: Vec::new(),
+                },
+            );
+            process_index(
+                &docs,
+                &analyzer::IndexSettings::new("index"),
+                &EntitySchema::empty(),
+                SiteInputs {
+                    external_inventories: vec![inventory],
+                    ..SiteInputs::default()
+                },
+            )
+        };
+
+        // When
+        let shared = with_inventory("extdocs").err().expect("one name for two");
+
+        // Then
+        assert!(
+            shared
+                .to_string()
+                .starts_with("'extdocs' is the name of an inventory and the namespace of 'a.rst'"),
+            "{shared}"
+        );
+        assert!(with_inventory("other").is_ok());
+    }
+
+    #[test]
+    fn test_process_index_allows_a_label_in_each_of_two_namespaces_unless_listed() {
+        // Given
+        let document = |path: &str, of: &str| {
+            let text = ".. _x:\n\nA\n=\n";
+            let mut document =
+                rinx_parser::parse(path, text, &rinx_parser::ParseCtx::default()).document;
+            document.namespace = ast::Namespace::try_from(of.to_string()).unwrap();
+            serde_json::to_string(&document).unwrap()
+        };
+        let docs = [document("index.rst", "a"), document("b.rst", "b")];
+
+        for (listed, duplicates) in [(&[][..], 0), (&["std:label"], 2)] {
+            // When
+            let entries = listed.iter().map(|raw: &&str| {
+                UnprefixedEntry::try_from((*raw).to_string()).expect("a type of an entry")
+            });
+            let indexed = process_index(
+                &docs,
+                &analyzer::IndexSettings::new("index"),
+                &EntitySchema::empty(),
+                SiteInputs {
+                    unprefixed_types: entries.collect(),
+                    ..SiteInputs::default()
+                },
+            )
+            .unwrap();
+
+            // Then
+            let warnings = indexed.warnings.iter().map(ToString::to_string);
+            let found = warnings.filter(|it| it.contains("duplicate")).count();
+            assert_eq!(found, duplicates, "{:?}", indexed.warnings);
+        }
     }
 
     #[test]

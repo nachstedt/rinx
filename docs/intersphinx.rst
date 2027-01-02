@@ -49,7 +49,8 @@ Vendoring the file in the repository works just as well, and is what
 ``examples/intersphinx/`` does.
 
 The target's name is the inventory's name in documents (Sphinx's
-``intersphinx_mapping`` key); set ``inventory_name`` to use another.
+``intersphinx_mapping`` key); set ``inventory_name`` to use another. It cannot be the
+name of a :ref:`namespace <namespaces>` in the site, such as that of your own module.
 
 Writing references
 ------------------
@@ -112,7 +113,8 @@ An entry is a whole domain or a single type, spelled as an inventory spells it:
      - Everything from these domains. rinx has no roles for the last three, but
        ``:any:`` and Markdown links find their targets.
    * - ``std:label``
-     - Labels, for ``:ref:``
+     - Labels, for ``:ref:``, also those of another :ref:`namespace <namespaces>` of
+       this site, which ``:numref:`` then finds as well
    * - ``std:term``
      - Glossary terms, for ``:term:``
    * - ``std:cmdoption``
@@ -180,6 +182,9 @@ To pick an inventory, or to skip this site, as in Sphinx:
       {external+python:ref}`tut-intro`    — the `python` inventory only
       {external:doc}`tutorial/index`      — a page, named as the inventory lists it
 
+A label of another :ref:`namespace <namespaces>` of this site counts as external, and is
+found before those of the inventories.
+
 ``external`` works on ``ref``, ``doc``, ``term``, ``option``, ``any`` and every
 domain role. An external ``doc`` target is the other
 site's document name exactly as written — never relative to the page it is
@@ -194,7 +199,7 @@ written on, and without a leading ``/``.
      - Found neither here nor in any inventory searched — the role's usual code.
        Also for a target that lacks its prefix.
    * - ``link.unknown-inventory``
-     - ``external+name`` names an inventory the site does not declare.
+     - ``external+name`` names neither an inventory the site declares nor a namespace.
 
 Both are ordinary render warnings: a ``noqa`` comment silences them and
 ``strict_links = True`` makes them fatal. A file that is not an inventory, or two
@@ -232,7 +237,9 @@ Documents (``std:doc``), every internal label (``std:label``, with the title a b
 ``ref`` would show), glossary terms, options, Python and C objects, and the
 general index. Unlike Sphinx it also lists labels without a title, so an
 entity or a named directive can be linked from another site; like Sphinx it
-lists no equations.
+lists no equations. A label that several :ref:`namespaces <namespaces>` of the site define
+has the name of one in front, as ``extdocs:installation``, unless it is that of the site's
+own module.
 
 Live preview
 ------------

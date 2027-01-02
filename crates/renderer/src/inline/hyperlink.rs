@@ -87,19 +87,9 @@ pub(crate) fn named_reference_target(
     chain: &NonEmptyVector<TargetName>,
     doc_path: &str,
 ) -> Option<ReferenceTarget> {
-    let label = chain.as_slice().last()?;
-    if names
-        .target(label)
-        .is_none_or(|defined| defined != doc_path)
-    {
-        return None;
-    }
-    Some(label_reference_target(
-        names,
-        label,
-        label.as_str(),
-        doc_path,
-    ))
+    let name = chain.as_slice().last()?;
+    let label = names.own_label(name)?;
+    (label.doc_path() == doc_path).then(|| label_reference_target(label, name.as_str()))
 }
 
 #[cfg(test)]

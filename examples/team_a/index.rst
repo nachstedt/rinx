@@ -1,4 +1,4 @@
-.. _team-a-index:
+.. _overview:
 
 Team A: Logging in
 ==================
@@ -16,8 +16,8 @@ What happens when you log in
    Bob --> Alice: Auth Response
 
 If the second arrow of :ref:`login-flow` takes longer than a second, ask
-:ref:`Team B <team-b-index>`. :ref:`Team C <the-log>` counts how often that happens:
-a :term:`slow login` is a :ref:`metric of theirs <metric-slow>`.
+:ref:`Team B <team_b:overview>`. :ref:`Team C <team_c:the-log>` counts how often that happens:
+a :term:`slow login` is a :ref:`metric of theirs <team_c:metric-slow>`.
 
 .. admonition:: Before you call
    :class: tip dropdown

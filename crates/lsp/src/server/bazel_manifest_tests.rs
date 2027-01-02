@@ -1259,7 +1259,7 @@ fn test_a_reference_below_a_template_hovers_on_its_written_line() {
 }
 
 /// The labels the open document `file` completes at `line` and `character`.
-fn completed_labels(
+pub(super) fn completed_labels(
     state: &mut ServerState,
     workspace: &Workspace,
     file: &str,

@@ -93,6 +93,7 @@ pub(super) fn process_parse(
     // phase compares it against its own.
     doc.entity_schema_hash = inputs.schema_hash();
     doc.site_module = inputs.files.site_module().cloned().into();
+    doc.namespace = inputs.namespace.clone();
     // The document's own `.. noqa:` comments decide what is worth showing.
     let origin = WarningOrigin::new(path, &doc.source_files, shown);
     let warnings = ast::retain_reportable(&doc.diagnostics, &doc.suppressions)
@@ -198,6 +199,17 @@ pub(super) fn site_module_from_args(args: &[String]) -> Result<Option<ast::Modul
         .transpose()
 }
 
+/// The namespace that `--namespace` puts the document's names in, without which it
+/// is the one without a name.
+///
+/// # Errors
+///
+/// Fails for a name that could not be a prefix.
+fn namespace_from_args(args: &[String]) -> Result<ast::Namespace> {
+    let name = flag_value_opt(args, "--namespace").unwrap_or_default();
+    ast::Namespace::try_from(name).context("Invalid --namespace")
+}
+
 pub(crate) fn cmd_parse(args: &[String]) -> Result<()> {
     let input = flag_value(args, "--input")?;
     let output = flag_value(args, "--output")?;
@@ -228,6 +240,7 @@ pub(crate) fn cmd_parse(args: &[String]) -> Result<()> {
         import_keys: &import_keys,
         splices: &splices,
         config: &config,
+        namespace: &namespace_from_args(args)?,
     };
     dump_rendered_source(args, &rst, &inputs)?;
     let shown = ShownPaths::from_args(args)?;
@@ -279,6 +292,56 @@ mod tests {
     }
 
     #[test]
+    fn test_process_parse_writes_the_namespace_only_where_it_has_a_name() {
+        let parsed = |args: &[&str]| {
+            // Given
+            let args: Vec<String> = args.iter().map(ToString::to_string).collect();
+
+            // When
+            process_parse(
+                "a.rst",
+                "A\n",
+                &ParseInputs {
+                    default_domain: ast::Domain::Py,
+                    default_role: &rinx_parser::DefaultRole::TITLE_REFERENCE,
+                    files: &no_parse_files(),
+                    schema: &rinx_entity::EntitySchema::empty(),
+                    jinja: None,
+                    import_keys: &BTreeMap::new(),
+                    splices: &DocumentSplices::default(),
+                    config: ParserConfig::empty_ref(),
+                    namespace: &namespace_from_args(&args).unwrap(),
+                },
+                DiagramSupport::Disabled,
+                &ShownPaths::default(),
+            )
+            .unwrap()
+            .json
+        };
+
+        // Then
+        let named = parsed(&["--namespace", "extdocs"]);
+        assert!(named.contains(r#""namespace":"extdocs""#), "{named}");
+        assert!(!parsed(&[]).contains("namespace"));
+    }
+
+    #[test]
+    fn test_namespace_from_args_refuses_what_could_not_be_a_prefix() {
+        // Given
+        let args = ["--namespace", "ext:docs"].map(str::to_string);
+
+        // When
+        let refused = namespace_from_args(&args).unwrap_err();
+
+        // Then
+        let message = format!("{refused:#}");
+        assert!(
+            message.contains("'ext:docs' is not a valid namespace"),
+            "{message}"
+        );
+    }
+
+    #[test]
     fn test_process_parse_returns_serialized_ast() {
         // Given
         let rst = "Title\n=====";
@@ -296,6 +359,7 @@ mod tests {
                 import_keys: &BTreeMap::new(),
                 splices: &DocumentSplices::default(),
                 config: ParserConfig::empty_ref(),
+                namespace: &ast::Namespace::UNNAMED,
             },
             DiagramSupport::Enabled,
             &ShownPaths::default(),
@@ -323,6 +387,7 @@ mod tests {
                 import_keys: &BTreeMap::new(),
                 splices: &DocumentSplices::default(),
                 config: ParserConfig::empty_ref(),
+                namespace: &ast::Namespace::UNNAMED,
             },
             diagrams,
             &ShownPaths::default(),
@@ -358,6 +423,7 @@ mod tests {
                 import_keys: &BTreeMap::new(),
                 splices: &DocumentSplices::default(),
                 config: ParserConfig::empty_ref(),
+                namespace: &ast::Namespace::UNNAMED,
             },
             DiagramSupport::Disabled,
             &shown,
@@ -516,6 +582,7 @@ mod tests {
                 import_keys: &BTreeMap::new(),
                 splices: &DocumentSplices::default(),
                 config: ParserConfig::empty_ref(),
+                namespace: &ast::Namespace::UNNAMED,
             },
             DiagramSupport::Enabled,
             &ShownPaths::default(),
@@ -661,6 +728,7 @@ mod tests {
             import_keys: &BTreeMap::new(),
             splices: &splices,
             config: ParserConfig::empty_ref(),
+            namespace: &ast::Namespace::UNNAMED,
         };
         let doc = parser::parse("docs/doc.rst", "Text.\n", &inputs.ctx()).document;
 

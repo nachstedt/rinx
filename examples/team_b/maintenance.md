@@ -54,7 +54,8 @@ title of what it leads to:
   start at the root of the workspace: [](/examples/team_a/index.rst).
 - To a heading of a page: [](#what-you-do) on this one, and
   [](maintenance_minutes.md#minutes-of-the-last-maintenance) on another.
-- To a label, of this page or any other: [](#links) and [](#team-a-index).
+- To a label, of this page or any other: [](#links), and [](#overview) of this team.
+  One of another team has the name of that in front: [](#team_a:overview).
 - To anything with a name of its own: [](maintenance_minutes).
 - To a file the library declares: [the list of machines](machines.csv "As CSV"),
   or <path:machines.csv>.

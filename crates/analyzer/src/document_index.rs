@@ -1,9 +1,9 @@
 use std::collections::BTreeSet;
 
 use rinx_ast::{
-    Child, Directive, Document, DocumentAnchors, IndexEntry, InlineNode, Namespace, Node,
-    SourceMap, TargetName, collect_toctrees, duplicate_explicit_targets, explicit_targets,
-    for_each_child, for_each_inline_list, for_each_target_title, inline_nodes, page_title,
+    Child, Directive, Document, DocumentAnchors, IndexEntry, InlineNode, Node, SourceMap,
+    TargetName, collect_toctrees, duplicate_explicit_targets, explicit_targets, for_each_child,
+    for_each_inline_list, for_each_target_title, inline_nodes, page_title,
 };
 use rinx_index::{
     DefinedNames, DefinitionKey, DefinitionSites, EquationLocation, GenIndexEntry,
@@ -118,7 +118,7 @@ pub(crate) fn analyze_with_definitions<'m>(
         names.equations.insert(label.clone(), location);
     }
     contest_duplicates(&spans.duplicates(), &doc.path, &mut index, &mut names);
-    *index.names_mut(&Namespace::UNNAMED) = names;
+    index.define_names(&doc.path, &doc.namespace, names);
     // Last, once everything a justification may name is recorded.
     index_entity_updates(doc, &anchors, &scopes, &mut index);
     (index, spans)

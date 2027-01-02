@@ -65,5 +65,5 @@ type == "metric" and state == "wanted"
    ::::{tip}
    Without an answer to the second question, you do not need the {index}`metric`.
    ::::
-3. Which check of [Team B](#team-b-index) it belongs to, if any.
+3. Which check of [Team B](#team_b:overview) it belongs to, if any.
 :::::

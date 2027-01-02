@@ -10,14 +10,14 @@ use std::collections::BTreeSet;
 use std::path::{Path, PathBuf};
 
 use rinx_ast::{
-    FragmentedPath, InventoryFilter, InventoryName, MarkdownTarget, RefusedPath, SourceFormat,
-    TargetName, resolve_from_document,
+    FragmentedPath, InventoryFilter, InventoryMatcher, InventoryName, MarkdownTarget, Namespace,
+    RefusedPath, SourceFormat, TargetName, resolve_from_document,
 };
-use rinx_index::ProjectIndex;
+use rinx_index::{LABEL_TYPE, Label, ProjectIndex};
 
 use super::{
     AnyHit, AnyResolution, AnyResolver, ExternalHit, InventoryEntryTypes, LinkPlace, LinkPlaces,
-    unless_path_fault, unless_unprefixed,
+    label_href, unless_in_another_namespace, unless_path_fault, unless_unprefixed,
 };
 use crate::broken_link::{BrokenLinkKind, PathConstruct};
 
@@ -117,28 +117,10 @@ impl<'a> MarkdownLinkResolver<'_, 'a> {
         if let Some(contested) = self.places.contested_label(doc_path, &name) {
             return Some(LinkedThing::Place(contested));
         }
-        let label = self.label_hit(doc_path, &name)?;
-        let equation = self.any.names.named_equation(&name);
-        Some(LinkedThing::Named(match equation {
-            Some(location) => AnyHit::Equation {
-                label: name,
-                location,
-            },
-            None => label,
-        }))
-    }
-
-    /// The label `name`, when the index gives it to the document at `doc_path`.
-    fn label_hit(&self, doc_path: &str, name: &TargetName) -> Option<AnyHit<'a>> {
-        let defined_in = self
-            .any
-            .names
-            .target(name)
-            .filter(|defined_in| *defined_in == doc_path)?;
-        Some(AnyHit::Label {
-            name: name.clone(),
-            doc_path: defined_in,
-        })
+        // In the namespace of that document, which may be another one than that
+        // of the page.
+        let label = self.index().names_seen_in(doc_path).own_label(&name)?;
+        (label.doc_path() == doc_path).then(|| LinkedThing::Named(AnyHit::of_label(label)))
     }
 
     /// The label that `target` reached `place` by, when that was its id: what a
@@ -158,8 +140,8 @@ impl<'a> MarkdownLinkResolver<'_, 'a> {
         if *written != place.id || self.places.slug(&place.doc_path, written).is_some() {
             return None;
         }
-        let name = self.places.label_with_id(&place.doc_path, written)?;
-        self.label_hit(&place.doc_path, name)
+        let label = self.places.label_with_id(&place.doc_path, written)?;
+        Some(AnyHit::Label(label))
     }
 
     /// The document that `path` names and the place in it, if there is such a
@@ -184,9 +166,9 @@ impl<'a> MarkdownLinkResolver<'_, 'a> {
     /// none.
     fn missed_place(&self, doc_path: &str, name: &str) -> BrokenLinkKind {
         let claimants = self
-            .any
-            .names
-            .contested_target(&TargetName::new(name))
+            .index()
+            .names_seen_in(doc_path)
+            .own_contested_label(&TargetName::new(name))
             .filter(|claimants| claimants.contains(doc_path));
         match claimants {
             Some(claimants) => BrokenLinkKind::AmbiguousTarget {
@@ -259,10 +241,21 @@ impl<'a> MarkdownLinkResolver<'_, 'a> {
         }
     }
 
-    /// `missed`, what a link to `name` is that leads nowhere, or that an
-    /// inventory has the name under a type that needs a prefix. A link reaches
-    /// it with `inv:`, since a prefix in a path would be one of an address.
+    /// `missed`, what a link to `name` is that leads nowhere, or that another
+    /// namespace or an inventory has the name under a type that needs a prefix. A
+    /// link reaches what an inventory lists with `inv:`, since a prefix in a path
+    /// would be one of an address.
     fn unless_unprefixed(&self, missed: BrokenLinkKind, name: &str) -> BrokenLinkKind {
+        let to_unnamed = || format!("write '{}'", external_reference(name));
+        let to_prefix =
+            |prefix: &str, name: &str| format!("write '{}'", destination_of_label(prefix, name));
+        let names = self.any.names;
+        let missed =
+            match unless_in_another_namespace(names, name, missed, |_| true, to_prefix, to_unnamed)
+            {
+                Ok(unprefixed) => return unprefixed,
+                Err(missed) => missed,
+            };
         let every = InventoryEntryTypes::Every;
         unless_unprefixed(self.index(), &every, name, missed, |hit, entry_type| {
             let inventory = hit.inventory.name.as_str();
@@ -271,36 +264,86 @@ impl<'a> MarkdownLinkResolver<'_, 'a> {
         })
     }
 
-    /// `inv:…#name`: what `filter` matches, when all of it has one address.
+    /// `inv:…#name`: what `filter` matches, when all of it has one address. A
+    /// namespace is an inventory of its labels here, as in `:external+name:`.
     fn listing(&self, filter: &InventoryFilter) -> Result<LinkedThing<'a>, BrokenLinkKind> {
         let matcher = filter.matcher();
         let mut first = None;
         let mut addresses = BTreeSet::new();
         let mut candidates = Vec::new();
-        for inventory in &self.index().external_inventories {
-            for (entry_type, target) in inventory.matches(&matcher) {
-                let hit = ExternalHit::new(inventory, target);
-                if !addresses.insert(hit.href("")) {
-                    continue;
-                }
-                if candidates.len() == NAMED_LISTINGS {
-                    candidates.push("...".to_string());
-                    return Err(BrokenLinkKind::AmbiguousInventoryLink { candidates });
-                }
-                let listing = InventoryFilter::for_listing(
-                    inventory.name.as_str(),
-                    entry_type.as_str(),
-                    &target.name,
-                );
-                candidates.push(listing.destination());
-                first.get_or_insert(hit);
+        let labels = self.labels_matching(&matcher).into_iter();
+        let labels = labels.map(|(namespace, label)| {
+            let address = label_href(label, "");
+            let name = label.name().as_str();
+            let written = match namespace.name() {
+                Some(prefix) => listing_of_label(prefix, name),
+                None => external_reference(name),
+            };
+            (
+                address,
+                written,
+                LinkedThing::Named(AnyHit::of_label(label)),
+            )
+        });
+        let inventories = self.index().external_inventories.iter();
+        let listings = inventories.flat_map(|inventory| {
+            let name = inventory.name.as_str();
+            inventory
+                .matches(&matcher)
+                .map(move |(entry_type, target)| {
+                    let hit = ExternalHit::new(inventory, target);
+                    let listing =
+                        InventoryFilter::for_listing(name, entry_type.as_str(), &target.name);
+                    let written = listing.destination();
+                    (hit.href(""), written, LinkedThing::External(hit))
+                })
+        });
+        for (address, written, found) in labels.chain(listings) {
+            if !addresses.insert(address) {
+                continue;
             }
+            if candidates.len() == NAMED_LISTINGS {
+                candidates.push("...".to_string());
+                return Err(BrokenLinkKind::AmbiguousInventoryLink { candidates });
+            }
+            candidates.push(written);
+            first.get_or_insert(found);
         }
         match first {
-            Some(hit) if candidates.len() == 1 => Ok(LinkedThing::External(hit)),
+            Some(found) if candidates.len() == 1 => Ok(found),
             Some(_) => Err(BrokenLinkKind::AmbiguousInventoryLink { candidates }),
             None => Err(self.unlisted(matcher.literal_inventory())),
         }
+    }
+
+    /// The labels that `matcher` means, each with its namespace. That of the page
+    /// is among those searched only if it is named.
+    fn labels_matching(&self, matcher: &InventoryMatcher) -> Vec<(&'a Namespace, Label<'a>)> {
+        if !matcher.matches_type(LABEL_TYPE) {
+            return Vec::new();
+        }
+        let index = self.index();
+        let is_searched = |namespace: &Namespace| {
+            let name = namespace.name().unwrap_or_default();
+            let is_named = matcher.literal_inventory() == Some(name);
+            matcher.matches_inventory(name) && (is_named || !self.any.names.is_of(namespace))
+        };
+        let mut found = Vec::new();
+        for (namespace, _) in index.names_by_namespace() {
+            if !is_searched(namespace) {
+                continue;
+            }
+            let names = index.names_seen_from(namespace);
+            if let Some(name) = matcher.literal_name() {
+                let label = names.own_label(&TargetName::new(name));
+                found.extend(label.map(|label| (namespace, label)));
+            } else {
+                let labels = names.own_labels();
+                let labels = labels.filter(|label| matcher.matches_name(label.name().as_str()));
+                found.extend(labels.map(|label| (namespace, label)));
+            }
+        }
+        found
     }
 
     /// Why no inventory lists what a link asks for, which names the inventory
@@ -310,7 +353,8 @@ impl<'a> MarkdownLinkResolver<'_, 'a> {
             .and_then(|name| InventoryName::new(name).ok())
             .filter(|name| {
                 let inventories = &self.index().external_inventories;
-                inventories.iter().all(|inventory| inventory.name != *name)
+                !self.index().has_namespace(name.as_str())
+                    && inventories.iter().all(|inventory| inventory.name != *name)
             });
         undeclared.map_or(
             BrokenLinkKind::InventoryLink,
@@ -319,9 +363,31 @@ impl<'a> MarkdownLinkResolver<'_, 'a> {
     }
 }
 
+/// The link to the label `name` of the namespace called `prefix`, as it is written
+/// in a Markdown file.
+fn destination_of_label(prefix: &str, name: &str) -> String {
+    let is_plain = |character: char| character.is_alphanumeric() || "-_.:".contains(character);
+    if name.chars().all(is_plain) && prefix.chars().all(is_plain) {
+        format!("#{prefix}:{name}")
+    } else {
+        listing_of_label(prefix, name)
+    }
+}
+
+/// As [`destination_of_label`], by an `inv:` link, which can hold any name.
+fn listing_of_label(prefix: &str, name: &str) -> String {
+    InventoryFilter::for_listing(prefix, LABEL_TYPE, name).destination()
+}
+
+/// The role that reaches the label `name` of the namespace without a name, for which
+/// there is no link.
+fn external_reference(name: &str) -> String {
+    SourceFormat::Markdown.role("external:ref", name)
+}
+
 #[cfg(test)]
 mod tests {
-    use crate::test_support::{names_mut, seen};
+    use crate::test_support::{labels_in, names_mut};
     use std::collections::BTreeMap;
 
     use rinx_ast::{ObjectType, PyObjectType};
@@ -333,21 +399,22 @@ mod tests {
 
     /// What a link to `target` in `sub/a.md` leads to, shortened.
     fn resolved(index: &ProjectIndex, target: &MarkdownTarget) -> Result<String, BrokenLinkKind> {
+        let names = index.names_seen_in("sub/a.md");
         let resolver = MarkdownLinkResolver {
             any: AnyResolver {
-                names: seen(index),
-                domains: &DomainObjectResolver::new(seen(index)),
-                options: &OptionResolver::new(seen(index)),
+                names,
+                domains: &DomainObjectResolver::new(names),
+                options: &OptionResolver::new(names),
             },
-            places: &LinkPlaces::new(seen(index), None),
+            places: &LinkPlaces::new(names, None),
             written_in: "sub/a.md",
         };
         resolver.resolve(target).map(|found| match found {
             LinkedThing::Document(path) => format!("document {path}"),
             LinkedThing::Place(place) => format!("place {}#{}", place.doc_path, place.id),
             LinkedThing::File(path) => format!("file {}", path.display()),
-            LinkedThing::Named(AnyHit::Label { name, doc_path }) => {
-                format!("label {doc_path}#{}", name.as_str())
+            LinkedThing::Named(AnyHit::Label(label)) => {
+                format!("label {}#{}", label.doc_path(), label.name().as_str())
             }
             LinkedThing::Named(AnyHit::Document { doc_path }) => format!("any {doc_path}"),
             LinkedThing::Named(_) => "object".to_string(),
@@ -683,6 +750,86 @@ mod tests {
             Err(BrokenLinkKind::UnknownInventory(
                 InventoryName::new("absent").expect("a name")
             ))
+        );
+    }
+
+    /// Labels of the namespace `a`, which the page is in, and of others.
+    fn namespaces(listed: &[&str]) -> ProjectIndex {
+        labels_in(
+            listed,
+            &[
+                ("a", "sub/a.md", "own"),
+                ("b", "b.md", "x"),
+                ("b", "b.md", "own"),
+                ("b", "b.md", "a b"),
+                ("c", "c.md", "x"),
+                ("", "d.md", "unnamed"),
+            ],
+        )
+    }
+
+    #[test]
+    fn test_a_link_reaches_a_label_of_another_namespace() {
+        // Given
+        let index = namespaces(&[]);
+
+        // When / Then
+        for (target, expected) in [
+            (name("own"), "label sub/a.md#own"),
+            (name("b:own"), "label b.md#own"),
+            (path("/b.md#own"), "place b.md#own"),
+            (path("/d.md#unnamed"), "place d.md#unnamed"),
+            (listed("b", "own"), "label b.md#own"),
+            (listed("a", "own"), "label sub/a.md#own"),
+            // Everything but the own namespace, as `:external:` has it.
+            (listed("", "own"), "label b.md#own"),
+            (listed("", "unnamed"), "label d.md#unnamed"),
+            (listed("b:std:label", "a*"), "label b.md#a b"),
+        ] {
+            let found = resolved(&index, &target);
+            assert_eq!(found.as_deref(), Ok(expected), "{target}");
+        }
+        assert_eq!(
+            resolved(&index, &listed("", "x")),
+            Err(BrokenLinkKind::AmbiguousInventoryLink {
+                candidates: vec![
+                    "inv:b:std:label#x".to_string(),
+                    "inv:c:std:label#x".to_string()
+                ]
+            })
+        );
+        assert_eq!(
+            resolved(&index, &listed("b:py", "own")),
+            Err(BrokenLinkKind::InventoryLink)
+        );
+    }
+
+    #[test]
+    fn test_the_link_proposed_for_a_label_of_another_namespace_reaches_it() {
+        // Given
+        let index = namespaces(&[]);
+
+        // When / Then
+        for (written, proposed, target) in [
+            ("unnamed", "write '{external:ref}`unnamed`'", None),
+            (
+                "a b",
+                "write 'inv:b:std:label#a%20b'",
+                Some(listed("b:std:label", "a b")),
+            ),
+            ("x", "write '#b:x', or write '#c:x'", Some(name("b:x"))),
+        ] {
+            let Err(BrokenLinkKind::Unprefixed { listing, .. }) = resolved(&index, &name(written))
+            else {
+                panic!("{written} needs a prefix");
+            };
+            assert_eq!(listing.how_to_prefix, proposed);
+            let reached = target.map(|target| resolved(&index, &target).is_ok());
+            assert_ne!(reached, Some(false), "{proposed}");
+        }
+        assert_eq!(
+            resolved(&namespaces(&["std:label"]), &name("a b")),
+            Ok("label b.md#a b".to_string())
         );
     }
 

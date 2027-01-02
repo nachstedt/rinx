@@ -81,8 +81,8 @@ use highlight::Highlighter;
 use math::MathRenderer;
 use resolution::{DomainObjectResolver, OptionResolver};
 use rinx_ast::{
-    AnonymousLinks, Directive, Document, LinkAddress, Namespace, NumberedEquation,
-    ResolvedLanguage, Rubric, TargetName, TermName,
+    AnonymousLinks, Directive, Document, LinkAddress, NumberedEquation, ResolvedLanguage, Rubric,
+    TargetName, TermName,
 };
 use rinx_index::{DocumentHyperlinkTargets, NamesView, ProjectIndex};
 use rinx_scope::DocumentScopes;
@@ -134,7 +134,8 @@ pub struct RenderOutput {
 /// Shared rendering state threaded through the node traversal.
 pub(crate) struct RenderCtx<'a> {
     pub index: &'a ProjectIndex,
-    /// The names a reference on this page finds.
+    /// The names a reference in the content being rendered finds: those seen
+    /// from the namespace of the document it is written in.
     pub names: NamesView<'a>,
     /// Resolves domain-object references against `index`. Held for the whole
     /// document so its derived suffix index is built at most once per page.
@@ -504,7 +505,7 @@ pub fn render_with_page_assets(
     let mut image_errors = Vec::new();
     let mut contents_backlinks = std::collections::HashMap::new();
 
-    let names = index.names_seen_from(&Namespace::UNNAMED);
+    let names = index.names_seen_from(&doc.namespace);
     let domain_resolver = DomainObjectResolver::new(names);
     let option_resolver = OptionResolver::new(names);
     let entity_resolver = crate::resolution::EntityResolver::new(index, schema);

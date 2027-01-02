@@ -7,7 +7,7 @@ This page belongs to a *second* site, ``//examples/intersphinx:sibling_site``,
 built separately from rinx's documentation, ``//docs:site``. It links into that site through
 the ``objects.inv`` every site writes — the other half of intersphinx:
 
-* The documentation's home page: :ref:`rinx:home`. Labels need the inventory's
+* The documentation's home page: :ref:`docs:home`. Labels need the inventory's
   name in front.
 * Its page on these very links: :external:ref:`intersphinx-example`, which never
   searches this site.
@@ -16,7 +16,7 @@ the ``objects.inv`` every site writes — the other half of intersphinx:
 * A glossary term it defines: :term:`pomace`, whose type ``std:term`` is listed on
   its own.
 * Any of those through ``:any:``, which searches the listed types: :any:`Basket`,
-  and with the prefix every type: :any:`rinx:home`.
+  and with the prefix every type: :any:`docs:home`.
 * A whole page, through ``:external:doc:`` — a bare ``:doc:`` never leaves
   this site, as in Sphinx — named as the inventory lists it, from the other
   site's source root: :external:doc:`docs/features/links/references`.

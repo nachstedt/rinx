@@ -22,8 +22,9 @@ rinx_inventory(
     # `docs/site_site_out/`. Each page's link is made relative to that page, so
     # the pair works wherever it is deployed side by side.
     base_url = "../../../docs/site_site_out/",
-    # The name a document would write in `:external+rinx:`.
-    inventory_name = "rinx",
+    # The name a document writes in front, as `docs:home`. It cannot be `rinx`,
+    # the module this is in and so the namespace of its labels.
+    inventory_name = "docs",
 )
 
 rinx_library(

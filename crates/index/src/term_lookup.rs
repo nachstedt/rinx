@@ -34,15 +34,15 @@ impl<'a> NamesView<'a> {
     #[must_use]
     pub fn find_term(self, written: &str) -> TermLookup<'a> {
         let name = TermName::new(written);
-        let contested = &self.own.ambiguous_definitions.glossary_terms;
-        if let Some((name, location)) = self.own.glossary_terms.get_key_value(&name) {
+        let contested = &self.shared.ambiguous_definitions.glossary_terms;
+        if let Some((name, location)) = self.shared.glossary_terms.get_key_value(&name) {
             return TermLookup::Defined { name, location };
         }
         if let Some(claimants) = contested.get(&name) {
             return TermLookup::Contested(claimants);
         }
         let found: BTreeMap<&TermName, TermLookup<'a>> = name
-            .spelled_like(&self.own.glossary_terms)
+            .spelled_like(&self.shared.glossary_terms)
             .map(|(name, location)| (name, TermLookup::Defined { name, location }))
             .chain(
                 name.spelled_like(contested)

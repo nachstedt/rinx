@@ -10,7 +10,7 @@
 use std::collections::{BTreeMap, BTreeSet};
 
 use rinx_ast::{Diagnostic, DiagnosticCode, TargetName};
-use rinx_index::ProjectIndex;
+use rinx_index::{ContestedLabel, LABEL_TYPE, ProjectIndex};
 
 use super::DocumentDiagnostics;
 
@@ -23,17 +23,18 @@ pub(super) fn collect_duplicate_definition_diagnostics(
     // A name only its own document claims is one that document defines
     // twice: its parse reported each later definition where it stands.
     let mut report =
-        |claimants: &BTreeSet<String>, code: DiagnosticCode, message: &dyn Fn(&str) -> String| {
+        |claimants: &BTreeSet<&str>, code: DiagnosticCode, message: &dyn Fn(&str) -> String| {
             if claimants.len() < 2 {
                 return;
             }
             for document in claimants {
-                let others: Vec<&String> = claimants
+                let others: Vec<&str> = claimants
                     .iter()
-                    .filter(|other| *other != document)
+                    .copied()
+                    .filter(|other| other != document)
                     .collect();
                 by_document
-                    .entry(document.clone())
+                    .entry((*document).to_string())
                     .or_default()
                     .push(Diagnostic::at(code, message(&quote_all(&others)), None).naming(others));
             }
@@ -46,22 +47,20 @@ pub(super) fn collect_duplicate_definition_diagnostics(
         .keys()
         .map(|id| TargetName::new(id.as_str()))
         .collect();
+    for contested in index.contested_labels() {
+        if entity_targets.contains(contested.name) {
+            continue;
+        }
+        let code = DiagnosticCode::TargetDuplicateName;
+        report(&contested.documents, code, &|others| {
+            duplicate_label(&contested, others)
+        });
+    }
     for (_, names) in index.names_by_namespace() {
         let contested = &names.ambiguous_definitions;
-        for (name, claimants) in &contested.targets {
-            if entity_targets.contains(name) {
-                continue;
-            }
-            report(claimants, DiagnosticCode::TargetDuplicateName, &|others| {
-                format!(
-                    "Target '{}' is also defined in {others}, so it links to neither; rename one of them.",
-                    name.as_str()
-                )
-            });
-        }
         for (term, claimants) in &contested.glossary_terms {
             report(
-                &claimants.keys().cloned().collect(),
+                &claimants.keys().map(String::as_str).collect(),
                 DiagnosticCode::GlossaryDuplicateTerm,
                 &|others| {
                     format!(
@@ -74,7 +73,7 @@ pub(super) fn collect_duplicate_definition_diagnostics(
         for (name, by_type) in &contested.domain_objects {
             for (object_type, claimants) in by_type {
                 report(
-                    claimants,
+                    &borrowed(claimants),
                     DiagnosticCode::ObjectDuplicateDescription,
                     &|others| {
                         format!(
@@ -88,21 +87,29 @@ pub(super) fn collect_duplicate_definition_diagnostics(
             }
         }
         for (label, claimants) in &contested.equations {
-            report(claimants, DiagnosticCode::MathDuplicateLabel, &|others| {
-                format!(
-                    "Equation label '{}' is also used in {others}, so neither equation can be referenced.",
-                    label.as_str()
-                )
-            });
+            report(
+                &borrowed(claimants),
+                DiagnosticCode::MathDuplicateLabel,
+                &|others| {
+                    format!(
+                        "Equation label '{}' is also used in {others}, so neither equation can be referenced.",
+                        label.as_str()
+                    )
+                },
+            );
         }
     }
     for (id, claimants) in &index.contested_entities {
-        report(claimants, DiagnosticCode::EntityDuplicateId, &|others| {
-            format!(
-                "Entity id '{}' is also declared in {others}, so neither entity is indexed.",
-                id.as_str()
-            )
-        });
+        report(
+            &borrowed(claimants),
+            DiagnosticCode::EntityDuplicateId,
+            &|others| {
+                format!(
+                    "Entity id '{}' is also declared in {others}, so neither entity is indexed.",
+                    id.as_str()
+                )
+            },
+        );
     }
 
     by_document
@@ -114,9 +121,29 @@ pub(super) fn collect_duplicate_definition_diagnostics(
         .collect()
 }
 
+/// What is said of `contested` in one of its documents, `others` being the rest.
+fn duplicate_label(contested: &ContestedLabel<'_>, others: &str) -> String {
+    let name = contested.name.as_str();
+    if contested.is_across_namespaces {
+        format!(
+            "Target '{name}' is also defined in {others}, and unprefixed_types lists \
+             '{LABEL_TYPE}', so it links to neither without a prefix; rename one of them, \
+             or write the prefix and do not list the type."
+        )
+    } else {
+        format!(
+            "Target '{name}' is also defined in {others}, so it links to neither; rename one of them."
+        )
+    }
+}
+
+fn borrowed(documents: &BTreeSet<String>) -> BTreeSet<&str> {
+    documents.iter().map(String::as_str).collect()
+}
+
 /// `documents`, each quoted, joined into a phrase: `'a.rst'`,
 /// `'a.rst' and 'b.rst'`, `'a.rst', 'b.rst' and 'c.rst'`.
-fn quote_all(documents: &[&String]) -> String {
+fn quote_all(documents: &[&str]) -> String {
     let quoted: Vec<String> = documents
         .iter()
         .map(|document| format!("'{document}'"))
@@ -132,7 +159,9 @@ fn quote_all(documents: &[&String]) -> String {
 mod tests {
     use super::*;
     use crate::test_support::names_mut;
-    use rinx_ast::{EntityId, ObjectName, ObjectType, PyObjectType, TermName};
+    use rinx_ast::{EntityId, Namespace, ObjectName, ObjectType, PyObjectType, TermName};
+    use rinx_entity::EntitySchema;
+    use rinx_index::{UnprefixedEntry, UnprefixedTypes};
 
     fn claimants(documents: &[&str]) -> BTreeSet<String> {
         documents.iter().map(ToString::to_string).collect()
@@ -144,6 +173,77 @@ mod tests {
             .iter()
             .map(|document| ((*document).to_string(), "term-x".to_string()))
             .collect()
+    }
+
+    /// An index of `documents`, each with its namespace, that define the label
+    /// `install`, where `unprefixed` lists types.
+    fn index_of_namespaces(documents: &[(&str, &str)], unprefixed: &[&str]) -> ProjectIndex {
+        let mut analyses = BTreeMap::new();
+        for (path, namespace) in documents {
+            let label = rinx_ast::Node::Target {
+                name: TargetName::new("install").into(),
+                destination: None,
+                block: None,
+            };
+            let mut document = rinx_ast::Document::new((*path).to_string(), vec![label]);
+            document.namespace = Namespace::try_from((*namespace).to_string()).unwrap();
+            let of_document = crate::DocumentAnalysis::of(&document, None);
+            analyses.insert((*path).to_string(), of_document);
+        }
+        let entry = |raw: &&str| UnprefixedEntry::try_from((*raw).to_string()).unwrap();
+        let listed: Vec<_> = unprefixed.iter().map(entry).collect();
+        let schema = EntitySchema::empty();
+        let types = UnprefixedTypes::listed(&listed, &schema, &[]).unwrap();
+        let settings = crate::IndexSettings {
+            unprefixed_types: Some(&types),
+            ..crate::IndexSettings::new("a.rst")
+        };
+        crate::build_project_index_from_analyses(&analyses, &settings, &schema).index
+    }
+
+    #[test]
+    fn test_a_label_of_two_namespaces_is_reported_only_if_labels_are_listed() {
+        for (documents, unprefixed, expected) in [
+            (&[("a.rst", "a"), ("b.rst", "b")][..], &["py"][..], &[][..]),
+            (
+                &[("a.rst", "a"), ("b.rst", "b"), ("c.rst", "b")],
+                &["py"],
+                &[("b.rst", "'c.rst', so it"), ("c.rst", "'b.rst', so it")],
+            ),
+            (
+                &[("a.rst", "a"), ("b.rst", "b")],
+                &["std:label"],
+                &[
+                    ("a.rst", "'b.rst', and unprefixed_types lists 'std:label'"),
+                    ("b.rst", "'a.rst', and unprefixed_types lists 'std:label'"),
+                ],
+            ),
+            (
+                &[("a.rst", "a"), ("b.rst", "b"), ("c.rst", "b")],
+                &["std"],
+                &[
+                    ("a.rst", "'b.rst' and 'c.rst', and"),
+                    ("b.rst", "'a.rst' and 'c.rst', and"),
+                    ("c.rst", "'a.rst' and 'b.rst', and"),
+                ],
+            ),
+        ] {
+            // Given
+            let index = index_of_namespaces(documents, unprefixed);
+
+            // When
+            let reported = flat(&collect_duplicate_definition_diagnostics(&index));
+
+            // Then
+            assert_eq!(reported.len(), expected.len(), "{reported:?}");
+            for ((document, code, message), (at, others)) in reported.iter().zip(expected) {
+                assert_eq!(
+                    (document.as_str(), code.as_str()),
+                    (*at, "target.duplicate-name")
+                );
+                assert!(message.contains(others), "{message}");
+            }
+        }
     }
 
     /// The `(document, code, message)` of every diagnostic, in order.
@@ -319,19 +419,13 @@ mod tests {
     #[test]
     fn test_quote_all_joins_one_two_and_three_documents() {
         // Given
-        let one = claimants(&["a.rst"]);
-        let two = claimants(&["a.rst", "b.rst"]);
-        let three = claimants(&["a.rst", "b.rst", "c.rst"]);
-
-        // When / Then
-        assert_eq!(quote_all(&one.iter().collect::<Vec<_>>()), "'a.rst'");
-        assert_eq!(
-            quote_all(&two.iter().collect::<Vec<_>>()),
-            "'a.rst' and 'b.rst'"
-        );
-        assert_eq!(
-            quote_all(&three.iter().collect::<Vec<_>>()),
-            "'a.rst', 'b.rst' and 'c.rst'"
-        );
+        for (documents, expected) in [
+            (&["a.rst"][..], "'a.rst'"),
+            (&["a.rst", "b.rst"], "'a.rst' and 'b.rst'"),
+            (&["a.rst", "b.rst", "c.rst"], "'a.rst', 'b.rst' and 'c.rst'"),
+        ] {
+            // When / Then
+            assert_eq!(quote_all(documents), expected);
+        }
     }
 }

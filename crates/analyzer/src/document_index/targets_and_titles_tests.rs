@@ -3,7 +3,7 @@
 //! domain or scope handling.
 
 use super::*;
-use crate::test_support::{names_of, seen};
+use crate::test_support::names_of;
 use rinx_ast::{InlineNode, ObjectType, PyObjectType, TableSource, TargetSearchOrder, TermName};
 
 #[test]
@@ -1244,7 +1244,7 @@ fn test_analyze_records_an_entity_anchor_for_its_target() {
     // Then
     let name = TargetName::new("REQ_001");
     assert!(names_of(&index).targets.contains_key(&name));
-    assert_eq!(seen(&index).target_anchor(&name), "entity-REQ_001");
+    assert_eq!(names_of(&index).target_anchor(&name), "entity-REQ_001");
 }
 
 #[test]
@@ -1277,7 +1277,7 @@ fn test_analyze_records_the_anchor_of_a_label_a_section_has_the_id_of() {
 
     // Then
     assert_eq!(
-        seen(&index).target_anchor(&TargetName::new("setup")),
+        names_of(&index).target_anchor(&TargetName::new("setup")),
         "setup-1"
     );
     assert_eq!(names_of(&index).target_anchors.len(), 1);

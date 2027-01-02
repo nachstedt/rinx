@@ -46,6 +46,8 @@ pub(super) struct ParseInputs<'a> {
     pub splices: &'a DocumentSplices,
     /// The library's parse configuration: the roles it ignores.
     pub config: &'a ParserConfig,
+    /// What the library's names belong to.
+    pub namespace: &'a ast::Namespace,
 }
 
 /// A file read to be parsed as part of every document, and the path its
@@ -367,6 +369,7 @@ mod tests {
             import_keys: &BTreeMap::new(),
             splices: &splices,
             config: ParserConfig::empty_ref(),
+            namespace: &ast::Namespace::UNNAMED,
         };
 
         // When
@@ -447,6 +450,7 @@ mod tests {
             import_keys: &BTreeMap::new(),
             splices: &DocumentSplices::default(),
             config: ParserConfig::empty_ref(),
+            namespace: &ast::Namespace::UNNAMED,
         };
 
         // When
@@ -471,6 +475,7 @@ mod tests {
             import_keys: &BTreeMap::new(),
             splices: &DocumentSplices::default(),
             config: ParserConfig::empty_ref(),
+            namespace: &ast::Namespace::UNNAMED,
         };
 
         // When
@@ -498,6 +503,7 @@ mod tests {
             import_keys: &BTreeMap::new(),
             splices: &DocumentSplices::default(),
             config: ParserConfig::empty_ref(),
+            namespace: &ast::Namespace::UNNAMED,
         };
 
         // When
@@ -585,6 +591,7 @@ mod tests {
             import_keys: &BTreeMap::new(),
             splices: &DocumentSplices::default(),
             config: ParserConfig::empty_ref(),
+            namespace: &ast::Namespace::UNNAMED,
         };
 
         // When

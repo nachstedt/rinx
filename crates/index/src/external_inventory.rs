@@ -7,6 +7,17 @@ use rinx_ast::{InventoryFilter, InventoryMatcher, TargetName};
 use rinx_inventory::{EntryType, Inventory, InventoryName};
 use serde::{Deserialize, Serialize};
 
+/// Why no inventory may be called `name`, the namespace of `user`: what to say of it
+/// for the build as for the language server.
+#[must_use]
+pub fn name_shared_with_inventory(name: &str, user: &str) -> String {
+    format!(
+        "'{name}' is the name of an inventory and the namespace of '{user}', so the prefix \
+         '{name}:' could mean either: give the inventory another `inventory_name`, or the \
+         library of '{user}' another `namespace`"
+    )
+}
+
 /// An inventory this site links into — Sphinx's `intersphinx_mapping` entry.
 ///
 /// Held in the index rather than handed to each render action separately,

@@ -20,7 +20,7 @@ use rayon::prelude::*;
 use rinx_analyzer::DocumentAnalysis;
 use rinx_ast::{Namespace, Position, SectionId, Span, TargetName};
 use rinx_entity::EntitySchema;
-use rinx_index::{DefinitionKey, NameRange, NamesView, ProjectIndex};
+use rinx_index::{DefinitionKey, LabelLookup, NameRange, NamesView, ProjectIndex};
 use rinx_parser::PrefixParse;
 
 use super::projects::ProjectId;
@@ -29,7 +29,8 @@ use crate::diagnostics::{parse_prefix, parse_source};
 use crate::documents::DocumentStore;
 use crate::position::to_lsp_range;
 use crate::project::{
-    DefinitionLocation, IndexedDocument, LinkChange, Project, UseForm, UseSite, UseTarget,
+    ChangedLink, DefinitionLocation, IndexedDocument, LinkChange, Project, UseForm, UseSite,
+    UseTarget,
 };
 use crate::rename::{
     NamePlace, RenameRefusal, Renamed, definition_name_place, reads_as_before, use_name_place,
@@ -97,6 +98,26 @@ impl Cursor {
     }
 }
 
+impl RenamePlan {
+    /// The places of each file, if all can have `new_name` written in them.
+    fn places_holding(
+        &self,
+        new_name: &str,
+    ) -> Result<BTreeMap<&Path, Vec<&NamePlace>>, RenameRefusal> {
+        let mut places: BTreeMap<&Path, Vec<&NamePlace>> = BTreeMap::new();
+        for placed in &self.places {
+            if !placed.place.can_hold(new_name) {
+                return Err(RenameRefusal::InvalidName {
+                    name: new_name.to_string(),
+                    reason: "a link of Markdown that leads to it cannot write this name",
+                });
+            }
+            places.entry(&placed.path).or_default().push(&placed.place);
+        }
+        Ok(places)
+    }
+}
+
 impl ServerState {
     /// The name under `position` in the open document `uri` and how it is
     /// written there, when a rename of what it names would succeed short of
@@ -153,23 +174,10 @@ impl ServerState {
         let source_root = project.model().source_root.clone();
         let index = project.project_index();
         for (old, new) in &renames {
-            check_free(index, old, new, new_name)?;
+            check_free(index, &plan.doc_path, old, new, new_name)?;
             check_id_pattern(index, &schema, old, new)?;
         }
-        if !plan
-            .places
-            .iter()
-            .all(|placed| placed.place.can_hold(new_name))
-        {
-            return Err(RenameRefusal::InvalidName {
-                name: new_name.to_string(),
-                reason: "a link of Markdown that leads to it cannot write this name",
-            });
-        }
-        let mut places: BTreeMap<&Path, Vec<&NamePlace>> = BTreeMap::new();
-        for placed in &plan.places {
-            places.entry(&placed.path).or_default().push(&placed.place);
-        }
+        let places = plan.places_holding(new_name)?;
         let mut edits: BTreeMap<PathBuf, Vec<TextEdit>> = BTreeMap::new();
         let mut new_texts = BTreeMap::new();
         for (path, places) in places {
@@ -218,7 +226,7 @@ impl ServerState {
             let defined = defining.analysis.index_fragment();
             for (old, new) in &renames {
                 // HTML that links an id the page keeps stays right.
-                let kept = new.anchor(defined.names_seen_from(&Namespace::UNNAMED));
+                let kept = new.anchor(defined.names_seen_in(&plan.doc_path));
                 check_html_links(project, &plan.doc_path, old, kept.as_deref())?;
             }
         }
@@ -228,13 +236,14 @@ impl ServerState {
             .collect();
         let renamed_keys: Vec<_> = keys
             .iter()
-            .map(|(old, new)| LinkChange { old, new })
+            .map(|(old, new)| LinkChange {
+                doc_path: &plan.doc_path,
+                old,
+                new,
+            })
             .collect();
         if let Some(link) = project.link_changed_by(changed, &renamed_keys) {
-            return Err(RenameRefusal::ChangesLink {
-                name: new_name.to_string(),
-                link,
-            });
+            return Err(refusal_for(link, plan.under_cursor.written, new_name));
         }
         Ok(Some(self.workspace_edit(edits)))
     }
@@ -267,22 +276,12 @@ impl ServerState {
         let Some(project) = self.projects.get_mut(&project_id) else {
             return Ok(None);
         };
-        let seen = project.project_index().names_seen_from(&Namespace::UNNAMED);
-        if is_contested(seen, &renamed) {
-            return Err(RenameRefusal::Ambiguous {
-                name: renamed.name().to_string(),
-            });
-        }
-        let aliases: BTreeSet<TargetName> = seen.aliases().cloned().collect();
-        let site = project
-            .definitions()
-            .site(&target.doc_path, &renamed.key())
-            .ok_or_else(|| RenameRefusal::UnknownSite {
-                name: renamed.name().to_string(),
-            })?;
-        let Some(name) = site.name else {
-            return Err(refusal_without_name(&renamed));
-        };
+        let (site, name) = renamable_site(project, target, &renamed)?;
+        let index = project.project_index();
+        let labels = index.names_seen_in(&target.doc_path).own_labels();
+        let aliases = labels.filter(|label| label.is_alias());
+        let aliases: BTreeSet<_> = aliases.map(|label| label.name().clone()).collect();
+        let namespace = index.namespace_of(&target.doc_path).clone();
         let mut texts: HashMap<PathBuf, Option<String>> = HashMap::new();
         let mut text_of = |path: &PathBuf| {
             texts
@@ -318,6 +317,10 @@ impl ServerState {
             let text = text_of(&path)?;
             let place = place_in_use(renamed, &use_site.form, &text, (start, end));
             let written = place.as_ref().map(|place| place.written.as_str());
+            let unprefixed = written
+                .filter(|written| !renamed.is_named_by(written))
+                .and_then(|written| behind_prefix(written, &namespace));
+            let written = unprefixed.or(written);
             if goes_through_an_alias(&use_site.form, written, renamed, &aliases) {
                 if on_use {
                     return Err(RenameRefusal::ThroughAlias {
@@ -325,6 +328,13 @@ impl ServerState {
                     });
                 }
                 continue;
+            }
+            if unprefixed.is_some_and(|name| renamed.is_named_by(name)) {
+                return Err(RenameRefusal::Prefixed {
+                    path,
+                    line: start.line,
+                    name: renamed.name().to_string(),
+                });
             }
             let rewritten = checked_use(renamed, &use_site.form, path, place, (start, end))
                 .map_err(|refusal| with_true_reason(refusal, project, &self.documents))?;
@@ -395,6 +405,29 @@ impl ServerState {
     }
 }
 
+/// Where `target`, called `renamed`, is defined in `project`, and its name there.
+///
+/// # Errors
+///
+/// Fails for a name that leads nowhere, and for one that no file is known to write.
+fn renamable_site(
+    project: &mut Project,
+    target: &UseTarget,
+    renamed: &Renamed,
+) -> Result<(DefinitionLocation, NameRange), RenameRefusal> {
+    let name = || renamed.name().to_string();
+    let names = project.project_index().names_seen_in(&target.doc_path);
+    if is_contested(names, renamed) {
+        return Err(RenameRefusal::Ambiguous { name: name() });
+    }
+    let site = project
+        .definitions()
+        .site(&target.doc_path, &renamed.key())
+        .ok_or_else(|| RenameRefusal::UnknownSite { name: name() })?;
+    let written = site.name.ok_or_else(|| refusal_without_name(renamed))?;
+    Ok((site, written))
+}
+
 /// Why `renamed`, whose name's characters the parser did not place, is not
 /// renamed.
 fn refusal_without_name(renamed: &Renamed) -> RenameRefusal {
@@ -433,8 +466,7 @@ fn check_html_links(
     renamed: &Renamed,
     kept: Option<&str>,
 ) -> Result<(), RenameRefusal> {
-    let Some(anchor) = renamed.anchor(project.project_index().names_seen_from(&Namespace::UNNAMED))
-    else {
+    let Some(anchor) = renamed.anchor(project.project_index().names_seen_in(doc_path)) else {
         return Ok(());
     };
     if kept == Some(anchor.as_str()) {
@@ -618,6 +650,12 @@ fn check_inside(folders: &[PathBuf], places: &[Placed]) -> Result<(), RenameRefu
     }
 }
 
+/// The name that `written` has behind the prefix `namespace`, if it has that one.
+fn behind_prefix<'w>(written: &'w str, namespace: &Namespace) -> Option<&'w str> {
+    let (prefix, name) = written.split_once(':')?;
+    (Some(prefix) == namespace.name()).then_some(name)
+}
+
 /// Whether a use written as `form`, holding the name `written`, reaches
 /// `renamed` through one of the project's `aliases`, so that it stays as it
 /// is: it writes the alias's name, or none, and the alias's own line is the
@@ -657,26 +695,39 @@ fn is_read_back(
             .all(|(old, new)| !defines(before, old) || defines(after, new))
 }
 
+/// Why `old` cannot become `new_name`, as `link` would lead somewhere else.
+fn refusal_for(link: ChangedLink, old: String, new_name: &str) -> RenameRefusal {
+    if link.before.is_none() && !link.leads_to_renamed {
+        RenameRefusal::EndsClash { name: old, link }
+    } else {
+        RenameRefusal::ChangesLink {
+            name: new_name.to_string(),
+            link,
+        }
+    }
+}
+
 /// Whether two documents define `renamed`, which therefore leads nowhere.
 fn is_contested(names: NamesView<'_>, renamed: &Renamed) -> bool {
     match renamed {
-        Renamed::Label(name) => names.contested_target(name).is_some(),
+        Renamed::Label(name) => names.own_contested_label(name).is_some(),
         Renamed::Equation(name) => names.contested_equation(name).is_some(),
         Renamed::Entity(id) => {
             names.index().contested_entities.contains_key(id)
                 || names
-                    .contested_target(&TargetName::new(id.as_str()))
+                    .own_contested_label(&TargetName::new(id.as_str()))
                     .is_some()
         }
     }
 }
 
 /// Whether `new`, the definition renaming `old` to `new_name` gives, is free
-/// in `index`: no other definition of its kind, and for an entity no label
+/// in `index`, where the document at `doc_path` defines it: no other definition of its kind, and for an entity no label
 /// of its name, which every entity also is. The same definition spelled
 /// differently — a label's case — is the definition itself.
 fn check_free(
     index: &ProjectIndex,
+    doc_path: &str,
     old: &Renamed,
     new: &Renamed,
     new_name: &str,
@@ -684,11 +735,9 @@ fn check_free(
     if new == old {
         return Ok(());
     }
-    let names = index.names_seen_from(&Namespace::UNNAMED);
+    let names = index.names_seen_in(doc_path);
     let taken = match new {
-        Renamed::Label(name) => {
-            names.target(name).is_some() || names.contested_target(name).is_some()
-        }
+        Renamed::Label(name) => names.find_label(name) != LabelLookup::Missing,
         Renamed::Equation(name) => {
             names.equation(name).is_some() || names.contested_equation(name).is_some()
         }
@@ -698,7 +747,7 @@ fn check_free(
                 matches!(old, Renamed::Entity(old) if TargetName::new(old.as_str()) == label);
             index.entities.contains_key(id)
                 || index.contested_entities.contains_key(id)
-                || (!own_label && names.target(&label).is_some())
+                || (!own_label && names.find_label(&label) != LabelLookup::Missing)
         }
     };
     if taken {
@@ -755,6 +804,19 @@ mod tests {
         assert!(!through(&UseForm::Role, Some("Install")));
         // Neither the label's name nor an alias: a stale place, not a detour.
         assert!(!through(&UseForm::Role, Some("other")));
+    }
+
+    #[test]
+    fn test_behind_prefix_takes_that_of_the_namespace_only() {
+        // Given
+        let ext = Namespace::try_from("ext".to_string()).unwrap();
+        let other = Namespace::try_from("other".to_string()).unwrap();
+
+        // When / Then
+        assert_eq!(behind_prefix("ext:a:b", &ext), Some("a:b"));
+        assert_eq!(behind_prefix("ext:a", &other), None);
+        assert_eq!(behind_prefix("ext:a", &Namespace::UNNAMED), None);
+        assert_eq!(behind_prefix("a", &ext), None);
     }
 
     /// A link on line 1 whose destination stands at `destination`.
@@ -861,6 +923,26 @@ mod tests {
         assert!(on("/project/a.rst", 3, 4));
         assert!(!on("/project/b.rst", 1, 9));
         assert!(!on("/project/b.rst", 3, 11));
+    }
+
+    #[test]
+    fn test_refusal_for_names_the_name_that_the_link_writes() {
+        // Given
+        let link = |before: Option<&str>, leads_to_renamed| ChangedLink {
+            path: None,
+            line: 3,
+            before: before.map(str::to_string),
+            after: Some("the label 'x'".to_string()),
+            leads_to_renamed,
+        };
+
+        // When
+        let refused = |link| refusal_for(link, "old".to_string(), "new").to_string();
+
+        // Then
+        assert!(refused(link(None, false)).starts_with("'old' is defined more than once"));
+        assert!(refused(link(None, true)).starts_with("'new' is what a link"));
+        assert!(refused(link(Some("it"), false)).starts_with("with the name 'new'"));
     }
 
     #[test]

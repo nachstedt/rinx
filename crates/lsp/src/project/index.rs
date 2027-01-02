@@ -843,9 +843,6 @@ fn fold_documents<'f>(
         // Whole rather than pruned to what the documents name, as the
         // build's index is: the next edit may name anything.
         index.external_inventories = std::mem::take(external);
-        index
-            .unprefixed_types
-            .clone_from(&model.settings.unprefixed_types);
         Fold {
             index,
             maybe_files: build.maybe_files,

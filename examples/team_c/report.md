@@ -86,5 +86,5 @@ Is a number wrong?
 : Compare it with [the examples](tally.md#try-it), then tell us.
 
 ```{versionadded} 2.0
-The share of slow logins. {ref}`Team A <team-a-index>` asked for it.
+The share of slow logins. {ref}`Team A <team_a:overview>` asked for it.
 ```

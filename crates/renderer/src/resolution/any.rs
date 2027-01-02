@@ -30,27 +30,35 @@
 //!   `()` is dropped for this lookup alone, as Sphinx does; no object type is
 //!   checked, since the role asks for none.
 //!
+//! A label of another namespace is found only when nothing of the own one
+//! answers, if labels are listed in `unprefixed_types` or by its prefix
+//! ([`super::label`]). Everything else is shared by the whole site (#1058).
+//!
 //! Another site's inventory is searched only when nothing local answers, for
 //! the types that need no prefix, and the first listing wins — intersphinx
 //! reports no ambiguity for `:any:`.
+
+use std::collections::BTreeSet;
 
 use rinx_ast::{
     Domain, InventorySelector, ObjectName, ObjectType, SourceFormat, TargetName, TargetSearchOrder,
     TermName,
 };
-use rinx_index::{EquationLocation, NamesView, SpecialPage, TermLocation, TermLookup};
+use rinx_index::{
+    EquationLocation, Label, LabelLookup, NamesView, SpecialPage, TermLocation, TermLookup,
+};
 use rinx_scope::Scope;
 
 use super::{
     DomainObjectResolver, ExternalHit, InventoryEntryTypes, OptionResolution, OptionResolver,
-    resolve_document, resolve_external, resolve_external_link,
+    label_behind_prefix, resolve_document, resolve_external, resolve_external_link,
 };
 
 /// One thing of this site an `:any:` target names, with what its link needs.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(crate) enum AnyHit<'a> {
     /// A `.. _label:` (or any other `:ref:` target, an entity's included).
-    Label { name: TargetName, doc_path: &'a str },
+    Label(Label<'a>),
     /// A glossary term, by its name in its glossary.
     Term {
         name: &'a TermName,
@@ -79,7 +87,19 @@ pub(crate) enum AnyHit<'a> {
     },
 }
 
-impl AnyHit<'_> {
+impl<'a> AnyHit<'a> {
+    /// What `label` is: the `:name:` of an equation is its label too, one thing,
+    /// which is shown by its number.
+    pub(crate) fn of_label(label: Label<'a>) -> Self {
+        match label.equation() {
+            Some(location) => Self::Equation {
+                label: label.name().clone(),
+                location,
+            },
+            None => Self::Label(label),
+        }
+    }
+
     /// The role that names this hit and nothing else, written out with
     /// `target` — what an ambiguous reference's diagnostic suggests instead.
     /// Spelled domain-qualified, as Sphinx's own "more than one target"
@@ -87,7 +107,7 @@ impl AnyHit<'_> {
     /// writes a role.
     pub(crate) fn disambiguating_role(&self, target: &str, format: SourceFormat) -> String {
         match self {
-            Self::Label { .. } | Self::SpecialPage { .. } => format.role("std:ref", target),
+            Self::Label(_) | Self::SpecialPage { .. } => format.role("std:ref", target),
             // The target may be written in a case several terms match.
             Self::Term { name, .. } => format.role("std:term", name.as_str()),
             Self::Option { .. } => format.role("std:option", target),
@@ -131,6 +151,19 @@ pub(crate) struct AnyResolver<'r, 'a> {
     pub options: &'r OptionResolver<'a>,
 }
 
+impl<'a> AnyResolution<'a> {
+    /// What `lookup` found, if anything.
+    fn of_label(lookup: LabelLookup<'a>) -> Option<Self> {
+        match lookup {
+            LabelLookup::Defined(label) => Some(Self::Local(vec![AnyHit::of_label(label)])),
+            LabelLookup::Contested(documents) => Some(Self::Contested(
+                documents.into_iter().map(str::to_string).collect(),
+            )),
+            LabelLookup::Missing => None,
+        }
+    }
+}
+
 impl<'a> AnyResolver<'_, 'a> {
     /// Resolves `target`, written inside `scope` under `ambient_program`,
     /// against this site unless `selector` is an `:external:` one, then
@@ -143,18 +176,33 @@ impl<'a> AnyResolver<'_, 'a> {
         target: &str,
         selector: &InventorySelector,
     ) -> AnyResolution<'a> {
-        let local = selector
-            .allows_local()
-            .then(|| self.resolve_local(scope, ambient_program, doc_path, target));
-        local.flatten().unwrap_or_else(|| {
-            resolve_external(
-                self.names.index(),
-                &InventoryEntryTypes::Every,
-                target,
-                selector,
-            )
-            .map_or(AnyResolution::NotFound, AnyResolution::External)
+        let name = TargetName::new(target);
+        let local = match selector {
+            InventorySelector::Any => self.resolve_local(scope, ambient_program, doc_path, target),
+            InventorySelector::ExternalOnly => {
+                AnyResolution::of_label(self.names.find_label_elsewhere(&name))
+            }
+            InventorySelector::Named(prefix) => {
+                (self.names.find_label_in(prefix.as_str(), &name)).and_then(AnyResolution::of_label)
+            }
+        };
+        local.unwrap_or_else(|| {
+            let index = self.names.index();
+            let hit = resolve_external(index, &InventoryEntryTypes::Every, target, selector);
+            self.or_behind_prefix(hit, target, selector)
         })
+    }
+
+    /// `hit`, or without one what `target` leads to by its prefix.
+    fn or_behind_prefix(
+        &self,
+        hit: Option<ExternalHit<'a>>,
+        target: &str,
+        selector: &InventorySelector,
+    ) -> AnyResolution<'a> {
+        let hit = hit.map(AnyResolution::External);
+        hit.or_else(|| AnyResolution::of_label(label_behind_prefix(self.names, target, selector)))
+            .unwrap_or(AnyResolution::NotFound)
     }
 
     /// Resolves `name` for a plain Markdown link of the document at `doc_path`,
@@ -163,12 +211,13 @@ impl<'a> AnyResolver<'_, 'a> {
     pub(crate) fn resolve_link(&self, doc_path: &str, name: &str) -> AnyResolution<'a> {
         self.resolve_local(&Scope::default(), None, doc_path, name)
             .unwrap_or_else(|| {
-                resolve_external_link(self.names.index(), name)
-                    .map_or(AnyResolution::NotFound, AnyResolution::External)
+                let hit = resolve_external_link(self.names.index(), name);
+                self.or_behind_prefix(hit, name, &InventorySelector::Any)
             })
     }
 
-    /// What this site has for `target`, if anything: it, or that it is contested.
+    /// What this site has for `target` without a prefix, if anything: it, or that
+    /// it is contested. The label of another namespace is the last it finds.
     fn resolve_local(
         &self,
         scope: &Scope,
@@ -181,12 +230,15 @@ impl<'a> AnyResolver<'_, 'a> {
             return Some(AnyResolution::Local(hits));
         }
         let claimants = self.contested_claimants(target);
-        (!claimants.is_empty()).then(|| AnyResolution::Contested(claimants.into_iter().collect()))
+        if !claimants.is_empty() {
+            return Some(AnyResolution::Contested(claimants.into_iter().collect()));
+        }
+        AnyResolution::of_label(self.names.find_label(&TargetName::new(target)))
     }
 
     /// Every document claiming a contested label, glossary term or equation
     /// named `target` — the families `:any:` searches by name alone.
-    fn contested_claimants(&self, target: &str) -> std::collections::BTreeSet<String> {
+    fn contested_claimants(&self, target: &str) -> BTreeSet<String> {
         let name = TargetName::new(target);
         let terms: Vec<&String> = match self.names.find_term(target) {
             TermLookup::Contested(claimants) => claimants.keys().collect(),
@@ -207,16 +259,17 @@ impl<'a> AnyResolver<'_, 'a> {
                 .collect(),
             TermLookup::Defined { .. } | TermLookup::Missing => Vec::new(),
         };
-        [
-            self.names.contested_target(&name),
-            self.names.contested_equation(&name),
-        ]
-        .into_iter()
-        .flatten()
-        .flatten()
-        .chain(terms)
-        .cloned()
-        .collect()
+        let labels = match self.names.find_label(&name) {
+            LabelLookup::Contested(documents) => documents,
+            LabelLookup::Defined(_) | LabelLookup::Missing => BTreeSet::new(),
+        };
+        let equations = self.names.contested_equation(&name).into_iter().flatten();
+        let others = equations.chain(terms).map(String::as_str);
+        labels
+            .into_iter()
+            .chain(others)
+            .map(str::to_string)
+            .collect()
     }
 
     /// Every hit of this site, in the module documentation's order.
@@ -229,14 +282,11 @@ impl<'a> AnyResolver<'_, 'a> {
     ) -> Vec<AnyHit<'a>> {
         let name = TargetName::new(target);
         let mut hits = Vec::new();
-        if let Some(label_doc) = self.names.target(&name) {
-            // The `:name:` of an equation is its label too: one thing, found as
-            // the equation below and shown by its number.
-            if self.names.named_equation(&name).is_none() {
-                hits.push(AnyHit::Label {
-                    name: name.clone(),
-                    doc_path: label_doc,
-                });
+        let own = self.names.own_label(&name);
+        if let (Some(own), LabelLookup::Defined(_)) = (own, self.names.find_label(&name)) {
+            // The `:name:` of an equation is found as the equation below.
+            if own.equation().is_none() {
+                hits.push(AnyHit::Label(own));
             }
         } else if let Some(page) = self.names.special_page(&name) {
             // One label table in Sphinx, so a document's label shadows the
@@ -326,9 +376,10 @@ impl<'a> AnyResolver<'_, 'a> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::test_support::{names_mut, seen};
+    use crate::test_support::{labels_in, names_mut, own_label, seen};
     use rinx_ast::{CObjectType, PyObjectType, StdObjectType};
     use rinx_index::ProjectIndex;
+    use rinx_inventory::InventoryName;
 
     fn py(object_type: PyObjectType) -> ObjectType {
         ObjectType::Py(object_type)
@@ -344,10 +395,11 @@ mod tests {
         target: &str,
         selector: &InventorySelector,
     ) -> AnyResolution<'a> {
-        let domains = DomainObjectResolver::new(seen(index));
-        let options = OptionResolver::new(seen(index));
+        let names = index.names_seen_in("index.rst");
+        let domains = DomainObjectResolver::new(names);
+        let options = OptionResolver::new(names);
         AnyResolver {
-            names: seen(index),
+            names,
             domains: &domains,
             options: &options,
         }
@@ -356,6 +408,42 @@ mod tests {
 
     fn resolve<'a>(index: &'a ProjectIndex, target: &str) -> AnyResolution<'a> {
         resolve_in(index, &Scope::default(), target)
+    }
+
+    #[test]
+    fn test_resolve_finds_a_label_of_another_namespace_as_a_ref_does() {
+        // Given
+        let labels = [
+            ("a", "index.rst", "both"),
+            ("b", "b.rst", "both"),
+            ("b", "b.rst", "only-b"),
+        ];
+        let any = InventorySelector::Any;
+        let external = InventorySelector::ExternalOnly;
+        let named = |name| InventorySelector::Named(InventoryName::new(name).unwrap());
+
+        // When / Then
+        for (listed, target, selector, expected) in [
+            (&[][..], "both", &any, "index.rst"),
+            (&[], "b:both", &any, "b.rst"),
+            (&[], "only-b", &any, "nothing"),
+            (&[], "both", &external, "b.rst"),
+            (&[], "b:both", &external, "b.rst"),
+            (&[], "both", &named("b"), "b.rst"),
+            (&["std:label"], "only-b", &any, "b.rst"),
+            (&["std:label"], "both", &any, "b.rst, index.rst"),
+        ] {
+            let index = labels_in(listed, &labels);
+            let found = match resolve_with(&index, &Scope::default(), target, selector) {
+                AnyResolution::Local(hits) => match hits.as_slice() {
+                    [AnyHit::Label(label)] => label.doc_path().to_string(),
+                    _ => panic!("more than a label: {hits:?}"),
+                },
+                AnyResolution::Contested(documents) => documents.join(", "),
+                AnyResolution::External(_) | AnyResolution::NotFound => "nothing".to_string(),
+            };
+            assert_eq!(found, expected, "{target} {selector:?} {listed:?}");
+        }
     }
 
     #[test]
@@ -372,10 +460,7 @@ mod tests {
         // Then
         assert_eq!(
             resolution,
-            AnyResolution::Local(vec![AnyHit::Label {
-                name: TargetName::new("install"),
-                doc_path: "guide.rst",
-            }])
+            AnyResolution::Local(vec![AnyHit::Label(own_label(&index, "install"))])
         );
     }
 
@@ -412,10 +497,7 @@ mod tests {
         // Then — one hit, not an ambiguity
         assert_eq!(
             resolution,
-            AnyResolution::Local(vec![AnyHit::Label {
-                name: TargetName::new("genindex"),
-                doc_path: "guide.rst",
-            }])
+            AnyResolution::Local(vec![AnyHit::Label(own_label(&index, "genindex"))])
         );
     }
 

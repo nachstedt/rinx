@@ -137,31 +137,35 @@ pub enum BrokenLinkKind {
     },
 }
 
-/// What an inventory has for a reference that lacks the prefix, and both ways
+/// What an inventory or another namespace has for a reference that lacks the prefix, and both ways
 /// to reach it.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct UnprefixedListing {
-    pub inventory: InventoryName,
-    /// As the inventory spells it, such as `py:class`.
+    /// Which has it, such as `the inventory 'python'`.
+    pub found_in: String,
+    /// Whether those are several.
+    pub is_in_several: bool,
+    /// As an inventory spells it, such as `py:class`.
     pub entry_type: String,
     /// What to write for the reference to lead there.
     pub how_to_prefix: String,
-    /// What to configure for the target to do as it is written.
-    pub how_to_allow: String,
+    /// What to configure for the target to do as it is written, if that would.
+    pub how_to_allow: Option<String>,
 }
 
 impl UnprefixedListing {
     fn explanation(&self) -> String {
         let Self {
-            inventory,
+            found_in,
+            is_in_several,
             entry_type,
             how_to_prefix,
             how_to_allow,
         } = self;
-        format!(
-            "the inventory '{inventory}' has it as {entry_type}: {how_to_prefix}, or \
-             {how_to_allow}"
-        )
+        let have = if *is_in_several { "have" } else { "has" };
+        let allow = how_to_allow.iter().map(|how| format!(", or {how}"));
+        let allow: String = allow.collect();
+        format!("{found_in} {have} it as {entry_type}: {how_to_prefix}{allow}")
     }
 }
 
@@ -522,10 +526,11 @@ mod tests {
         let unprefixed = |missed: BrokenLinkKind| BrokenLinkKind::Unprefixed {
             missed: Box::new(missed),
             listing: UnprefixedListing {
-                inventory: InventoryName::new("python").unwrap(),
+                found_in: "the inventory 'python'".to_string(),
+                is_in_several: false,
                 entry_type: "py:class".to_string(),
                 how_to_prefix: "write 'python:dict'".to_string(),
-                how_to_allow: "add 'py:class' to unprefixed_types in rinx.toml".to_string(),
+                how_to_allow: Some("add 'py:class' to unprefixed_types in rinx.toml".to_string()),
             },
         };
         let fixes = "the inventory 'python' has it as py:class: write 'python:dict', or add \

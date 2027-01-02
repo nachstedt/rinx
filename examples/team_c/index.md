@@ -3,11 +3,11 @@ title: Team C
 description: How we count what happens, and where the numbers are.
 ---
 
-(team-c-index)=
+(overview)=
 # Team C: Counting what happens
 
 We count who logs in and how the machines do, and turn the numbers into one report
-a week. The other teams make things happen: [Team A](#team-a-index) lets people in, and
+a week. The other teams make things happen: [Team A](#team_a:overview) lets people in, and
 [](../team_b/index.rst) keeps the machines running.
 
 :::::{grid} 1 2 2 2

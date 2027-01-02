@@ -3,8 +3,9 @@
 ## Status
 
 Accepted. This record covers the whole design of issue #631. Implemented so far are the
-addresses of pages (#1042), the paths within a module and into another (#1042, #1043), and
-the list of types that need no prefix, for inventories (#1044). Each point below that is still to
+addresses of pages (#1042), the paths within a module and into another (#1042, #1043),
+the list of types that need no prefix, for inventories (#1044), and the namespaces of
+labels (#1057). Each point below that is still to
 come names its issue.
 
 ## Context
@@ -117,10 +118,12 @@ site will read it. No single name fits both a site of the main repository, where
 
 ### Names
 
-Until the issues named here are done, names are shared by the whole site, as before.
+Labels have namespaces (#1057). Until the issues named here are done, all other names are
+shared by the whole site, as before: terms, domain objects, options and equations (#1058) and
+entities (#1046).
 
-- **Every `rinx_library` has a `namespace`, by default the name of its module** (#1045, for
-  entities #1046). Within it, a name is written as it is, and from outside with the
+- **Every `rinx_library` has a `namespace`, by default the name of its module.**
+  Within it, a name is written as it is, and from outside with the
   namespace in front: `` :ref:`extdocs:installation` ``, or
   `` :external+extdocs:ref:`installation` ``, as for an inventory. The rule is the same for
   local and external libraries. By default a module has one namespace, so nothing changes
@@ -131,24 +134,64 @@ Until the issues named here are done, names are shared by the whole site, as bef
 - **`unprefixed_types` in `rinx.toml` lists the types that need no prefix from another
   namespace.** An entry is a domain (`py`) or a
   type (`py:class`, `std:label`, `entity:req`); `entity` alone is refused. The list is empty
-  by default and applies to namespaces and inventories alike. For inventories this is done
-  (ADR 023, section 6). Namespaces follow (#1045 and #1046), and until then an entity type in
-  the list has no effect.
+  by default and applies to namespaces and inventories alike (ADR 023, section 6). Of the
+  names in this site, only labels need it so far, and an entity type in the list has no effect
+  until #1046.
 - A reference searches its own namespace first, then the listed types of the others, then
   those of the inventories. A bare `:any:` finds only the listed types outside its
   namespace. `:numref:` and `:eq:` take the prefix too. `:numref:` works without it if
   `std:label` is listed.
 - **No name may be defined twice within what a reference without a prefix can search.** Two
-  namespaces may both have a label `installation` unless labels are listed (#1045). This amends
-  ADR 039.
+  namespaces may both have a label `installation` unless labels are listed. ADR 039 has every
+  case.
 - Entity tables, diagrams and `entity-update` see what such a reference sees. As a relation
   states no type, all entity types share one search (#1046).
 
-The index already keeps the names by namespace (#1056), though all are still in the unnamed
-one. `ProjectIndex::names` holds one `DefinedNames` per namespace, with its labels, terms,
-domain objects and equations, and a merge contests a name within its namespace only. A
+The index keeps the names by namespace (#1056). `ProjectIndex::names` holds one `DefinedNames`
+per namespace, and a merge contests a name within its namespace only. What is not a label
+yet stays in the unnamed one, which `ProjectIndex::names_shared_by_site` alone reads for a
+reference. #1058 removes that function, and the compiler then lists what is left to change. A
 reference asks a `NamesView`, the names as seen from one namespace. What lists the names of the
 whole site, such as the search, reads each `DefinedNames`.
+
+### Labels
+
+- **The library says it, and the `.ast` has it** (`Document::namespace`). A document
+  without one, as in a module without a name, a Sphinx project or a plain `rinx parse`, belongs to
+  the unnamed namespace, and its `.ast` is as it was. The namespace is the same in every site
+  that has the library.
+- **The order** is that of `resolution::label` in the renderer, for all roles and links: the
+  name as written in the own namespace, then the pages the build writes (`genindex`), then, if listed, the other
+  namespaces, then the inventories. Only then is a prefix read, so a label that contains a
+  colon keeps working. An own label comes first, and everything of the site before what
+  others publish.
+- **A prefix may be that of the own namespace.** A module can write its references so that they
+  could be moved to another one.
+- **`:external:` searches all namespaces but the own one, then the inventories**, and a prefix in
+  it does not lead back into the own one. `:external+extdocs:` and `inv:extdocs#x` search that
+  alone, which may be the own one.
+- **The unnamed namespace has no prefix.** It occurs beside a named one only if the main module
+  has no name. From another namespace, `:external:` finds its labels, and the message
+  says to write that.
+- **A link with a path, `[](extdocs:/guide.md#setup)`, asks the namespace of the page it
+  names**, so it needs no prefix.
+- **Content shown on another page**, such as the text of an `entity-update`, finds the labels of
+  the namespace it is written in.
+- **A namespace and an inventory of one name are an error** when the index is built, and
+  the language server reports it alike.
+- **`objects.inv` has no namespaces.** A label is listed under its own name. If several
+  namespaces define it, that is the site's, and the others are listed as
+  `extdocs:installation`. Another project writes `site:extdocs:installation`, and Sphinx
+  finds that as well. One in the unnamed namespace is left out if the site's own namespace
+  has it too, as there is no name for it.
+- **The site's namespace is that of its own documents**, those at the root, if they all have the
+  same. Otherwise it is the name of its module. So a project with one namespace lists
+  bare names, whatever that is called.
+- **`inv:` links find labels of a namespace, not its pages.** `inv:extdocs:std:doc#guide`
+  finds nothing. A path names a page.
+- A rename changes the label in its own namespace, where the new name has to be free, and every
+  use without a prefix. It is refused if a use has the prefix in its text, and completion offers
+  only the own labels (both #1059).
 
 The view answers for one name at a time. A search that tries several, such as the enclosing
 scopes and then the suffix of an object's name, has to try them all in one namespace before
