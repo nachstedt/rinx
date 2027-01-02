@@ -1,5 +1,5 @@
 //! Renders the Python Module Index (`py-modindex.html`): every module in
-//! [`ProjectIndex::modules`], grouped by first letter with submodules under
+//! [`rinx_index::DefinedNames::modules`], grouped by first letter with submodules under
 //! their package, beside its platform, deprecation and synopsis — the one
 //! place besides a `:mod:` tooltip that Sphinx shows a module's options
 //! (ADR-032).
@@ -113,7 +113,10 @@ fn group_modules<'a>(
 /// and — where only case tells two names apart — by the name itself, so the
 /// order never depends on anything but the names.
 fn modules_in_sphinx_order(index: &ProjectIndex) -> Vec<(&ObjectName, &ModuleEntry)> {
-    let mut modules: Vec<_> = index.modules.iter().collect();
+    let mut modules: Vec<_> = index
+        .names_by_namespace()
+        .flat_map(|(_, names)| &names.modules)
+        .collect();
     modules.sort_by_cached_key(|(name, _)| name.as_str().to_lowercase());
     modules
 }
@@ -298,13 +301,20 @@ pub fn render_modindex(
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::test_support::names_mut;
 
     /// An index documenting `modules`, each as `(name, entry)`.
     fn index_with(modules: &[(&str, ModuleEntry)]) -> ProjectIndex {
         let mut index = ProjectIndex::default();
         for (name, entry) in modules {
-            index.insert_domain_object(ObjectType::Py(PyObjectType::Module), name, &entry.doc_path);
-            index.modules.insert(ObjectName::new(name), entry.clone());
+            names_mut(&mut index).insert_domain_object(
+                ObjectType::Py(PyObjectType::Module),
+                name,
+                &entry.doc_path,
+            );
+            names_mut(&mut index)
+                .modules
+                .insert(ObjectName::new(name), entry.clone());
         }
         index
     }

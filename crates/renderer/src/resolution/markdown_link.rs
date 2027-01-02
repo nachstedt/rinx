@@ -76,7 +76,7 @@ impl<'a> MarkdownLinkResolver<'_, 'a> {
     }
 
     const fn index(&self) -> &'a ProjectIndex {
-        self.any.index
+        self.any.names.index()
     }
 
     /// The path from the source root that `written` stands for.
@@ -118,7 +118,7 @@ impl<'a> MarkdownLinkResolver<'_, 'a> {
             return Some(LinkedThing::Place(contested));
         }
         let label = self.label_hit(doc_path, &name)?;
-        let equation = self.index().named_equation(&name);
+        let equation = self.any.names.named_equation(&name);
         Some(LinkedThing::Named(match equation {
             Some(location) => AnyHit::Equation {
                 label: name,
@@ -130,11 +130,11 @@ impl<'a> MarkdownLinkResolver<'_, 'a> {
 
     /// The label `name`, when the index gives it to the document at `doc_path`.
     fn label_hit(&self, doc_path: &str, name: &TargetName) -> Option<AnyHit<'a>> {
-        let (_, defined_in) = self
-            .index()
-            .targets
-            .get_key_value(name)
-            .filter(|(_, defined_in)| *defined_in == doc_path)?;
+        let defined_in = self
+            .any
+            .names
+            .target(name)
+            .filter(|defined_in| *defined_in == doc_path)?;
         Some(AnyHit::Label {
             name: name.clone(),
             doc_path: defined_in,
@@ -184,10 +184,9 @@ impl<'a> MarkdownLinkResolver<'_, 'a> {
     /// none.
     fn missed_place(&self, doc_path: &str, name: &str) -> BrokenLinkKind {
         let claimants = self
-            .index()
-            .ambiguous_definitions
-            .targets
-            .get(&TargetName::new(name))
+            .any
+            .names
+            .contested_target(&TargetName::new(name))
             .filter(|claimants| claimants.contains(doc_path));
         match claimants {
             Some(claimants) => BrokenLinkKind::AmbiguousTarget {
@@ -322,6 +321,7 @@ impl<'a> MarkdownLinkResolver<'_, 'a> {
 
 #[cfg(test)]
 mod tests {
+    use crate::test_support::{names_mut, seen};
     use std::collections::BTreeMap;
 
     use rinx_ast::{ObjectType, PyObjectType};
@@ -335,11 +335,11 @@ mod tests {
     fn resolved(index: &ProjectIndex, target: &MarkdownTarget) -> Result<String, BrokenLinkKind> {
         let resolver = MarkdownLinkResolver {
             any: AnyResolver {
-                index,
-                domains: &DomainObjectResolver::new(index),
-                options: &OptionResolver::new(index),
+                names: seen(index),
+                domains: &DomainObjectResolver::new(seen(index)),
+                options: &OptionResolver::new(seen(index)),
             },
-            places: &LinkPlaces::new(index, None),
+            places: &LinkPlaces::new(seen(index), None),
             written_in: "sub/a.md",
         };
         resolver.resolve(target).map(|found| match found {
@@ -406,7 +406,7 @@ mod tests {
             );
         }
         for (label, document) in [("here", "sub/a.md"), ("there", "c.rst")] {
-            index
+            names_mut(&mut index)
                 .targets
                 .insert(TargetName::new(label), document.to_string());
         }
@@ -430,7 +430,11 @@ mod tests {
     fn test_a_name_is_a_label_then_a_slug_then_anything_then_an_id_of_the_page() {
         // Given
         let mut index = index();
-        index.insert_domain_object(ObjectType::Py(PyObjectType::Function), "f", "c.rst");
+        names_mut(&mut index).insert_domain_object(
+            ObjectType::Py(PyObjectType::Function),
+            "f",
+            "c.rst",
+        );
 
         // When / Then
         for (written, expected) in [
@@ -483,7 +487,7 @@ mod tests {
         // Given
         let mut index = index();
         let documents: Vec<String> = ["c.rst", "sub/a.md"].map(str::to_string).into();
-        index
+        names_mut(&mut index)
             .ambiguous_definitions
             .targets
             .insert(TargetName::new("dup"), documents.iter().cloned().collect());
@@ -584,9 +588,9 @@ mod tests {
         // Given
         let mut index = index();
         for object_type in [PyObjectType::Function, PyObjectType::Class] {
-            index.insert_domain_object(ObjectType::Py(object_type), "f", "c.rst");
+            names_mut(&mut index).insert_domain_object(ObjectType::Py(object_type), "f", "c.rst");
         }
-        index.ambiguous_definitions.targets.insert(
+        names_mut(&mut index).ambiguous_definitions.targets.insert(
             TargetName::new("dup"),
             ["c.rst", "sub/b.md"].map(str::to_string).into(),
         );

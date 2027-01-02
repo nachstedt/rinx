@@ -3,6 +3,7 @@
 //! defines nothing, and is contested with the document its one claimant
 //! (`docs/decisions/039-duplicate-definitions.md`).
 
+use crate::test_support::names_of;
 use std::collections::{BTreeMap, BTreeSet};
 
 use super::*;
@@ -41,10 +42,14 @@ fn test_analyze_contests_a_glossary_term_defined_twice() {
 
     // Then
     let foo = TermName::new("foo");
-    assert!(!index.glossary_terms.contains_key(&foo));
-    assert!(index.glossary_terms.contains_key(&TermName::new("bar")));
+    assert!(!names_of(&index).glossary_terms.contains_key(&foo));
+    assert!(
+        names_of(&index)
+            .glossary_terms
+            .contains_key(&TermName::new("bar"))
+    );
     assert_eq!(
-        index.ambiguous_definitions.glossary_terms[&foo],
+        names_of(&index).ambiguous_definitions.glossary_terms[&foo],
         BTreeMap::from([("page.rst".to_string(), "term-foo".to_string())])
     );
 }
@@ -58,16 +63,16 @@ fn test_analyze_contests_an_equation_label_used_twice() {
 
     // Then
     let eq1 = TargetName::new("eq1");
-    assert!(!index.equations.contains_key(&eq1));
+    assert!(!names_of(&index).equations.contains_key(&eq1));
     assert_eq!(
-        index
+        names_of(&index)
             .equations
             .get(&TargetName::new("eq2"))
             .map(|location| location.number),
         Some(2)
     );
     assert_eq!(
-        index.ambiguous_definitions.equations.get(&eq1),
+        names_of(&index).ambiguous_definitions.equations.get(&eq1),
         Some(&page_alone())
     );
 }
@@ -83,10 +88,12 @@ fn test_analyze_contests_a_domain_object_described_twice() {
     let name = ObjectName::new("f");
     let function = ObjectType::Py(PyObjectType::Function);
     assert_eq!(
-        index.ambiguous_definitions.domain_object(&name, function),
+        names_of(&index)
+            .ambiguous_definitions
+            .domain_object(&name, function),
         Some(&page_alone())
     );
-    let defined = index
+    let defined = names_of(&index)
         .domain_objects
         .get(&name)
         .expect("the class is defined");
@@ -103,10 +110,10 @@ fn test_analyze_contests_a_module_described_twice() {
 
     // Then
     let name = ObjectName::new("pkg");
-    assert!(index.modules.is_empty());
-    assert!(!index.domain_objects.contains_key(&name));
+    assert!(names_of(&index).modules.is_empty());
+    assert!(!names_of(&index).domain_objects.contains_key(&name));
     assert_eq!(
-        index
+        names_of(&index)
             .ambiguous_definitions
             .domain_object(&name, ObjectType::Py(PyObjectType::Module)),
         Some(&page_alone())
@@ -119,8 +126,12 @@ fn test_analyze_takes_one_name_signed_twice_in_one_directive_as_one_definition()
     let index = analyze_source(".. py:function:: f(a)\n                 f(a, b)\n\n   Body.\n");
 
     // Then
-    assert!(index.ambiguous_definitions.is_empty());
-    assert!(index.domain_objects.contains_key(&ObjectName::new("f")));
+    assert!(names_of(&index).ambiguous_definitions.is_empty());
+    assert!(
+        names_of(&index)
+            .domain_objects
+            .contains_key(&ObjectName::new("f"))
+    );
 }
 
 #[test]
@@ -131,9 +142,17 @@ fn test_analyze_keeps_one_name_described_in_two_classes() {
     );
 
     // Then
-    assert!(index.ambiguous_definitions.is_empty());
-    assert!(index.domain_objects.contains_key(&ObjectName::new("A.run")));
-    assert!(index.domain_objects.contains_key(&ObjectName::new("B.run")));
+    assert!(names_of(&index).ambiguous_definitions.is_empty());
+    assert!(
+        names_of(&index)
+            .domain_objects
+            .contains_key(&ObjectName::new("A.run"))
+    );
+    assert!(
+        names_of(&index)
+            .domain_objects
+            .contains_key(&ObjectName::new("B.run"))
+    );
 }
 
 #[test]
@@ -156,16 +175,13 @@ fn test_analyze_contests_an_entity_id_declared_twice_and_its_target() {
             .entities
             .contains_key(&EntityId::new("REQ_002").unwrap())
     );
+    assert_eq!(index.contested_entities.get(&id), Some(&page_alone()));
     assert_eq!(
-        index.ambiguous_definitions.entities.get(&id),
+        names_of(&index).ambiguous_definitions.targets.get(&name),
         Some(&page_alone())
     );
-    assert_eq!(
-        index.ambiguous_definitions.targets.get(&name),
-        Some(&page_alone())
-    );
-    assert!(!index.targets.contains_key(&name));
-    assert!(!index.target_anchors.contains_key(&name));
+    assert!(!names_of(&index).targets.contains_key(&name));
+    assert!(!names_of(&index).target_anchors.contains_key(&name));
 }
 
 #[test]
@@ -176,5 +192,5 @@ fn test_analyze_contests_nothing_its_document_defines_once() {
     );
 
     // Then
-    assert!(index.ambiguous_definitions.is_empty());
+    assert!(names_of(&index).ambiguous_definitions.is_empty());
 }

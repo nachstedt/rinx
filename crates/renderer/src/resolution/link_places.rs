@@ -15,7 +15,7 @@ use rinx_ast::{
     TargetName, duplicate_explicit_targets, explicit_targets, for_each_target_title, title_text,
     walk_nodes, walk_nodes_with_siblings,
 };
-use rinx_index::{DefinitionKey, LinkedHeading, OutlineSection, ProjectIndex};
+use rinx_index::{DefinitionKey, LinkedHeading, NamesView, OutlineSection};
 
 /// One place in a document.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -36,7 +36,7 @@ type TitlesById = BTreeMap<String, Option<String>>;
 
 /// Finds places for the links of one page, in it and in other documents.
 pub(crate) struct LinkPlaces<'a> {
-    index: &'a ProjectIndex,
+    names: NamesView<'a>,
     /// The page's document, when it is at hand.
     page: Option<&'a Document>,
     /// What only the page knows, once a link asked for it.
@@ -121,9 +121,9 @@ fn own_labels(
 impl<'a> LinkPlaces<'a> {
     /// The places that `index` knows, and those of `page`, the document being
     /// rendered.
-    pub(crate) fn new(index: &'a ProjectIndex, page: Option<&'a Document>) -> Self {
+    pub(crate) fn new(names: NamesView<'a>, page: Option<&'a Document>) -> Self {
         Self {
-            index,
+            names,
             page,
             own: OnceCell::new(),
             labels: OnceCell::new(),
@@ -149,10 +149,8 @@ impl<'a> LinkPlaces<'a> {
     /// The label `name` of the document at `doc_path`, when other documents
     /// define one of that name too, which leaves it out of the index.
     pub(crate) fn contested_label(&self, doc_path: &str, name: &TargetName) -> Option<LinkPlace> {
-        self.index
-            .ambiguous_definitions
-            .targets
-            .get(name)
+        self.names
+            .contested_target(name)
             .filter(|claimants| claimants.contains(doc_path))?;
         let (id, title) = self.own(doc_path)?.labels.get(name)?;
         Some(LinkPlace {
@@ -165,7 +163,8 @@ impl<'a> LinkPlaces<'a> {
 
     /// The heading of the document at `doc_path` that has the slug `slug`.
     pub(crate) fn slug(&self, doc_path: &str, slug: &str) -> Option<LinkPlace> {
-        let LinkedHeading { id, title } = self.index.heading_slugs.get(doc_path)?.get(slug)?;
+        let LinkedHeading { id, title } =
+            self.names.index().heading_slugs.get(doc_path)?.get(slug)?;
         Some(LinkPlace::of_heading(doc_path, id, Some(title.clone())))
     }
 
@@ -181,9 +180,9 @@ impl<'a> LinkPlaces<'a> {
 
     /// The label of the document at `doc_path` whose id is `id`.
     pub(crate) fn label_with_id(&self, doc_path: &str, id: &str) -> Option<&'a TargetName> {
-        let labels = self.labels.get_or_init(|| labels_by_document(self.index));
+        let labels = self.labels.get_or_init(|| labels_by_document(self.names));
         let mut labels = labels.get(doc_path)?.iter().copied();
-        labels.find(|name| self.index.target_anchor(name) == id)
+        labels.find(|name| self.names.target_anchor(name) == id)
     }
 
     /// The ids the index knows of the document at `doc_path`.
@@ -192,9 +191,9 @@ impl<'a> LinkPlaces<'a> {
         if let Some(ids) = documents.get(doc_path) {
             return Rc::clone(ids);
         }
-        let labels = self.labels.get_or_init(|| labels_by_document(self.index));
+        let labels = self.labels.get_or_init(|| labels_by_document(self.names));
         let labels = labels.get(doc_path).map_or(&[][..], Vec::as_slice);
-        let ids = Rc::new(indexed_ids(self.index, doc_path, labels));
+        let ids = Rc::new(indexed_ids(self.names, doc_path, labels));
         documents.insert(doc_path.to_string(), Rc::clone(&ids));
         ids
     }
@@ -214,26 +213,26 @@ impl LinkPlace {
 }
 
 /// The labels that `index` lists, by the document that defines them.
-fn labels_by_document(index: &ProjectIndex) -> BTreeMap<&str, Vec<&TargetName>> {
+fn labels_by_document(names: NamesView<'_>) -> BTreeMap<&str, Vec<&TargetName>> {
     let mut labels: BTreeMap<&str, Vec<&TargetName>> = BTreeMap::new();
-    for (name, document) in &index.targets {
-        labels.entry(document.as_str()).or_default().push(name);
+    for (name, document) in names.targets() {
+        labels.entry(document).or_default().push(name);
     }
     labels
 }
 
 /// The ids that `index` knows of the document at `doc_path`: those of its
 /// sections, its title and its labels, which are `labels`.
-fn indexed_ids(index: &ProjectIndex, doc_path: &str, labels: &[&TargetName]) -> TitlesById {
+fn indexed_ids(names: NamesView<'_>, doc_path: &str, labels: &[&TargetName]) -> TitlesById {
     let mut ids = TitlesById::new();
     for name in labels {
-        let title = index.target_title(name).map(str::to_string);
-        ids.insert(index.target_anchor(name).to_string(), title);
+        let title = names.target_title(name).map(str::to_string);
+        ids.insert(names.target_anchor(name).to_string(), title);
     }
-    if let Some(LinkedHeading { id, title }) = index.title_headings.get(doc_path) {
+    if let Some(LinkedHeading { id, title }) = names.index().title_headings.get(doc_path) {
         ids.insert(id.clone(), Some(title.clone()));
     }
-    let outline = index.document_outlines.get(doc_path);
+    let outline = names.index().document_outlines.get(doc_path);
     let mut waiting: Vec<&OutlineSection> = outline
         .into_iter()
         .flat_map(|outline| outline.sections.iter().chain(&outline.object_sections))
@@ -248,7 +247,9 @@ fn indexed_ids(index: &ProjectIndex, doc_path: &str, labels: &[&TargetName]) -> 
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::test_support::{names_mut, seen};
     use rinx_index::DocumentOutline;
+    use rinx_index::ProjectIndex;
 
     /// The page `a.md` of `source`.
     fn page(source: &str) -> Document {
@@ -268,14 +269,14 @@ mod tests {
     fn index() -> ProjectIndex {
         let mut index = ProjectIndex::default();
         for (name, document) in [("one", "a.md"), ("Two B", "b.md")] {
-            index
+            names_mut(&mut index)
                 .targets
                 .insert(TargetName::new(name), document.to_string());
         }
-        index
+        names_mut(&mut index)
             .target_anchors
             .insert(TargetName::new("Two B"), "two-b".to_string());
-        index
+        names_mut(&mut index)
             .target_titles
             .insert(TargetName::new("Two B"), "Two".to_string());
         index.title_headings.insert(
@@ -311,7 +312,7 @@ mod tests {
         let index = index();
 
         // When
-        let labels = labels_by_document(&index);
+        let labels = labels_by_document(seen(&index));
 
         // Then
         let one = TargetName::new("one");
@@ -326,7 +327,7 @@ mod tests {
     fn test_label_with_id_finds_a_label_of_the_document() {
         // Given
         let index = index();
-        let places = LinkPlaces::new(&index, None);
+        let places = LinkPlaces::new(seen(&index), None);
 
         // When / Then
         let two = TargetName::new("Two B");
@@ -342,7 +343,7 @@ mod tests {
         let label = TargetName::new("Two B");
 
         // When
-        let ids = indexed_ids(&index, "b.md", &[&label]);
+        let ids = indexed_ids(seen(&index), "b.md", &[&label]);
 
         // Then
         let expected = [
@@ -364,7 +365,7 @@ mod tests {
         // Given
         let index = index();
         let page = page("# A\n\n> ## Quoted\n");
-        let places = LinkPlaces::new(&index, Some(&page));
+        let places = LinkPlaces::new(seen(&index), Some(&page));
 
         // When / Then
         assert_eq!(
@@ -379,7 +380,7 @@ mod tests {
         );
         assert_eq!(found(places.id("c.md", "one")), None);
         assert_eq!(
-            found(LinkPlaces::new(&index, None).id("a.md", "quoted")),
+            found(LinkPlaces::new(seen(&index), None).id("a.md", "quoted")),
             None
         );
     }
@@ -389,20 +390,20 @@ mod tests {
         // Given
         let index = ProjectIndex::default();
         let page = page("a");
-        let places = LinkPlaces::new(&index, Some(&page));
+        let places = LinkPlaces::new(seen(&index), Some(&page));
 
         // When / Then
         assert_eq!(places.indexed_path("a"), "a.md");
         assert_eq!(places.indexed_path("a.md"), "a.md");
         assert_eq!(places.indexed_path("b"), "b");
-        assert_eq!(LinkPlaces::new(&index, None).indexed_path("a"), "a");
+        assert_eq!(LinkPlaces::new(seen(&index), None).indexed_path("a"), "a");
     }
 
     #[test]
     fn test_ids_of_a_document_are_read_once() {
         // Given
         let index = index();
-        let places = LinkPlaces::new(&index, None);
+        let places = LinkPlaces::new(seen(&index), None);
 
         // When
         let first = places.ids_of("b.md");
@@ -424,7 +425,7 @@ mod tests {
             "b.md".to_string(),
             BTreeMap::from([("s1".to_string(), heading)]),
         );
-        let places = LinkPlaces::new(&index, None);
+        let places = LinkPlaces::new(seen(&index), None);
 
         // When / Then
         let place = places.slug("b.md", "s1").expect("a heading");
@@ -442,12 +443,12 @@ mod tests {
         // Given
         let mut index = index();
         let name = TargetName::new("dup");
-        index
+        names_mut(&mut index)
             .ambiguous_definitions
             .targets
             .insert(name.clone(), ["a.md", "b.md"].map(str::to_string).into());
         let page = page("(dup)=\n# Title *of* it\n");
-        let places = LinkPlaces::new(&index, Some(&page));
+        let places = LinkPlaces::new(seen(&index), Some(&page));
 
         // When / Then
         let place = places.contested_label("a.md", &name);
@@ -486,7 +487,7 @@ mod tests {
         // Given
         let index = ProjectIndex::default();
         let page = page("# A b\n\n## C\n\n(d)=\n> ### E\n");
-        let places = LinkPlaces::new(&index, Some(&page));
+        let places = LinkPlaces::new(seen(&index), Some(&page));
 
         // When
         let own = places.own("a.md").expect("the page");

@@ -5,6 +5,7 @@
 
 use super::super::document_index::analyze;
 use super::*;
+use crate::test_support::names_of;
 use rinx_ast::{Directive, Document, Domain, Node, NonEmptyVector, ObjectName, ObjectType};
 
 /// Looks up a domain object by the pre-refactor flat `"domain:objtype:name"`
@@ -17,7 +18,7 @@ fn lookup_domain_object<'a>(index: &'a ProjectIndex, flat_key: &str) -> Option<&
     let objtype_str = parts.next()?;
     let name = parts.next()?;
     let object_type = ObjectType::from_directive_name(domain, objtype_str)?;
-    index
+    names_of(index)
         .domain_objects
         .get(&ObjectName::new(name))?
         .get(&object_type)
@@ -55,7 +56,7 @@ fn test_analyze_qualifies_method_nested_in_class() {
     let index = analyze(&doc);
 
     // Then — both the class and its qualified method are indexed
-    assert_eq!(index.domain_objects.len(), 2);
+    assert_eq!(names_of(&index).domain_objects.len(), 2);
     assert!(lookup_domain_object(&index, "py:class:Greeter").is_some());
     assert!(lookup_domain_object(&index, "py:method:Greeter.greet").is_some());
 }
@@ -92,7 +93,7 @@ fn test_analyze_qualifies_method_nested_in_exception() {
     let index = analyze(&doc);
 
     // Then — both the exception and its qualified method are indexed
-    assert_eq!(index.domain_objects.len(), 2);
+    assert_eq!(names_of(&index).domain_objects.len(), 2);
     assert!(lookup_domain_object(&index, "py:exception:GreeterError").is_some());
     assert!(lookup_domain_object(&index, "py:method:GreeterError.reason").is_some());
 }

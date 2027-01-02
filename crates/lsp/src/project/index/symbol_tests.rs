@@ -3,6 +3,7 @@
 
 use super::test_support::*;
 use super::*;
+use crate::test_support::names_of;
 use rinx_ast::TargetName;
 
 /// Each of `project`'s symbols: its document, name and file.
@@ -51,8 +52,7 @@ fn test_symbols_list_a_label_two_documents_define_under_both() {
     folder.record("guide.rst".to_string(), labelled("guide.rst", "setup"));
     folder.record("usage.rst".to_string(), labelled("usage.rst", "setup"));
     assert!(
-        !folder
-            .project_index()
+        !names_of(folder.project_index())
             .targets
             .contains_key(&TargetName::new("setup"))
     );

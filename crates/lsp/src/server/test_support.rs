@@ -350,8 +350,7 @@ pub(super) fn write_python_inventory(path: &std::path::Path, entries: &[(&str, &
 
 /// The labels the `index`th project's index defines.
 pub(super) fn project_labels(state: &mut ServerState, index: usize) -> Vec<String> {
-    project(state, index)
-        .project_index()
+    crate::test_support::names_of(project(state, index).project_index())
         .targets
         .keys()
         .map(|name| name.as_str().to_string())

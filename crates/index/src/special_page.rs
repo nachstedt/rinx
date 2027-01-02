@@ -1,6 +1,6 @@
 use rinx_ast::TargetName;
 
-use crate::{DomainIndex, ProjectIndex};
+use crate::{DomainIndex, NamesView};
 
 /// A page the build writes that no document is — `genindex.html`, or a domain
 /// index such as `py-modindex.html` — as the label a `:ref:` or `:any:` names
@@ -32,13 +32,13 @@ pub const SEARCH_PAGE: SpecialPage = SpecialPage {
 /// Every label naming a special page, some of which a site may not write.
 const LABELS: [&str; 4] = ["genindex", "modindex", "py-modindex", "search"];
 
-impl ProjectIndex {
+impl NamesView<'_> {
     /// Every special page this site writes, with the label naming it: those
     /// [`Self::special_page`] finds, so none whose label a document defines.
-    pub fn special_pages(&self) -> impl Iterator<Item = (&'static str, SpecialPage)> {
+    pub fn special_pages(self) -> impl Iterator<Item = (&'static str, SpecialPage)> {
         LABELS
             .into_iter()
-            .filter_map(|label| Some((label, self.special_page(&TargetName::new(label))?)))
+            .filter_map(move |label| Some((label, self.special_page(&TargetName::new(label))?)))
     }
 
     /// The special page the label `name` names, if this site writes it.
@@ -48,27 +48,27 @@ impl ProjectIndex {
     /// `domain_indices` enables the Python Module Index: Sphinx predefines
     /// them unconditionally and links a page it may never write, where this
     /// build reports the link broken instead. `search` exists only for a site
-    /// with [`Self::search`], for the same reason.
+    /// with [`ProjectIndex::search`](crate::ProjectIndex::search), for the same reason.
     ///
     /// A label one document defines wins over a special page of its name, which
     /// is `None` here then. One several documents define does not.
     #[must_use]
-    pub fn special_page(&self, name: &TargetName) -> Option<SpecialPage> {
-        if self.targets.contains_key(name) {
+    pub fn special_page(self, name: &TargetName) -> Option<SpecialPage> {
+        if self.target(name).is_some() {
             return None;
         }
         let modindex = DomainIndex::PyModindex;
         match name.as_str() {
             "genindex" => Some(GENINDEX),
-            "modindex" if self.domain_indices.contains(&modindex) => Some(SpecialPage {
+            "modindex" if self.index().domain_indices.contains(&modindex) => Some(SpecialPage {
                 path: modindex.page_path(),
                 title: "Module Index",
             }),
-            "py-modindex" if self.domain_indices.contains(&modindex) => Some(SpecialPage {
+            "py-modindex" if self.index().domain_indices.contains(&modindex) => Some(SpecialPage {
                 path: modindex.page_path(),
                 title: modindex.title(),
             }),
-            "search" if self.search => Some(SEARCH_PAGE),
+            "search" if self.index().search => Some(SEARCH_PAGE),
             _ => None,
         }
     }
@@ -77,6 +77,8 @@ impl ProjectIndex {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::ProjectIndex;
+    use crate::test_support::{names_mut, seen};
 
     fn index_with_modindex() -> ProjectIndex {
         ProjectIndex {
@@ -92,7 +94,7 @@ mod tests {
 
         // When / Then
         assert_eq!(
-            index.special_page(&TargetName::new("genindex")),
+            seen(&index).special_page(&TargetName::new("genindex")),
             Some(SpecialPage {
                 path: "genindex.html",
                 title: "Index",
@@ -107,14 +109,14 @@ mod tests {
 
         // When / Then — the titles Sphinx 9.1 gives them
         assert_eq!(
-            index.special_page(&TargetName::new("modindex")),
+            seen(&index).special_page(&TargetName::new("modindex")),
             Some(SpecialPage {
                 path: "py-modindex.html",
                 title: "Module Index",
             })
         );
         assert_eq!(
-            index.special_page(&TargetName::new("py-modindex")),
+            seen(&index).special_page(&TargetName::new("py-modindex")),
             Some(SpecialPage {
                 path: "py-modindex.html",
                 title: "Python Module Index",
@@ -128,8 +130,14 @@ mod tests {
         let index = ProjectIndex::default();
 
         // When / Then
-        assert_eq!(index.special_page(&TargetName::new("modindex")), None);
-        assert_eq!(index.special_page(&TargetName::new("py-modindex")), None);
+        assert_eq!(
+            seen(&index).special_page(&TargetName::new("modindex")),
+            None
+        );
+        assert_eq!(
+            seen(&index).special_page(&TargetName::new("py-modindex")),
+            None
+        );
     }
 
     #[test]
@@ -142,7 +150,7 @@ mod tests {
 
         // When / Then — the title Sphinx gives it
         assert_eq!(
-            index.special_page(&TargetName::new("search")),
+            seen(&index).special_page(&TargetName::new("search")),
             Some(SpecialPage {
                 path: "search.html",
                 title: "Search Page",
@@ -154,19 +162,22 @@ mod tests {
     fn test_special_page_gives_way_to_a_label_one_document_defines() {
         // Given
         let mut defined = ProjectIndex::default();
-        defined
+        names_mut(&mut defined)
             .targets
             .insert(TargetName::new("genindex"), "guide.rst".to_string());
         let mut contested = ProjectIndex::default();
-        contested.ambiguous_definitions.targets.insert(
-            TargetName::new("genindex"),
-            ["a.rst".to_string(), "b.rst".to_string()].into(),
-        );
+        names_mut(&mut contested)
+            .ambiguous_definitions
+            .targets
+            .insert(
+                TargetName::new("genindex"),
+                ["a.rst".to_string(), "b.rst".to_string()].into(),
+            );
 
         // When / Then
         let name = TargetName::new("genindex");
-        assert_eq!(defined.special_page(&name), None);
-        assert!(contested.special_page(&name).is_some());
+        assert_eq!(seen(&defined).special_page(&name), None);
+        assert!(seen(&contested).special_page(&name).is_some());
     }
 
     #[test]
@@ -175,7 +186,10 @@ mod tests {
         let mut all = index_with_modindex();
         all.search = true;
         let labels = |index: &ProjectIndex| -> Vec<&str> {
-            index.special_pages().map(|(label, _)| label).collect()
+            seen(index)
+                .special_pages()
+                .map(|(label, _)| label)
+                .collect()
         };
 
         // When / Then
@@ -189,7 +203,7 @@ mod tests {
         let index = index_with_modindex();
 
         // When / Then
-        assert_eq!(index.special_page(&TargetName::new("search")), None);
-        assert_eq!(index.special_page(&TargetName::new("install")), None);
+        assert_eq!(seen(&index).special_page(&TargetName::new("search")), None);
+        assert_eq!(seen(&index).special_page(&TargetName::new("install")), None);
     }
 }

@@ -4,6 +4,7 @@
 
 use super::*;
 use crate::link::LinkState;
+use crate::test_support::{names_mut, seen};
 use rinx_ast::TargetSearchOrder;
 use rinx_index::ProjectIndex;
 
@@ -11,7 +12,7 @@ use rinx_index::ProjectIndex;
 fn test_render_inline_domain_object_reference_resolved_py_domain() {
     // Given
     let mut index = ProjectIndex::default();
-    index.insert_domain_object(
+    names_mut(&mut index).insert_domain_object(
         ObjectType::Py(rinx_ast::PyObjectType::Function),
         "greet",
         "api.rst",
@@ -32,7 +33,7 @@ fn test_render_inline_domain_object_reference_resolved_py_domain() {
             span: None,
             inventory: &rinx_ast::InventorySelector::Any,
         },
-        &DomainObjectResolver::new(&index),
+        &DomainObjectResolver::new(seen(&index)),
         "doc.rst",
         &mut DomainObjectDiagnostics {
             broken_links: &mut broken_links,
@@ -52,7 +53,7 @@ fn test_render_inline_domain_object_reference_resolved_py_domain() {
 fn test_render_inline_domain_object_reference_resolved_c_domain() {
     // Given
     let mut index = ProjectIndex::default();
-    index.insert_domain_object(
+    names_mut(&mut index).insert_domain_object(
         ObjectType::C(rinx_ast::CObjectType::Function),
         "add",
         "api.rst",
@@ -73,7 +74,7 @@ fn test_render_inline_domain_object_reference_resolved_c_domain() {
             span: None,
             inventory: &rinx_ast::InventorySelector::Any,
         },
-        &DomainObjectResolver::new(&index),
+        &DomainObjectResolver::new(seen(&index)),
         "doc.rst",
         &mut DomainObjectDiagnostics {
             broken_links: &mut broken_links,
@@ -93,7 +94,7 @@ fn test_render_inline_domain_object_reference_keeps_call_parens_in_the_text_only
     // `docs/dev/known_bugs.md` #1's `` :c:func:`Py_TYPE()` ``: a paren-free `name`
     // to key the lookup by, and a `display` that still reads as a call.
     let mut index = ProjectIndex::default();
-    index.insert_domain_object(
+    names_mut(&mut index).insert_domain_object(
         ObjectType::C(rinx_ast::CObjectType::Function),
         "Py_TYPE",
         "c-api/object.rst",
@@ -114,7 +115,7 @@ fn test_render_inline_domain_object_reference_keeps_call_parens_in_the_text_only
             span: None,
             inventory: &rinx_ast::InventorySelector::Any,
         },
-        &DomainObjectResolver::new(&index),
+        &DomainObjectResolver::new(seen(&index)),
         "c-api/refcounting.rst",
         &mut DomainObjectDiagnostics {
             broken_links: &mut broken_links,
@@ -134,7 +135,7 @@ fn test_render_inline_domain_object_reference_keeps_call_parens_in_the_text_only
 fn test_render_inline_domain_object_reference_resolved_c_macro() {
     // Given
     let mut index = ProjectIndex::default();
-    index.insert_domain_object(
+    names_mut(&mut index).insert_domain_object(
         ObjectType::C(rinx_ast::CObjectType::Macro),
         "MAX",
         "api.rst",
@@ -155,7 +156,7 @@ fn test_render_inline_domain_object_reference_resolved_c_macro() {
             span: None,
             inventory: &rinx_ast::InventorySelector::Any,
         },
-        &DomainObjectResolver::new(&index),
+        &DomainObjectResolver::new(seen(&index)),
         "doc.rst",
         &mut DomainObjectDiagnostics {
             broken_links: &mut broken_links,
@@ -174,7 +175,7 @@ fn test_render_inline_domain_object_reference_resolves_exc_role_to_class_definit
     // Given — CPython's `xmlrpc.client.rst` defines `Fault` via
     // `.. class::` but references it via `:exc:`.
     let mut index = ProjectIndex::default();
-    index.insert_domain_object(
+    names_mut(&mut index).insert_domain_object(
         ObjectType::Py(rinx_ast::PyObjectType::Class),
         "Fault",
         "xmlrpc.client.rst",
@@ -195,7 +196,7 @@ fn test_render_inline_domain_object_reference_resolves_exc_role_to_class_definit
             span: None,
             inventory: &rinx_ast::InventorySelector::Any,
         },
-        &DomainObjectResolver::new(&index),
+        &DomainObjectResolver::new(seen(&index)),
         "doc.rst",
         &mut DomainObjectDiagnostics {
             broken_links: &mut broken_links,
@@ -216,7 +217,7 @@ fn test_render_inline_domain_object_reference_resolves_c_func_role_to_macro_defi
     // Given — CPython's `c-api/gcsupport.rst` defines the function-like
     // macro `Py_VISIT` via `.. c:macro::` but references it via `:c:func:`.
     let mut index = ProjectIndex::default();
-    index.insert_domain_object(
+    names_mut(&mut index).insert_domain_object(
         ObjectType::C(rinx_ast::CObjectType::Macro),
         "Py_VISIT",
         "gcsupport.rst",
@@ -237,7 +238,7 @@ fn test_render_inline_domain_object_reference_resolves_c_func_role_to_macro_defi
             span: None,
             inventory: &rinx_ast::InventorySelector::Any,
         },
-        &DomainObjectResolver::new(&index),
+        &DomainObjectResolver::new(seen(&index)),
         "doc.rst",
         &mut DomainObjectDiagnostics {
             broken_links: &mut broken_links,
@@ -267,7 +268,7 @@ fn test_render_inline_domain_object_reference_resolves_c_macro_role_to_function_
     // `.. c:function::` in `c-api/refcounting.rst` and referenced via
     // `:c:macro:` from `c-api/structures.rst`.
     let mut index = ProjectIndex::default();
-    index.insert_domain_object(
+    names_mut(&mut index).insert_domain_object(
         ObjectType::C(rinx_ast::CObjectType::Function),
         "Py_REFCNT",
         "refcounting.rst",
@@ -288,7 +289,7 @@ fn test_render_inline_domain_object_reference_resolves_c_macro_role_to_function_
             span: None,
             inventory: &rinx_ast::InventorySelector::Any,
         },
-        &DomainObjectResolver::new(&index),
+        &DomainObjectResolver::new(seen(&index)),
         "doc.rst",
         &mut DomainObjectDiagnostics {
             broken_links: &mut broken_links,
@@ -308,7 +309,7 @@ fn test_render_inline_domain_object_reference_does_not_alias_unrelated_object_ty
     // Given — `Fault` is defined only as a `py:function`, which has no
     // role-alias relationship with `py:exception`.
     let mut index = ProjectIndex::default();
-    index.insert_domain_object(
+    names_mut(&mut index).insert_domain_object(
         ObjectType::Py(rinx_ast::PyObjectType::Function),
         "Fault",
         "api.rst",
@@ -329,7 +330,7 @@ fn test_render_inline_domain_object_reference_does_not_alias_unrelated_object_ty
             span: None,
             inventory: &rinx_ast::InventorySelector::Any,
         },
-        &DomainObjectResolver::new(&index),
+        &DomainObjectResolver::new(seen(&index)),
         "doc.rst",
         &mut DomainObjectDiagnostics {
             broken_links: &mut broken_links,
@@ -363,7 +364,7 @@ fn test_render_inline_domain_object_reference_broken_link_for_c_macro() {
             span: None,
             inventory: &rinx_ast::InventorySelector::Any,
         },
-        &DomainObjectResolver::new(&index),
+        &DomainObjectResolver::new(seen(&index)),
         "doc.rst",
         &mut DomainObjectDiagnostics {
             broken_links: &mut broken_links,
@@ -392,7 +393,7 @@ fn test_render_inline_domain_object_reference_broken_link_for_c_macro() {
 fn test_render_inline_domain_object_reference_resolved_py_module() {
     // Given
     let mut index = ProjectIndex::default();
-    index.insert_domain_object(
+    names_mut(&mut index).insert_domain_object(
         ObjectType::Py(rinx_ast::PyObjectType::Module),
         "greetings",
         "api.rst",
@@ -413,7 +414,7 @@ fn test_render_inline_domain_object_reference_resolved_py_module() {
             span: None,
             inventory: &rinx_ast::InventorySelector::Any,
         },
-        &DomainObjectResolver::new(&index),
+        &DomainObjectResolver::new(seen(&index)),
         "doc.rst",
         &mut DomainObjectDiagnostics {
             broken_links: &mut broken_links,
@@ -434,7 +435,7 @@ fn test_render_inline_domain_object_reference_resolved_py_data_via_data_and_cons
     // Given — a single `.. py:data::` definition registered under its
     // canonical `ObjectType::Py(PyObjectType::Data)` key.
     let mut index = ProjectIndex::default();
-    index.insert_domain_object(
+    names_mut(&mut index).insert_domain_object(
         ObjectType::Py(rinx_ast::PyObjectType::Data),
         "DEFAULT_TIMEOUT",
         "api.rst",
@@ -456,7 +457,7 @@ fn test_render_inline_domain_object_reference_resolved_py_data_via_data_and_cons
             span: None,
             inventory: &rinx_ast::InventorySelector::Any,
         },
-        &DomainObjectResolver::new(&index),
+        &DomainObjectResolver::new(seen(&index)),
         "doc.rst",
         &mut DomainObjectDiagnostics {
             broken_links: &mut broken_links,
@@ -476,7 +477,7 @@ fn test_render_inline_domain_object_reference_resolved_py_data_via_data_and_cons
             span: None,
             inventory: &rinx_ast::InventorySelector::Any,
         },
-        &DomainObjectResolver::new(&index),
+        &DomainObjectResolver::new(seen(&index)),
         "doc.rst",
         &mut DomainObjectDiagnostics {
             broken_links: &mut broken_links,
@@ -512,7 +513,7 @@ fn test_render_inline_domain_object_reference_broken_link_when_missing() {
             span: None,
             inventory: &rinx_ast::InventorySelector::Any,
         },
-        &DomainObjectResolver::new(&index),
+        &DomainObjectResolver::new(seen(&index)),
         "doc.rst",
         &mut DomainObjectDiagnostics {
             broken_links: &mut broken_links,
@@ -541,7 +542,7 @@ fn test_render_inline_domain_object_reference_broken_link_when_missing() {
 fn test_render_inline_domain_object_reference_missed_by_case_names_the_spelling() {
     // Given — `PyObject_Malloc` referenced as `pyobject_malloc`
     let mut index = ProjectIndex::default();
-    index.insert_domain_object(
+    names_mut(&mut index).insert_domain_object(
         ObjectType::C(rinx_ast::CObjectType::Function),
         "PyObject_Malloc",
         "c-api/memory.rst",
@@ -562,7 +563,7 @@ fn test_render_inline_domain_object_reference_missed_by_case_names_the_spelling(
             span: None,
             inventory: &rinx_ast::InventorySelector::Any,
         },
-        &DomainObjectResolver::new(&index),
+        &DomainObjectResolver::new(seen(&index)),
         "doc.rst",
         &mut DomainObjectDiagnostics {
             broken_links: &mut broken_links,
@@ -600,7 +601,7 @@ fn render_module_reference(index: &ProjectIndex, name: &str) -> String {
             span: None,
             inventory: &rinx_ast::InventorySelector::Any,
         },
-        &DomainObjectResolver::new(index),
+        &DomainObjectResolver::new(seen(index)),
         "doc.rst",
         &mut DomainObjectDiagnostics {
             broken_links: &mut Vec::new(),
@@ -615,12 +616,14 @@ fn render_module_reference(index: &ProjectIndex, name: &str) -> String {
 /// options.
 fn index_with_module(name: &str, entry: rinx_index::ModuleEntry) -> ProjectIndex {
     let mut index = ProjectIndex::default();
-    index.insert_domain_object(
+    names_mut(&mut index).insert_domain_object(
         ObjectType::Py(rinx_ast::PyObjectType::Module),
         name,
         &entry.doc_path,
     );
-    index.modules.insert(rinx_ast::ObjectName::new(name), entry);
+    names_mut(&mut index)
+        .modules
+        .insert(rinx_ast::ObjectName::new(name), entry);
     index
 }
 
@@ -702,7 +705,7 @@ fn test_a_module_link_titles_the_name_as_the_definition_spelled_it() {
 fn test_a_link_to_anything_but_a_module_has_no_title() {
     // Given
     let mut index = ProjectIndex::default();
-    index.insert_domain_object(
+    names_mut(&mut index).insert_domain_object(
         ObjectType::Py(rinx_ast::PyObjectType::Function),
         "greet",
         "api.rst",
@@ -710,7 +713,7 @@ fn test_a_link_to_anything_but_a_module_has_no_title() {
 
     // When
     let html = module_title_attribute(
-        &index,
+        seen(&index),
         ObjectType::Py(rinx_ast::PyObjectType::Function),
         "greet",
     );

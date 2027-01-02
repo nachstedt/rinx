@@ -40,7 +40,7 @@ fn own_fields(entity: &EntityBody) -> OwnFields<'_> {
 /// there was nothing else to read. See `docs/decisions/019-entity-update.md`.
 ///
 /// An entity the index does not hold shows its written value: one whose id
-/// two documents declare is in `ambiguous_definitions` instead, and each of
+/// two documents declare is in `contested_entities` instead, and each of
 /// its declarations is still drawn.
 fn effective_attribute<'a>(
     entity: &'a EntityBody,

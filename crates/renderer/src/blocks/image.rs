@@ -231,6 +231,7 @@ pub(super) fn render_image_directive(
 mod tests {
     use super::*;
     use crate::blocks::render_test_support::render_directive_html;
+    use crate::test_support::names_mut;
     use rinx_ast::{AdvisoryTitle, AssetUri, Directive, TargetName};
     use rinx_index::ProjectIndex;
 
@@ -480,7 +481,7 @@ mod tests {
     fn test_renders_a_reference_to_a_label_of_this_document_as_a_link() {
         // Given
         let mut index = ProjectIndex::default();
-        index
+        names_mut(&mut index)
             .targets
             .insert(TargetName::new("some-section"), "index.rst".to_string());
         let mut options = image("logo.png");
@@ -508,7 +509,7 @@ mod tests {
     fn test_marks_a_reference_to_a_label_of_another_document_as_broken() {
         // Given — as a `` `name`_ `` would be; `:ref:` reaches other pages.
         let mut index = ProjectIndex::default();
-        index
+        names_mut(&mut index)
             .targets
             .insert(TargetName::new("some-section"), "other.rst".to_string());
         let mut options = image("logo.png");

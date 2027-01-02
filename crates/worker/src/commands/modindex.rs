@@ -27,7 +27,9 @@ pub(super) fn process_modindex(
     // Still written: Bazel declared the page before any document was read, so
     // the action must produce it — but an empty index is almost certainly a
     // `domain_indices` entry left over or copied from another site.
-    let warning = index.modules.is_empty().then(|| BuildWarning {
+    let mut defined = index.names_by_namespace();
+    let has_no_module = defined.all(|(_, names)| names.modules.is_empty());
+    let warning = has_no_module.then(|| BuildWarning {
         location: WarningLocation::file(renderer::MODINDEX_PATH),
         code: None,
         message: format!(
@@ -63,16 +65,17 @@ pub(crate) fn cmd_modindex(args: &[String]) -> Result<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::test_support::names_mut;
 
     /// The JSON of an index documenting only `abc`, with a synopsis.
     fn index_with_module() -> String {
         let mut index = rinx_index::ProjectIndex::default();
-        index.insert_domain_object(
+        names_mut(&mut index).insert_domain_object(
             rinx_ast::ObjectType::Py(rinx_ast::PyObjectType::Module),
             "abc",
             "library/abc.rst",
         );
-        index.modules.insert(
+        names_mut(&mut index).modules.insert(
             rinx_ast::ObjectName::new("abc"),
             rinx_index::ModuleEntry {
                 synopsis: Some("Abstract base classes.".to_string()),

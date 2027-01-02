@@ -81,10 +81,10 @@ use highlight::Highlighter;
 use math::MathRenderer;
 use resolution::{DomainObjectResolver, OptionResolver};
 use rinx_ast::{
-    AnonymousLinks, Directive, Document, LinkAddress, NumberedEquation, ResolvedLanguage, Rubric,
-    TargetName, TermName,
+    AnonymousLinks, Directive, Document, LinkAddress, Namespace, NumberedEquation,
+    ResolvedLanguage, Rubric, TargetName, TermName,
 };
-use rinx_index::{DocumentHyperlinkTargets, ProjectIndex};
+use rinx_index::{DocumentHyperlinkTargets, NamesView, ProjectIndex};
 use rinx_scope::DocumentScopes;
 
 /// The result of rendering a document: the body HTML, any cross-references
@@ -134,6 +134,8 @@ pub struct RenderOutput {
 /// Shared rendering state threaded through the node traversal.
 pub(crate) struct RenderCtx<'a> {
     pub index: &'a ProjectIndex,
+    /// The names a reference on this page finds.
+    pub names: NamesView<'a>,
     /// Resolves domain-object references against `index`. Held for the whole
     /// document so its derived suffix index is built at most once per page.
     pub domain_resolver: &'a DomainObjectResolver<'a>,
@@ -502,23 +504,23 @@ pub fn render_with_page_assets(
     let mut image_errors = Vec::new();
     let mut contents_backlinks = std::collections::HashMap::new();
 
-    let domain_resolver = DomainObjectResolver::new(index);
-    let option_resolver = OptionResolver::new(index);
+    let names = index.names_seen_from(&Namespace::UNNAMED);
+    let domain_resolver = DomainObjectResolver::new(names);
+    let option_resolver = OptionResolver::new(names);
     let entity_resolver = crate::resolution::EntityResolver::new(index, schema);
     let mut entity_template_errors = Vec::new();
     let mut unsearched = std::collections::BTreeSet::new();
-    let math = MathRenderer::new();
     let highlighter = Highlighter::new();
     let anchors = rinx_ast::DocumentAnchors::of(&doc.nodes);
-    let hyperlink_targets = DocumentHyperlinkTargets::collect(doc, index, &anchors);
+    let hyperlink_targets = DocumentHyperlinkTargets::collect(doc, names, &anchors);
     let mut id_allocator = anchors.allocator();
     let anonymous_links = AnonymousLinks::of(&doc.nodes, &mut id_allocator);
     let numbering = numbering::Numbering::new(doc, index, config);
     let scopes = Rc::new(DocumentScopes::of(&doc.nodes));
-    let places = resolution::LinkPlaces::new(index, Some(doc));
     let mut ctx = RenderCtx {
         numbering: &numbering,
         index,
+        names,
         domain_resolver: &domain_resolver,
         option_resolver: &option_resolver,
         entity_resolver: &entity_resolver,
@@ -537,7 +539,7 @@ pub fn render_with_page_assets(
         empty_listing_errors: &mut empty_listing_errors,
         diagram_errors: &mut diagram_errors,
         diagram_sources: &mut diagram_sources,
-        math: &math,
+        math: &MathRenderer::new(),
         highlight_errors: &mut highlight_errors,
         image_errors: &mut image_errors,
         embedded_assets: assets.embedded,
@@ -565,7 +567,7 @@ pub fn render_with_page_assets(
         marked_pieces: 0,
         synced_tab_sets: 0,
         scopes,
-        places: &places,
+        places: &resolution::LinkPlaces::new(names, Some(doc)),
     };
 
     render_nodes(&mut html, &doc.nodes, &mut ctx);
@@ -612,6 +614,7 @@ fn with_insertions(html: &str, insertions: &[(usize, String)]) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::test_support::names_mut;
 
     #[test]
     fn test_with_insertions_puts_each_at_its_place() {
@@ -810,7 +813,7 @@ mod tests {
             }],
         );
         let mut index = ProjectIndex::default();
-        index.insert_domain_object(
+        names_mut(&mut index).insert_domain_object(
             rinx_ast::ObjectType::Py(rinx_ast::PyObjectType::Module),
             "greetings",
             "api.rst",
@@ -1189,7 +1192,7 @@ Para.
             }])],
         );
         let mut index = ProjectIndex::default();
-        index.targets.insert(
+        names_mut(&mut index).targets.insert(
             TargetName::new("other-section"),
             "other_file.rst".to_string(),
         );
@@ -1217,7 +1220,7 @@ Para.
             }])],
         );
         let mut index = ProjectIndex::default();
-        index.targets.insert(
+        names_mut(&mut index).targets.insert(
             TargetName::new("other-section"),
             "other_file.rst".to_string(),
         );
@@ -1287,7 +1290,7 @@ Para.
         );
 
         let mut index = ProjectIndex::default();
-        index.targets.insert(
+        names_mut(&mut index).targets.insert(
             TargetName::new("target-in-a"),
             "examples/team_a/index.rst".to_string(),
         );

@@ -4,6 +4,7 @@
 
 use super::*;
 use crate::link::LinkState;
+use crate::test_support::{names_mut, seen};
 use rinx_ast::TargetSearchOrder;
 use rinx_index::ProjectIndex;
 
@@ -14,7 +15,7 @@ fn test_render_inline_domain_object_reference_bare_name_resolves_via_current_mod
     // after `.. module:: zipimport` (see zipimport.rst in the CPython
     // benchmark).
     let mut index = ProjectIndex::default();
-    index.insert_domain_object(
+    names_mut(&mut index).insert_domain_object(
         ObjectType::Py(rinx_ast::PyObjectType::Exception),
         "zipimport.ZipImportError",
         "library/zipimport.rst",
@@ -39,7 +40,7 @@ fn test_render_inline_domain_object_reference_bare_name_resolves_via_current_mod
             span: None,
             inventory: &rinx_ast::InventorySelector::Any,
         },
-        &DomainObjectResolver::new(&index),
+        &DomainObjectResolver::new(seen(&index)),
         "library/zipimport.rst",
         &mut DomainObjectDiagnostics {
             broken_links: &mut broken_links,
@@ -61,7 +62,7 @@ fn test_render_inline_domain_object_reference_bare_name_resolves_via_python_scop
     // `.. class:: zipimporter` (itself a sibling after
     // `.. module:: zipimport`).
     let mut index = ProjectIndex::default();
-    index.insert_domain_object(
+    names_mut(&mut index).insert_domain_object(
         ObjectType::Py(rinx_ast::PyObjectType::Method),
         "zipimport.zipimporter.find_spec",
         "library/zipimport.rst",
@@ -86,7 +87,7 @@ fn test_render_inline_domain_object_reference_bare_name_resolves_via_python_scop
             span: None,
             inventory: &rinx_ast::InventorySelector::Any,
         },
-        &DomainObjectResolver::new(&index),
+        &DomainObjectResolver::new(seen(&index)),
         "library/zipimport.rst",
         &mut DomainObjectDiagnostics {
             broken_links: &mut broken_links,
@@ -111,7 +112,7 @@ fn test_render_inline_domain_object_reference_falls_back_from_class_to_module_sc
     // must miss and fall through to the module-qualified one, not go
     // straight to the bare global name.
     let mut index = ProjectIndex::default();
-    index.insert_domain_object(
+    names_mut(&mut index).insert_domain_object(
         ObjectType::Py(rinx_ast::PyObjectType::Exception),
         "zipimport.ZipImportError",
         "library/zipimport.rst",
@@ -135,7 +136,7 @@ fn test_render_inline_domain_object_reference_falls_back_from_class_to_module_sc
             span: None,
             inventory: &rinx_ast::InventorySelector::Any,
         },
-        &DomainObjectResolver::new(&index),
+        &DomainObjectResolver::new(seen(&index)),
         "library/zipimport.rst",
         &mut DomainObjectDiagnostics {
             broken_links: &mut broken_links,
@@ -156,7 +157,7 @@ fn test_render_inline_domain_object_reference_falls_back_to_bare_key_when_scope_
     // to it written from within a document whose current module is
     // unrelated.
     let mut index = ProjectIndex::default();
-    index.insert_domain_object(
+    names_mut(&mut index).insert_domain_object(
         ObjectType::Py(rinx_ast::PyObjectType::Function),
         "greet",
         "api.rst",
@@ -181,7 +182,7 @@ fn test_render_inline_domain_object_reference_falls_back_to_bare_key_when_scope_
             span: None,
             inventory: &rinx_ast::InventorySelector::Any,
         },
-        &DomainObjectResolver::new(&index),
+        &DomainObjectResolver::new(seen(&index)),
         "api.rst",
         &mut DomainObjectDiagnostics {
             broken_links: &mut broken_links,
@@ -205,7 +206,7 @@ fn test_render_inline_domain_object_reference_already_qualified_name_unaffected_
     // text) still resolves — no different from real Sphinx trying the
     // literal name first.
     let mut index = ProjectIndex::default();
-    index.insert_domain_object(
+    names_mut(&mut index).insert_domain_object(
         ObjectType::Py(rinx_ast::PyObjectType::Function),
         "types.coroutine",
         "library/types.rst",
@@ -228,7 +229,7 @@ fn test_render_inline_domain_object_reference_already_qualified_name_unaffected_
             span: None,
             inventory: &rinx_ast::InventorySelector::Any,
         },
-        &DomainObjectResolver::new(&index),
+        &DomainObjectResolver::new(seen(&index)),
         "library/types.rst",
         &mut DomainObjectDiagnostics {
             broken_links: &mut broken_links,
@@ -248,7 +249,7 @@ fn test_render_inline_domain_object_reference_dot_prefixed_target_displays_witho
     // a `:class:`.datetime`` reference means the module's own class. The
     // parser has already stripped the dot into `search_order`.
     let mut index = ProjectIndex::default();
-    index.insert_domain_object(
+    names_mut(&mut index).insert_domain_object(
         ObjectType::Py(rinx_ast::PyObjectType::Class),
         "datetime.datetime",
         "library/datetime.rst",
@@ -271,7 +272,7 @@ fn test_render_inline_domain_object_reference_dot_prefixed_target_displays_witho
             span: None,
             inventory: &rinx_ast::InventorySelector::Any,
         },
-        &DomainObjectResolver::new(&index),
+        &DomainObjectResolver::new(seen(&index)),
         "library/datetime.rst",
         &mut DomainObjectDiagnostics {
             broken_links: &mut broken_links,
@@ -291,12 +292,12 @@ fn test_render_inline_domain_object_reference_ambiguous_suffix_reports_its_candi
     // Given — two classes documenting a `close` method, and a
     // dot-prefixed reference that names neither of them unambiguously.
     let mut index = ProjectIndex::default();
-    index.insert_domain_object(
+    names_mut(&mut index).insert_domain_object(
         ObjectType::Py(rinx_ast::PyObjectType::Method),
         "tarfile.TarFile.close",
         "library/tarfile.rst",
     );
-    index.insert_domain_object(
+    names_mut(&mut index).insert_domain_object(
         ObjectType::Py(rinx_ast::PyObjectType::Method),
         "zipfile.ZipFile.close",
         "library/zipfile.rst",
@@ -317,7 +318,7 @@ fn test_render_inline_domain_object_reference_ambiguous_suffix_reports_its_candi
             span: None,
             inventory: &rinx_ast::InventorySelector::Any,
         },
-        &DomainObjectResolver::new(&index),
+        &DomainObjectResolver::new(seen(&index)),
         "library/shutil.rst",
         &mut DomainObjectDiagnostics {
             broken_links: &mut broken_links,
@@ -348,7 +349,7 @@ fn test_render_inline_domain_object_reference_ambiguous_suffix_reports_its_candi
 fn test_render_inline_domain_object_reference_resolves_cross_directory_path() {
     // Given — document is nested, object defined at root
     let mut index = ProjectIndex::default();
-    index.insert_domain_object(
+    names_mut(&mut index).insert_domain_object(
         ObjectType::Py(rinx_ast::PyObjectType::Function),
         "greet",
         "api.rst",
@@ -369,7 +370,7 @@ fn test_render_inline_domain_object_reference_resolves_cross_directory_path() {
             span: None,
             inventory: &rinx_ast::InventorySelector::Any,
         },
-        &DomainObjectResolver::new(&index),
+        &DomainObjectResolver::new(seen(&index)),
         "guide/intro.rst",
         &mut DomainObjectDiagnostics {
             broken_links: &mut broken_links,
@@ -403,7 +404,7 @@ fn test_render_inline_domain_object_reference_suppressed_link_renders_plain_text
             span: None,
             inventory: &rinx_ast::InventorySelector::Any,
         },
-        &DomainObjectResolver::new(&index),
+        &DomainObjectResolver::new(seen(&index)),
         "doc.rst",
         &mut DomainObjectDiagnostics {
             broken_links: &mut broken_links,
@@ -424,7 +425,7 @@ fn test_render_inline_domain_object_reference_suppressed_link_renders_plain_text
 fn test_render_inline_domain_object_reference_shortened_display_resolves_via_full_name() {
     // Given
     let mut index = ProjectIndex::default();
-    index.insert_domain_object(
+    names_mut(&mut index).insert_domain_object(
         ObjectType::Py(rinx_ast::PyObjectType::Function),
         "greetings.shout",
         "api.rst",
@@ -445,7 +446,7 @@ fn test_render_inline_domain_object_reference_shortened_display_resolves_via_ful
             span: None,
             inventory: &rinx_ast::InventorySelector::Any,
         },
-        &DomainObjectResolver::new(&index),
+        &DomainObjectResolver::new(seen(&index)),
         "doc.rst",
         &mut DomainObjectDiagnostics {
             broken_links: &mut broken_links,

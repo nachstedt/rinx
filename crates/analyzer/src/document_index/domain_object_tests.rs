@@ -3,6 +3,7 @@
 //! keys each one is registered under.
 
 use super::*;
+use crate::test_support::names_of;
 use rinx_ast::{Domain, NonEmptyVector, ObjectName, ObjectType};
 
 /// Looks up a domain object by the pre-refactor flat `"domain:objtype:name"`
@@ -15,7 +16,7 @@ fn lookup_domain_object<'a>(index: &'a ProjectIndex, flat_key: &str) -> Option<&
     let objtype_str = parts.next()?;
     let name = parts.next()?;
     let object_type = ObjectType::from_directive_name(domain, objtype_str)?;
-    index
+    names_of(index)
         .domain_objects
         .get(&ObjectName::new(name))?
         .get(&object_type)
@@ -46,7 +47,7 @@ fn test_analyze_registers_every_declared_name_of_a_multi_signature_object() {
     let index = analyze(&doc);
 
     // Then — each alias is an independently resolvable target.
-    assert_eq!(index.domain_objects.len(), 3);
+    assert_eq!(names_of(&index).domain_objects.len(), 3);
     for name in ["AF_UNIX", "AF_INET", "AF_INET6"] {
         assert_eq!(
             lookup_domain_object(&index, &format!("py:data:{name}")),
@@ -103,8 +104,16 @@ fn test_analyze_keeps_names_differing_only_in_case_apart() {
     let index = analyze(&doc);
 
     // Then — two objects, each with an anchor of its own
-    assert!(index.domain_objects.contains_key(&ObjectName::new("MAX")));
-    assert!(index.domain_objects.contains_key(&ObjectName::new("max")));
+    assert!(
+        names_of(&index)
+            .domain_objects
+            .contains_key(&ObjectName::new("MAX"))
+    );
+    assert!(
+        names_of(&index)
+            .domain_objects
+            .contains_key(&ObjectName::new("max"))
+    );
     let anchors: Vec<&str> = index
         .genindex_entries
         .iter()
@@ -140,8 +149,8 @@ fn test_analyze_indexes_a_multi_signature_objects_body_only_once() {
 
     // Then — the body's target is registered exactly once, even though
     // two names were.
-    assert_eq!(index.domain_objects.len(), 2);
-    assert_eq!(index.targets.len(), 1);
+    assert_eq!(names_of(&index).domain_objects.len(), 2);
+    assert_eq!(names_of(&index).targets.len(), 1);
 }
 
 #[test]
@@ -222,7 +231,7 @@ fn test_analyze_does_not_double_qualify_already_qualified_nested_attribute() {
 
     // Then — the attribute is indexed under its own already-qualified
     // name, not doubled to "StopIteration.StopIteration.value"
-    assert_eq!(index.domain_objects.len(), 2);
+    assert_eq!(names_of(&index).domain_objects.len(), 2);
     assert!(lookup_domain_object(&index, "py:exception:StopIteration").is_some());
     assert!(lookup_domain_object(&index, "py:attribute:StopIteration.value").is_some());
 }

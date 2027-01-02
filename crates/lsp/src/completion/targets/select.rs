@@ -192,6 +192,7 @@ fn segments(written: &str) -> usize {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::test_support::names_mut;
     use lsp_types::Position;
     use rinx_ast::{
         Directive, Document, InventorySelector, Node, ObjectType, PyObjectType, TargetName,
@@ -256,8 +257,8 @@ mod tests {
     fn index() -> ProjectIndex {
         let mut index = ProjectIndex::default();
         let method = ObjectType::Py(PyObjectType::Method);
-        index.insert_domain_object(method, "pkg.Box.open", "a.rst");
-        index.insert_domain_object(method, "other.Box.close", "b.rst");
+        names_mut(&mut index).insert_domain_object(method, "pkg.Box.open", "a.rst");
+        names_mut(&mut index).insert_domain_object(method, "other.Box.close", "b.rst");
         index
     }
 
@@ -373,7 +374,7 @@ mod tests {
     fn test_select_filters_an_unscoped_role_only_past_the_cap() {
         // Given — a label that does not continue what is typed
         let mut index = ProjectIndex::default();
-        index
+        names_mut(&mut index)
             .targets
             .insert(TargetName::new("install"), "setup.rst".to_string());
         let doc = Document::new("guide.rst".to_string(), Vec::new());
@@ -414,7 +415,7 @@ mod tests {
         let mut index = ProjectIndex::default();
         let names: Vec<String> = (0..=CHECK_ALL).map(|n| format!("label-{n:05}")).collect();
         for name in &names {
-            index
+            names_mut(&mut index)
                 .targets
                 .insert(TargetName::new(name), "setup.rst".to_string());
         }
@@ -460,7 +461,7 @@ mod tests {
         // Given — two labels of `setup.rst`, one written in a fragment
         let mut index = ProjectIndex::default();
         for name in ["install", "shared"] {
-            index
+            names_mut(&mut index)
                 .targets
                 .insert(TargetName::new(name), "setup.rst".to_string());
         }

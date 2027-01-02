@@ -31,7 +31,7 @@ signatures split into junk names, external targets indexed project-wide
 
 1. **A name claimed by two or more documents defines nothing.** The merge
    removes it from its family's map and records every claimant in
-   `ProjectIndex::ambiguous_definitions` (`rinx_index::AmbiguousDefinitions`),
+   `DefinedNames::ambiguous_definitions` (`rinx_index::AmbiguousDefinitions`),
    one map per family, since each family is its own namespace. The merge rule
    is a union of claimants per key — commutative and associative — so any
    order of documents gives a byte-identical index. A definition from the

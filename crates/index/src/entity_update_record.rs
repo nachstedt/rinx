@@ -27,7 +27,7 @@ pub struct EntityUpdateRecord {
     pub captions_before: usize,
     /// The number and id of each equation in the body that has these without a
     /// label, in the order of [`rinx_ast::equations_numbered_without_label`].
-    /// Those with one are in [`crate::ProjectIndex::equations`].
+    /// Those with one are in [`crate::DefinedNames::equations`].
     #[serde(default, skip_serializing_if = "is_default")]
     pub unlabelled_equations: Vec<rinx_ast::NumberedEquation>,
 }

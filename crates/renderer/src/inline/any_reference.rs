@@ -7,7 +7,7 @@
 //! Sphinx adds one.
 
 use rinx_ast::{InventorySelector, SourceFormat, Span};
-use rinx_index::{ProjectIndex, relative_doc_href};
+use rinx_index::{NamesView, relative_doc_href};
 use rinx_scope::Scope;
 
 use super::doc_reference::{doc_text, document_reference_target, write_doc_link};
@@ -93,7 +93,7 @@ pub(super) fn render_inline_any_reference(
     ) {
         AnyResolution::Local(hits) => {
             if let [hit] = &hits[..] {
-                write_hit(html, hit, title, target, resolver.index, doc_path);
+                write_hit(html, hit, title, target, resolver.names, doc_path);
             } else {
                 report(
                     html,
@@ -115,14 +115,14 @@ pub(super) fn render_inline_any_reference(
         AnyResolution::NotFound => report(
             html,
             unresolved_kind(
-                resolver.index,
+                resolver.names.index(),
                 &InventoryEntryTypes::Every,
                 target,
                 inventory,
                 unless_path_fault(
                     BrokenLinkKind::AnyReference,
                     PathConstruct::Any,
-                    resolver.index,
+                    resolver.names.index(),
                     written_in,
                     target,
                 ),
@@ -151,7 +151,7 @@ pub(super) fn any_target(
         reference.inventory,
     ) {
         AnyResolution::Local(hits) => match &hits[..] {
-            [hit] => Some(hit_target(hit, reference.target, resolver.index)),
+            [hit] => Some(hit_target(hit, reference.target, resolver.names)),
             _ => None,
         },
         AnyResolution::External(hit) => Some(ReferenceTarget::external(
@@ -166,12 +166,12 @@ pub(super) fn any_target(
 
 /// The one target an `:any:` resolved to — each kind as its own role
 /// describes it.
-pub(super) fn hit_target(hit: &AnyHit<'_>, target: &str, index: &ProjectIndex) -> ReferenceTarget {
+pub(super) fn hit_target(hit: &AnyHit<'_>, target: &str, names: NamesView<'_>) -> ReferenceTarget {
     match hit {
         AnyHit::Label {
             name,
             doc_path: target_doc,
-        } => label_reference_target(index, name, target, target_doc),
+        } => label_reference_target(names, name, target, target_doc),
         AnyHit::Term { name, location } => term_reference_target(name, location),
         AnyHit::Option {
             qualified_name,
@@ -183,7 +183,7 @@ pub(super) fn hit_target(hit: &AnyHit<'_>, target: &str, index: &ProjectIndex) -
         ),
         AnyHit::Document {
             doc_path: target_doc,
-        } => document_reference_target(index, target_doc),
+        } => document_reference_target(names.index(), target_doc),
         AnyHit::Equation { label, location } => equation_reference_target(label, location),
         AnyHit::SpecialPage { page } => special_page_target(*page),
         AnyHit::DomainObject {
@@ -220,12 +220,12 @@ fn any_literal(text: &str) -> String {
 }
 
 /// The href a page at `doc_path` links `hit` by — each kind's own role's.
-pub(super) fn hit_href(hit: &AnyHit<'_>, index: &ProjectIndex, doc_path: &str) -> String {
+pub(super) fn hit_href(hit: &AnyHit<'_>, names: NamesView<'_>, doc_path: &str) -> String {
     match hit {
         AnyHit::Label {
             name,
             doc_path: target_doc,
-        } => label_href(index, name, target_doc, doc_path),
+        } => label_href(names, name, target_doc, doc_path),
         AnyHit::Term { location, .. } => term_href(location, doc_path),
         AnyHit::Option {
             qualified_name,
@@ -251,12 +251,12 @@ pub(super) fn hit_href(hit: &AnyHit<'_>, index: &ProjectIndex, doc_path: &str) -
 
 /// What a link to `hit` without a text of its own shows, `written` being what
 /// the author named it by.
-pub(super) fn hit_text(hit: &AnyHit<'_>, index: &ProjectIndex, written: &str) -> String {
+pub(super) fn hit_text(hit: &AnyHit<'_>, names: NamesView<'_>, written: &str) -> String {
     match hit {
-        AnyHit::Label { name, .. } => marked_as(hit, label_link_text(index, None, name, written)),
+        AnyHit::Label { name, .. } => marked_as(hit, label_link_text(names, None, name, written)),
         AnyHit::Equation { location, .. } => equation_number(location),
         AnyHit::SpecialPage { page } => marked_as(hit, page.title),
-        AnyHit::Document { doc_path } => doc_text(index, None, doc_path),
+        AnyHit::Document { doc_path } => doc_text(names.index(), None, doc_path),
         AnyHit::Term { .. } | AnyHit::Option { .. } | AnyHit::DomainObject { .. } => {
             marked_as(hit, written)
         }
@@ -290,7 +290,7 @@ fn write_hit(
     hit: &AnyHit<'_>,
     title: Option<&str>,
     target: &str,
-    index: &ProjectIndex,
+    names: NamesView<'_>,
     doc_path: &str,
 ) {
     let inner = match hit {
@@ -308,25 +308,25 @@ fn write_hit(
         AnyHit::Document {
             doc_path: target_doc,
         } => {
-            write_doc_link(html, index, title, target_doc, doc_path);
+            write_doc_link(html, names.index(), title, target_doc, doc_path);
             return;
         }
         AnyHit::Label { .. }
         | AnyHit::Term { .. }
         | AnyHit::Option { .. }
         | AnyHit::DomainObject { .. } => title.map_or_else(
-            || hit_text(hit, index, target),
+            || hit_text(hit, names, target),
             |title| marked_as(hit, title),
         ),
     };
-    let href = hit_href(hit, index, doc_path);
+    let href = hit_href(hit, names, doc_path);
     let href_attr = html_escape::encode_double_quoted_attribute(&href);
     let title_attr = match hit {
         AnyHit::DomainObject {
             object_type,
             qualified_name,
             ..
-        } => module_title_attribute(index, *object_type, qualified_name),
+        } => module_title_attribute(names, *object_type, qualified_name),
         _ => String::new(),
     };
     html.write_link(
@@ -340,7 +340,9 @@ mod tests {
     use super::*;
     use crate::link::LinkState;
     use crate::resolution::{DomainObjectResolver, OptionResolver};
+    use crate::test_support::{names_mut, seen};
     use rinx_ast::{CObjectType, ObjectName, ObjectType, PyObjectType, TargetName, TermName};
+    use rinx_index::ProjectIndex;
     use rinx_index::{EquationLocation, TermLocation};
 
     /// Renders `` :any:`written` `` from `index.rst`, returning the HTML and
@@ -350,15 +352,15 @@ mod tests {
         scope: &Scope,
         written: AnyRef<'_>,
     ) -> (String, Vec<BrokenLink>) {
-        let domains = DomainObjectResolver::new(index);
-        let options = OptionResolver::new(index);
+        let domains = DomainObjectResolver::new(seen(index));
+        let options = OptionResolver::new(seen(index));
         let mut html = String::new();
         let mut broken_links = Vec::new();
         render_inline_any_reference(
             &mut LinkWriter::new(&mut html, LinkState::Outside),
             written,
             &AnyResolver {
-                index,
+                names: seen(index),
                 domains: &domains,
                 options: &options,
             },
@@ -385,10 +387,10 @@ mod tests {
     fn test_a_label_hit_shows_its_section_title() {
         // Given
         let mut index = ProjectIndex::default();
-        index
+        names_mut(&mut index)
             .targets
             .insert(TargetName::new("install"), "guide.rst".to_string());
-        index
+        names_mut(&mut index)
             .target_titles
             .insert(TargetName::new("install"), "Installing".to_string());
 
@@ -407,7 +409,11 @@ mod tests {
     fn test_a_python_object_hit_is_drawn_as_its_role_would_with_an_any_class() {
         // Given
         let mut index = ProjectIndex::default();
-        index.insert_domain_object(ObjectType::Py(PyObjectType::Function), "pkg.run", "api.rst");
+        names_mut(&mut index).insert_domain_object(
+            ObjectType::Py(PyObjectType::Function),
+            "pkg.run",
+            "api.rst",
+        );
         let mut scope = Scope::default();
         scope.python.set_module("pkg");
 
@@ -426,8 +432,12 @@ mod tests {
     fn test_a_module_hit_carries_the_modules_tooltip_as_mod_does() {
         // Given
         let mut index = ProjectIndex::default();
-        index.insert_domain_object(ObjectType::Py(PyObjectType::Module), "abc", "abc.rst");
-        index.modules.insert(
+        names_mut(&mut index).insert_domain_object(
+            ObjectType::Py(PyObjectType::Module),
+            "abc",
+            "abc.rst",
+        );
+        names_mut(&mut index).modules.insert(
             ObjectName::new("abc"),
             rinx_index::ModuleEntry {
                 synopsis: Some("Abstract base classes.".to_string()),
@@ -464,7 +474,7 @@ mod tests {
     fn test_a_term_hit_links_the_glossary_entry() {
         // Given
         let mut index = ProjectIndex::default();
-        index.glossary_terms.insert(
+        names_mut(&mut index).glossary_terms.insert(
             TermName::new("Widget"),
             TermLocation::new("glossary.rst", "term-Widget"),
         );
@@ -521,7 +531,7 @@ mod tests {
     fn test_an_equation_hit_shows_its_number_whatever_the_title() {
         // Given
         let mut index = ProjectIndex::default();
-        index.equations.insert(
+        names_mut(&mut index).equations.insert(
             TargetName::new("euler"),
             EquationLocation::new("math.rst", 2, "equation-euler"),
         );
@@ -542,7 +552,7 @@ mod tests {
     fn test_an_option_hit_uses_the_ambient_program() {
         // Given
         let mut index = ProjectIndex::default();
-        index.insert_domain_object(
+        names_mut(&mut index).insert_domain_object(
             ObjectType::Std(rinx_ast::StdObjectType::Cmdoption),
             "prog.--verbose",
             "cli.rst",
@@ -567,7 +577,11 @@ mod tests {
     fn test_an_explicit_title_replaces_the_target_text() {
         // Given
         let mut index = ProjectIndex::default();
-        index.insert_domain_object(ObjectType::C(CObjectType::Macro), "MY_MACRO", "c.rst");
+        names_mut(&mut index).insert_domain_object(
+            ObjectType::C(CObjectType::Macro),
+            "MY_MACRO",
+            "c.rst",
+        );
         let written = AnyRef {
             title: Some("the macro"),
             ..bare("MY_MACRO")
@@ -606,10 +620,14 @@ mod tests {
     fn test_an_ambiguous_reference_links_nothing_and_names_every_candidate() {
         // Given — a label and a Python function both called `shared`
         let mut index = ProjectIndex::default();
-        index
+        names_mut(&mut index)
             .targets
             .insert(TargetName::new("shared"), "other.rst".to_string());
-        index.insert_domain_object(ObjectType::Py(PyObjectType::Function), "shared", "api.rst");
+        names_mut(&mut index).insert_domain_object(
+            ObjectType::Py(PyObjectType::Function),
+            "shared",
+            "api.rst",
+        );
 
         // When
         let (html, broken) = render(&index, &Scope::default(), bare("shared"));
@@ -673,7 +691,7 @@ mod tests {
         index
             .document_titles
             .insert("a.rst".to_string(), "A <b>".to_string());
-        index
+        names_mut(&mut index)
             .target_titles
             .insert(TargetName::new("titled"), "T <b>".to_string());
         let label = |name: &str| AnyHit::Label {
@@ -703,7 +721,7 @@ mod tests {
                 "<code class=\"xref any py function docutils literal\">&lt;x</code>",
             ),
         ] {
-            assert_eq!(hit_text(&hit, &index, "<x"), expected);
+            assert_eq!(hit_text(&hit, seen(&index), "<x"), expected);
         }
     }
 

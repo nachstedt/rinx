@@ -7,7 +7,7 @@
 use std::fmt::Write as _;
 
 use rinx_ast::{LinkAddress, MarkdownLink, MarkdownTarget, TargetName, escape_control_characters};
-use rinx_index::{ProjectIndex, relative_doc_href};
+use rinx_index::{NamesView, relative_doc_href};
 
 use super::any_reference::{external_text, hit_href, hit_target, hit_text};
 use super::doc_reference::{doc_text, document_reference_target};
@@ -25,7 +25,7 @@ use crate::{BrokenLink, ReferenceTarget, RenderCtx};
 pub(super) fn render_markdown_link(html: &mut String, link: &MarkdownLink, ctx: &mut RenderCtx) {
     let resolver = MarkdownLinkResolver {
         any: AnyResolver {
-            index: ctx.index,
+            names: ctx.names,
             domains: ctx.domain_resolver,
             options: ctx.option_resolver,
         },
@@ -34,8 +34,8 @@ pub(super) fn render_markdown_link(html: &mut String, link: &MarkdownLink, ctx: 
     };
     let kind = match resolver.resolve(&link.target) {
         Ok(found) => {
-            let attributes = attributes(&found, link, ctx.index, ctx.doc_path);
-            let shown = shown_text(&found, &link.target, ctx.index);
+            let attributes = attributes(&found, link, ctx.names, ctx.doc_path);
+            let shown = shown_text(&found, &link.target, ctx.names);
             render_link(html, &attributes, ctx, |html, ctx| {
                 if link.text.is_empty() {
                     html.push_str(&shown);
@@ -76,7 +76,7 @@ pub(super) fn render_markdown_link(html: &mut String, link: &MarkdownLink, ctx: 
 fn attributes(
     found: &LinkedThing<'_>,
     link: &MarkdownLink,
-    index: &ProjectIndex,
+    names: NamesView<'_>,
     doc_path: &str,
 ) -> String {
     let class = match found {
@@ -98,7 +98,7 @@ fn attributes(
         LinkedThing::File(_) => " download=\"\"",
         _ => "",
     };
-    let href = href(found, index, doc_path);
+    let href = href(found, names, doc_path);
     let mut attributes = format!(
         "class=\"{classes}\"{download} href=\"{}\"",
         html_escape::encode_double_quoted_attribute(&href)
@@ -117,14 +117,14 @@ fn attributes(
         ..
     }) = found
     {
-        attributes.push_str(&module_title_attribute(index, *object_type, qualified_name));
+        attributes.push_str(&module_title_attribute(names, *object_type, qualified_name));
     }
     attributes
 }
 
 /// The address by which the page at `doc_path` links `found`: only the
 /// fragment, for a place on that page.
-fn href(found: &LinkedThing<'_>, index: &ProjectIndex, doc_path: &str) -> String {
+fn href(found: &LinkedThing<'_>, names: NamesView<'_>, doc_path: &str) -> String {
     let href = match found {
         LinkedThing::Document(document) => relative_doc_href(document, doc_path),
         LinkedThing::Place(place) => {
@@ -132,7 +132,7 @@ fn href(found: &LinkedThing<'_>, index: &ProjectIndex, doc_path: &str) -> String
             format!("{page}#{}", place.id)
         }
         LinkedThing::File(path) => relative_asset_href(AssetDir::Downloads, path, doc_path),
-        LinkedThing::Named(hit) => hit_href(hit, index, doc_path),
+        LinkedThing::Named(hit) => hit_href(hit, names, doc_path),
         LinkedThing::External(hit) => return hit.href(doc_path),
     };
     let own_place = href
@@ -167,10 +167,10 @@ fn hit_name(hit: &AnyHit<'_>, target: &MarkdownTarget) -> String {
 
 /// What a link to `found` without a text shows, as HTML: a title, or without
 /// one the destination as it was written, `target`.
-fn shown_text(found: &LinkedThing<'_>, target: &MarkdownTarget, index: &ProjectIndex) -> String {
+fn shown_text(found: &LinkedThing<'_>, target: &MarkdownTarget, names: NamesView<'_>) -> String {
     let written = target.to_string();
     match found {
-        LinkedThing::Document(document) => doc_text(index, None, document),
+        LinkedThing::Document(document) => doc_text(names.index(), None, document),
         LinkedThing::Place(place) => {
             let shown = place.title.clone().unwrap_or_else(|| written_name(target));
             html_escape::encode_text(&shown).into_owned()
@@ -179,7 +179,7 @@ fn shown_text(found: &LinkedThing<'_>, target: &MarkdownTarget, index: &ProjectI
             MarkdownTarget::Path(path) => &path.path,
             _ => &written,
         }),
-        LinkedThing::Named(hit) => hit_text(hit, index, &hit_name(hit, target)),
+        LinkedThing::Named(hit) => hit_text(hit, names, &hit_name(hit, target)),
         LinkedThing::External(hit) => external_text(hit, None),
     }
 }
@@ -191,12 +191,12 @@ pub(super) fn markdown_link_target(
     resolver: &MarkdownLinkResolver<'_, '_>,
     doc_path: &str,
 ) -> Option<ReferenceTarget> {
-    let index = resolver.any.index;
+    let names = resolver.any.names;
     Some(match resolver.resolve(target).ok()? {
-        LinkedThing::Document(document) => document_reference_target(index, document),
+        LinkedThing::Document(document) => document_reference_target(names.index(), document),
         LinkedThing::Place(place) => {
             if let Some(hit) = resolver.label_reached(target, &place) {
-                return Some(hit_target(&hit, &hit_name(&hit, target), index));
+                return Some(hit_target(&hit, &hit_name(&hit, target), names));
             }
             let title = place.title.unwrap_or_else(|| written_name(target));
             let found = ReferenceTarget::in_document(title, &place.doc_path, Some(place.id));
@@ -206,7 +206,7 @@ pub(super) fn markdown_link_target(
             }
         }
         LinkedThing::File(_) => return None,
-        LinkedThing::Named(hit) => hit_target(&hit, &hit_name(&hit, target), index),
+        LinkedThing::Named(hit) => hit_target(&hit, &hit_name(&hit, target), names),
         LinkedThing::External(hit) => {
             ReferenceTarget::external(None, hit.inventory, hit.target, doc_path)
         }
@@ -215,8 +215,10 @@ pub(super) fn markdown_link_target(
 
 #[cfg(test)]
 mod tests {
+    use crate::test_support::{names_mut, seen};
     use rinx_ast::{FragmentedPath, ResolvedLanguage};
     use rinx_index::DefinitionKey;
+    use rinx_index::ProjectIndex;
 
     use super::*;
     use crate::BrokenLinkKind;
@@ -234,9 +236,13 @@ mod tests {
         ] {
             let name = TargetName::new(label);
             index.documents.insert(document.to_string());
-            index.targets.insert(name.clone(), document.to_string());
+            names_mut(&mut index)
+                .targets
+                .insert(name.clone(), document.to_string());
             if let Some(title) = title {
-                index.target_titles.insert(name, title.to_string());
+                names_mut(&mut index)
+                    .target_titles
+                    .insert(name, title.to_string());
             }
         }
         index
@@ -418,12 +424,12 @@ mod tests {
         body: impl FnOnce(&LinkedThing<'_>, &MarkdownLink, &ProjectIndex) -> R,
     ) -> R {
         let index = index();
-        let places = crate::resolution::LinkPlaces::new(&index, None);
-        let domains = crate::resolution::DomainObjectResolver::new(&index);
-        let options = crate::resolution::OptionResolver::new(&index);
+        let places = crate::resolution::LinkPlaces::new(seen(&index), None);
+        let domains = crate::resolution::DomainObjectResolver::new(seen(&index));
+        let options = crate::resolution::OptionResolver::new(seen(&index));
         let resolver = MarkdownLinkResolver {
             any: AnyResolver {
-                index: &index,
+                names: seen(&index),
                 domains: &domains,
                 options: &options,
             },
@@ -445,7 +451,7 @@ mod tests {
             ("[](path:c.txt)", "sub/a.md", "../_downloads/sub/c.txt"),
         ] {
             // Given / When
-            let href = with_found(source, |found, _, index| href(found, index, on_page));
+            let href = with_found(source, |found, _, index| href(found, seen(index), on_page));
 
             // Then
             assert_eq!(href, expected, "{source} on {on_page}");
@@ -457,8 +463,8 @@ mod tests {
         // Given / When
         let (attributes, shown) = with_found("[](#there)", |found, link, index| {
             (
-                attributes(found, link, index, "c.md"),
-                shown_text(found, &link.target, index),
+                attributes(found, link, seen(index), "c.md"),
+                shown_text(found, &link.target, seen(index)),
             )
         });
 
@@ -525,7 +531,7 @@ mod tests {
     fn test_an_object_is_shown_by_its_name_alone() {
         // Given / When
         let shown = with_found("[](#dict)", |found, link, index| {
-            shown_text(found, &link.target, index)
+            shown_text(found, &link.target, seen(index))
         });
 
         // Then
@@ -539,12 +545,12 @@ mod tests {
     fn test_markdown_link_target_is_what_a_reader_is_sent_to() {
         // Given
         let index = index();
-        let places = crate::resolution::LinkPlaces::new(&index, None);
-        let domains = crate::resolution::DomainObjectResolver::new(&index);
-        let options = crate::resolution::OptionResolver::new(&index);
+        let places = crate::resolution::LinkPlaces::new(seen(&index), None);
+        let domains = crate::resolution::DomainObjectResolver::new(seen(&index));
+        let options = crate::resolution::OptionResolver::new(seen(&index));
         let resolver = MarkdownLinkResolver {
             any: AnyResolver {
-                index: &index,
+                names: seen(&index),
                 domains: &domains,
                 options: &options,
             },

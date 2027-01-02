@@ -191,7 +191,7 @@ impl BrokenLinkKind {
 
     /// [`Self::AmbiguousTarget`] when several documents claim the name a
     /// reference missed (`claimants`, from
-    /// `ProjectIndex::ambiguous_definitions`), else `self` — so the author is
+    /// `DefinedNames::ambiguous_definitions`), else `self` — so the author is
     /// told the name is defined twice, not that it is missing.
     #[must_use]
     pub(crate) fn unless_contested(

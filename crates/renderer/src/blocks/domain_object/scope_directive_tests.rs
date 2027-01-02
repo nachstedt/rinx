@@ -3,6 +3,7 @@
 //! nothing, and through the names and references written after them.
 
 use crate::render;
+use crate::test_support::names_mut;
 use rinx_ast::{Directive, Document, InlineNode, Node, TargetSearchOrder};
 use rinx_index::ProjectIndex;
 
@@ -30,7 +31,7 @@ fn test_render_resolves_bare_reference_after_current_module_directive() {
         ],
     );
     let mut index = ProjectIndex::default();
-    index.insert_domain_object(
+    names_mut(&mut index).insert_domain_object(
         rinx_ast::ObjectType::Py(rinx_ast::PyObjectType::Class),
         "enum.Enum",
         "library/enum.rst",
@@ -167,7 +168,7 @@ fn test_render_current_module_none_resets_scope_so_bare_reference_stays_unresolv
         ],
     );
     let mut index = ProjectIndex::default();
-    index.insert_domain_object(
+    names_mut(&mut index).insert_domain_object(
         rinx_ast::ObjectType::Py(rinx_ast::PyObjectType::Class),
         "enum.Enum",
         "library/enum.rst",

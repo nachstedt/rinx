@@ -29,7 +29,7 @@
 //! `.. module:: xml.dom` is allowed to find `xml.dom.minidom`.
 
 use rinx_ast::{InventorySelector, ObjectName, ObjectType, TargetSearchOrder};
-use rinx_index::ProjectIndex;
+use rinx_index::NamesView;
 use rinx_scope::Scope;
 
 use super::case_folded::CaseFoldedNames;
@@ -67,13 +67,13 @@ pub(crate) enum DomainObjectResolution<'a> {
     NotFound,
 }
 
-/// Resolves domain-object references against one [`ProjectIndex`].
+/// Resolves domain-object references against one [`NamesView`].
 ///
 /// Holds the index for the lifetime of a document render so the derived
 /// suffix index (see [`Self::suffix_index`]) is built at most once and reused
 /// by every reference on the page.
 pub(crate) struct DomainObjectResolver<'a> {
-    index: &'a ProjectIndex,
+    names: NamesView<'a>,
     /// Lazily derived: only a dot-prefixed reference that misses every exact
     /// tier ever needs it, and most pages have none.
     suffix_index: OnceCell<BTreeMap<String, &'a ObjectName>>,
@@ -82,18 +82,18 @@ pub(crate) struct DomainObjectResolver<'a> {
 }
 
 impl<'a> DomainObjectResolver<'a> {
-    pub(crate) fn new(index: &'a ProjectIndex) -> Self {
+    pub(crate) fn new(names: NamesView<'a>) -> Self {
         Self {
-            index,
+            names,
             suffix_index: OnceCell::new(),
-            case_folded: CaseFoldedNames::new(index),
+            case_folded: CaseFoldedNames::new(names),
         }
     }
 
     /// The index this resolver searches, for a caller that needs more about
     /// the object it resolved than where it is — a module's tooltip.
-    pub(crate) const fn index(&self) -> &'a ProjectIndex {
-        self.index
+    pub(crate) const fn names(&self) -> NamesView<'a> {
+        self.names
     }
 
     /// Resolves a reference to `name` of type `object_type`, written inside
@@ -115,7 +115,7 @@ impl<'a> DomainObjectResolver<'a> {
         };
         match local {
             DomainObjectResolution::NotFound => resolve_external(
-                self.index,
+                self.names.index(),
                 &external_entry_types(object_type),
                 name,
                 selector,
@@ -180,12 +180,7 @@ impl<'a> DomainObjectResolver<'a> {
     /// site — of any type, defined or contested.
     fn is_indexed_as_spelled(&self, qualified_name: &str) -> bool {
         let name = ObjectName::new(qualified_name);
-        self.index.domain_objects.contains_key(&name)
-            || self
-                .index
-                .ambiguous_definitions
-                .domain_objects
-                .contains_key(&name)
+        self.names.is_object_name(&name)
     }
 
     /// The search against this site's own objects: every exact tier, then
@@ -232,15 +227,9 @@ impl<'a> DomainObjectResolver<'a> {
         object_type: ObjectType,
         qualified_name: &str,
     ) -> Option<(ObjectType, &'a str)> {
-        let entries = self
-            .index
-            .domain_objects
-            .get(&ObjectName::new(qualified_name))?;
-        let matched_type = object_type
-            .role_alias_candidates()
-            .iter()
-            .find(|candidate| entries.contains_key(candidate))?;
-        Some((*matched_type, entries.get(matched_type)?.as_str()))
+        let name = ObjectName::new(qualified_name);
+        self.names
+            .object(&name, object_type.role_alias_candidates())
     }
 
     /// The documents describing `qualified_name` under one of the object types
@@ -252,14 +241,8 @@ impl<'a> DomainObjectResolver<'a> {
         qualified_name: &str,
     ) -> Option<&'a std::collections::BTreeSet<String>> {
         let name = ObjectName::new(qualified_name);
-        object_type
-            .role_alias_candidates()
-            .iter()
-            .find_map(|candidate| {
-                self.index
-                    .ambiguous_definitions
-                    .domain_object(&name, *candidate)
-            })
+        self.names
+            .contested_object(&name, object_type.role_alias_candidates())
     }
 
     /// Sphinx's "fuzzy" fallback: treat the target as a dotted *suffix* and
@@ -315,14 +298,13 @@ impl<'a> DomainObjectResolver<'a> {
     /// suffix search is a prefix range scan instead of a scan of the whole
     /// index (~50k names for the `CPython` corpus).
     ///
-    /// Derived here rather than stored on [`ProjectIndex`]: the index is a
+    /// Derived here rather than stored on [`rinx_index::ProjectIndex`]: the index is a
     /// serialized, build-cached artifact, and only the render phase searches
     /// it this way.
     fn suffix_index(&self) -> &BTreeMap<String, &'a ObjectName> {
         self.suffix_index.get_or_init(|| {
-            self.index
-                .domain_objects
-                .keys()
+            self.names
+                .object_names()
                 .map(|name| (reverse_dotted_segments(name.as_str()), name))
                 .collect()
         })
@@ -340,13 +322,15 @@ fn reverse_dotted_segments(name: &str) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::test_support::{names_mut, seen};
     use rinx_ast::{CObjectType, PyObjectType};
+    use rinx_index::ProjectIndex;
 
     #[test]
     fn test_resolve_falls_back_to_another_sites_inventory() {
         // Given
         let index = crate::test_support::index_linking_into_python();
-        let resolver = DomainObjectResolver::new(&index);
+        let resolver = DomainObjectResolver::new(seen(&index));
 
         // When — `:exc:` accepts the `py:exception` entry
         let resolution = resolver.resolve(
@@ -368,8 +352,12 @@ mod tests {
     fn test_resolve_prefers_a_local_object_over_an_external_one() {
         // Given
         let mut index = crate::test_support::index_linking_into_python();
-        index.insert_domain_object(ObjectType::Py(PyObjectType::Class), "dict", "types.rst");
-        let resolver = DomainObjectResolver::new(&index);
+        names_mut(&mut index).insert_domain_object(
+            ObjectType::Py(PyObjectType::Class),
+            "dict",
+            "types.rst",
+        );
+        let resolver = DomainObjectResolver::new(seen(&index));
 
         // When
         let resolution = resolver.resolve(
@@ -391,7 +379,7 @@ mod tests {
     fn test_resolve_does_not_search_inventories_for_an_object_of_the_wrong_type() {
         // Given — `dict` is a class, and a `:func:` asks for a function
         let index = crate::test_support::index_linking_into_python();
-        let resolver = DomainObjectResolver::new(&index);
+        let resolver = DomainObjectResolver::new(seen(&index));
 
         // When
         let resolution = resolver.resolve(
@@ -419,23 +407,27 @@ mod tests {
     /// that class.
     fn datetime_index() -> ProjectIndex {
         let mut index = ProjectIndex::default();
-        index.insert_domain_object(py(PyObjectType::Module), "datetime", "library/datetime.rst");
-        index.insert_domain_object(
+        names_mut(&mut index).insert_domain_object(
+            py(PyObjectType::Module),
+            "datetime",
+            "library/datetime.rst",
+        );
+        names_mut(&mut index).insert_domain_object(
             py(PyObjectType::Class),
             "datetime.datetime",
             "library/datetime.rst",
         );
-        index.insert_domain_object(
+        names_mut(&mut index).insert_domain_object(
             py(PyObjectType::Class),
             "datetime.time",
             "library/datetime.rst",
         );
-        index.insert_domain_object(
+        names_mut(&mut index).insert_domain_object(
             py(PyObjectType::Method),
             "datetime.datetime.strptime",
             "library/datetime.rst",
         );
-        index.insert_domain_object(
+        names_mut(&mut index).insert_domain_object(
             py(PyObjectType::Attribute),
             "datetime.datetime.tzinfo",
             "library/datetime.rst",
@@ -453,8 +445,12 @@ mod tests {
     fn test_resolve_matches_case_exactly() {
         // Given
         let mut index = ProjectIndex::default();
-        index.insert_domain_object(py(PyObjectType::Class), "pkg.Greeter", "api.rst");
-        let resolver = DomainObjectResolver::new(&index);
+        names_mut(&mut index).insert_domain_object(
+            py(PyObjectType::Class),
+            "pkg.Greeter",
+            "api.rst",
+        );
+        let resolver = DomainObjectResolver::new(seen(&index));
 
         // When
         let resolution = resolver.resolve(
@@ -473,9 +469,17 @@ mod tests {
     fn test_case_variants_names_every_accepted_spelling() {
         // Given — CPython's macro and function, both of which `:c:func:` accepts
         let mut index = ProjectIndex::default();
-        index.insert_domain_object(c(CObjectType::Macro), "PyObject_MALLOC", "allocation.rst");
-        index.insert_domain_object(c(CObjectType::Function), "PyObject_Malloc", "memory.rst");
-        let resolver = DomainObjectResolver::new(&index);
+        names_mut(&mut index).insert_domain_object(
+            c(CObjectType::Macro),
+            "PyObject_MALLOC",
+            "allocation.rst",
+        );
+        names_mut(&mut index).insert_domain_object(
+            c(CObjectType::Function),
+            "PyObject_Malloc",
+            "memory.rst",
+        );
+        let resolver = DomainObjectResolver::new(seen(&index));
 
         // When
         let variants = resolver.case_variants(
@@ -494,8 +498,12 @@ mod tests {
     fn test_case_variants_leaves_out_a_spelling_of_another_object_type() {
         // Given — `:class:` does not accept a function
         let mut index = ProjectIndex::default();
-        index.insert_domain_object(py(PyObjectType::Function), "pkg.Greeter", "api.rst");
-        let resolver = DomainObjectResolver::new(&index);
+        names_mut(&mut index).insert_domain_object(
+            py(PyObjectType::Function),
+            "pkg.Greeter",
+            "api.rst",
+        );
+        let resolver = DomainObjectResolver::new(seen(&index));
 
         // When
         let variants = resolver.case_variants(
@@ -516,11 +524,19 @@ mod tests {
         // `.. class:: Random` names the module's *function*, and only the
         // class-scope tier `random.random.seed` folds onto the method
         let mut index = ProjectIndex::default();
-        index.insert_domain_object(py(PyObjectType::Function), "random.seed", "random.rst");
-        index.insert_domain_object(py(PyObjectType::Method), "random.Random.seed", "random.rst");
+        names_mut(&mut index).insert_domain_object(
+            py(PyObjectType::Function),
+            "random.seed",
+            "random.rst",
+        );
+        names_mut(&mut index).insert_domain_object(
+            py(PyObjectType::Method),
+            "random.Random.seed",
+            "random.rst",
+        );
         let mut scope = module_scope("random");
         scope.python.push_classes(&["Random".to_string()]);
-        let resolver = DomainObjectResolver::new(&index);
+        let resolver = DomainObjectResolver::new(seen(&index));
 
         // When
         let variants = resolver.case_variants(
@@ -539,8 +555,12 @@ mod tests {
     fn test_case_variants_searches_the_scope_tiers_resolution_searches() {
         // Given — a bare reference written under `.. module:: pkg`
         let mut index = ProjectIndex::default();
-        index.insert_domain_object(py(PyObjectType::Class), "pkg.Greeter", "api.rst");
-        let resolver = DomainObjectResolver::new(&index);
+        names_mut(&mut index).insert_domain_object(
+            py(PyObjectType::Class),
+            "pkg.Greeter",
+            "api.rst",
+        );
+        let resolver = DomainObjectResolver::new(seen(&index));
 
         // When
         let variants = resolver.case_variants(
@@ -559,8 +579,12 @@ mod tests {
     fn test_case_variants_ignores_this_site_for_an_external_only_reference() {
         // Given
         let mut index = ProjectIndex::default();
-        index.insert_domain_object(py(PyObjectType::Class), "pkg.Greeter", "api.rst");
-        let resolver = DomainObjectResolver::new(&index);
+        names_mut(&mut index).insert_domain_object(
+            py(PyObjectType::Class),
+            "pkg.Greeter",
+            "api.rst",
+        );
+        let resolver = DomainObjectResolver::new(seen(&index));
 
         // When
         let variants = resolver.case_variants(
@@ -579,9 +603,17 @@ mod tests {
     fn test_names_ending_in_matches_only_at_a_segment_boundary() {
         // Given
         let mut index = ProjectIndex::default();
-        index.insert_domain_object(py(PyObjectType::Method), "pkg.Box.close", "a.rst");
-        index.insert_domain_object(py(PyObjectType::Function), "pkg.preclose", "a.rst");
-        let resolver = DomainObjectResolver::new(&index);
+        names_mut(&mut index).insert_domain_object(
+            py(PyObjectType::Method),
+            "pkg.Box.close",
+            "a.rst",
+        );
+        names_mut(&mut index).insert_domain_object(
+            py(PyObjectType::Function),
+            "pkg.preclose",
+            "a.rst",
+        );
+        let resolver = DomainObjectResolver::new(seen(&index));
 
         // When
         let names = resolver.names_ending_in("close");
@@ -611,7 +643,7 @@ mod tests {
         // `.. module:: datetime`, both a module and a class are called
         // `datetime`, and the dot says "the nearby one".
         let index = datetime_index();
-        let resolver = DomainObjectResolver::new(&index);
+        let resolver = DomainObjectResolver::new(seen(&index));
 
         // When
         let resolution = resolver.resolve(
@@ -638,7 +670,7 @@ mod tests {
         // Given — the same index and scope, but no leading dot: Sphinx
         // searches the unqualified name first, which here is the *module*.
         let index = datetime_index();
-        let resolver = DomainObjectResolver::new(&index);
+        let resolver = DomainObjectResolver::new(seen(&index));
 
         // When
         let resolution = resolver.resolve(
@@ -664,7 +696,7 @@ mod tests {
     fn test_resolve_dot_prefixed_name_reaches_the_module_and_class_tier() {
         // Given — `:attr:`.tzinfo`` written inside `.. class:: datetime`.
         let index = datetime_index();
-        let resolver = DomainObjectResolver::new(&index);
+        let resolver = DomainObjectResolver::new(seen(&index));
         let mut scope = module_scope("datetime");
         scope.python.push_classes(&["datetime".to_string()]);
 
@@ -694,7 +726,7 @@ mod tests {
         // for a class. Unlike real Sphinx, the type is checked even without a
         // leading dot, so the bare tier must not swallow the reference.
         let index = datetime_index();
-        let resolver = DomainObjectResolver::new(&index);
+        let resolver = DomainObjectResolver::new(seen(&index));
 
         // When
         let resolution = resolver.resolve(
@@ -721,8 +753,12 @@ mod tests {
         // Given — `CPython` documents `Fault` with `.. class::` but
         // references it with `:exc:`.
         let mut index = ProjectIndex::default();
-        index.insert_domain_object(py(PyObjectType::Class), "fault", "library/xmlrpc.rst");
-        let resolver = DomainObjectResolver::new(&index);
+        names_mut(&mut index).insert_domain_object(
+            py(PyObjectType::Class),
+            "fault",
+            "library/xmlrpc.rst",
+        );
+        let resolver = DomainObjectResolver::new(seen(&index));
 
         // When
         let resolution = resolver.resolve(
@@ -750,12 +786,12 @@ mod tests {
         // macro `Py_VISIT` with `.. c:macro::` and references it with
         // `:c:func:` from the same file.
         let mut index = ProjectIndex::default();
-        index.insert_domain_object(
+        names_mut(&mut index).insert_domain_object(
             ObjectType::C(CObjectType::Macro),
             "Py_VISIT",
             "c-api/gcsupport.rst",
         );
-        let resolver = DomainObjectResolver::new(&index);
+        let resolver = DomainObjectResolver::new(seen(&index));
 
         // When
         let resolution = resolver.resolve(
@@ -783,12 +819,12 @@ mod tests {
         // `.. c:function::` in `c-api/refcounting.rst` and referenced via
         // `:c:macro:` from `c-api/structures.rst`.
         let mut index = ProjectIndex::default();
-        index.insert_domain_object(
+        names_mut(&mut index).insert_domain_object(
             ObjectType::C(CObjectType::Function),
             "Py_REFCNT",
             "c-api/refcounting.rst",
         );
-        let resolver = DomainObjectResolver::new(&index);
+        let resolver = DomainObjectResolver::new(seen(&index));
 
         // When
         let resolution = resolver.resolve(
@@ -815,9 +851,17 @@ mod tests {
         // Given — one name defined as both a `c:function` and a `c:macro`.
         // Self comes first in the candidate list, so the requested type wins.
         let mut index = ProjectIndex::default();
-        index.insert_domain_object(ObjectType::C(CObjectType::Function), "MAX", "func.rst");
-        index.insert_domain_object(ObjectType::C(CObjectType::Macro), "MAX", "macro.rst");
-        let resolver = DomainObjectResolver::new(&index);
+        names_mut(&mut index).insert_domain_object(
+            ObjectType::C(CObjectType::Function),
+            "MAX",
+            "func.rst",
+        );
+        names_mut(&mut index).insert_domain_object(
+            ObjectType::C(CObjectType::Macro),
+            "MAX",
+            "macro.rst",
+        );
+        let resolver = DomainObjectResolver::new(seen(&index));
 
         // When
         let resolution = resolver.resolve(
@@ -844,12 +888,12 @@ mod tests {
         // Given — the Sphinx documentation's own example: `:meth:`.TarFile.close``
         // resolves even though the current document is not `tarfile`.
         let mut index = ProjectIndex::default();
-        index.insert_domain_object(
+        names_mut(&mut index).insert_domain_object(
             py(PyObjectType::Method),
             "tarfile.TarFile.close",
             "library/tarfile.rst",
         );
-        let resolver = DomainObjectResolver::new(&index);
+        let resolver = DomainObjectResolver::new(seen(&index));
 
         // When
         let resolution = resolver.resolve(
@@ -882,8 +926,12 @@ mod tests {
         // already covers Sphinx's "nested symbols found even when omitted"
         // for the `c` domain too.
         let mut index = ProjectIndex::default();
-        index.insert_domain_object(ObjectType::C(CObjectType::Member), "Data.count", "api.rst");
-        let resolver = DomainObjectResolver::new(&index);
+        names_mut(&mut index).insert_domain_object(
+            ObjectType::C(CObjectType::Member),
+            "Data.count",
+            "api.rst",
+        );
+        let resolver = DomainObjectResolver::new(seen(&index));
 
         // When
         let resolution = resolver.resolve(
@@ -914,12 +962,12 @@ mod tests {
         // the suffix-search test above); a plain reference had exactly one
         // exact-match candidate — the bare name — and missed.
         let mut index = ProjectIndex::default();
-        index.insert_domain_object(
+        names_mut(&mut index).insert_domain_object(
             ObjectType::C(CObjectType::Member),
             "PyLongExport.digits",
             "c-api/long.rst",
         );
-        let resolver = DomainObjectResolver::new(&index);
+        let resolver = DomainObjectResolver::new(seen(&index));
         let mut scope = Scope::default();
         scope.c.push_containers(&["PyLongExport".to_string()]);
 
@@ -952,8 +1000,12 @@ mod tests {
         // namespace through the same current scope `reference_candidates`
         // already reads.
         let mut index = ProjectIndex::default();
-        index.insert_domain_object(ObjectType::C(CObjectType::Macro), "A.B.CONSTANT", "api.rst");
-        let resolver = DomainObjectResolver::new(&index);
+        names_mut(&mut index).insert_domain_object(
+            ObjectType::C(CObjectType::Macro),
+            "A.B.CONSTANT",
+            "api.rst",
+        );
+        let resolver = DomainObjectResolver::new(seen(&index));
         let mut scope = Scope::default();
         scope.c.set_namespace(Some("A.B"));
 
@@ -981,17 +1033,17 @@ mod tests {
     fn test_resolve_reports_every_candidate_when_a_suffix_match_is_ambiguous() {
         // Given — two classes documenting a `close` method.
         let mut index = ProjectIndex::default();
-        index.insert_domain_object(
+        names_mut(&mut index).insert_domain_object(
             py(PyObjectType::Method),
             "tarfile.TarFile.close",
             "library/tarfile.rst",
         );
-        index.insert_domain_object(
+        names_mut(&mut index).insert_domain_object(
             py(PyObjectType::Method),
             "zipfile.ZipFile.close",
             "library/zipfile.rst",
         );
-        let resolver = DomainObjectResolver::new(&index);
+        let resolver = DomainObjectResolver::new(seen(&index));
 
         // When
         let resolution = resolver.resolve(
@@ -1019,17 +1071,17 @@ mod tests {
     fn test_resolve_suffix_match_only_considers_compatible_object_types() {
         // Given — two `close` objects, only one of them a method.
         let mut index = ProjectIndex::default();
-        index.insert_domain_object(
+        names_mut(&mut index).insert_domain_object(
             py(PyObjectType::Method),
             "tarfile.TarFile.close",
             "library/tarfile.rst",
         );
-        index.insert_domain_object(
+        names_mut(&mut index).insert_domain_object(
             py(PyObjectType::Attribute),
             "select.poll.close",
             "library/select.rst",
         );
-        let resolver = DomainObjectResolver::new(&index);
+        let resolver = DomainObjectResolver::new(seen(&index));
 
         // When
         let resolution = resolver.resolve(
@@ -1055,12 +1107,12 @@ mod tests {
     fn test_resolve_suffix_match_requires_a_segment_boundary() {
         // Given — a name that merely *ends with* the target's letters.
         let mut index = ProjectIndex::default();
-        index.insert_domain_object(
+        names_mut(&mut index).insert_domain_object(
             py(PyObjectType::Method),
             "io.Buffer.preclose",
             "library/io.rst",
         );
-        let resolver = DomainObjectResolver::new(&index);
+        let resolver = DomainObjectResolver::new(seen(&index));
 
         // When
         let resolution = resolver.resolve(
@@ -1080,12 +1132,12 @@ mod tests {
         // Given — the same index, but the target carries no leading dot, so
         // Sphinx's fuzzy fallback must not apply.
         let mut index = ProjectIndex::default();
-        index.insert_domain_object(
+        names_mut(&mut index).insert_domain_object(
             py(PyObjectType::Method),
             "tarfile.TarFile.close",
             "library/tarfile.rst",
         );
-        let resolver = DomainObjectResolver::new(&index);
+        let resolver = DomainObjectResolver::new(seen(&index));
 
         // When
         let resolution = resolver.resolve(
@@ -1105,12 +1157,12 @@ mod tests {
         // Given — a `c` object referenced from a document with a current
         // module; the module must not be prepended.
         let mut index = ProjectIndex::default();
-        index.insert_domain_object(
+        names_mut(&mut index).insert_domain_object(
             ObjectType::C(CObjectType::Function),
             "PyList_Append",
             "c-api/list.rst",
         );
-        let resolver = DomainObjectResolver::new(&index);
+        let resolver = DomainObjectResolver::new(seen(&index));
 
         // When
         let resolution = resolver.resolve(
@@ -1136,7 +1188,7 @@ mod tests {
     fn test_resolve_reports_not_found_for_an_unknown_name() {
         // Given
         let index = datetime_index();
-        let resolver = DomainObjectResolver::new(&index);
+        let resolver = DomainObjectResolver::new(seen(&index));
 
         // When
         let resolution = resolver.resolve(

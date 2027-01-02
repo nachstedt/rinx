@@ -12,6 +12,7 @@
 //! it is a `:ref:` target, back-links derive *through* it, and a filter over
 //! the graph selects it.
 
+use crate::test_support::names_of;
 use std::collections::HashMap;
 
 use rinx_analyzer as analyzer;
@@ -171,7 +172,7 @@ fn test_e2e_an_imported_entity_is_a_ref_target() {
     // Then — the import registered a target like any entity, which is what
     // makes the `:ref:` in the prose resolvable. An index-time merge could not
     // have produced this: the target names the document the entity lives in.
-    let target = index
+    let target = names_of(&index)
         .targets
         .get(&ast::TargetName::new("REQ_IMPORTED"))
         .expect("the imported entity is a reference target");

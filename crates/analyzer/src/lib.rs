@@ -31,6 +31,8 @@ mod outline;
 mod page_order;
 mod project_index;
 mod section_numbering;
+#[cfg(test)]
+mod test_support;
 
 pub use declarations::{
     DeclaredFiles, RequiredDeclarations, disabled_diagrams, embedded_image_paths, refused_assets,

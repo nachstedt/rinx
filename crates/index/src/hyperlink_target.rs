@@ -35,7 +35,7 @@ use rinx_ast::{
     Document, DocumentAnchors, LinkDestination, TargetName, WrittenDestinations, explicit_targets,
 };
 
-use crate::ProjectIndex;
+use crate::{NamesView, ProjectIndex};
 
 /// The targets a named reference written in one document may reach, each
 /// mapped to where it leads.
@@ -57,19 +57,19 @@ pub struct DocumentHyperlinkTargets {
 
 impl DocumentHyperlinkTargets {
     /// The targets of `doc`: its hyperlink targets and embedded references
-    /// wherever they are nested, the internal targets `index` records for it,
+    /// wherever they are nested, the internal targets `names` records for it,
     /// and its top-level section titles, each at the id `anchors` gives it.
     #[must_use]
-    pub fn collect(doc: &Document, index: &ProjectIndex, anchors: &DocumentAnchors) -> Self {
+    pub fn collect(doc: &Document, names: NamesView<'_>, anchors: &DocumentAnchors) -> Self {
         let written = WrittenDestinations::of(&explicit_targets(&doc.nodes));
         let mut explicit: BTreeMap<TargetName, BTreeSet<LinkDestination>> = written
             .iter()
             .map(|(name, destination)| (name.clone(), BTreeSet::from([destination.clone()])))
             .collect();
         // An alias the index records for `:ref:` is one written here.
-        for (name, doc_path) in &index.targets {
-            if *doc_path == doc.path && !index.target_aliases.contains_key(name) {
-                let anchor = format!("#{}", index.target_anchor(name));
+        for (name, doc_path) in names.targets() {
+            if doc_path == doc.path && !names.is_alias(name) {
+                let anchor = format!("#{}", names.target_anchor(name));
                 explicit
                     .entry(name.clone())
                     .or_default()
@@ -78,9 +78,9 @@ impl DocumentHyperlinkTargets {
         }
         // A label another document defines too is no `:ref:` target, but it
         // is still this document's own, which is all a `name_` asks for.
-        for (name, claimants) in &index.ambiguous_definitions.targets {
+        for (name, claimants) in names.contested_targets() {
             if claimants.contains(&doc.path) && !explicit.contains_key(name) {
-                let anchor = format!("#{}", contested_target_anchor(index, anchors, name));
+                let anchor = format!("#{}", contested_target_anchor(names.index(), anchors, name));
                 explicit
                     .entry(name.clone())
                     .or_default()
@@ -176,8 +176,7 @@ fn contested_target_anchor(
     name: &TargetName,
 ) -> String {
     index
-        .ambiguous_definitions
-        .entities
+        .contested_entities
         .keys()
         .find(|id| TargetName::new(id.as_str()) == *name)
         .map_or_else(
@@ -197,6 +196,7 @@ fn only(destinations: &BTreeSet<LinkDestination>) -> Option<&LinkDestination> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::test_support::{names_mut, seen};
     use rinx_ast::{Directive, HyperlinkTarget, InlineNode, ListItem, Node};
 
     fn external(name: &str, uri: &str) -> Node {
@@ -238,7 +238,7 @@ mod tests {
     /// `index`.
     fn collect(nodes: Vec<Node>, index: &ProjectIndex) -> DocumentHyperlinkTargets {
         let doc = Document::new("page.rst".to_string(), nodes);
-        DocumentHyperlinkTargets::collect(&doc, index, &DocumentAnchors::of(&doc.nodes))
+        DocumentHyperlinkTargets::collect(&doc, seen(index), &DocumentAnchors::of(&doc.nodes))
     }
 
     fn href(targets: &DocumentHyperlinkTargets, name: &str) -> Option<String> {
@@ -258,7 +258,7 @@ mod tests {
         // Given — the analysis contests it, with this document its one
         // claimant, and a section of the same title stands below.
         let mut index = ProjectIndex::default();
-        index.ambiguous_definitions.targets.insert(
+        names_mut(&mut index).ambiguous_definitions.targets.insert(
             TargetName::new("intro"),
             BTreeSet::from(["page.rst".to_string()]),
         );
@@ -282,7 +282,7 @@ mod tests {
         // Given — another document defines the label too, so the index holds
         // no anchor for it, and a section here has its plain id.
         let mut index = ProjectIndex::default();
-        index.ambiguous_definitions.targets.insert(
+        names_mut(&mut index).ambiguous_definitions.targets.insert(
             TargetName::new("setup"),
             BTreeSet::from(["other.rst".to_string(), "page.rst".to_string()]),
         );
@@ -360,13 +360,13 @@ mod tests {
     fn test_collect_anchors_an_internal_target_of_this_document() {
         // Given — a label, and an entity, whose anchor is not its name.
         let mut index = ProjectIndex::default();
-        index
+        names_mut(&mut index)
             .targets
             .insert(TargetName::new("intro"), "page.rst".to_string());
-        index
+        names_mut(&mut index)
             .targets
             .insert(TargetName::new("REQ_1"), "page.rst".to_string());
-        index
+        names_mut(&mut index)
             .target_anchors
             .insert(TargetName::new("REQ_1"), "entity-REQ_1".to_string());
 
@@ -383,7 +383,7 @@ mod tests {
         // Given — docutils resolves `name_` within its own document; another
         // document's label is what `:ref:` is for.
         let mut index = ProjectIndex::default();
-        index
+        names_mut(&mut index)
             .targets
             .insert(TargetName::new("constants"), "other.rst".to_string());
 
@@ -459,7 +459,7 @@ mod tests {
     fn test_href_is_none_for_a_name_both_external_and_internal() {
         // Given — one namespace for explicit targets, as in docutils.
         let mut index = ProjectIndex::default();
-        index
+        names_mut(&mut index)
             .targets
             .insert(TargetName::new("guide"), "page.rst".to_string());
 
@@ -542,7 +542,7 @@ mod tests {
         // Given — `` `isolation <interp-isolation_>`_ `` in
         // `concurrent.interpreters.rst`, naming a label of the same page.
         let mut index = ProjectIndex::default();
-        index
+        names_mut(&mut index)
             .targets
             .insert(TargetName::new("interp-isolation"), "page.rst".to_string());
         let targets = collect(Vec::new(), &index);
@@ -563,7 +563,7 @@ mod tests {
     fn test_collect_keeps_this_documents_label_when_another_document_defines_it_too() {
         // Given — `setup` contested between this page and another.
         let mut index = ProjectIndex::default();
-        index.ambiguous_definitions.targets.insert(
+        names_mut(&mut index).ambiguous_definitions.targets.insert(
             TargetName::new("setup"),
             BTreeSet::from(["page.rst".to_string(), "other.rst".to_string()]),
         );
@@ -579,7 +579,7 @@ mod tests {
     fn test_collect_leaves_out_a_contested_label_this_document_does_not_claim() {
         // Given
         let mut index = ProjectIndex::default();
-        index.ambiguous_definitions.targets.insert(
+        names_mut(&mut index).ambiguous_definitions.targets.insert(
             TargetName::new("setup"),
             BTreeSet::from(["a.rst".to_string(), "b.rst".to_string()]),
         );

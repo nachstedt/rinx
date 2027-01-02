@@ -7,6 +7,7 @@
 //! resolves against, and that one inside an excluded block is absent from the
 //! index rather than resolving to something invisible.
 
+use crate::test_support::names_of;
 use rinx_analyzer as analyzer;
 use rinx_ast as ast;
 use rinx_parser as parser;
@@ -80,12 +81,12 @@ Guide
     // Then — nothing from the excluded branch is indexed, so a `:ref:` to it
     // is honestly broken rather than resolving to a page that never shows it.
     assert!(
-        !index
+        !names_of(&index)
             .targets
             .keys()
             .any(|name| name.as_str() == "pdf-only-steps"),
         "the excluded target reached the index: {:?}",
-        index.targets.keys().collect::<Vec<_>>()
+        names_of(&index).targets.keys().collect::<Vec<_>>()
     );
 }
 

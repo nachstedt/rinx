@@ -144,6 +144,16 @@ Until the issues named here are done, names are shared by the whole site, as bef
 - Entity tables, diagrams and `entity-update` see what such a reference sees. As a relation
   states no type, all entity types share one search (#1046).
 
+The index already keeps the names by namespace (#1056), though all are still in the unnamed
+one. `ProjectIndex::names` holds one `DefinedNames` per namespace, with its labels, terms,
+domain objects and equations, and a merge contests a name within its namespace only. A
+reference asks a `NamesView`, the names as seen from one namespace. What lists the names of the
+whole site, such as the search, reads each `DefinedNames`.
+
+The view answers for one name at a time. A search that tries several, such as the enclosing
+scopes and then the suffix of an object's name, has to try them all in one namespace before
+the next. Otherwise an exact match elsewhere would win over a suffix match of its own.
+
 ## Considered
 
 - *`external/extdocs+/a.html`, Bazel's name.* Least work, but an address that Bazel may

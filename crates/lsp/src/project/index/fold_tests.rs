@@ -3,6 +3,7 @@
 
 use super::test_support::*;
 use super::*;
+use crate::test_support::{names_of, seen};
 use rinx_ast::TargetName;
 
 #[test]
@@ -11,8 +12,7 @@ fn test_project_index_forgets_a_label_its_document_no_longer_defines() {
     let mut folder = folder();
     folder.record("a.rst".to_string(), labelled("a.rst", "setup"));
     assert!(
-        folder
-            .project_index()
+        names_of(folder.project_index())
             .targets
             .contains_key(&TargetName::new("setup"))
     );
@@ -22,8 +22,16 @@ fn test_project_index_forgets_a_label_its_document_no_longer_defines() {
 
     // Then
     let index = folder.project_index();
-    assert!(!index.targets.contains_key(&TargetName::new("setup")));
-    assert!(index.targets.contains_key(&TargetName::new("install")));
+    assert!(
+        !names_of(index)
+            .targets
+            .contains_key(&TargetName::new("setup"))
+    );
+    assert!(
+        names_of(index)
+            .targets
+            .contains_key(&TargetName::new("install"))
+    );
 }
 
 #[test]
@@ -40,9 +48,21 @@ fn test_record_scanned_keeps_a_more_recent_analysis() {
 
     // Then
     let index = folder.project_index();
-    assert!(index.targets.contains_key(&TargetName::new("edited")));
-    assert!(!index.targets.contains_key(&TargetName::new("saved")));
-    assert!(index.targets.contains_key(&TargetName::new("other")));
+    assert!(
+        names_of(index)
+            .targets
+            .contains_key(&TargetName::new("edited"))
+    );
+    assert!(
+        !names_of(index)
+            .targets
+            .contains_key(&TargetName::new("saved"))
+    );
+    assert!(
+        names_of(index)
+            .targets
+            .contains_key(&TargetName::new("other"))
+    );
     assert_eq!(folder.document_count(), 2);
 }
 
@@ -142,7 +162,7 @@ fn test_forget_drops_a_document_from_the_index() {
     folder.forget("a.rst");
 
     // Then
-    assert!(folder.project_index().targets.is_empty());
+    assert!(names_of(folder.project_index()).targets.is_empty());
     assert_eq!(folder.document_count(), 0);
     assert_ne!(folder.generation(), before);
 }
@@ -174,8 +194,16 @@ fn test_record_scanned_does_not_bring_back_a_forgotten_document() {
 
     // Then
     let index = folder.project_index();
-    assert!(!index.targets.contains_key(&TargetName::new("stale")));
-    assert!(index.targets.contains_key(&TargetName::new("other")));
+    assert!(
+        !names_of(index)
+            .targets
+            .contains_key(&TargetName::new("stale"))
+    );
+    assert!(
+        names_of(index)
+            .targets
+            .contains_key(&TargetName::new("other"))
+    );
 }
 
 #[test]
@@ -190,8 +218,16 @@ fn test_record_after_forget_lets_the_scan_keep_its_rule() {
 
     // Then — the newer analysis stays
     let index = folder.project_index();
-    assert!(index.targets.contains_key(&TargetName::new("recreated")));
-    assert!(!index.targets.contains_key(&TargetName::new("stale")));
+    assert!(
+        names_of(index)
+            .targets
+            .contains_key(&TargetName::new("recreated"))
+    );
+    assert!(
+        !names_of(index)
+            .targets
+            .contains_key(&TargetName::new("stale"))
+    );
 }
 
 #[test]
@@ -321,6 +357,10 @@ fn test_project_index_knows_the_search_page_as_the_settings_say() {
     let search = TargetName::new("search");
 
     // When / Then
-    assert!(with.project_index().special_page(&search).is_some());
-    assert!(without.project_index().special_page(&search).is_none());
+    assert!(seen(with.project_index()).special_page(&search).is_some());
+    assert!(
+        seen(without.project_index())
+            .special_page(&search)
+            .is_none()
+    );
 }

@@ -28,18 +28,18 @@ pub(crate) fn reference_target(
     if !inline.renders_as_link() {
         return None;
     }
-    let index = resolver.index;
+    let names = resolver.names;
     let doc_path = resolver.doc_path;
     match inline {
         InlineNode::Reference {
             target, inventory, ..
-        } => label_target(index, target, inventory, doc_path),
+        } => label_target(names, target, inventory, doc_path),
         InlineNode::DocReference {
             target, inventory, ..
-        } => doc_target(index, target, inventory, doc_path),
+        } => doc_target(names.index(), target, inventory, doc_path),
         InlineNode::TermReference {
             term, inventory, ..
-        } => term_target(index, term, inventory, doc_path),
+        } => term_target(names, term, inventory, doc_path),
         InlineNode::NumberReference {
             title,
             target,
@@ -52,10 +52,10 @@ pub(crate) fn reference_target(
                 link: *link,
                 span: *span,
             },
-            index,
+            names,
             &resolver.numbering,
         ),
-        InlineNode::EquationReference { label, .. } => equation_target(index, label),
+        InlineNode::EquationReference { label, .. } => equation_target(names, label),
         InlineNode::DomainObjectReference { .. }
         | InlineNode::OptionReference { .. }
         | InlineNode::AnyReference { .. } => {
@@ -67,7 +67,7 @@ pub(crate) fn reference_target(
         InlineNode::MarkdownLink(link) => {
             let links = MarkdownLinkResolver {
                 any: AnyResolver {
-                    index,
+                    names,
                     domains: &resolver.domains,
                     options: &resolver.options,
                 },
@@ -122,7 +122,7 @@ pub(crate) fn scoped_reference_target(
     if !inline.renders_as_link() {
         return None;
     }
-    let index = resolver.index;
+    let names = resolver.names;
     let doc_path = resolver.doc_path;
     match inline {
         InlineNode::DomainObjectReference {
@@ -174,7 +174,7 @@ pub(crate) fn scoped_reference_target(
                 format: *format,
             },
             &AnyResolver {
-                index,
+                names,
                 domains: &resolver.domains,
                 options: &resolver.options,
             },
@@ -187,6 +187,7 @@ pub(crate) fn scoped_reference_target(
 
 #[cfg(test)]
 mod tests {
+    use crate::test_support::names_mut;
     use rinx_ast::{
         Directive, Document, EntityId, InventorySelector, Node, ObjectName, ObjectType,
         PyObjectType, SectionId, StdObjectType, TargetName, TargetSearchOrder, TermName,
@@ -249,10 +250,10 @@ mod tests {
     fn test_reference_target_leads_a_label_to_its_section_title_and_anchor() {
         // Given
         let mut index = ProjectIndex::default();
-        index
+        names_mut(&mut index)
             .targets
             .insert(TargetName::new("install"), "setup.rst".to_string());
-        index
+        names_mut(&mut index)
             .target_titles
             .insert(TargetName::new("install"), "Installing".to_string());
 
@@ -368,7 +369,7 @@ mod tests {
     fn test_reference_target_has_none_for_a_reference_written_unlinked() {
         // Given — a label, which the `!` form does not look up
         let mut index = ProjectIndex::default();
-        index
+        names_mut(&mut index)
             .targets
             .insert(TargetName::new("setup"), "setup.rst".to_string());
         let reference = |link| rinx_ast::InlineNode::Reference {
@@ -388,7 +389,7 @@ mod tests {
     fn test_reference_target_leads_a_term_to_its_glossary_entry() {
         // Given
         let mut index = ProjectIndex::default();
-        index.glossary_terms.insert(
+        names_mut(&mut index).glossary_terms.insert(
             TermName::new("widget"),
             TermLocation::new("glossary.rst", "term-widget"),
         );
@@ -418,7 +419,7 @@ mod tests {
         // Given — a numbered section, which needs no `numfig`
         let mut index = ProjectIndex::default();
         let usage = SectionId::from_title("Usage");
-        index.numref_targets.insert(
+        names_mut(&mut index).numref_targets.insert(
             TargetName::new("usage"),
             NumrefTarget {
                 doc_path: "setup.rst".to_string(),
@@ -454,7 +455,7 @@ mod tests {
     fn test_reference_target_titles_an_equation_with_its_number() {
         // Given
         let mut index = ProjectIndex::default();
-        index.equations.insert(
+        names_mut(&mut index).equations.insert(
             TargetName::new("euler"),
             EquationLocation::new("math.rst", 3, "equation-euler"),
         );
@@ -482,7 +483,7 @@ mod tests {
         // Given — a bare name, resolvable only through the current module
         let function = ObjectType::Py(PyObjectType::Function);
         let mut index = ProjectIndex::default();
-        index.insert_domain_object(function, "pkg.run", "api.rst");
+        names_mut(&mut index).insert_domain_object(function, "pkg.run", "api.rst");
         let current_module = Node::directive(Directive::PyCurrentModule {
             module: Some("pkg".to_string()),
         });
@@ -515,7 +516,7 @@ mod tests {
         // Given
         let option = ObjectType::Std(StdObjectType::Cmdoption);
         let mut index = ProjectIndex::default();
-        index.insert_domain_object(option, "tool.-v", "cli.rst");
+        names_mut(&mut index).insert_domain_object(option, "tool.-v", "cli.rst");
         let program = Node::directive(Directive::StdProgram {
             name: Some("tool".to_string()),
         });
@@ -545,7 +546,7 @@ mod tests {
     fn test_reference_target_leads_an_any_reference_to_its_one_hit() {
         // Given
         let mut index = ProjectIndex::default();
-        index.glossary_terms.insert(
+        names_mut(&mut index).glossary_terms.insert(
             TermName::new("widget"),
             TermLocation::new("glossary.rst", "term-widget"),
         );
@@ -575,11 +576,11 @@ mod tests {
     fn test_reference_target_has_none_for_an_ambiguous_any_reference() {
         // Given — a label and a term of one name
         let mut index = ProjectIndex::default();
-        index.glossary_terms.insert(
+        names_mut(&mut index).glossary_terms.insert(
             TermName::new("widget"),
             TermLocation::new("glossary.rst", "term-widget"),
         );
-        index
+        names_mut(&mut index)
             .targets
             .insert(TargetName::new("widget"), "setup.rst".to_string());
         let reference = rinx_ast::InlineNode::AnyReference {
@@ -612,8 +613,10 @@ mod tests {
             },
         );
         let name = TargetName::new("REQ_001");
-        index.targets.insert(name.clone(), "reqs.rst".to_string());
-        index
+        names_mut(&mut index)
+            .targets
+            .insert(name.clone(), "reqs.rst".to_string());
+        names_mut(&mut index)
             .target_anchors
             .insert(name, rinx_ast::entity_anchor("REQ_001"));
         index
@@ -674,7 +677,9 @@ mod tests {
         // entity of that id
         let mut index = ProjectIndex::default();
         let name = TargetName::new("entity-x");
-        index.targets.insert(name.clone(), "setup.rst".to_string());
+        names_mut(&mut index)
+            .targets
+            .insert(name.clone(), "setup.rst".to_string());
 
         // When
         let found = target_of(&index, Vec::new(), label("entity-x"));

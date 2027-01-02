@@ -8,7 +8,7 @@ mod scope_tests;
 use std::fmt::Write as _;
 
 use rinx_ast::{InventorySelector, ObjectName, ObjectType};
-use rinx_index::DefinitionKey;
+use rinx_index::{DefinitionKey, NamesView};
 
 use super::external_link::write_external_link;
 use crate::link::LinkWriter;
@@ -119,7 +119,7 @@ pub(super) fn render_inline_domain_object_reference(
             let href = domain_object_href(matched_type, &qualified_name, target_doc_path, doc_path);
             let href_attr = html_escape::encode_double_quoted_attribute(&href);
             let title_attr =
-                module_title_attribute(resolver.index(), matched_type, &qualified_name);
+                module_title_attribute(resolver.names(), matched_type, &qualified_name);
             html.write_link(
                 format_args!("class=\"reference internal\" href=\"{href_attr}\"{title_attr}"),
                 &literal,
@@ -139,7 +139,7 @@ pub(super) fn render_inline_domain_object_reference(
         }
         DomainObjectResolution::NotFound => {
             render_unresolved(unresolved_kind(
-                resolver.index(),
+                resolver.names().index(),
                 &external_entry_types(object_type),
                 name,
                 inventory,
@@ -241,7 +241,7 @@ pub(super) fn domain_object_href(
 /// only the links `_make_module_refnode` builds. Shared by `:mod:` and by an
 /// `:any:` landing on a module, as Sphinx's `resolve_any_xref` shares it.
 pub(super) fn module_title_attribute(
-    index: &rinx_index::ProjectIndex,
+    names: NamesView<'_>,
     object_type: ObjectType,
     qualified_name: &str,
 ) -> String {
@@ -249,7 +249,7 @@ pub(super) fn module_title_attribute(
         return String::new();
     }
     let key = rinx_ast::ObjectName::new(qualified_name);
-    index.modules.get(&key).map_or_else(String::new, |entry| {
+    names.module(&key).map_or_else(String::new, |entry| {
         let title = module_link_title(key.as_str(), entry);
         format!(
             " title=\"{}\"",

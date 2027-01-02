@@ -50,8 +50,7 @@ impl<'a> EntityResolver<'a> {
         let Some(record) = self.index.entities.get(&id) else {
             return self
                 .index
-                .ambiguous_definitions
-                .entities
+                .contested_entities
                 .get(&id)
                 .map_or(EntityResolution::NotFound, |documents| {
                     EntityResolution::Contested(documents.iter().cloned().collect())

@@ -44,7 +44,7 @@ mod tests {
     #[test]
     fn test_process_search_page_renders_the_page_in_the_template() {
         // Given
-        let index = r#"{"targets":{},"document_titles":{},"search":true}"#;
+        let index = r#"{"names":{},"document_titles":{},"search":true}"#;
         let template = "{{ search.script }}:{{ body }}";
 
         // When

@@ -332,7 +332,7 @@ fn test_attributes_render_under_their_declared_labels() {
 fn test_an_entity_two_documents_declare_shows_what_each_wrote() {
     // Given — `REQ_001` is contested, so the index holds no record of it
     let mut index = index();
-    index.ambiguous_definitions.entities.insert(
+    index.contested_entities.insert(
         EntityId::new("REQ_001").unwrap(),
         ["specs/boot".to_string(), "specs/copy".to_string()].into(),
     );

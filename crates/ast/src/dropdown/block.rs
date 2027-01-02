@@ -42,7 +42,7 @@ pub struct Dropdown {
     /// [`Dropdown::DEFAULT_MARGIN_CLASSES`], not nothing.
     pub margin: Option<Spacing>,
     /// `:name:` — reuses [`TargetName`] like the image, table and math
-    /// directives do, so it registers in `ProjectIndex::targets` with no
+    /// directives do, so it registers in `DefinedNames::targets` with no
     /// conversion.
     pub name: Option<Named<TargetName>>,
     /// `:class-container:` — extra classes for the `<details>`.

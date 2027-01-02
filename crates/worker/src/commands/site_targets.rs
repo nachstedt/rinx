@@ -61,8 +61,8 @@ pub(super) fn document_paths(index: &ProjectIndex) -> Vec<&str> {
 /// Every glossary term, named as its glossary spells it.
 pub(super) fn terms(index: &ProjectIndex) -> impl Iterator<Item = SiteTarget<'_>> {
     index
-        .glossary_terms
-        .iter()
+        .names_by_namespace()
+        .flat_map(|(_, names)| &names.glossary_terms)
         .map(|(term, location)| SiteTarget {
             name: term.as_str(),
             doc_path: &location.doc_path,
@@ -75,19 +75,23 @@ pub(super) fn terms(index: &ProjectIndex) -> impl Iterator<Item = SiteTarget<'_>
 /// these names case-sensitively, so `PyObject_Malloc` and `PyObject_MALLOC`
 /// are two.
 pub(super) fn objects(index: &ProjectIndex) -> impl Iterator<Item = (ObjectType, SiteTarget<'_>)> {
-    index.domain_objects.iter().flat_map(|(name, types)| {
-        types.iter().map(move |(object_type, doc_path)| {
-            (
-                *object_type,
-                SiteTarget::object(*object_type, name.as_str(), doc_path),
-            )
+    index
+        .names_by_namespace()
+        .flat_map(|(_, names)| &names.domain_objects)
+        .flat_map(|(name, types)| {
+            types.iter().map(move |(object_type, doc_path)| {
+                (
+                    *object_type,
+                    SiteTarget::object(*object_type, name.as_str(), doc_path),
+                )
+            })
         })
-    })
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::test_support::names_mut;
     use rinx_ast::{CObjectType, PyObjectType, TermName};
     use rinx_index::TermLocation;
 
@@ -118,7 +122,7 @@ mod tests {
     fn test_terms_are_at_their_recorded_anchor() {
         // Given
         let mut index = ProjectIndex::default();
-        index.glossary_terms.insert(
+        names_mut(&mut index).glossary_terms.insert(
             TermName::new("GIL"),
             TermLocation::new("glossary.rst", "term-GIL"),
         );
@@ -134,8 +138,16 @@ mod tests {
     fn test_objects_lists_a_name_under_each_of_its_types() {
         // Given
         let mut index = ProjectIndex::default();
-        index.insert_domain_object(ObjectType::C(CObjectType::Function), "add", "c.rst");
-        index.insert_domain_object(ObjectType::C(CObjectType::Macro), "add", "m.rst");
+        names_mut(&mut index).insert_domain_object(
+            ObjectType::C(CObjectType::Function),
+            "add",
+            "c.rst",
+        );
+        names_mut(&mut index).insert_domain_object(
+            ObjectType::C(CObjectType::Macro),
+            "add",
+            "m.rst",
+        );
 
         // When
         let uris: Vec<String> = objects(&index).map(|(_, object)| object.uri()).collect();

@@ -88,6 +88,7 @@ fn render_destination(
 mod tests {
     use super::*;
     use crate::link::LinkState;
+    use crate::test_support::seen;
 
     #[test]
     fn test_render_inline_anonymous_hyperlink_reports_an_alias_of_a_duplicate_as_ambiguous() {
@@ -100,7 +101,7 @@ mod tests {
         let doc = rinx_ast::Document::new("page.rst".to_string(), vec![label(), label()]);
         let targets = DocumentHyperlinkTargets::collect(
             &doc,
-            &rinx_index::ProjectIndex::default(),
+            seen(&rinx_index::ProjectIndex::default()),
             &rinx_ast::DocumentAnchors::default(),
         );
         let span = Span::new(rinx_ast::Position::new(3, 1), rinx_ast::Position::new(3, 9));

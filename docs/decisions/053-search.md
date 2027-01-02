@@ -179,7 +179,7 @@ What becomes an entry:
 | index entry | `primary`, or `primary; subentry` | `index-…` | see below |
 
 An object or a glossary term two definitions claim is not in
-`ProjectIndex::domain_objects` or `glossary_terms` but in
+`DefinedNames::domain_objects` or `glossary_terms` but in
 `ambiguous_definitions`: a reference to it is ambiguous, but a reader searching
 for it wants to see every place. Both come from both. An entity whose id is
 claimed twice has no record left and is omitted. An entity's anchor is not

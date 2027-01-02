@@ -1,6 +1,7 @@
 //! Inline markup in a glossary term, end to end: Sphinx reads each term as
 //! inline text, shows it so, and names the term by the text without markup.
 
+use crate::test_support::names_of;
 use rinx_analyzer as analyzer;
 use rinx_entity::EntitySchema;
 use rinx_parser as parser;
@@ -155,6 +156,9 @@ fn test_two_terms_differing_only_in_markup_are_one_name() {
     );
 
     // Then
-    assert!(index.glossary_terms.is_empty());
-    assert_eq!(index.ambiguous_definitions.glossary_terms.len(), 1);
+    assert!(names_of(&index).glossary_terms.is_empty());
+    assert_eq!(
+        names_of(&index).ambiguous_definitions.glossary_terms.len(),
+        1
+    );
 }

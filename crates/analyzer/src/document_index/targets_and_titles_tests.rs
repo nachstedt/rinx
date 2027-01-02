@@ -3,6 +3,7 @@
 //! domain or scope handling.
 
 use super::*;
+use crate::test_support::{names_of, seen};
 use rinx_ast::{InlineNode, ObjectType, PyObjectType, TableSource, TargetSearchOrder, TermName};
 
 #[test]
@@ -59,9 +60,12 @@ fn test_analyze_populates_targets_for_target_nodes() {
     let index = analyze(&doc);
 
     // Then
-    assert_eq!(index.targets.len(), 1);
+    assert_eq!(names_of(&index).targets.len(), 1);
     assert_eq!(
-        index.targets.get(&TargetName::new("section-1")).unwrap(),
+        names_of(&index)
+            .targets
+            .get(&TargetName::new("section-1"))
+            .unwrap(),
         &"docs/my-file.rst".to_string()
     );
 }
@@ -176,9 +180,11 @@ fn test_analyze_registers_glossary_terms() {
     let index = analyze(&doc);
 
     // Then
-    assert_eq!(index.glossary_terms.len(), 1);
+    assert_eq!(names_of(&index).glossary_terms.len(), 1);
     assert_eq!(
-        index.glossary_terms.get(&TermName::new("environment")),
+        names_of(&index)
+            .glossary_terms
+            .get(&TermName::new("environment")),
         Some(&rinx_index::TermLocation::new(
             "glossary.rst",
             "term-environment"
@@ -207,9 +213,17 @@ fn test_analyze_registers_all_terms_in_multi_term_entry() {
     let index = analyze(&doc);
 
     // Then
-    assert_eq!(index.glossary_terms.len(), 2);
-    assert!(index.glossary_terms.contains_key(&TermName::new("term 1")));
-    assert!(index.glossary_terms.contains_key(&TermName::new("term 2")));
+    assert_eq!(names_of(&index).glossary_terms.len(), 2);
+    assert!(
+        names_of(&index)
+            .glossary_terms
+            .contains_key(&TermName::new("term 1"))
+    );
+    assert!(
+        names_of(&index)
+            .glossary_terms
+            .contains_key(&TermName::new("term 2"))
+    );
 }
 
 #[test]
@@ -241,7 +255,9 @@ fn test_analyze_registers_target_nested_in_table_cell() {
 
     // Then
     assert_eq!(
-        index.targets.get(&TargetName::new("nested-target")),
+        names_of(&index)
+            .targets
+            .get(&TargetName::new("nested-target")),
         Some(&"test.rst".to_string())
     );
 }
@@ -270,7 +286,9 @@ fn test_analyze_registers_list_table_name_as_target() {
 
     // Then
     assert_eq!(
-        index.targets.get(&TargetName::new("fruit-table")),
+        names_of(&index)
+            .targets
+            .get(&TargetName::new("fruit-table")),
         Some(&"test.rst".to_string())
     );
 }
@@ -298,7 +316,7 @@ fn test_analyze_list_table_without_name_registers_no_target() {
     let index = analyze(&doc);
 
     // Then
-    assert!(index.targets.is_empty());
+    assert!(names_of(&index).targets.is_empty());
 }
 
 #[test]
@@ -323,7 +341,9 @@ fn test_analyze_registers_table_directive_name_as_target() {
 
     // Then
     assert_eq!(
-        index.targets.get(&TargetName::new("wrapped-table")),
+        names_of(&index)
+            .targets
+            .get(&TargetName::new("wrapped-table")),
         Some(&"test.rst".to_string())
     );
 }
@@ -372,11 +392,11 @@ fn test_analyze_descends_into_table_directive_header_and_body_cells() {
 
     // Then
     assert_eq!(
-        index.targets.get(&TargetName::new("in-header")),
+        names_of(&index).targets.get(&TargetName::new("in-header")),
         Some(&"test.rst".to_string())
     );
     assert_eq!(
-        index.targets.get(&TargetName::new("in-body")),
+        names_of(&index).targets.get(&TargetName::new("in-body")),
         Some(&"test.rst".to_string())
     );
 }
@@ -411,7 +431,7 @@ fn test_analyze_registers_code_block_name_as_target() {
 
     // Then — a `:ref:` can reach it, exactly as it can reach a named table
     assert_eq!(
-        index.targets.get(&TargetName::new("my-code")),
+        names_of(&index).targets.get(&TargetName::new("my-code")),
         Some(&"test.rst".to_string())
     );
 }
@@ -425,7 +445,7 @@ fn test_analyze_code_block_without_name_registers_no_target() {
     let index = analyze(&doc);
 
     // Then
-    assert!(index.targets.is_empty());
+    assert!(names_of(&index).targets.is_empty());
 }
 
 /// An `.. image::` carrying `name`, with every other option left at its
@@ -455,7 +475,7 @@ fn test_analyze_registers_image_name_as_target() {
 
     // Then — a `:ref:` can reach it, exactly as it can reach a named table
     assert_eq!(
-        index.targets.get(&TargetName::new("the-logo")),
+        names_of(&index).targets.get(&TargetName::new("the-logo")),
         Some(&"test.rst".to_string())
     );
 }
@@ -469,7 +489,7 @@ fn test_analyze_image_without_name_registers_no_target() {
     let index = analyze(&doc);
 
     // Then
-    assert!(index.targets.is_empty());
+    assert!(names_of(&index).targets.is_empty());
 }
 
 #[test]
@@ -485,7 +505,7 @@ fn test_analyze_registers_figure_name_as_target() {
 
     // Then
     assert_eq!(
-        index.targets.get(&TargetName::new("the-figure")),
+        names_of(&index).targets.get(&TargetName::new("the-figure")),
         Some(&"test.rst".to_string())
     );
 }
@@ -511,7 +531,7 @@ fn test_analyze_indexes_targets_inside_a_figure_legend() {
 
     // Then
     assert_eq!(
-        index.targets.get(&TargetName::new("in-legend")),
+        names_of(&index).targets.get(&TargetName::new("in-legend")),
         Some(&"test.rst".to_string())
     );
 }
@@ -553,7 +573,7 @@ fn test_analyze_registers_a_diagram_name_as_target() {
 
     // Then
     assert_eq!(
-        index.targets.get(&TargetName::new("retry-flow")),
+        names_of(&index).targets.get(&TargetName::new("retry-flow")),
         Some(&"test.rst".to_string())
     );
 }
@@ -567,7 +587,7 @@ fn test_analyze_registers_nothing_for_an_unnamed_diagram() {
     let index = analyze(&doc);
 
     // Then
-    assert!(index.targets.is_empty());
+    assert!(names_of(&index).targets.is_empty());
 }
 
 #[test]
@@ -591,7 +611,9 @@ fn test_analyze_registers_a_diagram_name_nested_in_an_admonition() {
 
     // Then
     assert_eq!(
-        index.targets.get(&TargetName::new("nested-flow")),
+        names_of(&index)
+            .targets
+            .get(&TargetName::new("nested-flow")),
         Some(&"test.rst".to_string())
     );
 }
@@ -609,7 +631,9 @@ fn test_analyze_registers_entity_table_name_as_target() {
 
     // Then
     assert_eq!(
-        index.targets.get(&TargetName::new("every-requirement")),
+        names_of(&index)
+            .targets
+            .get(&TargetName::new("every-requirement")),
         Some(&"test.rst".to_string())
     );
 }
@@ -624,7 +648,7 @@ fn test_analyze_registers_nothing_for_an_unnamed_entity_table() {
     let index = analyze(&doc);
 
     // Then
-    assert!(index.targets.is_empty());
+    assert!(names_of(&index).targets.is_empty());
 }
 
 #[test]
@@ -640,7 +664,9 @@ fn test_analyze_registers_dropdown_name_as_target() {
 
     // Then
     assert_eq!(
-        index.targets.get(&TargetName::new("the-dropdown")),
+        names_of(&index)
+            .targets
+            .get(&TargetName::new("the-dropdown")),
         Some(&"test.rst".to_string())
     );
 }
@@ -666,7 +692,9 @@ fn test_analyze_indexes_targets_inside_a_dropdown_body() {
 
     // Then
     assert_eq!(
-        index.targets.get(&TargetName::new("in-dropdown")),
+        names_of(&index)
+            .targets
+            .get(&TargetName::new("in-dropdown")),
         Some(&"test.rst".to_string())
     );
 }
@@ -696,7 +724,7 @@ fn test_analyze_registers_contents_name_as_target() {
 
     // Then — a `:ref:` can reach it, exactly as it can reach a named toctree
     assert_eq!(
-        index.targets.get(&TargetName::new("main-toc")),
+        names_of(&index).targets.get(&TargetName::new("main-toc")),
         Some(&"test.rst".to_string())
     );
 }
@@ -710,7 +738,7 @@ fn test_analyze_contents_without_name_registers_no_target() {
     let index = analyze(&doc);
 
     // Then
-    assert!(index.targets.is_empty());
+    assert!(names_of(&index).targets.is_empty());
 }
 
 #[test]
@@ -801,7 +829,7 @@ fn test_analyze_registers_a_flowcharts_name_as_a_target() {
 
     // Then — a picture is a cross-reference target like any other
     assert!(
-        index
+        names_of(&index)
             .targets
             .contains_key(&TargetName::new("requirement-flow"))
     );
@@ -829,7 +857,7 @@ fn test_analyze_registers_a_sequence_diagrams_name_as_a_target() {
 
     // Then — a picture is a cross-reference target like any other
     assert!(
-        index
+        names_of(&index)
             .targets
             .contains_key(&TargetName::new("startup-sequence"))
     );
@@ -856,7 +884,7 @@ fn test_analyze_registers_a_bar_charts_name_as_a_target() {
 
     // Then — a chart is a cross-reference target like any other picture
     assert!(
-        index
+        names_of(&index)
             .targets
             .contains_key(&TargetName::new("authors-chart"))
     );
@@ -895,7 +923,9 @@ fn test_analyze_records_the_title_of_the_heading_a_target_labels() {
 
     // Then
     assert_eq!(
-        index.target_titles.get(&TargetName::new("install")),
+        names_of(&index)
+            .target_titles
+            .get(&TargetName::new("install")),
         Some(&"Installing".to_string())
     );
 }
@@ -913,11 +943,15 @@ fn test_analyze_gives_every_chained_target_the_heading_title() {
 
     // Then
     assert_eq!(
-        index.target_titles.get(&TargetName::new("install")),
+        names_of(&index)
+            .target_titles
+            .get(&TargetName::new("install")),
         Some(&"Installing".to_string())
     );
     assert_eq!(
-        index.target_titles.get(&TargetName::new("setup")),
+        names_of(&index)
+            .target_titles
+            .get(&TargetName::new("setup")),
         Some(&"Installing".to_string())
     );
 }
@@ -942,7 +976,9 @@ fn test_analyze_records_a_title_across_an_internal_anonymous_target() {
 
     // Then
     assert_eq!(
-        index.target_titles.get(&TargetName::new("install")),
+        names_of(&index)
+            .target_titles
+            .get(&TargetName::new("install")),
         Some(&"Installing".to_string())
     );
 }
@@ -963,7 +999,7 @@ fn test_analyze_records_no_title_for_a_target_labelling_a_paragraph() {
     let index = analyze(&doc);
 
     // Then
-    assert!(index.target_titles.is_empty());
+    assert!(names_of(&index).target_titles.is_empty());
 }
 
 #[test]
@@ -978,7 +1014,7 @@ fn test_analyze_records_no_title_across_a_comment() {
     let index = analyze(&doc);
 
     // Then
-    assert!(index.target_titles.is_empty());
+    assert!(names_of(&index).target_titles.is_empty());
 }
 
 #[test]
@@ -1002,7 +1038,7 @@ fn test_analyze_records_no_title_for_an_external_hyperlink_target() {
     let index = analyze(&doc);
 
     // Then
-    assert!(index.target_titles.is_empty());
+    assert!(names_of(&index).target_titles.is_empty());
 }
 
 #[test]
@@ -1028,7 +1064,7 @@ fn test_analyze_leaves_an_external_hyperlink_target_out_of_the_index() {
 
     // Then
     assert_eq!(
-        index
+        names_of(&index)
             .targets
             .keys()
             .map(TargetName::as_str)
@@ -1054,7 +1090,9 @@ fn test_analyze_records_the_title_of_a_heading_labelled_inside_a_directive_body(
 
     // Then
     assert_eq!(
-        index.target_titles.get(&TargetName::new("inner")),
+        names_of(&index)
+            .target_titles
+            .get(&TargetName::new("inner")),
         Some(&"Inner".to_string())
     );
 }
@@ -1080,7 +1118,7 @@ fn test_analyze_records_a_figure_caption_for_the_label_above_it() {
 
     // Then
     assert_eq!(
-        index.target_titles.get(&TargetName::new("logo")),
+        names_of(&index).target_titles.get(&TargetName::new("logo")),
         Some(&"The logo".to_string())
     );
 }
@@ -1098,7 +1136,9 @@ fn test_analyze_records_a_figure_caption_for_its_own_name() {
 
     // Then
     assert_eq!(
-        index.target_titles.get(&TargetName::new("logo-figure")),
+        names_of(&index)
+            .target_titles
+            .get(&TargetName::new("logo-figure")),
         Some(&"The logo".to_string())
     );
 }
@@ -1115,7 +1155,7 @@ fn test_analyze_records_no_title_for_a_figure_without_a_caption() {
     let index = analyze(&doc);
 
     // Then
-    assert!(index.target_titles.is_empty());
+    assert!(names_of(&index).target_titles.is_empty());
 }
 
 #[test]
@@ -1143,11 +1183,15 @@ fn test_analyze_records_a_table_title_for_its_label_and_name() {
 
     // Then
     assert_eq!(
-        index.target_titles.get(&TargetName::new("sizes")),
+        names_of(&index)
+            .target_titles
+            .get(&TargetName::new("sizes")),
         Some(&"Sizes".to_string())
     );
     assert_eq!(
-        index.target_titles.get(&TargetName::new("sizes-table")),
+        names_of(&index)
+            .target_titles
+            .get(&TargetName::new("sizes-table")),
         Some(&"Sizes".to_string())
     );
 }
@@ -1170,7 +1214,9 @@ fn test_analyze_records_a_code_block_caption_for_its_name() {
 
     // Then
     assert_eq!(
-        index.target_titles.get(&TargetName::new("my-code")),
+        names_of(&index)
+            .target_titles
+            .get(&TargetName::new("my-code")),
         Some(&"example.py".to_string())
     );
 }
@@ -1197,8 +1243,8 @@ fn test_analyze_records_an_entity_anchor_for_its_target() {
 
     // Then
     let name = TargetName::new("REQ_001");
-    assert!(index.targets.contains_key(&name));
-    assert_eq!(index.target_anchor(&name), "entity-REQ_001");
+    assert!(names_of(&index).targets.contains_key(&name));
+    assert_eq!(seen(&index).target_anchor(&name), "entity-REQ_001");
 }
 
 #[test]
@@ -1230,8 +1276,11 @@ fn test_analyze_records_the_anchor_of_a_label_a_section_has_the_id_of() {
     let index = analyze(&doc);
 
     // Then
-    assert_eq!(index.target_anchor(&TargetName::new("setup")), "setup-1");
-    assert_eq!(index.target_anchors.len(), 1);
+    assert_eq!(
+        seen(&index).target_anchor(&TargetName::new("setup")),
+        "setup-1"
+    );
+    assert_eq!(names_of(&index).target_anchors.len(), 1);
 }
 
 #[test]
@@ -1251,12 +1300,20 @@ fn test_analyze_contests_a_label_its_document_defines_twice() {
     let index = analyze(&doc);
 
     // Then
-    assert!(!index.targets.contains_key(&TargetName::new("intro")));
+    assert!(
+        !names_of(&index)
+            .targets
+            .contains_key(&TargetName::new("intro"))
+    );
     assert_eq!(
-        index.ambiguous_definitions.targets[&TargetName::new("intro")],
+        names_of(&index).ambiguous_definitions.targets[&TargetName::new("intro")],
         std::collections::BTreeSet::from(["page.rst".to_string()])
     );
-    assert!(index.targets.contains_key(&TargetName::new("other")));
+    assert!(
+        names_of(&index)
+            .targets
+            .contains_key(&TargetName::new("other"))
+    );
 }
 
 #[test]
@@ -1271,9 +1328,9 @@ fn test_analyze_contests_a_label_and_a_name_alike() {
     let index = analyze(&doc);
 
     // Then
-    assert!(index.targets.is_empty());
+    assert!(names_of(&index).targets.is_empty());
     assert!(
-        index
+        names_of(&index)
             .ambiguous_definitions
             .targets
             .contains_key(&TargetName::new("results"))
@@ -1297,7 +1354,10 @@ fn test_analyze_registers_a_label_inside_a_block_quote() {
     let index = analyze(&doc);
 
     // Then
-    assert_eq!(index.targets[&TargetName::new("quoted")], "page.rst");
+    assert_eq!(
+        names_of(&index).targets[&TargetName::new("quoted")],
+        "page.rst"
+    );
 }
 
 #[test]
@@ -1323,14 +1383,17 @@ fn test_analyze_records_a_title_across_directives_without_an_element() {
     ] {
         let index = index_of(directive);
         assert_eq!(
-            index.target_titles.get(&sec).map(String::as_str),
+            names_of(&index).target_titles.get(&sec).map(String::as_str),
             Some("The Section"),
             "{directive}"
         );
-        assert!(index.numref_targets.contains_key(&sec), "{directive}");
+        assert!(
+            names_of(&index).numref_targets.contains_key(&sec),
+            "{directive}"
+        );
     }
     assert!(
-        !index_of(".. highlight:: c")
+        !names_of(&index_of(".. highlight:: c"))
             .target_titles
             .contains_key(&sec)
     );
@@ -1348,7 +1411,7 @@ fn test_a_rubric_titles_its_name_and_the_target_above_it() {
     // Then
     for name in ["above", "own"] {
         assert_eq!(
-            index
+            names_of(&index)
                 .target_titles
                 .get(&TargetName::new(name))
                 .map(String::as_str),
@@ -1374,7 +1437,7 @@ fn test_a_diagram_caption_titles_its_name() {
 
     // Then
     assert_eq!(
-        index
+        names_of(&index)
             .target_titles
             .get(&TargetName::new("retry-flow"))
             .map(String::as_str),

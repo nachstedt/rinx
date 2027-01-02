@@ -4,6 +4,7 @@
 //! the top level.
 
 use super::*;
+use crate::test_support::{names_mut, names_of};
 use rinx_ast::{
     DescriptionFlags, DocumentAnchors, DomainObjectBody, GlossaryEntry, GlossaryTerm, InlineNode,
     NonEmptyVector, ObjectName, ObjectType, OptionListItem, OptionSpec, PyObjectType, TermName,
@@ -34,7 +35,7 @@ fn block_quote(content: Vec<Node>) -> Node {
 
 /// Where `index` records the `py:data` object `name` as defined.
 fn py_data_document<'a>(index: &'a ProjectIndex, name: &str) -> Option<&'a String> {
-    index
+    names_of(index)
         .domain_objects
         .get(&ObjectName::new(name))?
         .get(&ObjectType::Py(PyObjectType::Data))
@@ -103,7 +104,11 @@ fn test_analyze_indexes_a_domain_object_inside_a_glossary_definition() {
     let index = analyze(&doc);
 
     // Then — the term and the object it defines are both indexed.
-    assert!(index.glossary_terms.contains_key(&TermName::new("term")));
+    assert!(
+        names_of(&index)
+            .glossary_terms
+            .contains_key(&TermName::new("term"))
+    );
     assert_eq!(
         py_data_document(&index, "IN_GLOSSARY"),
         Some(&"page.rst".to_string())
@@ -158,7 +163,7 @@ fn test_analyze_records_the_title_of_a_figure_labelled_inside_a_block_quote() {
 
     // Then
     assert_eq!(
-        index.target_titles.get(&TargetName::new("logo")),
+        names_of(&index).target_titles.get(&TargetName::new("logo")),
         Some(&"The logo".to_string())
     );
 }
@@ -196,6 +201,7 @@ fn test_index_node_records_what_a_node_itself_defines() {
     let nodes = vec![py_data("OWN")];
     let scopes = DocumentScopes::of(&nodes);
     let mut index = ProjectIndex::default();
+    let mut names = DefinedNames::default();
     let mut spans = DefinitionSpans::new(None);
 
     // When
@@ -203,10 +209,12 @@ fn test_index_node_records_what_a_node_itself_defines() {
         &nodes[0],
         "page.rst",
         &mut index,
+        &mut names,
         &mut spans,
         &scopes,
         &DocumentAnchors::of(&nodes),
     );
+    *names_mut(&mut index) = names;
 
     // Then
     assert_eq!(
@@ -221,6 +229,7 @@ fn test_index_node_leaves_a_containers_children_to_index_nodes() {
     let nodes = vec![block_quote(vec![py_data("NESTED")])];
     let scopes = DocumentScopes::of(&nodes);
     let mut index = ProjectIndex::default();
+    let mut names = DefinedNames::default();
     let mut spans = DefinitionSpans::new(None);
 
     // When
@@ -228,11 +237,12 @@ fn test_index_node_leaves_a_containers_children_to_index_nodes() {
         &nodes[0],
         "page.rst",
         &mut index,
+        &mut names,
         &mut spans,
         &scopes,
         &DocumentAnchors::of(&nodes),
     );
 
     // Then
-    assert!(index.domain_objects.is_empty());
+    assert!(names.domain_objects.is_empty());
 }

@@ -2,7 +2,7 @@
 
 use super::RefText;
 use rinx_ast::{InventorySelector, TermName};
-use rinx_index::{DefinitionKey, ProjectIndex, TermLocation, TermLookup};
+use rinx_index::{DefinitionKey, NamesView, TermLocation, TermLookup};
 
 use super::external_link::write_external_link;
 use crate::link::LinkWriter;
@@ -19,7 +19,7 @@ pub(super) fn render_inline_term_reference(
     html: &mut LinkWriter<'_>,
     reference: RefText<'_>,
     inventory: &InventorySelector,
-    index: &ProjectIndex,
+    names: NamesView<'_>,
     doc_path: &str,
     broken_links: &mut Vec<BrokenLink>,
 ) {
@@ -40,7 +40,7 @@ pub(super) fn render_inline_term_reference(
         html.push_str(&inner);
         return;
     }
-    match resolve_term(index, term, inventory) {
+    match resolve_term(names, term, inventory) {
         TermResolution::Local(_, location) => {
             let href = term_href(location, doc_path);
             let href_attr = html_escape::encode_double_quoted_attribute(&href);
@@ -76,12 +76,12 @@ enum TermResolution<'a> {
 /// Resolves the glossary term `term` against this site, then — when no
 /// glossary of it defines the term — against the other sites' inventories.
 fn resolve_term<'a>(
-    index: &'a ProjectIndex,
+    names: NamesView<'a>,
     term: &str,
     inventory: &InventorySelector,
 ) -> TermResolution<'a> {
     let local = if inventory.allows_local() {
-        index.find_term(term)
+        names.find_term(term)
     } else {
         TermLookup::Missing
     };
@@ -101,10 +101,10 @@ fn resolve_term<'a>(
         }
         TermLookup::Missing => {
             let entry_types = InventoryEntryTypes::only(TERM_ENTRY_TYPE);
-            resolve_external(index, &entry_types, term, inventory).map_or_else(
+            resolve_external(names.index(), &entry_types, term, inventory).map_or_else(
                 || {
                     TermResolution::Unresolved(unresolved_kind(
-                        index,
+                        names.index(),
                         &entry_types,
                         term,
                         inventory,
@@ -120,12 +120,12 @@ fn resolve_term<'a>(
 /// Where the `:term:` to `term`, written in the page at `doc_path`, leads —
 /// `None` when [`render_inline_term_reference`] would draw it broken.
 pub(super) fn term_target(
-    index: &ProjectIndex,
+    names: NamesView<'_>,
     term: &str,
     inventory: &InventorySelector,
     doc_path: &str,
 ) -> Option<ReferenceTarget> {
-    match resolve_term(index, term, inventory) {
+    match resolve_term(names, term, inventory) {
         TermResolution::Local(name, location) => Some(term_reference_target(name, location)),
         TermResolution::External(hit) => Some(ReferenceTarget::external(
             None,
@@ -161,6 +161,8 @@ pub(super) fn term_href(location: &TermLocation, doc_path: &str) -> String {
 mod tests {
     use super::*;
     use crate::link::LinkState;
+    use crate::test_support::{names_mut, seen};
+    use rinx_index::ProjectIndex;
 
     #[test]
     fn test_render_inline_term_reference_links_a_term_another_site_defines() {
@@ -179,7 +181,7 @@ mod tests {
                 span: None,
             },
             &rinx_ast::InventorySelector::Any,
-            &index,
+            seen(&index),
             "index.rst",
             &mut broken_links,
         );
@@ -198,7 +200,7 @@ mod tests {
     fn test_render_inline_term_reference_resolved_with_css_classes() {
         // Given
         let mut index = ProjectIndex::default();
-        index.glossary_terms.insert(
+        names_mut(&mut index).glossary_terms.insert(
             TermName::new("widget"),
             TermLocation::new("glossary.rst", "term-widget"),
         );
@@ -215,7 +217,7 @@ mod tests {
                 span: None,
             },
             &rinx_ast::InventorySelector::Any,
-            &index,
+            seen(&index),
             "doc.rst",
             &mut broken_links,
         );
@@ -244,7 +246,7 @@ mod tests {
                 span: None,
             },
             &rinx_ast::InventorySelector::Any,
-            &index,
+            seen(&index),
             "doc.rst",
             &mut broken_links,
         );
@@ -267,7 +269,7 @@ mod tests {
     fn test_render_inline_term_reference_resolves_cross_directory_path() {
         // Given — document is two levels deep, glossary at root
         let mut index = ProjectIndex::default();
-        index.glossary_terms.insert(
+        names_mut(&mut index).glossary_terms.insert(
             TermName::new("api"),
             TermLocation::new("reference/glossary.rst", "term-api"),
         );
@@ -284,7 +286,7 @@ mod tests {
                 span: None,
             },
             &rinx_ast::InventorySelector::Any,
-            &index,
+            seen(&index),
             "guide/intro.rst",
             &mut broken_links,
         );
@@ -298,7 +300,7 @@ mod tests {
     fn test_render_inline_term_reference_custom_display_differs_from_term() {
         // Given
         let mut index = ProjectIndex::default();
-        index.glossary_terms.insert(
+        names_mut(&mut index).glossary_terms.insert(
             TermName::new("environment"),
             TermLocation::new("glossary.rst", "term-environment"),
         );
@@ -315,7 +317,7 @@ mod tests {
                 span: None,
             },
             &rinx_ast::InventorySelector::Any,
-            &index,
+            seen(&index),
             "doc.rst",
             &mut broken_links,
         );

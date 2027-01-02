@@ -75,7 +75,7 @@ too.
 directives* per document, and letting both count would put two disagreeing sets
 of numbers on one page. `convert_with_local_state` is called instead, and
 `DocumentAnchors` of `rinx_ast` assigns the numbers with the ids. The analyzer
-stores those of labelled equations in `ProjectIndex::equations` so a
+stores those of labelled equations in `DefinedNames::equations` so a
 cross-document `:eq:` can read them. The
 equation's `id` is stored beside the number: it depends on the page's other
 equations (`a_b` and `a b` ask for one id), so a link cannot derive it from the

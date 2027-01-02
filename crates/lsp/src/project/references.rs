@@ -451,6 +451,7 @@ fn span_path(span: Span, path: &Path, uses: &DocumentUses, source_root: &Path) -
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::test_support::names_mut;
     use rinx_ast::{FileId, TargetName};
 
     fn id(text: &str) -> EntityId {
@@ -467,7 +468,7 @@ mod tests {
     /// An index holding the label `install` in `setup.rst`.
     fn index() -> ProjectIndex {
         let mut index = ProjectIndex::default();
-        index
+        names_mut(&mut index)
             .targets
             .insert(TargetName::new("install"), "setup.rst".to_string());
         index

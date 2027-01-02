@@ -406,7 +406,7 @@ fn render_cross_reference(
                     span: *span,
                     inventory,
                 },
-                ctx.index,
+                ctx.names,
                 ctx.doc_path,
                 ctx.broken_links,
             );
@@ -439,7 +439,7 @@ fn render_cross_reference(
                     format: *format,
                 },
                 &AnyResolver {
-                    index: ctx.index,
+                    names: ctx.names,
                     domains: ctx.domain_resolver,
                     options: ctx.option_resolver,
                 },
@@ -535,7 +535,7 @@ fn render_indexed_cross_reference(
                     span: *span,
                 },
                 inventory,
-                ctx.index,
+                ctx.names,
                 ctx.doc_path,
                 ctx.broken_links,
             );
@@ -577,7 +577,7 @@ fn render_indexed_cross_reference(
                     link: *link,
                     span: *span,
                 },
-                ctx.index,
+                ctx.names,
                 ctx.doc_path,
                 ctx.broken_links,
             );

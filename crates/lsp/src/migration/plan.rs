@@ -164,7 +164,9 @@ pub fn plan_migration(project: &mut Project, options: &MigrationOptions) -> Opti
     };
     let conf = conf.clone();
     let index = project.project_index();
-    let py_modules = !index.modules.is_empty();
+    let py_modules = index
+        .names_by_namespace()
+        .any(|(_, names)| !names.modules.is_empty());
     // The files that plain Markdown links lead to: such a link says nothing of
     // whether it means a document or a file, which the index knows.
     let linked_files = index.linked_files.clone();

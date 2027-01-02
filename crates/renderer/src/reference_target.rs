@@ -8,9 +8,9 @@
 //! A `.. toctree::` entry is answered from the toctree's own expansion
 //! (`nav/expand.rs`), so it leads where the page's navigation links.
 
-use rinx_ast::{Document, EntityId, InlineNode, TocEntry};
+use rinx_ast::{Document, EntityId, InlineNode, Namespace, TocEntry};
 use rinx_entity::EntitySchema;
-use rinx_index::{DefinitionKey, ExternalInventory, ExternalTarget, ProjectIndex};
+use rinx_index::{DefinitionKey, ExternalInventory, ExternalTarget, NamesView, ProjectIndex};
 use rinx_scope::DocumentScopes;
 
 use crate::config::SiteConfig;
@@ -113,6 +113,7 @@ impl ReferenceTarget {
 /// the one rendering that page would give.
 pub struct ReferenceResolver<'a> {
     pub(crate) index: &'a ProjectIndex,
+    pub(crate) names: NamesView<'a>,
     pub(crate) doc_path: &'a str,
     pub(crate) domains: DomainObjectResolver<'a>,
     pub(crate) options: OptionResolver<'a>,
@@ -132,15 +133,17 @@ impl<'a> ReferenceResolver<'a> {
         config: &'a SiteConfig,
         schema: &'a EntitySchema,
     ) -> Self {
+        let names = index.names_seen_from(&Namespace::UNNAMED);
         Self {
             index,
+            names,
             doc_path: &doc.path,
-            domains: DomainObjectResolver::new(index),
-            options: OptionResolver::new(index),
+            domains: DomainObjectResolver::new(names),
+            options: OptionResolver::new(names),
             entities: EntityResolver::new(index, schema),
             numbering: Numbering::new(doc, index, config),
             scopes: DocumentScopes::of(&doc.nodes),
-            places: LinkPlaces::new(index, Some(doc)),
+            places: LinkPlaces::new(names, Some(doc)),
         }
     }
 
@@ -233,6 +236,7 @@ fn renamed(reference: &InlineNode, target: &str) -> Option<InlineNode> {
 
 #[cfg(test)]
 mod tests {
+    use crate::test_support::names_mut;
     use rinx_ast::{
         Directive, InventorySelector, Node, ObjectType, PyObjectType, TargetName, TargetSearchOrder,
     };
@@ -279,7 +283,11 @@ mod tests {
     fn test_resolve_as_resolves_another_name_in_the_reference_s_scope() {
         // Given — `run` is `pkg.run` only inside module `pkg`
         let mut index = ProjectIndex::default();
-        index.insert_domain_object(ObjectType::Py(PyObjectType::Function), "pkg.run", "api.rst");
+        names_mut(&mut index).insert_domain_object(
+            ObjectType::Py(PyObjectType::Function),
+            "pkg.run",
+            "api.rst",
+        );
         let doc = in_module_pkg(function_reference("x"));
         let config = SiteConfig::default();
         let resolver = ReferenceResolver::new(&doc, &index, &config, EntitySchema::empty_ref());
@@ -298,7 +306,7 @@ mod tests {
     fn test_resolve_as_asks_a_markdown_link_of_its_kind() {
         // Given
         let mut index = ProjectIndex::default();
-        index
+        names_mut(&mut index)
             .targets
             .insert(TargetName::new("install"), "setup.md".to_string());
         index.documents.insert("setup.md".to_string());
@@ -329,7 +337,7 @@ mod tests {
     fn test_resolve_as_resolves_a_label_reference_built_for_the_question() {
         // Given — a reference no document holds
         let mut index = ProjectIndex::default();
-        index
+        names_mut(&mut index)
             .targets
             .insert(TargetName::new("install"), "setup.rst".to_string());
         let doc = Document::new("guide.rst".to_string(), Vec::new());

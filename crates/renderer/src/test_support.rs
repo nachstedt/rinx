@@ -2,9 +2,13 @@
 //! resolvers under `resolution/` and the role renderers under `inline/` both
 //! need a project index that links into another site.
 
+use rinx_ast::Namespace;
 use rinx_entity::EntitySchema;
-use rinx_index::{ExternalInventory, ProjectIndex, UnprefixedEntry, UnprefixedTypes};
+use rinx_index::{
+    DefinedNames, ExternalInventory, NamesView, ProjectIndex, UnprefixedEntry, UnprefixedTypes,
+};
 use rinx_inventory::{EntryType, Inventory, InventoryEntry, InventoryName};
+use std::sync::LazyLock;
 
 /// The types `entries` list, as `unprefixed_types` in a `rinx.toml` would.
 pub(crate) fn unprefixed_types(entries: &[&str]) -> UnprefixedTypes {
@@ -64,4 +68,22 @@ pub(crate) fn index_linking_into_python() -> ProjectIndex {
         unprefixed_types: unprefixed_types(&["py", "std"]),
         ..ProjectIndex::default()
     }
+}
+
+/// The names that what sets no namespace defines, to add to them.
+pub(crate) fn names_mut(index: &mut ProjectIndex) -> &mut DefinedNames {
+    index.names_mut(&Namespace::UNNAMED)
+}
+
+/// The names that what sets no namespace defines, none in an index of nothing.
+pub(crate) fn names_of(index: &ProjectIndex) -> &DefinedNames {
+    static NONE: LazyLock<DefinedNames> = LazyLock::new(DefinedNames::default);
+    let mut defined = index.names_by_namespace();
+    let unnamed = defined.find(|(namespace, _)| **namespace == Namespace::UNNAMED);
+    unnamed.map_or(&NONE, |(_, names)| names)
+}
+
+/// The names that a reference finds from where no namespace is set.
+pub(crate) fn seen(index: &ProjectIndex) -> NamesView<'_> {
+    index.names_seen_from(&Namespace::UNNAMED)
 }

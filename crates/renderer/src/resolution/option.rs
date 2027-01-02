@@ -1,7 +1,7 @@
 //! Resolving a `:option:` cross-reference against the project index.
 //!
 //! Kept apart from [`super::domain_object`] even though both ultimately
-//! read `ProjectIndex::domain_objects`: that resolver's whole design is built
+//! read `DefinedNames::domain_objects`: that resolver's whole design is built
 //! around `rinx_scope::Scope`'s per-domain tiered candidate lists
 //! (`Scope::reference_candidates`) and `ObjectType::role_alias_candidates`,
 //! neither of which `:option:` uses. `:option:` resolution is instead a
@@ -40,7 +40,7 @@
 //! 4. Otherwise: unresolved.
 
 use rinx_ast::{InventorySelector, ObjectName, ObjectType, StdObjectType};
-use rinx_index::ProjectIndex;
+use rinx_index::NamesView;
 
 use super::case_folded::CaseFoldedNames;
 use super::external::OPTION_ENTRY_TYPE;
@@ -65,18 +65,18 @@ pub(crate) enum OptionResolution<'a> {
     NotFound,
 }
 
-/// Resolves `:option:` references against one [`ProjectIndex`].
+/// Resolves `:option:` references against one [`NamesView`].
 pub(crate) struct OptionResolver<'a> {
-    index: &'a ProjectIndex,
+    names: NamesView<'a>,
     /// Lazily derived: only a reference that missed asks it.
     case_folded: CaseFoldedNames<'a>,
 }
 
 impl<'a> OptionResolver<'a> {
-    pub(crate) fn new(index: &'a ProjectIndex) -> Self {
+    pub(crate) fn new(names: NamesView<'a>) -> Self {
         Self {
-            index,
-            case_folded: CaseFoldedNames::new(index),
+            names,
+            case_folded: CaseFoldedNames::new(names),
         }
     }
 
@@ -153,7 +153,7 @@ impl<'a> OptionResolver<'a> {
         let entry_types = InventoryEntryTypes::only(OPTION_ENTRY_TYPE);
         external_candidates(ambient_program, target)
             .iter()
-            .find_map(|name| resolve_external(self.index, &entry_types, name, selector))
+            .find_map(|name| resolve_external(self.names.index(), &entry_types, name, selector))
     }
 
     /// What a reference that [`Self::resolve`] found nothing for is reported
@@ -170,7 +170,15 @@ impl<'a> OptionResolver<'a> {
         };
         external_candidates(ambient_program, target)
             .iter()
-            .map(|name| unresolved_kind(self.index, &entry_types, name, selector, missed.clone()))
+            .map(|name| {
+                unresolved_kind(
+                    self.names.index(),
+                    &entry_types,
+                    name,
+                    selector,
+                    missed.clone(),
+                )
+            })
             .find(|kind| *kind != missed)
             .unwrap_or(missed)
     }
@@ -180,20 +188,12 @@ impl<'a> OptionResolver<'a> {
     fn lookup(&self, qualified_name: String) -> Option<OptionResolution<'a>> {
         let object_type = ObjectType::Std(StdObjectType::Cmdoption);
         let name = ObjectName::new(&qualified_name);
-        if let Some(documents) = self
-            .index
-            .ambiguous_definitions
-            .domain_object(&name, object_type)
-        {
+        if let Some(documents) = self.names.contested_object(&name, &[object_type]) {
             return Some(OptionResolution::Contested {
                 documents: documents.iter().cloned().collect(),
             });
         }
-        let doc_path = self
-            .index
-            .domain_objects
-            .get(&name)
-            .and_then(|entries| entries.get(&object_type))?;
+        let (_, doc_path) = self.names.object(&name, &[object_type])?;
         Some(OptionResolution::Resolved {
             qualified_name,
             doc_path,
@@ -248,6 +248,8 @@ fn local_candidates(ambient_program: Option<&str>, target: &str) -> Vec<String> 
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::test_support::{names_mut, seen};
+    use rinx_index::ProjectIndex;
 
     #[test]
     fn test_local_candidates_tries_ambient_program_then_bare_then_peeled_programs() {
@@ -287,7 +289,7 @@ mod tests {
     fn test_resolve_finds_the_option_of_a_target_with_a_value() {
         // Given
         let index = index_with_option("tool.--color", "cli.rst");
-        let resolver = OptionResolver::new(&index);
+        let resolver = OptionResolver::new(seen(&index));
 
         for target in ["--color=auto", "--color[=WHEN]", "--color auto"] {
             // When
@@ -309,12 +311,12 @@ mod tests {
     fn test_resolve_prefers_another_programs_option_over_a_global_one_with_a_value() {
         // Given
         let mut index = index_with_option("file", "global.rst");
-        index.insert_domain_object(
+        names_mut(&mut index).insert_domain_object(
             ObjectType::Std(StdObjectType::Cmdoption),
             "file.--deep",
             "file.rst",
         );
-        let resolver = OptionResolver::new(&index);
+        let resolver = OptionResolver::new(seen(&index));
 
         // When
         let resolution = resolver.resolve(Some("tool"), "file --deep", &InventorySelector::Any);
@@ -333,7 +335,7 @@ mod tests {
     fn test_case_variants_names_the_option_spelled_otherwise() {
         // Given
         let index = index_with_option("-X", "using/cmdline.rst");
-        let resolver = OptionResolver::new(&index);
+        let resolver = OptionResolver::new(seen(&index));
 
         // When
         let variants = resolver.case_variants(None, "-x", &InventorySelector::Any);
@@ -346,7 +348,7 @@ mod tests {
     fn test_case_variants_follows_the_ambient_program() {
         // Given
         let index = index_with_option("dis.-O", "library/dis.rst");
-        let resolver = OptionResolver::new(&index);
+        let resolver = OptionResolver::new(seen(&index));
 
         // When
         let variants = resolver.case_variants(Some("dis"), "-o", &InventorySelector::Any);
@@ -359,7 +361,7 @@ mod tests {
     fn test_case_variants_ignores_this_site_for_an_external_only_reference() {
         // Given
         let index = index_with_option("-X", "using/cmdline.rst");
-        let resolver = OptionResolver::new(&index);
+        let resolver = OptionResolver::new(seen(&index));
 
         // When
         let variants = resolver.case_variants(None, "-x", &InventorySelector::ExternalOnly);
@@ -370,7 +372,7 @@ mod tests {
 
     fn index_with_option(qualified_name: &str, doc_path: &str) -> ProjectIndex {
         let mut index = ProjectIndex::default();
-        index.insert_domain_object(
+        names_mut(&mut index).insert_domain_object(
             ObjectType::Std(StdObjectType::Cmdoption),
             qualified_name,
             doc_path,
@@ -382,7 +384,7 @@ mod tests {
     fn test_resolve_falls_back_to_another_sites_inventory() {
         // Given — no document here defines `-O`, but Python's inventory does
         let index = crate::test_support::index_linking_into_python();
-        let resolver = OptionResolver::new(&index);
+        let resolver = OptionResolver::new(seen(&index));
 
         // When
         let resolution = resolver.resolve(Some("python"), "-O", &rinx_ast::InventorySelector::Any);
@@ -396,7 +398,7 @@ mod tests {
 
     /// The prefixed target that the report of a reference to `target` names.
     fn with_prefix(index: &ProjectIndex, program: Option<&str>, target: &str) -> Option<String> {
-        let resolver = OptionResolver::new(index);
+        let resolver = OptionResolver::new(seen(index));
         let any = InventorySelector::Any;
         assert_eq!(
             resolver.resolve(program, target, &any),
@@ -434,7 +436,7 @@ mod tests {
 
             // Then
             assert_eq!(prefixed.as_deref(), Some(expected));
-            let found = OptionResolver::new(&index).resolve(program, expected, &any);
+            let found = OptionResolver::new(seen(&index)).resolve(program, expected, &any);
             assert!(matches!(found, OptionResolution::External(_)), "{expected}");
         }
         assert_eq!(with_prefix(&index, None, "-C"), None);
@@ -444,8 +446,12 @@ mod tests {
     fn test_resolve_prefers_a_local_option_over_an_external_one() {
         // Given
         let mut index = crate::test_support::index_linking_into_python();
-        index.insert_domain_object(ObjectType::Std(StdObjectType::Cmdoption), "-O", "cli.rst");
-        let resolver = OptionResolver::new(&index);
+        names_mut(&mut index).insert_domain_object(
+            ObjectType::Std(StdObjectType::Cmdoption),
+            "-O",
+            "cli.rst",
+        );
+        let resolver = OptionResolver::new(seen(&index));
 
         // When
         let resolution = resolver.resolve(None, "-O", &rinx_ast::InventorySelector::Any);
@@ -458,7 +464,7 @@ mod tests {
     fn test_resolve_finds_bare_option_with_no_ambient_program() {
         // Given
         let index = index_with_option("-x", "using/cmdline.rst");
-        let resolver = OptionResolver::new(&index);
+        let resolver = OptionResolver::new(seen(&index));
 
         // When
         let resolution = resolver.resolve(None, "-x", &rinx_ast::InventorySelector::Any);
@@ -477,7 +483,7 @@ mod tests {
     fn test_resolve_finds_option_qualified_by_ambient_program() {
         // Given
         let index = index_with_option("dis.-O", "library/dis.rst");
-        let resolver = OptionResolver::new(&index);
+        let resolver = OptionResolver::new(seen(&index));
 
         // When
         let resolution = resolver.resolve(Some("dis"), "-O", &rinx_ast::InventorySelector::Any);
@@ -498,7 +504,7 @@ mod tests {
         // option (registered with no program), referenced from a page whose
         // ambient program is `dis`.
         let index = index_with_option("-X", "using/cmdline.rst");
-        let resolver = OptionResolver::new(&index);
+        let resolver = OptionResolver::new(seen(&index));
 
         // When
         let resolution = resolver.resolve(Some("dis"), "-X", &rinx_ast::InventorySelector::Any);
@@ -517,8 +523,12 @@ mod tests {
     fn test_resolve_tells_options_differing_only_in_case_apart() {
         // Given — CPython's `python -X` and `python -x`, two distinct options
         let mut index = index_with_option("-X", "using/cmdline.rst");
-        index.insert_domain_object(ObjectType::Std(StdObjectType::Cmdoption), "-x", "flags.rst");
-        let resolver = OptionResolver::new(&index);
+        names_mut(&mut index).insert_domain_object(
+            ObjectType::Std(StdObjectType::Cmdoption),
+            "-x",
+            "flags.rst",
+        );
+        let resolver = OptionResolver::new(seen(&index));
 
         // When
         let upper = resolver.resolve(None, "-X", &rinx_ast::InventorySelector::Any);
@@ -547,7 +557,7 @@ mod tests {
         // `:option:`-O <dis --show-offsets>`` written from a page whose
         // ambient program is not `dis`.
         let index = index_with_option("dis.--show-offsets", "library/dis.rst");
-        let resolver = OptionResolver::new(&index);
+        let resolver = OptionResolver::new(seen(&index));
 
         // When
         let resolution = resolver.resolve(
@@ -571,7 +581,7 @@ mod tests {
         // Given — mirrors `.. program:: python -m py_compile`'s hyphen-joined
         // key, reached only after peeling both leading words.
         let index = index_with_option("python--m-py_compile.--quiet", "library/py_compile.rst");
-        let resolver = OptionResolver::new(&index);
+        let resolver = OptionResolver::new(seen(&index));
 
         // When
         let resolution = resolver.resolve(
@@ -594,7 +604,7 @@ mod tests {
     fn test_resolve_returns_not_found_when_nothing_matches() {
         // Given
         let index = ProjectIndex::default();
-        let resolver = OptionResolver::new(&index);
+        let resolver = OptionResolver::new(seen(&index));
 
         // When
         let resolution = resolver.resolve(Some("dis"), "-Z", &rinx_ast::InventorySelector::Any);
@@ -608,7 +618,7 @@ mod tests {
         // Given — no whitespace, so there is nothing to peel; a miss here
         // must not panic on an empty word list.
         let index = ProjectIndex::default();
-        let resolver = OptionResolver::new(&index);
+        let resolver = OptionResolver::new(seen(&index));
 
         // When
         let resolution = resolver.resolve(None, "-nonexistent", &rinx_ast::InventorySelector::Any);
@@ -620,6 +630,7 @@ mod tests {
 
 #[cfg(test)]
 mod pipeline_tests {
+    use crate::test_support::names_mut;
     use crate::{BrokenLinkKind, render};
     use rinx_ast::{Directive, Document, InlineNode, Node};
     use rinx_index::ProjectIndex;
@@ -644,7 +655,7 @@ mod pipeline_tests {
             ],
         );
         let mut index = ProjectIndex::default();
-        index.insert_domain_object(
+        names_mut(&mut index).insert_domain_object(
             rinx_ast::ObjectType::Std(rinx_ast::StdObjectType::Cmdoption),
             "dis.-O",
             "library/dis.rst",
@@ -703,7 +714,7 @@ mod pipeline_tests {
             }])],
         );
         let mut index = ProjectIndex::default();
-        index.insert_domain_object(
+        names_mut(&mut index).insert_domain_object(
             rinx_ast::ObjectType::Std(rinx_ast::StdObjectType::Cmdoption),
             "-X",
             "using/cmdline.rst",

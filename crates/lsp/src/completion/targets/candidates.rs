@@ -11,11 +11,11 @@ use std::collections::BTreeSet;
 
 use lsp_types::CompletionItemKind;
 use rinx_ast::{
-    CObjectType, InlineNode, InventoryFilter, InventorySelector, MarkdownTarget, ObjectType,
-    PyObjectType, StdObjectType, resolve_from_document,
+    CObjectType, InlineNode, InventoryFilter, InventorySelector, MarkdownTarget, Namespace,
+    ObjectType, PyObjectType, StdObjectType, resolve_from_document,
 };
 use rinx_entity::EntitySchema;
-use rinx_index::{ExternalInventory, ProjectIndex};
+use rinx_index::{ExternalInventory, NamesView, ProjectIndex};
 use rinx_renderer::{InventoryEntryTypes, inventory_entry_types};
 
 use crate::completion::doc_name::{
@@ -74,19 +74,19 @@ fn local_candidates(
     asking: &Asking<'_>,
     found: &mut Vec<Candidate>,
 ) {
+    let names = index.names_seen_from(&Namespace::UNNAMED);
     match reference {
-        InlineNode::Reference { .. } => labels(index, found),
+        InlineNode::Reference { .. } => labels(names, found),
         InlineNode::DocReference { .. } => documents(index, asking, found),
-        InlineNode::TermReference { .. } => terms(index, found),
+        InlineNode::TermReference { .. } => terms(names, found),
         InlineNode::NumberReference { .. } => {
             found.extend(
-                index
-                    .numref_targets
-                    .keys()
+                names
+                    .numref_labels()
                     .map(|label| single(label.as_str(), CompletionItemKind::REFERENCE)),
             );
         }
-        InlineNode::EquationReference { .. } => equations(index, found),
+        InlineNode::EquationReference { .. } => equations(names, found),
         InlineNode::EntityReference { role, .. } => {
             let Some(spec) = schema.role(role) else {
                 return;
@@ -100,18 +100,18 @@ fn local_candidates(
             );
         }
         InlineNode::OptionReference { .. } => {
-            domain_objects(index, |object_type| object_type == CMDOPTION, found);
+            domain_objects(names, |object_type| object_type == CMDOPTION, found);
         }
         InlineNode::DomainObjectReference { object_type, .. } => {
             let accepted = object_type.role_alias_candidates();
-            domain_objects(index, |defined| accepted.contains(&defined), found);
+            domain_objects(names, |defined| accepted.contains(&defined), found);
         }
         InlineNode::AnyReference { .. } => {
-            labels_beside_equations(index, found);
+            labels_beside_equations(names, found);
             documents(index, asking, found);
-            terms(index, found);
-            equations(index, found);
-            domain_objects(index, |_| true, found);
+            terms(names, found);
+            equations(names, found);
+            domain_objects(names, |_| true, found);
         }
         InlineNode::MarkdownLink(link) => link_targets(&link.target, index, asking, found),
         _ => {}
@@ -121,21 +121,21 @@ fn local_candidates(
 const CMDOPTION: ObjectType = ObjectType::Std(StdObjectType::Cmdoption);
 
 /// Every label, as a `:ref:` names it.
-fn labels(index: &ProjectIndex, found: &mut Vec<Candidate>) {
+fn labels(names: NamesView<'_>, found: &mut Vec<Candidate>) {
     found.extend(
-        index
-            .targets
-            .keys()
+        names
+            .targets()
+            .map(|(label, _)| label)
             .map(|label| single(label.as_str(), CompletionItemKind::REFERENCE)),
     );
 }
 
 /// Every label but the `:name:`s that [`equations`] offers as well.
-fn labels_beside_equations(index: &ProjectIndex, found: &mut Vec<Candidate>) {
-    let labels = index.targets.keys();
+fn labels_beside_equations(names: NamesView<'_>, found: &mut Vec<Candidate>) {
+    let labels = names.targets().map(|(label, _)| label);
     found.extend(
         labels
-            .filter(|label| index.named_equation(label).is_none())
+            .filter(|label| names.named_equation(label).is_none())
             .map(|label| single(label.as_str(), CompletionItemKind::REFERENCE)),
     );
 }
@@ -168,13 +168,14 @@ fn link_targets(
     asking: &Asking<'_>,
     found: &mut Vec<Candidate>,
 ) {
+    let names = index.names_seen_from(&Namespace::UNNAMED);
     match target {
         MarkdownTarget::Name(_) => {
             slugs(index, asking.doc_path, "", found);
-            labels_beside_equations(index, found);
-            terms(index, found);
-            equations(index, found);
-            domain_objects(index, |_| true, found);
+            labels_beside_equations(names, found);
+            terms(names, found);
+            equations(names, found);
+            domain_objects(names, |_| true, found);
         }
         MarkdownTarget::Document(_) | MarkdownTarget::Path(_) => {
             if let Some((path, _)) = asking.typed.split_once('#') {
@@ -183,7 +184,7 @@ fn link_targets(
                 {
                     let before = format!("{path}#");
                     slugs(index, document, &before, found);
-                    labels_of(index, document, &before, found);
+                    labels_of(names, document, &before, found);
                 }
             } else {
                 document_paths(index, asking, found);
@@ -204,10 +205,10 @@ fn slugs(index: &ProjectIndex, doc_path: &str, before: &str, found: &mut Vec<Can
 
 /// Every label of the document at `doc_path`, behind `before`, that is no slug of
 /// it too.
-fn labels_of(index: &ProjectIndex, doc_path: &str, before: &str, found: &mut Vec<Candidate>) {
-    let slugs = index.heading_slugs.get(doc_path);
+fn labels_of(names: NamesView<'_>, doc_path: &str, before: &str, found: &mut Vec<Candidate>) {
+    let slugs = names.index().heading_slugs.get(doc_path);
     let is_slug = |name: &str| slugs.is_some_and(|slugs| slugs.contains_key(name));
-    let targets = index.targets.iter();
+    let targets = names.targets();
     let names = targets.filter(|(_, defining)| *defining == doc_path);
     let names = names.map(|(name, _)| name.as_str());
     found.extend(
@@ -253,21 +254,19 @@ fn listings(index: &ProjectIndex, found: &mut Vec<Candidate>) {
 }
 
 /// Every glossary term.
-fn terms(index: &ProjectIndex, found: &mut Vec<Candidate>) {
+fn terms(names: NamesView<'_>, found: &mut Vec<Candidate>) {
     found.extend(
-        index
-            .glossary_terms
-            .keys()
+        names
+            .term_names()
             .map(|term| single(term.as_str(), CompletionItemKind::TEXT)),
     );
 }
 
 /// Every labelled equation.
-fn equations(index: &ProjectIndex, found: &mut Vec<Candidate>) {
+fn equations(names: NamesView<'_>, found: &mut Vec<Candidate>) {
     found.extend(
-        index
-            .equations
-            .keys()
+        names
+            .equation_labels()
             .map(|label| single(label.as_str(), CompletionItemKind::REFERENCE)),
     );
 }
@@ -275,12 +274,15 @@ fn equations(index: &ProjectIndex, found: &mut Vec<Candidate>) {
 /// Every domain object one of whose types `accepts`, spelled as its
 /// definition spelled it.
 fn domain_objects(
-    index: &ProjectIndex,
+    names: NamesView<'_>,
     accepts: impl Fn(ObjectType) -> bool,
     found: &mut Vec<Candidate>,
 ) {
-    for (name, types) in &index.domain_objects {
-        let Some(&object_type) = types.keys().find(|&&defined| accepts(defined)) else {
+    for name in names.object_names() {
+        let mut types = names
+            .objects_named(name)
+            .map(|(object_type, _)| object_type);
+        let Some(object_type) = types.find(|defined| accepts(*defined)) else {
             continue;
         };
         found.push(Candidate {
@@ -445,6 +447,7 @@ fn entry_kind(entry_type: &str) -> CompletionItemKind {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::test_support::{names_mut, seen};
     use rinx_ast::{TargetName, TargetSearchOrder};
     use rinx_inventory::{EntryType, Inventory, InventoryEntry, InventoryName};
 
@@ -504,7 +507,7 @@ mod tests {
         // Given
         let mut index = ProjectIndex::default();
         index.documents.insert("setup.md".to_string());
-        index
+        names_mut(&mut index)
             .targets
             .insert(TargetName::new("install"), "setup.md".to_string());
         let heading = rinx_index::LinkedHeading {
@@ -607,8 +610,16 @@ mod tests {
     fn test_candidates_of_a_domain_role_are_the_objects_its_type_accepts() {
         // Given — a function, a method, and an exception `:class:` accepts
         let mut index = ProjectIndex::default();
-        index.insert_domain_object(ObjectType::Py(PyObjectType::Function), "pkg.run", "a.rst");
-        index.insert_domain_object(ObjectType::Py(PyObjectType::Exception), "pkg.Oops", "a.rst");
+        names_mut(&mut index).insert_domain_object(
+            ObjectType::Py(PyObjectType::Function),
+            "pkg.run",
+            "a.rst",
+        );
+        names_mut(&mut index).insert_domain_object(
+            ObjectType::Py(PyObjectType::Exception),
+            "pkg.Oops",
+            "a.rst",
+        );
         let reference =
             object_reference(ObjectType::Py(PyObjectType::Class), InventorySelector::Any);
 
@@ -624,7 +635,11 @@ mod tests {
     fn test_candidates_add_an_inventory_s_entries_after_the_site_s_own() {
         // Given
         let mut index = ProjectIndex::default();
-        index.insert_domain_object(ObjectType::Py(PyObjectType::Class), "pkg.Box", "a.rst");
+        names_mut(&mut index).insert_domain_object(
+            ObjectType::Py(PyObjectType::Class),
+            "pkg.Box",
+            "a.rst",
+        );
         index.external_inventories.push(python_inventory());
         let reference =
             object_reference(ObjectType::Py(PyObjectType::Class), InventorySelector::Any);
@@ -644,7 +659,11 @@ mod tests {
     fn test_candidates_of_a_role_naming_an_inventory_are_its_entries_alone() {
         // Given
         let mut index = ProjectIndex::default();
-        index.insert_domain_object(ObjectType::Py(PyObjectType::Class), "pkg.Box", "a.rst");
+        names_mut(&mut index).insert_domain_object(
+            ObjectType::Py(PyObjectType::Class),
+            "pkg.Box",
+            "a.rst",
+        );
         index.external_inventories.push(python_inventory());
         let reference = object_reference(
             ObjectType::Py(PyObjectType::Class),
@@ -662,7 +681,7 @@ mod tests {
     fn test_candidates_of_a_label_reference_are_labels_and_listed_labels() {
         // Given
         let mut index = ProjectIndex::default();
-        index
+        names_mut(&mut index)
             .targets
             .insert(TargetName::new("install"), "setup.rst".to_string());
         index.external_inventories.push(python_inventory());
@@ -717,7 +736,7 @@ mod tests {
     fn test_candidates_of_an_equation_reference_are_the_equations() {
         // Given
         let mut index = ProjectIndex::default();
-        index.equations.insert(
+        names_mut(&mut index).equations.insert(
             TargetName::new("euler"),
             rinx_index::EquationLocation::new("math.rst", 1, "equation-euler"),
         );
@@ -740,11 +759,15 @@ mod tests {
         let mut index = ProjectIndex::default();
         for name in ["euler", "install"] {
             let name = TargetName::new(name);
-            index.targets.insert(name, "a.rst".to_string());
+            names_mut(&mut index)
+                .targets
+                .insert(name, "a.rst".to_string());
         }
         let mut equation = rinx_index::EquationLocation::new("a.rst", 1, "equation-euler");
         equation.is_labelled_by_name = true;
-        index.equations.insert(TargetName::new("euler"), equation);
+        names_mut(&mut index)
+            .equations
+            .insert(TargetName::new("euler"), equation);
         let any = InlineNode::AnyReference {
             display: None,
             target: "x".to_string(),
@@ -756,7 +779,7 @@ mod tests {
 
         // When
         let mut labels = Vec::new();
-        labels_beside_equations(&index, &mut labels);
+        labels_beside_equations(seen(&index), &mut labels);
         let mut links = Vec::new();
         let name = MarkdownTarget::Name("x".to_string());
         link_targets(&name, &index, &asking(), &mut links);
@@ -775,10 +798,14 @@ mod tests {
     fn test_candidates_of_an_any_reference_are_every_kind_of_target() {
         // Given — a label and a function
         let mut index = ProjectIndex::default();
-        index
+        names_mut(&mut index)
             .targets
             .insert(TargetName::new("install"), "setup.rst".to_string());
-        index.insert_domain_object(ObjectType::Py(PyObjectType::Function), "pkg.run", "a.rst");
+        names_mut(&mut index).insert_domain_object(
+            ObjectType::Py(PyObjectType::Function),
+            "pkg.run",
+            "a.rst",
+        );
         let reference = InlineNode::AnyReference {
             display: None,
             target: "x".to_string(),
@@ -799,7 +826,7 @@ mod tests {
     fn test_candidates_of_a_number_reference_are_the_numbered_labels() {
         // Given
         let mut index = ProjectIndex::default();
-        index.numref_targets.insert(
+        names_mut(&mut index).numref_targets.insert(
             TargetName::new("fig-arch"),
             rinx_index::NumrefTarget {
                 doc_path: "a.rst".to_string(),

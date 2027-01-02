@@ -43,7 +43,7 @@ mod tests {
     #[test]
     fn test_process_genindex_renders_html_with_letter_section() {
         // Given
-        let index = r#"{"targets":{},"document_titles":{"guide.rst":"Guide"},"nav_tree":[],"glossary_terms":{},"domain_objects":{},"genindex_entries":[{"primary":"execution","subentry":null,"main":false,"doc_path":"guide.rst","anchor":"index-0"}]}"#;
+        let index = r#"{"names":{},"document_titles":{"guide.rst":"Guide"},"nav_tree":[],"genindex_entries":[{"primary":"execution","subentry":null,"main":false,"doc_path":"guide.rst","anchor":"index-0"}]}"#;
         let config = config::SiteConfig::default();
         let template = "{{ body }}";
 

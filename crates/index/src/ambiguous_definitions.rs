@@ -1,4 +1,4 @@
-use rinx_ast::{EntityId, ObjectName, ObjectType, TargetName, TermName};
+use rinx_ast::{ObjectName, ObjectType, TargetName, TermName};
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -8,7 +8,7 @@ use std::collections::{BTreeMap, BTreeSet};
 /// A name defined twice is not resolved to either definition: whichever won
 /// would depend on the order the documents were merged in, which is the order
 /// of a build's inputs or of an editor's edits. So a contested name is taken
-/// out of its family's map in [`crate::ProjectIndex`] and kept here instead,
+/// out of its family's map in [`crate::DefinedNames`] and kept here instead,
 /// where the analyzer finds it to report every claimant, and the renderer to
 /// say why a reference to it links nowhere.
 ///
@@ -31,8 +31,6 @@ pub struct AmbiguousDefinitions {
     /// `.. math::` labels.
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     pub equations: BTreeMap<TargetName, BTreeSet<String>>,
-    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
-    pub entities: BTreeMap<EntityId, BTreeSet<String>>,
 }
 
 impl AmbiguousDefinitions {
@@ -44,7 +42,6 @@ impl AmbiguousDefinitions {
             && self.glossary_terms.is_empty()
             && self.domain_objects.is_empty()
             && self.equations.is_empty()
-            && self.entities.is_empty()
     }
 
     /// The documents claiming the domain object `name` of `object_type`, if
