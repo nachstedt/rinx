@@ -20,6 +20,14 @@ incompatible ways.
   in such a library failed the build, and its pages were written outside the
   site. Warnings name its files where Bazel has them, and the guide shows how to
   open these paths.
+- Every `rinx_library` has a `namespace` for its labels, by default the name of its module,
+  so a site and a module it includes can define the same label. From another namespace, a
+  label has the name in front: `` :ref:`extdocs:installation` `` or `[](#extdocs:installation)`,
+  as for an inventory. `:numref:`, `:any:`, `:external:` and `inv:` links take it too, and
+  `` :external+extdocs:doc:`guide` `` names a page of the module. A label listed in
+  `unprefixed_types` needs no prefix and may then be defined only once in the site.
+  `objects.inv` lists a label that several namespaces have with its prefix, but for that of
+  the site's own module.
 - `bazel build //docs:site --output_groups=+warnings` writes every warning of a
   site to `<name>.warnings.txt`, also those Bazel does not print again because
   nothing changed.
@@ -160,6 +168,9 @@ incompatible ways.
 
 ### Changed
 
+- **Breaking:** an inventory can no longer have the name of a namespace in the site, which by
+  default is the `name` in your own `MODULE.bazel`. The build fails and says so. Give the
+  `rinx_inventory` another `inventory_name`, and write that in front of its targets.
 - **Breaking:** a reference finds a target in one of the site's `inventories` only
   with the inventory's name in front, such as `` :py:class:`python:dict` ``, or if the
   site lists the target's type as `unprefixed_types` in its `rinx.toml`: a whole domain (`py`)

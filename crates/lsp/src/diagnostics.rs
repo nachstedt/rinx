@@ -119,6 +119,7 @@ pub fn parse_source(
         rinx_parser::parse(name, &text, ctx)
     });
     document.site_module.clone_from(&settings.site_module);
+    document.namespace.clone_from(&settings.namespace);
     // What `rinx parse` adds to the parser's own warnings, so the two agree.
     let duplicates = rinx_analyzer::report_duplicate_definitions(&document, &source_map);
     document.diagnostics.extend(duplicates);

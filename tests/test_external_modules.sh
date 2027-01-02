@@ -5,7 +5,8 @@
 # repository, two sites can share it, and it builds the same in its own
 # repository and, as a site of its own, from elsewhere. Tests that the documents
 # of both modules name files of the other one (`extdocs:/guide`), and the errors
-# about what has no such address, too.
+# about what has no such address, too. In names/ of the main module, libraries with
+# a namespace each define the same label.
 #
 # tests/external_modules/ holds the modules, which are copied before they are
 # built. They need this repository's rules in a module that is not the root, and
@@ -216,6 +217,104 @@ names = [src["path"] for src in library["srcs"]] + library["images"] + library["
 sys.exit(any(name.startswith("_external") for name in names) or "guide/paths.rst" not in names)
 PY
 echo "SUCCESS: its pages keep their addresses."
+
+echo "=== Testing labels of several namespaces ==="
+# expect_links <number> <page> <address>: the page has so many links there.
+expect_links() {
+    local number
+    number=$({ grep -oF "href=\"$3\"" "$2" || true; } | wc -l)
+    [ "$number" = "$1" ] || fail "$2 has $number links to $3, not $1:" "$(grep -F 'installation' "$2")"
+}
+build "the site with three namespaces" //names:site --output_groups=+warnings,+inventory
+NAMES=bazel-bin/names/site_site_out
+[ ! -s bazel-bin/names/site.warnings.txt ] ||
+    fail "the site has warnings:" "$(cat bazel-bin/names/site.warnings.txt)"
+expect_links 4 "$NAMES/names/index.html" "index.html#installation"
+expect_links 7 "$NAMES/names/index.html" "../_external/extdocs/index.html#installation"
+expect_links 2 "$NAMES/names/index.html" "handbook/index.html#installation"
+expect_links 1 "$NAMES/names/index.html" "../_external/extdocs/index.html#ext-home"
+expect_links 3 "$NAMES/names/markdown.html" "index.html#installation"
+expect_links 6 "$NAMES/names/markdown.html" "../_external/extdocs/index.html#installation"
+expect_links 2 "$NAMES/names/markdown.html" "handbook/index.html#installation"
+expect_links 1 "$NAMES/names/handbook/index.html" "index.html#installation"
+expect_links 1 "$NAMES/names/handbook/index.html" "../index.html#installation"
+expect_links 1 "$NAMES/names/shared/index.html" "../../_external/extdocs/index.html#installation"
+expect_links 1 "$NAMES/names/shared/index.html" "../../_external/extdocs/guide/paths.html#ext-paths"
+expect_links 1 "$NAMES/_external/extdocs/index.html" "index.html#installation"
+build "a project that links into the site" //names:reader_site
+READER=bazel-bin/names/reader_site_site_out/names/reader.html
+expect_links 1 "$READER" "https://manual/names/index.html#installation"
+expect_links 1 "$READER" "https://manual/_external/extdocs/index.html#installation"
+expect_links 1 "$READER" "https://manual/names/handbook/index.html#installation"
+expect_links 1 "$READER" "https://manual/_external/extdocs/guide/paths.html#ext-paths"
+echo "SUCCESS: each prefix leads to one, and without a prefix the own one is found."
+
+echo "=== Testing labels that need no prefix ==="
+build "the site that lists labels" //names:listed_site --output_groups=+warnings
+LISTED=bazel-bin/names/listed_site.warnings.txt
+for text in "names/index.rst: target.duplicate-name: Target 'installation' is also defined in" \
+    "names/handbook/index.rst: target.duplicate-name: Target 'installation' is also defined in" \
+    "external/extdocs+/index.rst: target.duplicate-name: Target 'installation' is also defined in" \
+    "unprefixed_types lists 'std:label'" "broken ambiguous target 'installation'"; do
+    expect_text "$LISTED" "$text"
+done
+if grep -F "broken ref 'extdocs:installation'" "$LISTED"; then
+    fail "a prefix does not tell listed labels apart"
+fi
+expect_links 7 bazel-bin/names/listed_site_site_out/names/index.html "../_external/extdocs/index.html#installation"
+# Only these documents, as the server reports on all it finds.
+NAMES_VIEW=$WORK/names_view
+mkdir "$NAMES_VIEW"
+cp -rP MODULE.bazel BUILD.bazel names "$VIEW/external" "$VIEW/bazel-out" "$NAMES_VIEW/"
+rm "$NAMES_VIEW/names/reader.rst"
+for site in site listed_site; do
+    build "its manifest" "//names:$site" --output_groups=+lsp_manifest
+    REPORT=$("$RINX" lsp --check "$NAMES_VIEW" --manifest "bazel-bin/names/$site.lsp_manifest.json")
+    python3 - "$REPORT" "bazel-bin/names/$site.warnings.txt" <<'PY' || fail "the language server reports otherwise for $site:" "$REPORT"
+import collections
+import json
+import sys
+
+published = json.loads(sys.argv[1])["published"]
+editor = collections.Counter(finding["code"] for findings in published.values() for finding in findings)
+build = collections.Counter(line.split(": ")[2] for line in open(sys.argv[2]))
+sys.exit(editor != build)
+PY
+done
+cp names/index.rst names/BUILD.bazel names/rinx.toml "$WORK/"
+printf '\n:ref:`ext-paths`\n' >> names/index.rst
+expect_failure_of() {
+    local output
+    if output=$($BAZEL build "$2" 2>&1); then
+        fail "$2 builds, but should fail with: $1"
+    fi
+    grep -qF -- "$1" <<< "$output" || fail "$2 fails, but does not say: $1" "$output"
+}
+expect_failure_of "broken ref 'ext-paths' (the namespace 'extdocs' has it as std:label: write 'extdocs:ext-paths', or add 'std:label' to unprefixed_types in rinx.toml)" //names:site
+cp names/listed.toml names/rinx.toml
+build "the same with labels listed" //names:listed_site
+expect_links 1 bazel-bin/names/listed_site_site_out/names/index.html "../_external/extdocs/guide/paths.html#ext-paths"
+cp "$WORK/index.rst" "$WORK/rinx.toml" names/
+echo "SUCCESS: they are found everywhere, and one defined twice is reported."
+
+echo "=== Testing what cannot be a namespace ==="
+sed -i.tmp 's|namespace = "handbook"|namespace = "hand:book"|' names/BUILD.bazel
+expect_failure "the namespace 'hand:book' has a character it cannot have" //names:site
+cp "$WORK/BUILD.bazel" names/
+sed -i.tmp 's|namespace = "handbook"|namespace = ""|' names/BUILD.bazel
+expect_failure '`namespace` cannot be empty' //names:site
+cp "$WORK/BUILD.bazel" names/
+sed -i.tmp 's|namespace = "handbook"|namespace = select({"//conditions:default": ""})|' names/BUILD.bazel
+expect_failure '`namespace` cannot be empty' //names:site
+cp "$WORK/BUILD.bazel" names/
+sed -i.tmp 's|namespace = "handbook"|namespace = select({"//conditions:default": None})|' names/BUILD.bazel
+expect_failure '`namespace` cannot be empty, nor None in a select()' //names:site
+cp "$WORK/BUILD.bazel" names/
+sed -i.tmp 's|inventory_name = "manual"|inventory_name = "reader"|' names/BUILD.bazel
+expect_failure_of "'reader' is the name of an inventory and the namespace of 'names/reader.rst'" //names:reader_site
+cp "$WORK/BUILD.bazel" names/
+rm names/BUILD.bazel.tmp
+echo "SUCCESS: a character with a meaning, an empty one and the name of an inventory are refused."
 
 echo "=== Testing what has no address ==="
 expect_failure "is no module of its own" //:no_module_site

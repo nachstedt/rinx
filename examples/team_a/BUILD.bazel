@@ -7,6 +7,8 @@ rinx_library(
     default_domain = "c",
     # And it draws diagrams, which Team B does not pay for.
     diagrams = True,
+    # Its labels are its own. The other teams write `team_a:overview`.
+    namespace = "team_a",
     visibility = ["//visibility:public"],
 )
 

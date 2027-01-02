@@ -5,11 +5,15 @@ use crate::{
     GenIndexRedirect, LinkedHeading, NamesByNamespace, NamesView, NumberingStep, UnprefixedTypes,
 };
 use rinx_ast::{
-    AttributeValue, EntityId, Namespace, SectnumOptions, SiteModule, WrittenIn, module_root,
+    AttributeValue, EntityId, ModuleName, Namespace, SectnumOptions, SiteModule, WrittenIn,
+    module_of, module_root,
 };
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
 use std::sync::LazyLock;
+
+/// The names of a namespace that defines none.
+static NOTHING: LazyLock<DefinedNames> = LazyLock::new(DefinedNames::default);
 
 /// A global symbol table built from all documents in the project.
 #[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq, Eq)]
@@ -17,6 +21,10 @@ pub struct ProjectIndex {
     /// The names the documents define. A reference reads them through
     /// [`Self::names_seen_from`]. Per-document data, so it merges.
     pub names: NamesByNamespace,
+    /// The namespace of each document that has one with a name. Per-document
+    /// data, so it merges. Read through [`Self::namespace_of`].
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub document_namespaces: BTreeMap<String, Namespace>,
     /// Maps document paths to their top-level title.
     pub document_titles: BTreeMap<String, String>,
     /// Every document's path, titled or not.
@@ -192,8 +200,20 @@ impl ProjectIndex {
     /// The names a reference written in `namespace` finds.
     #[must_use]
     pub fn names_seen_from(&self, namespace: &Namespace) -> NamesView<'_> {
-        static NOTHING: LazyLock<DefinedNames> = LazyLock::new(DefinedNames::default);
         NamesView::new(self, self.names.0.get(namespace).unwrap_or(&NOTHING))
+    }
+
+    /// The names a reference written in the document at `doc_path` finds.
+    #[must_use]
+    pub fn names_seen_in(&self, doc_path: &str) -> NamesView<'_> {
+        self.names_seen_from(self.namespace_of(doc_path))
+    }
+
+    /// The namespace that the document at `doc_path` defines its names in.
+    #[must_use]
+    pub fn namespace_of(&self, doc_path: &str) -> &Namespace {
+        const UNNAMED: &Namespace = &Namespace::UNNAMED;
+        self.document_namespaces.get(doc_path).unwrap_or(UNNAMED)
     }
 
     /// The names every namespace defines, for what lists those of the whole
@@ -202,9 +222,67 @@ impl ProjectIndex {
         self.names.0.iter()
     }
 
+    /// The names of the namespace called `name`, or `None` if no document has it.
+    pub(crate) fn names_called(&self, name: &str) -> Option<&DefinedNames> {
+        let mut named = self.names.0.iter();
+        named
+            .find(|(it, _)| it.name() == Some(name))
+            .map(|(_, names)| names)
+    }
+
+    /// Whether a document has the namespace called `name`.
+    #[must_use]
+    pub fn has_namespace(&self, name: &str) -> bool {
+        self.names_called(name).is_some()
+    }
+
+    /// The glossary terms, domain objects, options, modules and equations of the
+    /// site, which do not belong to a namespace yet. They are kept with the
+    /// names of the unnamed one.
+    ///
+    /// To be removed with #1058, and then each reader has to say whose it means.
+    pub(crate) fn names_shared_by_site(&self) -> &DefinedNames {
+        self.names.0.get(&Namespace::UNNAMED).unwrap_or(&NOTHING)
+    }
+
     /// The names that `namespace` defines, to add to them.
     pub fn names_mut(&mut self, namespace: &Namespace) -> &mut DefinedNames {
         self.names.0.entry(namespace.clone()).or_default()
+    }
+
+    /// Records `names` as those that the document at `doc_path` of `namespace`
+    /// defines: the labels for the namespace, and the others for the whole site
+    /// (#1058).
+    pub fn define_names(&mut self, doc_path: &str, namespace: &Namespace, mut names: DefinedNames) {
+        if *namespace != Namespace::UNNAMED {
+            let namespaces = &mut self.document_namespaces;
+            namespaces.insert(doc_path.to_string(), namespace.clone());
+            let labels = names.take_labels();
+            self.names_mut(namespace).merge(labels);
+        }
+        self.names_mut(&Namespace::UNNAMED).merge(names);
+    }
+
+    /// The namespace whose names the site lists in its `objects.inv` as they are
+    /// written, where another one has the same.
+    ///
+    /// That is the one of the module whose files are at the source root. Where its
+    /// documents all have another one, it is that, as it is the one of the project
+    /// then.
+    #[must_use]
+    pub fn site_namespace(&self) -> Namespace {
+        let of_module = self.site_module.name().map(ModuleName::as_str);
+        let of_module = Namespace::try_from(of_module.unwrap_or_default().to_string())
+            .unwrap_or(Namespace::UNNAMED);
+        let own = self
+            .documents
+            .iter()
+            .filter(|path| module_of(path).is_none());
+        let own: BTreeSet<&Namespace> = own.map(|path| self.namespace_of(path)).collect();
+        match own.first() {
+            Some(only) if own.len() == 1 => (*only).clone(),
+            _ => of_module,
+        }
     }
 
     /// What decides where a path written in the document at `doc_path` starts.
@@ -301,6 +379,7 @@ impl ProjectIndex {
         for (namespace, names) in other.names.0 {
             self.names_mut(&namespace).merge(names);
         }
+        self.document_namespaces.extend(other.document_namespaces);
         merge_claims(
             &mut self.entities,
             &mut self.contested_entities,
@@ -337,9 +416,11 @@ impl ProjectIndex {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::test_support::{names_mut, names_of, requirement_record, seen};
+    use crate::test_support::{
+        labels_in, names_mut, names_of, namespace, requirement_record, seen,
+    };
     use crate::{AmbiguousDefinitions, TermLocation};
-    use rinx_ast::{ModuleName, ObjectType, PyObjectType, TargetName, TermName};
+    use rinx_ast::{ObjectType, PyObjectType, TargetName, TermName};
 
     #[test]
     fn test_has_module_looks_at_pages_and_linked_files() {
@@ -1000,11 +1081,7 @@ mod tests {
 
     /// An index of the document `doc_path` of `namespace`, which defines `label`.
     fn labelled(namespace: &str, doc_path: &str, label: &str) -> ProjectIndex {
-        let namespace = Namespace::try_from(namespace.to_string()).unwrap();
-        let mut index = ProjectIndex::default();
-        let targets = &mut index.names_mut(&namespace).targets;
-        targets.insert(TargetName::new(label), doc_path.to_string());
-        index
+        labels_in(&[(namespace, doc_path, label)])
     }
 
     /// `parts` merged in order.
@@ -1035,10 +1112,13 @@ mod tests {
         assert_eq!(merged(&[&a, &merged(&[&b, &other])]), index);
         let extdocs = Namespace::try_from("extdocs".to_string()).unwrap();
         let setup = TargetName::new("setup");
-        let found = |namespace| index.names_seen_from(namespace).target(&setup);
+        let found = |namespace| {
+            let label = index.names_seen_from(namespace).own_label(&setup);
+            label.map(crate::Label::doc_path)
+        };
         assert_eq!(found(&Namespace::UNNAMED), None);
         assert_eq!(found(&extdocs), Some("c.rst"));
-        let contested = seen(&index).contested_target(&setup).map(BTreeSet::len);
+        let contested = seen(&index).own_contested_label(&setup).map(BTreeSet::len);
         assert_eq!(contested, Some(2));
     }
 
@@ -1055,7 +1135,58 @@ mod tests {
         let json = serde_json::to_string(&index).unwrap();
 
         // Then
-        assert_eq!(json.matches("extdocs").count(), 1, "{json}");
+        let names = serde_json::to_string(&index.names).unwrap();
+        assert_eq!(names.matches("extdocs").count(), 1, "{names}");
         assert_eq!(serde_json::from_str::<ProjectIndex>(&json).unwrap(), index);
+    }
+
+    #[test]
+    fn test_define_names_keeps_labels_by_namespace_and_the_rest_for_the_site() {
+        // Given
+        let mut names = DefinedNames::default();
+        let (label, term) = (TargetName::new("setup"), TermName::new("API"));
+        names.targets.insert(label.clone(), "a.rst".to_string());
+        let location = TermLocation::new("a.rst", "term-API");
+        names.glossary_terms.insert(term.clone(), location);
+        let mut index = ProjectIndex::default();
+
+        // When
+        index.define_names("a.rst", &namespace("extdocs"), names);
+
+        // Then
+        assert_eq!(*index.namespace_of("a.rst"), namespace("extdocs"));
+        assert_eq!(*index.namespace_of("b.rst"), Namespace::UNNAMED);
+        assert!(index.has_namespace("extdocs") && !index.has_namespace("other"));
+        let there = index.names_seen_in("a.rst");
+        assert!(there.own_label(&label).is_some() && there.term(&term).is_some());
+        assert!(seen(&index).own_label(&label).is_none() && seen(&index).term(&term).is_some());
+    }
+
+    #[test]
+    fn test_the_site_s_namespace_is_its_module_s_or_the_only_one_of_its_documents() {
+        for (documents, expected) in [
+            (&[("maindocs", "a"), ("sensor", "b")][..], "maindocs"),
+            (&[("sensor", "a"), ("sensor", "b")][..], "sensor"),
+            (&[("sensor", "a"), ("motor", "b")][..], "maindocs"),
+            (
+                &[("sensor", "a"), ("extdocs", "_external/extdocs/b")][..],
+                "sensor",
+            ),
+            (&[("extdocs", "_external/extdocs/b")][..], "maindocs"),
+        ] {
+            // Given
+            let labels: Vec<_> = documents
+                .iter()
+                .map(|(of, path)| (*of, *path, "x"))
+                .collect();
+            let index = ProjectIndex {
+                site_module: ModuleName::new("maindocs").ok().into(),
+                ..labels_in(&labels)
+            };
+
+            // When / Then
+            assert_eq!(index.site_namespace(), namespace(expected), "{documents:?}");
+        }
+        assert_eq!(ProjectIndex::default().site_namespace(), Namespace::UNNAMED);
     }
 }

@@ -23,6 +23,27 @@ pub(crate) fn seen(index: &ProjectIndex) -> NamesView<'_> {
     index.names_seen_from(&Namespace::UNNAMED)
 }
 
+pub(crate) fn namespace(name: &str) -> Namespace {
+    Namespace::try_from(name.to_string()).unwrap()
+}
+
+/// The index of the documents of `labels`, each a namespace, a document and a
+/// label it defines.
+pub(crate) fn labels_in(labels: &[(&str, &str, &str)]) -> ProjectIndex {
+    let mut index = ProjectIndex::default();
+    for (of, doc_path, label) in labels {
+        let mut part = ProjectIndex::default();
+        let mut names = DefinedNames::default();
+        names
+            .targets
+            .insert(TargetName::new(label), (*doc_path).to_string());
+        part.documents.insert((*doc_path).to_string());
+        part.define_names(doc_path, &namespace(of), names);
+        index.merge(part);
+    }
+    index
+}
+
 /// The index of `doc_path`, whose `docs` is an alias of `install`.
 pub(crate) fn index_with_alias(doc_path: &str) -> ProjectIndex {
     let mut index = ProjectIndex::default();

@@ -32,8 +32,30 @@ def _refuse_two_formats(label, srcs):
                  (label, seen[page], path, page))
         seen[page] = path
 
+# What ends a name in a role or its text. `crates/inventory` has the same list.
+_NOT_IN_NAMESPACE = [":", "+", "`", "<", ">"]
+
+# What `namespace` is if it is not set, which tells that from an empty one. No
+# library can set this one. A `None` in a `select()` is an empty one for Bazel.
+_MODULE_S_NAME = ":"
+
+def _namespace_of(ctx):
+    """The library's `namespace`, or a failure if it cannot be a prefix."""
+    namespace = ctx.attr.namespace
+    if namespace == _MODULE_S_NAME:
+        namespace = ctx.attr.module_name
+    elif not namespace:
+        fail("%s: `namespace` cannot be empty, nor None in a select(). Leave it out for the name of the module." % ctx.label)
+    if any([it.isspace() or it in _NOT_IN_NAMESPACE for it in namespace.elems()]):
+        fail(("%s: the namespace '%s' has a character it cannot have. A reference writes it in front of " +
+              "a name, as in 'extdocs:installation', so it may contain no whitespace and none of %s.") %
+             (ctx.label, namespace, " ".join(_NOT_IN_NAMESPACE)))
+    return namespace
+
 def _rinx_library_impl(ctx):
     worker = ctx.executable._worker
+    namespace = _namespace_of(ctx)
+    namespace_args = ["--namespace", namespace] if namespace else []
 
     # Every file is named from the root of its own repository, which is most
     # often this library's.
@@ -158,7 +180,7 @@ def _rinx_library_impl(ctx):
                 "--output", ast_raw.path,
                 "--warnings-sidecar", warnings_out.path,
                 "--default-domain", ctx.attr.default_domain,
-            ] + main_module_args(project) + schema_args + diagram_args + jinja_args + default_role_args + splice_args + parse_config_args + [src_args, parse_file_args, shown_args],
+            ] + main_module_args(project) + namespace_args + schema_args + diagram_args + jinja_args + default_role_args + splice_args + parse_config_args + [src_args, parse_file_args, shown_args],
             # `parse_data` files join the parse action's inputs because the
             # parser genuinely reads them: `.. csv-table::`'s `:file:`, and the
             # sources `.. include::`/`.. literalinclude::`/`.. uml::` splice
@@ -277,6 +299,7 @@ def _rinx_library_impl(ctx):
         downloads = [lsp_path(download) for download in downloads],
         relocated = lsp_relocated_files(parse_data + images + downloads),
         deps = [lsp_label(dep.label) for dep in ctx.attr.deps],
+        namespace = namespace,
         default_domain = ctx.attr.default_domain,
         default_role = ctx.attr.default_role or None,
         diagrams = ctx.attr.diagrams,
@@ -333,6 +356,10 @@ rinx_library = rule(
     attrs = {
         "module_name": attr.string(
             doc = "The module the library's own repository belongs to. Set by the macro of `defs.bzl`, since only a macro can ask Bazel for it.",
+        ),
+        "namespace": attr.string(
+            default = _MODULE_S_NAME,
+            doc = "What the labels of this library's documents belong to. Each namespace has its own, so two of them may define the same label. A reference finds those of its own namespace as they are written, and those of another with its name in front, as `extdocs:installation`, in the same form as what an inventory lists. Defaults to the name of the module the library is in (`module(name = ...)` in `MODULE.bazel`), which is right for nearly every project: set it only for a part of a project that is to keep its names apart, or for libraries of several modules that are to share them. Libraries with the same namespace share their labels, across modules too. It may contain no whitespace and none of `:`, `+`, `<`, `>` and the backquote, and no inventory of a site may have the same name. It is the same in every site that has the library.",
         ),
         "srcs": attr.label_list(
             allow_files = [".rst", ".md"],

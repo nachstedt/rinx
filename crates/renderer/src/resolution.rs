@@ -9,7 +9,8 @@
 //! and all are read from [`crate::blocks`] and [`crate::inline`] alike, which
 //! is why they live here rather than inside either tree. [`case_folded`] is
 //! what the first two consult once a reference has missed, to tell its author
-//! the name differs only in case. [`markdown_link`] resolves the links of
+//! the name differs only in case. [`label`] finds a label in the namespaces of
+//! the site, for every construct that may name one. [`markdown_link`] resolves the links of
 //! Markdown, through [`any`] and through [`link_places`], which finds a heading
 //! by its slug or id.
 
@@ -19,6 +20,7 @@ mod document;
 mod domain_object;
 mod entity;
 mod external;
+mod label;
 mod link_places;
 mod markdown_link;
 mod option;
@@ -28,10 +30,14 @@ pub(crate) use document::{resolve_document, unless_path_fault};
 pub(crate) use domain_object::{DomainObjectResolution, DomainObjectResolver};
 pub(crate) use entity::{EntityResolution, EntityResolver};
 pub(crate) use external::{
-    DOC_ENTRY_TYPE, ExternalHit, LABEL_ENTRY_TYPE, TERM_ENTRY_TYPE, external_entry_types,
+    DOC_ENTRY_TYPE, ExternalHit, TERM_ENTRY_TYPE, external_entry_types, how_to_prefix,
     resolve_external, resolve_external_link, unless_unprefixed, unresolved_kind,
 };
 pub use external::{InventoryEntryTypes, inventory_entry_types};
+pub(crate) use label::{
+    LabelResolution, ambiguous, label_behind_prefix, label_href, resolve_label,
+    unless_in_another_namespace, unresolved_label_kind, without_namespace,
+};
 pub(crate) use link_places::{LinkPlace, LinkPlaces};
 pub(crate) use markdown_link::{LinkedThing, MarkdownLinkResolver};
 pub(crate) use option::{OptionResolution, OptionResolver};

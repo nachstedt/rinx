@@ -204,6 +204,7 @@ fn test_e2e_an_inline_target_is_listed_in_the_inventory_data() {
         names_of(&index).targets.get(&name).map(String::as_str),
         Some("page.rst")
     );
-    assert_eq!(seen(&index).target_anchor(&name), "a-spot");
+    let label = seen(&index).own_label(&name).expect("the label");
+    assert_eq!(label.anchor(), "a-spot");
     assert!(!names_of(&index).target_titles.contains_key(&name));
 }

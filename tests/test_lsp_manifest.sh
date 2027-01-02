@@ -93,7 +93,10 @@ libraries = {library["label"]: library for library in json.load(open(sys.argv[1]
 if libraries["//examples/team_a:docs"]["default_domain"] != "c":
     print("ERROR: team_a's domain is not 'c'")
     sys.exit(1)
-print("SUCCESS: the manifest records a library's default domain.")
+if [libraries[label]["namespace"] for label in ("//examples:root_docs", "//examples/team_a:docs")] != ["rinx", "team_a"]:
+    print("ERROR: the namespaces are not that of the module and team_a")
+    sys.exit(1)
+print("SUCCESS: the manifest records a library's default domain and its namespace.")
 PY
 
 echo "=== Testing a generated inventory is materialized with the manifest ==="

@@ -48,6 +48,10 @@ pub(super) struct DocRef<'a> {
 /// default — a document name like `index` is too generic to guess at. Listing
 /// `std:doc` in `unprefixed_types` changes nothing here, since a page is found
 /// by a path, and the list is for names.
+///
+/// `:external+name:` also takes the name of a module of the site, whose pages it
+/// then names from that module's root: the same link works whether that project
+/// is included or linked to.
 pub(super) fn render_inline_doc_reference(
     html: &mut LinkWriter<'_>,
     reference: DocRef<'_>,
@@ -120,6 +124,11 @@ fn resolve_doc<'a>(
     {
         return DocResolution::External(hit);
     }
+    if let InventorySelector::Named(name) = inventory
+        && let Some(target_doc) = document_of_module(index, name.as_str(), target)
+    {
+        return DocResolution::Local(target_doc);
+    }
     // No prefix and no type to list makes a bare one leave this site.
     let listed = inventory.is_any().then(|| {
         let external = InventorySelector::ExternalOnly;
@@ -130,11 +139,33 @@ fn resolve_doc<'a>(
         None => BrokenLinkKind::DocReference,
     };
     let missed = unless_path_fault(local, PathConstruct::Doc, index, written_in, target);
-    DocResolution::Unresolved(if inventory.is_any() {
+    let names_module = matches!(
+        inventory,
+        InventorySelector::Named(name) if is_module(index, name.as_str())
+    );
+    DocResolution::Unresolved(if inventory.is_any() || names_module {
         missed
     } else {
         unresolved_kind(index, &entry_types, target, inventory, missed)
     })
+}
+
+/// Whether the site has pages of the module `name`, and no inventory of that name,
+/// which would then be the one meant.
+fn is_module(index: &ProjectIndex, name: &str) -> bool {
+    let mut inventories = index.external_inventories.iter();
+    let own = index.site_module.name().map(rinx_ast::ModuleName::as_str);
+    (own == Some(name) || index.has_module(name))
+        && inventories.all(|inventory| inventory.name.as_str() != name)
+}
+
+/// The document `target` of the module `name`, if [`is_module`] says it is one.
+fn document_of_module<'a>(index: &'a ProjectIndex, name: &str, target: &str) -> Option<&'a str> {
+    if !is_module(index, name) {
+        return None;
+    }
+    let from_root = format!("{name}:/{}", target.trim_start_matches('/'));
+    resolve_document(index, "", &from_root)
 }
 
 /// Where the `:doc:` to `target`, written in the page at `doc_path`, leads —
@@ -250,6 +281,39 @@ mod tests {
             inventory,
             written_in: "",
         }
+    }
+
+    #[test]
+    fn test_resolve_doc_takes_the_name_of_a_module_for_an_inventory() {
+        // Given
+        let mut index = index();
+        index
+            .documents
+            .insert("_external/extdocs/guide/a.rst".to_string());
+        index.site_module = rinx_ast::ModuleName::new("maindocs").ok().into();
+        let found = |name: &str, target: &str| {
+            let selector = InventorySelector::Named(InventoryName::new(name).expect("a name"));
+            match resolve_doc(&index, "guide/intro.rst", target, &selector) {
+                DocResolution::Local(found) => Ok(found.to_string()),
+                DocResolution::External(hit) => Ok(hit.href("")),
+                DocResolution::Unresolved(kind) => Err(kind),
+            }
+        };
+
+        // When / Then
+        for (name, target, expected) in [
+            ("extdocs", "guide/a", "_external/extdocs/guide/a.rst"),
+            ("extdocs", "/guide/a", "_external/extdocs/guide/a.rst"),
+            ("maindocs", "index", "index.rst"),
+        ] {
+            assert_eq!(found(name, target).as_deref(), Ok(expected), "{target}");
+        }
+        assert!(found("python", "tutorial/index").is_ok());
+        assert_eq!(found("extdocs", "b"), Err(BrokenLinkKind::DocReference));
+        assert!(matches!(
+            found("nowhere", "b"),
+            Err(BrokenLinkKind::UnknownInventory(_))
+        ));
     }
 
     #[test]

@@ -70,7 +70,7 @@ if OUTPUT=$($BAZEL build //examples/intersphinx:sibling_site 2>&1); then
     echo "ERROR: Build succeeded but should have FAILED: a class is not among the listed types."
     exit 1
 fi
-if ! grep -q "write 'rinx:Basket', or add 'py:class' to unprefixed_types in rinx.toml" <<< "$OUTPUT"; then
+if ! grep -q "write 'docs:Basket', or add 'py:class' to unprefixed_types in rinx.toml" <<< "$OUTPUT"; then
     echo "ERROR: Build failed, but without naming the prefix and the type:"
     echo "$OUTPUT"
     exit 1
@@ -96,6 +96,22 @@ if ! grep -q "'py:klass' is no type" <<< "$OUTPUT"; then
 fi
 echo "SUCCESS: An unknown type fails the index action by name."
 cp examples/intersphinx/rinx.toml.bak examples/intersphinx/rinx.toml
+
+echo "=== Testing an inventory cannot be called as a namespace ==="
+# That of the library is the name of its module, rinx.
+sed -i.tmp 's/inventory_name = "docs"/inventory_name = "rinx"/' examples/intersphinx/BUILD.bazel
+rm -f examples/intersphinx/BUILD.bazel.tmp
+if OUTPUT=$($BAZEL build //examples/intersphinx:sibling_site 2>&1); then
+    echo "ERROR: Build succeeded but should have FAILED: 'rinx:' could mean the inventory or the module."
+    exit 1
+fi
+if ! grep -q "'rinx' is the name of an inventory and the namespace of 'examples/intersphinx/sibling/index.rst'" <<< "$OUTPUT"; then
+    echo "ERROR: Build failed, but without naming the inventory and the namespace:"
+    echo "$OUTPUT"
+    exit 1
+fi
+echo "SUCCESS: The message names both."
+cp examples/intersphinx/BUILD.bazel.bak examples/intersphinx/BUILD.bazel
 
 echo "=== Testing a file that is no inventory fails the build ==="
 sed -i.tmp 's|src = "python.inv",|src = "README.md",|' docs/features/links/intersphinx/BUILD.bazel

@@ -104,7 +104,7 @@ From how many seconds on a login is slow, one unless you say so. Goes together w
 ```
 
 What it prints is meant for people. For programs, there is an older interface in C, which
-[Team A](#team-a-index) still uses:
+[Team A](#team_a:overview) still uses:
 
 ```{eval-rst}
 .. c:function:: int tally_people(const char *path)

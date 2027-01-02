@@ -28,13 +28,11 @@
 //! [`external_entry_types`]).
 
 use rinx_ast::{InlineNode, InventorySelector, ObjectType, PyObjectType};
-use rinx_index::{ExternalInventory, ExternalTarget, ProjectIndex};
+use rinx_index::{ExternalInventory, ExternalTarget, LABEL_TYPE, ProjectIndex};
 
 use crate::BrokenLinkKind;
 use crate::broken_link::UnprefixedListing;
 
-/// The entry type a `:ref:` is looked up under in another site's inventory.
-pub(crate) const LABEL_ENTRY_TYPE: &str = "std:label";
 /// The entry type a `:doc:` is looked up under.
 pub(crate) const DOC_ENTRY_TYPE: &str = "std:doc";
 /// The entry type a `:term:` is looked up under.
@@ -67,7 +65,7 @@ impl InventoryEntryTypes {
 pub fn inventory_entry_types(reference: &InlineNode) -> Option<InventoryEntryTypes> {
     let listed = |entry_type: &str| Some(InventoryEntryTypes::only(entry_type));
     match reference {
-        InlineNode::Reference { .. } => listed(LABEL_ENTRY_TYPE),
+        InlineNode::Reference { .. } => listed(LABEL_TYPE),
         InlineNode::DocReference { .. } => listed(DOC_ENTRY_TYPE),
         InlineNode::TermReference { .. } => listed(TERM_ENTRY_TYPE),
         InlineNode::OptionReference { .. } => listed(OPTION_ENTRY_TYPE),
@@ -264,12 +262,12 @@ pub(crate) fn unresolved_kind(
     }
 }
 
-/// What to write for a role to find `target` in the inventory called `name`.
+/// What to write for a role to find `target` in the inventory or namespace called `name`.
 ///
 /// Its source spells a target with a backslash, or with the brackets of
 /// `vector<int>`, in another way than the target itself: with escapes, or behind
 /// a title, as the format needs. So for those the message leaves it alone.
-fn how_to_prefix(name: &str, target: &str) -> String {
+pub(crate) fn how_to_prefix(name: &str, target: &str) -> String {
     if target.contains('\\') || (target.contains('<') && target.ends_with('>')) {
         format!("write '{name}:' in front of the target")
     } else {
@@ -295,9 +293,10 @@ pub(crate) fn unless_unprefixed(
         Some((entry_type, hit)) => BrokenLinkKind::Unprefixed {
             missed: Box::new(missed),
             listing: UnprefixedListing {
-                inventory: hit.inventory.name.clone(),
+                found_in: format!("the inventory '{}'", hit.inventory.name),
+                is_in_several: false,
                 how_to_prefix: how_to_prefix(&hit, &entry_type),
-                how_to_allow: index.unprefixed_types.how_to_allow(&entry_type),
+                how_to_allow: Some(index.unprefixed_types.how_to_allow(&entry_type)),
                 entry_type,
             },
         },
@@ -407,7 +406,7 @@ mod tests {
     }
 
     fn labels() -> InventoryEntryTypes {
-        InventoryEntryTypes::only(LABEL_ENTRY_TYPE)
+        InventoryEntryTypes::only(LABEL_TYPE)
     }
 
     /// An index with `inventories`, whose entries of the types `unprefixed`
@@ -837,10 +836,13 @@ mod tests {
             BrokenLinkKind::Unprefixed {
                 missed: Box::new(BrokenLinkKind::Reference),
                 listing: UnprefixedListing {
-                    inventory: InventoryName::new("python").unwrap(),
+                    found_in: "the inventory 'python'".to_string(),
+                    is_in_several: false,
                     entry_type: "std:label".to_string(),
                     how_to_prefix: "write 'python:intro'".to_string(),
-                    how_to_allow: "add 'std:label' to unprefixed_types in rinx.toml".to_string(),
+                    how_to_allow: Some(
+                        "add 'std:label' to unprefixed_types in rinx.toml".to_string()
+                    ),
                 },
             }
         );

@@ -11,7 +11,7 @@
 
 use rinx_ast::{
     AnonymousLinks, Child, ChildMut, Directive, Document, DocumentAnchors, EnumerableElement,
-    HyperlinkTarget, ImageOptions, ImageTarget, InlineNode, LinkDestination, Namespace, Node,
+    HyperlinkTarget, ImageOptions, ImageTarget, InlineNode, LinkDestination, Node,
     enumerable_elements, for_each_child, for_each_child_mut, for_each_inline_node_mut,
     inline_nodes, walk_nodes,
 };
@@ -42,7 +42,7 @@ pub(super) fn index_entity_updates(
         return;
     }
     let targets =
-        DocumentHyperlinkTargets::collect(doc, index.names_seen_from(&Namespace::UNNAMED), anchors);
+        DocumentHyperlinkTargets::collect(doc, index.names_seen_from(&doc.namespace), anchors);
     // The same call the page makes, so an internal target's id is the page's.
     let anonymous = AnonymousLinks::of(&doc.nodes, &mut anchors.allocator());
     let captioned = enumerable_elements(&doc.nodes);

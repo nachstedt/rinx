@@ -48,7 +48,7 @@ use lsp_types::{
     FileEvent, FileSystemWatcher, FoldingRange, GlobPattern, GotoDefinitionResponse, Hover, Range,
     Registration, RegistrationParams, SemanticTokens, Uri,
 };
-use rinx_ast::{DiagnosticCode, EntityId, Namespace, SourceFormat, TargetName, find_docname};
+use rinx_ast::{DiagnosticCode, EntityId, SourceFormat, TargetName, find_docname};
 use rinx_index::DefinitionKey;
 use rinx_renderer::{Destination, ReferenceResolver, ReferenceTarget};
 use std::borrow::Cow;
@@ -1039,10 +1039,12 @@ impl ServerState {
         let doc_path = tracked.parsed.document.path.clone();
         let index = self.projects.get_mut(&id)?.project_index();
         let name = TargetName::new(&value.value);
-        let names = index.names_seen_from(&Namespace::UNNAMED);
+        let names = index.names_seen_in(&doc_path);
         let defines = |defined_in: Option<&str>| defined_in == Some(&doc_path);
         let key = match value.option.to_lowercase().as_str() {
-            "name" if defines(names.target(&name)) => DefinitionKey::Label(name),
+            "name" if defines(names.own_label(&name).map(rinx_index::Label::doc_path)) => {
+                DefinitionKey::Label(name)
+            }
             "label"
                 if value.directive.name.eq_ignore_ascii_case("math")
                     && defines(names.equation(&name).map(|at| at.doc_path.as_str())) =>

@@ -229,7 +229,7 @@ pub use module_path::{
     InvalidModuleName, ModuleName, ModulePath, SiteModule, unknown_module_message,
 };
 pub use named::{NameId, Named};
-pub use namespace::Namespace;
+pub use namespace::{InvalidNamespace, Namespace};
 pub use node::Node;
 pub use non_empty_vector::NonEmptyVector;
 pub use number_format::{InvalidNumberFormat, NumberFormat};

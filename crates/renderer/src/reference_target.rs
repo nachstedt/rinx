@@ -8,7 +8,7 @@
 //! A `.. toctree::` entry is answered from the toctree's own expansion
 //! (`nav/expand.rs`), so it leads where the page's navigation links.
 
-use rinx_ast::{Document, EntityId, InlineNode, Namespace, TocEntry};
+use rinx_ast::{Document, EntityId, InlineNode, TocEntry};
 use rinx_entity::EntitySchema;
 use rinx_index::{DefinitionKey, ExternalInventory, ExternalTarget, NamesView, ProjectIndex};
 use rinx_scope::DocumentScopes;
@@ -133,7 +133,7 @@ impl<'a> ReferenceResolver<'a> {
         config: &'a SiteConfig,
         schema: &'a EntitySchema,
     ) -> Self {
-        let names = index.names_seen_from(&Namespace::UNNAMED);
+        let names = index.names_seen_from(&doc.namespace);
         Self {
             index,
             names,

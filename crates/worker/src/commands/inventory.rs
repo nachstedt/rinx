@@ -5,11 +5,12 @@
 //! what it lists and where each is comes from [`super::site_targets`], so an
 //! entry cannot point somewhere a page's own link would not.
 
+use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 
 use anyhow::{Context, Result};
-use rinx_ast::{Namespace, ObjectType, PyObjectType};
-use rinx_index::ProjectIndex;
+use rinx_ast::{Namespace, ObjectType, PyObjectType, TargetName};
+use rinx_index::{LABEL_TYPE, ProjectIndex};
 use rinx_inventory::{EntryType, Inventory, InventoryEntry, write_inventory};
 use rinx_renderer::config;
 
@@ -88,23 +89,66 @@ fn document_entries(index: &ProjectIndex) -> Vec<InventoryEntry> {
 /// and the author of that link can always give it a title. An external
 /// target names someone else's page, and the index never holds one, so there
 /// is nothing of it to list.
+///
+/// A label is listed under its own name. If several namespaces have it, that is
+/// the site's own one ([`ProjectIndex::site_namespace`]), and the others' are
+/// listed with their prefix, as `extdocs:installation`: what the same project
+/// writes for it, so that another one finds it by `site:extdocs:installation`. A
+/// contested label is none to link to, but is still there to tell others apart.
 fn label_entries(index: &ProjectIndex) -> Vec<InventoryEntry> {
-    index
-        .names_by_namespace()
-        .flat_map(|(namespace, names)| {
-            let seen = index.names_seen_from(namespace);
-            names
-                .targets
-                .iter()
-                .map(move |(name, doc_path)| InventoryEntry {
-                    name: name.as_str().to_string(),
-                    entry_type: entry_type("std:label"),
-                    priority: HIDDEN_FROM_SEARCH,
-                    uri: format!("{}#{}", page_uri(doc_path), seen.target_anchor(name)),
-                    display_name: seen.target_title(name).map(str::to_string),
-                })
-        })
-        .collect()
+    let site = index.site_namespace();
+    let definers = namespaces_of_labels(index, &site);
+    let mut listed = BTreeMap::new();
+    let mut prefixed = Vec::new();
+    for (namespace, _) in index.names_by_namespace() {
+        for label in index.names_seen_from(namespace).own_labels() {
+            let name = label.name().as_str();
+            let others = &definers[label.name()];
+            let entry = |name: &str| InventoryEntry {
+                name: name.to_string(),
+                entry_type: entry_type(LABEL_TYPE),
+                priority: HIDDEN_FROM_SEARCH,
+                uri: format!("{}#{}", page_uri(label.doc_path()), label.anchor()),
+                display_name: label.title().map(str::to_string),
+            };
+            if *namespace == site || others.len() == 1 {
+                listed.insert(name.to_string(), entry(name));
+            } else if let Some(prefix) = namespace.name() {
+                prefixed.push(entry(&format!("{prefix}:{name}")));
+            } else if !others.contains(&site) {
+                listed.insert(name.to_string(), entry(name));
+            }
+            // What is left has neither a prefix nor the name for itself.
+        }
+    }
+    // A label that is written like a name with a prefix is found before it here,
+    // too.
+    for entry in prefixed {
+        listed.entry(entry.name.clone()).or_insert(entry);
+    }
+    listed.into_values().collect()
+}
+
+/// The namespaces that define each label, `site` among them for the pages that
+/// have one and no document.
+fn namespaces_of_labels<'a>(
+    index: &'a ProjectIndex,
+    site: &'a Namespace,
+) -> BTreeMap<TargetName, BTreeSet<&'a Namespace>> {
+    let mut definers: BTreeMap<TargetName, BTreeSet<&Namespace>> = BTreeMap::new();
+    for (namespace, _) in index.names_by_namespace() {
+        let names = index.names_seen_from(namespace);
+        let defined = names.own_labels().map(|label| label.name().clone());
+        let contested = names.own_contested_labels().map(|(name, _)| name.clone());
+        for name in defined.chain(contested) {
+            definers.entry(name).or_default().insert(namespace);
+        }
+    }
+    for (label, _) in index.names_seen_from(site).special_pages() {
+        let name = TargetName::new(label);
+        definers.entry(name).or_default().insert(site);
+    }
+    definers
 }
 
 /// One `std:term` per glossary term.
@@ -146,7 +190,7 @@ fn domain_object_priority(object_type: ObjectType) -> i32 {
 /// in its place: `special_page` is what this site's `:ref:` asks too.
 fn special_page_entries(index: &ProjectIndex) -> Vec<InventoryEntry> {
     index
-        .names_seen_from(&Namespace::UNNAMED)
+        .names_seen_from(&index.site_namespace())
         .special_pages()
         .map(|(label, page)| InventoryEntry {
             name: label.to_string(),
@@ -173,7 +217,7 @@ fn entry_type(raw: &str) -> EntryType {
 mod tests {
     use super::*;
     use crate::test_support::names_mut;
-    use rinx_ast::{CObjectType, StdObjectType, TargetName, TermName};
+    use rinx_ast::{CObjectType, StdObjectType, TermName};
     use rinx_index::{DomainIndex, TermLocation};
     use rinx_inventory::read_inventory;
 
@@ -257,6 +301,84 @@ mod tests {
         let entry = find(&inventory, "std:label", "install");
         assert_eq!(entry.uri, "guide.html#install");
         assert_eq!(entry.display_name.as_deref(), Some("Installing"));
+    }
+
+    /// The index of `labels`, each a namespace, a document and a label in it.
+    fn labels_in(labels: &[(&str, &str, &str)]) -> ProjectIndex {
+        let mut index = ProjectIndex::default();
+        for (of, doc_path, label) in labels {
+            let namespace = Namespace::try_from((*of).to_string()).unwrap();
+            let mut names = rinx_index::DefinedNames::default();
+            let name = TargetName::new(label);
+            names.targets.insert(name, (*doc_path).to_string());
+            let mut part = ProjectIndex::default();
+            part.documents.insert((*doc_path).to_string());
+            part.define_names(doc_path, &namespace, names);
+            index.merge(part);
+        }
+        index
+    }
+
+    #[test]
+    fn test_label_entries_keeps_the_name_of_the_site_where_several_have_it() {
+        // Given — `contested` twice in `ext`, and a label written like a prefix
+        let mut index = labels_in(&[
+            ("main", "index.rst", "both"),
+            ("main", "index.rst", "contested"),
+            ("main", "index.rst", "ext:literal"),
+            ("main", "index.rst", "literal"),
+            ("ext", "_external/ext/a.rst", "both"),
+            ("ext", "_external/ext/a.rst", "contested"),
+            ("ext", "_external/ext/b.rst", "contested"),
+            ("ext", "_external/ext/a.rst", "only-ext"),
+            ("ext", "_external/ext/a.rst", "literal"),
+            ("ext", "_external/ext/a.rst", "genindex"),
+            ("", "_external/bare/c.rst", "both"),
+            ("", "_external/bare/c.rst", "only-bare"),
+            ("", "_external/bare/c.rst", "only-ext-2"),
+            ("ext", "_external/ext/a.rst", "only-ext-2"),
+        ]);
+        index.site_module = rinx_ast::ModuleName::new("main").ok().into();
+
+        // When
+        let mut entries = label_entries(&index);
+        entries.extend(special_page_entries(&index));
+
+        // Then
+        let listed: Vec<_> = entries
+            .iter()
+            .map(|entry| (entry.name.as_str(), entry.uri.as_str()))
+            .collect();
+        assert_eq!(
+            listed,
+            [
+                ("both", "index.html#both"),
+                ("contested", "index.html#contested"),
+                ("ext:both", "_external/ext/a.html#both"),
+                ("ext:genindex", "_external/ext/a.html#genindex"),
+                ("ext:literal", "index.html#ext:literal"),
+                ("ext:only-ext-2", "_external/ext/a.html#only-ext-2"),
+                ("literal", "index.html#literal"),
+                ("only-bare", "_external/bare/c.html#only-bare"),
+                ("only-ext", "_external/ext/a.html#only-ext"),
+                ("only-ext-2", "_external/bare/c.html#only-ext-2"),
+                ("genindex", "genindex.html"),
+            ]
+        );
+    }
+
+    #[test]
+    fn test_label_entries_of_a_project_with_one_namespace_have_no_prefix() {
+        // Given — another namespace than the name of the module
+        let mut index = labels_in(&[("docs", "index.rst", "x"), ("docs", "a.rst", "y")]);
+        index.site_module = rinx_ast::ModuleName::new("main").ok().into();
+
+        // When
+        let entries = label_entries(&index);
+
+        // Then
+        let listed: Vec<_> = entries.iter().map(|entry| entry.name.as_str()).collect();
+        assert_eq!(listed, ["x", "y"]);
     }
 
     #[test]

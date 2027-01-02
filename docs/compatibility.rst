@@ -689,6 +689,8 @@ Every domain
      - ✅ ℹ️
      - - Every definition after the first of a page, and every page, gets a
          warning. Sphinx links to the definition it read last.
+       - Each :ref:`namespace <namespaces>` may define a label, unless
+         ``unprefixed_types`` lists labels.
        - A link to it is reported as ``link.ambiguous-target``, and an equation
          is not numbered.
 
@@ -885,6 +887,10 @@ Linking between sites (intersphinx)
        - A target needs the inventory's name in front, unless the site lists its
          type (``unprefixed_types``, the opposite of
          ``intersphinx_disabled_reftypes``).
+   * - :ref:`Namespaces of labels <namespaces>` (``:ref:`extdocs:installation```)
+     - ✅ ℹ️
+     - Not in Sphinx, where a project has one set of labels. A project with one
+       namespace works the same.
    * - :doc:`Links into other sites <features/links/intersphinx/index>`
        (``:external:``, ``:external+name:``)
      - ✅

@@ -56,7 +56,38 @@ signatures split into junk names, external targets indexed project-wide
    when another document defines the label too. It resolves within its
    document only, as in docutils (#261), so the clash is not its
    concern.
-5. **The accumulated lists are put in document order** after the fold:
+5. **A label is defined twice within what a reference without a prefix can search**
+   (#1057). Labels belong to the namespace of their document (ADR 057). So the rule of
+   point 1 holds within a namespace, where the merge applies it. If `unprefixed_types` lists
+   `std:label`, it holds for the whole site as well, and a label that two namespaces define is
+   contested too. The index decides that as it is asked (`NamesView::find_label`), so the
+   merge still depends on no order and on no setting.
+
+   Labels are contested as follows. `a` and `b` define the label, and `c` does not:
+
+   | `std:label` | Defined in | From `a`, `x` | From `b`, `x` | From `c`, `x` | `a:x` | `b:x` | Warned |
+   |---|---|---|---|---|---|---|---|
+   | not listed | `a` and `b` once | `a`'s | `b`'s | needs a prefix; the message names both | `a`'s | `b`'s | none |
+   | not listed | `a` twice, `b` once | ambiguous | `b`'s | needs a prefix; the message names `b:x` | ambiguous | `b`'s | both of `a` |
+   | listed | `a` and `b` once | ambiguous | ambiguous | ambiguous | `a`'s | `b`'s | all |
+   | listed | `a` twice, `b` once | ambiguous | ambiguous | ambiguous | ambiguous | `b`'s | all |
+   | listed | `a` once | `a`'s | `a`'s | `a`'s | `a`'s | broken | none |
+
+   - **An own label does not hide a listed one of another namespace.** Otherwise, deleting it
+     would silently move references to the other.
+   - **The warning names all other definitions.** Where only the list makes them clash, it
+     names the list, and says to rename one label or to write the prefix and not list the type.
+   - **`:external:` finds several as ambiguous**, too, whatever is listed. It never chooses
+     between namespaces. Only inventories have an order, which the author wrote.
+   - Everything but labels is still one family for the whole site. Terms, domain
+     objects, options and equations get their namespace with #1058, entities with #1046.
+     Until then a term counts as an own name everywhere. So `:any:` prefers a term of `b`
+     to a listed label of `b` without a word when `a` asks, and is ambiguous in `b`.
+     The label of an entity belongs to its document's namespace already. So two
+     namespaces can have the label `REQ_1`, but if it is that of an entity in both, the id is
+     contested. Roles of the entity then find none, while `:ref:` still finds the
+     own one by its label, which then shows the id, as there is no record with a title.
+6. **The accumulated lists are put in document order** after the fold:
    general-index entries by document (each document's own in written order),
    redirects sorted. They were the remaining input-order dependence in the
    index.

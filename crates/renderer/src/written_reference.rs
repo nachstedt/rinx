@@ -15,7 +15,7 @@ use std::collections::BTreeSet;
 
 use rinx_ast::{
     AnchorIdAllocator, AnonymousLinks, Child, Directive, Document, HyperlinkTarget, ImageTarget,
-    InlineNode, LinkDestination, MarkdownTarget, Namespace, Node, NonEmptyVector, SourceMap, Span,
+    InlineNode, LinkDestination, MarkdownTarget, Node, NonEmptyVector, SourceMap, Span,
     SubstitutionKind, TargetName, TocEntry, WrittenDestinations, explicit_targets, for_each_child,
     inline_nodes, walk_nodes,
 };
@@ -249,7 +249,7 @@ impl<'a> UseResolver<'a> {
         config: &'a SiteConfig,
         schema: &'a EntitySchema,
     ) -> Self {
-        let names = index.names_seen_from(&Namespace::UNNAMED);
+        let names = index.names_seen_in(doc_path);
         Self {
             resolver: ReferenceResolver {
                 index,

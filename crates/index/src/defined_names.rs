@@ -35,7 +35,7 @@ pub struct DefinedNames {
     ///
     /// Only a target written directly above a heading has one; any other
     /// target is absent, and a bare `:ref:` to it falls back to the label.
-    /// Read through [`crate::NamesView::target_title`], which knows an entity's title from
+    /// Read through [`crate::Label::title`], which knows an entity's title from
     /// its record. Per-document data, so it merges like `targets`.
     #[serde(default)]
     pub target_titles: BTreeMap<TargetName, String>,
@@ -53,7 +53,7 @@ pub struct DefinedNames {
     /// The targets that are aliases (`.. _docs: install_`), each with what it
     /// leads to in its document. An alias is a target like any other, with
     /// its title and anchor recorded under its own name; this says which
-    /// definition a reference to it reaches ([`crate::NamesView::target_definition`]).
+    /// definition a reference to it reaches ([`crate::Label::definition`]).
     /// Per-document data, so it merges.
     #[serde(default)]
     pub target_aliases: BTreeMap<TargetName, AliasedTarget>,
@@ -120,12 +120,29 @@ impl DefinedNames {
     }
 
     /// The fragment a link to the target `name` uses
-    /// ([`crate::NamesView::target_anchor`]).
+    /// ([`crate::Label::anchor`]).
     #[must_use]
     pub fn target_anchor<'a>(&'a self, name: &'a TargetName) -> &'a str {
         self.target_anchors
             .get(name)
             .map_or(name.as_str(), String::as_str)
+    }
+
+    /// Takes the labels, with all that is known of them, and leaves the rest.
+    pub(crate) fn take_labels(&mut self) -> Self {
+        let contested = std::mem::take(&mut self.ambiguous_definitions.targets);
+        Self {
+            targets: std::mem::take(&mut self.targets),
+            target_titles: std::mem::take(&mut self.target_titles),
+            target_anchors: std::mem::take(&mut self.target_anchors),
+            target_aliases: std::mem::take(&mut self.target_aliases),
+            numref_targets: std::mem::take(&mut self.numref_targets),
+            ambiguous_definitions: AmbiguousDefinitions {
+                targets: contested,
+                ..AmbiguousDefinitions::default()
+            },
+            ..Self::default()
+        }
     }
 
     /// Merges the names that more documents of the namespace define.
@@ -230,7 +247,7 @@ impl DefinedNames {
 mod tests {
     use super::*;
     use crate::ProjectIndex;
-    use crate::test_support::{index_with_alias, names_mut, names_of, seen};
+    use crate::test_support::{index_with_alias, names_mut, names_of};
     use rinx_ast::{CObjectType, Domain};
 
     /// Looks up a domain object by the pre-refactor flat `"domain:objtype:name"`
@@ -550,7 +567,7 @@ mod tests {
 
         // Then
         assert_eq!(
-            seen(&stale).target_anchor(&TargetName::new("req_001")),
+            names_of(&stale).target_anchor(&TargetName::new("req_001")),
             "entity-REQ_001"
         );
     }

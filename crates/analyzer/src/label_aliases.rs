@@ -126,7 +126,7 @@ fn section_titles<'a>(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::test_support::{names_of, seen};
+    use crate::test_support::names_of;
     use rinx_index::ProjectIndex;
 
     /// The index of the document `page.rst` written as `source`.
@@ -151,7 +151,7 @@ mod tests {
         for alias in ["guide", "chained", "docs", "twice"] {
             let alias = name(alias);
             assert_eq!(names_of(&index).targets[&alias], "page.rst");
-            assert_eq!(seen(&index).target_anchor(&alias), "install");
+            assert_eq!(names_of(&index).target_anchor(&alias), "install");
             assert_eq!(names_of(&index).target_titles[&alias], "Installing");
             assert_eq!(
                 names_of(&index).numref_targets[&alias],
@@ -176,7 +176,10 @@ mod tests {
 
         // When / Then
         let id = rinx_ast::SectionId::from_title("Getting Started");
-        assert_eq!(seen(&index).target_anchor(&name("docs")), "getting-started");
+        assert_eq!(
+            names_of(&index).target_anchor(&name("docs")),
+            "getting-started"
+        );
         assert_eq!(
             names_of(&index).target_titles[&name("docs")],
             "Getting Started"
@@ -197,7 +200,7 @@ mod tests {
         let index = index_of(".. _docs: note_\n\n.. _note:\n\nText.\n");
 
         // When / Then
-        assert_eq!(seen(&index).target_anchor(&name("docs")), "note");
+        assert_eq!(names_of(&index).target_anchor(&name("docs")), "note");
         assert!(!names_of(&index).target_titles.contains_key(&name("docs")));
         assert!(!names_of(&index).numref_targets.contains_key(&name("docs")));
     }

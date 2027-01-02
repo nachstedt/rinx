@@ -1,8 +1,9 @@
 //! References into an inventory by its name in front of the target: what their
-//! links show, and that what a message tells the author to write leads there.
+//! links show, and that what a message tells the author to write leads there. The
+//! same of labels in another namespace of the site.
 
 use rinx_analyzer as analyzer;
-use rinx_ast::InventoryFilter;
+use rinx_ast::{InventoryFilter, Namespace};
 use rinx_entity::EntitySchema;
 use rinx_index::ExternalInventory;
 use rinx_inventory::{EntryType, Inventory, InventoryEntry, InventoryName};
@@ -283,5 +284,143 @@ fn test_a_page_of_the_inventory_is_named_to_a_bare_doc_role() {
             &ParserConfig::default(),
         );
         assert_eq!(messages, [format!("broken doc reference '{target}'")]);
+    }
+}
+
+/// Labels of another namespace, each of a figure, which every role can name.
+const LABELS: [&str; 7] = [
+    "setup", "My label", "a:odd", "100%", "x#y", "b&lt;c", "lone)",
+];
+
+fn namespace(name: &str) -> Namespace {
+    Namespace::try_from(name.to_string()).expect("a name")
+}
+
+/// Renders the document `input` at `path`, which is in the namespace `own`, in a site
+/// with [`LABELS`] in each of `namespaces`, in the page named so.
+fn render_beside(namespaces: &[Namespace], path: &str, input: &str) -> (String, Vec<String>) {
+    let schema = EntitySchema::empty();
+    let parsed = |path: &str, input: &str, namespace: &Namespace| {
+        let mut document = parser::parse(path, input, &ParseCtx::default()).document;
+        document.namespace = namespace.clone();
+        document
+    };
+    let figure = |name: &&str| format!(".. _`{name}`:\n\n.. figure:: a.svg\n\n   About {name}\n\n");
+    let figures: String = LABELS.iter().map(figure).collect();
+    let mut documents = vec![parsed(path, input, &namespace("own"))];
+    documents.extend(namespaces.iter().map(|namespace| {
+        let path = format!("in_{}.rst", namespace.name().unwrap_or_default());
+        parsed(&path, &figures, namespace)
+    }));
+    // Only the figures of pages in the navigation have numbers.
+    let toctree = ".. toctree::\n   :glob:\n\n   *\n";
+    documents.push(parsed("index.rst", toctree, &Namespace::UNNAMED));
+    let index = analyzer::build_project_index(&documents, "index.rst", &schema);
+    let output = renderer::render_with_assets(
+        &documents[0],
+        &index,
+        path,
+        &SiteConfig {
+            numfig: true,
+            ..SiteConfig::default()
+        },
+        &renderer::EmbeddedAssets::new(),
+        &schema,
+        &renderer::EntityTemplates::new(),
+    );
+    let messages = output
+        .broken_links
+        .iter()
+        .map(renderer::BrokenLink::message);
+    (output.html, messages.collect())
+}
+
+/// What the one message of `messages` says to write, which ends it if there is
+/// nothing to configure instead.
+fn told_of_labels(messages: &[String]) -> &str {
+    let [message] = messages else {
+        panic!("one message: {messages:?}");
+    };
+    let (_, rest) = message.split_once("write '").expect(message);
+    rest.split_once('\'').expect(message).0
+}
+
+/// Asserts that `source` in `path` leads to a label of `namespace`.
+fn assert_leads_into(namespace: &Namespace, path: &str, source: &str) {
+    let (html, broken) = render_beside(std::slice::from_ref(namespace), path, source);
+    let page = format!("href=\"in_{}.html#", namespace.name().unwrap_or_default());
+    assert!(html.contains(&page), "{source}: {html}");
+    assert_eq!(broken, Vec::<String>::new(), "{source}");
+}
+
+#[test]
+fn test_a_role_leads_to_a_label_of_another_namespace_once_it_has_what_the_message_says() {
+    let other = namespace("b");
+    for name in ["ref", "any", "numref"] {
+        for label in LABELS {
+            for (at, (path, source)) in role(name, label).into_iter().enumerate() {
+                // Given
+                let (_, messages) = render_beside(std::slice::from_ref(&other), path, &source);
+
+                // When
+                let (_, pasted) = &role(name, told_of_labels(&messages))[at];
+
+                // Then
+                assert_leads_into(&other, path, pasted);
+            }
+        }
+    }
+}
+
+#[test]
+fn test_a_link_leads_to_a_label_of_another_namespace_once_it_has_what_the_message_says() {
+    let other = namespace("b");
+    for written in ["#setup", "<#My label>", "#a:odd", "#x#y", "<#lone)>"] {
+        // Given
+        let source = format!("[x]({written})\n");
+        let (_, messages) = render_beside(std::slice::from_ref(&other), "page.md", &source);
+
+        // When
+        let pasted = format!("[x]({})\n", told_of_labels(&messages));
+
+        // Then
+        assert_leads_into(&other, "page.md", &pasted);
+    }
+}
+
+/// Nothing can stand before the colon for a namespace without a name.
+#[test]
+fn test_a_role_leads_to_a_label_without_a_namespace_once_it_is_what_the_message_says() {
+    for (path, source, before, after) in [
+        ("page.rst", ":ref:`setup`\n", ":", ":`setup`\n"),
+        ("page.md", "{ref}`setup`\n", "{", "}`setup`\n"),
+        ("page.rst", ":any:`setup`\n", ":", ":`setup`\n"),
+        ("page.md", "{any}`setup`\n", "{", "}`setup`\n"),
+    ] {
+        // Given
+        let (_, messages) = render_beside(&[Namespace::UNNAMED], path, source);
+        let [message] = messages.as_slice() else {
+            panic!("one message: {messages:?}");
+        };
+
+        // When
+        let (_, role) = message.split_once("the role '").expect(message);
+        let (role, _) = role.split_once('\'').expect(message);
+
+        // Then
+        assert_leads_into(&Namespace::UNNAMED, path, &format!("{before}{role}{after}"));
+    }
+
+    let (_, messages) = render_beside(&[Namespace::UNNAMED], "page.md", "[x](#setup)\n");
+    let pasted = format!("{}\n", told_of_labels(&messages));
+    assert_leads_into(&Namespace::UNNAMED, "page.md", &pasted);
+}
+
+#[test]
+fn test_a_prefix_is_proposed_only_for_a_label_that_is_there() {
+    let other = namespace("b");
+    for (path, source) in role("ref", "nowhere") {
+        let (_, messages) = render_beside(std::slice::from_ref(&other), path, &source);
+        assert_eq!(messages, ["broken ref 'nowhere'"]);
     }
 }

@@ -11,6 +11,7 @@ rinx_library(
     # The teams share the types, so that a metric can name a check of team B.
     entity_schema = "//examples/team_b/checks:entities.toml",
     images = glob(["images/*.svg"]),
+    namespace = "team_c",
     # What the pages show or include.
     parse_config = "rinx_parser.toml",
     parse_data = [

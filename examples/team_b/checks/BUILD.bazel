@@ -13,6 +13,7 @@ rinx_library(
     entity_schema = "entities.toml",
     jinja = True,
     jinja_context = {"room": "B 12"},
+    namespace = "team_b",
     parse_data = [
         "_templates/head.md",
         "limits.csv",

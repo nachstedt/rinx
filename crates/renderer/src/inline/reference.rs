@@ -2,16 +2,13 @@
 
 use std::fmt::Write as _;
 
-use rinx_ast::{InventorySelector, Span, TargetName};
-use rinx_index::relative_doc_href;
-use rinx_index::{NamesView, SpecialPage};
+use rinx_ast::{InventorySelector, Span};
+use rinx_index::{Label, NamesView, SpecialPage};
 
 use super::external_link::write_external_link;
 use crate::link::LinkWriter;
-use crate::resolution::{
-    ExternalHit, InventoryEntryTypes, LABEL_ENTRY_TYPE, resolve_external, unresolved_kind,
-};
-use crate::{BrokenLink, BrokenLinkKind, Destination, ReferenceTarget};
+use crate::resolution::{LabelResolution, label_href, resolve_label, without_namespace};
+use crate::{BrokenLink, Destination, ReferenceTarget};
 
 /// A `:ref:` as the author wrote it.
 ///
@@ -31,60 +28,6 @@ pub(super) struct LabelRef<'a> {
     pub span: Option<Span>,
     /// Which sites may define the label — see [`InventorySelector`].
     pub inventory: &'a InventorySelector,
-}
-
-/// What a `:ref:` label resolved to.
-enum LabelResolution<'a> {
-    /// A label a document of this site defines, in `doc_path`.
-    Local { name: TargetName, doc_path: &'a str },
-    /// A page the build writes that no document is.
-    SpecialPage(SpecialPage),
-    /// A label another site's inventory lists.
-    External(ExternalHit<'a>),
-    /// Nothing the reference may link to; why.
-    Unresolved(BrokenLinkKind),
-}
-
-/// Resolves the label `target` against this site, then — when no document of
-/// it defines the label — against the other sites' inventories.
-fn resolve_label<'a>(
-    names: NamesView<'a>,
-    target: &str,
-    inventory: &InventorySelector,
-) -> LabelResolution<'a> {
-    let name = TargetName::new(target);
-    if let Some(doc_path) = names.target(&name).filter(|_| inventory.allows_local()) {
-        return LabelResolution::Local { name, doc_path };
-    }
-    // A label several documents define is this site's, twice: refused here
-    // rather than looked up in another site, which would link it elsewhere.
-    let contested = names
-        .contested_target(&name)
-        .filter(|_| inventory.allows_local());
-    // A page the build writes that no document is (`genindex`, and the module
-    // index where enabled): local, so ahead of every inventory, but behind a
-    // label a document defines.
-    if inventory.allows_local()
-        && let Some(page) = names.special_page(&name)
-    {
-        return LabelResolution::SpecialPage(page);
-    }
-    let entry_types = InventoryEntryTypes::only(LABEL_ENTRY_TYPE);
-    if contested.is_none()
-        && let Some(hit) = resolve_external(names.index(), &entry_types, target, inventory)
-    {
-        return LabelResolution::External(hit);
-    }
-    LabelResolution::Unresolved(
-        unresolved_kind(
-            names.index(),
-            &entry_types,
-            target,
-            inventory,
-            BrokenLinkKind::Reference,
-        )
-        .unless_contested(contested),
-    )
 }
 
 /// Renders a named `:ref:` reference. Resolves `target` via the project
@@ -123,13 +66,9 @@ pub(super) fn render_inline_reference(
         return;
     }
     match resolve_label(names, target, inventory) {
-        LabelResolution::Local {
-            name,
-            doc_path: target_path,
-        } => {
-            let display_escaped =
-                html_escape::encode_text(label_link_text(names, title, &name, target));
-            let href = label_href(names, &name, target_path, doc_path);
+        LabelResolution::Local(label) => {
+            let display_escaped = html_escape::encode_text(label_link_text(label, title, target));
+            let href = label_href(label, doc_path);
             let href_attr = html_escape::encode_double_quoted_attribute(&href);
             html.write_link(format_args!("href=\"{href_attr}\""), display_escaped);
         }
@@ -141,9 +80,7 @@ pub(super) fn render_inline_reference(
             write_external_link(html, &hit, doc_path, &html_escape::encode_text(display));
         }
         LabelResolution::Unresolved(kind) => {
-            let name = TargetName::new(target);
-            let display_escaped =
-                html_escape::encode_text(label_link_text(names, title, &name, target));
+            let display_escaped = html_escape::encode_text(title.unwrap_or(target));
             let target_escaped = html_escape::encode_text(target);
             html.write_broken_link(&format!("#{target_escaped}"), display_escaped);
             broken_links.push(BrokenLink {
@@ -164,10 +101,7 @@ pub(super) fn label_target(
     doc_path: &str,
 ) -> Option<ReferenceTarget> {
     match resolve_label(names, target, inventory) {
-        LabelResolution::Local {
-            name,
-            doc_path: target_doc,
-        } => Some(label_reference_target(names, &name, target, target_doc)),
+        LabelResolution::Local(label) => Some(label_reference_target(label, target)),
         LabelResolution::SpecialPage(page) => Some(special_page_target(page)),
         LabelResolution::External(hit) => Some(ReferenceTarget::external(
             None,
@@ -179,22 +113,16 @@ pub(super) fn label_target(
     }
 }
 
-/// The label `name`, written `target` and defined in `target_doc`, as a
-/// reference target — shared with `:any:`, which finds labels the same way.
-pub(super) fn label_reference_target(
-    names: NamesView<'_>,
-    name: &TargetName,
-    target: &str,
-    target_doc: &str,
-) -> ReferenceTarget {
-    let anchor = names.target_anchor(name);
+/// `label`, written `target`, as a reference target — shared with `:any:`, which
+/// finds labels the same way.
+pub(super) fn label_reference_target(label: Label<'_>, target: &str) -> ReferenceTarget {
     let found = ReferenceTarget::in_document(
-        label_link_text(names, None, name, target),
-        target_doc,
-        Some(anchor.to_string()),
+        label_link_text(label, None, target),
+        label.doc_path(),
+        Some(label.anchor().to_string()),
     )
-    .defined_as(names.target_definition(name));
-    match names.target_entity(name) {
+    .defined_as(label.definition());
+    match label.entity() {
         Some((id, _)) => found.naming_entity(id.clone()),
         None => found,
     }
@@ -231,38 +159,26 @@ pub(super) fn write_special_page_link(
     );
 }
 
-/// The text a link to the label `name` shows: the explicit `title` when one
-/// was written, else what the index calls the target
-/// ([`NamesView::target_title`]), else the label as written.
+/// The text a link to `label` shows: the explicit `title` when one was written,
+/// else what the index calls the label ([`Label::title`]), else `target`, by
+/// which it was named, without its prefix.
 pub(super) fn label_link_text<'a>(
-    names: NamesView<'a>,
+    label: Label<'a>,
     title: Option<&'a str>,
-    name: &TargetName,
     target: &'a str,
 ) -> &'a str {
-    title.or_else(|| names.target_title(name)).unwrap_or(target)
-}
-
-/// The href a page at `doc_path` links the label `name`, defined in
-/// `target_doc`, by.
-pub(super) fn label_href(
-    names: NamesView<'_>,
-    name: &TargetName,
-    target_doc: &str,
-    doc_path: &str,
-) -> String {
-    format!(
-        "{}#{}",
-        relative_doc_href(target_doc, doc_path),
-        names.target_anchor(name)
-    )
+    title
+        .or_else(|| label.title())
+        .unwrap_or_else(|| without_namespace(target, label))
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::BrokenLinkKind;
     use crate::link::LinkState;
     use crate::test_support::{names_mut, seen};
+    use rinx_ast::TargetName;
     use rinx_index::ProjectIndex;
 
     #[test]

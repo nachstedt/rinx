@@ -1,6 +1,6 @@
 use rinx_ast::{Document, find_named_document};
 use rinx_entity::EntitySchema;
-use rinx_index::ProjectIndex;
+use rinx_index::{ProjectIndex, UnprefixedTypes};
 
 use super::document_analysis::{DocumentAnalysis, documents_needing_no_toctree};
 use super::duplicate_docnames::collect_duplicate_docname_failures;
@@ -51,6 +51,9 @@ pub struct IndexSettings<'a> {
     /// `root_doc` names none. Not for a folder without a configuration, whose
     /// author has nowhere to write a `root_doc`.
     pub asks_for_root_doc: bool,
+    /// The types a reference finds outside its namespace without a prefix, which
+    /// decides which names may be defined twice. Nothing where this is `None`.
+    pub unprefixed_types: Option<&'a UnprefixedTypes>,
 }
 
 impl<'a> IndexSettings<'a> {
@@ -61,6 +64,7 @@ impl<'a> IndexSettings<'a> {
             root_doc,
             numfig_secnum_depth: rinx_index::DEFAULT_NUMFIG_SECNUM_DEPTH,
             asks_for_root_doc: true,
+            unprefixed_types: None,
         }
     }
 }
@@ -150,6 +154,7 @@ pub fn build_project_index_from_analyses(
     index.entity_backlinks = derive_entity_backlinks(&index, schema);
 
     index.title_headings = linked_title_headings(analyses);
+    index.unprefixed_types = settings.unprefixed_types.cloned().unwrap_or_default();
 
     let schema_hashes: Vec<(&str, Option<&str>)> = analyses
         .iter()

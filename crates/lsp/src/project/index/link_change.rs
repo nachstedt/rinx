@@ -24,6 +24,8 @@ const LINES_TO_TITLE: u32 = 2;
 /// A definition's name before and after a change.
 #[derive(Debug, Clone, Copy)]
 pub struct LinkChange<'k> {
+    /// The document that has it. One of another namespace may have the name too.
+    pub doc_path: &'k str,
     pub old: &'k DefinitionKey,
     pub new: &'k DefinitionKey,
 }
@@ -38,6 +40,9 @@ pub struct ChangedLink {
     pub before: Option<String>,
     /// What it would lead to, `None` for nowhere.
     pub after: Option<String>,
+    /// Whether that is what was renamed. If not, and it led nowhere, the old name
+    /// was defined more than once, and now leads to the definition that is left.
+    pub leads_to_renamed: bool,
 }
 
 impl Project {
@@ -109,6 +114,7 @@ impl Project {
                     line: span.start.line,
                     before: old.map(described),
                     after: new.map(described),
+                    leads_to_renamed: new.is_some_and(|new| comparison.is_renamed(new)),
                 })
             })
     }
@@ -152,6 +158,15 @@ impl Comparison<'_> {
         None
     }
 
+    /// Whether `after` is one of the definitions with a new name.
+    fn is_renamed(&self, after: &ReferenceTarget) -> bool {
+        UseTarget::of(after).is_some_and(|target| {
+            self.renames.iter().any(|rename| {
+                rename.doc_path == target.doc_path && target.definition.as_ref() == Some(rename.new)
+            })
+        })
+    }
+
     /// Whether `before` and `after` are one place. The label of a section and
     /// the section are.
     fn is_same(&self, before: &ReferenceTarget, after: &ReferenceTarget) -> bool {
@@ -164,8 +179,9 @@ impl Comparison<'_> {
         let (Some(old_key), Some(new_key)) = (&old.definition, &new.definition) else {
             return old.definition == new.definition && before.destination == after.destination;
         };
-        let is_new = |key| self.renames.iter().any(|rename| rename.new == key);
-        let is_renamed = self.renames.iter().any(|rename| rename.old == old_key);
+        let here = || self.renames.iter().filter(|it| it.doc_path == old.doc_path);
+        let is_new = |key| here().any(|rename| rename.new == key);
+        let is_renamed = here().any(|rename| rename.old == old_key);
         // A link that wrote the id of a named equation finds its label, and one
         // that writes the name the equation: one thing.
         if old_key == new_key && !is_renamed || is_renamed && is_new(new_key) {
@@ -262,6 +278,7 @@ mod tests {
         let documents = BTreeMap::from([("a.md".to_string(), document("a.md", after))]);
         let (old, new) = (label("a"), label(new));
         let change = LinkChange {
+            doc_path: "a.md",
             old: &old,
             new: &new,
         };
@@ -348,7 +365,9 @@ Text
         );
         assert_eq!((made.line, made.before), (4, None));
         assert_eq!(made.after.as_deref(), Some("the label 'c'"));
+        assert!(made.leads_to_renamed && taken.leads_to_renamed);
         let lost = lost.expect("a link");
+        assert!(!lost.leads_to_renamed);
         assert_eq!(
             (lost.before.as_deref(), lost.after),
             (Some("the label 'b'"), None)

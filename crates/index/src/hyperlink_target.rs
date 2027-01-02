@@ -67,18 +67,18 @@ impl DocumentHyperlinkTargets {
             .map(|(name, destination)| (name.clone(), BTreeSet::from([destination.clone()])))
             .collect();
         // An alias the index records for `:ref:` is one written here.
-        for (name, doc_path) in names.targets() {
-            if doc_path == doc.path && !names.is_alias(name) {
-                let anchor = format!("#{}", names.target_anchor(name));
+        for label in names.own_labels() {
+            if label.doc_path() == doc.path && !label.is_alias() {
+                let anchor = format!("#{}", label.anchor());
                 explicit
-                    .entry(name.clone())
+                    .entry(label.name().clone())
                     .or_default()
                     .insert(LinkDestination::Uri(anchor));
             }
         }
         // A label another document defines too is no `:ref:` target, but it
         // is still this document's own, which is all a `name_` asks for.
-        for (name, claimants) in names.contested_targets() {
+        for (name, claimants) in names.own_contested_labels() {
             if claimants.contains(&doc.path) && !explicit.contains_key(name) {
                 let anchor = format!("#{}", contested_target_anchor(names.index(), anchors, name));
                 explicit

@@ -10,13 +10,16 @@
 
 use std::fmt::Write as _;
 
-use rinx_ast::{EnumerableKind, InlineNode, NumberFormat, Span, TargetName};
-use rinx_index::{NamesView, NumrefSubject, join_number};
+use rinx_ast::{EnumerableKind, InlineNode, InventorySelector, NumberFormat, Span, TargetName};
+use rinx_index::{Label, LabelLookup, NamesView, NumrefSubject, join_number};
 
-use super::reference::label_href;
 use crate::RenderCtx;
 use crate::link::LinkWriter;
 use crate::numbering::Numbering;
+use crate::resolution::{
+    ambiguous, how_to_prefix, label_behind_prefix, label_href, unless_in_another_namespace,
+    without_namespace,
+};
 use crate::{BrokenLink, BrokenLinkKind, ReferenceTarget};
 
 /// A `:numref:` as the author wrote it.
@@ -85,7 +88,7 @@ pub(super) fn render_inline_number_reference(
     }
     match resolve(reference, names, numbering) {
         Ok(resolved) => {
-            let href = label_href(names, &resolved.label, resolved.doc_path, doc_path);
+            let href = label_href(resolved.label, doc_path);
             html.write_link(
                 format_args!(
                     "class=\"reference internal\" href=\"{}\"",
@@ -101,7 +104,9 @@ pub(super) fn render_inline_number_reference(
             let text = reference.written_text();
             if matches!(
                 kind,
-                BrokenLinkKind::NumberReference | BrokenLinkKind::AmbiguousTarget { .. }
+                BrokenLinkKind::NumberReference
+                    | BrokenLinkKind::AmbiguousTarget { .. }
+                    | BrokenLinkKind::Unprefixed { .. }
             ) {
                 html.write_broken_link("#", html_escape::encode_text(text));
             } else {
@@ -130,17 +135,16 @@ pub(super) fn number_reference_target(
     Some(
         ReferenceTarget::in_document(
             resolved.text,
-            resolved.doc_path,
-            Some(names.target_anchor(&resolved.label).to_string()),
+            resolved.label.doc_path(),
+            Some(resolved.label.anchor().to_string()),
         )
-        .defined_as(names.target_definition(&resolved.label)),
+        .defined_as(resolved.label.definition()),
     )
 }
 
 /// A `:numref:` that resolved, ready to be drawn.
 struct Resolved<'a> {
-    label: TargetName,
-    doc_path: &'a str,
+    label: Label<'a>,
     text: String,
 }
 
@@ -151,10 +155,8 @@ fn resolve<'a>(
     names: NamesView<'a>,
     numbering: &Numbering<'_>,
 ) -> Result<Resolved<'a>, BrokenLinkKind> {
-    let label = TargetName::new(reference.target);
-    let target = names.numref_target(&label).ok_or_else(|| {
-        BrokenLinkKind::NumberReference.unless_contested(names.contested_target(&label))
-    })?;
+    let label = find_numbered(names, reference.target)?;
+    let target = (label.numref_target()).ok_or(BrokenLinkKind::NumberReference)?;
     let kind = target.subject.kind();
     if kind != EnumerableKind::Section && !numbering.is_enabled() {
         return Err(BrokenLinkKind::NumberingDisabled);
@@ -178,17 +180,40 @@ fn resolve<'a>(
     // What has a number has a title. Where it is missing it shows no text, and
     // the label stands for it — or, of code, it is that of an example, which the
     // index does not hold.
-    let name = names
-        .labelled_title(&label)
-        .or_else(|| (kind != EnumerableKind::CodeBlock).then_some(reference.target));
+    let written = without_namespace(reference.target, label);
+    let name = label
+        .labelled_title()
+        .or_else(|| (kind != EnumerableKind::CodeBlock).then_some(written));
     if format.requires_name() && name.is_none() {
         return Err(BrokenLinkKind::UncaptionedReference);
     }
     Ok(Resolved {
         text: format.apply(&join_number(number), name),
-        doc_path: &target.doc_path,
         label,
     })
+}
+
+/// The label `target` of the site, which no inventory is searched for. One that a
+/// prefix is missing for is told so only if it has a number to show.
+fn find_numbered<'a>(names: NamesView<'a>, target: &str) -> Result<Label<'a>, BrokenLinkKind> {
+    let as_written = names.find_label(&TargetName::new(target));
+    let found = match as_written {
+        LabelLookup::Missing => label_behind_prefix(names, target, &InventorySelector::Any),
+        found => found,
+    };
+    match found {
+        LabelLookup::Defined(label) => Ok(label),
+        LabelLookup::Contested(documents) => Err(ambiguous(documents)),
+        LabelLookup::Missing => Err(unless_in_another_namespace(
+            names,
+            target,
+            BrokenLinkKind::NumberReference,
+            |label| label.numref_target().is_some(),
+            how_to_prefix,
+            || "give its library a 'namespace', to write in front of it".to_string(),
+        )
+        .unwrap_or_else(|missed| missed)),
+    }
 }
 
 /// Writes text a `:numref:` shows without a link.
@@ -204,7 +229,7 @@ fn write_unlinked(html: &mut String, text: &str) {
 mod tests {
     use super::*;
     use crate::link::LinkState;
-    use crate::test_support::{names_mut, seen};
+    use crate::test_support::{labels_in, names_mut, namespace, unprefixed_types};
     use rinx_ast::{
         AssetUri, Directive, Document, Figure, ImageOptions, InlineNode, Node, SectionId,
     };
@@ -280,7 +305,7 @@ mod tests {
         render_inline_number_reference(
             &mut LinkWriter::new(&mut html, LinkState::Outside),
             reference,
-            seen(index),
+            index.names_seen_in("index.rst"),
             &numbering,
             "index.rst",
             &mut broken,
@@ -317,6 +342,40 @@ mod tests {
              <span class=\"std std-numref\">Fig. 2.1</span></a>"
         );
         assert!(broken.is_empty());
+    }
+
+    #[test]
+    fn test_links_a_figure_of_another_namespace_as_a_ref_does() {
+        // Given — the page in the namespace `a`, the figures in `b`
+        let site = |listed: &[&str]| {
+            let mut index = index();
+            let names = std::mem::take(names_mut(&mut index));
+            index.define_names("guide.rst", &namespace("b"), names);
+            index.merge(labels_in(listed, &[("a", "index.rst", "plain")]));
+            index.unprefixed_types = unprefixed_types(listed);
+            index
+        };
+
+        for (listed, target, problem) in [
+            (&[][..], "b:fig-a", None),
+            (&["std:label"], "fig-a", None),
+            (&[], "fig-a", Some("write 'b:fig-a'")),
+            (&[], "b:missing", Some("")),
+            // A label, but of nothing with a number.
+            (&["std:label"], "plain", Some("")),
+        ] {
+            // When
+            let (html, broken) = render_with(numref(None, target), &config(true), &site(listed));
+
+            // Then
+            let proposed = broken.first().map(|link| match &link.kind {
+                BrokenLinkKind::Unprefixed { listing, .. } => listing.how_to_prefix.as_str(),
+                _ => "",
+            });
+            assert_eq!(proposed, problem, "{target} {listed:?}");
+            let is_linked = html.contains("href=\"guide.html#fig-a\"");
+            assert_eq!(is_linked, problem.is_none(), "{html}");
+        }
     }
 
     #[test]

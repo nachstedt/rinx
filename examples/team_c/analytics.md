@@ -91,5 +91,5 @@ report has *no* number for that day rather than a wrong one.
 ```
 
 ```{seealso}
-{ref}`before-you-call`, if a login fails instead of being slow.
+{ref}`team_a:before-you-call`, if a login fails instead of being slow.
 ```

@@ -1,4 +1,4 @@
-.. _team-b-index:
+.. _overview:
 
 Team B: Keeping it running
 ==========================
@@ -14,7 +14,7 @@ We look after the machines.
    safety_signs
 
 Something breaks all the time, as :eq:`parts-left` says. How often people notice is
-:ref:`counted <usual-week>` by :doc:`/examples/team_c/index`.
+:ref:`counted <team_c:usual-week>` by :doc:`/examples/team_c/index`.
 
 .. include:: snippets/when_slow.rst
 
@@ -26,5 +26,5 @@ Something breaks all the time, as :eq:`parts-left` says. How often people notice
 Not the network
 ---------------
 
-It is never the network. If the :ref:`login <login-flow>` fails, ask
-:ref:`Team A <team-a-index>`.
+It is never the network. If the :ref:`login <team_a:login-flow>` fails, ask
+:ref:`Team A <team_a:overview>`.

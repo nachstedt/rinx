@@ -17,14 +17,13 @@ use super::domain_object_reference::{
 use super::external_link::write_external_link;
 use super::math::{equation_href, equation_number, equation_reference_target, write_equation_link};
 use super::reference::{
-    label_href, label_link_text, label_reference_target, special_page_target,
-    write_special_page_link,
+    label_link_text, label_reference_target, special_page_target, write_special_page_link,
 };
 use super::term_reference::{term_href, term_reference_target};
 use crate::link::LinkWriter;
 use crate::resolution::{
-    AnyHit, AnyResolution, AnyResolver, ExternalHit, InventoryEntryTypes, unless_path_fault,
-    unresolved_kind,
+    AnyHit, AnyResolution, AnyResolver, ExternalHit, InventoryEntryTypes, label_href,
+    unless_path_fault, unresolved_label_kind,
 };
 use crate::{BrokenLink, BrokenLinkKind, PathConstruct, ReferenceTarget};
 
@@ -114,8 +113,8 @@ pub(super) fn render_inline_any_reference(
         }
         AnyResolution::NotFound => report(
             html,
-            unresolved_kind(
-                resolver.names.index(),
+            unresolved_label_kind(
+                resolver.names,
                 &InventoryEntryTypes::Every,
                 target,
                 inventory,
@@ -126,6 +125,7 @@ pub(super) fn render_inline_any_reference(
                     written_in,
                     target,
                 ),
+                "external:any",
             ),
         ),
     }
@@ -168,10 +168,7 @@ pub(super) fn any_target(
 /// describes it.
 pub(super) fn hit_target(hit: &AnyHit<'_>, target: &str, names: NamesView<'_>) -> ReferenceTarget {
     match hit {
-        AnyHit::Label {
-            name,
-            doc_path: target_doc,
-        } => label_reference_target(names, name, target, target_doc),
+        AnyHit::Label(label) => label_reference_target(*label, target),
         AnyHit::Term { name, location } => term_reference_target(name, location),
         AnyHit::Option {
             qualified_name,
@@ -220,12 +217,9 @@ fn any_literal(text: &str) -> String {
 }
 
 /// The href a page at `doc_path` links `hit` by — each kind's own role's.
-pub(super) fn hit_href(hit: &AnyHit<'_>, names: NamesView<'_>, doc_path: &str) -> String {
+pub(super) fn hit_href(hit: &AnyHit<'_>, doc_path: &str) -> String {
     match hit {
-        AnyHit::Label {
-            name,
-            doc_path: target_doc,
-        } => label_href(names, name, target_doc, doc_path),
+        AnyHit::Label(label) => label_href(*label, doc_path),
         AnyHit::Term { location, .. } => term_href(location, doc_path),
         AnyHit::Option {
             qualified_name,
@@ -253,7 +247,7 @@ pub(super) fn hit_href(hit: &AnyHit<'_>, names: NamesView<'_>, doc_path: &str) -
 /// the author named it by.
 pub(super) fn hit_text(hit: &AnyHit<'_>, names: NamesView<'_>, written: &str) -> String {
     match hit {
-        AnyHit::Label { name, .. } => marked_as(hit, label_link_text(names, None, name, written)),
+        AnyHit::Label(label) => marked_as(hit, label_link_text(*label, None, written)),
         AnyHit::Equation { location, .. } => equation_number(location),
         AnyHit::SpecialPage { page } => marked_as(hit, page.title),
         AnyHit::Document { doc_path } => doc_text(names.index(), None, doc_path),
@@ -268,7 +262,7 @@ pub(super) fn hit_text(hit: &AnyHit<'_>, names: NamesView<'_>, written: &str) ->
 fn marked_as(hit: &AnyHit<'_>, text: &str) -> String {
     let text = html_escape::encode_text(text);
     match hit {
-        AnyHit::Label { .. }
+        AnyHit::Label(_)
         | AnyHit::SpecialPage { .. }
         | AnyHit::Equation { .. }
         | AnyHit::Document { .. } => text.into_owned(),
@@ -311,7 +305,7 @@ fn write_hit(
             write_doc_link(html, names.index(), title, target_doc, doc_path);
             return;
         }
-        AnyHit::Label { .. }
+        AnyHit::Label(_)
         | AnyHit::Term { .. }
         | AnyHit::Option { .. }
         | AnyHit::DomainObject { .. } => title.map_or_else(
@@ -319,7 +313,7 @@ fn write_hit(
             |title| marked_as(hit, title),
         ),
     };
-    let href = hit_href(hit, names, doc_path);
+    let href = hit_href(hit, doc_path);
     let href_attr = html_escape::encode_double_quoted_attribute(&href);
     let title_attr = match hit {
         AnyHit::DomainObject {
@@ -340,7 +334,7 @@ mod tests {
     use super::*;
     use crate::link::LinkState;
     use crate::resolution::{DomainObjectResolver, OptionResolver};
-    use crate::test_support::{names_mut, seen};
+    use crate::test_support::{define_label, names_mut, own_label, seen};
     use rinx_ast::{CObjectType, ObjectName, ObjectType, PyObjectType, TargetName, TermName};
     use rinx_index::ProjectIndex;
     use rinx_index::{EquationLocation, TermLocation};
@@ -694,10 +688,10 @@ mod tests {
         names_mut(&mut index)
             .target_titles
             .insert(TargetName::new("titled"), "T <b>".to_string());
-        let label = |name: &str| AnyHit::Label {
-            name: TargetName::new(name),
-            doc_path: "a.rst",
-        };
+        for name in ["titled", "bare"] {
+            define_label(&mut index, name, "a.rst");
+        }
+        let label = |name| AnyHit::Label(own_label(&index, name));
         let equation = EquationLocation::new("a.rst", 2, "equation-x".to_string());
         let function = AnyHit::DomainObject {
             object_type: ObjectType::Py(PyObjectType::Function),
@@ -733,10 +727,9 @@ mod tests {
             qualified_name: "f".to_string(),
             doc_path: "a.rst",
         };
-        let label = AnyHit::Label {
-            name: TargetName::new("a"),
-            doc_path: "a.rst",
-        };
+        let mut index = ProjectIndex::default();
+        define_label(&mut index, "a", "a.rst");
+        let label = AnyHit::Label(own_label(&index, "a"));
 
         // When / Then
         assert_eq!(

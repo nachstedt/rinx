@@ -37,10 +37,13 @@ use std::io;
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
-use rinx_ast::{Diagnostic, DiagnosticCode, Domain, ModuleName, Position, Span, module_of};
+use rinx_ast::{
+    Diagnostic, DiagnosticCode, Domain, ModuleName, Namespace, Position, Span, module_of,
+};
 use rinx_entity::EntitySchema;
 use rinx_index::{
     DomainIndex, ExternalInventory, UnknownDomainIndex, UnprefixedEntry, UnprefixedTypes,
+    name_shared_with_inventory,
 };
 use rinx_inventory::{InventoryName, read_inventory};
 use rinx_parser::{DefaultRole, ParseCtx, ParserConfig, load_parser_config};
@@ -249,6 +252,10 @@ struct ManifestLibrary {
     jinja: bool,
     #[serde(default)]
     jinja_context: BTreeMap<String, String>,
+    /// Absent from the manifest of rules older than namespaces, as where it has no
+    /// name.
+    #[serde(default)]
+    namespace: Namespace,
     default_domain: String,
     default_role: Option<String>,
     rst_prolog: Option<ManifestFile>,
@@ -400,6 +407,7 @@ impl Reader<'_> {
     fn project(&mut self, manifest: &Path, parsed: Manifest) -> BazelReading {
         let site = self.site_config(&parsed.site.config);
         let schema = self.schema(parsed.site.entity_schema.as_ref());
+        self.check_namespaces(&parsed.libraries, &parsed.inventories);
         let bundled = Arc::new(bundled_files(&parsed.libraries, self.roots));
         let mut listing = Listing::default();
         let mut sources = Vec::new();
@@ -452,6 +460,22 @@ impl Reader<'_> {
             },
             findings: std::mem::take(&mut self.findings),
             sources,
+        }
+    }
+
+    /// Reports each of `libraries` whose namespace has the name of one of
+    /// `inventories`, which fails the build.
+    fn check_namespaces(
+        &mut self,
+        libraries: &[ManifestLibrary],
+        inventories: &[ManifestInventory],
+    ) {
+        for inventory in inventories {
+            let name = inventory.name.as_str();
+            let mut users = libraries.iter();
+            if let Some(user) = users.find(|library| library.namespace.name() == Some(name)) {
+                self.invalid(name_shared_with_inventory(name, &user.label));
+            }
         }
     }
 
@@ -544,6 +568,7 @@ impl Reader<'_> {
                 parse_data: Some(parse_data),
                 limit: SourceLimit::SourceRoot,
                 site_module: site_module.cloned().into(),
+                namespace: library.namespace,
                 // As `library.bzl` passes it: the context only with `--jinja`,
                 // in the order of its names.
                 jinja: library

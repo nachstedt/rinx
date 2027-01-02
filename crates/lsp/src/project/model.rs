@@ -16,7 +16,9 @@ use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
 use rinx_analyzer::{IndexSettings, duplicate_docname};
-use rinx_ast::{Diagnostic, Domain, ResolvedLanguage, SiteModule, SourceFormat, normalize_path};
+use rinx_ast::{
+    Diagnostic, Domain, Namespace, ResolvedLanguage, SiteModule, SourceFormat, normalize_path,
+};
 use rinx_entity::{EntitySchema, ImportKey};
 use rinx_index::{DomainIndex, UnprefixedTypes};
 use rinx_parser::{DefaultRole, ParserConfig};
@@ -109,6 +111,9 @@ pub struct ParseSettings {
     /// The module whose files are at the source root, which a path may name, where
     /// there is a build.
     pub site_module: SiteModule,
+    /// What the document's names belong to, which a library sets; without a name
+    /// outside a Bazel project.
+    pub namespace: Namespace,
     /// What the document's library declared, whose absence fails the build
     /// — `None` outside a Bazel project, which declares nothing.
     pub declarations: Option<BuildDeclarations>,
@@ -129,6 +134,7 @@ impl Default for ParseSettings {
             jinja: None,
             limit: SourceLimit::SourceRoot,
             site_module: SiteModule::NoBuild,
+            namespace: Namespace::UNNAMED,
             declarations: None,
         }
     }
@@ -665,11 +671,12 @@ impl ProjectModel {
     /// The settings this project's index is built with, `root_doc` being the
     /// root document it settled on.
     #[must_use]
-    pub fn index_settings<'a>(&self, root_doc: &'a str) -> IndexSettings<'a> {
+    pub fn index_settings<'a>(&'a self, root_doc: &'a str) -> IndexSettings<'a> {
         IndexSettings {
             root_doc,
             numfig_secnum_depth: self.settings.numfig_secnum_depth,
             asks_for_root_doc: !matches!(self.source, ProjectSource::Folder),
+            unprefixed_types: Some(&self.settings.unprefixed_types),
         }
     }
 }

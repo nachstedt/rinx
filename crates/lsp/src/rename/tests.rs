@@ -274,7 +274,12 @@ fn test_use_name_place_finds_the_name_in_a_link_s_destination() {
         let expected = Some((name.to_string(), renamed.to_string()));
         assert_eq!(in_destination(written, "a b)"), expected, "{written}");
     }
-    assert_eq!(in_destination("inv:#a", "b"), None);
+    // A namespace may be what it searches, but one with a wildcard names nothing.
+    for (written, renamed) in [("inv:#a", "inv:#b"), ("inv:ext#a", "inv:ext#b")] {
+        let found = in_destination(written, "b");
+        assert_eq!(found, Some(("a".to_string(), renamed.to_string())));
+    }
+    assert_eq!(in_destination("inv:ext#a*", "b"), None);
 }
 
 #[test]

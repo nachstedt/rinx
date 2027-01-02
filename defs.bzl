@@ -23,7 +23,8 @@ def rinx_library(name, **kwargs):
 
     A macro around the rule of this name in `rules/library.bzl`, which documents
     the attributes: a rule cannot ask for the name of its module, below which
-    the pages are published in a site of another one (ADR-057).
+    the pages are published in a site of another one and which is the namespace of
+    its names unless `namespace` is set (ADR-057).
 
     Args:
       name: the name of the target.

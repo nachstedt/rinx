@@ -11,7 +11,7 @@ mod candidates;
 mod select;
 
 use lsp_types::{CompletionItem, Documentation, MarkupContent, MarkupKind, Range};
-use rinx_ast::{InlineNode, Namespace, TargetName};
+use rinx_ast::{InlineNode, TargetName};
 use rinx_entity::EntitySchema;
 use rinx_index::ProjectIndex;
 use rinx_renderer::{Destination, ReferenceResolver, ReferenceTarget};
@@ -128,8 +128,9 @@ fn label_fragment(
         doc_path,
         &question
             .index
-            .names_seen_from(&Namespace::UNNAMED)
-            .target_definition(&TargetName::new(full)),
+            .names_seen_in(doc_path)
+            .own_label(&TargetName::new(full))?
+            .definition(),
     )
 }
 

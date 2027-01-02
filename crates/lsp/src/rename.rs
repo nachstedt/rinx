@@ -101,7 +101,9 @@ impl Renamed {
     #[must_use]
     pub fn anchor(&self, names: NamesView<'_>) -> Option<String> {
         match self {
-            Self::Label(name) => Some(names.target_anchor(name).to_string()),
+            Self::Label(name) => names
+                .own_label(name)
+                .map(|label| label.anchor().to_string()),
             Self::Equation(name) => names.equation(name).map(|at| at.anchor.clone()),
             Self::Entity(id) => Some(entity_anchor(id.as_str())),
         }
@@ -390,7 +392,9 @@ fn link_destination(chars: &[(Position, char)]) -> Option<NamePlace> {
         MarkdownTarget::Document(path) | MarkdownTarget::Path(path) => {
             path.fragment.unwrap_or(path.path)
         }
-        MarkdownTarget::File(_) | MarkdownTarget::Inventory(_) => return None,
+        // A namespace is searched like an inventory (`inv:extdocs#name`).
+        MarkdownTarget::Inventory(filter) => filter.matcher().literal_name()?.to_string(),
+        MarkdownTarget::File(_) => return None,
     };
     let angled = text.starts_with('<') && text.ends_with('>');
     let brackets = usize::from(angled);
@@ -465,6 +469,12 @@ pub enum RenameRefusal {
         line: u32,
         name: String,
     },
+    /// A use that writes the name behind that of its namespace.
+    Prefixed {
+        path: PathBuf,
+        line: u32,
+        name: String,
+    },
     /// A new name that cannot stand where the old one does.
     InvalidName { name: String, reason: &'static str },
     /// A new name that the text of a file cannot hold where the old one stands.
@@ -473,8 +483,19 @@ pub enum RenameRefusal {
     Taken { name: String },
     /// A new name with which a link would lead somewhere else than it does.
     ChangesLink { name: String, link: ChangedLink },
+    /// An old name that others have too, where a link to it leads nowhere until this
+    /// definition loses the name.
+    EndsClash { name: String, link: ChangedLink },
     /// A new entity id its type's pattern refuses.
     IdPattern { id: String, pattern: String },
+}
+
+/// Where `link` is written, for a message.
+fn place_of(link: &ChangedLink) -> String {
+    link.path.as_ref().map_or_else(
+        || "what the rst_prolog or rst_epilog holds".to_string(),
+        |path| format!("line {} of {}", link.line, path.display()),
+    )
 }
 
 impl fmt::Display for RenameRefusal {
@@ -527,6 +548,12 @@ impl fmt::Display for RenameRefusal {
                  rename does not edit; write it there without one first",
                 path.display()
             ),
+            Self::Prefixed { path, line, name } => write!(
+                f,
+                "'{name}' is written with the prefix of its namespace on line {line} of {}, which \
+                 a rename does not edit yet; change both by hand",
+                path.display()
+            ),
             Self::InvalidName { name, reason } => write!(f, "'{name}': {reason}"),
             Self::Unwritable { path, name } => write!(
                 f,
@@ -535,11 +562,15 @@ impl fmt::Display for RenameRefusal {
                 path.display()
             ),
             Self::Taken { name } => write!(f, "'{name}' is already defined in this project"),
+            Self::EndsClash { name, link } => write!(
+                f,
+                "'{name}' is defined more than once, so a link to it on {} leads nowhere now \
+                 and would lead to {}",
+                place_of(link),
+                link.after.as_deref().unwrap_or("another")
+            ),
             Self::ChangesLink { name, link } => {
-                let place = link.path.as_ref().map_or_else(
-                    || "what the rst_prolog or rst_epilog holds".to_string(),
-                    |path| format!("line {} of {}", link.line, path.display()),
-                );
+                let place = place_of(link);
                 match (&link.before, &link.after) {
                     (Some(before), _) => write!(
                         f,

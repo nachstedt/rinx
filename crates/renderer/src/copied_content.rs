@@ -3,7 +3,7 @@
 //!
 //! The copy says what the original does. Its references lead where they lead
 //! on the page of the document it is written in — another scope, another
-//! directory and other hyperlink targets than this page's. The rest is the
+//! directory, another namespace and other hyperlink targets than this page's. The rest is the
 //! original's alone: a page holds an `id` once, the general index links the
 //! original, and what is wrong with the content is reported where it can be
 //! mended — on the page of its document, even when the site hides it there
@@ -188,8 +188,10 @@ fn render_copy<'a>(
     let page_doc_path = std::mem::replace(&mut ctx.original_doc_path, &record.doc_path);
     let page_scopes = std::mem::replace(&mut ctx.scopes, scopes);
     let page_targets = ctx.hyperlink_targets;
+    let page_names = ctx.names;
     if record.doc_path != page_doc_path {
         ctx.hyperlink_targets = &NO_TARGETS;
+        ctx.names = ctx.index.names_seen_in(&record.doc_path);
     }
     let page_links = std::mem::take(&mut ctx.anonymous_links);
     // The blocks' positions are the other document's, and the original is
@@ -201,6 +203,7 @@ fn render_copy<'a>(
     ctx.original_doc_path = page_doc_path;
     ctx.scopes = page_scopes;
     ctx.hyperlink_targets = page_targets;
+    ctx.names = page_names;
     ctx.anonymous_links = page_links;
     ctx.source_lines = page_source_map;
 }
@@ -376,6 +379,29 @@ mod tests {
             // Then
             assert!(html.contains(&format!("href=\"{href}\"")), "{html}");
         }
+    }
+
+    #[test]
+    fn test_render_justification_finds_the_names_of_the_namespace_it_is_written_in() {
+        // Given — a label of that namespace, which no page of another finds
+        let reference = Node::paragraph(vec![InlineNode::Reference {
+            display: None,
+            target: "x".to_string(),
+            link: true,
+            span: None,
+            inventory: rinx_ast::InventorySelector::Any,
+        }]);
+        let mut index = index_with("specs/updates.rst", vec![reference]);
+        index.merge(crate::test_support::labels_in(
+            &[],
+            &[("b", "specs/updates.rst", "x")],
+        ));
+
+        // When
+        let html = on_page(&index, |ctx| render_justification(0, ctx));
+
+        // Then
+        assert!(html.contains("href=\"specs/updates.html#x\""), "{html}");
     }
 
     #[test]
