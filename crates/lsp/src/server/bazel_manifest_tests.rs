@@ -101,6 +101,52 @@ fn opened_codes(
     workspace.codes_for(&opened, file).unwrap_or_default()
 }
 
+#[test]
+fn test_a_site_finds_in_an_inventory_what_its_rinx_toml_lists() {
+    // Given — of the entity types, only the schema's can be listed
+    let text = "Home\n====\n\n:py:class:`dict` :py:class:`python:dict`\n";
+    for (name, listed, expected) in [
+        ("bazel_unprefixed", "['py', 'entity:req']", &[][..]),
+        (
+            "bazel_prefixed",
+            "['std', 'entity:req']",
+            &["link.broken-object"],
+        ),
+    ] {
+        let workspace = bazel_workspace(name, &[("index.rst", text), ("schema.toml", SCHEMA)]);
+        workspace.write("rinx.toml", &format!("unprefixed_types = {listed}\n"));
+        write_python_inventory(
+            &workspace.root.join("python.inv"),
+            &[("dict", "py:class", "library/stdtypes.html#$")],
+        );
+        let docs = library("//:docs", &["index.rst"], &serde_json::json!({}));
+        let mut site: serde_json::Value =
+            serde_json::from_str(&manifest("//:site", vec![docs])).unwrap();
+        site["site"]["entity_schema"] = serde_json::json!({"source": "schema.toml"});
+        site["inventories"] = serde_json::json!([{
+            "name": "python",
+            "base_url": "https://docs.python.org/3/",
+            "file": {"source": "python.inv"},
+        }]);
+        workspace.write("site.json", &site.to_string());
+        let (mut state, asked) = scanned_with(&workspace, ManifestSource::AskClient);
+        let request = manifest_requests(&asked).remove(0);
+
+        // When
+        let answered = state.on_response(&answer(&workspace, &request, &["site.json"]));
+        state.on_scan_event(workspace.scanned());
+        handle_notification(&mut state, workspace.open("index.rst", text));
+        let rendered = render_all(&mut state);
+
+        // Then
+        assert_eq!(shown(&answered), [""; 0]);
+        let codes = workspace
+            .codes_for(&rendered, "index.rst")
+            .unwrap_or_default();
+        assert_eq!(codes, expected, "{listed}");
+    }
+}
+
 /// The `window/showMessage` texts among `messages`.
 fn shown(messages: &[Message]) -> Vec<String> {
     messages

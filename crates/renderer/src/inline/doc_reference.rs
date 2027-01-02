@@ -9,8 +9,8 @@ use rinx_index::{ProjectIndex, relative_doc_href};
 use super::external_link::write_external_link;
 use crate::link::LinkWriter;
 use crate::resolution::{
-    DOC_ENTRY_TYPE, ExternalHit, resolve_document, resolve_external, unless_path_fault,
-    unresolved_kind,
+    DOC_ENTRY_TYPE, ExternalHit, InventoryEntryTypes, resolve_document, resolve_external,
+    unless_path_fault, unresolved_kind,
 };
 use crate::{BrokenLink, BrokenLinkKind, PathConstruct, ReferenceTarget};
 
@@ -45,7 +45,9 @@ pub(super) struct DocRef<'a> {
 /// Another site's inventory is searched only when the role asks for it with
 /// an `:external:` prefix. A bare `:doc:` is this site's alone, as it is in
 /// Sphinx, whose `intersphinx_disabled_reftypes` leaves `std:doc` out by
-/// default — a document name like `index` is too generic to guess at.
+/// default — a document name like `index` is too generic to guess at. Listing
+/// `std:doc` in `unprefixed_types` changes nothing here, since a page is found
+/// by a path, and the list is for names.
 pub(super) fn render_inline_doc_reference(
     html: &mut LinkWriter<'_>,
     reference: DocRef<'_>,
@@ -112,27 +114,27 @@ fn resolve_doc<'a>(
     if let Some(target_doc) = local {
         return DocResolution::Local(target_doc);
     }
+    let entry_types = InventoryEntryTypes::only(DOC_ENTRY_TYPE);
     if !inventory.is_any()
-        && let Some(hit) = resolve_external(
-            &index.external_inventories,
-            &[DOC_ENTRY_TYPE.to_string()],
-            target,
-            inventory,
-        )
+        && let Some(hit) = resolve_external(index, &entry_types, target, inventory)
     {
         return DocResolution::External(hit);
     }
-    DocResolution::Unresolved(unresolved_kind(
-        inventory,
-        &index.external_inventories,
-        unless_path_fault(
-            BrokenLinkKind::DocReference,
-            PathConstruct::Doc,
-            index,
-            written_in,
-            target,
-        ),
-    ))
+    // No prefix and no type to list makes a bare one leave this site.
+    let listed = inventory.is_any().then(|| {
+        let external = InventorySelector::ExternalOnly;
+        resolve_external(index, &entry_types, target, &external)
+    });
+    let local = match listed.flatten() {
+        Some(hit) => BrokenLinkKind::DocInInventory(hit.inventory.name.clone()),
+        None => BrokenLinkKind::DocReference,
+    };
+    let missed = unless_path_fault(local, PathConstruct::Doc, index, written_in, target);
+    DocResolution::Unresolved(if inventory.is_any() {
+        missed
+    } else {
+        unresolved_kind(index, &entry_types, target, inventory, missed)
+    })
 }
 
 /// Where the `:doc:` to `target`, written in the page at `doc_path`, leads —
@@ -372,6 +374,29 @@ mod tests {
         // Then
         assert!(html.contains("broken-link"), "{html}");
         assert_eq!(broken.len(), 1);
+    }
+
+    #[test]
+    fn test_listing_std_doc_lets_no_bare_doc_role_leave_the_site() {
+        // Given
+        let mut index = crate::test_support::index_linking_into_python();
+
+        for listed in [&["std:doc"][..], &["std"], &[]] {
+            index.unprefixed_types = crate::test_support::unprefixed_types(listed);
+
+            // When
+            let any = InventorySelector::Any;
+            let found = resolve_doc(&index, "index.rst", "tutorial/index", &any);
+
+            // Then
+            let DocResolution::Unresolved(kind) = found else {
+                panic!("{listed:?}");
+            };
+            assert!(
+                matches!(kind, BrokenLinkKind::DocInInventory(_)),
+                "{kind:?}"
+            );
+        }
     }
 
     #[test]

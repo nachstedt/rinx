@@ -12,6 +12,7 @@ use crate::nav::SidebarTree;
 pub use crate::numfig_format::NumfigFormat;
 pub use crate::registry_base_url::{PepBaseUrl, RfcBaseUrl};
 pub use crate::site_language::SiteLanguage;
+use rinx_index::UnprefixedEntry;
 use serde::Deserialize;
 
 /// Site-level configuration loaded from a TOML file.
@@ -186,6 +187,14 @@ pub struct SiteConfig {
     /// "m". Module names, not paths, so this respects the no-paths rule above.
     #[serde(default)]
     pub modindex_common_prefix: Vec<String>,
+
+    /// The types of targets that a reference finds in another site's inventory
+    /// without naming it: whole domains (`py`) and single types (`std:label`).
+    ///
+    /// Checked and put into the index by the index action, where every later
+    /// phase reads it ([`rinx_index::ProjectIndex::unprefixed_types`]).
+    #[serde(default)]
+    pub unprefixed_types: Vec<UnprefixedEntry>,
 }
 
 /// The `[version_switcher]` table of a site config.
@@ -328,6 +337,7 @@ impl Default for SiteConfig {
             pep_base_url: PepBaseUrl::default(),
             rfc_base_url: RfcBaseUrl::default(),
             modindex_common_prefix: Vec::new(),
+            unprefixed_types: Vec::new(),
         }
     }
 }

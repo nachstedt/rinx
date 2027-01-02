@@ -882,6 +882,9 @@ Linking between sites (intersphinx)
      - - An inventory is a pinned build input, never fetched (see
          :ref:`intersphinx`).
        - Version 1 inventories are refused.
+       - A target needs the inventory's name in front, unless the site lists its
+         type (``unprefixed_types``, the opposite of
+         ``intersphinx_disabled_reftypes``).
    * - :doc:`Links into other sites <features/links/intersphinx/index>`
        (``:external:``, ``:external+name:``)
      - ✅

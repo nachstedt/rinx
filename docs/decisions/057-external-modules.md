@@ -3,7 +3,8 @@
 ## Status
 
 Accepted. This record covers the whole design of issue #631. Implemented so far are the
-addresses of pages (#1042) and the paths within a module and into another (#1042, #1043). Each point below that is still to
+addresses of pages (#1042), the paths within a module and into another (#1042, #1043), and
+the list of types that need no prefix, for inventories (#1044). Each point below that is still to
 come names its issue.
 
 ## Context
@@ -128,9 +129,11 @@ Until the issues named here are done, names are shared by the whole site, as bef
 - **Paths do not use the namespace.** `` :external+extdocs:doc:`other` `` means
   `extdocs:/other`, and so takes the name of the module.
 - **`unprefixed_types` in `rinx.toml` lists the types that need no prefix from another
-  namespace** (#1044 for inventories, then #1045 and #1046). An entry is a domain (`py`) or a
+  namespace.** An entry is a domain (`py`) or a
   type (`py:class`, `std:label`, `entity:req`); `entity` alone is refused. The list is empty
-  by default and applies to namespaces and inventories alike. This amends ADR 023.
+  by default and applies to namespaces and inventories alike. For inventories this is done
+  (ADR 023, section 6). Namespaces follow (#1045 and #1046), and until then an entity type in
+  the list has no effect.
 - A reference searches its own namespace first, then the listed types of the others, then
   those of the inventories. A bare `:any:` finds only the listed types outside its
   namespace. `:numref:` and `:eq:` take the prefix too. `:numref:` works without it if

@@ -10,14 +10,14 @@ use std::collections::BTreeSet;
 use std::path::{Path, PathBuf};
 
 use rinx_ast::{
-    FragmentedPath, InventoryFilter, InventoryName, InventorySelector, MarkdownTarget, RefusedPath,
-    SourceFormat, TargetName, resolve_from_document,
+    FragmentedPath, InventoryFilter, InventoryName, MarkdownTarget, RefusedPath, SourceFormat,
+    TargetName, resolve_from_document,
 };
 use rinx_index::ProjectIndex;
-use rinx_scope::Scope;
 
 use super::{
-    AnyHit, AnyResolution, AnyResolver, ExternalHit, LinkPlace, LinkPlaces, unless_path_fault,
+    AnyHit, AnyResolution, AnyResolver, ExternalHit, InventoryEntryTypes, LinkPlace, LinkPlaces,
+    unless_path_fault, unless_unprefixed,
 };
 use crate::broken_link::{BrokenLinkKind, PathConstruct};
 
@@ -105,7 +105,7 @@ impl<'a> MarkdownLinkResolver<'_, 'a> {
                 .places
                 .id(page, name)
                 .map(LinkedThing::Place)
-                .ok_or(BrokenLinkKind::Link),
+                .ok_or_else(|| self.unless_unprefixed(BrokenLinkKind::Link, name)),
             found => found,
         }
     }
@@ -225,8 +225,9 @@ impl<'a> MarkdownLinkResolver<'_, 'a> {
         {
             return Err(missed);
         }
-        match self.anything(&path.to_string()) {
-            Err(BrokenLinkKind::Link) => Err(missed),
+        let name = path.to_string();
+        match self.anything(&name) {
+            Err(BrokenLinkKind::Link) => Err(self.unless_unprefixed(missed, &name)),
             found => found,
         }
     }
@@ -238,15 +239,9 @@ impl<'a> MarkdownLinkResolver<'_, 'a> {
             .contains(file.to_string_lossy().as_ref())
     }
 
-    /// What `:any:` finds for `name`. A link has no scope: MyST-Parser gives it
-    /// none, whatever object it is written in.
+    /// What `:any:` finds for `name`, or nearly: see [`AnyResolver::resolve_link`].
     fn anything(&self, name: &str) -> Result<LinkedThing<'a>, BrokenLinkKind> {
-        let scope = Scope::default();
-        let selector = InventorySelector::Any;
-        match self
-            .any
-            .resolve(&scope, None, self.written_in, name, &selector)
-        {
+        match self.any.resolve_link(self.written_in, name) {
             AnyResolution::Local(mut hits) if hits.len() == 1 => hits
                 .pop()
                 .map(LinkedThing::Named)
@@ -265,6 +260,18 @@ impl<'a> MarkdownLinkResolver<'_, 'a> {
         }
     }
 
+    /// `missed`, what a link to `name` is that leads nowhere, or that an
+    /// inventory has the name under a type that needs a prefix. A link reaches
+    /// it with `inv:`, since a prefix in a path would be one of an address.
+    fn unless_unprefixed(&self, missed: BrokenLinkKind, name: &str) -> BrokenLinkKind {
+        let every = InventoryEntryTypes::Every;
+        unless_unprefixed(self.index(), &every, name, missed, |hit, entry_type| {
+            let inventory = hit.inventory.name.as_str();
+            let listing = InventoryFilter::for_listing(inventory, entry_type, &hit.target.name);
+            format!("write '{}'", listing.destination())
+        })
+    }
+
     /// `inv:…#name`: what `filter` matches, when all of it has one address.
     fn listing(&self, filter: &InventoryFilter) -> Result<LinkedThing<'a>, BrokenLinkKind> {
         let matcher = filter.matcher();
@@ -273,7 +280,7 @@ impl<'a> MarkdownLinkResolver<'_, 'a> {
         let mut candidates = Vec::new();
         for inventory in &self.index().external_inventories {
             for (entry_type, target) in inventory.matches(&matcher) {
-                let hit = ExternalHit { inventory, target };
+                let hit = ExternalHit::new(inventory, target);
                 if !addresses.insert(hit.href("")) {
                     continue;
                 }
@@ -286,7 +293,7 @@ impl<'a> MarkdownLinkResolver<'_, 'a> {
                     entry_type.as_str(),
                     &target.name,
                 );
-                candidates.push(listing.to_string());
+                candidates.push(listing.destination());
                 first.get_or_insert(hit);
             }
         }
@@ -673,6 +680,69 @@ mod tests {
                 InventoryName::new("absent").expect("a name")
             ))
         );
+    }
+
+    #[test]
+    fn test_a_link_into_an_inventory_needs_the_type_listed_or_inv() {
+        // Given
+        let entries = [
+            ("py:class", "dict", "d.html"),
+            ("std:label", "a b", "a.html"),
+        ];
+        let site = |unprefixed: &[&str]| ProjectIndex {
+            external_inventories: vec![inventory("py", &entries)],
+            unprefixed_types: crate::test_support::unprefixed_types(unprefixed),
+            ..ProjectIndex::default()
+        };
+        let (listing, bare) = (site(&["py"]), site(&[]));
+
+        for target in [name("dict"), path("dict")] {
+            // When
+            let missed = resolved(&bare, &target);
+
+            // Then
+            assert_eq!(
+                resolved(&listing, &target),
+                Ok("external https://py/d.html".to_string())
+            );
+            let Err(BrokenLinkKind::Unprefixed { listing, .. }) = missed else {
+                panic!("the type to list: {missed:?}");
+            };
+            assert_eq!(listing.how_to_prefix, "write 'inv:py:py:class#dict'");
+            assert_eq!(listing.entry_type, "py:class");
+        }
+        assert_eq!(
+            resolved(&bare, &listed("py:py:class", "dict")),
+            Ok("external https://py/d.html".to_string())
+        );
+        assert_eq!(
+            resolved(&bare, &path("nope")),
+            Err(BrokenLinkKind::LinkToPath)
+        );
+    }
+
+    #[test]
+    fn test_a_link_finds_what_a_sphinx_project_disables_for_roles() {
+        // Given
+        let entries = [
+            ("std:doc", "usage/roles", "r.html"),
+            ("py:class", "dict", "d.html"),
+        ];
+        let index = ProjectIndex {
+            external_inventories: vec![inventory("py", &entries)],
+            unprefixed_types: rinx_index::UnprefixedTypes::not_disabled(&["*"]),
+            ..ProjectIndex::default()
+        };
+
+        for (target, page) in [("usage/roles", "r.html"), ("dict", "d.html")] {
+            for written in [name(target), path(target)] {
+                // When
+                let found = resolved(&index, &written);
+
+                // Then
+                assert_eq!(found, Ok(format!("external https://py/{page}")));
+            }
+        }
     }
 
     #[test]

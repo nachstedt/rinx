@@ -1,7 +1,8 @@
 #!/bin/bash
 # test_intersphinx.sh
 # Tests that a site links into another site through the objects.inv that site
-# writes, that the `inventories` declaration is load-bearing, and that a file
+# writes, that the `inventories` declaration is load-bearing, that a type which
+# is not among the site's `unprefixed_types` needs a prefix, and that a file
 # which is not an inventory fails the build rather than silently resolving
 # nothing.
 
@@ -36,9 +37,11 @@ fi
 echo "SUCCESS: objects.inv written, and the sibling site links through it, :any: and :doc: included."
 
 cp examples/intersphinx/BUILD.bazel examples/intersphinx/BUILD.bazel.bak
+cp examples/intersphinx/rinx.toml examples/intersphinx/rinx.toml.bak
 cp docs/features/links/intersphinx/BUILD.bazel docs/features/links/intersphinx/BUILD.bazel.bak
 restore() {
     mv examples/intersphinx/BUILD.bazel.bak examples/intersphinx/BUILD.bazel
+    mv examples/intersphinx/rinx.toml.bak examples/intersphinx/rinx.toml
     mv docs/features/links/intersphinx/BUILD.bazel.bak docs/features/links/intersphinx/BUILD.bazel
 }
 trap restore EXIT
@@ -59,6 +62,40 @@ if ! grep -q 'link.broken-ref' <<< "$OUTPUT"; then
 fi
 echo "SUCCESS: Without the declaration the references are broken links."
 cp examples/intersphinx/BUILD.bazel.bak examples/intersphinx/BUILD.bazel
+
+echo "=== Testing a type that is not listed needs a prefix ==="
+sed -i.tmp 's/^unprefixed_types = .*/unprefixed_types = ["std:term"]/' examples/intersphinx/rinx.toml
+rm -f examples/intersphinx/rinx.toml.tmp
+if OUTPUT=$($BAZEL build //examples/intersphinx:sibling_site 2>&1); then
+    echo "ERROR: Build succeeded but should have FAILED: a class is not among the listed types."
+    exit 1
+fi
+if ! grep -q "write 'rinx:Basket', or add 'py:class' to unprefixed_types in rinx.toml" <<< "$OUTPUT"; then
+    echo "ERROR: Build failed, but without naming the prefix and the type:"
+    echo "$OUTPUT"
+    exit 1
+fi
+if grep -q "broken term" <<< "$OUTPUT"; then
+    echo "ERROR: a term needs a prefix although its type is listed:"
+    echo "$OUTPUT"
+    exit 1
+fi
+echo "SUCCESS: The message names the prefix to write and the type to list."
+
+echo "=== Testing a type that there is not fails the build ==="
+sed -i.tmp 's/^unprefixed_types = .*/unprefixed_types = ["py:klass"]/' examples/intersphinx/rinx.toml
+rm -f examples/intersphinx/rinx.toml.tmp
+if OUTPUT=$($BAZEL build //examples/intersphinx:sibling_site 2>&1); then
+    echo "ERROR: Build succeeded but should have FAILED on an unknown type."
+    exit 1
+fi
+if ! grep -q "'py:klass' is no type" <<< "$OUTPUT"; then
+    echo "ERROR: Build failed, but without naming the unknown type:"
+    echo "$OUTPUT"
+    exit 1
+fi
+echo "SUCCESS: An unknown type fails the index action by name."
+cp examples/intersphinx/rinx.toml.bak examples/intersphinx/rinx.toml
 
 echo "=== Testing a file that is no inventory fails the build ==="
 sed -i.tmp 's|src = "python.inv",|src = "README.md",|' docs/features/links/intersphinx/BUILD.bazel

@@ -95,7 +95,7 @@ impl ReferenceTarget {
         target: &ExternalTarget,
         doc_path: &str,
     ) -> Self {
-        let hit = crate::resolution::ExternalHit { inventory, target };
+        let hit = crate::resolution::ExternalHit::new(inventory, target);
         Self {
             title: title.unwrap_or_else(|| target.display_text()).to_string(),
             destination: Destination::External {

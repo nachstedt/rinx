@@ -23,7 +23,8 @@ use super::reference::{
 use super::term_reference::{term_href, term_reference_target};
 use crate::link::LinkWriter;
 use crate::resolution::{
-    AnyHit, AnyResolution, AnyResolver, ExternalHit, unless_path_fault, unresolved_kind,
+    AnyHit, AnyResolution, AnyResolver, ExternalHit, InventoryEntryTypes, unless_path_fault,
+    unresolved_kind,
 };
 use crate::{BrokenLink, BrokenLinkKind, PathConstruct, ReferenceTarget};
 
@@ -114,8 +115,10 @@ pub(super) fn render_inline_any_reference(
         AnyResolution::NotFound => report(
             html,
             unresolved_kind(
+                resolver.index,
+                &InventoryEntryTypes::Every,
+                target,
                 inventory,
-                &resolver.index.external_inventories,
                 unless_path_fault(
                     BrokenLinkKind::AnyReference,
                     PathConstruct::Any,
@@ -736,7 +739,7 @@ mod tests {
                 .matches(&filter.matcher())
                 .next()
                 .expect("a listing");
-            ExternalHit { inventory, target }
+            ExternalHit::new(inventory, target)
         };
 
         // When / Then

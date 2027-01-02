@@ -62,6 +62,7 @@ const READ_SETTINGS: &[&str] = &[
     "extensions",
     "intersphinx_mapping",
     "intersphinx_cache_limit",
+    "intersphinx_disabled_reftypes",
     "extlinks",
     "needs_from_toml",
     "needs_from_toml_table",

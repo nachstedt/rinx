@@ -8,7 +8,9 @@ use rinx_index::{ProjectIndex, SpecialPage};
 
 use super::external_link::write_external_link;
 use crate::link::LinkWriter;
-use crate::resolution::{ExternalHit, LABEL_ENTRY_TYPE, resolve_external, unresolved_kind};
+use crate::resolution::{
+    ExternalHit, InventoryEntryTypes, LABEL_ENTRY_TYPE, resolve_external, unresolved_kind,
+};
 use crate::{BrokenLink, BrokenLinkKind, Destination, ReferenceTarget};
 
 /// A `:ref:` as the author wrote it.
@@ -73,20 +75,18 @@ fn resolve_label<'a>(
     {
         return LabelResolution::SpecialPage(page);
     }
+    let entry_types = InventoryEntryTypes::only(LABEL_ENTRY_TYPE);
     if contested.is_none()
-        && let Some(hit) = resolve_external(
-            &index.external_inventories,
-            &[LABEL_ENTRY_TYPE.to_string()],
-            target,
-            inventory,
-        )
+        && let Some(hit) = resolve_external(index, &entry_types, target, inventory)
     {
         return LabelResolution::External(hit);
     }
     LabelResolution::Unresolved(
         unresolved_kind(
+            index,
+            &entry_types,
+            target,
             inventory,
-            &index.external_inventories,
             BrokenLinkKind::Reference,
         )
         .unless_contested(contested),

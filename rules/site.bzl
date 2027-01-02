@@ -766,7 +766,7 @@ rinx_site = rule(
         ),
         "inventories": attr.label_list(
             providers = [RinxInventoryInfo],
-            doc = "rinx_inventory targets: other sites' objects.inv files this site links into (Sphinx's intersphinx). A reference no document defines is resolved against them, in the order listed; `:external+name:` and a `name:` prefix pick one out. Read by the index action alone, so editing one re-runs the index and every render, as any index input does.",
+            doc = "rinx_inventory targets: other sites' objects.inv files this site links into (Sphinx's intersphinx). A `name:` prefix and `:external+name:` pick one out. A reference without either that no document defines is resolved against them, in the order listed, if `unprefixed_types` in the site's `config` lists the type of what it finds. Read by the index action alone, so editing one re-runs the index and every render, as any index input does.",
         ),
         "domain_indices": attr.string_list(
             default = [],

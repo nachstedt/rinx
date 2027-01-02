@@ -1,0 +1,6 @@
+project = "Sibling Site"
+root_doc = "examples/intersphinx/sibling/index"
+
+# What needs no `rinx:` in front to be found in the documentation's inventory:
+# a whole domain or one type of it. All else does, such as its labels.
+unprefixed_types = ["py", "std:term"]

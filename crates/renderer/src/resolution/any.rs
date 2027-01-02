@@ -30,8 +30,9 @@
 //!   `()` is dropped for this lookup alone, as Sphinx does; no object type is
 //!   checked, since the role asks for none.
 //!
-//! Another site's inventory is searched only when nothing local answers, and
-//! the first listing wins — intersphinx reports no ambiguity for `:any:`.
+//! Another site's inventory is searched only when nothing local answers, for
+//! the types that need no prefix, and the first listing wins — intersphinx
+//! reports no ambiguity for `:any:`.
 
 use rinx_ast::{
     Domain, InventorySelector, ObjectName, ObjectType, SourceFormat, TargetName, TargetSearchOrder,
@@ -41,8 +42,8 @@ use rinx_index::{EquationLocation, ProjectIndex, SpecialPage, TermLocation, Term
 use rinx_scope::Scope;
 
 use super::{
-    DomainObjectResolver, ExternalHit, OptionResolution, OptionResolver, resolve_document,
-    resolve_external_any,
+    DomainObjectResolver, ExternalHit, InventoryEntryTypes, OptionResolution, OptionResolver,
+    resolve_document, resolve_external, resolve_external_link,
 };
 
 /// One thing of this site an `:any:` target names, with what its link needs.
@@ -142,22 +143,40 @@ impl<'a> AnyResolver<'_, 'a> {
         target: &str,
         selector: &InventorySelector,
     ) -> AnyResolution<'a> {
-        let local = if selector.allows_local() {
-            self.local_hits(scope, ambient_program, doc_path, target)
-        } else {
-            Vec::new()
-        };
-        if !local.is_empty() {
-            return AnyResolution::Local(local);
+        let local = selector
+            .allows_local()
+            .then(|| self.resolve_local(scope, ambient_program, doc_path, target));
+        local.flatten().unwrap_or_else(|| {
+            resolve_external(self.index, &InventoryEntryTypes::Every, target, selector)
+                .map_or(AnyResolution::NotFound, AnyResolution::External)
+        })
+    }
+
+    /// Resolves `name` for a plain Markdown link of the document at `doc_path`,
+    /// as an `:any:` but for the types it finds in an inventory. It has no scope:
+    /// MyST-Parser gives it none, whatever object it is written in.
+    pub(crate) fn resolve_link(&self, doc_path: &str, name: &str) -> AnyResolution<'a> {
+        self.resolve_local(&Scope::default(), None, doc_path, name)
+            .unwrap_or_else(|| {
+                resolve_external_link(self.index, name)
+                    .map_or(AnyResolution::NotFound, AnyResolution::External)
+            })
+    }
+
+    /// What this site has for `target`, if anything: it, or that it is contested.
+    fn resolve_local(
+        &self,
+        scope: &Scope,
+        ambient_program: Option<&str>,
+        doc_path: &str,
+        target: &str,
+    ) -> Option<AnyResolution<'a>> {
+        let hits = self.local_hits(scope, ambient_program, doc_path, target);
+        if !hits.is_empty() {
+            return Some(AnyResolution::Local(hits));
         }
-        if selector.allows_local() {
-            let claimants = self.contested_claimants(target);
-            if !claimants.is_empty() {
-                return AnyResolution::Contested(claimants.into_iter().collect());
-            }
-        }
-        resolve_external_any(&self.index.external_inventories, target, selector)
-            .map_or(AnyResolution::NotFound, AnyResolution::External)
+        let claimants = self.contested_claimants(target);
+        (!claimants.is_empty()).then(|| AnyResolution::Contested(claimants.into_iter().collect()))
     }
 
     /// Every document claiming a contested label, glossary term or equation
@@ -624,6 +643,19 @@ mod tests {
             panic!("expected an external hit, got {resolution:?}");
         };
         assert_eq!(hit.target.name, "dict");
+    }
+
+    #[test]
+    fn test_resolve_finds_only_the_listed_types_without_a_prefix() {
+        // Given
+        let mut index = crate::test_support::index_linking_into_python();
+        index.unprefixed_types = crate::test_support::unprefixed_types(&["py", "std:doc"]);
+        let found = |target: &str| matches!(resolve(&index, target), AnyResolution::External(_));
+
+        // When / Then — listing `std:doc` lets `:any:` find a page
+        assert!(found("dict") && found("tutorial/index"));
+        assert!(!found("bytecode") && !found("-O"));
+        assert!(found("python:bytecode") && found("python:-O"));
     }
 
     #[test]

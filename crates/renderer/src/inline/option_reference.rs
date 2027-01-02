@@ -6,7 +6,7 @@ use rinx_ast::{InventorySelector, ObjectType, StdObjectType};
 use super::domain_object_reference::{domain_object_href, domain_object_reference_target};
 use super::external_link::write_external_link;
 use crate::link::LinkWriter;
-use crate::resolution::{OptionResolution, OptionResolver, unresolved_kind};
+use crate::resolution::{OptionResolution, OptionResolver};
 use crate::{BrokenLink, BrokenLinkKind, ReferenceTarget};
 
 /// Renders a `:option:` cross-reference.
@@ -31,9 +31,13 @@ pub(super) fn render_inline_option_reference(
         link,
         span,
     } = reference;
-    let display_escaped = html_escape::encode_text(display);
-    let literal =
-        format!("<code class=\"xref std cmdoption docutils literal\">{display_escaped}</code>");
+    let literal_of = |text: &str| {
+        format!(
+            "<code class=\"xref std cmdoption docutils literal\">{}</code>",
+            html_escape::encode_text(text)
+        )
+    };
+    let literal = literal_of(display);
     if !link {
         html.push_str(&literal);
         return;
@@ -57,7 +61,12 @@ pub(super) fn render_inline_option_reference(
             );
         }
         OptionResolution::External(hit) => {
-            write_external_link(html, &hit, doc_path, &literal);
+            write_external_link(
+                html,
+                &hit,
+                doc_path,
+                &literal_of(hit.shown(display, target)),
+            );
         }
         OptionResolution::Contested { documents } => {
             html.write_broken_link("#", literal);
@@ -70,13 +79,7 @@ pub(super) fn render_inline_option_reference(
         OptionResolution::NotFound => {
             html.write_broken_link("#", literal);
             broken_links.push(BrokenLink {
-                kind: unresolved_kind(
-                    inventory,
-                    resolver.external_inventories(),
-                    BrokenLinkKind::OptionReference {
-                        case_variants: resolver.case_variants(ambient_program, target, inventory),
-                    },
-                ),
+                kind: resolver.unresolved_kind(ambient_program, target, inventory),
                 target: target.to_string(),
                 span,
             });

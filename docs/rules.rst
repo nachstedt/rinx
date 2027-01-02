@@ -595,6 +595,11 @@ freely.
        module, Sphinx's setting of the same name: with ``["email."]``,
        ``email.message`` is listed under "m". Only read by a site whose
        ``domain_indices`` enables the index.
+   * - ``unprefixed_types``
+     - The types of targets that a reference finds in one of the
+       ``inventories`` without its name in front: whole domains and single
+       types, such as ``["py", "std:label"]``. Empty by default. See
+       :ref:`unprefixed-types`.
    * - ``version_switcher``
      - A table whose ``json_url`` lists the site's published versions. See
        :ref:`version-switcher`.

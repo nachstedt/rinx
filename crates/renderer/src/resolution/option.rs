@@ -40,11 +40,12 @@
 //! 4. Otherwise: unresolved.
 
 use rinx_ast::{InventorySelector, ObjectName, ObjectType, StdObjectType};
-use rinx_index::{ExternalInventory, ProjectIndex};
+use rinx_index::ProjectIndex;
 
 use super::case_folded::CaseFoldedNames;
 use super::external::OPTION_ENTRY_TYPE;
-use super::{ExternalHit, resolve_external};
+use super::{ExternalHit, InventoryEntryTypes, resolve_external, unresolved_kind};
+use crate::BrokenLinkKind;
 
 /// The outcome of resolving one `:option:` reference.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -77,12 +78,6 @@ impl<'a> OptionResolver<'a> {
             index,
             case_folded: CaseFoldedNames::new(index),
         }
-    }
-
-    /// The other sites' inventories this resolver searches after its own
-    /// index — what a renderer needs to say why a reference failed.
-    pub(crate) fn external_inventories(&self) -> &'a [ExternalInventory] {
-        &self.index.external_inventories
     }
 
     /// Resolves `target` (the role's text, minus any explicit-title
@@ -147,28 +142,37 @@ impl<'a> OptionResolver<'a> {
             .unwrap_or_default()
     }
 
-    /// Searches the other sites' inventories, which list a program's option
-    /// as `program.option` exactly as this index keys it — qualified by the
-    /// ambient program first, then bare, the same two steps a local lookup
-    /// takes.
+    /// Searches the other sites' inventories for what [`external_candidates`]
+    /// gives.
     fn resolve_external(
         &self,
         ambient_program: Option<&str>,
         target: &str,
         selector: &InventorySelector,
     ) -> Option<ExternalHit<'a>> {
-        let entry_types = [OPTION_ENTRY_TYPE.to_string()];
-        let inventories = &self.index.external_inventories;
-        ambient_program
-            .and_then(|program| {
-                resolve_external(
-                    inventories,
-                    &entry_types,
-                    &format!("{program}.{target}"),
-                    selector,
-                )
-            })
-            .or_else(|| resolve_external(inventories, &entry_types, target, selector))
+        let entry_types = InventoryEntryTypes::only(OPTION_ENTRY_TYPE);
+        external_candidates(ambient_program, target)
+            .iter()
+            .find_map(|name| resolve_external(self.index, &entry_types, name, selector))
+    }
+
+    /// What a reference that [`Self::resolve`] found nothing for is reported
+    /// as.
+    pub(crate) fn unresolved_kind(
+        &self,
+        ambient_program: Option<&str>,
+        target: &str,
+        selector: &InventorySelector,
+    ) -> BrokenLinkKind {
+        let entry_types = InventoryEntryTypes::only(OPTION_ENTRY_TYPE);
+        let missed = BrokenLinkKind::OptionReference {
+            case_variants: self.case_variants(ambient_program, target, selector),
+        };
+        external_candidates(ambient_program, target)
+            .iter()
+            .map(|name| unresolved_kind(self.index, &entry_types, name, selector, missed.clone()))
+            .find(|kind| *kind != missed)
+            .unwrap_or(missed)
     }
 
     /// Looks up one option by its program-qualified name — defined, or
@@ -195,6 +199,18 @@ impl<'a> OptionResolver<'a> {
             doc_path,
         })
     }
+}
+
+/// The names an inventory may list the option `target` under when written under
+/// `ambient_program`, as it lists a program's option as `program.option`,
+/// exactly as this index keys it: qualified by that program first, then bare,
+/// the same two steps a local lookup takes.
+fn external_candidates(ambient_program: Option<&str>, target: &str) -> Vec<String> {
+    ambient_program
+        .map(|program| format!("{program}.{target}"))
+        .into_iter()
+        .chain([target.to_string()])
+        .collect()
 }
 
 /// The program-qualified names a reference to `target` written under
@@ -376,6 +392,52 @@ mod tests {
             panic!("expected an external resolution, got {resolution:?}");
         };
         assert_eq!(hit.target.uri, "using/cmdline.html#cmdoption-O");
+    }
+
+    /// The prefixed target that the report of a reference to `target` names.
+    fn with_prefix(index: &ProjectIndex, program: Option<&str>, target: &str) -> Option<String> {
+        let resolver = OptionResolver::new(index);
+        let any = InventorySelector::Any;
+        assert_eq!(
+            resolver.resolve(program, target, &any),
+            OptionResolution::NotFound
+        );
+        match resolver.unresolved_kind(program, target, &any) {
+            BrokenLinkKind::Unprefixed { listing, .. } => {
+                let told = listing.how_to_prefix.strip_prefix("write '")?;
+                told.strip_suffix('\'').map(str::to_string)
+            }
+            _ => None,
+        }
+    }
+
+    #[test]
+    fn test_unresolved_kind_names_a_prefixed_target_that_leads_there() {
+        // Given — `-O` listed on its own, and for the program `git`
+        let mut index = crate::test_support::index_linking_into_python();
+        index.unprefixed_types = crate::test_support::unprefixed_types(&["py"]);
+        let options = index.external_inventories[0].targets.values_mut();
+        for listed in options.filter(|listed| listed.contains_key("-O")) {
+            let mut option = listed["-O"].clone();
+            option[0].name = "git.-C".to_string();
+            listed.insert("git.-C".to_string(), option);
+        }
+        let any = InventorySelector::Any;
+
+        for (program, target, expected) in [
+            (None, "-O", "python:-O"),
+            (Some("git"), "-O", "python:-O"),
+            (Some("git"), "-C", "python:git.-C"),
+        ] {
+            // When
+            let prefixed = with_prefix(&index, program, target);
+
+            // Then
+            assert_eq!(prefixed.as_deref(), Some(expected));
+            let found = OptionResolver::new(&index).resolve(program, expected, &any);
+            assert!(matches!(found, OptionResolution::External(_)), "{expected}");
+        }
+        assert_eq!(with_prefix(&index, None, "-C"), None);
     }
 
     #[test]

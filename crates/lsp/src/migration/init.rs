@@ -386,6 +386,77 @@ mod tests {
     }
 
     #[test]
+    fn test_init_from_sphinx_lists_the_types_intersphinx_finds() {
+        // Given
+        const EVERY_TYPE: &str =
+            "unprefixed_types = [\"c\", \"cpp\", \"js\", \"py\", \"rst\", \"std\"]\n";
+        let mapping = "extensions = ['sphinx.ext.intersphinx']\n\
+                       intersphinx_mapping = {'python': ('https://docs.python.org/3', None)}\n";
+        let all_but_pages = "unprefixed_types = [\"c\", \"cpp\", \"js\", \"py\", \"rst\", \
+                             \"std:cmdoption\", \"std:confval\", \"std:envvar\", \"std:label\", \
+                             \"std:term\", \"std:token\"]\n";
+        for (name, conf, expected) in [
+            ("types_default", mapping.to_string(), Some(all_but_pages)),
+            (
+                "types_disabled",
+                format!("{mapping}intersphinx_disabled_reftypes = ['std:*', 'py:*']\n"),
+                Some("unprefixed_types = [\"c\", \"cpp\", \"js\", \"rst\"]\n"),
+            ),
+            (
+                "types_none",
+                format!("{mapping}intersphinx_disabled_reftypes = ['*']\n"),
+                None,
+            ),
+            ("types_without_mapping", String::new(), None),
+            (
+                "types_of_links",
+                mapping.replace("['", "['myst_parser', '"),
+                Some(EVERY_TYPE),
+            ),
+            (
+                "types_of_links_disabled",
+                format!(
+                    "{}intersphinx_disabled_reftypes = ['std:doc', 'py:*', '*']\n",
+                    mapping.replace("['", "['myst_parser', '")
+                ),
+                Some(EVERY_TYPE),
+            ),
+            (
+                // Of no domain of Sphinx's own, or no type: the list has neither
+                "types_of_links_unlisted",
+                format!(
+                    "{}intersphinx_disabled_reftypes = ['cmake:*', 'py:obj']\n",
+                    mapping.replace("['", "['myst_parser', '")
+                ),
+                Some(EVERY_TYPE),
+            ),
+        ] {
+            let root = temp_tree(name, &[("conf.py", &conf), ("index.rst", "Home\n====\n")]);
+
+            // When
+            let plan = init_from_sphinx(&root, &InitOptions::default()).expect("a plan");
+
+            // Then
+            let toml = created(&plan, &root, "rinx.toml");
+            match expected {
+                Some(line) => assert!(toml.contains(line), "{toml}"),
+                None => assert!(!toml.contains("unprefixed_types"), "{toml}"),
+            }
+            let enabled = plan.findings.iter().filter_map(|finding| match finding {
+                MigrationFinding::EnabledTypes { types, line, .. } => Some((types.clone(), *line)),
+                _ => None,
+            });
+            let of_roles = ["*", "py:*"].map(str::to_string).to_vec();
+            let told: &[_] = if name == "types_of_links_disabled" {
+                &[(of_roles, Some(3))]
+            } else {
+                &[]
+            };
+            assert_eq!(enabled.collect::<Vec<_>>(), told, "{name}");
+        }
+    }
+
+    #[test]
     fn test_init_from_sphinx_renders_templates_when_told_to() {
         // Given — a `source-read` hook, which reading conf.py cannot see
         let root = temp_tree(

@@ -60,7 +60,8 @@ Sphinx's `intersphinx_disabled_reftypes` defaults to `['std:doc']`, so a bare
 `:doc:` never leaves its own site. A name like `index` is too generic to guess
 at in someone else's inventory. This build does the same: only
 `:external:doc:` and `:external+name:doc:` search inventories, and they skip
-this site entirely. The target is looked up exactly as written. Sphinx 9.1
+this site entirely. Listing `std:doc` in `unprefixed_types` does not change that
+(ADR-023 §6). The target is looked up exactly as written. Sphinx 9.1
 neither joins it to the referencing document's directory nor strips a leading
 `/`, because another site's document names start at that site's root.
 

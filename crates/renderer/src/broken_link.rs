@@ -64,6 +64,9 @@ pub enum BrokenLinkKind {
     /// A `:doc:` role (`InlineNode::DocReference`) naming no document, here
     /// or in any inventory it may search.
     DocReference,
+    /// A bare `:doc:` role naming no document, whose target this inventory
+    /// has as a page: only the `external:` form of the role looks there.
+    DocInInventory(InventoryName),
     /// An `:any:` role whose target names nothing, here or in any inventory
     /// it may search.
     AnyReference,
@@ -126,6 +129,40 @@ pub enum BrokenLinkKind {
     /// inventory under — so nothing was searched, and the fix is the name or
     /// the site's `inventories`, not the target.
     UnknownInventory(InventoryName),
+    /// A reference that is `missed` only because it names no inventory: one
+    /// has the target, under a type the site wants a prefix for.
+    Unprefixed {
+        missed: Box<BrokenLinkKind>,
+        listing: UnprefixedListing,
+    },
+}
+
+/// What an inventory has for a reference that lacks the prefix, and both ways
+/// to reach it.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct UnprefixedListing {
+    pub inventory: InventoryName,
+    /// As the inventory spells it, such as `py:class`.
+    pub entry_type: String,
+    /// What to write for the reference to lead there.
+    pub how_to_prefix: String,
+    /// What to configure for the target to do as it is written.
+    pub how_to_allow: String,
+}
+
+impl UnprefixedListing {
+    fn explanation(&self) -> String {
+        let Self {
+            inventory,
+            entry_type,
+            how_to_prefix,
+            how_to_allow,
+        } = self;
+        format!(
+            "the inventory '{inventory}' has it as {entry_type}: {how_to_prefix}, or \
+             {how_to_allow}"
+        )
+    }
 }
 
 /// What references a document by its path.
@@ -172,8 +209,9 @@ impl BrokenLinkKind {
     /// The diagnostic code this kind reports under — what a `.. noqa:`
     /// comment names to suppress it.
     #[must_use]
-    pub const fn code(&self) -> DiagnosticCode {
+    pub fn code(&self) -> DiagnosticCode {
         match self {
+            Self::Unprefixed { missed, .. } => missed.code(),
             Self::Reference => DiagnosticCode::LinkBrokenRef,
             Self::Hyperlink => DiagnosticCode::LinkBrokenHyperlink,
             Self::AnonymousReference => DiagnosticCode::LinkBrokenAnonymous,
@@ -187,6 +225,7 @@ impl BrokenLinkKind {
             Self::DomainObjectReference { .. } => DiagnosticCode::LinkBrokenObject,
             Self::AmbiguousDomainObjectReference { .. } => DiagnosticCode::LinkAmbiguousObject,
             Self::DocReference
+            | Self::DocInInventory(_)
             | Self::WrongPath {
                 construct: PathConstruct::Doc,
                 ..
@@ -239,6 +278,7 @@ impl BrokenLinkKind {
                 Some(DiagnosticSubject::AnyReference)
             }
             Self::UnknownInventory(name) => Some(DiagnosticSubject::Inventory(name.clone())),
+            Self::Unprefixed { missed, .. } => missed.subject(),
             _ => None,
         }
     }
@@ -247,6 +287,7 @@ impl BrokenLinkKind {
     #[must_use]
     pub fn as_str(&self) -> &'static str {
         match self {
+            Self::Unprefixed { missed, .. } => missed.as_str(),
             Self::Reference => "ref",
             Self::Hyperlink => "hyperlink",
             Self::AnonymousReference => "anonymous reference",
@@ -258,6 +299,7 @@ impl BrokenLinkKind {
             Self::DomainObjectReference { .. } => "domain object",
             Self::AmbiguousDomainObjectReference { .. } => "ambiguous domain object",
             Self::DocReference
+            | Self::DocInInventory(_)
             | Self::WrongPath {
                 construct: PathConstruct::Doc,
                 ..
@@ -305,7 +347,7 @@ impl BrokenLink {
     /// The diagnostic code this reports under, delegated to its
     /// [`BrokenLinkKind`].
     #[must_use]
-    pub const fn code(&self) -> DiagnosticCode {
+    pub fn code(&self) -> DiagnosticCode {
         self.kind.code()
     }
 
@@ -332,6 +374,7 @@ impl BrokenLinkKind {
         match self {
             Self::AmbiguousTarget { documents } => documents.iter().map(String::as_str).collect(),
             Self::LinkIntoDocument { document } => vec![document],
+            Self::Unprefixed { missed, .. } => missed.files(),
             _ => Vec::new(),
         }
     }
@@ -376,6 +419,9 @@ impl BrokenLinkKind {
             Self::LinkIntoDocument { document } => {
                 format!(" (no heading or label of {document} has this name)")
             }
+            Self::DocInInventory(inventory) => format!(
+                " (the inventory '{inventory}' has such a page: write the role as 'external:doc')"
+            ),
             Self::InventoryLink => " (no inventory lists such a name)".to_string(),
             Self::AmbiguousInventoryLink { candidates } => {
                 format!(" (could be {})", candidates.join(", "))
@@ -408,6 +454,14 @@ impl BrokenLinkKind {
             }
             Self::UncaptionedReference => {
                 " (its format shows {name}, but it has no caption)".to_string()
+            }
+            Self::Unprefixed { missed, listing } => {
+                let missed = missed.explanation();
+                let listing = listing.explanation();
+                match missed.strip_suffix(')') {
+                    Some(missed) => format!("{missed}; {listing})"),
+                    None => format!(" ({listing})"),
+                }
             }
             _ => String::new(),
         }
@@ -460,6 +514,42 @@ mod tests {
             target: target.to_string(),
             span: None,
         }
+    }
+
+    #[test]
+    fn test_an_unprefixed_link_is_what_it_missed_with_both_fixes() {
+        // Given
+        let unprefixed = |missed: BrokenLinkKind| BrokenLinkKind::Unprefixed {
+            missed: Box::new(missed),
+            listing: UnprefixedListing {
+                inventory: InventoryName::new("python").unwrap(),
+                entry_type: "py:class".to_string(),
+                how_to_prefix: "write 'python:dict'".to_string(),
+                how_to_allow: "add 'py:class' to unprefixed_types in rinx.toml".to_string(),
+            },
+        };
+        let fixes = "the inventory 'python' has it as py:class: write 'python:dict', or add \
+                     'py:class' to unprefixed_types in rinx.toml)";
+        let object = BrokenLinkKind::DomainObjectReference {
+            object_type: ObjectType::Py(PyObjectType::Class),
+            case_variants: Vec::new(),
+        };
+
+        // When / Then
+        assert_eq!(
+            link(unprefixed(object.clone()), "dict").message(),
+            format!("broken domain object 'dict' (referenced as py:class; {fixes}")
+        );
+        assert_eq!(
+            link(unprefixed(BrokenLinkKind::AnyReference), "dict").message(),
+            format!("broken any reference 'dict' ({fixes}")
+        );
+        assert_eq!(unprefixed(object.clone()).code(), object.code());
+        assert_eq!(unprefixed(object.clone()).subject(), object.subject());
+        let contested = BrokenLinkKind::LinkIntoDocument {
+            document: "a.md".to_string(),
+        };
+        assert_eq!(unprefixed(contested).files(), ["a.md"]);
     }
 
     #[test]
@@ -710,6 +800,10 @@ mod tests {
             ),
             (BrokenLinkKind::AnyReference, "any reference"),
             (BrokenLinkKind::DocReference, "doc reference"),
+            (
+                BrokenLinkKind::DocInInventory(InventoryName::new("python").unwrap()),
+                "doc reference",
+            ),
         ];
 
         // When / Then

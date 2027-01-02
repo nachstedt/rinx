@@ -29,7 +29,7 @@
 //! `.. module:: xml.dom` is allowed to find `xml.dom.minidom`.
 
 use rinx_ast::{InventorySelector, ObjectName, ObjectType, TargetSearchOrder};
-use rinx_index::{ExternalInventory, ProjectIndex};
+use rinx_index::ProjectIndex;
 use rinx_scope::Scope;
 
 use super::case_folded::CaseFoldedNames;
@@ -96,12 +96,6 @@ impl<'a> DomainObjectResolver<'a> {
         self.index
     }
 
-    /// The other sites' inventories this resolver searches after its own
-    /// index — what a renderer needs to say why a reference failed.
-    pub(crate) fn external_inventories(&self) -> &'a [ExternalInventory] {
-        &self.index.external_inventories
-    }
-
     /// Resolves a reference to `name` of type `object_type`, written inside
     /// `scope`, using the search order the role's target asked for — against
     /// this site's own objects unless `selector` is an `:external:` one, then
@@ -121,7 +115,7 @@ impl<'a> DomainObjectResolver<'a> {
         };
         match local {
             DomainObjectResolution::NotFound => resolve_external(
-                &self.index.external_inventories,
+                self.index,
                 &external_entry_types(object_type),
                 name,
                 selector,

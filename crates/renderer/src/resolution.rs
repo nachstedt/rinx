@@ -29,7 +29,7 @@ pub(crate) use domain_object::{DomainObjectResolution, DomainObjectResolver};
 pub(crate) use entity::{EntityResolution, EntityResolver};
 pub(crate) use external::{
     DOC_ENTRY_TYPE, ExternalHit, LABEL_ENTRY_TYPE, TERM_ENTRY_TYPE, external_entry_types,
-    resolve_external, resolve_external_any, unresolved_kind,
+    resolve_external, resolve_external_link, unless_unprefixed, unresolved_kind,
 };
 pub use external::{InventoryEntryTypes, inventory_entry_types};
 pub(crate) use link_places::{LinkPlace, LinkPlaces};
