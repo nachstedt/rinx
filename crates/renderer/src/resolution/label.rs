@@ -1,35 +1,21 @@
-//! Resolving the name of a label: the one search behind `:ref:`, `:numref:`,
-//! `:any:` and the links of Markdown.
-//!
-//! # Search order
-//!
-//! 1. The name as it is written: among the labels of the document's own
-//!    namespace, then, if `unprefixed_types` lists labels, among those of the
-//!    others, then in the inventories. So a label that merely contains a colon
-//!    still resolves.
-//! 2. What follows a prefix (`extdocs:installation`): in the namespace called
-//!    so, or else in the inventory. No site has both.
-//!
-//! `:external:` leaves the own namespace out of both, and searches the labels of
-//! every other one, whatever is listed. They come before the inventories, as
-//! they are in this site. `:external+name:` searches the namespace or inventory
-//! `name` alone.
-//!
-//! Where several namespaces have the name, none is chosen: only inventories have
-//! an order that an author wrote.
+//! Resolving the name of a label: what `:ref:` and `:numref:` name. The search is
+//! that of [`super::search`].
 
-use rinx_ast::{InventorySelector, TargetName};
-use rinx_index::{LABEL_TYPE, Label, LabelLookup, NamesView, SpecialPage, relative_doc_href};
+use rinx_ast::{InventorySelector, SourceFormat, TargetName};
+use rinx_index::{
+    LABEL_TYPE, Label, NameLookup, NamesView, SearchStep, SpecialPage, relative_doc_href,
+};
 
-use super::external::how_to_prefix;
+use super::search::{
+    Found, FullName, LABEL_ROLE, Lookup, search, unless_in_another_namespace, way_by_role,
+};
 use super::{ExternalHit, InventoryEntryTypes, resolve_external, unresolved_kind};
 use crate::BrokenLinkKind;
-use crate::broken_link::UnprefixedListing;
 
 /// What a `:ref:` label resolved to.
 pub(crate) enum LabelResolution<'a> {
-    /// A label a document of this site defines.
-    Local(Label<'a>),
+    /// A label a document of this site defines, and the prefix that led to it.
+    Local(Label<'a>, Option<&'a str>),
     /// A page the build writes that no document is.
     SpecialPage(SpecialPage),
     /// A label another site's inventory lists.
@@ -38,58 +24,88 @@ pub(crate) enum LabelResolution<'a> {
     Unresolved(BrokenLinkKind),
 }
 
+/// What a name finds in one step of the search for a label.
+enum InStep<'a> {
+    /// With the prefix that led there.
+    Label(NameLookup<'a, Label<'a>>, Option<&'a str>),
+    SpecialPage(SpecialPage),
+}
+
+/// What `lookup` finds.
+fn in_step<'a>(names: NamesView<'a>, lookup: Lookup<'a, '_>) -> Option<InStep<'a>> {
+    let Lookup { step, name, prefix } = lookup;
+    let name = TargetName::new(name);
+    // A page the build writes that no document is (`genindex`, and the module
+    // index where enabled): the site's, so ahead of what other projects
+    // define, but behind a label of the namespace.
+    if step.is_own()
+        && let Some(page) = names.special_page(&name)
+    {
+        return Some(InStep::SpecialPage(page));
+    }
+    let found = step.label(&name);
+    (!found.is_missing()).then_some(InStep::Label(found, prefix))
+}
+
 /// Resolves the label `target` as a `:ref:` does.
 pub(crate) fn resolve_label<'a>(
     names: NamesView<'a>,
     target: &str,
     selector: &InventorySelector,
 ) -> LabelResolution<'a> {
-    let name = TargetName::new(target);
-    // A page the build writes that no document is (`genindex`, and the module
-    // index where enabled): the site's, so ahead of what other projects
-    // define, but behind a label of the namespace.
-    if selector.allows_local()
-        && let Some(page) = names.special_page(&name)
-    {
-        return LabelResolution::SpecialPage(page);
-    }
-    let as_written = match selector {
-        InventorySelector::Any => names.find_label(&name),
-        InventorySelector::ExternalOnly => names.find_label_elsewhere(&name),
-        InventorySelector::Named(prefix) => names
-            .find_label_in(prefix.as_str(), &name)
-            .unwrap_or(LabelLookup::Missing),
-    };
-    // One that is defined twice is not looked up in an inventory: this site does
-    // have it, and a link elsewhere would hide that.
-    if let Some(found) = as_resolved(as_written) {
-        return found;
-    }
     let entry_types = InventoryEntryTypes::only(LABEL_TYPE);
-    if let Some(hit) = resolve_external(names.index(), &entry_types, target, selector) {
-        return LabelResolution::External(hit);
+    let found = search(
+        names,
+        target,
+        selector,
+        |lookup| in_step(names, lookup),
+        || resolve_external(names.index(), &entry_types, target, selector),
+    );
+    match found {
+        Found::InSite(InStep::SpecialPage(page)) => LabelResolution::SpecialPage(page),
+        Found::InSite(InStep::Label(NameLookup::Defined(label), prefix)) => {
+            LabelResolution::Local(label, prefix)
+        }
+        Found::InSite(InStep::Label(NameLookup::Contested(documents), _)) => {
+            LabelResolution::Unresolved(ambiguous(documents))
+        }
+        Found::External(hit) => LabelResolution::External(hit),
+        Found::InSite(InStep::Label(NameLookup::Missing, _)) | Found::Nothing => {
+            LabelResolution::Unresolved(missed_label(names, &entry_types, target, selector))
+        }
     }
-    as_resolved(label_behind_prefix(names, target, selector)).unwrap_or_else(|| {
-        let missed = BrokenLinkKind::Reference;
-        let role = "external:ref";
-        LabelResolution::Unresolved(unresolved_label_kind(
-            names,
-            &entry_types,
-            target,
-            selector,
-            missed,
-            role,
-        ))
-    })
 }
 
-/// What `lookup` found as a resolution, or `None` if nothing.
-fn as_resolved(lookup: LabelLookup<'_>) -> Option<LabelResolution<'_>> {
-    Some(match lookup {
-        LabelLookup::Defined(label) => LabelResolution::Local(label),
-        LabelLookup::Contested(documents) => LabelResolution::Unresolved(ambiguous(documents)),
-        LabelLookup::Missing => return None,
-    })
+/// What a `:ref:` to `target` is reported as that leads nowhere.
+fn missed_label(
+    names: NamesView<'_>,
+    entry_types: &InventoryEntryTypes,
+    target: &str,
+    selector: &InventorySelector,
+) -> BrokenLinkKind {
+    unless_in_another_namespace(
+        names,
+        selector,
+        BrokenLinkKind::Reference,
+        |step| full_name_of_label(step, target, |_| true),
+        // No way by a label is written as a role.
+        |prefix, found| way_by_role("ref", target, SourceFormat::Rst, prefix, found),
+    )
+    .unwrap_or_else(|missed| unresolved_kind(names.index(), entry_types, target, selector, missed))
+}
+
+/// The label `target` that `step` has, if it `is_meant`.
+pub(crate) fn full_name_of_label(
+    step: SearchStep<'_>,
+    target: &str,
+    is_meant: impl Fn(Label<'_>) -> bool,
+) -> Vec<FullName> {
+    let label = step.label(&TargetName::new(target)).defined();
+    let label = label.filter(|label| is_meant(*label));
+    label
+        .map(|_| FullName::new(LABEL_TYPE, LABEL_ROLE, target))
+        .into_iter()
+        .collect()
 }
 
 /// The kind of a reference to a name that all of `documents` define.
@@ -99,110 +115,10 @@ pub(crate) fn ambiguous<D: Into<String>>(documents: impl IntoIterator<Item = D>)
     }
 }
 
-/// What the label `target` leads to in the namespace it names in front
-/// (`extdocs:installation`).
-pub(crate) fn label_behind_prefix<'a>(
-    names: NamesView<'a>,
-    target: &str,
-    selector: &InventorySelector,
-) -> LabelLookup<'a> {
-    let found = target.split_once(':').and_then(|(prefix, name)| {
-        let allowed = match selector {
-            InventorySelector::Any => true,
-            InventorySelector::ExternalOnly => !names.is_called(prefix),
-            InventorySelector::Named(_) => false,
-        };
-        let name = TargetName::new(name);
-        allowed.then(|| names.find_label_in(prefix, &name))?
-    });
-    found.unwrap_or(LabelLookup::Missing)
-}
-
 /// The href a page at `doc_path` links `label` by.
 pub(crate) fn label_href(label: Label<'_>, doc_path: &str) -> String {
     let page = relative_doc_href(label.doc_path(), doc_path);
     format!("{page}#{}", label.anchor())
-}
-
-/// `target`, which led to `label`, without the prefix it may have: what a link
-/// shows to a label with no title.
-pub(crate) fn without_namespace<'t>(target: &'t str, label: Label<'_>) -> &'t str {
-    let name = target.strip_prefix('#').unwrap_or(target);
-    if TargetName::new(name) == *label.name() {
-        return target;
-    }
-    target.split_once(':').map_or(target, |(_, name)| name)
-}
-
-/// What an unresolved reference to `target`, which may be a label, is reported
-/// as: [`unresolved_kind`], unless another namespace has it. `external_role` is
-/// the role that finds it without a prefix, where that namespace has no name.
-pub(crate) fn unresolved_label_kind(
-    names: NamesView<'_>,
-    entry_types: &InventoryEntryTypes,
-    target: &str,
-    selector: &InventorySelector,
-    missed: BrokenLinkKind,
-    external_role: &str,
-) -> BrokenLinkKind {
-    match selector {
-        InventorySelector::Any => {
-            let to_unnamed = || format!("write it with the role '{external_role}'");
-            unless_in_another_namespace(names, target, missed, |_| true, how_to_prefix, to_unnamed)
-                .unwrap_or_else(|missed| {
-                    unresolved_kind(names.index(), entry_types, target, selector, missed)
-                })
-        }
-        InventorySelector::Named(name) if names.index().has_namespace(name.as_str()) => missed,
-        InventorySelector::ExternalOnly | InventorySelector::Named(_) => {
-            unresolved_kind(names.index(), entry_types, target, selector, missed)
-        }
-    }
-}
-
-/// That another namespace has the label `target`, if it `is_meant`, though not
-/// under that name from here; or else `missed`, as an error.
-///
-/// `to_prefix` says what to write to reach the label of a name in the namespace
-/// of a name, and `to_unnamed` what to do for one whose namespace has none.
-pub(crate) fn unless_in_another_namespace(
-    names: NamesView<'_>,
-    target: &str,
-    missed: BrokenLinkKind,
-    is_meant: impl Fn(Label<'_>) -> bool,
-    to_prefix: impl Fn(&str, &str) -> String,
-    to_unnamed: impl Fn() -> String,
-) -> Result<BrokenLinkKind, BrokenLinkKind> {
-    let name = TargetName::new(target);
-    let elsewhere = names.labels_elsewhere(&name);
-    let (namespaces, ways): (Vec<String>, Vec<String>) = elsewhere
-        .filter(|(_, label)| is_meant(*label))
-        .map(|(namespace, _)| match namespace.name() {
-            Some(prefix) => (
-                format!("the namespace '{prefix}'"),
-                to_prefix(prefix, target),
-            ),
-            None => ("the namespace without a name".to_string(), to_unnamed()),
-        })
-        .unzip();
-    if ways.is_empty() {
-        return Err(missed);
-    }
-    // Listing the type would only make several definitions clash, which may also
-    // be those of a namespace that no prefix reaches the label in.
-    let is_defined_once = matches!(names.find_label_elsewhere(&name), LabelLookup::Defined(_));
-    let how_to_allow =
-        is_defined_once.then(|| names.index().unprefixed_types.how_to_allow(LABEL_TYPE));
-    Ok(BrokenLinkKind::Unprefixed {
-        missed: Box::new(missed),
-        listing: UnprefixedListing {
-            found_in: namespaces.join(" and "),
-            is_in_several: ways.len() > 1,
-            entry_type: LABEL_TYPE.to_string(),
-            how_to_prefix: ways.join(", or "),
-            how_to_allow,
-        },
-    })
 }
 
 #[cfg(test)]
@@ -219,7 +135,7 @@ mod tests {
     ) -> String {
         let of = namespace("a");
         match resolve_label(index.names_seen_from(&of), target, selector) {
-            LabelResolution::Local(label) => label.doc_path().to_string(),
+            LabelResolution::Local(label, _) => label.doc_path().to_string(),
             LabelResolution::SpecialPage(page) => page.path.to_string(),
             LabelResolution::External(hit) => hit.href(""),
             LabelResolution::Unresolved(BrokenLinkKind::AmbiguousTarget { documents }) => {
@@ -343,64 +259,6 @@ mod tests {
             resolved(&index, "only-b", &InventorySelector::ExternalOnly),
             "b.rst"
         );
-    }
-
-    #[test]
-    fn test_unless_in_another_namespace_advises_to_list_the_type_if_that_would_lead_there() {
-        // Given
-        let index = index(&[]);
-        let of = namespace("a");
-        let listing = |target| {
-            let missed = BrokenLinkKind::Reference;
-            let to_prefix = |prefix: &str, name: &str| format!("{prefix}|{name}");
-            let names = index.names_seen_from(&of);
-            let kind = unless_in_another_namespace(
-                names,
-                target,
-                missed,
-                |_| true,
-                to_prefix,
-                String::new,
-            );
-            match kind {
-                Ok(BrokenLinkKind::Unprefixed { listing, .. }) => Some(listing),
-                _ => None,
-            }
-        };
-
-        // When
-        let one = listing("only-b").unwrap();
-        let several = listing("twice").unwrap();
-        let contested_in_another = listing("half").unwrap();
-
-        // Then
-        assert_eq!(one.found_in, "the namespace 'b'");
-        assert_eq!(one.how_to_prefix, "b|only-b");
-        assert!(one.how_to_allow.unwrap().contains("'std:label'"));
-        assert_eq!(several.found_in, "the namespace 'b' and the namespace 'c'");
-        assert_eq!(several.how_to_allow, None);
-        assert_eq!(contested_in_another.how_to_prefix, "b|half");
-        assert_eq!(contested_in_another.how_to_allow, None);
-        assert_eq!(listing("missing"), None);
-    }
-
-    #[test]
-    fn test_without_namespace_keeps_a_colon_of_the_label_itself() {
-        // Given
-        let index = index(&[]);
-        let of = namespace("a");
-        let names = index.names_seen_from(&of);
-        let any = InventorySelector::Any;
-        let label = |target| match resolve_label(names, target, &any) {
-            LabelResolution::Local(label) => label,
-            _ => panic!("no label {target}"),
-        };
-
-        // When / Then
-        assert_eq!(without_namespace("B:Colon", label("B:Colon")), "B:Colon");
-        assert_eq!(without_namespace("b:Only-B", label("b:Only-B")), "Only-B");
-        // A Markdown link hands over its `#` as well
-        assert_eq!(without_namespace("#B:Colon", label("B:Colon")), "#B:Colon");
     }
 
     #[test]

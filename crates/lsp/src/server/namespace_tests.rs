@@ -1,4 +1,4 @@
-//! Labels of two namespaces in one project: what each request answers for a
+//! Names of two namespaces in one project: what each request answers for a
 //! reference from one into the other, and what a rename leaves alone.
 
 use lsp_types::{GotoDefinitionResponse, Position};
@@ -376,4 +376,160 @@ Two
     assert!(changes.contains("index.rst") && changes.contains("other.rst"));
     let twice = rename_at(&mut state, workspace.uri("index.rst"), 8, 7, "once");
     assert_eq!(twice, Ok(None));
+}
+
+/// What the page of each namespace defines besides labels.
+const FAMILIES: &str = "\
+Names
+=====
+
+.. glossary::
+
+   word
+      A term.
+
+.. py:module:: pkg
+
+.. py:function:: run()
+
+.. program:: tool
+
+.. option:: --all
+
+.. math:: a
+   :label: euler
+
+";
+
+/// A server over two pages with [`FAMILIES`], of which that of `ours` goes on with
+/// `references`, in a site that lists `unprefixed` types.
+fn server_of_families(
+    name: &str,
+    unprefixed: &str,
+    references: &str,
+) -> (Workspace, ServerState, u32) {
+    let (workspace, mut state) = server(name, unprefixed, "python");
+    let ours = format!("{FAMILIES}{references}");
+    handle_notification(&mut state, workspace.change("index.rst", 2, &ours));
+    handle_notification(&mut state, workspace.change("ext.rst", 2, FAMILIES));
+    let first = u32::try_from(FAMILIES.lines().count()).unwrap();
+    (workspace, state, first)
+}
+
+/// One reference to each of them.
+const TO_EACH: [(&str, &str); 5] = [
+    ("term", "word"),
+    ("py:mod", "pkg"),
+    ("py:func", "pkg.run"),
+    ("option", "tool --all"),
+    ("eq", "euler"),
+];
+
+#[test]
+fn test_each_family_is_found_in_the_own_namespace_or_by_a_prefix() {
+    // Given
+    let own = TO_EACH.map(|(role, target)| format!(":{role}:`{target}`\n"));
+    let theirs = TO_EACH.map(|(role, target)| format!(":{role}:`ext:{target}`\n"));
+    let references = own.concat() + &theirs.concat();
+    let (workspace, mut state, first) = server_of_families("families", "[]", &references);
+
+    // When
+    let rendered = render_all(&mut state);
+
+    // Then
+    assert_eq!(workspace.codes_for(&rendered, "index.rst"), None);
+    for (at, file) in ["index.rst", "ext.rst"].into_iter().enumerate() {
+        for (offset, (_, target)) in TO_EACH.iter().enumerate() {
+            let line = first + u32::try_from(at * TO_EACH.len() + offset).unwrap();
+            let found = leads_to(&workspace, &mut state, line).expect(target);
+            assert_eq!(found.0, file, "{target}");
+            let uri = workspace.uri("index.rst");
+            assert!(
+                hover_markdown(&mut state, uri, line, 8).is_some(),
+                "{target}"
+            );
+        }
+    }
+}
+
+#[test]
+fn test_each_family_of_two_namespaces_is_contested_if_it_is_listed() {
+    // Given
+    let references = TO_EACH.map(|(role, target)| format!(":{role}:`{target}`\n"));
+    let references = references.concat();
+    let (workspace, mut state, _) =
+        server_of_families("families_listed", "['std', 'py']", &references);
+
+    // When
+    let rendered = render_all(&mut state);
+
+    // Then — the equation alone has no type to list
+    let mut codes = workspace.codes_for(&rendered, "index.rst").unwrap();
+    codes.sort_unstable();
+    let ambiguous = "link.ambiguous-target";
+    let described = "object.duplicate-description";
+    assert_eq!(
+        codes,
+        [
+            "glossary.duplicate-term",
+            ambiguous,
+            ambiguous,
+            ambiguous,
+            ambiguous,
+            described,
+            described,
+            described,
+        ]
+    );
+}
+
+#[test]
+fn test_a_rename_of_an_equation_refuses_a_use_with_a_prefix() {
+    // Given
+    let (workspace, mut state, first) =
+        server_of_families("families_rename", "[]", ":eq:`euler`\n:eq:`ext:euler`\n");
+    let equation = u32::try_from(
+        FAMILIES
+            .lines()
+            .position(|it| it.contains(":label:"))
+            .unwrap(),
+    );
+    let equation = equation.unwrap();
+
+    // When
+    let ours = rename_at(&mut state, workspace.uri("index.rst"), first, 6, "gauss");
+    let theirs = rename_at(&mut state, workspace.uri("ext.rst"), equation, 13, "gauss");
+
+    // Then
+    let changes = serde_json::to_value(ours.unwrap().unwrap())
+        .unwrap()
+        .to_string();
+    assert!(!changes.contains("ext.rst"), "{changes}");
+    let refusal = theirs.unwrap_err();
+    assert!(
+        refusal.contains("prefix of its namespace on line"),
+        "{refusal}"
+    );
+}
+
+#[test]
+fn test_completion_offers_no_name_that_needs_a_prefix() {
+    for (role, target) in TO_EACH {
+        // Given — only `ext` has the names
+        let (workspace, mut state) = server("families_completion", "[]", "python");
+        handle_notification(&mut state, workspace.change("ext.rst", 2, FAMILIES));
+        let text = format!(":{role}:`x`\n");
+        handle_notification(&mut state, workspace.change("index.rst", 2, &text));
+
+        // When
+        let at = u32::try_from(role.len() + 3).unwrap();
+        let offered = completed_labels(&mut state, &workspace, "index.rst", (0, at));
+
+        // Then
+        let last = target.rsplit([' ', '.']).next().unwrap();
+        assert!(
+            !offered.iter().any(|label| label.contains(last)),
+            "{role}: {offered:?}"
+        );
+    }
 }

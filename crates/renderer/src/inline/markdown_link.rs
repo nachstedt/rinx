@@ -16,9 +16,7 @@ use super::download_reference::download_literal;
 use super::render_inlines;
 use crate::asset_href::{AssetDir, relative_asset_href};
 use crate::link::{render_broken_address, render_link};
-use crate::resolution::{
-    AnyHit, AnyResolver, LinkedThing, MarkdownLinkResolver, without_namespace,
-};
+use crate::resolution::{AnyHit, AnyResolver, LinkedThing, MarkdownLinkResolver, without_prefix};
 use crate::{BrokenLink, ReferenceTarget, RenderCtx};
 
 /// Renders `link`, or reports that it leads nowhere. Then a path or a name
@@ -28,8 +26,7 @@ pub(super) fn render_markdown_link(html: &mut String, link: &MarkdownLink, ctx: 
     let resolver = MarkdownLinkResolver {
         any: AnyResolver {
             names: ctx.names,
-            domains: ctx.domain_resolver,
-            options: ctx.option_resolver,
+            domains: &ctx.domain_resolver,
         },
         places: ctx.places,
         written_in: ctx.written_in(),
@@ -84,7 +81,7 @@ fn attributes(
     let class = match found {
         LinkedThing::File(_) => "reference download internal",
         LinkedThing::External(_) => "reference external",
-        LinkedThing::Document(_) | LinkedThing::Place(_) | LinkedThing::Named(_) => {
+        LinkedThing::Document(_) | LinkedThing::Place(_) | LinkedThing::Named(..) => {
             "reference internal"
         }
     };
@@ -113,13 +110,18 @@ fn attributes(
     if let Some(title) = title {
         let title = html_escape::encode_double_quoted_attribute(&title);
         let _ = write!(attributes, " title=\"{title}\"");
-    } else if let LinkedThing::Named(AnyHit::DomainObject {
-        object_type,
-        qualified_name,
-        ..
-    }) = found
+    } else if let LinkedThing::Named(
+        AnyHit::DomainObject {
+            object_type,
+            qualified_name,
+            doc_path,
+        },
+        _,
+    ) = found
     {
-        attributes.push_str(&module_title_attribute(names, *object_type, qualified_name));
+        let index = names.index();
+        let title = module_title_attribute(index, *object_type, qualified_name, doc_path);
+        attributes.push_str(&title);
     }
     attributes
 }
@@ -134,7 +136,7 @@ fn href(found: &LinkedThing<'_>, doc_path: &str) -> String {
             format!("{page}#{}", place.id)
         }
         LinkedThing::File(path) => relative_asset_href(AssetDir::Downloads, path, doc_path),
-        LinkedThing::Named(hit) => hit_href(hit, doc_path),
+        LinkedThing::Named(hit, _) => hit_href(hit, doc_path),
         LinkedThing::External(hit) => return hit.href(doc_path),
     };
     let own_place = href
@@ -155,20 +157,22 @@ fn written_name(target: &MarkdownTarget) -> String {
     .unwrap_or_else(|| target.to_string())
 }
 
-/// What names `hit`, to which `target` led, where it has no title. As in
-/// MyST-Parser, of `#name` only a label shows the `#`.
-fn hit_name(hit: &AnyHit<'_>, target: &MarkdownTarget) -> String {
+/// What names `hit`, to which `target` led by `prefix`, where it has no title. As
+/// in MyST-Parser, of `#name` only a label shows the `#`.
+fn hit_name(hit: &AnyHit<'_>, prefix: Option<&str>, target: &MarkdownTarget) -> String {
     match (hit, target) {
-        (AnyHit::Label(label), MarkdownTarget::Name(name))
-            if TargetName::new(name) != *label.name() =>
-        {
-            format!("#{}", without_namespace(name, *label))
+        (_, MarkdownTarget::Inventory(_)) => hit.listed_name(),
+        (AnyHit::Label(_), MarkdownTarget::Name(name)) if prefix.is_some() => {
+            format!("#{}", without_prefix(name, name, prefix))
         }
         (AnyHit::Label(label), _) => Some(written_name(target))
             .filter(|written| TargetName::new(written) == *label.name())
             .unwrap_or_else(|| target.to_string()),
-        (_, MarkdownTarget::Name(name)) => name.clone(),
-        _ => target.to_string(),
+        (_, MarkdownTarget::Name(name)) => without_prefix(name, name, prefix).to_string(),
+        _ => {
+            let written = target.to_string();
+            without_prefix(&written, &written, prefix).to_string()
+        }
     }
 }
 
@@ -186,7 +190,7 @@ fn shown_text(found: &LinkedThing<'_>, target: &MarkdownTarget, names: NamesView
             MarkdownTarget::Path(path) => &path.path,
             _ => &written,
         }),
-        LinkedThing::Named(hit) => hit_text(hit, names, &hit_name(hit, target)),
+        LinkedThing::Named(hit, prefix) => hit_text(hit, names, &hit_name(hit, *prefix, target)),
         LinkedThing::External(hit) => external_text(hit, None),
     }
 }
@@ -203,7 +207,7 @@ pub(super) fn markdown_link_target(
         LinkedThing::Document(document) => document_reference_target(names.index(), document),
         LinkedThing::Place(place) => {
             if let Some(hit) = resolver.label_reached(target, &place) {
-                return Some(hit_target(&hit, &hit_name(&hit, target), names));
+                return Some(hit_target(&hit, &hit_name(&hit, None, target), names));
             }
             let title = place.title.unwrap_or_else(|| written_name(target));
             let found = ReferenceTarget::in_document(title, &place.doc_path, Some(place.id));
@@ -213,7 +217,7 @@ pub(super) fn markdown_link_target(
             }
         }
         LinkedThing::File(_) => return None,
-        LinkedThing::Named(hit) => hit_target(&hit, &hit_name(&hit, target), names),
+        LinkedThing::Named(hit, prefix) => hit_target(&hit, &hit_name(&hit, prefix, target), names),
         LinkedThing::External(hit) => {
             ReferenceTarget::external(None, hit.inventory, hit.target, doc_path)
         }
@@ -433,12 +437,10 @@ mod tests {
         let index = index();
         let places = crate::resolution::LinkPlaces::new(seen(&index), None);
         let domains = crate::resolution::DomainObjectResolver::new(seen(&index));
-        let options = crate::resolution::OptionResolver::new(seen(&index));
         let resolver = MarkdownLinkResolver {
             any: AnyResolver {
                 names: seen(&index),
                 domains: &domains,
-                options: &options,
             },
             places: &places,
             written_in: "sub/a.md",
@@ -511,10 +513,17 @@ mod tests {
         let name = MarkdownTarget::Name("b".to_string());
 
         // When / Then
-        assert_eq!(hit_name(&label("b"), &path), "B");
-        assert_eq!(hit_name(&label("a#b"), &path), "a#B");
-        assert_eq!(hit_name(&label("b"), &name), "#b");
-        assert_eq!(hit_name(&AnyHit::Document { doc_path: "b.md" }, &name), "b");
+        assert_eq!(hit_name(&label("b"), None, &path), "B");
+        assert_eq!(hit_name(&label("a#b"), None, &path), "a#B");
+        assert_eq!(hit_name(&label("b"), None, &name), "#b");
+        // What is before the colon is no prefix unless it led there.
+        let colon = MarkdownTarget::Name("a:b".to_string());
+        assert_eq!(hit_name(&label("a#b"), None, &colon), "#a:b");
+        assert_eq!(hit_name(&label("b"), Some("a"), &colon), "#b");
+        assert_eq!(
+            hit_name(&AnyHit::Document { doc_path: "b.md" }, None, &name),
+            "b"
+        );
     }
 
     #[test]
@@ -555,12 +564,10 @@ mod tests {
         let index = index();
         let places = crate::resolution::LinkPlaces::new(seen(&index), None);
         let domains = crate::resolution::DomainObjectResolver::new(seen(&index));
-        let options = crate::resolution::OptionResolver::new(seen(&index));
         let resolver = MarkdownLinkResolver {
             any: AnyResolver {
                 names: seen(&index),
                 domains: &domains,
-                options: &options,
             },
             places: &places,
             written_in: "sub/a.md",

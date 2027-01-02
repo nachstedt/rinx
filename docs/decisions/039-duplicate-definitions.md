@@ -56,16 +56,16 @@ signatures split into junk names, external targets indexed project-wide
    when another document defines the label too. It resolves within its
    document only, as in docutils (#261), so the clash is not its
    concern.
-5. **A label is defined twice within what a reference without a prefix can search**
-   (#1057). Labels belong to the namespace of their document (ADR 057). So the rule of
+5. **A name is defined twice within what a reference without a prefix can search**
+   (#1057, #1058). Names belong to the namespace of their document (ADR 057). So the rule of
    point 1 holds within a namespace, where the merge applies it. If `unprefixed_types` lists
-   `std:label`, it holds for the whole site as well, and a label that two namespaces define is
-   contested too. The index decides that as it is asked (`NamesView::find_label`), so the
+   the type of the name, it holds for the whole site as well, and a name that two namespaces
+   define is contested too. The index decides that as it is asked (`SearchStep`), so the
    merge still depends on no order and on no setting.
 
-   Labels are contested as follows. `a` and `b` define the label, and `c` does not:
+   Names are contested as follows. `a` and `b` define the name `x`, and `c` does not:
 
-   | `std:label` | Defined in | From `a`, `x` | From `b`, `x` | From `c`, `x` | `a:x` | `b:x` | Warned |
+   | Its type | Defined in | From `a`, `x` | From `b`, `x` | From `c`, `x` | `a:x` | `b:x` | Warned |
    |---|---|---|---|---|---|---|---|
    | not listed | `a` and `b` once | `a`'s | `b`'s | needs a prefix; the message names both | `a`'s | `b`'s | none |
    | not listed | `a` twice, `b` once | ambiguous | `b`'s | needs a prefix; the message names `b:x` | ambiguous | `b`'s | both of `a` |
@@ -73,17 +73,19 @@ signatures split into junk names, external targets indexed project-wide
    | listed | `a` twice, `b` once | ambiguous | ambiguous | ambiguous | ambiguous | `b`'s | all |
    | listed | `a` once | `a`'s | `a`'s | `a`'s | `a`'s | broken | none |
 
-   - **An own label does not hide a listed one of another namespace.** Otherwise, deleting it
+   - **This is one rule for all families**: labels, terms, domain objects, options and
+     equations. Each name counts with its type, such as `std:term` or `py:function`. So a
+     function of `a` and a class of `b` do not contest each other. A role that accepts both
+     takes the type it prefers, as within one namespace, and `:any:` is ambiguous. An equation has no type to list, so
+     two namespaces never contest one.
+   - **An own name does not hide a listed one of another namespace.** Otherwise, deleting it
      would silently move references to the other.
    - **The warning names all other definitions.** Where only the list makes them clash, it
-     names the list, and says to rename one label or to write the prefix and not list the type.
+     names the list, and says what to do about the definitions (rename one, or `:no-index:` for
+     an object) or to write the prefix and not list the type.
    - **`:external:` finds several as ambiguous**, too, whatever is listed. It never chooses
      between namespaces. Only inventories have an order, which the author wrote.
-   - Everything but labels is still one family for the whole site. Terms, domain
-     objects, options and equations get their namespace with #1058, entities with #1046.
-     Until then a term counts as an own name everywhere. So `:any:` prefers a term of `b`
-     to a listed label of `b` without a word when `a` asks, and is ambiguous in `b`.
-     The label of an entity belongs to its document's namespace already. So two
+   - Entities are still one family for the whole site, until #1046. The label of an entity belongs to its document's namespace already. So two
      namespaces can have the label `REQ_1`, but if it is that of an entity in both, the id is
      contested. Roles of the entity then find none, while `:ref:` still finds the
      own one by its label, which then shows the id, as there is no record with a title.

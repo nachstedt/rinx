@@ -7,7 +7,7 @@ use rinx_index::{Label, NamesView, SpecialPage};
 
 use super::external_link::write_external_link;
 use crate::link::LinkWriter;
-use crate::resolution::{LabelResolution, label_href, resolve_label, without_namespace};
+use crate::resolution::{LabelResolution, label_href, resolve_label, without_prefix};
 use crate::{BrokenLink, Destination, ReferenceTarget};
 
 /// A `:ref:` as the author wrote it.
@@ -66,7 +66,8 @@ pub(super) fn render_inline_reference(
         return;
     }
     match resolve_label(names, target, inventory) {
-        LabelResolution::Local(label) => {
+        LabelResolution::Local(label, prefix) => {
+            let target = without_prefix(target, target, prefix);
             let display_escaped = html_escape::encode_text(label_link_text(label, title, target));
             let href = label_href(label, doc_path);
             let href_attr = html_escape::encode_double_quoted_attribute(&href);
@@ -101,7 +102,10 @@ pub(super) fn label_target(
     doc_path: &str,
 ) -> Option<ReferenceTarget> {
     match resolve_label(names, target, inventory) {
-        LabelResolution::Local(label) => Some(label_reference_target(label, target)),
+        LabelResolution::Local(label, prefix) => {
+            let target = without_prefix(target, target, prefix);
+            Some(label_reference_target(label, target))
+        }
         LabelResolution::SpecialPage(page) => Some(special_page_target(page)),
         LabelResolution::External(hit) => Some(ReferenceTarget::external(
             None,
@@ -113,7 +117,7 @@ pub(super) fn label_target(
     }
 }
 
-/// `label`, written `target`, as a reference target — shared with `:any:`, which
+/// `label`, named `target` within its namespace, as a reference target — shared with `:any:`, which
 /// finds labels the same way.
 pub(super) fn label_reference_target(label: Label<'_>, target: &str) -> ReferenceTarget {
     let found = ReferenceTarget::in_document(
@@ -161,15 +165,13 @@ pub(super) fn write_special_page_link(
 
 /// The text a link to `label` shows: the explicit `title` when one was written,
 /// else what the index calls the label ([`Label::title`]), else `target`, by
-/// which it was named, without its prefix.
+/// which it was named within its namespace.
 pub(super) fn label_link_text<'a>(
     label: Label<'a>,
     title: Option<&'a str>,
     target: &'a str,
 ) -> &'a str {
-    title
-        .or_else(|| label.title())
-        .unwrap_or_else(|| without_namespace(target, label))
+    title.or_else(|| label.title()).unwrap_or(target)
 }
 
 #[cfg(test)]

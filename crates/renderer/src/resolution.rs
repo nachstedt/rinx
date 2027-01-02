@@ -9,8 +9,9 @@
 //! and all are read from [`crate::blocks`] and [`crate::inline`] alike, which
 //! is why they live here rather than inside either tree. [`case_folded`] is
 //! what the first two consult once a reference has missed, to tell its author
-//! the name differs only in case. [`label`] finds a label in the namespaces of
-//! the site, for every construct that may name one. [`markdown_link`] resolves the links of
+//! the name differs only in case. [`search`] is the order in which all of them
+//! but the document go through the namespaces of the site and the inventories,
+//! and what they report when another namespace has the name. [`markdown_link`] resolves the links of
 //! Markdown, through [`any`] and through [`link_places`], which finds a heading
 //! by its slug or id.
 
@@ -24,20 +25,21 @@ mod label;
 mod link_places;
 mod markdown_link;
 mod option;
+mod search;
 
-pub(crate) use any::{AnyHit, AnyResolution, AnyResolver};
+pub(crate) use any::{AnyHit, AnyResolution, AnyResolver, WrittenAt};
 pub(crate) use document::{resolve_document, unless_path_fault};
 pub(crate) use domain_object::{DomainObjectResolution, DomainObjectResolver};
 pub(crate) use entity::{EntityResolution, EntityResolver};
 pub(crate) use external::{
-    DOC_ENTRY_TYPE, ExternalHit, TERM_ENTRY_TYPE, external_entry_types, how_to_prefix,
-    resolve_external, resolve_external_link, unless_unprefixed, unresolved_kind,
+    DOC_ENTRY_TYPE, ExternalHit, external_entry_types, resolve_external, resolve_external_link,
+    unless_unprefixed, unresolved_kind,
 };
 pub use external::{InventoryEntryTypes, inventory_entry_types};
-pub(crate) use label::{
-    LabelResolution, ambiguous, label_behind_prefix, label_href, resolve_label,
-    unless_in_another_namespace, unresolved_label_kind, without_namespace,
-};
+pub(crate) use label::{LabelResolution, ambiguous, full_name_of_label, label_href, resolve_label};
 pub(crate) use link_places::{LinkPlace, LinkPlaces};
 pub(crate) use markdown_link::{LinkedThing, MarkdownLinkResolver};
 pub(crate) use option::{OptionResolution, OptionResolver};
+pub(crate) use search::{
+    Found, FullName, Lookup, search, unless_in_another_namespace, way_by_role, without_prefix,
+};

@@ -141,31 +141,46 @@ pub enum BrokenLinkKind {
 /// to reach it.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct UnprefixedListing {
-    /// Which has it, such as `the inventory 'python'`.
-    pub found_in: String,
-    /// Whether those are several.
-    pub is_in_several: bool,
-    /// As an inventory spells it, such as `py:class`.
-    pub entry_type: String,
+    pub found_in: Vec<FoundElsewhere>,
     /// What to write for the reference to lead there.
     pub how_to_prefix: String,
     /// What to configure for the target to do as it is written, if that would.
     pub how_to_allow: Option<String>,
 }
 
+/// One place that has what a reference missed.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct FoundElsewhere {
+    /// Such as `the inventory 'python'`.
+    pub place: String,
+    /// What it is there: as an inventory spells it, such as `py:class`, or `an
+    /// equation`.
+    pub kind: String,
+}
+
 impl UnprefixedListing {
     fn explanation(&self) -> String {
         let Self {
             found_in,
-            is_in_several,
-            entry_type,
             how_to_prefix,
             how_to_allow,
         } = self;
-        let have = if *is_in_several { "have" } else { "has" };
+        let mut kinds = found_in.iter().map(|it| &it.kind);
+        let places = match kinds.next() {
+            Some(kind) if kinds.all(|other| other == kind) => {
+                let places: Vec<&str> = found_in.iter().map(|it| it.place.as_str()).collect();
+                let have = if places.len() > 1 { "have" } else { "has" };
+                format!("{} {have} it as {kind}", places.join(" and "))
+            }
+            _ => {
+                let places = found_in.iter();
+                let places = places.map(|it| format!("{} has it as {}", it.place, it.kind));
+                places.collect::<Vec<_>>().join(" and ")
+            }
+        };
         let allow = how_to_allow.iter().map(|how| format!(", or {how}"));
         let allow: String = allow.collect();
-        format!("{found_in} {have} it as {entry_type}: {how_to_prefix}{allow}")
+        format!("{places}: {how_to_prefix}{allow}")
     }
 }
 
@@ -190,23 +205,6 @@ impl BrokenLinkKind {
                 documents: vec![document.to_string()],
             },
             None => Self::Hyperlink,
-        }
-    }
-
-    /// [`Self::AmbiguousTarget`] when several documents claim the name a
-    /// reference missed (`claimants`, from
-    /// `DefinedNames::ambiguous_definitions`), else `self` — so the author is
-    /// told the name is defined twice, not that it is missing.
-    #[must_use]
-    pub(crate) fn unless_contested(
-        self,
-        claimants: Option<&std::collections::BTreeSet<String>>,
-    ) -> Self {
-        match claimants {
-            Some(documents) => Self::AmbiguousTarget {
-                documents: documents.iter().cloned().collect(),
-            },
-            None => self,
         }
     }
 
@@ -526,9 +524,10 @@ mod tests {
         let unprefixed = |missed: BrokenLinkKind| BrokenLinkKind::Unprefixed {
             missed: Box::new(missed),
             listing: UnprefixedListing {
-                found_in: "the inventory 'python'".to_string(),
-                is_in_several: false,
-                entry_type: "py:class".to_string(),
+                found_in: vec![FoundElsewhere {
+                    place: "the inventory 'python'".to_string(),
+                    kind: "py:class".to_string(),
+                }],
                 how_to_prefix: "write 'python:dict'".to_string(),
                 how_to_allow: Some("add 'py:class' to unprefixed_types in rinx.toml".to_string()),
             },

@@ -13,7 +13,7 @@ use crate::table_wrapper::render_in_table_wrapper;
 use anyhow::Result;
 use rinx_ast::{ObjectName, ObjectType, PyObjectType};
 use rinx_index::{DomainIndex, ModuleEntry, ProjectIndex};
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::fmt::Write as _;
 
 /// Where the page is written, at the site root as Sphinx writes it.
@@ -41,7 +41,17 @@ struct ModuleRow<'a> {
     kind: RowKind,
     /// The module this row links, or `None` for the placeholder row Sphinx
     /// adds for a submodule whose package is not documented.
-    module: Option<(&'a ObjectName, &'a ModuleEntry)>,
+    module: Option<IndexedModule<'a>>,
+}
+
+/// A module of the site.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+struct IndexedModule<'a> {
+    name: &'a ObjectName,
+    entry: &'a ModuleEntry,
+    /// The namespace that tells it, or the package it is in, apart from another of
+    /// that name.
+    namespace: Option<&'a str>,
 }
 
 /// Groups the index's modules into rows by the lower-cased first letter of
@@ -64,8 +74,8 @@ fn group_modules<'a>(
 
     let mut content: BTreeMap<String, Vec<ModuleRow<'a>>> = BTreeMap::new();
     let mut previous = String::new();
-    for (key, entry) in modules_in_sphinx_order(index) {
-        let full_name = key.as_str();
+    for module in modules_in_sphinx_order(index) {
+        let full_name = module.name.as_str();
         let (stripped, name) = prefixes
             .iter()
             .find_map(|prefix| {
@@ -101,7 +111,7 @@ fn group_modules<'a>(
         rows.push(ModuleRow {
             name: full_name.to_string(),
             kind,
-            module: Some((key, entry)),
+            module: Some(module),
         });
         previous = name.to_string();
     }
@@ -111,13 +121,34 @@ fn group_modules<'a>(
 /// Every module of `index` in Sphinx's order,
 /// `sorted(..., key=lambda t: t[0].lower())`: by the name with case folded,
 /// and — where only case tells two names apart — by the name itself, so the
-/// order never depends on anything but the names.
-fn modules_in_sphinx_order(index: &ProjectIndex) -> Vec<(&ObjectName, &ModuleEntry)> {
-    let mut modules: Vec<_> = index
-        .names_by_namespace()
-        .flat_map(|(_, names)| &names.modules)
+/// order never depends on anything but the names. Those of one name are in the
+/// order of their namespaces.
+fn modules_in_sphinx_order(index: &ProjectIndex) -> Vec<IndexedModule<'_>> {
+    let namespaces = index.names_by_namespace();
+    let mut modules: Vec<_> = namespaces
+        .flat_map(|(namespace, names)| {
+            let modules = names.modules.iter();
+            modules.map(|(name, entry)| IndexedModule {
+                name,
+                entry,
+                namespace: namespace.name(),
+            })
+        })
         .collect();
-    modules.sort_by_cached_key(|(name, _)| name.as_str().to_lowercase());
+    modules.sort_by_cached_key(|module| {
+        let name = module.name.as_str();
+        (name.to_lowercase(), name)
+    });
+    let pairs = modules.windows(2);
+    let twice = pairs.filter_map(|pair| (pair[0].name == pair[1].name).then_some(pair[0].name));
+    let twice: BTreeSet<&str> = twice.map(ObjectName::as_str).collect();
+    for module in &mut modules {
+        let name = module.name.as_str();
+        let packages = name.match_indices('.').map(|(end, _)| &name[..end]);
+        if !packages.chain([name]).any(|it| twice.contains(it)) {
+            module.namespace = None;
+        }
+    }
     modules
 }
 
@@ -187,7 +218,11 @@ fn render_row(html: &mut String, row: &ModuleRow<'_>, collapsed: bool) {
         }
     }
     match row.module {
-        Some((key, entry)) => {
+        Some(IndexedModule {
+            name: key,
+            entry,
+            namespace,
+        }) => {
             let anchor =
                 rinx_ast::domain_object_anchor(ObjectType::Py(PyObjectType::Module), key.as_str());
             let href = format!(
@@ -200,6 +235,9 @@ fn render_row(html: &mut String, row: &ModuleRow<'_>, collapsed: bool) {
                 "<a href=\"{}\"><code class=\"xref\">{name}</code></a>",
                 html_escape::encode_double_quoted_attribute(&href)
             );
+            if let Some(namespace) = namespace {
+                let _ = write!(html, " ({})", html_escape::encode_text(namespace));
+            }
             if let Some(platform) = &entry.platform {
                 let _ = write!(html, " <em>({})</em>", html_escape::encode_text(platform));
             }
@@ -354,7 +392,7 @@ mod tests {
         // When
         let order: Vec<&str> = modules_in_sphinx_order(&index)
             .into_iter()
-            .map(|(name, _)| name.as_str())
+            .map(|module| module.name.as_str())
             .collect();
 
         // Then — two names differing only in case keep their exact order
@@ -788,5 +826,35 @@ mod tests {
         assert!(html.starts_with("<tbody><tr class=\"cap\" id=\"cap-a\">"));
         assert_eq!(html.matches("<tbody").count(), 1);
         assert!(!html.contains("modindex-toggle"));
+    }
+
+    #[test]
+    fn test_render_modindex_body_tells_two_modules_of_one_name_apart() {
+        // Given
+        let index = crate::test_support::names_in(
+            &[],
+            &[
+                ("a", "a.rst", "py:module", "pkg"),
+                ("b", "b.rst", "py:module", "pkg"),
+                ("b", "b.rst", "py:module", "pkg.sub"),
+                ("b", "b.rst", "py:module", "single"),
+            ],
+        );
+
+        // When
+        let html = render_modindex_body(&index, &[]);
+
+        // Then
+        let row = |page: &str, name: &str| {
+            format!("{page}.html#py:module:{name}\"><code class=\"xref\">{name}</code></a>")
+        };
+        for expected in [
+            row("a", "pkg") + " (a)</td>",
+            row("b", "pkg") + " (b)</td>",
+            row("b", "pkg.sub") + " (b)</td>",
+            row("b", "single") + "</td>",
+        ] {
+            assert!(html.contains(&expected), "{expected} in {html}");
+        }
     }
 }

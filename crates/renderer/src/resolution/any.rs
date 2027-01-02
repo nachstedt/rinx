@@ -18,7 +18,7 @@
 //!   the `:name:` of an equation is that equation alone, where Sphinx reports
 //!   two targets for a reference with a title;
 //! - an option with the ambient `.. program::`, through
-//!   [`OptionResolver::resolve_local`];
+//!   [`OptionResolver::in_step`];
 //! - a glossary term as written, else in any case, as `:term:` does — Sphinx 9's
 //!   `:any:` misses every term, keying its lookup differently from how it
 //!   stores them;
@@ -30,29 +30,36 @@
 //!   `()` is dropped for this lookup alone, as Sphinx does; no object type is
 //!   checked, since the role asks for none.
 //!
-//! A label of another namespace is found only when nothing of the own one
-//! answers, if labels are listed in `unprefixed_types` or by its prefix
-//! ([`super::label`]). Everything else is shared by the whole site (#1058).
+//! All kinds are searched in one step of [`super::search`] before the next, so
+//! what the own namespace has wins over whatever another one has. Only the own one
+//! has documents and the pages that the build writes.
 //!
 //! Another site's inventory is searched only when nothing local answers, for
 //! the types that need no prefix, and the first listing wins — intersphinx
 //! reports no ambiguity for `:any:`.
 
+use std::borrow::Cow;
 use std::collections::BTreeSet;
 
 use rinx_ast::{
-    Domain, InventorySelector, ObjectName, ObjectType, SourceFormat, TargetName, TargetSearchOrder,
-    TermName,
+    Domain, InventorySelector, ObjectName, ObjectType, SourceFormat, StdObjectType, TargetName,
+    TargetSearchOrder, TermName, domain_object_anchor,
 };
 use rinx_index::{
-    EquationLocation, Label, LabelLookup, NamesView, SpecialPage, TermLocation, TermLookup,
+    EquationLocation, LABEL_TYPE, Label, NameLookup, NamesView, SearchStep, SpecialPage, TERM_TYPE,
+    TermLocation, TermLookup, relative_doc_href,
 };
 use rinx_scope::Scope;
 
+use super::option::OptionName;
+use super::search::{
+    Found, FullName, LABEL_ROLE, Lookup, search, unless_in_another_namespace, way_by_role,
+};
 use super::{
     DomainObjectResolver, ExternalHit, InventoryEntryTypes, OptionResolution, OptionResolver,
-    label_behind_prefix, resolve_document, resolve_external, resolve_external_link,
+    resolve_document, resolve_external, resolve_external_link, unresolved_kind,
 };
+use crate::BrokenLinkKind;
 
 /// One thing of this site an `:any:` target names, with what its link needs.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -65,10 +72,7 @@ pub(crate) enum AnyHit<'a> {
         location: &'a TermLocation,
     },
     /// A `.. option::`, under the program-qualified name it matched.
-    Option {
-        qualified_name: String,
-        doc_path: &'a str,
-    },
+    Option { name: OptionName, doc_path: &'a str },
     /// A whole document, by its path.
     Document { doc_path: &'a str },
     /// A labeled, numbered equation.
@@ -100,32 +104,111 @@ impl<'a> AnyHit<'a> {
         }
     }
 
-    /// The role that names this hit and nothing else, written out with
-    /// `target` — what an ambiguous reference's diagnostic suggests instead.
-    /// Spelled domain-qualified, as Sphinx's own "more than one target"
-    /// warning spells it, and as the `format` the reference is written in
-    /// writes a role.
-    pub(crate) fn disambiguating_role(&self, target: &str, format: SourceFormat) -> String {
+    /// The document that defines it, if one does.
+    fn doc_path(&self) -> Option<&'a str> {
         match self {
-            Self::Label(_) | Self::SpecialPage { .. } => format.role("std:ref", target),
-            // The target may be written in a case several terms match.
-            Self::Term { name, .. } => format.role("std:term", name.as_str()),
-            Self::Option { .. } => format.role("std:option", target),
-            Self::Document { .. } => format.role("std:doc", target),
-            Self::Equation { .. } => format.role("math:eq", target),
+            Self::Label(label) => Some(label.doc_path()),
+            Self::Term { location, .. } => Some(&location.doc_path),
+            Self::Equation { location, .. } => Some(&location.doc_path),
+            Self::Option { doc_path, .. }
+            | Self::Document { doc_path }
+            | Self::DomainObject { doc_path, .. } => Some(doc_path),
+            Self::SpecialPage { .. } => None,
+        }
+    }
+
+    /// What `name` is, described as `object_type` by the document at `doc_path`.
+    pub(super) fn of_object(object_type: ObjectType, name: &ObjectName, doc_path: &'a str) -> Self {
+        if object_type == ObjectType::Std(StdObjectType::Cmdoption) {
+            let name = OptionName::of_listed(name.as_str());
+            return Self::Option { name, doc_path };
+        }
+        Self::DomainObject {
+            object_type,
+            qualified_name: name.as_str().to_string(),
+            doc_path,
+        }
+    }
+
+    /// What an inventory calls it: nothing but a document or a page that the
+    /// build writes has a name that is not here.
+    pub(crate) fn listed_name(&self) -> String {
+        match self {
+            Self::Label(label) => label.name().as_str().to_string(),
+            Self::Term { name, .. } => name.as_str().to_string(),
+            Self::Option { name, .. } => name.qualified(),
+            Self::Equation { label, .. } => label.as_str().to_string(),
+            Self::DomainObject { qualified_name, .. } => qualified_name.clone(),
+            Self::Document { doc_path } => SourceFormat::docname(doc_path).to_string(),
+            Self::SpecialPage { page } => page.title.to_string(),
+        }
+    }
+
+    /// Where it is: two hits of one address are one thing.
+    pub(super) fn address(&self) -> String {
+        let anchor = match self {
+            Self::Label(label) => label.anchor().to_string(),
+            Self::Term { location, .. } => location.anchor.clone(),
+            Self::Equation { location, .. } => location.anchor.clone(),
+            Self::Option { name, .. } => {
+                let object_type = ObjectType::Std(StdObjectType::Cmdoption);
+                domain_object_anchor(object_type, &name.qualified())
+            }
             Self::DomainObject {
                 object_type,
                 qualified_name,
                 ..
-            } => {
-                let role = format!(
-                    "{}:{}",
-                    object_type.domain().as_str(),
-                    object_type.role_name()
-                );
-                format.role(&role, qualified_name)
+            } => domain_object_anchor(*object_type, qualified_name),
+            Self::Document { .. } | Self::SpecialPage { .. } => String::new(),
+        };
+        let page = relative_doc_href(self.doc_path().unwrap_or_default(), "");
+        format!("{page}#{anchor}")
+    }
+
+    /// What names it within its namespace, `target` being how it was named.
+    pub(super) fn full_name(&self, target: &str) -> FullName {
+        match self {
+            Self::Label(_) | Self::SpecialPage { .. } => {
+                FullName::new(LABEL_TYPE, LABEL_ROLE, target)
             }
+            // The target may be written in a case several terms match.
+            Self::Term { name, .. } => FullName::new(TERM_TYPE, "std:term", name.as_str()),
+            Self::Option { name, .. } => name.in_full(),
+            Self::Document { .. } => FullName::new(super::DOC_ENTRY_TYPE, "std:doc", target),
+            // By its `:name:` an inventory lists it, as the label it is.
+            Self::Equation { location, .. } => FullName {
+                entry_type: location.is_labelled_by_name.then(|| LABEL_TYPE.to_string()),
+                ..FullName::of_equation(target)
+            },
+            Self::DomainObject {
+                object_type,
+                qualified_name,
+                ..
+            } => FullName::of_object(*object_type, qualified_name),
         }
+    }
+
+    /// The role that names this hit and nothing else, written out with
+    /// `target`, by which a reference that sees `names` found it — what an
+    /// ambiguous reference's diagnostic suggests instead.
+    /// Spelled domain-qualified, as Sphinx's own "more than one target"
+    /// warning spells it, and as the `format` the reference is written in
+    /// writes a role.
+    pub(crate) fn disambiguating_role(
+        &self,
+        target: &str,
+        names: NamesView<'_>,
+        format: SourceFormat,
+    ) -> String {
+        let full_name = self.full_name(target);
+        let namespace = self.doc_path().map(|it| names.index().namespace_of(it));
+        let elsewhere = namespace.filter(|it| !names.is_of(it));
+        let role = elsewhere.and_then(|it| full_name.role_into(it.name(), format));
+        role.unwrap_or_else(|| match self {
+            // As it was written, which its program may be left out of.
+            Self::Option { .. } => format.role(&full_name.role, target),
+            _ => format.role(&full_name.role, &full_name.written),
+        })
     }
 }
 
@@ -133,10 +216,14 @@ impl<'a> AnyHit<'a> {
 /// merged — that needs the hrefs, which are the renderer's to build.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(crate) enum AnyResolution<'a> {
-    /// Every local hit, in search order; never empty.
-    Local(Vec<AnyHit<'a>>),
-    /// Nothing local, but a label, glossary term or equation of that name is
-    /// one several documents define; carries every claimant.
+    Local {
+        /// Every hit of the step that has any, in search order; never empty.
+        hits: Vec<AnyHit<'a>>,
+        /// The prefix of the target that led to their namespace.
+        prefix: Option<&'a str>,
+    },
+    /// Nothing local, but something of that name is defined by several
+    /// documents; carries every claimant.
     Contested(Vec<String>),
     /// Nothing local, but another site's inventory lists the target.
     External(ExternalHit<'a>),
@@ -148,228 +235,281 @@ pub(crate) enum AnyResolution<'a> {
 pub(crate) struct AnyResolver<'r, 'a> {
     pub names: NamesView<'a>,
     pub domains: &'r DomainObjectResolver<'a>,
-    pub options: &'r OptionResolver<'a>,
 }
 
-impl<'a> AnyResolution<'a> {
-    /// What `lookup` found, if anything.
-    fn of_label(lookup: LabelLookup<'a>) -> Option<Self> {
-        match lookup {
-            LabelLookup::Defined(label) => Some(Self::Local(vec![AnyHit::of_label(label)])),
-            LabelLookup::Contested(documents) => Some(Self::Contested(
-                documents.into_iter().map(str::to_string).collect(),
-            )),
-            LabelLookup::Missing => None,
-        }
-    }
+/// Where a reference is written, which decides what it finds.
+#[derive(Clone, Copy)]
+pub(crate) struct WrittenAt<'s> {
+    pub scope: &'s Scope,
+    pub program: Option<&'s str>,
+    pub doc_path: &'s str,
 }
 
 impl<'a> AnyResolver<'_, 'a> {
-    /// Resolves `target`, written inside `scope` under `ambient_program`,
-    /// against this site unless `selector` is an `:external:` one, then
-    /// against the other sites' inventories.
+    /// Resolves `target`, written `at` a place, in the namespaces and inventories
+    /// that `selector` allows.
     pub(crate) fn resolve(
         &self,
-        scope: &Scope,
-        ambient_program: Option<&str>,
-        doc_path: &str,
+        at: WrittenAt<'_>,
         target: &str,
         selector: &InventorySelector,
     ) -> AnyResolution<'a> {
-        let name = TargetName::new(target);
-        let local = match selector {
-            InventorySelector::Any => self.resolve_local(scope, ambient_program, doc_path, target),
-            InventorySelector::ExternalOnly => {
-                AnyResolution::of_label(self.names.find_label_elsewhere(&name))
-            }
-            InventorySelector::Named(prefix) => {
-                (self.names.find_label_in(prefix.as_str(), &name)).and_then(AnyResolution::of_label)
-            }
-        };
-        local.unwrap_or_else(|| {
+        self.search(at, target, selector, || {
             let index = self.names.index();
-            let hit = resolve_external(index, &InventoryEntryTypes::Every, target, selector);
-            self.or_behind_prefix(hit, target, selector)
+            resolve_external(index, &InventoryEntryTypes::Every, target, selector)
         })
-    }
-
-    /// `hit`, or without one what `target` leads to by its prefix.
-    fn or_behind_prefix(
-        &self,
-        hit: Option<ExternalHit<'a>>,
-        target: &str,
-        selector: &InventorySelector,
-    ) -> AnyResolution<'a> {
-        let hit = hit.map(AnyResolution::External);
-        hit.or_else(|| AnyResolution::of_label(label_behind_prefix(self.names, target, selector)))
-            .unwrap_or(AnyResolution::NotFound)
     }
 
     /// Resolves `name` for a plain Markdown link of the document at `doc_path`,
     /// as an `:any:` but for the types it finds in an inventory. It has no scope:
     /// MyST-Parser gives it none, whatever object it is written in.
     pub(crate) fn resolve_link(&self, doc_path: &str, name: &str) -> AnyResolution<'a> {
-        self.resolve_local(&Scope::default(), None, doc_path, name)
-            .unwrap_or_else(|| {
-                let hit = resolve_external_link(self.names.index(), name);
-                self.or_behind_prefix(hit, name, &InventorySelector::Any)
-            })
+        let scope = Scope::default();
+        self.search(
+            WrittenAt::without_scope(&scope, doc_path),
+            name,
+            &InventorySelector::Any,
+            || resolve_external_link(self.names.index(), name),
+        )
     }
 
-    /// What this site has for `target` without a prefix, if anything: it, or that
-    /// it is contested. The label of another namespace is the last it finds.
-    fn resolve_local(
+    fn search(
         &self,
-        scope: &Scope,
-        ambient_program: Option<&str>,
-        doc_path: &str,
+        at: WrittenAt<'_>,
         target: &str,
-    ) -> Option<AnyResolution<'a>> {
-        let hits = self.local_hits(scope, ambient_program, doc_path, target);
-        if !hits.is_empty() {
-            return Some(AnyResolution::Local(hits));
+        selector: &InventorySelector,
+        in_inventories: impl FnOnce() -> Option<ExternalHit<'a>>,
+    ) -> AnyResolution<'a> {
+        let found = search(
+            self.names,
+            target,
+            selector,
+            |lookup| self.in_step(at, lookup),
+            in_inventories,
+        );
+        match found {
+            Found::InSite(found) => found,
+            Found::External(hit) => AnyResolution::External(hit),
+            Found::Nothing => AnyResolution::NotFound,
         }
-        let claimants = self.contested_claimants(target);
-        if !claimants.is_empty() {
-            return Some(AnyResolution::Contested(claimants.into_iter().collect()));
-        }
-        AnyResolution::of_label(self.names.find_label(&TargetName::new(target)))
     }
 
-    /// Every document claiming a contested label, glossary term or equation
-    /// named `target` — the families `:any:` searches by name alone.
-    fn contested_claimants(&self, target: &str) -> BTreeSet<String> {
-        let name = TargetName::new(target);
-        let terms: Vec<&String> = match self.names.find_term(target) {
-            TermLookup::Contested(claimants) => claimants.keys().collect(),
-            TermLookup::SeveralCases(names) => names
-                .into_iter()
-                .flat_map(|name| {
-                    let defined = self.names.term(name);
-                    let claimants = self.names.contested_term(name);
-                    defined
-                        .map(|(_, location)| &location.doc_path)
-                        .into_iter()
-                        .chain(
-                            claimants
-                                .into_iter()
-                                .flat_map(std::collections::BTreeMap::keys),
-                        )
-                })
-                .collect(),
-            TermLookup::Defined { .. } | TermLookup::Missing => Vec::new(),
-        };
-        let labels = match self.names.find_label(&name) {
-            LabelLookup::Contested(documents) => documents,
-            LabelLookup::Defined(_) | LabelLookup::Missing => BTreeSet::new(),
-        };
-        let equations = self.names.contested_equation(&name).into_iter().flatten();
-        let others = equations.chain(terms).map(String::as_str);
-        labels
-            .into_iter()
-            .chain(others)
-            .map(str::to_string)
-            .collect()
-    }
-
-    /// Every hit of this site, in the module documentation's order.
-    fn local_hits(
+    /// What an `:any:` to `target`, written `at` a place in `format`, is reported
+    /// as that leads nowhere, `missed` being what there is to say about it alone.
+    pub(crate) fn unresolved_kind(
         &self,
-        scope: &Scope,
-        ambient_program: Option<&str>,
-        doc_path: &str,
+        at: WrittenAt<'_>,
         target: &str,
-    ) -> Vec<AnyHit<'a>> {
-        let name = TargetName::new(target);
-        let mut hits = Vec::new();
-        let own = self.names.own_label(&name);
-        if let (Some(own), LabelLookup::Defined(_)) = (own, self.names.find_label(&name)) {
-            // The `:name:` of an equation is found as the equation below.
-            if own.equation().is_none() {
-                hits.push(AnyHit::Label(own));
+        selector: &InventorySelector,
+        missed: BrokenLinkKind,
+        format: SourceFormat,
+    ) -> BrokenLinkKind {
+        unless_in_another_namespace(
+            self.names,
+            selector,
+            missed,
+            |step| self.full_names(step, at, target),
+            |prefix, found| way_by_role("any", target, format, prefix, found),
+        )
+        .unwrap_or_else(|missed| {
+            let every = InventoryEntryTypes::Every;
+            unresolved_kind(self.names.index(), &every, target, selector, missed)
+        })
+    }
+
+    /// The names of all that `target` finds in `step`.
+    fn full_names(&self, step: SearchStep<'a>, at: WrittenAt<'_>, target: &str) -> Vec<FullName> {
+        match self.in_step(at, Lookup::as_written(step, target)) {
+            Some(AnyResolution::Local { hits, .. }) => {
+                hits.iter().map(|hit| hit.full_name(target)).collect()
             }
-        } else if let Some(page) = self.names.special_page(&name) {
+            _ => Vec::new(),
+        }
+    }
+
+    /// As [`Self::full_names`], of what a plain Markdown link to `target` finds.
+    pub(crate) fn full_names_of_link(
+        &self,
+        step: SearchStep<'a>,
+        doc_path: &str,
+        target: &str,
+    ) -> Vec<FullName> {
+        let scope = Scope::default();
+        self.full_names(step, WrittenAt::without_scope(&scope, doc_path), target)
+    }
+
+    /// What one step has for a name, if anything: it, or that it is contested.
+    fn in_step(&self, at: WrittenAt<'_>, lookup: Lookup<'a, '_>) -> Option<AnyResolution<'a>> {
+        let mut found = Collected::default();
+        self.collect(at, lookup, &mut found);
+        let Collected { hits, claimants } = found;
+        if !hits.is_empty() {
+            let prefix = lookup.prefix;
+            return Some(AnyResolution::Local { hits, prefix });
+        }
+        let claimants = claimants.into_iter().map(Cow::into_owned);
+        let claimants: Vec<String> = claimants.collect();
+        (!claimants.is_empty()).then_some(AnyResolution::Contested(claimants))
+    }
+
+    /// Collects all that one step has, in the module documentation's order.
+    fn collect(&self, at: WrittenAt<'_>, lookup: Lookup<'a, '_>, found: &mut Collected<'a>) {
+        let Lookup { step, name, prefix } = lookup;
+        let label_name = TargetName::new(name);
+        let special_page = self.names.special_page(&label_name);
+        let equation = step.equation(&label_name);
+        if let Some(page) = special_page.filter(|_| step.is_own()) {
             // One label table in Sphinx, so a document's label shadows the
             // predefined one rather than competing with it.
-            hits.push(AnyHit::SpecialPage { page });
+            found.hits.push(AnyHit::SpecialPage { page });
+        } else {
+            let label = step.label(&label_name);
+            // The `:name:` of an equation is found as the equation below.
+            let is_found_below = matches!(
+                (&label, &equation),
+                (NameLookup::Defined(label), NameLookup::Defined(_)) if label.equation().is_some()
+            );
+            if !is_found_below {
+                found.add(label, AnyHit::of_label);
+            }
         }
-        if let Some(OptionResolution::Resolved {
-            qualified_name,
-            doc_path: option_doc,
-        }) = self.options.resolve_local(ambient_program, target)
+        let program = at.program.filter(|_| prefix.is_none());
+        match OptionResolver::in_step(lookup, program) {
+            Some(OptionResolution::Resolved { name, doc_path, .. }) => {
+                found.hits.push(AnyHit::Option { name, doc_path });
+            }
+            Some(OptionResolution::Contested { documents }) => {
+                found
+                    .claimants
+                    .extend(documents.into_iter().map(Cow::Owned));
+            }
+            _ => {}
+        }
+        found.add_terms(step.find_term(name));
+        if step.is_own()
+            && let Some(doc_path) = resolve_document(self.names.index(), at.doc_path, name)
         {
-            hits.push(AnyHit::Option {
-                qualified_name,
-                doc_path: option_doc,
-            });
+            found.hits.push(AnyHit::Document { doc_path });
         }
-        hits.extend(self.term_hits(target));
-        if let Some(document) = resolve_document(self.names.index(), doc_path, target) {
-            hits.push(AnyHit::Document { doc_path: document });
-        }
-        hits.extend(self.domain_object_hits(scope, Domain::C, target));
-        if let Some(location) = self.names.equation(&name) {
-            hits.push(AnyHit::Equation {
-                label: name,
-                location,
-            });
-        }
-        hits.extend(self.domain_object_hits(scope, Domain::Py, target));
-        hits
+        self.collect_objects(at.scope, Domain::C, lookup, found);
+        found.add(equation, |location| AnyHit::Equation {
+            label: label_name,
+            location,
+        });
+        self.collect_objects(at.scope, Domain::Py, lookup, found);
     }
 
-    /// The glossary term `target` names, or every one that differs from it
-    /// only in case when none is spelled so — none if one of those is itself
-    /// contested, which [`Self::contested_claimants`] then reports.
-    fn term_hits(&self, target: &str) -> Vec<AnyHit<'a>> {
-        match self.names.find_term(target) {
-            TermLookup::Defined { name, location } => vec![AnyHit::Term { name, location }],
-            TermLookup::SeveralCases(names) => names
-                .into_iter()
-                .map(|name| {
-                    let (name, location) = self.names.term(name)?;
-                    Some(AnyHit::Term { name, location })
-                })
-                .collect::<Option<Vec<_>>>()
-                .unwrap_or_default(),
-            TermLookup::Contested(_) | TermLookup::Missing => Vec::new(),
-        }
-    }
-
-    /// The objects of `domain` the target names: every object under the
+    /// Collects the objects of `domain` the name is one of: every object under the
     /// first scope tier naming any, else — for `py` alone, whose fuzzy search
     /// Sphinx's `:any:` uses — every object whose name ends in the target.
-    fn domain_object_hits(&self, scope: &Scope, domain: Domain, target: &str) -> Vec<AnyHit<'a>> {
-        let name = target.strip_suffix("()").unwrap_or(target);
-        let exact = scope
-            .reference_candidates(domain, name, TargetSearchOrder::MostQualifiedFirst)
-            .into_iter()
-            .map(|candidate| self.objects_named(domain, &candidate))
-            .find(|hits| !hits.is_empty());
-        match exact {
-            Some(hits) => hits,
-            None if domain == Domain::Py => self
-                .domains
-                .names_ending_in(name)
-                .into_iter()
-                .flat_map(|indexed_name| self.objects_named(domain, indexed_name.as_str()))
-                .collect(),
-            None => Vec::new(),
+    fn collect_objects(
+        &self,
+        scope: &Scope,
+        domain: Domain,
+        lookup: Lookup<'a, '_>,
+        found: &mut Collected<'a>,
+    ) {
+        let step = lookup.step;
+        let name = lookup.name.strip_suffix("()").unwrap_or(lookup.name);
+        let order = TargetSearchOrder::MostQualifiedFirst;
+        let hits = found.hits.len();
+        for candidate in DomainObjectResolver::candidates(step, scope, domain, name, order) {
+            found.add_objects(step, domain, &ObjectName::new(&candidate));
+            if found.hits.len() > hits {
+                return;
+            }
+        }
+        if domain == Domain::Py && step.is_in_scope() {
+            for name in self.domains.names_ending_in(name) {
+                found.add_objects(step, domain, name);
+            }
+        }
+    }
+}
+
+impl<'s> WrittenAt<'s> {
+    /// The place of a link in `doc_path`, `scope` being none.
+    const fn without_scope(scope: &'s Scope, doc_path: &'s str) -> Self {
+        Self {
+            scope,
+            program: None,
+            doc_path,
+        }
+    }
+}
+
+/// What the families have for one name in one step.
+#[derive(Default)]
+struct Collected<'a> {
+    hits: Vec<AnyHit<'a>>,
+    /// The documents that define it together with others.
+    claimants: BTreeSet<Cow<'a, str>>,
+}
+
+impl<'a> Collected<'a> {
+    /// Adds what `lookup` found, `hit` being how it is presented.
+    fn add<T>(&mut self, lookup: NameLookup<'a, T>, hit: impl FnOnce(T) -> AnyHit<'a>) {
+        match lookup {
+            NameLookup::Defined(definition) => self.hits.push(hit(definition)),
+            NameLookup::Contested(documents) => {
+                self.claimants
+                    .extend(documents.into_iter().map(Cow::Borrowed));
+            }
+            NameLookup::Missing => {}
         }
     }
 
-    /// Every object of `domain` indexed under exactly `qualified_name`, of
-    /// whatever type — a name can carry several.
-    fn objects_named(&self, domain: Domain, qualified_name: &str) -> Vec<AnyHit<'a>> {
-        self.names
-            .objects_named(&ObjectName::new(qualified_name))
-            .filter(|(object_type, _)| object_type.domain() == domain)
-            .map(|(object_type, object_doc)| AnyHit::DomainObject {
-                object_type,
-                qualified_name: qualified_name.to_string(),
-                doc_path: object_doc,
-            })
-            .collect()
+    /// Adds every object of `domain` that is called `name`, of whatever type — a
+    /// name can carry several.
+    fn add_objects(&mut self, step: SearchStep<'a>, domain: Domain, name: &ObjectName) {
+        for (object_type, lookup) in step.objects_named(name) {
+            if object_type.domain() != domain {
+                continue;
+            }
+            self.add(lookup, |(object_type, doc_path)| {
+                AnyHit::of_object(object_type, name, doc_path)
+            });
+        }
+    }
+
+    /// Adds the glossary term that was found, or every one that differs from the
+    /// name only in case when none is spelled so — none if one of those is itself
+    /// contested.
+    fn add_terms(&mut self, lookup: TermLookup<'a>) {
+        match lookup {
+            TermLookup::Defined { name, location } => {
+                self.hits.push(AnyHit::Term { name, location });
+            }
+            TermLookup::Contested(documents) => {
+                self.claimants
+                    .extend(documents.into_iter().map(Cow::Borrowed));
+            }
+            TermLookup::SeveralCases(cases) => {
+                let mut hits = Vec::new();
+                let mut documents = BTreeSet::new();
+                let mut is_contested = false;
+                for (name, lookup) in cases {
+                    match lookup {
+                        NameLookup::Defined(location) => {
+                            documents.insert(location.doc_path.as_str());
+                            hits.push(AnyHit::Term { name, location });
+                        }
+                        NameLookup::Contested(claimants) => {
+                            is_contested = true;
+                            documents.extend(claimants);
+                        }
+                        NameLookup::Missing => {}
+                    }
+                }
+                if is_contested {
+                    self.claimants
+                        .extend(documents.into_iter().map(Cow::Borrowed));
+                } else {
+                    self.hits.extend(hits);
+                }
+            }
+            TermLookup::Missing => {}
+        }
     }
 }
 
@@ -397,13 +537,20 @@ mod tests {
     ) -> AnyResolution<'a> {
         let names = index.names_seen_in("index.rst");
         let domains = DomainObjectResolver::new(names);
-        let options = OptionResolver::new(names);
         AnyResolver {
             names,
             domains: &domains,
-            options: &options,
         }
-        .resolve(scope, None, "index.rst", target, selector)
+        .resolve(
+            WrittenAt::without_scope(scope, "index.rst"),
+            target,
+            selector,
+        )
+    }
+
+    /// What is found without a prefix.
+    fn local(hits: Vec<AnyHit<'_>>) -> AnyResolution<'_> {
+        AnyResolution::Local { hits, prefix: None }
     }
 
     fn resolve<'a>(index: &'a ProjectIndex, target: &str) -> AnyResolution<'a> {
@@ -435,7 +582,7 @@ mod tests {
         ] {
             let index = labels_in(listed, &labels);
             let found = match resolve_with(&index, &Scope::default(), target, selector) {
-                AnyResolution::Local(hits) => match hits.as_slice() {
+                AnyResolution::Local { hits, .. } => match hits.as_slice() {
                     [AnyHit::Label(label)] => label.doc_path().to_string(),
                     _ => panic!("more than a label: {hits:?}"),
                 },
@@ -460,7 +607,7 @@ mod tests {
         // Then
         assert_eq!(
             resolution,
-            AnyResolution::Local(vec![AnyHit::Label(own_label(&index, "install"))])
+            local(vec![AnyHit::Label(own_label(&index, "install"))])
         );
     }
 
@@ -475,7 +622,7 @@ mod tests {
         // Then
         assert_eq!(
             resolution,
-            AnyResolution::Local(vec![AnyHit::SpecialPage {
+            local(vec![AnyHit::SpecialPage {
                 page: seen(&index)
                     .special_page(&TargetName::new("genindex"))
                     .expect("always written"),
@@ -497,7 +644,7 @@ mod tests {
         // Then — one hit, not an ambiguity
         assert_eq!(
             resolution,
-            AnyResolution::Local(vec![AnyHit::Label(own_label(&index, "genindex"))])
+            local(vec![AnyHit::Label(own_label(&index, "genindex"))])
         );
     }
 
@@ -513,7 +660,7 @@ mod tests {
         // When / Then
         assert_eq!(
             resolve(&index, "widget"),
-            AnyResolution::Local(vec![AnyHit::Term {
+            local(vec![AnyHit::Term {
                 name: &TermName::new("Widget"),
                 location: &TermLocation::new("glossary.rst", "term-Widget"),
             }])
@@ -557,8 +704,8 @@ mod tests {
         // When / Then — the option is never found again as a domain object
         assert_eq!(
             resolve(&index, "prog --verbose"),
-            AnyResolution::Local(vec![AnyHit::Option {
-                qualified_name: "prog.--verbose".to_string(),
+            local(vec![AnyHit::Option {
+                name: OptionName::new(Some("prog"), "--verbose"),
                 doc_path: "cli.rst",
             }])
         );
@@ -575,7 +722,7 @@ mod tests {
         // When / Then
         assert_eq!(
             resolve(&index, "guide"),
-            AnyResolution::Local(vec![AnyHit::Document {
+            local(vec![AnyHit::Document {
                 doc_path: "guide.rst"
             }])
         );
@@ -594,7 +741,7 @@ mod tests {
         let resolution = resolve(&index, "euler");
 
         // Then
-        let AnyResolution::Local(hits) = resolution else {
+        let AnyResolution::Local { hits, .. } = resolution else {
             panic!("expected a local hit, got {resolution:?}");
         };
         assert!(matches!(&hits[..], [AnyHit::Equation { .. }]));
@@ -615,7 +762,7 @@ mod tests {
             .insert(name.clone(), location);
 
         // When / Then
-        let AnyResolution::Local(hits) = resolve(&index, "euler") else {
+        let AnyResolution::Local { hits, .. } = resolve(&index, "euler") else {
             panic!("expected a local hit");
         };
         assert!(matches!(&hits[..], [AnyHit::Equation { .. }]), "{hits:?}");
@@ -628,7 +775,7 @@ mod tests {
             .is_labelled_by_name = false;
 
         // When / Then
-        let AnyResolution::Local(hits) = resolve(&index, "euler") else {
+        let AnyResolution::Local { hits, .. } = resolve(&index, "euler") else {
             panic!("expected local hits");
         };
         assert_eq!(hits.len(), 2);
@@ -649,7 +796,7 @@ mod tests {
         // When / Then — with the call parens an author may write
         assert_eq!(
             resolve_in(&index, &scope, "run()"),
-            AnyResolution::Local(vec![AnyHit::DomainObject {
+            local(vec![AnyHit::DomainObject {
                 object_type: py(PyObjectType::Function),
                 qualified_name: "pkg.run".to_string(),
                 doc_path: "api.rst",
@@ -678,7 +825,7 @@ mod tests {
         let resolution = resolve_in(&index, &scope, "close");
 
         // Then
-        let AnyResolution::Local(hits) = resolution else {
+        let AnyResolution::Local { hits, .. } = resolution else {
             panic!("expected a local hit, got {resolution:?}");
         };
         assert_eq!(hits.len(), 1);
@@ -703,7 +850,7 @@ mod tests {
         let resolution = resolve(&index, "close");
 
         // Then
-        let AnyResolution::Local(hits) = resolution else {
+        let AnyResolution::Local { hits, .. } = resolution else {
             panic!("expected local hits, got {resolution:?}");
         };
         assert_eq!(hits.len(), 2);
@@ -746,18 +893,19 @@ mod tests {
         let resolution = resolve(&index, "shared");
 
         // Then
-        let AnyResolution::Local(hits) = resolution else {
+        let AnyResolution::Local { hits, .. } = resolution else {
             panic!("expected local hits, got {resolution:?}");
         };
         let roles: Vec<String> = hits
             .iter()
-            .map(|hit| hit.disambiguating_role("shared", SourceFormat::Rst))
+            .map(|hit| hit.disambiguating_role("shared", seen(&index), SourceFormat::Rst))
             .collect();
         assert_eq!(
             roles,
             vec![":std:ref:`shared`", ":c:func:`shared`", ":py:func:`shared`"]
         );
-        let in_markdown = hits[1].disambiguating_role("shared", SourceFormat::Markdown);
+        let in_markdown =
+            hits[1].disambiguating_role("shared", seen(&index), SourceFormat::Markdown);
         assert_eq!(in_markdown, "{c:func}`shared`");
     }
 

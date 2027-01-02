@@ -20,14 +20,16 @@ incompatible ways.
   in such a library failed the build, and its pages were written outside the
   site. Warnings name its files where Bazel has them, and the guide shows how to
   open these paths.
-- Every `rinx_library` has a `namespace` for its labels, by default the name of its module,
-  so a site and a module it includes can define the same label. From another namespace, a
-  label has the name in front: `` :ref:`extdocs:installation` `` or `[](#extdocs:installation)`,
-  as for an inventory. `:numref:`, `:any:`, `:external:` and `inv:` links take it too, and
-  `` :external+extdocs:doc:`guide` `` names a page of the module. A label listed in
+- Every `rinx_library` has a `namespace` for its labels, glossary terms, domain objects,
+  options and equations, by default the name of its module, so a site and a module it
+  includes can define the same name. From another namespace, it has the namespace
+  in front: `` :ref:`extdocs:installation` ``, `` :py:func:`extdocs:setup.run` `` or
+  `[](#extdocs:installation)`, as for an inventory. All roles, `:external:` and `inv:` links
+  take it, and
+  `` :external+extdocs:doc:`guide` `` names a page of the module. A name of a type listed in
   `unprefixed_types` needs no prefix and may then be defined only once in the site.
-  `objects.inv` lists a label that several namespaces have with its prefix, but for that of
-  the site's own module.
+  `objects.inv` lists a name that several namespaces have with its prefix, but for that of
+  the site's own module. The module index shows the namespaces of two modules with one name.
 - `bazel build //docs:site --output_groups=+warnings` writes every warning of a
   site to `<name>.warnings.txt`, also those Bazel does not print again because
   nothing changed.
@@ -314,6 +316,10 @@ incompatible ways.
 - The default theme no longer styles a definition list, option list or other
   list inside an object description, glossary or option list as the outer one,
   whose terms showed as signature boxes or glossary headings.
+- A reference such as `` :py:func:`.run` `` or `` :any:`run` `` that finds only a name
+  described twice is reported as `link.ambiguous-target`, not as broken
+  (`link.broken-object`, `link.broken-any`); a `.. noqa:` for it needs the new code. An
+  ambiguous `:any:` proposes `:eq:` for an equation, no longer a role that does not exist.
 - `.. sourcecode::`, Sphinx's other name for `.. code-block::`, shows a code block instead
   of being reported as an unknown directive.
 - `.. uml:: file.puml` draws the diagram in that file, as sphinxcontrib-plantuml does,

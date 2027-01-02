@@ -10,6 +10,7 @@
 
 mod aliased_target;
 mod ambiguous_definitions;
+mod contested_names;
 mod defined_names;
 mod definition_sites;
 mod document_outline;
@@ -28,6 +29,7 @@ mod hyperlink_target;
 mod label;
 mod linked_heading;
 mod module_entry;
+mod name_lookup;
 mod names_view;
 mod page_toc;
 mod project_index;
@@ -41,6 +43,7 @@ mod unprefixed_types;
 
 pub use aliased_target::AliasedTarget;
 pub use ambiguous_definitions::AmbiguousDefinitions;
+pub use contested_names::ContestedName;
 pub use defined_names::{DefinedNames, NamesByNamespace};
 pub use definition_sites::{DefinitionKey, DefinitionSite, DefinitionSites, NameRange};
 pub use document_outline::{
@@ -64,16 +67,17 @@ pub use external_inventory::{ExternalInventory, ExternalTarget, name_shared_with
 pub use gen_index_entry::{GenIndexEntry, GenIndexRedirect, GenIndexRedirectKind};
 pub use href::{page_path, relative_doc_href, relative_href, relocated_uri};
 pub use hyperlink_target::DocumentHyperlinkTargets;
-pub use label::{ContestedLabel, LABEL_TYPE, Label, LabelLookup};
+pub use label::{LABEL_TYPE, Label};
 pub use linked_heading::LinkedHeading;
 pub use module_entry::ModuleEntry;
+pub use name_lookup::{BehindPrefix, NameLookup, SearchStep};
 pub use names_view::NamesView;
 pub use page_toc::TocItem;
 pub use project_index::ProjectIndex;
 pub use section_numbers::DocumentNumbers;
 pub use special_page::{SEARCH_PAGE, SpecialPage};
 pub use term_location::TermLocation;
-pub use term_lookup::TermLookup;
+pub use term_lookup::{TERM_TYPE, TermLookup};
 pub use unprefixed_types::{
     InvalidUnprefixedEntry, UnknownUnprefixedTypes, UnprefixedEntry, UnprefixedTypes,
 };

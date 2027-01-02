@@ -69,7 +69,6 @@ pub(crate) fn reference_target(
                 any: AnyResolver {
                     names,
                     domains: &resolver.domains,
-                    options: &resolver.options,
                 },
                 places: &resolver.places,
                 written_in: doc_path,
@@ -176,7 +175,6 @@ pub(crate) fn scoped_reference_target(
             &AnyResolver {
                 names,
                 domains: &resolver.domains,
-                options: &resolver.options,
             },
             scope,
             doc_path,

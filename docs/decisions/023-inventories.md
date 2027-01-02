@@ -97,13 +97,13 @@ titles.
 
 ### 4. Resolution order is Sphinx's, and local always comes first
 
-A role first searches this site, exactly as before. For a label, that is its own namespace and,
-if labels are listed, the others (ADR 057). Only if that fails:
+A role first searches this site, exactly as before. That is its own namespace and, for the
+listed types, the others (ADR 057). Only if that fails:
 
 1. the target as written, in every inventory, in declaration order — the first
    inventory listing it wins, so the order is the author's to choose;
 2. if the target has a `name:` prefix naming a declared inventory, the rest in
-   that inventory alone. The prefix of a label may name a namespace instead. No site has
+   that inventory alone. The prefix may name a namespace instead. No site has
    both under one name.
 
 That is Sphinx's `_resolve_reference_detect_inventory`. Step 1 comes first so a

@@ -1,6 +1,6 @@
 //! References into an inventory by its name in front of the target: what their
 //! links show, and that what a message tells the author to write leads there. The
-//! same of labels in another namespace of the site.
+//! same of the names of another namespace of the site.
 
 use rinx_analyzer as analyzer;
 use rinx_ast::{InventoryFilter, Namespace};
@@ -296,8 +296,43 @@ fn namespace(name: &str) -> Namespace {
     Namespace::try_from(name.to_string()).expect("a name")
 }
 
+/// Names of every other family.
+const OTHERS: &str = "\
+.. glossary::
+
+   abstract base class
+      A term.
+
+   quite <sure>
+      Another.
+
+.. py:module:: pkg
+
+.. py:function:: run()
+
+.. py:class:: Runner
+
+   .. py:method:: stop()
+
+.. c:function:: int Py_Run(void)
+
+.. program:: git log
+
+.. option:: --all
+
+.. option:: -n <number>
+
+.. program:: none
+
+.. math:: a
+   :label: euler
+
+.. math:: b
+   :label: 50%
+";
+
 /// Renders the document `input` at `path`, which is in the namespace `own`, in a site
-/// with [`LABELS`] in each of `namespaces`, in the page named so.
+/// with [`LABELS`] and [`OTHERS`] in each of `namespaces`, in the page named so.
 fn render_beside(namespaces: &[Namespace], path: &str, input: &str) -> (String, Vec<String>) {
     let schema = EntitySchema::empty();
     let parsed = |path: &str, input: &str, namespace: &Namespace| {
@@ -307,10 +342,11 @@ fn render_beside(namespaces: &[Namespace], path: &str, input: &str) -> (String, 
     };
     let figure = |name: &&str| format!(".. _`{name}`:\n\n.. figure:: a.svg\n\n   About {name}\n\n");
     let figures: String = LABELS.iter().map(figure).collect();
+    let defined = format!("{figures}{OTHERS}");
     let mut documents = vec![parsed(path, input, &namespace("own"))];
     documents.extend(namespaces.iter().map(|namespace| {
         let path = format!("in_{}.rst", namespace.name().unwrap_or_default());
-        parsed(&path, &figures, namespace)
+        parsed(&path, &defined, namespace)
     }));
     // Only the figures of pages in the navigation have numbers.
     let toctree = ".. toctree::\n   :glob:\n\n   *\n";
@@ -385,6 +421,105 @@ fn test_a_link_leads_to_a_label_of_another_namespace_once_it_has_what_the_messag
 
         // Then
         assert_leads_into(&other, "page.md", &pasted);
+    }
+}
+
+/// What names each of [`OTHERS`], as a role and its target.
+const REFERENCES_TO_OTHERS: [(&str, &str); 17] = [
+    ("term", "Abstract Base Class"),
+    ("any", "abstract base class"),
+    ("py:mod", "pkg"),
+    ("py:func", "pkg.run"),
+    ("py:func", ".run"),
+    ("any", "run()"),
+    ("py:class", ".Runner"),
+    ("py:meth", ".Runner.stop"),
+    ("any", "stop"),
+    ("c:func", "Py_Run"),
+    ("any", "Py_Run"),
+    ("option", "git log --all"),
+    ("option", "git log -n"),
+    ("any", "git log --all"),
+    ("eq", "euler"),
+    ("eq", "50%"),
+    ("any", "euler"),
+];
+
+#[test]
+fn test_a_role_leads_to_any_name_of_another_namespace_once_it_has_what_the_message_says() {
+    let other = namespace("b");
+    for (name, target) in REFERENCES_TO_OTHERS {
+        for (at, (path, source)) in role(name, target).into_iter().enumerate() {
+            // Given
+            let (_, messages) = render_beside(std::slice::from_ref(&other), path, &source);
+
+            // When
+            let (_, pasted) = &role(name, told_of_labels(&messages))[at];
+
+            // Then
+            assert_leads_into(&other, path, pasted);
+        }
+    }
+}
+
+#[test]
+fn test_a_link_leads_to_any_name_of_another_namespace_once_it_has_what_the_message_says() {
+    let other = namespace("b");
+    for written in [
+        "<#abstract base class>",
+        "<#quite \\<sure\\>>",
+        "#pkg",
+        "#pkg.run",
+        "#stop",
+        "#Py_Run",
+        "<#git log --all>",
+        "#euler",
+    ] {
+        // Given
+        let source = format!("[x]({written})\n");
+        let (_, messages) = render_beside(std::slice::from_ref(&other), "page.md", &source);
+
+        // When
+        let told = told_of_labels(&messages);
+        let pasted = if told.starts_with('{') {
+            format!("{told}\n")
+        } else {
+            format!("[x]({told})\n")
+        };
+
+        // Then
+        assert_leads_into(&other, "page.md", &pasted);
+    }
+}
+
+#[test]
+fn test_a_role_leads_to_any_name_without_a_namespace_once_it_is_what_the_message_says() {
+    for (name, target) in REFERENCES_TO_OTHERS {
+        for (path, source) in role(name, target) {
+            // Given
+            let (_, messages) = render_beside(&[Namespace::UNNAMED], path, &source);
+            let [message] = messages.as_slice() else {
+                panic!("one message: {messages:?}");
+            };
+            if name == "eq" || target == "euler" {
+                let only = "give its library a 'namespace'";
+                assert!(message.contains(only), "{message}");
+                continue;
+            }
+
+            // When
+            let (before, told) = message.split_once("the role '").expect(message);
+            let (told, _) = told.split_once('\'').expect(message);
+            let named = before
+                .strip_suffix("' with ")
+                .and_then(|it| it.rsplit_once('\''));
+            let named = named.map_or(target, |(_, named)| named);
+
+            // Then
+            let at = usize::from(path == "page.md");
+            let (_, pasted) = &role(told, named)[at];
+            assert_leads_into(&Namespace::UNNAMED, path, pasted);
+        }
     }
 }
 

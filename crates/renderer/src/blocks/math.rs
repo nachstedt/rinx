@@ -63,7 +63,7 @@ pub(super) fn render_math(html: &mut String, directive: &Directive, ctx: &mut Re
     // performs.
     let label = directive.equation_label().map(Named::value);
     let location = label
-        .and_then(|name| ctx.names.equation(name))
+        .and_then(|name| ctx.names.own_equation(name))
         .filter(|location| location.doc_path == ctx.original_doc_path);
     let unlabelled = ctx.claim_unlabelled_equation(directive);
     let id = match unlabelled {

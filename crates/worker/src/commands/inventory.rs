@@ -10,7 +10,7 @@ use std::fs;
 
 use anyhow::{Context, Result};
 use rinx_ast::{Namespace, ObjectType, PyObjectType, TargetName};
-use rinx_index::{LABEL_TYPE, ProjectIndex};
+use rinx_index::{DefinedNames, LABEL_TYPE, ProjectIndex, TERM_TYPE};
 use rinx_inventory::{EntryType, Inventory, InventoryEntry, write_inventory};
 use rinx_renderer::config;
 
@@ -89,92 +89,134 @@ fn document_entries(index: &ProjectIndex) -> Vec<InventoryEntry> {
 /// and the author of that link can always give it a title. An external
 /// target names someone else's page, and the index never holds one, so there
 /// is nothing of it to list.
-///
-/// A label is listed under its own name. If several namespaces have it, that is
-/// the site's own one ([`ProjectIndex::site_namespace`]), and the others' are
-/// listed with their prefix, as `extdocs:installation`: what the same project
-/// writes for it, so that another one finds it by `site:extdocs:installation`. A
-/// contested label is none to link to, but is still there to tell others apart.
 fn label_entries(index: &ProjectIndex) -> Vec<InventoryEntry> {
     let site = index.site_namespace();
-    let definers = namespaces_of_labels(index, &site);
-    let mut listed = BTreeMap::new();
+    let special_pages = index.names_seen_from(&site).special_pages();
+    let special_pages = special_pages.map(|(label, _)| TargetName::new(label));
+    named_by_namespace(
+        index,
+        special_pages.collect(),
+        |names| names.ambiguous_definitions.targets.keys().cloned(),
+        |namespace| {
+            let labels = index.names_seen_from(namespace).own_labels();
+            labels.map(|label| {
+                let entry = InventoryEntry {
+                    name: label.name().as_str().to_string(),
+                    entry_type: entry_type(LABEL_TYPE),
+                    priority: HIDDEN_FROM_SEARCH,
+                    uri: format!("{}#{}", page_uri(label.doc_path()), label.anchor()),
+                    display_name: label.title().map(str::to_string),
+                };
+                (label.name().clone(), entry)
+            })
+        },
+    )
+}
+
+/// The entries of one family, `defined` in each namespace, as they are listed.
+///
+/// Each has its own name. If several namespaces have it, that is the one of the
+/// site ([`ProjectIndex::site_namespace`]), and the others' are listed with their
+/// prefix, as `extdocs:installation`: what the same project writes for it, so that
+/// another one finds it by `site:extdocs:installation`. What is `contested` is
+/// nothing to link to, but is still there to tell others apart, as is `of_site`,
+/// which the site has without a document.
+fn named_by_namespace<'a, K, C, D>(
+    index: &'a ProjectIndex,
+    of_site: Vec<K>,
+    contested: impl Fn(&'a DefinedNames) -> C,
+    defined: impl Fn(&'a Namespace) -> D,
+) -> Vec<InventoryEntry>
+where
+    K: Ord,
+    C: Iterator<Item = K>,
+    D: Iterator<Item = (K, InventoryEntry)>,
+{
+    let site = index.site_namespace();
+    let mut definers: BTreeMap<K, BTreeSet<&Namespace>> = BTreeMap::new();
+    for name in of_site {
+        definers.entry(name).or_default().insert(&site);
+    }
+    for (namespace, names) in index.names_by_namespace() {
+        let defined = defined(namespace).map(|(name, _)| name);
+        for name in defined.chain(contested(names)) {
+            definers.entry(name).or_default().insert(namespace);
+        }
+    }
+    let mut listed = Vec::new();
     let mut prefixed = Vec::new();
     for (namespace, _) in index.names_by_namespace() {
-        for label in index.names_seen_from(namespace).own_labels() {
-            let name = label.name().as_str();
-            let others = &definers[label.name()];
-            let entry = |name: &str| InventoryEntry {
-                name: name.to_string(),
-                entry_type: entry_type(LABEL_TYPE),
-                priority: HIDDEN_FROM_SEARCH,
-                uri: format!("{}#{}", page_uri(label.doc_path()), label.anchor()),
-                display_name: label.title().map(str::to_string),
-            };
-            if *namespace == site || others.len() == 1 {
-                listed.insert(name.to_string(), entry(name));
+        for (name, entry) in defined(namespace) {
+            let definers = &definers[&name];
+            if *namespace == site || definers.len() == 1 {
+                listed.push(entry);
             } else if let Some(prefix) = namespace.name() {
-                prefixed.push(entry(&format!("{prefix}:{name}")));
-            } else if !others.contains(&site) {
-                listed.insert(name.to_string(), entry(name));
+                let name = format!("{prefix}:{}", entry.name);
+                prefixed.push(InventoryEntry { name, ..entry });
+            } else if !definers.contains(&site) {
+                listed.push(entry);
             }
             // What is left has neither a prefix nor the name for itself.
         }
     }
-    // A label that is written like a name with a prefix is found before it here,
-    // too.
-    for entry in prefixed {
-        listed.entry(entry.name.clone()).or_insert(entry);
-    }
-    listed.into_values().collect()
+    // A name that is written like one with a prefix is found before it here, too.
+    let taken: BTreeSet<(String, String)> = listed.iter().map(listed_as).collect();
+    prefixed.retain(|entry| !taken.contains(&listed_as(entry)));
+    listed.extend(prefixed);
+    listed
 }
 
-/// The namespaces that define each label, `site` among them for the pages that
-/// have one and no document.
-fn namespaces_of_labels<'a>(
-    index: &'a ProjectIndex,
-    site: &'a Namespace,
-) -> BTreeMap<TargetName, BTreeSet<&'a Namespace>> {
-    let mut definers: BTreeMap<TargetName, BTreeSet<&Namespace>> = BTreeMap::new();
-    for (namespace, _) in index.names_by_namespace() {
-        let names = index.names_seen_from(namespace);
-        let defined = names.own_labels().map(|label| label.name().clone());
-        let contested = names.own_contested_labels().map(|(name, _)| name.clone());
-        for name in defined.chain(contested) {
-            definers.entry(name).or_default().insert(namespace);
-        }
-    }
-    for (label, _) in index.names_seen_from(site).special_pages() {
-        let name = TargetName::new(label);
-        definers.entry(name).or_default().insert(site);
-    }
-    definers
+/// The type and name of `entry`, which are in an inventory once.
+fn listed_as(entry: &InventoryEntry) -> (String, String) {
+    (entry.entry_type.as_str().to_string(), entry.name.clone())
 }
 
 /// One `std:term` per glossary term.
 fn term_entries(index: &ProjectIndex) -> Vec<InventoryEntry> {
-    terms(index)
-        .map(|term| InventoryEntry {
-            name: term.name.to_string(),
-            entry_type: entry_type("std:term"),
-            priority: HIDDEN_FROM_SEARCH,
-            uri: term.uri(),
-            display_name: None,
-        })
-        .collect()
+    named_by_namespace(
+        index,
+        Vec::new(),
+        |names| names.ambiguous_definitions.glossary_terms.keys(),
+        |namespace| {
+            terms(index, namespace).map(|(name, term)| {
+                let entry = InventoryEntry {
+                    name: term.name.to_string(),
+                    entry_type: entry_type(TERM_TYPE),
+                    priority: HIDDEN_FROM_SEARCH,
+                    uri: term.uri(),
+                    display_name: None,
+                };
+                (name, entry)
+            })
+        },
+    )
 }
 
 /// One entry per domain object and `.. option::`.
 fn domain_object_entries(index: &ProjectIndex) -> Vec<InventoryEntry> {
-    objects(index)
-        .map(|(object_type, object)| InventoryEntry {
-            name: object.name.to_string(),
-            entry_type: entry_type(&object_type.domain_qualified_str()),
-            priority: domain_object_priority(object_type),
-            uri: object.uri(),
-            display_name: None,
-        })
-        .collect()
+    named_by_namespace(
+        index,
+        Vec::new(),
+        |names| {
+            let contested = &names.ambiguous_definitions.domain_objects;
+            contested.iter().flat_map(|(name, types)| {
+                let types = types.keys();
+                types.map(move |object_type| (*object_type, name.as_str()))
+            })
+        },
+        |namespace| {
+            objects(index, namespace).map(|(object_type, object)| {
+                let entry = InventoryEntry {
+                    name: object.name.to_string(),
+                    entry_type: entry_type(&object_type.domain_qualified_str()),
+                    priority: domain_object_priority(object_type),
+                    uri: object.uri(),
+                    display_name: None,
+                };
+                ((object_type, object.name), entry)
+            })
+        },
+    )
 }
 
 /// Sphinx ranks a module above everything else a domain defines.
@@ -345,10 +387,11 @@ mod tests {
         entries.extend(special_page_entries(&index));
 
         // Then
-        let listed: Vec<_> = entries
+        let mut listed: Vec<_> = entries
             .iter()
             .map(|entry| (entry.name.as_str(), entry.uri.as_str()))
             .collect();
+        listed.sort_unstable();
         assert_eq!(
             listed,
             [
@@ -358,11 +401,79 @@ mod tests {
                 ("ext:genindex", "_external/ext/a.html#genindex"),
                 ("ext:literal", "index.html#ext:literal"),
                 ("ext:only-ext-2", "_external/ext/a.html#only-ext-2"),
+                ("genindex", "genindex.html"),
                 ("literal", "index.html#literal"),
                 ("only-bare", "_external/bare/c.html#only-bare"),
                 ("only-ext", "_external/ext/a.html#only-ext"),
                 ("only-ext-2", "_external/bare/c.html#only-ext-2"),
-                ("genindex", "genindex.html"),
+            ]
+        );
+    }
+
+    #[test]
+    fn test_terms_and_objects_are_listed_with_the_prefix_a_label_would_have() {
+        // Given — `f` is a function of both, and a class of `ext` alone
+        let function = ObjectType::Py(PyObjectType::Function);
+        let class = ObjectType::Py(PyObjectType::Class);
+        let option = ObjectType::Std(rinx_ast::StdObjectType::Cmdoption);
+        let mut index = ProjectIndex {
+            site_module: rinx_ast::ModuleName::new("main").ok().into(),
+            ..ProjectIndex::default()
+        };
+        for (of, doc_path, term, objects) in [
+            ("main", "a.rst", "both", &[(function, "f")][..]),
+            (
+                "ext",
+                "_external/ext/b.rst",
+                "both",
+                &[(function, "f"), (class, "f"), (option, "git.-C")],
+            ),
+            ("ext", "_external/ext/b.rst", "Only", &[(function, "g")]),
+            // So `ext` has no such function, and that of `c` still is not the only one.
+            ("ext", "_external/ext/c.rst", "other", &[(function, "g")]),
+            ("c", "_external/c/c.rst", "other", &[(function, "g")]),
+        ] {
+            let mut names = DefinedNames::default();
+            let location = TermLocation::new(doc_path, format!("term-{term}"));
+            names.glossary_terms.insert(TermName::new(term), location);
+            for (object_type, name) in objects {
+                names.insert_domain_object(*object_type, name, doc_path);
+            }
+            let mut part = ProjectIndex::default();
+            part.documents.insert(doc_path.to_string());
+            part.define_names(
+                doc_path,
+                &Namespace::try_from(of.to_string()).unwrap(),
+                names,
+            );
+            index.merge(part);
+        }
+
+        // When
+        let mut entries = term_entries(&index);
+        entries.extend(domain_object_entries(&index));
+
+        // Then
+        let listed = entries.iter().map(|entry| {
+            let (page, _) = entry.uri.split_once('#').unwrap();
+            let entry_type = entry.entry_type.as_str();
+            format!("{entry_type} {} {page}", entry.name)
+        });
+        let mut listed: Vec<String> = listed.collect();
+        listed.sort();
+        assert_eq!(
+            listed,
+            [
+                "py:class f _external/ext/b.html",
+                "py:function c:g _external/c/c.html",
+                "py:function ext:f _external/ext/b.html",
+                "py:function f a.html",
+                "std:cmdoption git.-C _external/ext/b.html",
+                "std:term Only _external/ext/b.html",
+                "std:term both a.html",
+                "std:term c:other _external/c/c.html",
+                "std:term ext:both _external/ext/b.html",
+                "std:term ext:other _external/ext/c.html",
             ]
         );
     }

@@ -8,13 +8,11 @@ mod scope_tests;
 use std::fmt::Write as _;
 
 use rinx_ast::{InventorySelector, ObjectName, ObjectType};
-use rinx_index::{DefinitionKey, NamesView};
+use rinx_index::{DefinitionKey, ProjectIndex};
 
 use super::external_link::write_external_link;
 use crate::link::LinkWriter;
-use crate::resolution::{
-    DomainObjectResolution, DomainObjectResolver, external_entry_types, unresolved_kind,
-};
+use crate::resolution::{DomainObjectResolution, DomainObjectResolver, without_prefix};
 use crate::{BrokenLink, BrokenLinkKind, ObjectTypeMismatch, ReferenceTarget};
 
 /// The fields of `InlineNode::DomainObjectReference` needed to render it,
@@ -107,6 +105,7 @@ pub(super) fn render_inline_domain_object_reference(
             object_type: matched_type,
             qualified_name,
             doc_path: target_doc_path,
+            prefix,
         } => {
             if matched_type != object_type {
                 diagnostics.object_type_mismatches.push(ObjectTypeMismatch {
@@ -118,11 +117,15 @@ pub(super) fn render_inline_domain_object_reference(
             }
             let href = domain_object_href(matched_type, &qualified_name, target_doc_path, doc_path);
             let href_attr = html_escape::encode_double_quoted_attribute(&href);
-            let title_attr =
-                module_title_attribute(resolver.names(), matched_type, &qualified_name);
+            let title_attr = module_title_attribute(
+                resolver.index(),
+                matched_type,
+                &qualified_name,
+                target_doc_path,
+            );
             html.write_link(
                 format_args!("class=\"reference internal\" href=\"{href_attr}\"{title_attr}"),
-                &literal,
+                literal_of(without_prefix(display, name, prefix)),
             );
         }
         DomainObjectResolution::External(hit) => {
@@ -138,21 +141,12 @@ pub(super) fn render_inline_domain_object_reference(
             render_unresolved(BrokenLinkKind::AmbiguousTarget { documents });
         }
         DomainObjectResolution::NotFound => {
-            render_unresolved(unresolved_kind(
-                resolver.names().index(),
-                &external_entry_types(object_type),
+            render_unresolved(resolver.unresolved_kind(
+                scope,
+                object_type,
                 name,
+                search_order,
                 inventory,
-                BrokenLinkKind::DomainObjectReference {
-                    object_type,
-                    case_variants: resolver.case_variants(
-                        scope,
-                        object_type,
-                        name,
-                        search_order,
-                        inventory,
-                    ),
-                },
             ));
         }
     }
@@ -183,6 +177,7 @@ pub(super) fn domain_object_target(
             object_type,
             qualified_name,
             doc_path: target_doc,
+            ..
         } => Some(domain_object_reference_target(
             object_type,
             &qualified_name,
@@ -236,20 +231,22 @@ pub(super) fn domain_object_href(
 }
 
 /// The ` title="…"` attribute a link to the object `qualified_name` of
-/// `object_type` carries: a module's tooltip (see [`module_link_title`]) for a
+/// `object_type`, described in `doc_path`, carries: a module's tooltip (see [`module_link_title`]) for a
 /// module the index records, and nothing for anything else — Sphinx titles
 /// only the links `_make_module_refnode` builds. Shared by `:mod:` and by an
 /// `:any:` landing on a module, as Sphinx's `resolve_any_xref` shares it.
 pub(super) fn module_title_attribute(
-    names: NamesView<'_>,
+    index: &ProjectIndex,
     object_type: ObjectType,
     qualified_name: &str,
+    doc_path: &str,
 ) -> String {
     if object_type != ObjectType::Py(rinx_ast::PyObjectType::Module) {
         return String::new();
     }
     let key = rinx_ast::ObjectName::new(qualified_name);
-    names.module(&key).map_or_else(String::new, |entry| {
+    let entry = index.module_of_document(&key, doc_path);
+    entry.map_or_else(String::new, |entry| {
         let title = module_link_title(key.as_str(), entry);
         format!(
             " title=\"{}\"",

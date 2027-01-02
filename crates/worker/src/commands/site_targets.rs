@@ -10,7 +10,7 @@
 
 use std::borrow::Cow;
 
-use rinx_ast::ObjectType;
+use rinx_ast::{Namespace, ObjectType, TermName};
 use rinx_index::{ProjectIndex, relative_doc_href};
 
 /// A named place on one of the site's pages.
@@ -58,34 +58,37 @@ pub(super) fn document_paths(index: &ProjectIndex) -> Vec<&str> {
     paths
 }
 
-/// Every glossary term, named as its glossary spells it.
-pub(super) fn terms(index: &ProjectIndex) -> impl Iterator<Item = SiteTarget<'_>> {
-    index
-        .names_by_namespace()
-        .flat_map(|(_, names)| &names.glossary_terms)
-        .map(|(term, location)| SiteTarget {
+/// Every glossary term of `namespace`, named as its glossary spells it.
+pub(super) fn terms<'a>(
+    index: &'a ProjectIndex,
+    namespace: &Namespace,
+) -> impl Iterator<Item = (&'a TermName, SiteTarget<'a>)> {
+    let terms = index.names_seen_from(namespace).own_terms();
+    terms.map(|(term, location)| {
+        let target = SiteTarget {
             name: term.as_str(),
             doc_path: &location.doc_path,
             anchor: location.anchor.as_str().into(),
-        })
+        };
+        (term, target)
+    })
 }
 
-/// Every domain object and `.. option::` one document defines, under each of
-/// its object types, named as its definition spelled it — Sphinx resolves
-/// these names case-sensitively, so `PyObject_Malloc` and `PyObject_MALLOC`
-/// are two.
-pub(super) fn objects(index: &ProjectIndex) -> impl Iterator<Item = (ObjectType, SiteTarget<'_>)> {
-    index
-        .names_by_namespace()
-        .flat_map(|(_, names)| &names.domain_objects)
-        .flat_map(|(name, types)| {
-            types.iter().map(move |(object_type, doc_path)| {
-                (
-                    *object_type,
-                    SiteTarget::object(*object_type, name.as_str(), doc_path),
-                )
-            })
+/// Every domain object and `.. option::` of `namespace` that one document defines,
+/// under each of its object types, named as its definition spelled it — Sphinx
+/// resolves these names case-sensitively, so `PyObject_Malloc` and
+/// `PyObject_MALLOC` are two.
+pub(super) fn objects<'a>(
+    index: &'a ProjectIndex,
+    namespace: &Namespace,
+) -> impl Iterator<Item = (ObjectType, SiteTarget<'a>)> {
+    let objects = index.names_seen_from(namespace).own_objects();
+    objects.flat_map(|(name, types)| {
+        types.iter().map(move |(object_type, doc_path)| {
+            let target = SiteTarget::object(*object_type, name.as_str(), doc_path);
+            (*object_type, target)
         })
+    })
 }
 
 #[cfg(test)]
@@ -128,7 +131,9 @@ mod tests {
         );
 
         // When
-        let uris: Vec<String> = terms(&index).map(|term| term.uri()).collect();
+        let uris: Vec<String> = terms(&index, &Namespace::UNNAMED)
+            .map(|(_, term)| term.uri())
+            .collect();
 
         // Then
         assert_eq!(uris, ["glossary.html#term-GIL"]);
@@ -150,7 +155,9 @@ mod tests {
         );
 
         // When
-        let uris: Vec<String> = objects(&index).map(|(_, object)| object.uri()).collect();
+        let uris: Vec<String> = objects(&index, &Namespace::UNNAMED)
+            .map(|(_, object)| object.uri())
+            .collect();
 
         // Then
         assert_eq!(uris, ["c.html#c:function:add", "m.html#c:macro:add"]);

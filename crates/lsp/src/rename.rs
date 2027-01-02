@@ -104,7 +104,7 @@ impl Renamed {
             Self::Label(name) => names
                 .own_label(name)
                 .map(|label| label.anchor().to_string()),
-            Self::Equation(name) => names.equation(name).map(|at| at.anchor.clone()),
+            Self::Equation(name) => names.own_equation(name).map(|at| at.anchor.clone()),
             Self::Entity(id) => Some(entity_anchor(id.as_str())),
         }
     }

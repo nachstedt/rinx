@@ -10,14 +10,16 @@ use std::collections::BTreeSet;
 use std::path::{Path, PathBuf};
 
 use rinx_ast::{
-    FragmentedPath, InventoryFilter, InventoryMatcher, InventoryName, MarkdownTarget, Namespace,
-    RefusedPath, SourceFormat, TargetName, resolve_from_document,
+    FragmentedPath, InventoryFilter, InventoryMatcher, InventoryName, InventorySelector,
+    MarkdownTarget, Namespace, ObjectName, RefusedPath, SourceFormat, TargetName, TermName,
+    resolve_from_document,
 };
-use rinx_index::{LABEL_TYPE, Label, ProjectIndex};
+use rinx_index::{DefinedNames, LABEL_TYPE, NamesView, ProjectIndex, TERM_TYPE};
 
+use super::search::{FullName, unless_in_another_namespace, without_prefix};
 use super::{
     AnyHit, AnyResolution, AnyResolver, ExternalHit, InventoryEntryTypes, LinkPlace, LinkPlaces,
-    label_href, unless_in_another_namespace, unless_path_fault, unless_unprefixed,
+    unless_path_fault, unless_unprefixed,
 };
 use crate::broken_link::{BrokenLinkKind, PathConstruct};
 
@@ -34,8 +36,8 @@ pub(crate) enum LinkedThing<'a> {
     /// A file the site serves for download, by its path from the source root.
     /// One above that root starts with `..`, which only an editor finds.
     File(PathBuf),
-    /// What `:any:` finds, or a label of the page.
-    Named(AnyHit<'a>),
+    /// What `:any:` finds, or a label of the page, and the prefix that led there.
+    Named(AnyHit<'a>, Option<&'a str>),
     /// What an inventory lists.
     External(ExternalHit<'a>),
 }
@@ -120,7 +122,7 @@ impl<'a> MarkdownLinkResolver<'_, 'a> {
         // In the namespace of that document, which may be another one than that
         // of the page.
         let label = self.index().names_seen_in(doc_path).own_label(&name)?;
-        (label.doc_path() == doc_path).then(|| LinkedThing::Named(AnyHit::of_label(label)))
+        (label.doc_path() == doc_path).then(|| LinkedThing::Named(AnyHit::of_label(label), None))
     }
 
     /// The label that `target` reached `place` by, when that was its id: what a
@@ -223,16 +225,19 @@ impl<'a> MarkdownLinkResolver<'_, 'a> {
     /// What `:any:` finds for `name`, or nearly: see [`AnyResolver::resolve_link`].
     fn anything(&self, name: &str) -> Result<LinkedThing<'a>, BrokenLinkKind> {
         match self.any.resolve_link(self.written_in, name) {
-            AnyResolution::Local(mut hits) if hits.len() == 1 => hits
+            AnyResolution::Local { mut hits, prefix } if hits.len() == 1 => hits
                 .pop()
-                .map(LinkedThing::Named)
+                .map(|hit| LinkedThing::Named(hit, prefix))
                 .ok_or(BrokenLinkKind::Link),
-            AnyResolution::Local(hits) => Err(BrokenLinkKind::AmbiguousLink {
-                candidates: hits
-                    .iter()
-                    .map(|hit| hit.disambiguating_role(name, SourceFormat::Markdown))
-                    .collect(),
-            }),
+            AnyResolution::Local { hits, prefix } => {
+                let name = without_prefix(name, name, prefix);
+                let format = SourceFormat::Markdown;
+                let hits = hits.iter();
+                let roles = hits.map(|hit| hit.disambiguating_role(name, self.any.names, format));
+                Err(BrokenLinkKind::AmbiguousLink {
+                    candidates: roles.collect(),
+                })
+            }
             AnyResolution::Contested(documents) => {
                 Err(BrokenLinkKind::AmbiguousTarget { documents })
             }
@@ -246,16 +251,17 @@ impl<'a> MarkdownLinkResolver<'_, 'a> {
     /// link reaches what an inventory lists with `inv:`, since a prefix in a path
     /// would be one of an address.
     fn unless_unprefixed(&self, missed: BrokenLinkKind, name: &str) -> BrokenLinkKind {
-        let to_unnamed = || format!("write '{}'", external_reference(name));
-        let to_prefix =
-            |prefix: &str, name: &str| format!("write '{}'", destination_of_label(prefix, name));
-        let names = self.any.names;
-        let missed =
-            match unless_in_another_namespace(names, name, missed, |_| true, to_prefix, to_unnamed)
-            {
-                Ok(unprefixed) => return unprefixed,
-                Err(missed) => missed,
-            };
+        let missed = unless_in_another_namespace(
+            self.any.names,
+            &InventorySelector::Any,
+            missed,
+            |step| (self.any).full_names_of_link(step, self.written_in, name),
+            way_by_link,
+        );
+        let missed = match missed {
+            Ok(unprefixed) => return unprefixed,
+            Err(missed) => missed,
+        };
         let every = InventoryEntryTypes::Every;
         unless_unprefixed(self.index(), &every, name, missed, |hit, entry_type| {
             let inventory = hit.inventory.name.as_str();
@@ -265,25 +271,22 @@ impl<'a> MarkdownLinkResolver<'_, 'a> {
     }
 
     /// `inv:…#name`: what `filter` matches, when all of it has one address. A
-    /// namespace is an inventory of its labels here, as in `:external+name:`.
+    /// namespace is an inventory of its names here, as in `:external+name:`.
     fn listing(&self, filter: &InventoryFilter) -> Result<LinkedThing<'a>, BrokenLinkKind> {
         let matcher = filter.matcher();
         let mut first = None;
         let mut addresses = BTreeSet::new();
         let mut candidates = Vec::new();
-        let labels = self.labels_matching(&matcher).into_iter();
-        let labels = labels.map(|(namespace, label)| {
-            let address = label_href(label, "");
-            let name = label.name().as_str();
+        let definitions = self.definitions_matching(&matcher).into_iter();
+        let definitions = definitions.map(|(namespace, hit)| {
+            let name = hit.full_name(&hit.listed_name());
             let written = match namespace.name() {
-                Some(prefix) => listing_of_label(prefix, name),
-                None => external_reference(name),
+                Some(prefix) => listing_of(prefix, &name),
+                None => name
+                    .external_role(SourceFormat::Markdown)
+                    .unwrap_or_else(|| name.written.clone()),
             };
-            (
-                address,
-                written,
-                LinkedThing::Named(AnyHit::of_label(label)),
-            )
+            (hit.address(), written, LinkedThing::Named(hit, None))
         });
         let inventories = self.index().external_inventories.iter();
         let listings = inventories.flat_map(|inventory| {
@@ -298,7 +301,7 @@ impl<'a> MarkdownLinkResolver<'_, 'a> {
                     (hit.href(""), written, LinkedThing::External(hit))
                 })
         });
-        for (address, written, found) in labels.chain(listings) {
+        for (address, written, found) in definitions.chain(listings) {
             if !addresses.insert(address) {
                 continue;
             }
@@ -316,34 +319,24 @@ impl<'a> MarkdownLinkResolver<'_, 'a> {
         }
     }
 
-    /// The labels that `matcher` means, each with its namespace. That of the page
-    /// is among those searched only if it is named.
-    fn labels_matching(&self, matcher: &InventoryMatcher) -> Vec<(&'a Namespace, Label<'a>)> {
-        if !matcher.matches_type(LABEL_TYPE) {
-            return Vec::new();
-        }
+    /// What `matcher` means of the site's own names, each with its namespace. That
+    /// of the page is among those searched only if it is named.
+    fn definitions_matching(&self, matcher: &InventoryMatcher) -> Vec<(&'a Namespace, AnyHit<'a>)> {
         let index = self.index();
         let is_searched = |namespace: &Namespace| {
             let name = namespace.name().unwrap_or_default();
             let is_named = matcher.literal_inventory() == Some(name);
             matcher.matches_inventory(name) && (is_named || !self.any.names.is_of(namespace))
         };
-        let mut found = Vec::new();
-        for (namespace, _) in index.names_by_namespace() {
-            if !is_searched(namespace) {
-                continue;
-            }
-            let names = index.names_seen_from(namespace);
-            if let Some(name) = matcher.literal_name() {
-                let label = names.own_label(&TargetName::new(name));
-                found.extend(label.map(|label| (namespace, label)));
-            } else {
-                let labels = names.own_labels();
-                let labels = labels.filter(|label| matcher.matches_name(label.name().as_str()));
-                found.extend(labels.map(|label| (namespace, label)));
-            }
-        }
-        found
+        let namespaces = index.names_by_namespace();
+        let searched = namespaces.filter(|(namespace, _)| is_searched(namespace));
+        let found = searched.flat_map(|(namespace, names)| {
+            let labels = labels_matching(index.names_seen_from(namespace), matcher);
+            let hits = labels.into_iter().chain(terms_matching(names, matcher));
+            let hits = hits.chain(objects_matching(names, matcher));
+            hits.map(move |hit| (namespace, hit))
+        });
+        found.collect()
     }
 
     /// Why no inventory lists what a link asks for, which names the inventory
@@ -363,26 +356,99 @@ impl<'a> MarkdownLinkResolver<'_, 'a> {
     }
 }
 
-/// The link to the label `name` of the namespace called `prefix`, as it is written
-/// in a Markdown file.
-fn destination_of_label(prefix: &str, name: &str) -> String {
-    let is_plain = |character: char| character.is_alphanumeric() || "-_.:".contains(character);
-    if name.chars().all(is_plain) && prefix.chars().all(is_plain) {
-        format!("#{prefix}:{name}")
+/// The labels of the namespace of `names` that `matcher` means.
+fn labels_matching<'a>(names: NamesView<'a>, matcher: &InventoryMatcher) -> Vec<AnyHit<'a>> {
+    if !matcher.matches_type(LABEL_TYPE) {
+        return Vec::new();
+    }
+    if let Some(name) = matcher.literal_name() {
+        let label = names.own_label(&TargetName::new(name));
+        return label.map(AnyHit::of_label).into_iter().collect();
+    }
+    let labels = names.own_labels();
+    let labels = labels.filter(|label| matcher.matches_name(label.name().as_str()));
+    labels.map(AnyHit::of_label).collect()
+}
+
+/// The glossary terms of `names` that `matcher` means.
+fn terms_matching<'a>(names: &'a DefinedNames, matcher: &InventoryMatcher) -> Vec<AnyHit<'a>> {
+    if !matcher.matches_type(TERM_TYPE) {
+        return Vec::new();
+    }
+    let terms = &names.glossary_terms;
+    let found: Vec<_> = if let Some(name) = matcher.literal_name() {
+        let term = terms.get_key_value(&TermName::new(name));
+        term.into_iter().collect()
     } else {
-        listing_of_label(prefix, name)
+        let terms = terms.iter();
+        terms
+            .filter(|(name, _)| matcher.matches_name(name.as_str()))
+            .collect()
+    };
+    let hits = found.into_iter();
+    hits.map(|(name, location)| AnyHit::Term { name, location })
+        .collect()
+}
+
+/// The domain objects of `names`, options among them, that `matcher` means.
+fn objects_matching<'a>(names: &'a DefinedNames, matcher: &InventoryMatcher) -> Vec<AnyHit<'a>> {
+    let objects = &names.domain_objects;
+    let found: Vec<_> = if let Some(name) = matcher.literal_name() {
+        let object = objects.get_key_value(&ObjectName::new(name));
+        object.into_iter().collect()
+    } else {
+        let objects = objects.iter();
+        objects
+            .filter(|(name, _)| matcher.matches_name(name.as_str()))
+            .collect()
+    };
+    let typed = found.into_iter().flat_map(|(name, types)| {
+        let types = types.iter();
+        types.map(move |(object_type, doc_path)| (name, *object_type, doc_path))
+    });
+    let typed = typed
+        .filter(|(_, object_type, _)| matcher.matches_type(&object_type.domain_qualified_str()));
+    typed
+        .map(|(name, object_type, doc_path)| AnyHit::of_object(object_type, name, doc_path))
+        .collect()
+}
+
+/// What to write for a link to lead to `found`, all that its search finds in the
+/// namespace called `prefix`: a role where that has no name, for which there is no
+/// link.
+fn way_by_link(prefix: Option<&str>, found: &[FullName]) -> Option<String> {
+    let ways: Option<Vec<String>> = match (prefix, found) {
+        (Some(prefix), [one]) => Some(vec![destination_of(prefix, one)]),
+        (Some(prefix), several) => Some(several.iter().map(|it| listing_of(prefix, it)).collect()),
+        (None, several) => {
+            let roles = several.iter();
+            let roles = roles.map(|it| it.external_role(SourceFormat::Markdown));
+            roles.collect()
+        }
+    };
+    Some(format!("write '{}'", ways?.join("' or '")))
+}
+
+/// The link to `name` in the namespace called `prefix`, as it is written in a
+/// Markdown file.
+fn destination_of(prefix: &str, name: &FullName) -> String {
+    let is_plain = |character: char| character.is_alphanumeric() || "-_.:".contains(character);
+    if name.written.chars().all(is_plain) && prefix.chars().all(is_plain) {
+        format!("#{prefix}:{}", name.written)
+    } else {
+        listing_of(prefix, name)
     }
 }
 
-/// As [`destination_of_label`], by an `inv:` link, which can hold any name.
-fn listing_of_label(prefix: &str, name: &str) -> String {
-    InventoryFilter::for_listing(prefix, LABEL_TYPE, name).destination()
-}
-
-/// The role that reaches the label `name` of the namespace without a name, for which
-/// there is no link.
-fn external_reference(name: &str) -> String {
-    SourceFormat::Markdown.role("external:ref", name)
+/// As [`destination_of`], by an `inv:` link, which can hold any name, or by a role
+/// for what no inventory lists.
+fn listing_of(prefix: &str, name: &FullName) -> String {
+    match &name.entry_type {
+        Some(entry_type) => {
+            InventoryFilter::for_listing(prefix, entry_type, &name.listed).destination()
+        }
+        None => name.prefixed_role(prefix, SourceFormat::Markdown),
+    }
 }
 
 #[cfg(test)]
@@ -395,7 +461,7 @@ mod tests {
     use rinx_inventory::{Inventory, InventoryEntry};
 
     use super::*;
-    use crate::resolution::{DomainObjectResolver, OptionResolver};
+    use crate::resolution::DomainObjectResolver;
 
     /// What a link to `target` in `sub/a.md` leads to, shortened.
     fn resolved(index: &ProjectIndex, target: &MarkdownTarget) -> Result<String, BrokenLinkKind> {
@@ -404,7 +470,6 @@ mod tests {
             any: AnyResolver {
                 names,
                 domains: &DomainObjectResolver::new(names),
-                options: &OptionResolver::new(names),
             },
             places: &LinkPlaces::new(names, None),
             written_in: "sub/a.md",
@@ -413,11 +478,11 @@ mod tests {
             LinkedThing::Document(path) => format!("document {path}"),
             LinkedThing::Place(place) => format!("place {}#{}", place.doc_path, place.id),
             LinkedThing::File(path) => format!("file {}", path.display()),
-            LinkedThing::Named(AnyHit::Label(label)) => {
+            LinkedThing::Named(AnyHit::Label(label), _) => {
                 format!("label {}#{}", label.doc_path(), label.name().as_str())
             }
-            LinkedThing::Named(AnyHit::Document { doc_path }) => format!("any {doc_path}"),
-            LinkedThing::Named(_) => "object".to_string(),
+            LinkedThing::Named(AnyHit::Document { doc_path }, _) => format!("any {doc_path}"),
+            LinkedThing::Named(..) => "object".to_string(),
             LinkedThing::External(hit) => format!("external {}", hit.href("")),
         })
     }
@@ -811,7 +876,7 @@ mod tests {
 
         // When / Then
         for (written, proposed, target) in [
-            ("unnamed", "write '{external:ref}`unnamed`'", None),
+            ("unnamed", "write '{external:std:ref}`unnamed`'", None),
             (
                 "a b",
                 "write 'inv:b:std:label#a%20b'",
@@ -860,7 +925,7 @@ mod tests {
                 panic!("the type to list: {missed:?}");
             };
             assert_eq!(listing.how_to_prefix, "write 'inv:py:py:class#dict'");
-            assert_eq!(listing.entry_type, "py:class");
+            assert_eq!(listing.found_in[0].kind, "py:class");
         }
         assert_eq!(
             resolved(&bare, &listed("py:py:class", "dict")),

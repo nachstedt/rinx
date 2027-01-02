@@ -113,8 +113,8 @@ An entry is a whole domain or a single type, spelled as an inventory spells it:
      - Everything from these domains. rinx has no roles for the last three, but
        ``:any:`` and Markdown links find their targets.
    * - ``std:label``
-     - Labels, for ``:ref:``, also those of another :ref:`namespace <namespaces>` of
-       this site, which ``:numref:`` then finds as well
+     - Labels, for ``:ref:``. ``:numref:`` then finds those of another :ref:`namespace
+       <namespaces>` of this site as well
    * - ``std:term``
      - Glossary terms, for ``:term:``
    * - ``std:cmdoption``
@@ -182,7 +182,7 @@ To pick an inventory, or to skip this site, as in Sphinx:
       {external+python:ref}`tut-intro`    — the `python` inventory only
       {external:doc}`tutorial/index`      — a page, named as the inventory lists it
 
-A label of another :ref:`namespace <namespaces>` of this site counts as external, and is
+A name of another :ref:`namespace <namespaces>` of this site counts as external, and is
 found before those of the inventories.
 
 ``external`` works on ``ref``, ``doc``, ``term``, ``option``, ``any`` and every
@@ -237,7 +237,7 @@ Documents (``std:doc``), every internal label (``std:label``, with the title a b
 ``ref`` would show), glossary terms, options, Python and C objects, and the
 general index. Unlike Sphinx it also lists labels without a title, so an
 entity or a named directive can be linked from another site; like Sphinx it
-lists no equations. A label that several :ref:`namespaces <namespaces>` of the site define
+lists no equations. A name that several :ref:`namespaces <namespaces>` of the site define
 has the name of one in front, as ``extdocs:installation``, unless it is that of the site's
 own module.
 

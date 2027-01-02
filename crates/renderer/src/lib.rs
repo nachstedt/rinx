@@ -50,7 +50,8 @@ mod written_reference;
 pub use asset_href::ABOVE_SOURCE_ROOT;
 pub use blocks::{EntityTemplates, load_entity_templates};
 pub use broken_link::{
-    BrokenLink, BrokenLinkKind, ObjectTypeMismatch, PathConstruct, UnprefixedListing,
+    BrokenLink, BrokenLinkKind, FoundElsewhere, ObjectTypeMismatch, PathConstruct,
+    UnprefixedListing,
 };
 pub use embedded_assets::{EmbeddedAssets, IMAGE_MEDIA_TYPES, image_data_uri, image_media_type};
 pub use empty_listing_error::EmptyListingError;
@@ -139,11 +140,11 @@ pub(crate) struct RenderCtx<'a> {
     pub names: NamesView<'a>,
     /// Resolves domain-object references against `index`. Held for the whole
     /// document so its derived suffix index is built at most once per page.
-    pub domain_resolver: &'a DomainObjectResolver<'a>,
+    pub domain_resolver: DomainObjectResolver<'a>,
     /// Resolves `:option:` references against `index` — a separate resolver
     /// from `domain_resolver` since the search it performs has no scope
     /// tiers or object-type aliasing (see `resolution::option`'s doc comment).
-    pub option_resolver: &'a OptionResolver<'a>,
+    pub option_resolver: OptionResolver<'a>,
     /// Resolves entity roles against `index`, under the project's schema.
     pub entity_resolver: &'a crate::resolution::EntityResolver<'a>,
     /// The project's entity meta-model, for the labels and the relation
@@ -506,8 +507,6 @@ pub fn render_with_page_assets(
     let mut contents_backlinks = std::collections::HashMap::new();
 
     let names = index.names_seen_from(&doc.namespace);
-    let domain_resolver = DomainObjectResolver::new(names);
-    let option_resolver = OptionResolver::new(names);
     let entity_resolver = crate::resolution::EntityResolver::new(index, schema);
     let mut entity_template_errors = Vec::new();
     let mut unsearched = std::collections::BTreeSet::new();
@@ -522,8 +521,8 @@ pub fn render_with_page_assets(
         numbering: &numbering,
         index,
         names,
-        domain_resolver: &domain_resolver,
-        option_resolver: &option_resolver,
+        domain_resolver: DomainObjectResolver::new(names),
+        option_resolver: OptionResolver::new(names),
         entity_resolver: &entity_resolver,
         schema,
         entity_templates,

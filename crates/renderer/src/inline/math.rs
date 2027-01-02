@@ -8,12 +8,15 @@
 use std::fmt::Write as _;
 
 use math_core::MathDisplay;
-use rinx_ast::Span;
-use rinx_index::{EquationLocation, NamesView};
+use rinx_ast::{InventorySelector, SourceFormat, Span, TargetName};
+use rinx_index::{EquationLocation, NameLookup, NamesView};
 
 use super::RefText;
 use crate::link::LinkWriter;
 use crate::math::{MathError, assemble_latex, refused_latex};
+use crate::resolution::{
+    Found, FullName, Lookup, ambiguous, search, unless_in_another_namespace, way_by_role,
+};
 use crate::{BrokenLink, BrokenLinkKind, ReferenceTarget, RenderCtx};
 use rinx_index::relative_doc_href;
 
@@ -73,33 +76,60 @@ pub(super) fn render_equation_reference(
         );
         return;
     }
-    let target_name = rinx_ast::TargetName::new(label);
-    if let Some(location) = names.equation(&target_name) {
-        write_equation_link(html, location, doc_path);
-    } else {
-        html.write_broken_link("#", "<span class=\"eqno\">(?)</span>");
-        broken_links.push(BrokenLink {
-            kind: BrokenLinkKind::EquationReference
-                .unless_contested(names.contested_equation(&target_name)),
-            target: label.to_string(),
-            span,
-        });
+    match resolve_equation(names, label) {
+        Ok((_, location)) => write_equation_link(html, location, doc_path),
+        Err(kind) => {
+            html.write_broken_link("#", "<span class=\"eqno\">(?)</span>");
+            broken_links.push(BrokenLink {
+                kind,
+                target: label.to_string(),
+                span,
+            });
+        }
+    }
+}
+
+/// The equation `label`, of this namespace or of that in front of it, with its
+/// name there, or why there is none. No inventory lists any.
+fn resolve_equation<'a>(
+    names: NamesView<'a>,
+    label: &str,
+) -> Result<(TargetName, &'a EquationLocation), BrokenLinkKind> {
+    let any = InventorySelector::Any;
+    let in_step = |Lookup { step, name, .. }: Lookup<'a, '_>| {
+        let name = TargetName::new(name);
+        let found = step.equation(&name);
+        (!found.is_missing()).then_some((name, found))
+    };
+    match search(names, label, &any, in_step, || None) {
+        Found::InSite((name, NameLookup::Defined(location))) => Ok((name, location)),
+        Found::InSite((_, NameLookup::Contested(documents))) => Err(ambiguous(documents)),
+        _ => Err(unless_in_another_namespace(
+            names,
+            &any,
+            BrokenLinkKind::EquationReference,
+            |step| {
+                let found = step.equation(&TargetName::new(label)).defined();
+                let found = found.map(|_| FullName::of_equation(label));
+                found.into_iter().collect()
+            },
+            |prefix, found| way_by_role("eq", label, SourceFormat::Rst, prefix, found),
+        )
+        .unwrap_or_else(|missed| missed)),
     }
 }
 
 /// Where the `:eq:` to `label` leads — `None` when
 /// [`render_equation_reference`] would draw it broken.
 pub(super) fn equation_target(names: NamesView<'_>, label: &str) -> Option<ReferenceTarget> {
-    let name = rinx_ast::TargetName::new(label);
-    names
-        .equation(&name)
-        .map(|location| equation_reference_target(&name, location))
+    let (name, location) = resolve_equation(names, label).ok()?;
+    Some(equation_reference_target(&name, location))
 }
 
 /// The equation labeled `label` as a reference target, titled with its
 /// number as `:eq:` shows it — shared with `:any:`.
 pub(super) fn equation_reference_target(
-    label: &rinx_ast::TargetName,
+    label: &TargetName,
     location: &EquationLocation,
 ) -> ReferenceTarget {
     ReferenceTarget::in_document(

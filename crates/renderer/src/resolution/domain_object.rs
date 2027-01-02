@@ -27,15 +27,29 @@
 //! from resolving `` :mod:`foo` `` onto a function, and with the type always
 //! checked that hazard is gone — so `` :mod:`minidom` `` written under
 //! `.. module:: xml.dom` is allowed to find `xml.dom.minidom`.
+//!
+//! # Several namespaces
+//!
+//! Each step of [`super::search`] goes through all tiers and then the suffix
+//! search, for all of its namespaces together. So an exact match in one of them
+//! wins over a suffix in another, whichever those are, and the own namespace over
+//! both. Scope and suffix count only where a name needs no prefix: behind one, or
+//! with `:external:`, it is the full name, as for an inventory.
 
-use rinx_ast::{InventorySelector, ObjectName, ObjectType, TargetSearchOrder};
-use rinx_index::NamesView;
+use std::cell::OnceCell;
+use std::collections::BTreeMap;
+use std::rc::Rc;
+
+use rinx_ast::{
+    Domain, InventorySelector, ObjectName, ObjectType, SourceFormat, TargetSearchOrder,
+};
+use rinx_index::{NameLookup, NamesView, ProjectIndex, SearchStep};
 use rinx_scope::Scope;
 
 use super::case_folded::CaseFoldedNames;
-use super::{ExternalHit, external_entry_types, resolve_external};
-use std::cell::OnceCell;
-use std::collections::BTreeMap;
+use super::search::{Found, FullName, Lookup, search, unless_in_another_namespace, way_by_role};
+use super::{ExternalHit, external_entry_types, resolve_external, unresolved_kind};
+use crate::BrokenLinkKind;
 
 /// The outcome of resolving one domain-object reference.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -50,6 +64,8 @@ pub(crate) enum DomainObjectResolution<'a> {
         /// built from this, not from the text the author wrote.
         qualified_name: String,
         doc_path: &'a str,
+        /// The prefix of the target that led to its namespace.
+        prefix: Option<&'a str>,
     },
     /// The suffix search found several equally good objects, so the
     /// reference does not name one thing. Candidates are qualified names, in
@@ -67,16 +83,39 @@ pub(crate) enum DomainObjectResolution<'a> {
     NotFound,
 }
 
+impl<'a> DomainObjectResolution<'a> {
+    /// What `lookup` found as `qualified_name`, by `prefix`.
+    fn of(
+        lookup: NameLookup<'a, (ObjectType, &'a str)>,
+        qualified_name: String,
+        prefix: Option<&'a str>,
+    ) -> Self {
+        match lookup {
+            NameLookup::Defined((object_type, doc_path)) => Self::Resolved {
+                object_type,
+                qualified_name,
+                doc_path,
+                prefix,
+            },
+            NameLookup::Contested(documents) => Self::Contested {
+                documents: documents.into_iter().map(str::to_string).collect(),
+            },
+            NameLookup::Missing => Self::NotFound,
+        }
+    }
+}
+
 /// Resolves domain-object references against one [`NamesView`].
 ///
-/// Holds the index for the lifetime of a document render so the derived
-/// suffix index (see [`Self::suffix_index`]) is built at most once and reused
-/// by every reference on the page.
+/// Lives as long as the render of a document, so the derived suffix index (see
+/// [`Self::suffix_index`]) is built at most once and reused by every reference on
+/// the page. The clones share it.
+#[derive(Clone)]
 pub(crate) struct DomainObjectResolver<'a> {
     names: NamesView<'a>,
     /// Lazily derived: only a dot-prefixed reference that misses every exact
     /// tier ever needs it, and most pages have none.
-    suffix_index: OnceCell<BTreeMap<String, &'a ObjectName>>,
+    suffix_index: Rc<OnceCell<BTreeMap<String, &'a ObjectName>>>,
     /// Lazily derived too: only a reference that missed asks it.
     case_folded: CaseFoldedNames<'a>,
 }
@@ -85,21 +124,28 @@ impl<'a> DomainObjectResolver<'a> {
     pub(crate) fn new(names: NamesView<'a>) -> Self {
         Self {
             names,
-            suffix_index: OnceCell::new(),
-            case_folded: CaseFoldedNames::new(names),
+            suffix_index: Rc::default(),
+            case_folded: CaseFoldedNames::new(names.index()),
+        }
+    }
+
+    /// The same for the references of a document that sees `names` of this index.
+    pub(crate) fn seen_from(&self, names: NamesView<'a>) -> Self {
+        Self {
+            names,
+            ..self.clone()
         }
     }
 
     /// The index this resolver searches, for a caller that needs more about
     /// the object it resolved than where it is — a module's tooltip.
-    pub(crate) const fn names(&self) -> NamesView<'a> {
-        self.names
+    pub(crate) const fn index(&self) -> &'a ProjectIndex {
+        self.names.index()
     }
 
     /// Resolves a reference to `name` of type `object_type`, written inside
-    /// `scope`, using the search order the role's target asked for — against
-    /// this site's own objects unless `selector` is an `:external:` one, then
-    /// against the other sites' inventories.
+    /// `scope`, using the search order the role's target asked for, in the
+    /// namespaces and inventories that `selector` allows.
     pub(crate) fn resolve(
         &self,
         scope: &Scope,
@@ -108,38 +154,90 @@ impl<'a> DomainObjectResolver<'a> {
         order: TargetSearchOrder,
         selector: &InventorySelector,
     ) -> DomainObjectResolution<'a> {
-        let local = if selector.allows_local() {
-            self.resolve_local(scope, object_type, name, order)
-        } else {
-            DomainObjectResolution::NotFound
-        };
-        match local {
-            DomainObjectResolution::NotFound => resolve_external(
-                self.names.index(),
-                &external_entry_types(object_type),
-                name,
-                selector,
-            )
-            .map_or(
-                DomainObjectResolution::NotFound,
-                DomainObjectResolution::External,
-            ),
-            resolved_or_ambiguous => resolved_or_ambiguous,
+        let entry_types = external_entry_types(object_type);
+        let found = search(
+            self.names,
+            name,
+            selector,
+            |lookup| match self.in_step(lookup, scope, object_type, order) {
+                DomainObjectResolution::NotFound => None,
+                found => Some(found),
+            },
+            || resolve_external(self.index(), &entry_types, name, selector),
+        );
+        match found {
+            Found::InSite(found) => found,
+            Found::External(hit) => DomainObjectResolution::External(hit),
+            Found::Nothing => DomainObjectResolution::NotFound,
         }
     }
 
+    /// The names a reference to `name` tries in `step`, in order.
+    pub(super) fn candidates(
+        step: SearchStep<'_>,
+        scope: &Scope,
+        domain: Domain,
+        name: &str,
+        order: TargetSearchOrder,
+    ) -> Vec<String> {
+        if step.is_in_scope() {
+            scope.reference_candidates(domain, name, order)
+        } else {
+            vec![name.to_string()]
+        }
+    }
+
+    /// What a reference that [`Self::resolve`] found nothing for is reported as.
+    pub(crate) fn unresolved_kind(
+        &self,
+        scope: &Scope,
+        object_type: ObjectType,
+        name: &str,
+        order: TargetSearchOrder,
+        selector: &InventorySelector,
+    ) -> BrokenLinkKind {
+        let missed = BrokenLinkKind::DomainObjectReference {
+            object_type,
+            case_variants: self.case_variants(scope, object_type, name, order, selector),
+        };
+        let role = format!(
+            "{}:{}",
+            object_type.domain().as_str(),
+            object_type.role_name()
+        );
+        unless_in_another_namespace(
+            self.names,
+            selector,
+            missed,
+            |step| match self.in_step(Lookup::as_written(step, name), scope, object_type, order) {
+                DomainObjectResolution::Resolved {
+                    object_type,
+                    qualified_name,
+                    ..
+                } => vec![FullName::of_object(object_type, &qualified_name)],
+                _ => Vec::new(),
+            },
+            // One object is written by the role that is there.
+            |prefix, found| way_by_role(&role, name, SourceFormat::Rst, prefix, found),
+        )
+        .unwrap_or_else(|missed| {
+            let entry_types = external_entry_types(object_type);
+            unresolved_kind(self.index(), &entry_types, name, selector, missed)
+        })
+    }
+
     /// The names of this site a reference to `name` would have resolved to
-    /// had it matched case — what to suggest to the author of a reference
-    /// [`Self::resolve`] found nothing for.
+    /// without a prefix had it matched case — what to suggest to the author of a
+    /// reference [`Self::resolve`] found nothing for.
     ///
     /// Searches the exact tiers in [`Self::resolve`]'s order and answers with
     /// the first tier that has any, each spelling of an object type the role
     /// accepts. Never the suffix search: a dot-prefixed target that misses
     /// by case is rare, and a hint from a fuzzy match would mislead. Empty
-    /// for an `:external:` reference, which never searches this site, and
+    /// for an `:external:` reference, which never searches the own namespace, and
     /// when a candidate exists as spelled under a type the role does not
     /// accept: that reference missed by its type, not by case.
-    pub(crate) fn case_variants(
+    fn case_variants(
         &self,
         scope: &Scope,
         object_type: ObjectType,
@@ -151,131 +249,90 @@ impl<'a> DomainObjectResolver<'a> {
             return Vec::new();
         }
         let candidates = scope.reference_candidates(object_type.domain(), name, order);
-        if candidates
-            .iter()
-            .any(|candidate| self.is_indexed_as_spelled(candidate))
-        {
-            return Vec::new();
-        }
-        candidates
-            .iter()
-            .map(|candidate| {
-                self.case_folded
-                    .other_spellings(candidate)
-                    .into_iter()
-                    .filter(|spelling| {
-                        self.lookup(object_type, spelling.as_str()).is_some()
-                            || self
-                                .lookup_contested(object_type, spelling.as_str())
-                                .is_some()
-                    })
+        let accepted = object_type.role_alias_candidates();
+        let mut in_steps = self.names.steps(selector).map(|step| {
+            let is_as_spelled = |candidate: &String| {
+                let mut named = step.objects_named(&ObjectName::new(candidate));
+                named.next().is_some()
+            };
+            if candidates.iter().any(is_as_spelled) {
+                return Vec::new();
+            }
+            let in_tiers = candidates.iter().map(|candidate| {
+                let spellings = self.case_folded.other_spellings(candidate).into_iter();
+                spellings
+                    .filter(|spelling| !step.object(spelling, accepted).is_missing())
                     .map(|spelling| spelling.as_str().to_string())
                     .collect::<Vec<_>>()
-            })
+            });
+            let mut in_tiers = in_tiers.filter(|spellings| !spellings.is_empty());
+            in_tiers.next().unwrap_or_default()
+        });
+        in_steps
             .find(|spellings| !spellings.is_empty())
             .unwrap_or_default()
     }
 
-    /// Whether `qualified_name`, spelled exactly so, names any object of this
-    /// site — of any type, defined or contested.
-    fn is_indexed_as_spelled(&self, qualified_name: &str) -> bool {
-        let name = ObjectName::new(qualified_name);
-        self.names.is_object_name(&name)
-    }
-
-    /// The search against this site's own objects: every exact tier, then
-    /// the suffix search a dot-prefixed target allows.
-    fn resolve_local(
+    /// The search in one step: every exact tier, then the suffix search a
+    /// dot-prefixed target allows. A name that exists only under an object type
+    /// the role does not accept is *not* a match, so the remaining tiers follow.
+    fn in_step(
         &self,
+        lookup: Lookup<'a, '_>,
         scope: &Scope,
         object_type: ObjectType,
-        name: &str,
         order: TargetSearchOrder,
     ) -> DomainObjectResolution<'a> {
-        let exact = scope
-            .reference_candidates(object_type.domain(), name, order)
-            .into_iter()
-            .find_map(|candidate| {
-                if let Some((matched_type, doc_path)) = self.lookup(object_type, &candidate) {
-                    return Some(DomainObjectResolution::Resolved {
-                        object_type: matched_type,
-                        qualified_name: candidate,
-                        doc_path,
-                    });
-                }
-                let documents = self.lookup_contested(object_type, &candidate)?;
-                Some(DomainObjectResolution::Contested {
-                    documents: documents.iter().cloned().collect(),
-                })
-            });
-
-        match exact {
-            Some(resolution) => resolution,
-            None if order.allows_suffix_search() => self.resolve_by_suffix(object_type, name),
-            None => DomainObjectResolution::NotFound,
+        let Lookup { step, name, prefix } = lookup;
+        let accepted = object_type.role_alias_candidates();
+        let candidates = Self::candidates(step, scope, object_type.domain(), name, order);
+        for qualified_name in candidates {
+            match step.object(&ObjectName::new(&qualified_name), accepted) {
+                NameLookup::Missing => {}
+                found => return DomainObjectResolution::of(found, qualified_name, prefix),
+            }
         }
-    }
-
-    /// Looks one exact qualified name up, honouring the object-type aliases
-    /// the requested type accepts (most-preferred, i.e. the requested type
-    /// itself, first).
-    ///
-    /// A name that exists under an incompatible object type is *not* a
-    /// match, so the caller keeps walking its remaining tiers.
-    fn lookup(
-        &self,
-        object_type: ObjectType,
-        qualified_name: &str,
-    ) -> Option<(ObjectType, &'a str)> {
-        let name = ObjectName::new(qualified_name);
-        self.names
-            .object(&name, object_type.role_alias_candidates())
-    }
-
-    /// The documents describing `qualified_name` under one of the object types
-    /// `object_type` accepts, when several do — [`Self::lookup`]'s
-    /// counterpart for a contested name.
-    fn lookup_contested(
-        &self,
-        object_type: ObjectType,
-        qualified_name: &str,
-    ) -> Option<&'a std::collections::BTreeSet<String>> {
-        let name = ObjectName::new(qualified_name);
-        self.names
-            .contested_object(&name, object_type.role_alias_candidates())
+        if step.is_in_scope() && order.allows_suffix_search() {
+            self.by_suffix(step, accepted, name)
+        } else {
+            DomainObjectResolution::NotFound
+        }
     }
 
     /// Sphinx's "fuzzy" fallback: treat the target as a dotted *suffix* and
     /// search every indexed object name for it, so `` :meth:`.TarFile.close` ``
     /// finds `tarfile.TarFile.close` from a document that never mentions
     /// `tarfile`.
-    fn resolve_by_suffix(&self, object_type: ObjectType, name: &str) -> DomainObjectResolution<'a> {
-        let mut matches: Vec<(ObjectType, &'a ObjectName, &'a str)> = self
-            .names_ending_in(name)
-            .into_iter()
-            .filter_map(|indexed_name| {
-                let (matched_type, doc_path) = self.lookup(object_type, indexed_name.as_str())?;
-                Some((matched_type, indexed_name, doc_path))
-            })
-            .collect();
-
-        match matches.len() {
-            0 => DomainObjectResolution::NotFound,
-            1 => {
-                let (matched_type, indexed_name, doc_path) = matches.remove(0);
-                DomainObjectResolution::Resolved {
-                    object_type: matched_type,
-                    qualified_name: indexed_name.as_str().to_string(),
-                    doc_path,
-                }
-            }
-            _ => DomainObjectResolution::Ambiguous {
-                candidates: matches
-                    .into_iter()
-                    .map(|(_, indexed_name, _)| indexed_name.as_str().to_string())
-                    .collect(),
-            },
+    ///
+    /// A name that is contested counts only where no other ends so.
+    fn by_suffix(
+        &self,
+        step: SearchStep<'a>,
+        accepted: &[ObjectType],
+        name: &str,
+    ) -> DomainObjectResolution<'a> {
+        let names = self.names_ending_in(name).into_iter();
+        let found = names.map(|name| (name, step.object(name, accepted)));
+        let found = found.filter(|(_, lookup)| !lookup.is_missing());
+        let (defined, contested): (Vec<_>, Vec<_>) =
+            found.partition(|(_, lookup)| matches!(lookup, NameLookup::Defined(_)));
+        let mut found = if defined.is_empty() {
+            contested
+        } else {
+            defined
+        };
+        if found.len() > 1 {
+            let candidates = found.iter();
+            let candidates = candidates.map(|(name, _)| name.as_str().to_string());
+            return DomainObjectResolution::Ambiguous {
+                candidates: candidates.collect(),
+            };
         }
+        found
+            .pop()
+            .map_or(DomainObjectResolution::NotFound, |(name, lookup)| {
+                DomainObjectResolution::of(lookup, name.as_str().to_string(), None)
+            })
     }
 
     /// Every indexed object name ending in `.name` at a segment boundary, of
@@ -303,8 +360,10 @@ impl<'a> DomainObjectResolver<'a> {
     /// it this way.
     fn suffix_index(&self) -> &BTreeMap<String, &'a ObjectName> {
         self.suffix_index.get_or_init(|| {
-            self.names
+            let index = self.index();
+            index
                 .object_names()
+                .chain(index.contested_object_names())
                 .map(|name| (reverse_dotted_segments(name.as_str()), name))
                 .collect()
         })
@@ -661,6 +720,7 @@ mod tests {
                 object_type: py(PyObjectType::Class),
                 qualified_name: "datetime.datetime".to_string(),
                 doc_path: "library/datetime.rst",
+                prefix: None,
             }
         );
     }
@@ -688,6 +748,7 @@ mod tests {
                 object_type: py(PyObjectType::Module),
                 qualified_name: "datetime".to_string(),
                 doc_path: "library/datetime.rst",
+                prefix: None,
             }
         );
     }
@@ -716,6 +777,7 @@ mod tests {
                 object_type: py(PyObjectType::Attribute),
                 qualified_name: "datetime.datetime.tzinfo".to_string(),
                 doc_path: "library/datetime.rst",
+                prefix: None,
             }
         );
     }
@@ -744,6 +806,7 @@ mod tests {
                 object_type: py(PyObjectType::Class),
                 qualified_name: "datetime.datetime".to_string(),
                 doc_path: "library/datetime.rst",
+                prefix: None,
             }
         );
     }
@@ -776,6 +839,7 @@ mod tests {
                 object_type: py(PyObjectType::Class),
                 qualified_name: "fault".to_string(),
                 doc_path: "library/xmlrpc.rst",
+                prefix: None,
             }
         );
     }
@@ -809,6 +873,7 @@ mod tests {
                 object_type: ObjectType::C(CObjectType::Macro),
                 qualified_name: "Py_VISIT".to_string(),
                 doc_path: "c-api/gcsupport.rst",
+                prefix: None,
             }
         );
     }
@@ -842,6 +907,7 @@ mod tests {
                 object_type: ObjectType::C(CObjectType::Function),
                 qualified_name: "Py_REFCNT".to_string(),
                 doc_path: "c-api/refcounting.rst",
+                prefix: None,
             }
         );
     }
@@ -879,6 +945,7 @@ mod tests {
                 object_type: ObjectType::C(CObjectType::Macro),
                 qualified_name: "MAX".to_string(),
                 doc_path: "macro.rst",
+                prefix: None,
             }
         );
     }
@@ -911,6 +978,7 @@ mod tests {
                 object_type: py(PyObjectType::Method),
                 qualified_name: "tarfile.TarFile.close".to_string(),
                 doc_path: "library/tarfile.rst",
+                prefix: None,
             }
         );
     }
@@ -949,6 +1017,7 @@ mod tests {
                 object_type: ObjectType::C(CObjectType::Member),
                 qualified_name: "Data.count".to_string(),
                 doc_path: "api.rst",
+                prefix: None,
             }
         );
     }
@@ -987,6 +1056,7 @@ mod tests {
                 object_type: ObjectType::C(CObjectType::Member),
                 qualified_name: "PyLongExport.digits".to_string(),
                 doc_path: "c-api/long.rst",
+                prefix: None,
             }
         );
     }
@@ -1025,6 +1095,7 @@ mod tests {
                 object_type: ObjectType::C(CObjectType::Macro),
                 qualified_name: "A.B.CONSTANT".to_string(),
                 doc_path: "api.rst",
+                prefix: None,
             }
         );
     }
@@ -1099,6 +1170,7 @@ mod tests {
                 object_type: py(PyObjectType::Method),
                 qualified_name: "tarfile.TarFile.close".to_string(),
                 doc_path: "library/tarfile.rst",
+                prefix: None,
             }
         );
     }
@@ -1180,6 +1252,7 @@ mod tests {
                 object_type: ObjectType::C(CObjectType::Function),
                 qualified_name: "PyList_Append".to_string(),
                 doc_path: "c-api/list.rst",
+                prefix: None,
             }
         );
     }

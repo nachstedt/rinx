@@ -37,11 +37,10 @@ alone rather than the parser stripping it for every kind.
 ### 2. Each kind is searched by the resolver its own role uses
 
 `renderer::resolution::AnyResolver` asks the index and the existing
-`DomainObjectResolver` and `OptionResolver` — through `names_ending_in` and
-`resolve_local` — rather than re-implementing their searches, so `:any:` finds
-what the dedicated role would have found: an option with the ambient program,
-a term as written or else in any case, a document relative to the referencing one. Domain
-objects follow `find_obj`'s fuzzy mode: the first scope tier naming any object
+`DomainObjectResolver` and `OptionResolver` rather than re-implementing their
+searches, so `:any:` finds what the dedicated role would have found: an option
+with the ambient program, a term as written or else in any case, a document
+relative to the referencing one. Domain objects follow `find_obj`'s fuzzy mode: the first scope tier naming any object
 of the domain wins, and only a `py` name falls back to a dotted-suffix match.
 
 Another site's inventory is consulted only when nothing local answers, over

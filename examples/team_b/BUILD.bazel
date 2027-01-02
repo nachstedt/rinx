@@ -11,7 +11,7 @@ rinx_library(
     downloads = ["machines.csv"],
     # The pages of either format may include these, which are no pages.
     images = ["snippets/machines.svg"],
-    # The pages of `checks` have the same, so the two find each other's labels.
+    # The pages of `checks` have the same, so the two find each other's names.
     namespace = "team_b",
     parse_data = glob([
         "snippets/*.md",
