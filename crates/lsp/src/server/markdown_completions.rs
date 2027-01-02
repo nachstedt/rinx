@@ -371,10 +371,12 @@ impl ServerState {
         for item in &mut items {
             if let Some(lsp_types::CompletionTextEdit::Edit(edit)) = &mut item.text_edit {
                 let written = written_destination(&edit.new_text, context.angled);
-                if written != edit.new_text {
-                    item.filter_text = Some(written.clone());
-                    edit.new_text = written;
-                }
+                // Filtered by what the author types, which need not be what is written.
+                item.filter_text = match item.filter_text.take() {
+                    Some(typed) => Some(written_destination(&typed, context.angled)),
+                    None => (written != edit.new_text).then(|| written.clone()),
+                };
+                edit.new_text = written;
             }
         }
         Some((items, incomplete))

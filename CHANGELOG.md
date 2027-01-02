@@ -30,6 +30,8 @@ incompatible ways.
   `unprefixed_types` needs no prefix and may then be defined only once in the site.
   `objects.inv` lists a name that several namespaces have with its prefix, but for that of
   the site's own module. The module index shows the namespaces of two modules with one name.
+  In the editor, completion offers the names of other namespaces as they have to be written, and a
+  rename changes the uses in all namespaces.
 - `bazel build //docs:site --output_groups=+warnings` writes every warning of a
   site to `<name>.warnings.txt`, also those Bazel does not print again because
   nothing changed.

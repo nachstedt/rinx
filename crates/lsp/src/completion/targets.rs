@@ -1,9 +1,9 @@
 //! Completing a role's target: what the role may name, and which of those
 //! the page would link from where the role is written.
 //!
-//! [`candidates`] lists every target of the kind the role names, from the
-//! project index and the other sites' inventories, each with the spellings it
-//! might be written in; [`select`] keeps those the resolver leads somewhere,
+//! [`candidates`] lists every target of the kind the role names, from each
+//! namespace of the project index and the other sites' inventories, each with the
+//! spellings it might be written in; [`select`] keeps those the resolver leads somewhere,
 //! writes each as short as it still leads there, ranks the nearest first and
 //! cuts a long list. An entity's item is documented with its fields.
 
@@ -11,7 +11,7 @@ mod candidates;
 mod select;
 
 use lsp_types::{CompletionItem, Documentation, MarkupContent, MarkupKind, Range};
-use rinx_ast::{InlineNode, TargetName};
+use rinx_ast::InlineNode;
 use rinx_entity::EntitySchema;
 use rinx_index::ProjectIndex;
 use rinx_renderer::{Destination, ReferenceResolver, ReferenceTarget};
@@ -106,32 +106,22 @@ pub fn target_items(question: &TargetQuestion<'_>) -> (Vec<CompletionItem>, bool
         question.typed,
         question.range,
         &|target| entity_documentation(target, question.index, question.schema),
-        &|target, full| label_fragment(question, target, full),
+        &|target| label_fragment(question, target),
     )
 }
 
 /// The fragment a label offered to a `:ref:` was written in, named from the
 /// source root — `None` for any other role, and for a label its document
 /// wrote itself, which the item's document already names.
-fn label_fragment(
-    question: &TargetQuestion<'_>,
-    target: &ReferenceTarget,
-    full: &str,
-) -> Option<String> {
+fn label_fragment(question: &TargetQuestion<'_>, target: &ReferenceTarget) -> Option<String> {
     let InlineNode::Reference { .. } = question.reference else {
         return None;
     };
     let Destination::Document { doc_path, .. } = &target.destination else {
         return None;
     };
-    question.definitions.fragment_of(
-        doc_path,
-        &question
-            .index
-            .names_seen_in(doc_path)
-            .own_label(&TargetName::new(full))?
-            .definition(),
-    )
+    let definition = target.definition.as_ref()?;
+    question.definitions.fragment_of(doc_path, definition)
 }
 
 /// What an item offering `target` documents: its fields, when it is an

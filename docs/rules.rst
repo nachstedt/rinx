@@ -207,6 +207,8 @@ Behind a prefix, write the full name of an object: ``extdocs:setup.run``. The sh
 as ``.run``, or ``run`` below a ``py:currentmodule``, find the objects of your own namespace and
 those of a listed type. An equation of another namespace always needs the prefix.
 
+An :doc:`editor <editors>` completes the names of all namespaces, each with the prefix if it needs one.
+
 **Leave the namespace as it is, unless you have a reason.** There are two:
 
 - Several teams write one large project, and each is to choose its names without asking the

@@ -181,6 +181,31 @@ pub enum NameForm {
 }
 
 impl NamePlace {
+    /// The place of what stands behind `prefix` and its colon here, in `text`, which
+    /// a rename leaves as they are. `None` where the text does not write just these
+    /// characters, but encodes one.
+    #[must_use]
+    pub fn behind_prefix(&self, prefix: &str, text: &str) -> Option<Self> {
+        let written = self.written.strip_prefix(prefix)?.strip_prefix(':')?;
+        let chars = chars_between(text, self.start, self.end);
+        let mut rest = chars.iter();
+        let mut prefix = prefix.chars().chain([':']);
+        if !prefix.all(|expected| rest.next().is_some_and(|(_, c)| *c == expected)) {
+            return None;
+        }
+        let (start, _) = rest.next()?;
+        Some(Self {
+            start: *start,
+            end: self.end,
+            written: written.to_string(),
+            form: match self.form {
+                // With its prefix, it is not read as a file.
+                NameForm::BareDestination { angled } => NameForm::Destination { angled },
+                form => form,
+            },
+        })
+    }
+
     /// Whether a name written here as [`Self::replacement`] says is read as
     /// `new`. A link reads `&amp;` and `%25` as something else, and has no other
     /// way to write them.
@@ -469,12 +494,6 @@ pub enum RenameRefusal {
         line: u32,
         name: String,
     },
-    /// A use that writes the name behind that of its namespace.
-    Prefixed {
-        path: PathBuf,
-        line: u32,
-        name: String,
-    },
     /// A new name that cannot stand where the old one does.
     InvalidName { name: String, reason: &'static str },
     /// A new name that the text of a file cannot hold where the old one stands.
@@ -546,12 +565,6 @@ impl fmt::Display for RenameRefusal {
                 f,
                 "'{name}' is written with an escape in what starts on line {line} of {}, which a \
                  rename does not edit; write it there without one first",
-                path.display()
-            ),
-            Self::Prefixed { path, line, name } => write!(
-                f,
-                "'{name}' is written with the prefix of its namespace on line {line} of {}, which \
-                 a rename does not edit yet; change both by hand",
                 path.display()
             ),
             Self::InvalidName { name, reason } => write!(f, "'{name}': {reason}"),

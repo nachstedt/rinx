@@ -13,9 +13,10 @@ use lsp_types::{
     Documentation, Range, TextEdit,
 };
 use rinx_ast::InlineNode;
+use rinx_index::DefinitionKey;
 use rinx_renderer::{Destination, ReferenceResolver, ReferenceTarget};
 
-use super::candidates::Candidate;
+use super::candidates::{Candidate, Origin};
 use super::is_scoped;
 
 /// How many items one answer holds at most. A larger list is cut to its
@@ -25,28 +26,30 @@ pub(super) const MAX_ITEMS: usize = 200;
 
 /// The items completing a target with one of `candidates`, each written over
 /// `range`, documented by `document` and said to lie in the file `written_in`
-/// names for it, given its full spelling — or else its target's document —
-/// and whether the answer is incomplete.
+/// names for it — or else its target's document — and whether the answer is
+/// incomplete.
 ///
 /// `reference` stands for the role being typed, `resolver` answers for the
 /// document it is written in, and `typed` is what the author has written of
 /// the target. A role resolved in its scope — a domain role, `:option:`,
 /// `:any:` — is filtered by what is typed and always marked incomplete,
 /// since the spelling chosen depends on it; any other role is filtered only
-/// when it has more candidates than one answer holds.
+/// when it has more candidates than one answer holds. An answer is incomplete as
+/// well if an item can be typed in several ways, such as with its prefix and
+/// without, as an editor filters by one.
 pub(super) fn select(
-    candidates: Vec<Candidate>,
+    candidates: Vec<Candidate<'_>>,
     reference: &InlineNode,
     resolver: &ReferenceResolver<'_>,
     typed: &str,
     range: Range,
     document: &dyn Fn(&ReferenceTarget) -> Option<Documentation>,
-    written_in: &dyn Fn(&ReferenceTarget, &str) -> Option<String>,
+    written_in: &dyn Fn(&ReferenceTarget) -> Option<String>,
 ) -> (Vec<CompletionItem>, bool) {
     let scoped = is_scoped(reference);
     let filtered = scoped || candidates.len() > MAX_ITEMS;
     let typed_lower = typed.to_lowercase();
-    let mut matched: Vec<Candidate> = candidates
+    let mut matched: Vec<Candidate<'_>> = candidates
         .into_iter()
         .filter(|candidate| {
             !filtered
@@ -58,7 +61,7 @@ pub(super) fn select(
         .collect();
     let checked_lazily = matched.len() > CHECK_ALL;
     if checked_lazily {
-        matched.sort_by_cached_key(|candidate| rank(candidate.external, &candidate.forms[0]));
+        matched.sort_by_cached_key(|candidate| rank(candidate.origin, &candidate.forms[0]));
     }
     let mut chosen: Vec<Chosen> = Vec::new();
     for candidate in &matched {
@@ -67,14 +70,15 @@ pub(super) fn select(
         }
         chosen.extend(choose(candidate, reference, resolver, &typed_lower));
     }
-    chosen.sort_by_cached_key(|chosen| rank(chosen.external, &chosen.written));
+    chosen.sort_by_cached_key(|chosen| rank(chosen.origin, &chosen.written));
     let cut = chosen.len() > MAX_ITEMS;
+    let depends_on_typed = scoped || chosen.iter().any(|chosen| chosen.has_several_forms);
     chosen.truncate(MAX_ITEMS);
     let items = chosen
         .into_iter()
         .map(|chosen| item(chosen, range, document, written_in))
         .collect();
-    (items, scoped || cut)
+    (items, cut || depends_on_typed)
 }
 
 /// How many candidates every one of which is resolved before the nearest
@@ -84,11 +88,12 @@ pub(super) fn select(
 /// a list that long is refined as the author types anyway.
 const CHECK_ALL: usize = 5000;
 
-/// Where an item written `written` ranks: this site's before another's, then
+/// Where an item written `written` ranks: those of the own namespace first, then
+/// those of the others, then another site's, and in each
 /// the fewer dotted parts — the nearer to where the reference is written —
 /// then by name.
-fn rank(external: bool, written: &str) -> (bool, usize, String) {
-    (external, segments(written), written.to_lowercase())
+fn rank(origin: Origin, written: &str) -> (Origin, usize, String) {
+    (origin, segments(written), written.to_lowercase())
 }
 
 /// A candidate as it is offered: the spelling written, the one the editor
@@ -96,33 +101,45 @@ fn rank(external: bool, written: &str) -> (bool, usize, String) {
 #[derive(Debug)]
 struct Chosen {
     written: String,
-    /// The candidate's full spelling, which names it whatever is written.
-    full: String,
     filtered_by: String,
+    /// Whether it can be typed in another way than it is filtered by.
+    has_several_forms: bool,
     kind: CompletionItemKind,
-    external: bool,
+    origin: Origin,
     target: ReferenceTarget,
 }
 
-/// `candidate` as it is offered, or `None` when its full spelling leads
-/// nowhere: written in its shortest spelling leading to the same place —
-/// among those continuing `typed` first.
+/// `candidate` as it is offered, or `None` when it cannot be reached: written in
+/// its shortest spelling leading to it — among those continuing `typed` first.
+///
+/// Its full spelling says where it is. If that leads to something else that has it
+/// for its name, a shorter one may still lead there. Of a candidate that belongs to
+/// no namespace, nothing says whether a shorter one means it.
 fn choose(
-    candidate: &Candidate,
+    candidate: &Candidate<'_>,
     reference: &InlineNode,
     resolver: &ReferenceResolver<'_>,
     typed: &str,
 ) -> Option<Chosen> {
     let forms = &candidate.forms;
-    let target = resolver.resolve_as(reference, forms.last()?)?;
     // Each spelling is resolved at most once, and only when asked about.
     let mut answers: Vec<Option<Option<ReferenceTarget>>> = vec![None; forms.len()];
-    let mut leads_there = |at: usize| {
+    let mut target_at = |at: usize| {
         answers[at]
             .get_or_insert_with(|| resolver.resolve_as(reference, &forms[at]))
-            .as_ref()
-            == Some(&target)
+            .clone()
     };
+    let asked = if candidate.definitions.is_empty() {
+        1
+    } else {
+        forms.len()
+    };
+    let target = (0..forms.len())
+        .rev()
+        .take(asked)
+        .filter_map(&mut target_at)
+        .find(|target| is_one_of(target, &candidate.definitions))?;
+    let mut leads_there = |at: usize| target_at(at).as_ref() == Some(&target);
     let written = (0..forms.len())
         .filter(|&at| continues(&forms[at], typed))
         .find(|&at| leads_there(at))
@@ -135,12 +152,24 @@ fn choose(
         .clone();
     Some(Chosen {
         written,
-        full: forms.last()?.clone(),
         filtered_by,
+        has_several_forms: forms.len() > 1,
         kind: candidate.kind,
-        external: candidate.external,
+        origin: candidate.origin,
         target,
     })
+}
+
+/// Whether `target` is one of `definitions`, each with its document, if any are
+/// given.
+fn is_one_of(target: &ReferenceTarget, definitions: &[(DefinitionKey, &str)]) -> bool {
+    let Destination::Document { doc_path, .. } = &target.destination else {
+        return definitions.is_empty();
+    };
+    definitions.is_empty()
+        || definitions
+            .iter()
+            .any(|(key, document)| target.definition.as_ref() == Some(key) && doc_path == document)
 }
 
 /// The completion item offering `chosen`, written over `range`: titled as a
@@ -151,15 +180,14 @@ fn item(
     chosen: Chosen,
     range: Range,
     document: &dyn Fn(&ReferenceTarget) -> Option<Documentation>,
-    written_in: &dyn Fn(&ReferenceTarget, &str) -> Option<String>,
+    written_in: &dyn Fn(&ReferenceTarget) -> Option<String>,
 ) -> CompletionItem {
-    let description = written_in(&chosen.target, &chosen.full).unwrap_or_else(|| {
-        match &chosen.target.destination {
+    let description =
+        written_in(&chosen.target).unwrap_or_else(|| match &chosen.target.destination {
             Destination::Document { doc_path, .. } => doc_path.clone(),
             Destination::GeneratedPage { path } => path.clone(),
             Destination::External { site, .. } => site.clone(),
-        }
-    });
+        });
     CompletionItem {
         documentation: document(&chosen.target),
         detail: Some(chosen.target.title),
@@ -241,11 +269,12 @@ mod tests {
         &inlines[0]
     }
 
-    fn method(forms: &[&str]) -> Candidate {
+    fn method(forms: &[&str]) -> Candidate<'static> {
         Candidate {
             forms: forms.iter().map(ToString::to_string).collect(),
             kind: CompletionItemKind::METHOD,
-            external: false,
+            origin: Origin::Own,
+            definitions: Vec::new(),
         }
     }
 
@@ -262,7 +291,7 @@ mod tests {
         index
     }
 
-    fn candidates() -> Vec<Candidate> {
+    fn candidates() -> Vec<Candidate<'static>> {
         vec![
             method(&["close", "Box.close", "other.Box.close"]),
             method(&["open", "Box.open", "pkg.Box.open"]),
@@ -285,7 +314,7 @@ mod tests {
             "",
             range(),
             &|_| None,
-            &|_, _| None,
+            &|_| None,
         );
 
         // Then — the nearer one first; both marked incomplete, being scoped
@@ -317,7 +346,7 @@ mod tests {
             "oth",
             range(),
             &|_| None,
-            &|_, _| None,
+            &|_| None,
         );
 
         // Then
@@ -340,7 +369,7 @@ mod tests {
             "pkg.",
             range(),
             &|_| None,
-            &|_, _| None,
+            &|_| None,
         );
 
         // Then
@@ -363,7 +392,7 @@ mod tests {
             "",
             range(),
             &|_| None,
-            &|_, _| None,
+            &|_| None,
         );
 
         // Then
@@ -390,7 +419,8 @@ mod tests {
         let candidate = Candidate {
             forms: vec!["install".to_string()],
             kind: CompletionItemKind::REFERENCE,
-            external: false,
+            origin: Origin::Own,
+            definitions: Vec::new(),
         };
 
         // When
@@ -401,7 +431,7 @@ mod tests {
             "zz",
             range(),
             &|_| None,
-            &|_, _| None,
+            &|_| None,
         );
 
         // Then — the editor filters a complete list itself
@@ -435,7 +465,8 @@ mod tests {
             .map(|name| Candidate {
                 forms: vec![name.clone()],
                 kind: CompletionItemKind::REFERENCE,
-                external: false,
+                origin: Origin::Own,
+                definitions: Vec::new(),
             })
             .collect();
 
@@ -447,7 +478,7 @@ mod tests {
             "",
             range(),
             &|_| None,
-            &|_, _| None,
+            &|_| None,
         );
 
         // Then — the first of them by rank, and the editor told to ask again
@@ -479,7 +510,8 @@ mod tests {
             .map(|name| Candidate {
                 forms: vec![name.to_string()],
                 kind: CompletionItemKind::REFERENCE,
-                external: false,
+                origin: Origin::Own,
+                definitions: Vec::new(),
             })
             .to_vec();
 
@@ -491,7 +523,10 @@ mod tests {
             "",
             range(),
             &|_| None,
-            &|_, full| (full == "shared").then(|| "parts/shared.inc".to_string()),
+            &|target| {
+                let shared = DefinitionKey::Label(TargetName::new("shared"));
+                (target.definition == Some(shared)).then(|| "parts/shared.inc".to_string())
+            },
         );
 
         // Then
@@ -507,11 +542,42 @@ mod tests {
     }
 
     #[test]
+    fn test_is_one_of_compares_the_definition_and_its_document_where_any_is_given() {
+        // Given
+        let label = |name: &str| DefinitionKey::Label(TargetName::new(name));
+        let target = |destination, definition| ReferenceTarget {
+            title: "Setup".to_string(),
+            destination,
+            entity: None,
+            definition,
+        };
+        let document = Destination::Document {
+            doc_path: "a.rst".to_string(),
+            anchor: None,
+        };
+        let page = Destination::GeneratedPage {
+            path: "genindex.html".to_string(),
+        };
+        let (here, page) = (target(document, Some(label("x"))), target(page, None));
+
+        // When / Then
+        assert!(is_one_of(
+            &here,
+            &[(label("y"), "a.rst"), (label("x"), "a.rst")]
+        ));
+        assert!(!is_one_of(&here, &[(label("x"), "b.rst")]));
+        assert!(!is_one_of(&here, &[(label("y"), "a.rst")]));
+        assert!(!is_one_of(&page, &[(label("x"), "a.rst")]));
+        assert!(is_one_of(&page, &[]) && is_one_of(&here, &[]));
+    }
+
+    #[test]
     fn test_rank_puts_this_site_and_the_nearer_first() {
         // When / Then
-        assert!(rank(false, "pkg.open") < rank(true, "open"));
-        assert!(rank(false, "open") < rank(false, "Box.open"));
-        assert!(rank(false, "Alpha") < rank(false, "beta"));
+        assert!(rank(Origin::Own, "a.b.c") < rank(Origin::OtherNamespace, "a.b"));
+        assert!(rank(Origin::OtherNamespace, "a.b") < rank(Origin::Inventory, "a"));
+        assert!(rank(Origin::Own, "open") < rank(Origin::Own, "Box.open"));
+        assert!(rank(Origin::Own, "Alpha") < rank(Origin::Own, "beta"));
     }
 
     #[test]
