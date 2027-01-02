@@ -160,6 +160,22 @@ incompatible ways.
 
 ### Changed
 
+- **Breaking:** a reference finds a target in one of the site's `inventories` only
+  with the inventory's name in front, such as `` :py:class:`python:dict` ``, or if the
+  site lists the target's type as `unprefixed_types` in its `rinx.toml`: a whole domain (`py`)
+  or a single type (`std:label`). Nothing is listed by default. This applies to `:any:`
+  and Markdown links such as `[](#dict)` too, while `:external:` and `inv:` work as
+  before. The warning for a missing prefix has the target to write and the type to list. To
+  get the former behavior back, write
+  `unprefixed_types = ["c", "cpp", "js", "py", "rst", "std"]`, and add the domains that
+  other extensions define. `rinx init --from-sphinx` writes the list of the project, with
+  every type if it reads Markdown, and the language server follows
+  `intersphinx_disabled_reftypes` for the roles of a Sphinx project.
+- A `:py:class:`, `:func:`, `:term:` or `:option:` reference, and any other role that shows its
+  target, no longer shows the inventory's name in front of it: `` :py:class:`python:dict` ``
+  reads `dict`, as in Sphinx. A title you give stays as it is.
+- The warning for a `:doc:` role whose page only an inventory has says to write
+  `external:doc`.
 - A file of another module is named `extdocs:/guide.txt`. The former
   `/external/extdocs+/guide.txt`, which has Bazel's name for the repository, fails
   the build, and the message has the path to write. It remains for a file of a

@@ -12,7 +12,7 @@ use std::fs;
 use std::path::{Path, PathBuf};
 
 use rinx_ast::{Domain, SourceFormat, normalize_path};
-use rinx_index::{SEARCH_PAGE, page_path};
+use rinx_index::{SEARCH_PAGE, UnprefixedTypes, page_path};
 use rinx_parser::ParserConfig;
 use rinx_pyconf::{ModuleReading, read_module};
 use toml::{Table, Value};
@@ -25,8 +25,9 @@ use super::package::{PackageListing, exported_file, list_package, relative_to};
 use super::rinx_toml::SiteSettings;
 use super::srcs::{formats_of, srcs_excludes};
 use crate::project::{
-    ConfFacts, ConvertedNeeds, IndexedDocument, MODULE_FILE, PARSER_CONFIG_FILE, Project,
-    ProjectModel, ProjectSource, SourceSuffix, UnreadFact, enclosing_module,
+    ConfFacts, ConvertedNeeds, DEFAULT_DISABLED_REFTYPES, IndexedDocument, MODULE_FILE,
+    PARSER_CONFIG_FILE, Project, ProjectModel, ProjectSettings, ProjectSource, SourceSuffix,
+    UnreadFact, enclosing_module,
 };
 
 /// The build file a migration writes beside `conf.py`.
@@ -226,10 +227,7 @@ pub fn plan_migration(project: &mut Project, options: &MigrationOptions) -> Opti
         // Where `conf.py` has `extensions`, its findings say why.
         let is_markdown =
             |file: &String| SourceFormat::of_path(file) == Some(SourceFormat::Markdown);
-        let leaves_markdown = settings
-            .source_suffixes
-            .iter()
-            .all(|suffix| suffix.format == SourceFormat::Rst)
+        let leaves_markdown = !reads_markdown(settings)
             && conf_module.binding("extensions").is_none()
             && listing.source_files.iter().any(is_markdown);
         planner.findings.push(MigrationFinding::NoDocuments {
@@ -237,6 +235,9 @@ pub fn plan_migration(project: &mut Project, options: &MigrationOptions) -> Opti
             leaves_markdown,
         });
     }
+    planner
+        .findings
+        .extend(enabled_types(&conf, settings, &conf_module));
     let formats = formats_of(&documents);
     let candidates = listing
         .source_files
@@ -407,11 +408,35 @@ impl NamedFiles {
     }
 }
 
+/// Whether the project has documents in Markdown, by its settings.
+fn reads_markdown(settings: &ProjectSettings) -> bool {
+    let mut suffixes = settings.source_suffixes.iter();
+    suffixes.any(|suffix| suffix.format == SourceFormat::Markdown)
+}
+
+/// That the written `unprefixed_types` lets roles find types which the project
+/// disables for them, when it has some to disable but Sphinx's own default.
+fn enabled_types(
+    conf: &Path,
+    settings: &ProjectSettings,
+    module: &ModuleReading,
+) -> Option<MigrationFinding> {
+    let mut types = settings.unprefixed_types.disabled_of_sphinx();
+    types.retain(|disabled| !DEFAULT_DISABLED_REFTYPES.contains(&disabled.as_str()));
+    let is_concerned =
+        reads_markdown(settings) && !settings.intersphinx.entries.is_empty() && !types.is_empty();
+    is_concerned.then(|| MigrationFinding::EnabledTypes {
+        types,
+        path: conf.to_path_buf(),
+        line: line_of(module, "intersphinx_disabled_reftypes"),
+    })
+}
+
 /// The site settings `conf.py` sets, its root document named from the
 /// workspace's root as the build names it.
 fn site_settings(
     facts: &ConfFacts,
-    settings: &crate::project::ProjectSettings,
+    settings: &ProjectSettings,
     package: &str,
     root_doc: &str,
 ) -> SiteSettings {
@@ -430,6 +455,17 @@ fn site_settings(
         pep_base_url: facts.pep_base_url.clone(),
         rfc_base_url: facts.rfc_base_url.clone(),
         modindex_common_prefix: facts.modindex_common_prefix.clone(),
+        // Of no use to a project that links into no other site, and no default
+        // of Sphinx's that its `rinx.toml` would have to keep.
+        unprefixed_types: if settings.intersphinx.entries.is_empty() {
+            Vec::new()
+        } else if reads_markdown(settings) {
+            // One list is for roles and Markdown links here, and in Sphinx these
+            // links find every type.
+            UnprefixedTypes::not_disabled::<&str>(&[]).spelled_out()
+        } else {
+            settings.unprefixed_types.spelled_out()
+        },
     }
 }
 

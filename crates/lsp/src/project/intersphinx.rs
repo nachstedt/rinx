@@ -24,6 +24,9 @@ pub struct IntersphinxSettings {
 /// Sphinx's default `intersphinx_cache_limit`, in days.
 pub const DEFAULT_CACHE_LIMIT_DAYS: i64 = 5;
 
+/// Sphinx's default `intersphinx_disabled_reftypes`.
+pub const DEFAULT_DISABLED_REFTYPES: &[&str] = &["std:doc"];
+
 impl Default for IntersphinxSettings {
     /// A project linking into no other site.
     fn default() -> Self {

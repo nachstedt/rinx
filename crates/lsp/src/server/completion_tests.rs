@@ -772,6 +772,82 @@ fn test_completion_lists_an_inventory_s_entries_for_a_role_naming_it() {
 }
 
 #[test]
+fn test_completion_writes_the_prefix_where_the_type_needs_one() {
+    // Given — labels need a prefix, classes none
+    let conf = "extensions = ['sphinx.ext.intersphinx']\nintersphinx_mapping = {'python': ('https://docs.python.org/3/', '_inv/python.inv')}\nintersphinx_disabled_reftypes = ['std:label']\n";
+    let workspace = Workspace::new("complete_prefix", &[("conf.py", conf), ("index.rst", "")]);
+    write_python_inventory(
+        &workspace.root.join("_inv/python.inv"),
+        &[
+            ("dict", "py:class", "library/stdtypes.html#$"),
+            ("dining", "std:label", "dining.html#$"),
+        ],
+    );
+    let (mut state, _) = workspace.server(false);
+    state.on_scan_event(workspace.scanned());
+    let text = ":py:class:`di\n\n:ref:`di\n\n:any:`di\n";
+    handle_notification(&mut state, workspace.open("index.rst", text));
+    let mut written = |line: u32, character: u32| {
+        let request = completion(workspace.uri("index.rst"), line, character);
+        let response = handle_request(&mut state, request);
+        let items = list(&response).expect("items").items;
+        let text_of = |item: lsp_types::CompletionItem| (item.label, item.filter_text);
+        items.into_iter().map(text_of).collect::<Vec<_>>()
+    };
+
+    // When / Then — what is typed still finds the prefixed one
+    let (class, label) = (written(0, 13), written(2, 8));
+    assert_eq!(class, [("dict".to_string(), None)]);
+    assert_eq!(
+        label,
+        [("python:dining".to_string(), Some("dining".to_string()))]
+    );
+    assert_eq!(written(4, 8), [class, label].concat());
+}
+
+#[test]
+fn test_a_markdown_link_finds_what_sphinx_disables_for_roles() {
+    // Given — as MyST-Parser looks links up without intersphinx's setting
+    let conf = "extensions = ['myst_parser', 'sphinx.ext.intersphinx']\nintersphinx_mapping = {'python': ('https://docs.python.org/3/', '_inv/python.inv')}\nintersphinx_disabled_reftypes = ['*']\n";
+    let workspace = Workspace::new("link_disabled", &[("conf.py", conf), ("index.md", "")]);
+    write_python_inventory(
+        &workspace.root.join("_inv/python.inv"),
+        &[
+            ("dining", "std:label", "dining.html#$"),
+            ("distutils/index", "std:doc", "distutils/index.html"),
+        ],
+    );
+    let (mut state, _) = workspace.server(false);
+    state.on_scan_event(workspace.scanned());
+    let text =
+        "[](#dining) [](#distutils/index)\n\n{any}`dining` {any}`distutils/index`\n\n{any}`di\n";
+
+    // When
+    handle_notification(&mut state, workspace.open("index.md", text));
+    let replies = render_all(&mut state);
+    let request = completion(workspace.uri("index.md"), 4, 8);
+    let response = handle_request(&mut state, request);
+    let items = list(&response).expect("items").items;
+    let offered: Vec<String> = items.into_iter().map(|item| item.label).collect();
+
+    // Then — the roles alone are broken, and need a prefix
+    let broken: Vec<(u32, String)> = replies
+        .iter()
+        .filter(|reply| matches!(reply, Message::Notification(_)))
+        .flat_map(|reply| published(reply).diagnostics)
+        .filter(|diagnostic| diagnostic.message.contains("inventory 'python'"))
+        .map(|diagnostic| (diagnostic.range.start.line, diagnostic.message))
+        .collect();
+    let lines: Vec<u32> = broken.iter().map(|(line, _)| *line).collect();
+    assert_eq!(lines, [2, 2], "{broken:?}");
+    assert!(
+        broken[0].1.contains("intersphinx_disabled_reftypes"),
+        "{broken:?}"
+    );
+    assert_eq!(offered, ["python:dining", "python:distutils/index"]);
+}
+
+#[test]
 fn test_completion_names_the_fragment_a_label_was_written_in() {
     // Given — `guide.rst` defines `own` and includes `setup` from a fragment
     let workspace = Workspace::new(

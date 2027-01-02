@@ -70,6 +70,20 @@ the reason, so that you do not miss them:
 
 The extensions `fieldlist` and `section_ref` are refused as well.
 
+## Links into other sites
+
+In Sphinx, a link such as `[](#dict)` finds every type of target in an inventory, pages too, whatever
+`intersphinx_disabled_reftypes` has: that setting is for roles alone. In rinx, one
+list in `rinx.toml` is for links and roles, see {ref}`unprefixed-types`:
+
+```toml
+unprefixed_types = ["c", "cpp", "js", "py", "rst", "std"]
+```
+
+`rinx init` writes this line when `conf.py` has an `intersphinx_mapping`, so that no link breaks.
+If you disabled types, it reports that roles now find them as well. Take out what
+no link needs, and add the domains that other extensions define.
+
 ## What to check first
 
 1. Remove the footnotes. rinx shows them as you wrote them, and reports each.

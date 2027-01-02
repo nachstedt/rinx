@@ -39,8 +39,10 @@ use std::sync::Arc;
 
 use rinx_ast::{Diagnostic, DiagnosticCode, Domain, ModuleName, Position, Span, module_of};
 use rinx_entity::EntitySchema;
-use rinx_index::{DomainIndex, UnknownDomainIndex};
-use rinx_inventory::InventoryName;
+use rinx_index::{
+    DomainIndex, ExternalInventory, UnknownDomainIndex, UnprefixedEntry, UnprefixedTypes,
+};
+use rinx_inventory::{InventoryName, read_inventory};
 use rinx_parser::{DefaultRole, ParseCtx, ParserConfig, load_parser_config};
 use rinx_renderer::config::SiteConfig;
 use rinx_toctree::DeclaredDocuments;
@@ -108,7 +110,7 @@ pub struct BazelGrant {
 /// document is "for". The others are read without it.
 #[must_use]
 pub fn read_bazel_projects(grant: &BazelGrant) -> (Vec<DiscoveredProject>, Vec<Diagnostic>) {
-    let disk = |path: &Path| std::fs::read_to_string(path);
+    let disk = |path: &Path| std::fs::read(path);
     let mut failures = Vec::new();
     let mut readings = Vec::new();
     for manifest in &grant.manifests {
@@ -350,7 +352,7 @@ pub fn read_bazel_manifest(
     manifest: &Path,
     text: &str,
     roots: &BazelRoots,
-    read: &dyn Fn(&Path) -> io::Result<String>,
+    read: &dyn Fn(&Path) -> io::Result<Vec<u8>>,
 ) -> Result<BazelReading, Diagnostic> {
     let unreadable = |why: String| {
         Diagnostic::without_span(
@@ -385,7 +387,7 @@ pub fn read_bazel_manifest(
 /// The state of reading one manifest.
 struct Reader<'a> {
     roots: &'a BazelRoots,
-    read: &'a dyn Fn(&Path) -> io::Result<String>,
+    read: &'a dyn Fn(&Path) -> io::Result<Vec<u8>>,
     findings: Vec<Diagnostic>,
     /// Every file read, so editing one reloads the project.
     files: Vec<PathBuf>,
@@ -413,6 +415,8 @@ impl Reader<'_> {
             }
             libraries.push(self.library(library, &bundled, parsed.site.module.as_ref()));
         }
+        let intersphinx = self.intersphinx(parsed.inventories);
+        let unprefixed_types = self.unprefixed_types(&site.unprefixed_types, &schema, &intersphinx);
         let settings = ProjectSettings {
             root_doc: site.root_doc.clone(),
             parse: ParseSettings {
@@ -428,7 +432,8 @@ impl Reader<'_> {
             language: site.language.clone(),
             strictness: Strictness::Rinx,
             strict_links: parsed.site.strict_links,
-            intersphinx: self.intersphinx(parsed.inventories),
+            intersphinx,
+            unprefixed_types,
             domain_indices: self.domain_indices(&parsed.site.domain_indices),
             search: parsed.site.search,
             site: Some(site),
@@ -656,6 +661,45 @@ impl Reader<'_> {
         }
     }
 
+    /// The types that `entries` of the site's `rinx.toml` list. One that there
+    /// is not fails the build, so it is reported, and the others apply.
+    fn unprefixed_types(
+        &mut self,
+        entries: &[UnprefixedEntry],
+        schema: &EntitySchema,
+        intersphinx: &IntersphinxSettings,
+    ) -> UnprefixedTypes {
+        if let Ok(types) = UnprefixedTypes::listed(entries, schema, &[]) {
+            return types;
+        }
+        // One that only an inventory has. Without all of them, such as before
+        // the first build of another site, nothing says that there is none.
+        let inventories: Vec<Option<ExternalInventory>> = intersphinx
+            .entries
+            .iter()
+            .map(|entry| self.inventory(entry))
+            .collect();
+        let has_all = inventories.iter().all(Option::is_some);
+        let inventories: Vec<ExternalInventory> = inventories.into_iter().flatten().collect();
+        UnprefixedTypes::listed(entries, schema, &inventories).unwrap_or_else(|unknown| {
+            if has_all {
+                self.invalid(unknown.to_string());
+            }
+            unknown.known
+        })
+    }
+
+    /// The inventory of `entry`, if its file holds one. Nothing is reported,
+    /// as loading the project's inventories does that.
+    fn inventory(&self, entry: &IntersphinxEntry) -> Option<ExternalInventory> {
+        let [InventorySource::File(path)] = entry.sources.as_slice() else {
+            return None;
+        };
+        let read = read_inventory(&(self.read)(path).ok()?).ok()?;
+        let (name, base_url) = (entry.name.clone(), entry.base_url.clone());
+        Some(ExternalInventory::new(name, base_url, read.inventory))
+    }
+
     /// The domain index pages the site writes; `rinx_site` refuses any
     /// other name, so one here is a manifest out of step with the rules.
     fn domain_indices(&mut self, names: &[String]) -> BTreeSet<DomainIndex> {
@@ -674,7 +718,11 @@ impl Reader<'_> {
     fn read_file(&mut self, file: &ManifestFile) -> Option<String> {
         let path = file.path(self.roots);
         self.files.push(path.clone());
-        match (self.read)(&path) {
+        let text = (self.read)(&path).and_then(|bytes| {
+            String::from_utf8(bytes)
+                .map_err(|error| io::Error::new(io::ErrorKind::InvalidData, error))
+        });
+        match text {
             Ok(text) => Some(text),
             Err(error) => {
                 self.findings.push(Diagnostic::without_span(
@@ -707,10 +755,10 @@ mod tests {
     }
 
     /// A reader serving `files` (absolute path, text), and nothing else.
-    fn disk(files: &[(&str, &str)]) -> impl Fn(&Path) -> io::Result<String> + use<> {
-        let files: BTreeMap<PathBuf, String> = files
+    fn disk<T: AsRef<[u8]>>(files: &[(&str, T)]) -> impl Fn(&Path) -> io::Result<Vec<u8>> + use<T> {
+        let files: BTreeMap<PathBuf, Vec<u8>> = files
             .iter()
-            .map(|(path, text)| (PathBuf::from(path), (*text).to_string()))
+            .map(|(path, content)| (PathBuf::from(path), content.as_ref().to_vec()))
             .collect();
         move |path: &Path| {
             files
@@ -1458,6 +1506,72 @@ mod tests {
         );
     }
 
+    /// A site that lists `unprefixed` and links into an inventory with a
+    /// `cmake:command`, or into one without a file.
+    fn read_unprefixed(unprefixed: &str, has_file: bool) -> BazelReading {
+        let mut text: serde_json::Value =
+            serde_json::from_str(&manifest(vec![], json!({}))).expect("JSON");
+        text["inventories"] = json!([{
+            "name": "cmake",
+            "base_url": "https://cmake.org/",
+            "file": {"source": "cmake.inv"},
+        }]);
+        let inventory = rinx_inventory::write_inventory(&rinx_inventory::Inventory {
+            entries: vec![rinx_inventory::InventoryEntry {
+                name: "if".to_string(),
+                entry_type: rinx_inventory::EntryType::new("cmake:command").unwrap(),
+                priority: 1,
+                uri: "if.html".to_string(),
+                display_name: None,
+            }],
+            ..rinx_inventory::Inventory::default()
+        });
+        let config = format!("unprefixed_types = {unprefixed}\n").into_bytes();
+        let mut files = vec![("/work/docs/rinx.toml", config)];
+        if has_file {
+            files.push(("/work/cmake.inv", inventory));
+        }
+        let path = Path::new("/m.json");
+        read_bazel_manifest(path, &text.to_string(), &roots(), &disk(&files)).expect("a reading")
+    }
+
+    #[test]
+    fn test_the_types_that_need_no_prefix_are_those_of_the_site() {
+        // When
+        let reading = read_unprefixed("['py', 'cmake:command']", true);
+
+        // Then
+        assert_eq!(reading.findings, []);
+        let types = reading.model.settings.unprefixed_types;
+        assert!(types.allows("py:class") && types.allows("cmake:command"));
+        assert!(!types.allows("std:label"));
+    }
+
+    #[test]
+    fn test_a_type_that_there_is_not_is_reported_and_the_others_apply() {
+        // When
+        let reading = read_unprefixed("['py', 'cmake:comand']", true);
+
+        // Then
+        let messages: Vec<&str> = reading.findings.iter().map(|it| &*it.message).collect();
+        assert_eq!(messages.len(), 1, "{messages:?}");
+        assert!(
+            messages[0].contains("'cmake:comand' is no type"),
+            "{messages:?}"
+        );
+        assert!(reading.model.settings.unprefixed_types.allows("py:class"));
+    }
+
+    #[test]
+    fn test_a_type_is_not_called_unknown_while_an_inventory_is_missing() {
+        // When
+        let reading = read_unprefixed("['py', 'cmake:command']", false);
+
+        // Then
+        assert_eq!(reading.findings, []);
+        assert!(reading.model.settings.unprefixed_types.allows("py:class"));
+    }
+
     #[test]
     fn test_what_the_build_would_refuse_is_reported_and_defaulted() {
         // Given
@@ -1506,8 +1620,9 @@ mod tests {
         let text = json!({"version": 1, "site": {}}).to_string();
 
         // When
-        let refused = read_bazel_manifest(Path::new("/m.json"), &text, &roots(), &disk(&[]))
-            .expect_err("version 1");
+        let refused =
+            read_bazel_manifest(Path::new("/m.json"), &text, &roots(), &disk::<&str>(&[]))
+                .expect_err("version 1");
 
         // Then
         assert_eq!(refused.code, DiagnosticCode::BazelManifestUnreadable);
@@ -1519,7 +1634,8 @@ mod tests {
         let only_a_version = json!({"version": MANIFEST_VERSION}).to_string();
         for text in ["{", &only_a_version, r#"{"site": {}}"#] {
             // When
-            let refused = read_bazel_manifest(Path::new("/m.json"), text, &roots(), &disk(&[]));
+            let refused =
+                read_bazel_manifest(Path::new("/m.json"), text, &roots(), &disk::<&str>(&[]));
 
             // Then
             assert_eq!(

@@ -32,6 +32,7 @@ mod section_numbers;
 mod special_page;
 mod term_location;
 mod term_lookup;
+mod unprefixed_types;
 
 pub use aliased_target::AliasedTarget;
 pub use ambiguous_definitions::AmbiguousDefinitions;
@@ -65,3 +66,6 @@ pub use section_numbers::DocumentNumbers;
 pub use special_page::{SEARCH_PAGE, SpecialPage};
 pub use term_location::TermLocation;
 pub use term_lookup::TermLookup;
+pub use unprefixed_types::{
+    InvalidUnprefixedEntry, UnknownUnprefixedTypes, UnprefixedEntry, UnprefixedTypes,
+};

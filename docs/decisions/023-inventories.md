@@ -2,7 +2,8 @@
 
 ## Status
 
-Accepted.
+Accepted. Section 6 amends section 4: without a prefix, a reference finds only the types
+that the site lists.
 
 ## Context
 
@@ -156,6 +157,59 @@ worker writes one, the index holds one and the AST names one. A real
 `sphinx-build` 9.1.0 output is checked in as its compatibility fixture: the
 reader loads it, and re-writing it reproduces Sphinx's body line for line.
 
+### 6. Only the listed types need no prefix (#1044)
+
+As in Sphinx, every reference that missed here used to be looked up in every inventory.
+A mistyped name could then lead to another site, and a page changed what it linked to when
+that site added a label. So the site lists what may be found without naming an inventory:
+
+```toml
+unprefixed_types = ["py", "std:label"]
+```
+
+- **It is empty by default**, and lists what is allowed, where Sphinx's
+  `intersphinx_disabled_reftypes` lists what is not. An entry is a domain or a type.
+- **The type of the entry found decides, not the role.** `:py:class:` also accepts
+  `py:exception`, and `:attr:` also `py:property`. With `py:class` listed alone,
+  `` :py:class:`ValueError` `` needs its prefix. Going by the role instead would leave
+  `:any:` and Markdown links, which ask for no type, without an answer. Sphinx filters the
+  types of a role in the same way. It has no such filter for Markdown links (see below).
+- **Step 1 of section 4 searches the listed types alone**, also for a target with a colon.
+  Step 2, `:external:`, `:external+name:` and `inv:` links search all, since there the author
+  says where to look.
+- **Listing `std:doc` lets `:any:` and Markdown links find pages, but not `:doc:`.** In Sphinx,
+  a bare `:doc:` searches the inventories once `std:doc` is not disabled. Here its target is a path
+  (ADR 057), and the list is for names. `/guide` or `index` must not mean a page of another
+  site because this one has none, so `:doc:` still takes `:external:`.
+  If an inventory has the page, the message says to write `external:doc`. Sphinx also
+  takes a prefix in `:doc:`, which would look like a path in a module here.
+- **A link found by its prefix does not show it**, as in Sphinx (`_create_element_from_result`),
+  unless the author gave it a title. One that is just the target with its prefix is taken for
+  none, and loses it, as the AST does not tell the two apart. Sphinx keeps it there.
+- **Types there are:** those of Sphinx's own domains (also `cpp`, `js` and `rst`, which only
+  `:any:` and Markdown links can find), those in a declared inventory, as extensions
+  add domains and types such as `cmake:command`, and the entity types of the
+  schema. Any other entry fails the index, and the message names what there is. `entity` alone
+  is refused.
+- **The list is in the index**, as `ProjectIndex::unprefixed_types`. The index action reads
+  `rinx.toml` anyway, so no action runs more often, and all that resolves a reference
+  calls `UnprefixedTypes::allows`.
+- **The message of a reference that lacks its prefix names both fixes**: what to write, and
+  the type to list. The pruning of section 3 goes by names and not by types, so the entry is
+  still there, and the index grows by the list alone.
+- **A plain Markdown link (`[](#dict)`) follows the list as well.** MyST-Parser looks such links up
+  by itself (`_resolve_myst_ref_intersphinx`), in every type, and never reads
+  `intersphinx_disabled_reftypes`: pages too, and even with `["*"]`. Here the reasons for the list
+  hold for a link as for a role, and one rule is easier to know than two.
+- **A Sphinx project in the editor** has no `rinx.toml`. There, a role finds every type
+  that `intersphinx_disabled_reftypes` does not name, and the message names that setting. A
+  Markdown link finds all types, as the project's own build does.
+- **`rinx init --from-sphinx` writes a list with which every link still works**, if there is an
+  `intersphinx_mapping`: what the setting leaves, or every type, `std:doc` included, for a project
+  that reads Markdown. Its roles then find types they did not find before. The report says so if
+  the project disabled more than Sphinx's default, `std:doc`. The list cannot
+  include the types of other extensions, as init reads no inventory.
+
 ## Consequences
 
 - A reference into the standard library, or any declared project, resolves,
@@ -180,7 +234,5 @@ reader loads it, and re-writing it reproduces Sphinx's body line for line.
   does not list them either. `search` is listed unless the site sets
   `search = False` (ADR-053), and `py-modindex` and `modindex` only for a site
   whose `domain_indices` enables the Python Module Index (ADR-032).
-- **`:doc:` and `:any:` do not exist**, so neither resolves externally, and no
-  equivalent of `intersphinx_disabled_reftypes` is needed yet.
 - **Version 1 inventories are refused by name**, and a body line Sphinx would
   skip is reported with its line number rather than skipped silently.

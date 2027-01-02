@@ -33,6 +33,7 @@ rinx_library(
 
 rinx_site(
     name = "sibling_site",
+    config = "rinx.toml",
     inventories = [":rinx_docs"],
     strict_links = True,
     deps = [":sibling_docs"],

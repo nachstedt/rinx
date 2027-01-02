@@ -144,6 +144,46 @@ fn test_a_downloaded_inventory_resolves_a_reference_and_hover_shows_its_address(
 }
 
 #[test]
+fn test_a_type_intersphinx_disables_is_reported_with_the_prefix() {
+    // Given
+    let conf = "extensions = ['sphinx.ext.intersphinx']\nintersphinx_mapping = {'python': ('https://docs.python.org/3/', 'python.inv')}\n";
+    let text = "Home\n====\n\n:py:class:`dict` :py:class:`python:dict` :any:`dict`\n";
+    for (name, disabled, found) in [
+        ("inventory_default", "", 0),
+        (
+            "inventory_disabled",
+            "intersphinx_disabled_reftypes = ['py:*']\n",
+            2,
+        ),
+    ] {
+        let conf = format!("{conf}{disabled}");
+        let workspace = Workspace::new(name, &[("conf.py", &conf), ("index.rst", text)]);
+        write_inventory(&workspace.root.join("python.inv"));
+        let (mut state, _) = workspace.server(false);
+        state.on_scan_event(workspace.scanned());
+        handle_notification(&mut state, workspace.open("index.rst", text));
+
+        // When
+        let messages = render_all(&mut state);
+
+        // Then
+        let shown = shown(&workspace, &messages, "index.rst");
+        assert_eq!(shown.len(), found, "{shown:?}");
+        for (_, severity, message) in shown {
+            assert_eq!(severity, Some(DiagnosticSeverity::WARNING));
+            assert!(
+                message.contains("write 'python:dict', or do not disable 'py:class'"),
+                "{message}"
+            );
+        }
+        let hover = hover_markdown(&mut state, workspace.uri("index.rst"), 3, 12);
+        assert_eq!(hover.is_some(), found == 0);
+        let hover = hover_markdown(&mut state, workspace.uri("index.rst"), 3, 30);
+        assert!(hover.is_some());
+    }
+}
+
+#[test]
 fn test_a_declined_download_leaves_a_hint_saying_why_and_nothing_in_conf_py() {
     // Given
     let (workspace, mut state, messages) = fetching_server(

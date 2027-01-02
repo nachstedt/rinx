@@ -67,6 +67,7 @@ pub use extension_profile::ExtensionProfiles;
 pub use index::{
     ChangedLink, DefinitionLocation, Definitions, IndexedDocument, LinkChange, Project,
 };
+pub(crate) use intersphinx::DEFAULT_DISABLED_REFTYPES;
 pub use inventories::Fetched;
 pub(crate) use known_items::known_items;
 pub(crate) use left_out_settings::{LeftOutSetting, SETUP};

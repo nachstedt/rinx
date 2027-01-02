@@ -2,12 +2,20 @@
 //! resolvers under `resolution/` and the role renderers under `inline/` both
 //! need a project index that links into another site.
 
-use rinx_index::{ExternalInventory, ProjectIndex};
+use rinx_entity::EntitySchema;
+use rinx_index::{ExternalInventory, ProjectIndex, UnprefixedEntry, UnprefixedTypes};
 use rinx_inventory::{EntryType, Inventory, InventoryEntry, InventoryName};
+
+/// The types `entries` list, as `unprefixed_types` in a `rinx.toml` would.
+pub(crate) fn unprefixed_types(entries: &[&str]) -> UnprefixedTypes {
+    let parse = |raw: &&str| UnprefixedEntry::try_from(raw.to_string()).unwrap();
+    let entries: Vec<UnprefixedEntry> = entries.iter().map(parse).collect();
+    UnprefixedTypes::listed(&entries, &EntitySchema::empty(), &[]).unwrap()
+}
 
 /// An index with no documents of its own and one declared inventory,
 /// `python`, published at `https://docs.python.org/3/` and listing one
-/// target of each kind a role can reach.
+/// target of each kind a role can reach, without a prefix.
 pub(crate) fn index_linking_into_python() -> ProjectIndex {
     let entry = |name: &str, entry_type: &str, uri: &str, display: Option<&str>| InventoryEntry {
         name: name.to_string(),
@@ -53,6 +61,7 @@ pub(crate) fn index_linking_into_python() -> ProjectIndex {
                 ],
             },
         )],
+        unprefixed_types: unprefixed_types(&["py", "std"]),
         ..ProjectIndex::default()
     }
 }

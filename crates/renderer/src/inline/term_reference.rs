@@ -6,7 +6,9 @@ use rinx_index::{DefinitionKey, ProjectIndex, TermLocation, TermLookup};
 
 use super::external_link::write_external_link;
 use crate::link::LinkWriter;
-use crate::resolution::{ExternalHit, TERM_ENTRY_TYPE, resolve_external, unresolved_kind};
+use crate::resolution::{
+    ExternalHit, InventoryEntryTypes, TERM_ENTRY_TYPE, resolve_external, unresolved_kind,
+};
 use crate::{BrokenLink, BrokenLinkKind, ReferenceTarget};
 
 /// Renders a glossary term reference (`:term:`). Resolves the term via the project
@@ -27,10 +29,13 @@ pub(super) fn render_inline_term_reference(
         link,
         span,
     } = reference;
-    let inner = format!(
-        "<span class=\"xref std std-term\">{}</span>",
-        html_escape::encode_text(display)
-    );
+    let inner_of = |text: &str| {
+        format!(
+            "<span class=\"xref std std-term\">{}</span>",
+            html_escape::encode_text(text)
+        )
+    };
+    let inner = inner_of(display);
     if !link {
         html.push_str(&inner);
         return;
@@ -45,7 +50,7 @@ pub(super) fn render_inline_term_reference(
             );
         }
         TermResolution::External(hit) => {
-            write_external_link(html, &hit, doc_path, &inner);
+            write_external_link(html, &hit, doc_path, &inner_of(hit.shown(display, term)));
         }
         TermResolution::Unresolved(kind) => {
             html.write_broken_link("#", inner);
@@ -94,22 +99,21 @@ fn resolve_term<'a>(
                 candidates: names.iter().map(|name| name.as_str().to_string()).collect(),
             })
         }
-        TermLookup::Missing => resolve_external(
-            &index.external_inventories,
-            &[TERM_ENTRY_TYPE.to_string()],
-            term,
-            inventory,
-        )
-        .map_or_else(
-            || {
-                TermResolution::Unresolved(unresolved_kind(
-                    inventory,
-                    &index.external_inventories,
-                    BrokenLinkKind::TermReference,
-                ))
-            },
-            TermResolution::External,
-        ),
+        TermLookup::Missing => {
+            let entry_types = InventoryEntryTypes::only(TERM_ENTRY_TYPE);
+            resolve_external(index, &entry_types, term, inventory).map_or_else(
+                || {
+                    TermResolution::Unresolved(unresolved_kind(
+                        index,
+                        &entry_types,
+                        term,
+                        inventory,
+                        BrokenLinkKind::TermReference,
+                    ))
+                },
+                TermResolution::External,
+            )
+        }
     }
 }
 

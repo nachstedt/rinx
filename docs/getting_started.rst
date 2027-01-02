@@ -149,7 +149,9 @@ documents actually use:
   show (``images``) and link (``downloads``), and ``diagrams = True`` when one
   draws a diagram.
 - ``rinx.toml``, with the project's name, version, root document and the
-  other site settings ``conf.py`` sets.
+  other site settings ``conf.py`` sets. With an ``intersphinx_mapping``, also the
+  types a reference finds in an inventory without a prefix (see
+  :ref:`unprefixed-types`).
 - ``rst_prolog.txt`` and ``rst_epilog.txt``, when ``conf.py`` sets them (without
   ``.txt`` if that is a ``source_suffix``).
 - ``rinx_parser.toml``, when ``conf.py`` turns ``smartquotes`` or

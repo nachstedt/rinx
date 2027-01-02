@@ -18,7 +18,7 @@ use std::sync::Arc;
 use rinx_analyzer::{IndexSettings, duplicate_docname};
 use rinx_ast::{Diagnostic, Domain, ResolvedLanguage, SiteModule, SourceFormat, normalize_path};
 use rinx_entity::{EntitySchema, ImportKey};
-use rinx_index::DomainIndex;
+use rinx_index::{DomainIndex, UnprefixedTypes};
 use rinx_parser::{DefaultRole, ParserConfig};
 use rinx_renderer::config::{SiteConfig, SiteLanguage};
 use unicode_normalization::UnicodeNormalization;
@@ -281,6 +281,10 @@ pub struct ProjectSettings {
     pub strict_links: bool,
     /// The other sites the project links into — `intersphinx_mapping`.
     pub intersphinx: IntersphinxSettings,
+    /// The types a reference finds there without naming the site — a
+    /// `rinx_site`'s `unprefixed_types`, or all that
+    /// `intersphinx_disabled_reftypes` leaves.
+    pub unprefixed_types: UnprefixedTypes,
     /// The domain index pages the site writes, which `:ref:` may name — a
     /// `rinx_site`'s `domain_indices`; none otherwise.
     pub domain_indices: BTreeSet<DomainIndex>,
@@ -321,6 +325,7 @@ impl Default for ProjectSettings {
             strictness: Strictness::default(),
             strict_links: false,
             intersphinx: IntersphinxSettings::default(),
+            unprefixed_types: UnprefixedTypes::default(),
             domain_indices: BTreeSet::new(),
             search: true,
             config_files: Vec::new(),

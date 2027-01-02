@@ -26,15 +26,15 @@ pub(super) fn write_external_link(
 mod tests {
     use super::*;
     use crate::link::LinkState;
-    use crate::resolution::resolve_external;
+    use crate::resolution::{InventoryEntryTypes, resolve_external};
 
     #[test]
     fn test_write_external_link_carries_href_classes_and_tooltip() {
         // Given
         let index = crate::test_support::index_linking_into_python();
         let hit = resolve_external(
-            &index.external_inventories,
-            &["py:class".to_string()],
+            &index,
+            &InventoryEntryTypes::only("py:class"),
             "dict",
             &rinx_ast::InventorySelector::Any,
         )

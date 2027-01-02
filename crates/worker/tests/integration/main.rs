@@ -27,6 +27,7 @@ mod glossary_general_index;
 mod glossary_term_ids;
 mod glossary_term_markup;
 mod inline_targets;
+mod inventory_prefix;
 mod link_in_link;
 mod lsp;
 mod lsp_client;

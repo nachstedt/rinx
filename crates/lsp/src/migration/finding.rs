@@ -61,6 +61,14 @@ pub enum MigrationFinding {
     /// a pinned `rinx_inventory` the migration cannot write without
     /// fetching it.
     Inventory { name: String, base_url: String },
+    /// Types that `intersphinx_disabled_reftypes` keeps from roles alone, as
+    /// Markdown links find them in Sphinx too, where the written
+    /// `unprefixed_types` is one list for both.
+    EnabledTypes {
+        types: Vec<String>,
+        path: PathBuf,
+        line: Option<u32>,
+    },
     /// A file a document reads, shows or links that lies outside `conf.py`'s
     /// directory, or that it names by a path leading out of it, so that no path
     /// in the package can name it.
@@ -130,6 +138,18 @@ fn outside_message(path: &Path, label: Option<&ExportedFile>) -> String {
              document"
         ),
     }
+}
+
+/// That roles find `types` in the written site, which the `conf.py` at `place`
+/// disables for them.
+fn enabled_types(types: &[String], place: &str) -> String {
+    format!(
+        "{place}: `intersphinx_disabled_reftypes` has '{}', but Markdown links find these types \
+         in Sphinx as well, so they are in `unprefixed_types` in rinx.toml, which is for roles \
+         too: roles now find them without the inventory's name; take out of that list what no \
+         link needs",
+        types.join("', '")
+    )
 }
 
 /// How many documents a message names before it only counts them.
@@ -215,6 +235,7 @@ impl MigrationFinding {
                 "intersphinx inventory `{name}` is not migrated; declare it as a pinned \
                  rinx_inventory for {base_url} in the site's `inventories`"
             ),
+            Self::EnabledTypes { types, path, line } => enabled_types(types, &place(path, *line)),
             Self::OutsideSourceRoot { path, label } => outside_message(path, label.as_ref()),
             Self::MissingFile { path } => {
                 format!("{} does not exist, so it is not declared", path.display())
@@ -413,6 +434,17 @@ mod tests {
             }
             .message()
             .starts_with("/x/conf.py:2: `version`")
+        );
+        assert!(
+            MigrationFinding::EnabledTypes {
+                types: vec!["py:*".to_string(), "std:term".to_string()],
+                path: PathBuf::from("/x/conf.py"),
+                line: Some(2),
+            }
+            .message()
+            .starts_with(
+                "/x/conf.py:2: `intersphinx_disabled_reftypes` has 'py:*', 'std:term', but"
+            )
         );
         assert!(
             MigrationFinding::UnreadSetting {

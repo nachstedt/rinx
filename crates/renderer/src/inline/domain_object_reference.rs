@@ -12,7 +12,9 @@ use rinx_index::DefinitionKey;
 
 use super::external_link::write_external_link;
 use crate::link::LinkWriter;
-use crate::resolution::{DomainObjectResolution, DomainObjectResolver, unresolved_kind};
+use crate::resolution::{
+    DomainObjectResolution, DomainObjectResolver, external_entry_types, unresolved_kind,
+};
 use crate::{BrokenLink, BrokenLinkKind, ObjectTypeMismatch, ReferenceTarget};
 
 /// The fields of `InlineNode::DomainObjectReference` needed to render it,
@@ -76,12 +78,15 @@ pub(super) fn render_inline_domain_object_reference(
         span,
         inventory,
     } = obj_ref;
-    let display_escaped = html_escape::encode_text(display);
-    let domain_str = object_type.domain().as_str();
-    let objtype_str = object_type.as_str();
-    let literal = format!(
-        "<code class=\"xref {domain_str} {objtype_str} docutils literal\">{display_escaped}</code>"
-    );
+    let literal_of = |text: &str| {
+        format!(
+            "<code class=\"xref {} {} docutils literal\">{}</code>",
+            object_type.domain().as_str(),
+            object_type.as_str(),
+            html_escape::encode_text(text)
+        )
+    };
+    let literal = literal_of(display);
 
     if !link {
         html.push_str(&literal);
@@ -121,7 +126,7 @@ pub(super) fn render_inline_domain_object_reference(
             );
         }
         DomainObjectResolution::External(hit) => {
-            write_external_link(html, &hit, doc_path, &literal);
+            write_external_link(html, &hit, doc_path, &literal_of(hit.shown(display, name)));
         }
         DomainObjectResolution::Ambiguous { candidates } => {
             render_unresolved(BrokenLinkKind::AmbiguousDomainObjectReference {
@@ -134,8 +139,10 @@ pub(super) fn render_inline_domain_object_reference(
         }
         DomainObjectResolution::NotFound => {
             render_unresolved(unresolved_kind(
+                resolver.index(),
+                &external_entry_types(object_type),
+                name,
                 inventory,
-                resolver.external_inventories(),
                 BrokenLinkKind::DomainObjectReference {
                     object_type,
                     case_variants: resolver.case_variants(

@@ -1,7 +1,7 @@
 //! Which listings of the inventories a Markdown link means:
 //! `inv:key:domain:type#name`.
 
-use std::fmt;
+use std::fmt::{self, Write as _};
 
 use serde::{Deserialize, Serialize};
 
@@ -43,11 +43,33 @@ impl InventoryFilter {
     pub fn for_listing(inventory: &str, entry_type: &str, name: &str) -> Self {
         let (domain, object_type) = entry_type.split_once(':').unwrap_or((entry_type, ""));
         Self {
-            inventory: Some(escape(inventory)),
-            domain: Some(escape(domain)),
-            object_type: Some(escape(object_type)),
-            name: escape(name),
+            inventory: Some(escape(inventory, &['#'])),
+            domain: Some(escape(domain, &['#'])),
+            // Only `rst:directive:option` of Sphinx's types has a second `:`.
+            object_type: Some(escape(object_type, &['#', ':'])),
+            name: escape(name, &[]),
         }
+    }
+
+    /// The destination of the link that asks for this, as it is written in a
+    /// Markdown file: with each character encoded that would end it or change
+    /// its meaning there.
+    #[must_use]
+    pub fn destination(&self) -> String {
+        let text = self.to_string();
+        let mut written = String::with_capacity(text.len());
+        for (at, character) in text.char_indices() {
+            match character {
+                // The `;` of a character reference, as in `&lt;`.
+                '&' if text[at..].contains(';') => written.push_str(r"\&"),
+                '\\' | '<' | '>' | '(' | ')' | '"' | '`' => percent_encode(character, &mut written),
+                _ if character.is_whitespace() || character.is_control() => {
+                    percent_encode(character, &mut written);
+                }
+                _ => written.push(character),
+            }
+        }
+        written
     }
 
     /// This filter, ready to compare many listings with.
@@ -79,9 +101,20 @@ impl fmt::Display for InventoryFilter {
     }
 }
 
-/// `text` as a pattern that matches just that.
-fn escape(text: &str) -> String {
-    text.replace('*', "\\*")
+/// `text` as a pattern that matches just that — but for the characters of
+/// `separators`, which cannot be written there, and for `%`, which reaches a
+/// filter from no link: any text matches in their place.
+fn escape(text: &str, separators: &[char]) -> String {
+    let unwritable = |character: char| character == '%' || separators.contains(&character);
+    text.replace('*', "\\*").replace(unwritable, "*")
+}
+
+/// Adds the percent-encoding of `character` to `written`.
+fn percent_encode(character: char, written: &mut String) {
+    for byte in character.encode_utf8(&mut [0; 4]).bytes() {
+        // Writing to a String never fails.
+        let _ = write!(written, "%{byte:02X}");
+    }
 }
 
 /// An [`InventoryFilter`] whose patterns are read.
@@ -248,6 +281,43 @@ mod tests {
         assert_eq!(filter.matcher().literal_name(), Some("a*b"));
         assert!(filter.matcher().matches_name("a*b"));
         assert!(!filter.matcher().matches_name("aXb"));
+    }
+
+    #[test]
+    fn test_the_destination_for_a_listing_can_be_written_in_a_link() {
+        // Given
+        let listings = [
+            ("c:member", "a*b", "inv:key:c:member#a%5C*b"),
+            ("std:label", "My (é)", "inv:key:std:label#My%20%28é%29"),
+            ("std:label", "a&lt;", r"inv:key:std:label#a\&lt;"),
+            ("std:label", "a&b", "inv:key:std:label#a&b"),
+            (
+                "rst:directive:option",
+                "a:b",
+                "inv:key:rst:directive*option#a:b",
+            ),
+        ];
+
+        for (entry_type, name, expected) in listings {
+            // When
+            let filter = InventoryFilter::for_listing("key", entry_type, name);
+
+            // Then
+            assert_eq!(filter.destination(), expected);
+            let matcher = filter.matcher();
+            assert!(matcher.matches_type(entry_type) && matcher.matches_name(name));
+        }
+    }
+
+    #[test]
+    fn test_a_listing_is_asked_for_with_a_wildcard_for_what_no_link_can_write() {
+        // Given / When
+        let filter = InventoryFilter::for_listing("k#y", "std:label", "100%");
+
+        // Then
+        assert_eq!(filter.destination(), "inv:k*y:std:label#100*");
+        assert!(filter.matcher().matches_inventory("k#y"));
+        assert!(filter.matcher().matches_name("100%"));
     }
 
     #[test]

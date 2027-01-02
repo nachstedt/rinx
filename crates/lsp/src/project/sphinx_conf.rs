@@ -28,6 +28,7 @@
 use rinx_ast::{
     Diagnostic, DiagnosticCode, Domain, Position, ResolvedLanguage, SourceFormat, Span,
 };
+use rinx_index::UnprefixedTypes;
 use rinx_parser::{
     DefaultRole, MystConfig, MystSetting, MystSettingValue, ParseCtx, ParserConfig,
     RejectParseFiles, is_refused_myst_default, myst_setting_names, read_myst_settings,
@@ -47,7 +48,9 @@ use super::conf_facts::read_conf_facts;
 use super::strictness::EXTLINKS_EXTENSION;
 
 use super::exclusion::{Exclusion, INCLUDE_EVERYTHING};
-use super::intersphinx::{DEFAULT_CACHE_LIMIT_DAYS, IntersphinxSettings, read_mapping};
+use super::intersphinx::{
+    DEFAULT_CACHE_LIMIT_DAYS, DEFAULT_DISABLED_REFTYPES, IntersphinxSettings, read_mapping,
+};
 use super::known_items::known_items;
 use super::model::{ParseSettings, ProjectSettings, Splice};
 use super::myst_conf::{
@@ -415,6 +418,7 @@ impl<'a> Reader<'a> {
                 .unwrap_or(defaults.highlight_language),
             language: self.language().unwrap_or(defaults.language),
             intersphinx: self.intersphinx(extensions),
+            unprefixed_types: self.unprefixed_types(extensions),
             strictness: Strictness::legacy(extensions).with_extlinks(self.extlinks(extensions)),
             ..defaults
         };
@@ -1024,10 +1028,37 @@ impl<'a> Reader<'a> {
         None
     }
 
+    fn uses_intersphinx(&self, extensions: &[String]) -> bool {
+        self.uses_extension(extensions, &[INTERSPHINX], &["intersphinx_mapping"])
+    }
+
+    /// What `intersphinx_disabled_reftypes` leaves — read under the same
+    /// condition as the mapping.
+    fn unprefixed_types(&mut self, extensions: &[String]) -> UnprefixedTypes {
+        if !self.uses_intersphinx(extensions) {
+            return UnprefixedTypes::default();
+        }
+        let name = "intersphinx_disabled_reftypes";
+        let disabled = self
+            .readable(name, &AssumedEntries::default())
+            .and_then(|value| {
+                let mut value = value.into_owned();
+                // Sphinx takes a set here as well.
+                if let ValueKind::Set(items) = value.kind {
+                    value.kind = ValueKind::List(items);
+                }
+                self.strings_in(&value, name)
+            });
+        match disabled {
+            Some(disabled) => UnprefixedTypes::not_disabled(&disabled),
+            None => UnprefixedTypes::not_disabled(DEFAULT_DISABLED_REFTYPES),
+        }
+    }
+
     /// `intersphinx_mapping` and `intersphinx_cache_limit` — read only when the
     /// project uses intersphinx, as Sphinx ignores them otherwise.
     fn intersphinx(&mut self, extensions: &[String]) -> IntersphinxSettings {
-        if !self.uses_extension(extensions, &[INTERSPHINX], &["intersphinx_mapping"]) {
+        if !self.uses_intersphinx(extensions) {
             return IntersphinxSettings::default();
         }
         let entries = match self.readable("intersphinx_mapping", &AssumedEntries::default()) {
@@ -1531,6 +1562,36 @@ extlinks = {1: ('u', 'c'), 'pypi': ('u', 'c')}
         assert_eq!(findings(text), [("conf.invalid-value", 2)]);
         assert_eq!(findings(keyed), [("conf.invalid-value", 2)]);
         assert!(extlinks_defines(&settings(keyed), "pypi"));
+    }
+
+    #[test]
+    fn test_read_sphinx_conf_allows_the_types_intersphinx_does_not_disable() {
+        // Given
+        let allowed = |setting: &str| {
+            let extensions = "extensions = ['sphinx.ext.intersphinx']";
+            let types = settings(&format!("{extensions}\n{setting}\n")).unprefixed_types;
+            ["std:doc", "std:label", "py:class"].map(|it| types.allows(it))
+        };
+
+        // When / Then
+        assert_eq!(allowed(""), [false, true, true]);
+        assert_eq!(
+            allowed("intersphinx_disabled_reftypes = []"),
+            [true, true, true]
+        );
+        assert_eq!(
+            allowed("intersphinx_disabled_reftypes = ['py:*', 'std:label']"),
+            [true, false, false]
+        );
+        assert_eq!(
+            allowed("intersphinx_disabled_reftypes = {'*'}"),
+            [false, false, false]
+        );
+        // What it says cannot be read, so Sphinx's default is assumed.
+        assert_eq!(
+            allowed("intersphinx_disabled_reftypes = types()"),
+            [false, true, true]
+        );
     }
 
     #[test]

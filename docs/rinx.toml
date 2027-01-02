@@ -11,6 +11,11 @@ numfig = true
 # `tools.ladder` under "l". See features/domains/python_modules.rst.
 modindex_common_prefix = ["tools."]
 
+# What needs no `python:` in front to be found in the inventories this site
+# links into. C is left out, so its functions do. See
+# features/links/intersphinx/index.rst.
+unprefixed_types = ["py", "std:cmdoption", "std:label", "std:term"]
+
 # Named PlantUML preambles a diagram may ask for with `:config:`. The text of a
 # preamble, not a path to one, which would not survive a sandboxed build
 # relocating the file (see decisions/001-template-system.md).

@@ -8,7 +8,7 @@ use rinx_renderer::config;
 use std::collections::BTreeSet;
 use std::fs;
 
-use rinx_index::{DomainIndex, ExternalInventory};
+use rinx_index::{DomainIndex, ExternalInventory, UnprefixedEntry, UnprefixedTypes};
 use rinx_inventory::{InventoryName, MalformedLine, read_inventory};
 
 use super::artifact_json::read_artifact;
@@ -33,6 +33,8 @@ pub(super) struct IndexedProject {
 #[derive(Default)]
 pub(super) struct SiteInputs {
     pub external_inventories: Vec<ExternalInventory>,
+    /// The types a reference finds in those without a prefix, as configured.
+    pub unprefixed_types: Vec<UnprefixedEntry>,
     pub domain_indices: BTreeSet<DomainIndex>,
     /// Whether the site has a search.
     pub search: bool,
@@ -63,6 +65,10 @@ pub(super) fn process_index(
     let filters = written_inventory_filters(&docs);
     build.index.domain_indices = site.domain_indices;
     build.index.search = site.search;
+    // Before the inventories lose what no document names, as their types are
+    // among those that may be listed.
+    build.index.unprefixed_types =
+        UnprefixedTypes::listed(&site.unprefixed_types, schema, &site.external_inventories)?;
     build.index.external_inventories = site
         .external_inventories
         .into_iter()
@@ -182,6 +188,7 @@ pub(crate) fn cmd_index(args: &[String]) -> Result<()> {
         &schema,
         SiteInputs {
             external_inventories,
+            unprefixed_types: site_config.unprefixed_types,
             domain_indices: read_domain_indices(args)?,
             search: args.iter().any(|arg| arg == "--search"),
             downloads: flag_groups(args, "--download", 1)?
@@ -582,6 +589,47 @@ mod tests {
         // Then
         let index: rinx_index::ProjectIndex = serde_json::from_str(&indexed.json).unwrap();
         assert_eq!(index.external_inventories.len(), 1);
+    }
+
+    /// The inputs of a site that lists `unprefixed` and links into Python.
+    fn listing(unprefixed: &[&str]) -> SiteInputs {
+        let (external_inventories, _) =
+            read_external_inventories(vec![declared("python")]).unwrap();
+        let entry = |raw: &&str| UnprefixedEntry::try_from((*raw).to_string()).unwrap();
+        SiteInputs {
+            external_inventories,
+            unprefixed_types: unprefixed.iter().map(entry).collect(),
+            ..SiteInputs::default()
+        }
+    }
+
+    #[test]
+    fn test_process_index_keeps_what_a_reference_lacking_its_prefix_named() {
+        // Given
+        let doc = linking_json(&[r#"{"name":"dict"}"#]);
+
+        // When
+        let [unlisted, listed] =
+            [&[][..], &["py"]].map(|types| index_with(std::slice::from_ref(&doc), listing(types)));
+
+        // Then — a render says that `dict` is there, as the type to list
+        let inventory = &unlisted.external_inventories[0];
+        assert!(inventory.lookup("py:class", "dict").is_some());
+        assert_eq!(listed.external_inventories, unlisted.external_inventories);
+        assert!(listed.unprefixed_types.allows("py:class"));
+        assert!(!unlisted.unprefixed_types.allows("py:class"));
+    }
+
+    #[test]
+    fn test_process_index_refuses_a_type_that_there_is_not() {
+        // When
+        let settings = analyzer::IndexSettings::new("index");
+        let schema = EntitySchema::empty();
+        let refused = process_index(&[], &settings, &schema, listing(&["py", "entity:req"]));
+
+        // Then
+        let error = refused.err().expect("an error").to_string();
+        assert!(error.contains("unprefixed_types: 'entity:req'"), "{error}");
     }
 
     #[test]

@@ -24,6 +24,8 @@ pub(crate) struct SiteSettings {
     pub pep_base_url: Option<PepBaseUrl>,
     pub rfc_base_url: Option<RfcBaseUrl>,
     pub modindex_common_prefix: Vec<String>,
+    /// The types a reference finds in an inventory without a prefix.
+    pub unprefixed_types: Vec<String>,
 }
 
 /// Sphinx's, and rinx's, default root document.
@@ -76,6 +78,12 @@ impl SiteSettings {
                 Value::from(self.modindex_common_prefix.clone()),
             );
         }
+        if !self.unprefixed_types.is_empty() {
+            set(
+                "unprefixed_types",
+                Value::from(self.unprefixed_types.clone()),
+            );
+        }
         format!(
             "# Written by `rinx init --from-sphinx` from conf.py: the site's metadata.\n{}",
             toml::to_string(&table).unwrap_or_default()
@@ -100,6 +108,7 @@ mod tests {
             pep_base_url: None,
             rfc_base_url: None,
             modindex_common_prefix: Vec::new(),
+            unprefixed_types: Vec::new(),
         }
     }
 
@@ -129,6 +138,7 @@ mod tests {
             pep_base_url: Some(PepBaseUrl::parse("https://peps.example.org/").unwrap()),
             rfc_base_url: Some(RfcBaseUrl::parse("https://rfc.example.org/").unwrap()),
             modindex_common_prefix: vec!["email.".to_string()],
+            unprefixed_types: vec!["py".to_string(), "std:label".to_string()],
         };
 
         // When
@@ -145,6 +155,8 @@ mod tests {
         assert_eq!(config.pep_base_url.as_str(), "https://peps.example.org/");
         assert_eq!(config.rfc_base_url.as_str(), "https://rfc.example.org/");
         assert_eq!(config.modindex_common_prefix, ["email."]);
+        let unprefixed = config.unprefixed_types.iter().map(ToString::to_string);
+        assert_eq!(unprefixed.collect::<Vec<_>>(), ["py", "std:label"]);
     }
 
     #[test]

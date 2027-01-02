@@ -3,7 +3,7 @@ use crate::{
     AliasedTarget, DefinitionKey, DocumentNumbers, DocumentOutline, DocumentToctree, DomainIndex,
     ElementNumbers, EntityFieldHistory, EntityRecord, EntityUpdateRecord, EquationLocation,
     ExternalInventory, GenIndexEntry, GenIndexRedirect, LinkedHeading, ModuleEntry, NumberingStep,
-    NumrefTarget, TermLocation,
+    NumrefTarget, TermLocation, UnprefixedTypes,
 };
 use rinx_ast::{
     AttributeValue, EntityId, ObjectName, ObjectType, SectnumOptions, SiteModule, TargetName,
@@ -238,6 +238,11 @@ pub struct ProjectIndex {
     /// merged.
     #[serde(default)]
     pub external_inventories: Vec<ExternalInventory>,
+    /// The types a reference finds in those without naming one (the site's
+    /// `unprefixed_types`). A build input like `external_inventories`, set once
+    /// when the index is built and never merged.
+    #[serde(default, skip_serializing_if = "UnprefixedTypes::is_default")]
+    pub unprefixed_types: UnprefixedTypes,
     /// The domain index pages the site writes (`rinx_site`'s
     /// `domain_indices`). A build input like `external_inventories`, set once
     /// when the index is built and never merged.
@@ -494,7 +499,7 @@ impl ProjectIndex {
         // root_documents, page_order, section_numbers, element_numbers,
         // entity_backlinks, entity_update_history and title_headings are built globally
         // from the whole graph, so they are recomputed rather than merged;
-        // external_inventories, domain_indices, search and linked_files depend on
+        // external_inventories, unprefixed_types, domain_indices, search and linked_files depend on
         // build inputs no document contributes to, so they are kept as they are
     }
 
@@ -1002,6 +1007,7 @@ mod tests {
                 "https://docs.python.org/3/".to_string(),
                 rinx_inventory::Inventory::default(),
             )],
+            unprefixed_types: UnprefixedTypes::not_disabled(&["std:doc"]),
             ..ProjectIndex::default()
         };
         let fresh = ProjectIndex::default();
@@ -1011,6 +1017,7 @@ mod tests {
 
         // Then
         assert_eq!(stale.external_inventories.len(), 1);
+        assert!(stale.unprefixed_types.allows("py:class"));
     }
 
     #[test]

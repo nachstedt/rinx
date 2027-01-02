@@ -43,6 +43,7 @@ rinx_inventory = rule(
 Declares a Sphinx inventory (`objects.inv`) a rinx_site may link into.
 
 List it in the site's `inventories`; the site's index action reads it, and a
-reference no document of the site defines is then resolved against it.
+reference names it with a prefix (`python:dict`). Types listed in
+`unprefixed_types` in the site's `rinx.toml` are found without one.
 """,
 )

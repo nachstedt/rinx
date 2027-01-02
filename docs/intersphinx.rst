@@ -54,30 +54,112 @@ The target's name is the inventory's name in documents (Sphinx's
 Writing references
 ------------------
 
-Nothing has to change: a role searches this site first and then every declared
-inventory, in the order ``inventories`` lists them. The one exception is
-``doc``, which — as in Sphinx, whose ``intersphinx_disabled_reftypes`` leaves
-``std:doc`` out by default — searches the inventories only when written with
-the ``external`` prefix below.
+Write the inventory's name in front of the target. This works for every role
+that an inventory has targets for, except ``:doc:``, which takes
+``:external:doc:`` instead (see :ref:`below <external-role>`):
 
 .. markup-example::
    :no-result:
 
    .. rst-example::
 
-      :py:class:`dict`, :func:`len`, :term:`bytecode`, :option:`-O`
-      :ref:`tut-intro`                  — shows the title Python gives the label
-      :ref:`the tutorial <tut-intro>`   — an explicit title still wins
-      :any:`dict`                       — any entry type; the first inventory listing it wins
+      :py:class:`python:dict`, :term:`python:bytecode`, :option:`python:-O`
+      :ref:`python:tut-intro`                  — shows the title Python gives the label
+      :ref:`the tutorial <python:tut-intro>`   — an explicit title still wins
+      :any:`python:dict`                       — any entry type
 
    .. myst-example::
 
-      {py:class}`dict`, {func}`len`, {term}`bytecode`, {option}`-O`
-      {ref}`tut-intro`                  — shows the title Python gives the label
-      {ref}`the tutorial <tut-intro>`   — an explicit title still wins
-      {any}`dict`                       — any entry type; the first inventory listing it wins
+      {py:class}`python:dict`, {term}`python:bytecode`, {option}`python:-O`
+      {ref}`python:tut-intro`                  — shows the title Python gives the label
+      {ref}`the tutorial <python:tut-intro>`   — an explicit title still wins
+      {any}`python:dict`                       — any entry type
+
+The link does not show the prefix: the first one reads ``dict``.
 
 Markdown can also link with ``inv:``, see :ref:`markdown-links`.
+
+.. _unprefixed-types:
+
+Without a prefix
+~~~~~~~~~~~~~~~~
+
+For some types the prefix is only in the way. List them as ``unprefixed_types``
+in the site's :ref:`rinx.toml <site-config>`:
+
+.. code-block:: toml
+
+   unprefixed_types = ["py", "std:term"]
+
+Now ``:py:class:`dict``` and ``:term:`bytecode``` lead to Python's documentation,
+unless this site has such a class or term, which always comes first. Of several
+inventories, the first one in ``inventories`` that has the target wins.
+``:ref:`` still needs the prefix.
+
+An entry is a whole domain or a single type, spelled as an inventory spells it:
+
+.. list-table::
+   :header-rows: 1
+
+   * - Entry
+     - What needs no prefix
+   * - ``py``
+     - Everything from Python: ``py:class``, ``py:function``, ``py:module``, …
+   * - ``py:class``
+     - Python classes. ``:py:class:`` also finds exceptions, which are
+       ``py:exception``: the type of what is found counts, not the role.
+   * - ``c``, ``cpp``, ``js``, ``rst``
+     - Everything from these domains. rinx has no roles for the last three, but
+       ``:any:`` and Markdown links find their targets.
+   * - ``std:label``
+     - Labels, for ``:ref:``
+   * - ``std:term``
+     - Glossary terms, for ``:term:``
+   * - ``std:cmdoption``
+     - Command line options, for ``:option:``
+   * - ``std:envvar``, ``std:confval``, ``std:token``
+     - Other things that ``:any:`` finds
+   * - ``std:doc``
+     - Pages, for ``:any:`` and Markdown links. ``:doc:`` names a page by its
+       path and never leaves this site without ``external``.
+   * - ``cmake:command``, ``cmake``
+     - A type or a domain that an extension of Sphinx adds, if one of the
+       ``inventories`` has it
+   * - ``entity:req``
+     - An entity type of the site's ``entity_schema``, one by one; ``entity``
+       alone is an error. This has no effect yet, since entity roles do not
+       search inventories.
+
+The list is empty by default, and an entry that names nothing fails the build.
+``:any:`` and a plain Markdown link, such as ``[](#dict)``, search the listed
+types alone. So a name you mistyped does not lead to another site by chance, and
+what a page links to does not change because that site added a label.
+
+.. tip::
+
+   In Sphinx, everything but pages needs no prefix. This line does the same for
+   its own domains:
+
+   .. code-block:: toml
+
+      unprefixed_types = ["c", "cpp", "js", "py", "rst", "std:cmdoption", "std:confval", "std:envvar", "std:label", "std:term", "std:token"]
+
+   ``rinx init --from-sphinx`` writes the list for a project with an
+   ``intersphinx_mapping``, without the types in its
+   ``intersphinx_disabled_reftypes``. If the project reads Markdown, the list has
+   every type, since links such as ``[](#dict)`` do not follow that setting in
+   Sphinx. Add those that other extensions define.
+
+If a reference lacks its prefix, the warning names both ways to fix it:
+
+.. code-block:: text
+
+   warning: index.rst:4:5: link.broken-ref: broken ref 'tut-intro' (the inventory 'python' has it as std:label: write 'python:tut-intro', or add 'std:label' to unprefixed_types in rinx.toml)
+
+.. _external-role:
+
+Choosing where to search
+~~~~~~~~~~~~~~~~~~~~~~~~
 
 To pick an inventory, or to skip this site, as in Sphinx:
 
@@ -87,14 +169,14 @@ To pick an inventory, or to skip this site, as in Sphinx:
    .. rst-example::
 
       :ref:`python:tut-intro`             — a `name:` prefix, tried after the target as written
-      :external:py:class:`dict`           — any inventory, never this site
+      :external:py:class:`dict`           — any inventory and type, never this site
       :external+python:ref:`tut-intro`    — the `python` inventory only
       :external:doc:`tutorial/index`      — a page, named as the inventory lists it
 
    .. myst-example::
 
       {ref}`python:tut-intro`             — a `name:` prefix, tried after the target as written
-      {external:py:class}`dict`           — any inventory, never this site
+      {external:py:class}`dict`           — any inventory and type, never this site
       {external+python:ref}`tut-intro`    — the `python` inventory only
       {external:doc}`tutorial/index`      — a page, named as the inventory lists it
 
@@ -110,6 +192,7 @@ written on, and without a leading ``/``.
      - Meaning
    * - ``link.broken-ref``, ``link.broken-object``, …
      - Found neither here nor in any inventory searched — the role's usual code.
+       Also for a target that lacks its prefix.
    * - ``link.unknown-inventory``
      - ``external+name`` names an inventory the site does not declare.
 
