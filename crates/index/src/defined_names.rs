@@ -64,7 +64,7 @@ pub struct DefinedNames {
     /// Where each glossary term is defined, by its name as its glossary
     /// spells it: Sphinx's inventory, general index and first lookup keep the
     /// case. A `:term:` may be written in another, so look one up through
-    /// [`crate::NamesView::find_term`].
+    /// [`crate::SearchStep::find_term`].
     #[serde(default)]
     pub glossary_terms: BTreeMap<TermName, TermLocation>,
     /// Maps a domain object's qualified name (e.g. `xmlrpc.client.fault`) to
@@ -126,23 +126,6 @@ impl DefinedNames {
         self.target_anchors
             .get(name)
             .map_or(name.as_str(), String::as_str)
-    }
-
-    /// Takes the labels, with all that is known of them, and leaves the rest.
-    pub(crate) fn take_labels(&mut self) -> Self {
-        let contested = std::mem::take(&mut self.ambiguous_definitions.targets);
-        Self {
-            targets: std::mem::take(&mut self.targets),
-            target_titles: std::mem::take(&mut self.target_titles),
-            target_anchors: std::mem::take(&mut self.target_anchors),
-            target_aliases: std::mem::take(&mut self.target_aliases),
-            numref_targets: std::mem::take(&mut self.numref_targets),
-            ambiguous_definitions: AmbiguousDefinitions {
-                targets: contested,
-                ..AmbiguousDefinitions::default()
-            },
-            ..Self::default()
-        }
     }
 
     /// Merges the names that more documents of the namespace define.

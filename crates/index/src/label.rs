@@ -1,5 +1,4 @@
-//! Labels — what a `:ref:` may name — and the search for one across the
-//! namespaces of a site.
+//! Labels: what a `:ref:` may name.
 
 use std::collections::BTreeSet;
 
@@ -42,7 +41,7 @@ impl std::fmt::Debug for Label<'_> {
 
 impl<'a> Label<'a> {
     /// The label `name` of `names`, unless they define none or contest it.
-    fn defined_in(
+    pub(crate) fn defined_in(
         index: &'a ProjectIndex,
         names: &'a DefinedNames,
         name: &TargetName,
@@ -142,54 +141,10 @@ impl<'a> Label<'a> {
     /// the two are one thing.
     #[must_use]
     pub fn equation(self) -> Option<&'a EquationLocation> {
-        let equations = &self.index.names_shared_by_site().equations;
-        equations
+        self.names
+            .equations
             .get(self.name)
             .filter(|equation| equation.is_labelled_by_name && equation.doc_path == self.doc_path)
-    }
-}
-
-/// What a name finds among the labels of some namespaces.
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub enum LabelLookup<'a> {
-    Defined(Label<'a>),
-    /// It is defined more than once, by these documents.
-    Contested(BTreeSet<&'a str>),
-    Missing,
-}
-
-impl<'a> LabelLookup<'a> {
-    /// What `name` finds in all of `namespaces` together. It does not depend on
-    /// their order.
-    fn among(
-        index: &'a ProjectIndex,
-        namespaces: impl Iterator<Item = &'a DefinedNames>,
-        name: &TargetName,
-    ) -> Self {
-        let mut defined = Vec::new();
-        let mut contested = BTreeSet::new();
-        for names in namespaces {
-            defined.extend(Label::defined_in(index, names, name));
-            let claimants = names.ambiguous_definitions.targets.get(name);
-            contested.extend(claimants.into_iter().flatten().map(String::as_str));
-        }
-        match defined.as_slice() {
-            [] if contested.is_empty() => Self::Missing,
-            [label] if contested.is_empty() => Self::Defined(*label),
-            _ => {
-                contested.extend(defined.into_iter().map(Label::doc_path));
-                Self::Contested(contested)
-            }
-        }
-    }
-
-    /// The label, if there is exactly one.
-    #[must_use]
-    pub fn defined(self) -> Option<Label<'a>> {
-        match self {
-            Self::Defined(label) => Some(label),
-            Self::Contested(_) | Self::Missing => None,
-        }
     }
 }
 
@@ -219,46 +174,6 @@ impl<'a> NamesView<'a> {
         self.own.ambiguous_definitions.targets.iter()
     }
 
-    /// What a reference to the label `name` finds without a prefix: that of
-    /// this namespace and, if labels are listed in `unprefixed_types`, those of
-    /// the others.
-    ///
-    /// Both together, since a label of its own does not hide a listed one of
-    /// another (`docs/decisions/039-duplicate-definitions.md`).
-    #[must_use]
-    pub fn find_label(self, name: &TargetName) -> LabelLookup<'a> {
-        if self.index.unprefixed_types.allows(LABEL_TYPE) {
-            LabelLookup::among(self.index, self.index.names.0.values(), name)
-        } else {
-            LabelLookup::among(self.index, std::iter::once(self.own), name)
-        }
-    }
-
-    /// What the namespace called `namespace` has as the label `name`, or `None`
-    /// if the site has no such namespace.
-    #[must_use]
-    pub fn find_label_in(self, namespace: &str, name: &TargetName) -> Option<LabelLookup<'a>> {
-        let names = self.index.names_called(namespace)?;
-        Some(LabelLookup::among(self.index, std::iter::once(names), name))
-    }
-
-    /// What all namespaces but this one have as the label `name`.
-    #[must_use]
-    pub fn find_label_elsewhere(self, name: &TargetName) -> LabelLookup<'a> {
-        LabelLookup::among(self.index, self.others().map(|(_, names)| names), name)
-    }
-
-    /// The label `name` of each other namespace that defines it once, which is
-    /// where a prefix leads to it.
-    pub fn labels_elsewhere(
-        self,
-        name: &TargetName,
-    ) -> impl Iterator<Item = (&'a Namespace, Label<'a>)> {
-        self.others().filter_map(move |(namespace, names)| {
-            Some((namespace, Label::defined_in(self.index, names, name)?))
-        })
-    }
-
     /// Whether these are the names as seen from `namespace`.
     #[must_use]
     pub fn is_of(self, namespace: &Namespace) -> bool {
@@ -274,73 +189,10 @@ impl<'a> NamesView<'a> {
     }
 
     /// The names of every other namespace.
-    fn others(self) -> impl Iterator<Item = (&'a Namespace, &'a DefinedNames)> {
+    pub(crate) fn others(self) -> impl Iterator<Item = (&'a Namespace, &'a DefinedNames)> {
         let namespaces = self.index.names.0.iter();
         namespaces.filter(move |(_, names)| !std::ptr::eq(*names, self.own))
     }
-}
-
-impl ProjectIndex {
-    /// Every label that is defined more than once where a reference without a
-    /// prefix searches, with the documents that claim it, in the order of their
-    /// names.
-    #[must_use]
-    pub fn contested_labels(&self) -> Vec<ContestedLabel<'_>> {
-        let listed = self.unprefixed_types.allows(LABEL_TYPE);
-        let mut found = Vec::new();
-        for names in self.names.0.values() {
-            for (name, documents) in &names.ambiguous_definitions.targets {
-                found.push(ContestedLabel {
-                    name,
-                    documents: documents.iter().map(String::as_str).collect(),
-                    is_across_namespaces: false,
-                });
-            }
-        }
-        if listed && self.names.0.len() > 1 {
-            // A name only some namespaces have twice is here with the claims of all.
-            found = self.contested_across_namespaces(&found);
-        }
-        found.sort_by_key(|contested| contested.name);
-        found
-    }
-
-    /// The labels contested among all namespaces, of which `within` has those
-    /// that one of them contests.
-    fn contested_across_namespaces<'a>(
-        &'a self,
-        within: &[ContestedLabel<'a>],
-    ) -> Vec<ContestedLabel<'a>> {
-        let defined = self.names.0.values().flat_map(|names| names.targets.keys());
-        let names: BTreeSet<&TargetName> = defined
-            .chain(within.iter().map(|contested| contested.name))
-            .collect();
-        let contested = names.into_iter().filter_map(|name| {
-            let namespaces = self.names.0.values();
-            let LabelLookup::Contested(documents) = LabelLookup::among(self, namespaces, name)
-            else {
-                return None;
-            };
-            let own = within.iter().find(|own| own.name == name);
-            Some(ContestedLabel {
-                name,
-                is_across_namespaces: own.is_none_or(|own| own.documents != documents),
-                documents,
-            })
-        });
-        contested.collect()
-    }
-}
-
-/// A label that a reference cannot name without a prefix, or at all, since it is
-/// defined more than once.
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct ContestedLabel<'a> {
-    pub name: &'a TargetName,
-    /// The documents that define it.
-    pub documents: BTreeSet<&'a str>,
-    /// Whether it is so only because labels are listed in `unprefixed_types`.
-    pub is_across_namespaces: bool,
 }
 
 #[cfg(test)]
@@ -349,125 +201,6 @@ mod tests {
     use crate::test_support::{
         index_with_alias, labels_in, names_mut, namespace, requirement_record, seen,
     };
-    use crate::{UnprefixedEntry, UnprefixedTypes};
-    use rinx_entity::EntitySchema;
-
-    /// The index of `labels`, each a namespace, a document and the name it defines,
-    /// where `unprefixed` lists types.
-    fn index_of(labels: &[(&str, &str, &str)], unprefixed: &[&str]) -> ProjectIndex {
-        let mut index = labels_in(labels);
-        let entry = |raw: &&str| UnprefixedEntry::try_from((*raw).to_string()).unwrap();
-        let entries: Vec<_> = unprefixed.iter().map(entry).collect();
-        let schema = EntitySchema::empty();
-        index.unprefixed_types = UnprefixedTypes::listed(&entries, &schema, &[]).unwrap();
-        index
-    }
-
-    /// Where a lookup leads: a document, several of them with a `!`, or nowhere.
-    fn led(lookup: &LabelLookup<'_>) -> String {
-        match lookup {
-            LabelLookup::Defined(label) => label.doc_path().to_string(),
-            LabelLookup::Contested(documents) => {
-                let documents: Vec<&str> = documents.iter().copied().collect();
-                format!("!{}", documents.join(" "))
-            }
-            LabelLookup::Missing => String::new(),
-        }
-    }
-
-    #[test]
-    fn test_a_label_is_contested_where_a_reference_without_a_prefix_can_reach_it_twice() {
-        // Given — `one` is in `a` alone, `both` in `a` and `b`, and `twice` twice in `b`
-        let labels = [
-            ("a", "a", "one"),
-            ("a", "a", "both"),
-            ("b", "b", "both"),
-            ("b", "b", "twice"),
-            ("b", "b2", "twice"),
-        ];
-        // Per name, what is found from `a`, `b` and `c`, and with a prefix in `a` and `b`.
-        let cases: [(&[&str], &str, [&str; 5]); 6] = [
-            (&[], "one", ["a", "", "", "a", ""]),
-            (&[], "both", ["a", "b", "", "a", "b"]),
-            (&[], "twice", ["", "!b b2", "", "", "!b b2"]),
-            (&["std:label"], "one", ["a", "a", "a", "a", ""]),
-            (&["std"], "both", ["!a b", "!a b", "!a b", "a", "b"]),
-            (&["std"], "twice", ["!b b2", "!b b2", "!b b2", "", "!b b2"]),
-        ];
-
-        for (unprefixed, name, expected) in cases {
-            // When
-            let index = index_of(&labels, unprefixed);
-            let name = TargetName::new(name);
-            let bare = ["a", "b", "c"].map(|from| {
-                let from = namespace(from);
-                led(&index.names_seen_from(&from).find_label(&name))
-            });
-            let prefixed = ["a", "b"].map(|prefix| {
-                let from = namespace("c");
-                let seen = index.names_seen_from(&from);
-                led(&seen.find_label_in(prefix, &name).unwrap())
-            });
-
-            // Then
-            let found: Vec<&str> = bare.iter().chain(&prefixed).map(String::as_str).collect();
-            assert_eq!(found, expected, "{} with {unprefixed:?}", name.as_str());
-        }
-    }
-
-    #[test]
-    fn test_contested_labels_are_those_that_a_reference_cannot_reach() {
-        // Given
-        let labels = [
-            ("a", "a", "both"),
-            ("b", "b", "both"),
-            ("b", "b", "twice"),
-            ("b", "b2", "twice"),
-        ];
-        let contested = |unprefixed: &[&str]| -> Vec<(String, Vec<String>, bool)> {
-            let index = index_of(&labels, unprefixed);
-            let contested = index.contested_labels().into_iter().map(|it| {
-                let documents = it.documents.iter().map(ToString::to_string).collect();
-                let name = it.name.as_str().to_string();
-                (name, documents, it.is_across_namespaces)
-            });
-            contested.collect()
-        };
-        let documents = |names: [&str; 2]| names.map(str::to_string).to_vec();
-
-        // When / Then
-        let twice = ("twice".to_string(), documents(["b", "b2"]), false);
-        assert_eq!(contested(&["py"]), std::slice::from_ref(&twice));
-        let both = ("both".to_string(), documents(["a", "b"]), true);
-        assert_eq!(contested(&["std:label"]), [both, twice]);
-    }
-
-    #[test]
-    fn test_labels_elsewhere_are_those_a_prefix_reaches() {
-        // Given
-        let labels = [
-            ("a", "a", "x"),
-            ("b", "b", "x"),
-            ("c", "c", "x"),
-            ("d", "d", "x"),
-            ("d", "d2", "x"),
-        ];
-        let index = index_of(&labels, &[]);
-        let (a, x) = (namespace("a"), TargetName::new("x"));
-        let seen = index.names_seen_from(&a);
-
-        // When
-        let elsewhere = seen.labels_elsewhere(&x);
-
-        // Then
-        let found: Vec<_> = elsewhere
-            .map(|(namespace, label)| (namespace.name(), label.doc_path()))
-            .collect();
-        assert_eq!(found, [(Some("b"), "b"), (Some("c"), "c")]);
-        assert_eq!(led(&seen.find_label_elsewhere(&x)), "!b c d d2");
-        assert!(seen.is_called("a") && !seen.is_called("b"));
-        assert_eq!(seen.find_label_in("nowhere", &x), None);
-    }
 
     #[test]
     fn test_labels_are_listed_and_told_from_aliases_and_contested_ones() {

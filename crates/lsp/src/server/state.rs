@@ -1047,7 +1047,7 @@ impl ServerState {
             }
             "label"
                 if value.directive.name.eq_ignore_ascii_case("math")
-                    && defines(names.equation(&name).map(|at| at.doc_path.as_str())) =>
+                    && defines(names.own_equation(&name).map(|at| at.doc_path.as_str())) =>
             {
                 DefinitionKey::Equation(name)
             }

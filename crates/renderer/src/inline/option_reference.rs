@@ -6,7 +6,7 @@ use rinx_ast::{InventorySelector, ObjectType, StdObjectType};
 use super::domain_object_reference::{domain_object_href, domain_object_reference_target};
 use super::external_link::write_external_link;
 use crate::link::LinkWriter;
-use crate::resolution::{OptionResolution, OptionResolver};
+use crate::resolution::{OptionResolution, OptionResolver, without_prefix};
 use crate::{BrokenLink, BrokenLinkKind, ReferenceTarget};
 
 /// Renders a `:option:` cross-reference.
@@ -45,19 +45,20 @@ pub(super) fn render_inline_option_reference(
 
     match resolver.resolve(ambient_program, target, inventory) {
         OptionResolution::Resolved {
-            qualified_name,
+            name,
             doc_path: target_doc_path,
+            prefix,
         } => {
             let href = domain_object_href(
                 ObjectType::Std(StdObjectType::Cmdoption),
-                &qualified_name,
+                &name.qualified(),
                 target_doc_path,
                 doc_path,
             );
             let href_attr = html_escape::encode_double_quoted_attribute(&href);
             html.write_link(
                 format_args!("class=\"reference internal\" href=\"{href_attr}\""),
-                literal,
+                literal_of(without_prefix(display, target, prefix)),
             );
         }
         OptionResolution::External(hit) => {
@@ -99,11 +100,12 @@ pub(super) fn option_target(
 ) -> Option<ReferenceTarget> {
     match resolver.resolve(ambient_program, target, inventory) {
         OptionResolution::Resolved {
-            qualified_name,
+            name,
             doc_path: target_doc,
+            ..
         } => Some(domain_object_reference_target(
             ObjectType::Std(StdObjectType::Cmdoption),
-            &qualified_name,
+            &name.qualified(),
             target_doc,
         )),
         OptionResolution::External(hit) => Some(ReferenceTarget::external(

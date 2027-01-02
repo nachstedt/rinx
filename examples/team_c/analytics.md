@@ -61,7 +61,7 @@ The **same** picture for those who only look at its end
 :::{admonition} One person, many logins
 :class: tip dropdown
 
-Someone who logs in five times is one active person. {c:func}`login` writes five lines
+Someone who logs in five times is one active person. {c:func}`team_a:login` writes five lines
 all the same, so do not count the lines of the log.
 :::
 

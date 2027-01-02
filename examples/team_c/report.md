@@ -77,7 +77,7 @@ s = \frac{|\{ i : t_i > l \}|}{n}
 ```
 
 A single slow login changes {eq}`share-of-slow` by $1/n$, so do not worry on a quiet day.
-Team B has [a formula as well](#parts-left).
+Team B has [a formula as well](#team_b:parts-left).
 
 Do you miss something?
 : [Ask for a metric.](metrics.md#ask-for-a-metric)

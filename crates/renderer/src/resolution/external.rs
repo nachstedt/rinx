@@ -28,15 +28,14 @@
 //! [`external_entry_types`]).
 
 use rinx_ast::{InlineNode, InventorySelector, ObjectType, PyObjectType};
-use rinx_index::{ExternalInventory, ExternalTarget, LABEL_TYPE, ProjectIndex};
+use rinx_index::{ExternalInventory, ExternalTarget, LABEL_TYPE, ProjectIndex, TERM_TYPE};
 
+use super::search::without_prefix;
 use crate::BrokenLinkKind;
-use crate::broken_link::UnprefixedListing;
+use crate::broken_link::{FoundElsewhere, UnprefixedListing};
 
 /// The entry type a `:doc:` is looked up under.
 pub(crate) const DOC_ENTRY_TYPE: &str = "std:doc";
-/// The entry type a `:term:` is looked up under.
-pub(crate) const TERM_ENTRY_TYPE: &str = "std:term";
 /// The entry type an `:option:` is looked up under.
 pub(crate) const OPTION_ENTRY_TYPE: &str = "std:cmdoption";
 
@@ -67,7 +66,7 @@ pub fn inventory_entry_types(reference: &InlineNode) -> Option<InventoryEntryTyp
     match reference {
         InlineNode::Reference { .. } => listed(LABEL_TYPE),
         InlineNode::DocReference { .. } => listed(DOC_ENTRY_TYPE),
-        InlineNode::TermReference { .. } => listed(TERM_ENTRY_TYPE),
+        InlineNode::TermReference { .. } => listed(TERM_TYPE),
         InlineNode::OptionReference { .. } => listed(OPTION_ENTRY_TYPE),
         InlineNode::DomainObjectReference { object_type, .. } => {
             Some(external_entry_types(*object_type))
@@ -99,11 +98,8 @@ impl<'a> ExternalHit<'a> {
     /// What a link to this shows, of a role with the text `display` and the
     /// target `written`: `dict()` for `python:dict()`.
     pub(crate) fn shown<'d>(&self, display: &'d str, written: &str) -> &'d str {
-        if self.by_prefix {
-            without_prefix(display, written, self.inventory.name.as_str())
-        } else {
-            display
-        }
+        let prefix = self.by_prefix.then(|| self.inventory.name.as_str());
+        without_prefix(display, written, prefix)
     }
 
     /// The href a page at `doc_path` links the target by.
@@ -123,24 +119,6 @@ impl<'a> ExternalHit<'a> {
             )
         }
     }
-}
-
-/// `display` without the `prefix:` that led to `written`, as Sphinx shows it
-/// (`_create_element_from_result`), but only where the author gave the
-/// reference no title of its own. A title that says just what the target does
-/// is taken for none, since a role's text does not tell them apart.
-///
-/// The `()` after a function may be in one alone: `add_function_parentheses`
-/// adds it to the display, and none is ever in the target.
-fn without_prefix<'d>(display: &'d str, written: &str, prefix: &str) -> &'d str {
-    let name = |text: &'d str| text.strip_suffix("()").unwrap_or(text).trim_end();
-    if display != written && name(display) != written {
-        return display;
-    }
-    display
-        .strip_prefix(prefix)
-        .and_then(|rest| rest.strip_prefix(':'))
-        .unwrap_or(display)
 }
 
 /// Searches the other sites' inventories for `target` among `entry_types`, in
@@ -293,11 +271,12 @@ pub(crate) fn unless_unprefixed(
         Some((entry_type, hit)) => BrokenLinkKind::Unprefixed {
             missed: Box::new(missed),
             listing: UnprefixedListing {
-                found_in: format!("the inventory '{}'", hit.inventory.name),
-                is_in_several: false,
+                found_in: vec![FoundElsewhere {
+                    place: format!("the inventory '{}'", hit.inventory.name),
+                    kind: entry_type.clone(),
+                }],
                 how_to_prefix: how_to_prefix(&hit, &entry_type),
                 how_to_allow: Some(index.unprefixed_types.how_to_allow(&entry_type)),
-                entry_type,
             },
         },
         None => missed,
@@ -836,9 +815,10 @@ mod tests {
             BrokenLinkKind::Unprefixed {
                 missed: Box::new(BrokenLinkKind::Reference),
                 listing: UnprefixedListing {
-                    found_in: "the inventory 'python'".to_string(),
-                    is_in_several: false,
-                    entry_type: "std:label".to_string(),
+                    found_in: vec![FoundElsewhere {
+                        place: "the inventory 'python'".to_string(),
+                        kind: "std:label".to_string(),
+                    }],
                     how_to_prefix: "write 'python:intro'".to_string(),
                     how_to_allow: Some(
                         "add 'std:label' to unprefixed_types in rinx.toml".to_string()

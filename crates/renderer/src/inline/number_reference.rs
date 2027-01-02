@@ -10,15 +10,17 @@
 
 use std::fmt::Write as _;
 
-use rinx_ast::{EnumerableKind, InlineNode, InventorySelector, NumberFormat, Span, TargetName};
-use rinx_index::{Label, LabelLookup, NamesView, NumrefSubject, join_number};
+use rinx_ast::{
+    EnumerableKind, InlineNode, InventorySelector, NumberFormat, SourceFormat, Span, TargetName,
+};
+use rinx_index::{Label, NameLookup, NamesView, NumrefSubject, join_number};
 
 use crate::RenderCtx;
 use crate::link::LinkWriter;
 use crate::numbering::Numbering;
 use crate::resolution::{
-    ambiguous, how_to_prefix, label_behind_prefix, label_href, unless_in_another_namespace,
-    without_namespace,
+    Found, Lookup, ambiguous, full_name_of_label, label_href, search, unless_in_another_namespace,
+    way_by_role, without_prefix,
 };
 use crate::{BrokenLink, BrokenLinkKind, ReferenceTarget};
 
@@ -155,7 +157,7 @@ fn resolve<'a>(
     names: NamesView<'a>,
     numbering: &Numbering<'_>,
 ) -> Result<Resolved<'a>, BrokenLinkKind> {
-    let label = find_numbered(names, reference.target)?;
+    let (label, prefix) = find_numbered(names, reference.target)?;
     let target = (label.numref_target()).ok_or(BrokenLinkKind::NumberReference)?;
     let kind = target.subject.kind();
     if kind != EnumerableKind::Section && !numbering.is_enabled() {
@@ -180,7 +182,7 @@ fn resolve<'a>(
     // What has a number has a title. Where it is missing it shows no text, and
     // the label stands for it — or, of code, it is that of an example, which the
     // index does not hold.
-    let written = without_namespace(reference.target, label);
+    let written = without_prefix(reference.target, reference.target, prefix);
     let name = label
         .labelled_title()
         .or_else(|| (kind != EnumerableKind::CodeBlock).then_some(written));
@@ -193,24 +195,28 @@ fn resolve<'a>(
     })
 }
 
-/// The label `target` of the site, which no inventory is searched for. One that a
-/// prefix is missing for is told so only if it has a number to show.
-fn find_numbered<'a>(names: NamesView<'a>, target: &str) -> Result<Label<'a>, BrokenLinkKind> {
-    let as_written = names.find_label(&TargetName::new(target));
-    let found = match as_written {
-        LabelLookup::Missing => label_behind_prefix(names, target, &InventorySelector::Any),
-        found => found,
+/// The label `target` of the site, which no inventory is searched for, and the
+/// prefix that led to it. One that a prefix is missing for is told so only if it
+/// has a number to show.
+fn find_numbered<'a>(
+    names: NamesView<'a>,
+    target: &str,
+) -> Result<(Label<'a>, Option<&'a str>), BrokenLinkKind> {
+    let any = InventorySelector::Any;
+    let in_step = |Lookup { step, name, prefix }: Lookup<'a, '_>| {
+        let found = step.label(&TargetName::new(name));
+        (!found.is_missing()).then_some((found, prefix))
     };
-    match found {
-        LabelLookup::Defined(label) => Ok(label),
-        LabelLookup::Contested(documents) => Err(ambiguous(documents)),
-        LabelLookup::Missing => Err(unless_in_another_namespace(
+    match search(names, target, &any, in_step, || None) {
+        Found::InSite((NameLookup::Defined(label), prefix)) => Ok((label, prefix)),
+        Found::InSite((NameLookup::Contested(documents), _)) => Err(ambiguous(documents)),
+        _ => Err(unless_in_another_namespace(
             names,
-            target,
+            &any,
             BrokenLinkKind::NumberReference,
-            |label| label.numref_target().is_some(),
-            how_to_prefix,
-            || "give its library a 'namespace', to write in front of it".to_string(),
+            |step| full_name_of_label(step, target, |label| label.numref_target().is_some()),
+            // No role finds it in a namespace without a name.
+            |prefix, found| way_by_role("numref", target, SourceFormat::Rst, Some(prefix?), found),
         )
         .unwrap_or_else(|missed| missed)),
     }

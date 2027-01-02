@@ -311,8 +311,10 @@ impl<'a> Collector<'_, 'a> {
     /// a reference to it is ambiguous, but a reader searching for it wants to
     /// see each place.
     fn add_terms(&mut self, index: &ProjectIndex) {
-        for term in terms(index) {
-            self.add(EntryKind::Term, &term, None);
+        for (namespace, _) in index.names_by_namespace() {
+            for (_, term) in terms(index, namespace) {
+                self.add(EntryKind::Term, &term, None);
+            }
         }
         for (term, claimants) in index
             .names_by_namespace()
@@ -331,8 +333,10 @@ impl<'a> Collector<'_, 'a> {
 
     /// Adds every object, contested ones included as [`Self::add_terms`] does.
     fn add_objects(&mut self, index: &ProjectIndex) {
-        for (object_type, object) in objects(index) {
-            self.add(EntryKind::Object(object_type), &object, None);
+        for (namespace, _) in index.names_by_namespace() {
+            for (object_type, object) in objects(index, namespace) {
+                self.add(EntryKind::Object(object_type), &object, None);
+            }
         }
         for (name, types) in index
             .names_by_namespace()

@@ -57,8 +57,6 @@ pub(super) fn with_ctx_over<R>(
     body: impl FnOnce(&mut RenderCtx<'_>) -> R,
 ) -> R {
     let names = index.names_seen_from(&rinx_ast::Namespace::UNNAMED);
-    let domain_resolver = crate::resolution::DomainObjectResolver::new(names);
-    let option_resolver = crate::resolution::OptionResolver::new(names);
     // These tests render body constructs, none of which is an entity, so the
     // empty schema is the honest input rather than a stub.
     let schema = rinx_entity::EntitySchema::empty_ref();
@@ -80,8 +78,8 @@ pub(super) fn with_ctx_over<R>(
         numbering: &numbering,
         index,
         names,
-        domain_resolver: &domain_resolver,
-        option_resolver: &option_resolver,
+        domain_resolver: crate::resolution::DomainObjectResolver::new(names),
+        option_resolver: crate::resolution::OptionResolver::new(names),
         entity_resolver: &entity_resolver,
         schema,
         entity_templates: &crate::blocks::EntityTemplates::new(),

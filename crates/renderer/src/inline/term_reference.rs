@@ -1,20 +1,19 @@
 //! Glossary term (`:term:`) reference rendering.
 
 use super::RefText;
-use rinx_ast::{InventorySelector, TermName};
-use rinx_index::{DefinitionKey, NamesView, TermLocation, TermLookup};
+use rinx_ast::{InventorySelector, SourceFormat, TermName};
+use rinx_index::{DefinitionKey, NamesView, TERM_TYPE, TermLocation, TermLookup};
 
 use super::external_link::write_external_link;
 use crate::link::LinkWriter;
 use crate::resolution::{
-    ExternalHit, InventoryEntryTypes, TERM_ENTRY_TYPE, resolve_external, unresolved_kind,
+    ExternalHit, Found, FullName, InventoryEntryTypes, Lookup, ambiguous, resolve_external, search,
+    unless_in_another_namespace, unresolved_kind, way_by_role, without_prefix,
 };
 use crate::{BrokenLink, BrokenLinkKind, ReferenceTarget};
 
-/// Renders a glossary term reference (`:term:`). Resolves the term via the project
-/// index and emits a relative link with the appropriate CSS classes, then —
-/// if no glossary of this site defines it — through the other sites'
-/// inventories, and only then falls back to a broken link.
+/// Renders a glossary term reference (`:term:`): a link with the appropriate CSS
+/// classes to the term that [`resolve_term`] finds, or a broken link.
 pub(super) fn render_inline_term_reference(
     html: &mut LinkWriter<'_>,
     reference: RefText<'_>,
@@ -41,12 +40,14 @@ pub(super) fn render_inline_term_reference(
         return;
     }
     match resolve_term(names, term, inventory) {
-        TermResolution::Local(_, location) => {
+        TermResolution::Local {
+            location, prefix, ..
+        } => {
             let href = term_href(location, doc_path);
             let href_attr = html_escape::encode_double_quoted_attribute(&href);
             html.write_link(
                 format_args!("class=\"reference internal\" href=\"{href_attr}\""),
-                inner,
+                inner_of(without_prefix(display, term, prefix)),
             );
         }
         TermResolution::External(hit) => {
@@ -65,8 +66,13 @@ pub(super) fn render_inline_term_reference(
 
 /// What a `:term:` resolved to.
 enum TermResolution<'a> {
-    /// A term a glossary of this site defines, by its name there.
-    Local(&'a TermName, &'a TermLocation),
+    /// A term a glossary of this site defines, by its name there, and the prefix
+    /// that led to it.
+    Local {
+        name: &'a TermName,
+        location: &'a TermLocation,
+        prefix: Option<&'a str>,
+    },
     /// A term another site's inventory lists.
     External(ExternalHit<'a>),
     /// Nothing the reference may link to; why.
@@ -74,47 +80,66 @@ enum TermResolution<'a> {
 }
 
 /// Resolves the glossary term `term` against this site, then — when no
-/// glossary of it defines the term — against the other sites' inventories.
+/// glossary of it that is searched defines the term — against the other sites'
+/// inventories.
 fn resolve_term<'a>(
     names: NamesView<'a>,
     term: &str,
     inventory: &InventorySelector,
 ) -> TermResolution<'a> {
-    let local = if inventory.allows_local() {
-        names.find_term(term)
-    } else {
-        TermLookup::Missing
+    let entry_types = InventoryEntryTypes::only(TERM_TYPE);
+    let in_step = |Lookup { step, name, prefix }: Lookup<'a, '_>| match step.find_term(name) {
+        TermLookup::Missing => None,
+        found => Some((found, prefix)),
     };
-    // A term this site defines twice is refused rather than looked up in
-    // another site.
-    match local {
-        TermLookup::Defined { name, location } => TermResolution::Local(name, location),
-        TermLookup::Contested(documents) => {
-            TermResolution::Unresolved(BrokenLinkKind::AmbiguousTarget {
-                documents: documents.keys().cloned().collect(),
-            })
+    let found = search(names, term, inventory, in_step, || {
+        resolve_external(names.index(), &entry_types, term, inventory)
+    });
+    match found {
+        Found::InSite((TermLookup::Defined { name, location }, prefix)) => TermResolution::Local {
+            name,
+            location,
+            prefix,
+        },
+        Found::InSite((TermLookup::Contested(documents), _)) => {
+            TermResolution::Unresolved(ambiguous(documents))
         }
-        TermLookup::SeveralCases(names) => {
+        Found::InSite((TermLookup::SeveralCases(cases), prefix)) => {
+            let prefix = prefix.map_or_else(String::new, |prefix| format!("{prefix}:"));
+            let candidates = cases.iter();
+            let candidates = candidates.map(|(name, _)| format!("{prefix}{}", name.as_str()));
             TermResolution::Unresolved(BrokenLinkKind::AmbiguousTermReference {
-                candidates: names.iter().map(|name| name.as_str().to_string()).collect(),
+                candidates: candidates.collect(),
             })
         }
-        TermLookup::Missing => {
-            let entry_types = InventoryEntryTypes::only(TERM_ENTRY_TYPE);
-            resolve_external(names.index(), &entry_types, term, inventory).map_or_else(
-                || {
-                    TermResolution::Unresolved(unresolved_kind(
-                        names.index(),
-                        &entry_types,
-                        term,
-                        inventory,
-                        BrokenLinkKind::TermReference,
-                    ))
-                },
-                TermResolution::External,
-            )
+        Found::External(hit) => TermResolution::External(hit),
+        Found::InSite((TermLookup::Missing, _)) | Found::Nothing => {
+            TermResolution::Unresolved(missed_term(names, &entry_types, term, inventory))
         }
     }
+}
+
+/// What a `:term:` to `term` is reported as that leads nowhere.
+fn missed_term(
+    names: NamesView<'_>,
+    entry_types: &InventoryEntryTypes,
+    term: &str,
+    inventory: &InventorySelector,
+) -> BrokenLinkKind {
+    unless_in_another_namespace(
+        names,
+        inventory,
+        BrokenLinkKind::TermReference,
+        |step| match step.find_term(term) {
+            TermLookup::Defined { name, .. } => {
+                vec![FullName::new(TERM_TYPE, "std:term", name.as_str())]
+            }
+            _ => Vec::new(),
+        },
+        // One term is written by the role that is there.
+        |prefix, found| way_by_role("term", term, SourceFormat::Rst, prefix, found),
+    )
+    .unwrap_or_else(|missed| unresolved_kind(names.index(), entry_types, term, inventory, missed))
 }
 
 /// Where the `:term:` to `term`, written in the page at `doc_path`, leads —
@@ -126,7 +151,7 @@ pub(super) fn term_target(
     doc_path: &str,
 ) -> Option<ReferenceTarget> {
     match resolve_term(names, term, inventory) {
-        TermResolution::Local(name, location) => Some(term_reference_target(name, location)),
+        TermResolution::Local { name, location, .. } => Some(term_reference_target(name, location)),
         TermResolution::External(hit) => Some(ReferenceTarget::external(
             None,
             hit.inventory,

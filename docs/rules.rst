@@ -154,13 +154,14 @@ To link to documentation that is published elsewhere instead, see
 
 .. _namespaces:
 
-Labels of another library
--------------------------
+Names of another library
+------------------------
 
-A label belongs to a *namespace*. Two namespaces of one site can both have a label
+Labels, glossary terms, options, equations, and the objects and modules of code belong to a
+*namespace*. Two namespaces of one site can both have a label
 ``installation``, and a module that you include cannot take a name you use. Every library has
 the name of its module as its namespace, so within one project nothing needs a prefix, and the
-labels of another module need its name in front:
+names of another module need its name in front:
 
 .. markup-example::
    :no-result:
@@ -171,6 +172,10 @@ labels of another module need its name in front:
       :ref:`extdocs:installation`         — of the namespace ``extdocs``
       :ref:`our text <extdocs:setup>`
       :numref:`extdocs:overview-figure`
+      :term:`extdocs:installer`
+      :py:func:`extdocs:setup.run`
+      :option:`extdocs:setup --all`       — the option ``--all`` of the program ``setup``
+      :eq:`extdocs:share`
 
    .. myst-example::
 
@@ -178,13 +183,18 @@ labels of another module need its name in front:
       {ref}`extdocs:installation`         — of the namespace ``extdocs``
       [our text](#extdocs:setup)
       {numref}`extdocs:overview-figure`
+      {term}`extdocs:installer`
+      {py:func}`extdocs:setup.run`
+      {option}`extdocs:setup --all`       — the option ``--all`` of the program ``setup``
+      {eq}`extdocs:share`
 
-This is how a reference finds a label:
+This is how a reference finds a name:
 
 1. The name as it is written, in the namespace of the document. A label that has a colon in its
    own name is found here.
-2. If the site lists ``std:label`` in :ref:`unprefixed_types <unprefixed-types>`, in the other
-   namespaces. Then in the inventories.
+2. In the other namespaces, if the site lists the type of what has the name, such as
+   ``std:label`` or ``py``, in :ref:`unprefixed_types <unprefixed-types>`. Then in the
+   inventories.
 3. What follows the prefix, in the namespace of that name, or else in the inventory.
 
 What a link shows has no prefix. Without one that is needed, the warning says what to write. A
@@ -193,30 +203,35 @@ label. ``:external:ref:`` searches everything but the own namespace, and
 ``:external+extdocs:ref:`` only ``extdocs``, whether that is a namespace or an inventory.
 A page is named by its module: ``:external+extdocs:doc:`guide``` is ``extdocs:/guide``.
 
+Behind a prefix, write the full name of an object: ``extdocs:setup.run``. The short forms, such
+as ``.run``, or ``run`` below a ``py:currentmodule``, find the objects of your own namespace and
+those of a listed type. An equation of another namespace always needs the prefix.
+
 **Leave the namespace as it is, unless you have a reason.** There are two:
 
-- Several teams write one large project, and each is to choose its labels without asking the
+- Several teams write one large project, and each is to choose its names without asking the
   others. Give each library ``namespace = "team_a"``. The :ref:`example <several-teams>` above
   does this, and every team has a label ``overview``.
 - Several modules are parts of one project and refer to each other all the time. Give their
-  libraries the same ``namespace``, and they share their labels.
+  libraries the same ``namespace``, and they share their names.
 
-A module that others are to include should write the prefix for every label of another
+A module that others are to include should write the prefix for every name of another
 namespace. Whether a type is listed is up to each site, and with the prefix its references
 work in all of them.
 
-- **Listing** ``std:label`` **makes labels unique in the whole site.** A label that two
-  namespaces define then leads nowhere without a prefix, also from within them, and a warning
+- **Listing a type makes its names unique in the whole site.** With ``std:label``, a label that
+  two namespaces define leads nowhere without a prefix, also from within them, and a warning
   names both documents. In a site that is not to know the labels of its modules, list
   other types only.
 - **A namespace and an inventory cannot have the same name.** Set another ``inventory_name``.
-- **Other projects** find a label of yours by its name. If several namespaces have it, only
+- **Other projects** find what you define by its name. If several namespaces have it, only
   that of the site's own module has the bare name in ``objects.inv``. Another one is listed
   as ``extdocs:installation``, so a project that calls your site ``site`` writes
   ``:ref:`site:extdocs:installation```.
-- **Only labels have a namespace so far**, also those of entities and of directives with a
-  ``:name:``. Glossary terms, domain objects, options, equations and the ids of entities are
-  shared by the whole site, and need no prefix.
+- **The Python module index** has the modules of every namespace. Where two have one of the same
+  name, it shows their namespaces as well.
+- **The ids of entities have no namespace yet.** They are shared by the whole site, and need no
+  prefix. The label of an entity, for ``:ref:``, belongs to the namespace.
 
 rinx_library
 ------------
@@ -289,7 +304,7 @@ Parses a set of documents, in reStructuredText or :ref:`Markdown
        ``html_context``. A name that nothing binds is reported rather than
        rendered as the empty string.
    * - ``namespace``
-     - What the labels of these documents belong to. Another namespace puts its name
+     - What the names defined in these documents belong to. Another namespace puts its name
        in front of them. It is the name of the module unless you set it, which is
        rarely needed; see :ref:`namespaces`. It may contain no whitespace and none of
        ``:``, ``+``, ``<``, ``>`` and the backquote.
@@ -668,7 +683,7 @@ freely.
        ``domain_indices`` enables the index.
    * - ``unprefixed_types``
      - The types of targets that a reference finds in one of the
-       ``inventories``, and labels in another :ref:`namespace <namespaces>`, without
+       ``inventories``, or in another :ref:`namespace <namespaces>`, without
        its name in front: whole domains and single
        types, such as ``["py", "std:label"]``. Empty by default. See
        :ref:`unprefixed-types`.

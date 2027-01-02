@@ -22,6 +22,7 @@ Only extdocs has it: :external:ref:`ext-home`. Its page: :external+extdocs:doc:`
 .. toctree::
 
    markdown
+   families
    handbook/index
    shared/index
    extdocs:/index

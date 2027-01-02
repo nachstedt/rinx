@@ -440,8 +440,7 @@ fn render_cross_reference(
                 },
                 &AnyResolver {
                     names: ctx.names,
-                    domains: ctx.domain_resolver,
-                    options: ctx.option_resolver,
+                    domains: &ctx.domain_resolver,
                 },
                 ctx.scopes.scope_at(inline),
                 ctx.doc_path,
@@ -556,7 +555,7 @@ fn render_indexed_cross_reference(
                     span: *span,
                 },
                 inventory,
-                ctx.option_resolver,
+                &ctx.option_resolver,
                 ctx.scopes.scope_at(inline).program.current(),
                 ctx.doc_path,
                 ctx.broken_links,
@@ -615,7 +614,7 @@ fn render_domain_object(html: &mut String, inline: &rinx_ast::InlineNode, ctx: &
             span: *span,
             inventory,
         },
-        ctx.domain_resolver,
+        &ctx.domain_resolver,
         ctx.doc_path,
         &mut DomainObjectDiagnostics {
             broken_links: ctx.broken_links,

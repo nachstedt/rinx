@@ -9,8 +9,8 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use rinx_ast::{Diagnostic, DiagnosticCode, TargetName};
-use rinx_index::{ContestedLabel, LABEL_TYPE, ProjectIndex};
+use rinx_ast::{Diagnostic, DiagnosticCode, ObjectName, ObjectType, TargetName, TermName};
+use rinx_index::{ContestedName, LABEL_TYPE, ProjectIndex, TERM_TYPE};
 
 use super::DocumentDiagnostics;
 
@@ -56,48 +56,26 @@ pub(super) fn collect_duplicate_definition_diagnostics(
             duplicate_label(&contested, others)
         });
     }
-    for (_, names) in index.names_by_namespace() {
-        let contested = &names.ambiguous_definitions;
-        for (term, claimants) in &contested.glossary_terms {
-            report(
-                &claimants.keys().map(String::as_str).collect(),
-                DiagnosticCode::GlossaryDuplicateTerm,
-                &|others| {
-                    format!(
-                        "Glossary term '{}' is also defined in {others}, so a reference to it reaches neither; keep one definition.",
-                        term.as_str()
-                    )
-                },
-            );
-        }
-        for (name, by_type) in &contested.domain_objects {
-            for (object_type, claimants) in by_type {
-                report(
-                    &borrowed(claimants),
-                    DiagnosticCode::ObjectDuplicateDescription,
-                    &|others| {
-                        format!(
-                            "{}:{} '{}' is also described in {others}, so neither description is a target; mark all but one with :no-index:.",
-                            object_type.domain().as_str(),
-                            object_type.as_str(),
-                            name.as_str()
-                        )
-                    },
-                );
-            }
-        }
-        for (label, claimants) in &contested.equations {
-            report(
-                &borrowed(claimants),
-                DiagnosticCode::MathDuplicateLabel,
-                &|others| {
-                    format!(
-                        "Equation label '{}' is also used in {others}, so neither equation can be referenced.",
-                        label.as_str()
-                    )
-                },
-            );
-        }
+    for contested in index.contested_terms() {
+        let code = DiagnosticCode::GlossaryDuplicateTerm;
+        report(&contested.documents, code, &|others| {
+            duplicate_term(&contested, others)
+        });
+    }
+    for contested in index.contested_objects() {
+        let code = DiagnosticCode::ObjectDuplicateDescription;
+        report(&contested.documents, code, &|others| {
+            duplicate_object(&contested, others)
+        });
+    }
+    for contested in index.contested_equations() {
+        let label = contested.name.as_str();
+        let code = DiagnosticCode::MathDuplicateLabel;
+        report(&contested.documents, code, &|others| {
+            format!(
+                "Equation label '{label}' is also used in {others}, so neither equation can be referenced."
+            )
+        });
     }
     for (id, claimants) in &index.contested_entities {
         report(
@@ -122,19 +100,60 @@ pub(super) fn collect_duplicate_definition_diagnostics(
 }
 
 /// What is said of `contested` in one of its documents, `others` being the rest.
-fn duplicate_label(contested: &ContestedLabel<'_>, others: &str) -> String {
+fn duplicate_label(contested: &ContestedName<'_, &TargetName>, others: &str) -> String {
     let name = contested.name.as_str();
     if contested.is_across_namespaces {
         format!(
-            "Target '{name}' is also defined in {others}, and unprefixed_types lists \
-             '{LABEL_TYPE}', so it links to neither without a prefix; rename one of them, \
-             or write the prefix and do not list the type."
+            "Target '{name}' is also defined in {others}, {}; rename one of them, {WITH_A_PREFIX}.",
+            as_listed(LABEL_TYPE)
         )
     } else {
         format!(
             "Target '{name}' is also defined in {others}, so it links to neither; rename one of them."
         )
     }
+}
+
+/// As [`duplicate_label`], of a glossary term.
+fn duplicate_term(contested: &ContestedName<'_, &TermName>, others: &str) -> String {
+    let name = contested.name.as_str();
+    if contested.is_across_namespaces {
+        format!(
+            "Glossary term '{name}' is also defined in {others}, {}; keep one definition, {WITH_A_PREFIX}.",
+            as_listed(TERM_TYPE)
+        )
+    } else {
+        format!(
+            "Glossary term '{name}' is also defined in {others}, so a reference to it reaches neither; keep one definition."
+        )
+    }
+}
+
+/// As [`duplicate_label`], of a domain object or an option.
+fn duplicate_object(
+    contested: &ContestedName<'_, (&ObjectName, ObjectType)>,
+    others: &str,
+) -> String {
+    let (name, object_type) = contested.name;
+    let (name, entry_type) = (name.as_str(), object_type.domain_qualified_str());
+    if contested.is_across_namespaces {
+        format!(
+            "{entry_type} '{name}' is also described in {others}, {}; mark all but one with :no-index:, {WITH_A_PREFIX}.",
+            as_listed(&entry_type)
+        )
+    } else {
+        format!(
+            "{entry_type} '{name}' is also described in {others}, so neither description is a target; mark all but one with :no-index:."
+        )
+    }
+}
+
+/// The other way out where several namespaces have a name.
+const WITH_A_PREFIX: &str = "or write the prefix and do not list the type";
+
+/// Why several namespaces contest a name of the type `entry_type`.
+fn as_listed(entry_type: &str) -> String {
+    format!("and unprefixed_types lists '{entry_type}', so it links to neither without a prefix")
 }
 
 fn borrowed(documents: &BTreeSet<String>) -> BTreeSet<&str> {
@@ -244,6 +263,55 @@ mod tests {
                 assert!(message.contains(others), "{message}");
             }
         }
+    }
+
+    #[test]
+    fn test_what_is_said_of_every_family_that_namespaces_share_names_the_type() {
+        // Given — in each namespace a term, a function and an equation called `x`
+        let index_listing = |unprefixed: &[&str]| {
+            let mut index = index_of_namespaces(&[], unprefixed);
+            for (namespace, doc_path) in [("a", "a.rst"), ("b", "b.rst")] {
+                let mut names = rinx_index::DefinedNames::default();
+                let term = rinx_index::TermLocation::new(doc_path, "term-x");
+                names.glossary_terms.insert(TermName::new("x"), term);
+                let function = ObjectType::Py(PyObjectType::Function);
+                names.insert_domain_object(function, "x", doc_path);
+                let equation = rinx_index::EquationLocation::new(doc_path, 1, "equation-x");
+                names.equations.insert(TargetName::new("x"), equation);
+                let namespace = Namespace::try_from(namespace.to_string()).unwrap();
+                index.define_names(doc_path, &namespace, names);
+            }
+            index
+        };
+
+        // When
+        let unlisted = collect_duplicate_definition_diagnostics(&index_listing(&["c"]));
+        let listed = index_listing(&["std", "py"]);
+        let listed = collect_duplicate_definition_diagnostics(&listed);
+
+        // Then
+        assert!(unlisted.is_empty());
+        let of_a: Vec<_> = flat(&listed)
+            .into_iter()
+            .filter(|(document, ..)| document == "a.rst")
+            .map(|(_, code, message)| (code, message))
+            .collect();
+        let expected = [
+            (
+                "glossary.duplicate-term",
+                "Glossary term 'x' is also defined in 'b.rst', and unprefixed_types lists \
+                 'std:term', so it links to neither without a prefix; keep one definition, or \
+                 write the prefix and do not list the type.",
+            ),
+            (
+                "object.duplicate-description",
+                "py:function 'x' is also described in 'b.rst', and unprefixed_types lists \
+                 'py:function', so it links to neither without a prefix; mark all but one with \
+                 :no-index:, or write the prefix and do not list the type.",
+            ),
+        ];
+        let expected = expected.map(|(code, message)| (code.to_string(), message.to_string()));
+        assert_eq!(of_a, expected);
     }
 
     /// The `(document, code, message)` of every diagnostic, in order.

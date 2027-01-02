@@ -2,11 +2,11 @@
 //! resolvers under `resolution/` and the role renderers under `inline/` both
 //! need a project index that links into another site.
 
-use rinx_ast::{Namespace, TargetName};
+use rinx_ast::{Domain, Namespace, ObjectName, ObjectType, PyObjectType, TargetName, TermName};
 use rinx_entity::EntitySchema;
 use rinx_index::{
-    DefinedNames, ExternalInventory, Label, NamesView, ProjectIndex, UnprefixedEntry,
-    UnprefixedTypes,
+    DefinedNames, EquationLocation, ExternalInventory, Label, ModuleEntry, NamesView, ProjectIndex,
+    TermLocation, UnprefixedEntry, UnprefixedTypes,
 };
 use rinx_inventory::{EntryType, Inventory, InventoryEntry, InventoryName};
 use std::sync::LazyLock;
@@ -115,6 +115,57 @@ pub(crate) fn labels_in(listed: &[&str], labels: &[(&str, &str, &str)]) -> Proje
         let name = TargetName::new(label);
         names.targets.insert(name.clone(), (*doc_path).to_string());
         names.target_titles.insert(name, format!("Title of {of}"));
+        let mut part = ProjectIndex::default();
+        part.documents.insert((*doc_path).to_string());
+        part.define_names(doc_path, &namespace(of), names);
+        index.merge(part);
+    }
+    index.unprefixed_types = unprefixed_types(listed);
+    index
+}
+
+/// An index of what `definitions` say, each a namespace, a document, a type as an
+/// inventory spells it, or `equation`, and a name. `listed` need no prefix.
+pub(crate) fn names_in(listed: &[&str], definitions: &[(&str, &str, &str, &str)]) -> ProjectIndex {
+    let mut index = ProjectIndex::default();
+    for (of, doc_path, entry_type, name) in definitions {
+        let mut names = DefinedNames::default();
+        match *entry_type {
+            "std:label" => {
+                let targets = &mut names.targets;
+                targets.insert(TargetName::new(name), (*doc_path).to_string());
+            }
+            "std:term" => {
+                let location = TermLocation::new(*doc_path, format!("term-{name}"));
+                names.glossary_terms.insert(TermName::new(name), location);
+            }
+            "equation" | "equation by name" => {
+                let anchor = format!("equation-{name}");
+                let location = EquationLocation {
+                    is_labelled_by_name: *entry_type == "equation by name",
+                    ..EquationLocation::new(*doc_path, 1, anchor)
+                };
+                if location.is_labelled_by_name {
+                    let targets = &mut names.targets;
+                    targets.insert(TargetName::new(name), (*doc_path).to_string());
+                }
+                names.equations.insert(TargetName::new(name), location);
+            }
+            object => {
+                let (domain, object) = object.split_once(':').expect("a type");
+                let domain = [Domain::Py, Domain::C, Domain::Std]
+                    .into_iter()
+                    .find(|it| it.as_str() == domain);
+                let object = ObjectType::from_directive_name(domain.expect("a domain"), object);
+                let object = object.expect("a type of the domain");
+                names.insert_domain_object(object, name, *doc_path);
+                if object == ObjectType::Py(PyObjectType::Module) {
+                    let mut entry = ModuleEntry::new(*doc_path);
+                    entry.synopsis = Some(format!("the one of {of}"));
+                    names.modules.insert(ObjectName::new(name), entry);
+                }
+            }
+        }
         let mut part = ProjectIndex::default();
         part.documents.insert((*doc_path).to_string());
         part.define_names(doc_path, &namespace(of), names);

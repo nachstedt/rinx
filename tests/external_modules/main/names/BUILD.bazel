@@ -4,6 +4,7 @@ load("@rinx//:defs.bzl", "rinx_inventory", "rinx_library", "rinx_site")
 rinx_library(
     name = "docs",
     srcs = [
+        "families.rst",
         "index.rst",
         "markdown.md",
     ],
@@ -30,6 +31,7 @@ rinx_library(
 rinx_site(
     name = "site",
     config = "rinx.toml",
+    domain_indices = ["py-modindex"],
     strict_links = True,
     deps = [":docs"],
 )
@@ -38,6 +40,13 @@ rinx_site(
 rinx_site(
     name = "listed_site",
     config = "listed.toml",
+    deps = [":docs"],
+)
+
+# The same pages, with every type but labels in that list.
+rinx_site(
+    name = "listed_families_site",
+    config = "listed_families.toml",
     deps = [":docs"],
 )
 

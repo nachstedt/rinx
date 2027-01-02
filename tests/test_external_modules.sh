@@ -6,7 +6,7 @@
 # repository and, as a site of its own, from elsewhere. Tests that the documents
 # of both modules name files of the other one (`extdocs:/guide`), and the errors
 # about what has no such address, too. In names/ of the main module, libraries with
-# a namespace each define the same label.
+# a namespace each define the same label, term, object, option, module and equation.
 #
 # tests/external_modules/ holds the modules, which are copied before they are
 # built. They need this repository's rules in a module that is not the root, and
@@ -190,7 +190,7 @@ import sys
 
 report = json.loads(sys.argv[1])
 # Every document of the site: seven here, eleven there.
-sys.exit(report["documents"] != 18 or any(report["published"].values()))
+sys.exit(report["documents"] != 19 or any(report["published"].values()))
 PY
 echo "SUCCESS: the server finds no problem either."
 
@@ -267,8 +267,8 @@ NAMES_VIEW=$WORK/names_view
 mkdir "$NAMES_VIEW"
 cp -rP MODULE.bazel BUILD.bazel names "$VIEW/external" "$VIEW/bazel-out" "$NAMES_VIEW/"
 rm "$NAMES_VIEW/names/reader.rst"
-for site in site listed_site; do
-    build "its manifest" "//names:$site" --output_groups=+lsp_manifest
+for site in site listed_site listed_families_site; do
+    build "its manifest" "//names:$site" --output_groups=+lsp_manifest,+warnings
     REPORT=$("$RINX" lsp --check "$NAMES_VIEW" --manifest "bazel-bin/names/$site.lsp_manifest.json")
     python3 - "$REPORT" "bazel-bin/names/$site.warnings.txt" <<'PY' || fail "the language server reports otherwise for $site:" "$REPORT"
 import collections
@@ -296,6 +296,83 @@ build "the same with labels listed" //names:listed_site
 expect_links 1 bazel-bin/names/listed_site_site_out/names/index.html "../_external/extdocs/guide/paths.html#ext-paths"
 cp "$WORK/index.rst" "$WORK/rinx.toml" names/
 echo "SUCCESS: they are found everywhere, and one defined twice is reported."
+
+echo "=== Testing the other names of several namespaces ==="
+OF_EXT=../_external/extdocs/families.html
+# expect_families <page> <anchor> <links to the own one> <links to that of extdocs>
+expect_families() {
+    expect_links "$3" "$1" "families.html#$2"
+    expect_links "$4" "$1" "$OF_EXT#$2"
+}
+build "the site with three namespaces" //names:site
+PAGE=$NAMES/names/families.html
+expect_families "$PAGE" term-installer 3 3
+expect_families "$PAGE" py:module:pkg 1 1
+expect_families "$PAGE" py:function:pkg.run 3 3
+expect_families "$PAGE" py:method:pkg.Runner.start 1 1
+expect_families "$PAGE" std:cmdoption:tool.--all 2 2
+expect_families "$PAGE" equation-euler 2 2
+expect_families "$PAGE" term-ext-word 0 1
+expect_families "$PAGE" py:module:extpkg 0 1
+expect_families "$PAGE" py:function:extpkg.walk 0 1
+expect_families "$PAGE" std:cmdoption:exttool.--deep 0 1
+expect_families "$PAGE" equation-ext-euler 0 1
+expect_families "$NAMES/names/markdown.html" term-installer 0 1
+expect_families "$NAMES/names/markdown.html" py:function:pkg.run 1 2
+expect_families "$NAMES/names/markdown.html" std:cmdoption:tool.--all 0 1
+expect_families "$NAMES/names/markdown.html" equation-euler 0 1
+if grep 'extdocs:[a-z]' <(sed 's/<[^>]*>//g' "$PAGE"); then
+    fail "a link shows the prefix"
+fi
+for text in '<code class="xref">pkg</code></a> (extdocs)' '<code class="xref">pkg</code></a> (maindocs)'; do
+    expect_text "$NAMES/py-modindex.html" "$text"
+done
+for name in term-installer py:function:pkg.run std:cmdoption:tool.--all; do
+    expect_links 1 "$READER" "https://manual/names/families.html#$name"
+    expect_links 1 "$READER" "https://manual/_external/extdocs/families.html#$name"
+done
+for name in term-ext-word py:module:extpkg; do
+    expect_links 1 "$READER" "https://manual/_external/extdocs/families.html#$name"
+done
+echo "SUCCESS: terms, modules, objects, options and equations follow the same rules."
+
+echo "=== Testing other names that need no prefix ==="
+FAMILIES=bazel-bin/names/listed_families_site.warnings.txt
+build "the site that lists all but labels" //names:listed_families_site --output_groups=+warnings
+for document in names/families.rst external/extdocs+/families.rst; do
+    for text in "glossary.duplicate-term: Glossary term 'installer'" \
+        "object.duplicate-description: py:module 'pkg'" \
+        "object.duplicate-description: py:function 'pkg.run'" \
+        "object.duplicate-description: std:cmdoption 'tool.--all'"; do
+        expect_text "$FAMILIES" "$document: $text is also"
+    done
+    for target in installer pkg pkg.run "tool --all"; do
+        grep -F "$document:" "$FAMILIES" | grep -qF "ambiguous target '$target'" ||
+            fail "'$target' is not ambiguous in $document:" "$(cat "$FAMILIES")"
+    done
+done
+if grep -E "broken [a-z ]*'extdocs:|euler|installation" "$FAMILIES"; then
+    fail "a prefix, or a name of a type that is not listed, is reported"
+fi
+cp names/families.rst "$WORK/"
+printf '\n:term:`ext word` :py:mod:`extpkg` :py:func:`extpkg.walk` :option:`exttool --deep` :eq:`ext-euler`\n' >> names/families.rst
+build "names of the other module, without a prefix" //names:listed_site --output_groups=+warnings
+for text in "broken term 'ext word' (the namespace 'extdocs' has it as std:term: write 'extdocs:ext word', or add 'std:term' to unprefixed_types" \
+    "broken domain object 'extpkg' (referenced as py:module; the namespace 'extdocs' has it as py:module: write 'extdocs:extpkg', or add 'py:module'" \
+    "broken domain object 'extpkg.walk' (referenced as py:function; the namespace 'extdocs' has it as py:function: write 'extdocs:extpkg.walk', or add 'py:function'" \
+    "broken option 'exttool --deep' (the namespace 'extdocs' has it as std:cmdoption: write 'extdocs:exttool --deep', or add 'std:cmdoption'" \
+    "broken equation 'ext-euler' (the namespace 'extdocs' has it as an equation: write 'extdocs:ext-euler')"; do
+    expect_text "$LISTED" "$text"
+done
+build "the same with their types listed" //names:listed_families_site --output_groups=+warnings
+PAGE=bazel-bin/names/listed_families_site_site_out/names/families.html
+for name in term-ext-word py:module:extpkg py:function:extpkg.walk std:cmdoption:exttool.--deep; do
+    expect_families "$PAGE" "$name" 0 2
+done
+expect_families "$PAGE" equation-ext-euler 0 1
+expect_text "$FAMILIES" "broken equation 'ext-euler'"
+cp "$WORK/families.rst" names/
+echo "SUCCESS: listed types are found everywhere, and an equation never without its prefix."
 
 echo "=== Testing what cannot be a namespace ==="
 sed -i.tmp 's|namespace = "handbook"|namespace = "hand:book"|' names/BUILD.bazel

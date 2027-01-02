@@ -1,0 +1,3 @@
+root_doc = "names/index"
+numfig = true
+unprefixed_types = ["std:term", "std:cmdoption", "py"]

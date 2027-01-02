@@ -38,21 +38,72 @@
 //!    multi-word name), trying `(accumulated_progname, remainder)` after
 //!    each peel — stopping at the first hit.
 //! 4. Otherwise: unresolved.
+//!
+//! Each step of [`super::search`] takes all of these. The ambient program counts
+//! in all of them but behind a prefix, where the target says its program:
+//! `extdocs:git -C`.
 
-use rinx_ast::{InventorySelector, ObjectName, ObjectType, StdObjectType};
-use rinx_index::NamesView;
+use rinx_ast::{InventorySelector, ObjectName, ObjectType, SourceFormat, StdObjectType};
+use rinx_index::{NameLookup, NamesView, SearchStep};
 
 use super::case_folded::CaseFoldedNames;
 use super::external::OPTION_ENTRY_TYPE;
+use super::search::{Found, FullName, Lookup, search, unless_in_another_namespace, way_by_role};
 use super::{ExternalHit, InventoryEntryTypes, resolve_external, unresolved_kind};
 use crate::BrokenLinkKind;
+
+/// An option by its name and its program's, if it has one.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub(crate) struct OptionName {
+    program: Option<String>,
+    optname: String,
+}
+
+impl OptionName {
+    pub(super) fn new(program: Option<&str>, optname: &str) -> Self {
+        Self {
+            program: program.map(str::to_string),
+            optname: optname.to_string(),
+        }
+    }
+
+    /// The option that an inventory lists as `name`, whose program is unknown: it
+    /// is found by that name as well.
+    pub(super) fn of_listed(name: &str) -> Self {
+        Self::new(None, name)
+    }
+
+    /// The name by which the index and an inventory know it, qualified exactly
+    /// like [`rinx_scope::ProgramScope::qualify`], so a lookup and a definition's
+    /// index key can never disagree about the key shape.
+    pub(crate) fn qualified(&self) -> String {
+        match &self.program {
+            Some(program) => format!("{program}.{}", self.optname),
+            None => self.optname.clone(),
+        }
+    }
+
+    /// The option with what names it from anywhere: the target `git -C`.
+    pub(crate) fn in_full(&self) -> FullName {
+        let written = match &self.program {
+            Some(program) => format!("{program} {}", self.optname),
+            None => self.optname.clone(),
+        };
+        FullName {
+            written,
+            ..FullName::new(OPTION_ENTRY_TYPE, "std:option", &self.qualified())
+        }
+    }
+}
 
 /// The outcome of resolving one `:option:` reference.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(crate) enum OptionResolution<'a> {
     Resolved {
-        qualified_name: String,
+        name: OptionName,
         doc_path: &'a str,
+        /// The prefix of the target that led to its namespace.
+        prefix: Option<&'a str>,
     },
     /// The first `(program, optname)` pair the search reached is described
     /// by several documents, so it names none of them; carries the claimants.
@@ -66,6 +117,7 @@ pub(crate) enum OptionResolution<'a> {
 }
 
 /// Resolves `:option:` references against one [`NamesView`].
+#[derive(Clone)]
 pub(crate) struct OptionResolver<'a> {
     names: NamesView<'a>,
     /// Lazily derived: only a reference that missed asks it.
@@ -76,50 +128,72 @@ impl<'a> OptionResolver<'a> {
     pub(crate) fn new(names: NamesView<'a>) -> Self {
         Self {
             names,
-            case_folded: CaseFoldedNames::new(names),
+            case_folded: CaseFoldedNames::new(names.index()),
+        }
+    }
+
+    /// The same for the references of a document that sees `names` of this index.
+    pub(crate) fn seen_from(&self, names: NamesView<'a>) -> Self {
+        Self {
+            names,
+            ..self.clone()
         }
     }
 
     /// Resolves `target` (the role's text, minus any explicit-title
     /// override, which is handled at parse time) written under
-    /// `ambient_program` — see the module doc comment for the search order.
-    /// This site's own options come first unless `selector` is an
-    /// `:external:` one; the other sites' inventories are searched after.
+    /// `ambient_program` — see the module doc comment for the search order —
+    /// in the namespaces and inventories that `selector` allows.
     pub(crate) fn resolve(
         &self,
         ambient_program: Option<&str>,
         target: &str,
         selector: &InventorySelector,
     ) -> OptionResolution<'a> {
-        if selector.allows_local()
-            && let Some(resolution) = self.resolve_local(ambient_program, target)
-        {
-            return resolution;
+        let found = search(
+            self.names,
+            target,
+            selector,
+            |lookup| Self::in_step(lookup, ambient_program),
+            || self.resolve_external(ambient_program, target, selector),
+        );
+        match found {
+            Found::InSite(found) => found,
+            Found::External(hit) => OptionResolution::External(hit),
+            Found::Nothing => OptionResolution::NotFound,
         }
-        self.resolve_external(ambient_program, target, selector)
-            .map_or(OptionResolution::NotFound, OptionResolution::External)
     }
 
-    /// The search against this site's own `.. option::` definitions — steps
-    /// 1 to 3 above, never consulting an inventory. Always
-    /// [`OptionResolution::Resolved`] when `Some`.
-    pub(crate) fn resolve_local(
-        &self,
+    /// The search in one step — 1 to 3 above, never consulting an inventory: the
+    /// first option that is there, or that is contested.
+    pub(crate) fn in_step(
+        lookup: Lookup<'a, '_>,
         ambient_program: Option<&str>,
-        target: &str,
     ) -> Option<OptionResolution<'a>> {
-        local_candidates(ambient_program, target)
-            .into_iter()
-            .find_map(|qualified_name| self.lookup(qualified_name))
+        let Lookup { step, name, prefix } = lookup;
+        let program = ambient_program.filter(|_| prefix.is_none());
+        let mut candidates = local_candidates(program, name).into_iter();
+        candidates.find_map(|name| match option_in(step, &name.qualified()) {
+            NameLookup::Missing => None,
+            NameLookup::Contested(documents) => Some(OptionResolution::Contested {
+                documents: documents.into_iter().map(str::to_string).collect(),
+            }),
+            NameLookup::Defined((_, doc_path)) => Some(OptionResolution::Resolved {
+                name,
+                doc_path,
+                prefix,
+            }),
+        })
     }
 
     /// The options of this site a reference to `target` would have resolved
-    /// to had it matched case — `-X` for a `-x` no `.. option::` defines.
+    /// to without a prefix had it matched case — `-X` for a `-x` no
+    /// `.. option::` defines.
     ///
-    /// Searches [`Self::resolve_local`]'s candidates in its order and
-    /// answers with the first that has any. Empty for an `:external:`
-    /// reference, which never searches this site.
-    pub(crate) fn case_variants(
+    /// Searches the candidates in their order and answers with the first that has
+    /// any. Empty for an `:external:` reference, which never searches the own
+    /// namespace.
+    fn case_variants(
         &self,
         ambient_program: Option<&str>,
         target: &str,
@@ -128,18 +202,18 @@ impl<'a> OptionResolver<'a> {
         if !selector.allows_local() {
             return Vec::new();
         }
-        local_candidates(ambient_program, target)
-            .iter()
-            .map(|candidate| {
-                self.case_folded
-                    .other_spellings(candidate)
-                    .into_iter()
-                    .filter(|spelling| self.lookup(spelling.as_str().to_string()).is_some())
-                    .map(|spelling| spelling.as_str().to_string())
+        let candidates = local_candidates(ambient_program, target);
+        let in_steps = self.names.steps(selector).flat_map(|step| {
+            candidates.iter().map(move |candidate| {
+                let spellings = self.case_folded.other_spellings(&candidate.qualified());
+                let spellings = spellings.into_iter().map(|name| name.as_str().to_string());
+                spellings
+                    .filter(|spelling| !option_in(step, spelling).is_missing())
                     .collect::<Vec<_>>()
             })
-            .find(|spellings| !spellings.is_empty())
-            .unwrap_or_default()
+        });
+        let mut in_steps = in_steps.filter(|spellings| !spellings.is_empty());
+        in_steps.next().unwrap_or_default()
     }
 
     /// Searches the other sites' inventories for what [`external_candidates`]
@@ -168,6 +242,20 @@ impl<'a> OptionResolver<'a> {
         let missed = BrokenLinkKind::OptionReference {
             case_variants: self.case_variants(ambient_program, target, selector),
         };
+        let missed = unless_in_another_namespace(
+            self.names,
+            selector,
+            missed,
+            |step| match Self::in_step(Lookup::as_written(step, target), ambient_program) {
+                Some(OptionResolution::Resolved { name, .. }) => vec![name.in_full()],
+                _ => Vec::new(),
+            },
+            |prefix, found| way_by_role("option", target, SourceFormat::Rst, prefix, found),
+        );
+        let missed = match missed {
+            Ok(kind) => return kind,
+            Err(missed) => missed,
+        };
         external_candidates(ambient_program, target)
             .iter()
             .map(|name| {
@@ -182,23 +270,15 @@ impl<'a> OptionResolver<'a> {
             .find(|kind| *kind != missed)
             .unwrap_or(missed)
     }
+}
 
-    /// Looks up one option by its program-qualified name — defined, or
-    /// contested by several documents.
-    fn lookup(&self, qualified_name: String) -> Option<OptionResolution<'a>> {
-        let object_type = ObjectType::Std(StdObjectType::Cmdoption);
-        let name = ObjectName::new(&qualified_name);
-        if let Some(documents) = self.names.contested_object(&name, &[object_type]) {
-            return Some(OptionResolution::Contested {
-                documents: documents.iter().cloned().collect(),
-            });
-        }
-        let (_, doc_path) = self.names.object(&name, &[object_type])?;
-        Some(OptionResolution::Resolved {
-            qualified_name,
-            doc_path,
-        })
-    }
+/// The option that `step` has by its program-qualified name.
+fn option_in<'a>(
+    step: SearchStep<'a>,
+    qualified_name: &str,
+) -> NameLookup<'a, (ObjectType, &'a str)> {
+    let object_type = ObjectType::Std(StdObjectType::Cmdoption);
+    step.object(&ObjectName::new(qualified_name), &[object_type])
 }
 
 /// The names an inventory may list the option `target` under when written under
@@ -213,25 +293,19 @@ fn external_candidates(ambient_program: Option<&str>, target: &str) -> Vec<Strin
         .collect()
 }
 
-/// The program-qualified names a reference to `target` written under
-/// `ambient_program` tries, in the order of steps 1 to 3 above — qualified
-/// exactly like [`rinx_scope::ProgramScope::qualify`], so a lookup and a
-/// definition's index key can never disagree about the key shape.
-fn local_candidates(ambient_program: Option<&str>, target: &str) -> Vec<String> {
-    let qualify = |program: Option<&str>, optname: &str| match program {
-        Some(program) => format!("{program}.{optname}"),
-        None => optname.to_string(),
-    };
+/// The options a reference to `target` written under `ambient_program` tries, in
+/// the order of steps 1 to 3 above.
+fn local_candidates(ambient_program: Option<&str>, target: &str) -> Vec<OptionName> {
     let without_value = ["=", "[=", " "]
         .into_iter()
         .filter_map(|separator| target.split_once(separator))
         .map(|(optname, _)| optname);
-    let mut candidates: Vec<String> = std::iter::once(target)
+    let mut candidates: Vec<OptionName> = std::iter::once(target)
         .chain(without_value)
-        .map(|optname| qualify(ambient_program, optname))
+        .map(|optname| OptionName::new(ambient_program, optname))
         .collect();
     if ambient_program.is_some() {
-        candidates.push(qualify(None, target));
+        candidates.push(OptionName::new(None, target));
     }
     let words: Vec<&str> = target.split_whitespace().collect();
     let mut accumulated = String::new();
@@ -240,7 +314,8 @@ fn local_candidates(ambient_program: Option<&str>, target: &str) -> Vec<String> 
             accumulated.push('-');
         }
         accumulated.push_str(word);
-        candidates.push(qualify(Some(&accumulated), &words[i + 1..].join(" ")));
+        let optname = words[i + 1..].join(" ");
+        candidates.push(OptionName::new(Some(&accumulated), &optname));
     }
     candidates
 }
@@ -257,7 +332,7 @@ mod tests {
         let target = "python -m py_compile --quiet";
 
         // When
-        let candidates = local_candidates(Some("dis"), target);
+        let candidates = candidates(Some("dis"), target);
 
         // Then
         assert_eq!(
@@ -279,7 +354,7 @@ mod tests {
         let target = "-X";
 
         // When
-        let candidates = local_candidates(None, target);
+        let candidates = candidates(None, target);
 
         // Then
         assert_eq!(candidates, vec!["-X"]);
@@ -299,8 +374,9 @@ mod tests {
             assert_eq!(
                 resolution,
                 OptionResolution::Resolved {
-                    qualified_name: "tool.--color".to_string(),
+                    name: named("tool.--color"),
                     doc_path: "cli.rst",
+                    prefix: None,
                 },
                 "{target}"
             );
@@ -325,8 +401,9 @@ mod tests {
         assert_eq!(
             resolution,
             OptionResolution::Resolved {
-                qualified_name: "file.--deep".to_string(),
+                name: named("file.--deep"),
                 doc_path: "file.rst",
+                prefix: None,
             }
         );
     }
@@ -368,6 +445,20 @@ mod tests {
 
         // Then
         assert!(variants.is_empty());
+    }
+
+    /// The option that the index knows as `qualified`.
+    fn named(qualified: &str) -> OptionName {
+        match qualified.split_once('.') {
+            Some((program, optname)) => OptionName::new(Some(program), optname),
+            None => OptionName::new(None, qualified),
+        }
+    }
+
+    /// What a reference to `target` under `program` tries.
+    fn candidates(program: Option<&str>, target: &str) -> Vec<String> {
+        let candidates = local_candidates(program, target);
+        candidates.iter().map(OptionName::qualified).collect()
     }
 
     fn index_with_option(qualified_name: &str, doc_path: &str) -> ProjectIndex {
@@ -473,8 +564,9 @@ mod tests {
         assert_eq!(
             resolution,
             OptionResolution::Resolved {
-                qualified_name: "-x".to_string(),
+                name: named("-x"),
                 doc_path: "using/cmdline.rst",
+                prefix: None,
             }
         );
     }
@@ -492,8 +584,9 @@ mod tests {
         assert_eq!(
             resolution,
             OptionResolution::Resolved {
-                qualified_name: "dis.-O".to_string(),
+                name: named("dis.-O"),
                 doc_path: "library/dis.rst",
+                prefix: None,
             }
         );
     }
@@ -513,8 +606,9 @@ mod tests {
         assert_eq!(
             resolution,
             OptionResolution::Resolved {
-                qualified_name: "-X".to_string(),
+                name: named("-X"),
                 doc_path: "using/cmdline.rst",
+                prefix: None,
             }
         );
     }
@@ -538,15 +632,17 @@ mod tests {
         assert_eq!(
             upper,
             OptionResolution::Resolved {
-                qualified_name: "-X".to_string(),
+                name: named("-X"),
                 doc_path: "using/cmdline.rst",
+                prefix: None,
             }
         );
         assert_eq!(
             lower,
             OptionResolution::Resolved {
-                qualified_name: "-x".to_string(),
+                name: named("-x"),
                 doc_path: "flags.rst",
+                prefix: None,
             }
         );
     }
@@ -570,8 +666,9 @@ mod tests {
         assert_eq!(
             resolution,
             OptionResolution::Resolved {
-                qualified_name: "dis.--show-offsets".to_string(),
+                name: named("dis.--show-offsets"),
                 doc_path: "library/dis.rst",
+                prefix: None,
             }
         );
     }
@@ -594,8 +691,9 @@ mod tests {
         assert_eq!(
             resolution,
             OptionResolution::Resolved {
-                qualified_name: "python--m-py_compile.--quiet".to_string(),
+                name: named("python--m-py_compile.--quiet"),
                 doc_path: "library/py_compile.rst",
+                prefix: None,
             }
         );
     }

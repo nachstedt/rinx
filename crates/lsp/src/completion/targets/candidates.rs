@@ -252,35 +252,33 @@ fn listings(index: &ProjectIndex, found: &mut Vec<Candidate>) {
     }
 }
 
-/// Every glossary term.
+/// Every glossary term of the own namespace.
 fn terms(names: NamesView<'_>, found: &mut Vec<Candidate>) {
     found.extend(
         names
-            .term_names()
-            .map(|term| single(term.as_str(), CompletionItemKind::TEXT)),
+            .own_terms()
+            .map(|(term, _)| single(term.as_str(), CompletionItemKind::TEXT)),
     );
 }
 
-/// Every labelled equation.
+/// Every labelled equation of the own namespace.
 fn equations(names: NamesView<'_>, found: &mut Vec<Candidate>) {
     found.extend(
         names
-            .equation_labels()
+            .own_equation_labels()
             .map(|label| single(label.as_str(), CompletionItemKind::REFERENCE)),
     );
 }
 
-/// Every domain object one of whose types `accepts`, spelled as its
-/// definition spelled it.
+/// Every domain object of the own namespace one of whose types `accepts`, spelled
+/// as its definition spelled it.
 fn domain_objects(
     names: NamesView<'_>,
     accepts: impl Fn(ObjectType) -> bool,
     found: &mut Vec<Candidate>,
 ) {
-    for name in names.object_names() {
-        let mut types = names
-            .objects_named(name)
-            .map(|(object_type, _)| object_type);
+    for (name, types) in names.own_objects() {
+        let mut types = types.keys().copied();
         let Some(object_type) = types.find(|defined| accepts(*defined)) else {
             continue;
         };

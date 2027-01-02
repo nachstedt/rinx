@@ -22,8 +22,8 @@ use super::reference::{
 use super::term_reference::{term_href, term_reference_target};
 use crate::link::LinkWriter;
 use crate::resolution::{
-    AnyHit, AnyResolution, AnyResolver, ExternalHit, InventoryEntryTypes, label_href,
-    unless_path_fault, unresolved_label_kind,
+    AnyHit, AnyResolution, AnyResolver, ExternalHit, WrittenAt, label_href, unless_path_fault,
+    without_prefix,
 };
 use crate::{BrokenLink, BrokenLinkKind, PathConstruct, ReferenceTarget};
 
@@ -83,14 +83,14 @@ pub(super) fn render_inline_any_reference(
             span,
         });
     };
-    match resolver.resolve(
+    let at = WrittenAt {
         scope,
-        scope.program.current(),
-        written_in,
-        target,
-        inventory,
-    ) {
-        AnyResolution::Local(hits) => {
+        program: scope.program.current(),
+        doc_path: written_in,
+    };
+    match resolver.resolve(at, target, inventory) {
+        AnyResolution::Local { hits, prefix } => {
+            let target = without_prefix(target, target, prefix);
             if let [hit] = &hits[..] {
                 write_hit(html, hit, title, target, resolver.names, doc_path);
             } else {
@@ -99,7 +99,7 @@ pub(super) fn render_inline_any_reference(
                     BrokenLinkKind::AmbiguousAnyReference {
                         candidates: hits
                             .iter()
-                            .map(|hit| hit.disambiguating_role(target, format))
+                            .map(|hit| hit.disambiguating_role(target, resolver.names, format))
                             .collect(),
                     },
                 );
@@ -113,9 +113,8 @@ pub(super) fn render_inline_any_reference(
         }
         AnyResolution::NotFound => report(
             html,
-            unresolved_label_kind(
-                resolver.names,
-                &InventoryEntryTypes::Every,
+            resolver.unresolved_kind(
+                at,
                 target,
                 inventory,
                 unless_path_fault(
@@ -125,7 +124,7 @@ pub(super) fn render_inline_any_reference(
                     written_in,
                     target,
                 ),
-                "external:any",
+                format,
             ),
         ),
     }
@@ -143,15 +142,18 @@ pub(super) fn any_target(
     if !reference.link {
         return None;
     }
-    match resolver.resolve(
+    let at = WrittenAt {
         scope,
-        scope.program.current(),
-        reference.written_in,
-        reference.target,
-        reference.inventory,
-    ) {
-        AnyResolution::Local(hits) => match &hits[..] {
-            [hit] => Some(hit_target(hit, reference.target, resolver.names)),
+        program: scope.program.current(),
+        doc_path: reference.written_in,
+    };
+    let target = reference.target;
+    match resolver.resolve(at, target, reference.inventory) {
+        AnyResolution::Local { hits, prefix } => match &hits[..] {
+            [hit] => {
+                let target = without_prefix(target, target, prefix);
+                Some(hit_target(hit, target, resolver.names))
+            }
             _ => None,
         },
         AnyResolution::External(hit) => Some(ReferenceTarget::external(
@@ -171,11 +173,11 @@ pub(super) fn hit_target(hit: &AnyHit<'_>, target: &str, names: NamesView<'_>) -
         AnyHit::Label(label) => label_reference_target(*label, target),
         AnyHit::Term { name, location } => term_reference_target(name, location),
         AnyHit::Option {
-            qualified_name,
+            name,
             doc_path: target_doc,
         } => domain_object_reference_target(
             rinx_ast::ObjectType::Std(rinx_ast::StdObjectType::Cmdoption),
-            qualified_name,
+            &name.qualified(),
             target_doc,
         ),
         AnyHit::Document {
@@ -222,11 +224,11 @@ pub(super) fn hit_href(hit: &AnyHit<'_>, doc_path: &str) -> String {
         AnyHit::Label(label) => label_href(*label, doc_path),
         AnyHit::Term { location, .. } => term_href(location, doc_path),
         AnyHit::Option {
-            qualified_name,
+            name,
             doc_path: target_doc,
         } => domain_object_href(
             rinx_ast::ObjectType::Std(rinx_ast::StdObjectType::Cmdoption),
-            qualified_name,
+            &name.qualified(),
             target_doc,
             doc_path,
         ),
@@ -319,8 +321,8 @@ fn write_hit(
         AnyHit::DomainObject {
             object_type,
             qualified_name,
-            ..
-        } => module_title_attribute(names, *object_type, qualified_name),
+            doc_path,
+        } => module_title_attribute(names.index(), *object_type, qualified_name, doc_path),
         _ => String::new(),
     };
     html.write_link(
@@ -333,7 +335,7 @@ fn write_hit(
 mod tests {
     use super::*;
     use crate::link::LinkState;
-    use crate::resolution::{DomainObjectResolver, OptionResolver};
+    use crate::resolution::DomainObjectResolver;
     use crate::test_support::{define_label, names_mut, own_label, seen};
     use rinx_ast::{CObjectType, ObjectName, ObjectType, PyObjectType, TargetName, TermName};
     use rinx_index::ProjectIndex;
@@ -347,7 +349,6 @@ mod tests {
         written: AnyRef<'_>,
     ) -> (String, Vec<BrokenLink>) {
         let domains = DomainObjectResolver::new(seen(index));
-        let options = OptionResolver::new(seen(index));
         let mut html = String::new();
         let mut broken_links = Vec::new();
         render_inline_any_reference(
@@ -356,7 +357,6 @@ mod tests {
             &AnyResolver {
                 names: seen(index),
                 domains: &domains,
-                options: &options,
             },
             scope,
             "index.rst",

@@ -189,9 +189,12 @@ fn render_copy<'a>(
     let page_scopes = std::mem::replace(&mut ctx.scopes, scopes);
     let page_targets = ctx.hyperlink_targets;
     let page_names = ctx.names;
+    let page_resolvers = (ctx.domain_resolver.clone(), ctx.option_resolver.clone());
     if record.doc_path != page_doc_path {
         ctx.hyperlink_targets = &NO_TARGETS;
         ctx.names = ctx.index.names_seen_in(&record.doc_path);
+        ctx.domain_resolver = page_resolvers.0.seen_from(ctx.names);
+        ctx.option_resolver = page_resolvers.1.seen_from(ctx.names);
     }
     let page_links = std::mem::take(&mut ctx.anonymous_links);
     // The blocks' positions are the other document's, and the original is
@@ -204,6 +207,7 @@ fn render_copy<'a>(
     ctx.scopes = page_scopes;
     ctx.hyperlink_targets = page_targets;
     ctx.names = page_names;
+    (ctx.domain_resolver, ctx.option_resolver) = page_resolvers;
     ctx.anonymous_links = page_links;
     ctx.source_lines = page_source_map;
 }
@@ -248,7 +252,8 @@ reported!(
 mod tests {
     use rinx_ast::{
         AdvisoryTitle, EntityUpdate, EntityUpdateSource, HyperlinkTarget, InlineNode,
-        InventorySelector, LinkDestination, ResolvedLanguage, TargetName, UpdateTarget,
+        InventorySelector, LinkDestination, ObjectType, PyObjectType, ResolvedLanguage, TargetName,
+        TargetSearchOrder, UpdateTarget,
     };
     use rinx_index::ProjectIndex;
 
@@ -256,6 +261,7 @@ mod tests {
     use crate::EmbeddedAssets;
     use crate::blocks::EntityUpdateVisibility;
     use crate::blocks::render_test_support::with_ctx_for;
+    use crate::resolution::OptionResolution;
 
     /// An index holding one update, written in `doc_path` with `body`.
     fn index_with(doc_path: &str, body: Vec<Node>) -> ProjectIndex {
@@ -402,6 +408,52 @@ mod tests {
 
         // Then
         assert!(html.contains("href=\"specs/updates.html#x\""), "{html}");
+    }
+
+    #[test]
+    fn test_render_justification_finds_objects_and_options_of_its_namespace() {
+        // Given — the page, of no namespace, and that of the update have both
+        let object = InlineNode::DomainObjectReference {
+            object_type: ObjectType::Py(PyObjectType::Function),
+            name: "f".to_string(),
+            display: "f".to_string(),
+            link: true,
+            search_order: TargetSearchOrder::LeastQualifiedFirst,
+            span: None,
+            inventory: InventorySelector::Any,
+        };
+        let option = InlineNode::OptionReference {
+            display: "-x".to_string(),
+            target: "-x".to_string(),
+            link: true,
+            span: None,
+            inventory: InventorySelector::Any,
+        };
+        let references = Node::paragraph(vec![object, option]);
+        let mut index = index_with("specs/updates.rst", vec![references]);
+        index.merge(crate::test_support::names_in(
+            &[],
+            &[
+                ("specs", "specs/updates.rst", "py:function", "f"),
+                ("specs", "specs/updates.rst", "std:cmdoption", "-x"),
+                ("", "reqs.rst", "py:function", "f"),
+                ("", "reqs.rst", "std:cmdoption", "-x"),
+            ],
+        ));
+
+        on_page(&index, |ctx| {
+            // When
+            let copy = render_justification(0, ctx);
+            let any = InventorySelector::Any;
+            let own = ctx.option_resolver.resolve(None, "-x", &any);
+
+            // Then
+            assert_eq!(copy.matches("specs/updates.html#").count(), 2, "{copy}");
+            assert!(
+                matches!(own, OptionResolution::Resolved { doc_path, .. } if doc_path == "reqs.rst"),
+                "the page has its own resolvers back"
+            );
+        });
     }
 
     #[test]

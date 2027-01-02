@@ -713,9 +713,10 @@ fn test_a_link_to_anything_but_a_module_has_no_title() {
 
     // When
     let html = module_title_attribute(
-        seen(&index),
+        &index,
         ObjectType::Py(rinx_ast::PyObjectType::Function),
         "greet",
+        "api.rst",
     );
 
     // Then

@@ -43,7 +43,7 @@ One line of the log, as {py:func}`read` returns it.
 ```{py:attribute} name
 :type: str
 
-Whoever called {c:func}`login`.
+Whoever called {c:func}`team_a:login`.
 ```
 
 ```{py:attribute} seconds

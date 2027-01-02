@@ -2,11 +2,12 @@ use crate::ambiguous_definitions::merge_claims;
 use crate::{
     DefinedNames, DocumentNumbers, DocumentOutline, DocumentToctree, DomainIndex, ElementNumbers,
     EntityFieldHistory, EntityRecord, EntityUpdateRecord, ExternalInventory, GenIndexEntry,
-    GenIndexRedirect, LinkedHeading, NamesByNamespace, NamesView, NumberingStep, UnprefixedTypes,
+    GenIndexRedirect, LinkedHeading, ModuleEntry, NamesByNamespace, NamesView, NumberingStep,
+    UnprefixedTypes,
 };
 use rinx_ast::{
-    AttributeValue, EntityId, ModuleName, Namespace, SectnumOptions, SiteModule, WrittenIn,
-    module_of, module_root,
+    AttributeValue, EntityId, ModuleName, Namespace, ObjectName, SectnumOptions, SiteModule,
+    WrittenIn, module_of, module_root,
 };
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
@@ -222,12 +223,15 @@ impl ProjectIndex {
         self.names.0.iter()
     }
 
+    /// The namespace called `name` and its names, or `None` if no document has it.
+    pub(crate) fn namespace_called(&self, name: &str) -> Option<(&Namespace, &DefinedNames)> {
+        let mut named = self.names.0.iter();
+        named.find(|(it, _)| it.name() == Some(name))
+    }
+
     /// The names of the namespace called `name`, or `None` if no document has it.
     pub(crate) fn names_called(&self, name: &str) -> Option<&DefinedNames> {
-        let mut named = self.names.0.iter();
-        named
-            .find(|(it, _)| it.name() == Some(name))
-            .map(|(_, names)| names)
+        self.namespace_called(name).map(|(_, names)| names)
     }
 
     /// Whether a document has the namespace called `name`.
@@ -236,31 +240,43 @@ impl ProjectIndex {
         self.names_called(name).is_some()
     }
 
-    /// The glossary terms, domain objects, options, modules and equations of the
-    /// site, which do not belong to a namespace yet. They are kept with the
-    /// names of the unnamed one.
-    ///
-    /// To be removed with #1058, and then each reader has to say whose it means.
-    pub(crate) fn names_shared_by_site(&self) -> &DefinedNames {
-        self.names.0.get(&Namespace::UNNAMED).unwrap_or(&NOTHING)
-    }
-
     /// The names that `namespace` defines, to add to them.
     pub fn names_mut(&mut self, namespace: &Namespace) -> &mut DefinedNames {
         self.names.0.entry(namespace.clone()).or_default()
     }
 
     /// Records `names` as those that the document at `doc_path` of `namespace`
-    /// defines: the labels for the namespace, and the others for the whole site
-    /// (#1058).
-    pub fn define_names(&mut self, doc_path: &str, namespace: &Namespace, mut names: DefinedNames) {
+    /// defines.
+    pub fn define_names(&mut self, doc_path: &str, namespace: &Namespace, names: DefinedNames) {
         if *namespace != Namespace::UNNAMED {
             let namespaces = &mut self.document_namespaces;
             namespaces.insert(doc_path.to_string(), namespace.clone());
-            let labels = names.take_labels();
-            self.names_mut(namespace).merge(labels);
         }
-        self.names_mut(&Namespace::UNNAMED).merge(names);
+        self.names_mut(namespace).merge(names);
+    }
+
+    /// What the module index says of the module `name` that the document at
+    /// `doc_path` describes.
+    #[must_use]
+    pub fn module_of_document(&self, name: &ObjectName, doc_path: &str) -> Option<&ModuleEntry> {
+        let names = self.names.0.get(self.namespace_of(doc_path))?;
+        let entry = names.modules.get(name)?;
+        (entry.doc_path == doc_path).then_some(entry)
+    }
+
+    /// The name of every domain object of the site, once for each namespace that has
+    /// one. Those that a namespace contests as every type it has are not among
+    /// them.
+    pub fn object_names(&self) -> impl Iterator<Item = &ObjectName> {
+        let namespaces = self.names.0.values();
+        namespaces.flat_map(|names| names.domain_objects.keys())
+    }
+
+    /// The name of every domain object that a namespace contests as at least one
+    /// type.
+    pub fn contested_object_names(&self) -> impl Iterator<Item = &ObjectName> {
+        let namespaces = self.names.0.values();
+        namespaces.flat_map(|names| names.ambiguous_definitions.domain_objects.keys())
     }
 
     /// The namespace whose names the site lists in its `objects.inv` as they are
@@ -417,7 +433,7 @@ impl ProjectIndex {
 mod tests {
     use super::*;
     use crate::test_support::{
-        labels_in, names_mut, names_of, namespace, requirement_record, seen,
+        Defined, labels_in, names_in, names_mut, names_of, namespace, requirement_record, seen,
     };
     use crate::{AmbiguousDefinitions, TermLocation};
     use rinx_ast::{ObjectType, PyObjectType, TargetName, TermName};
@@ -1141,7 +1157,7 @@ mod tests {
     }
 
     #[test]
-    fn test_define_names_keeps_labels_by_namespace_and_the_rest_for_the_site() {
+    fn test_define_names_keeps_all_names_by_namespace() {
         // Given
         let mut names = DefinedNames::default();
         let (label, term) = (TargetName::new("setup"), TermName::new("API"));
@@ -1158,8 +1174,8 @@ mod tests {
         assert_eq!(*index.namespace_of("b.rst"), Namespace::UNNAMED);
         assert!(index.has_namespace("extdocs") && !index.has_namespace("other"));
         let there = index.names_seen_in("a.rst");
-        assert!(there.own_label(&label).is_some() && there.term(&term).is_some());
-        assert!(seen(&index).own_label(&label).is_none() && seen(&index).term(&term).is_some());
+        assert!(there.own_label(&label).is_some() && there.own_terms().any(|(it, _)| *it == term));
+        assert!(seen(&index).own_label(&label).is_none() && seen(&index).own_terms().count() == 0);
     }
 
     #[test]
@@ -1188,5 +1204,51 @@ mod tests {
             assert_eq!(index.site_namespace(), namespace(expected), "{documents:?}");
         }
         assert_eq!(ProjectIndex::default().site_namespace(), Namespace::UNNAMED);
+    }
+
+    #[test]
+    fn test_module_of_document_tells_two_of_one_name_apart() {
+        // Given
+        let mut index = ProjectIndex::default();
+        let abc = ObjectName::new("abc");
+        for (of, doc_path) in [("a", "a.rst"), ("b", "b.rst")] {
+            let mut names = DefinedNames::default();
+            names
+                .modules
+                .insert(abc.clone(), ModuleEntry::new(doc_path));
+            index.define_names(doc_path, &namespace(of), names);
+        }
+
+        // When / Then
+        for doc_path in ["a.rst", "b.rst"] {
+            let entry = index.module_of_document(&abc, doc_path).unwrap();
+            assert_eq!(entry.doc_path, doc_path);
+        }
+        assert_eq!(index.module_of_document(&abc, "c.rst"), None);
+    }
+
+    #[test]
+    fn test_object_names_are_those_of_every_namespace() {
+        // Given
+        let index = names_in(
+            &[
+                ("a", "a", Defined::Class("A")),
+                ("b", "b", Defined::Class("B")),
+                ("b", "b", Defined::Class("C")),
+                ("b", "b2", Defined::Class("C")),
+            ],
+            &[],
+        );
+
+        // When
+        let defined: Vec<_> = index.object_names().map(ObjectName::as_str).collect();
+        let contested: Vec<_> = index
+            .contested_object_names()
+            .map(ObjectName::as_str)
+            .collect();
+
+        // Then
+        assert_eq!(defined, ["A", "B"]);
+        assert_eq!(contested, ["C"]);
     }
 }

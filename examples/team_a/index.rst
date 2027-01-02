@@ -17,7 +17,13 @@ What happens when you log in
 
 If the second arrow of :ref:`login-flow` takes longer than a second, ask
 :ref:`Team B <team_b:overview>`. :ref:`Team C <team_c:the-log>` counts how often that happens:
-a :term:`slow login` is a :ref:`metric of theirs <team_c:metric-slow>`.
+a :term:`team_c:slow login` is a :ref:`metric of theirs <team_c:metric-slow>`.
+
+.. glossary::
+
+   slow login
+      One that somebody calls us about. Team C has :term:`a number <team_c:slow login>` for
+      it. Each team explains its own words, so both can have a :term:`slow login`.
 
 .. admonition:: Before you call
    :class: tip dropdown
@@ -42,5 +48,5 @@ The C library
    Ends the session. Does nothing if there is none.
 
 Call :func:`logout` once for every :func:`login`. Do not count the calls yourself:
-:py:func:`tally.people` does, and :func:`tally_people` in C. How to use them is on
+:py:func:`team_c:tally.people` does, and :func:`team_c:tally_people` in C. How to use them is on
 :doc:`the page of the module <../team_c/tally>`.

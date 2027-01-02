@@ -1,7 +1,13 @@
 //! The names of an index, for tests in which nothing sets a namespace.
 
-use crate::{AliasedTarget, DefinedNames, EntityRecord, NamesView, ProjectIndex};
-use rinx_ast::{AttributeValue, EntityId, Namespace, TargetName};
+use crate::{
+    AliasedTarget, DefinedNames, EntityRecord, EquationLocation, NameLookup, NamesView,
+    ProjectIndex, TermLocation, UnprefixedEntry, UnprefixedTypes,
+};
+use rinx_ast::{
+    AttributeValue, EntityId, Namespace, ObjectType, PyObjectType, TargetName, TermName,
+};
+use rinx_entity::EntitySchema;
 use std::collections::BTreeMap;
 use std::sync::LazyLock;
 
@@ -42,6 +48,71 @@ pub(crate) fn labels_in(labels: &[(&str, &str, &str)]) -> ProjectIndex {
         index.merge(part);
     }
     index
+}
+
+/// What says of a name that a document defines it in one family.
+pub(crate) type Define = fn(&'static str) -> Defined;
+
+/// One name that a document defines, by its family.
+#[derive(Debug, Clone, Copy)]
+pub(crate) enum Defined {
+    Label(&'static str),
+    Term(&'static str),
+    Equation(&'static str),
+    Class(&'static str),
+    Function(&'static str),
+}
+
+/// The index of `definitions`, each a namespace, a document and a name it defines,
+/// of a site that lists the types `unprefixed`.
+pub(crate) fn names_in(definitions: &[(&str, &str, Defined)], unprefixed: &[&str]) -> ProjectIndex {
+    let mut index = ProjectIndex::default();
+    for (of, doc_path, defined) in definitions {
+        let mut names = DefinedNames::default();
+        match defined {
+            Defined::Label(name) => {
+                let targets = &mut names.targets;
+                targets.insert(TargetName::new(name), (*doc_path).to_string());
+            }
+            Defined::Term(name) => {
+                let location = TermLocation::new(*doc_path, format!("term-{name}"));
+                names.glossary_terms.insert(TermName::new(name), location);
+            }
+            Defined::Equation(name) => {
+                let location = EquationLocation::new(*doc_path, 1, format!("equation-{name}"));
+                names.equations.insert(TargetName::new(name), location);
+            }
+            Defined::Class(name) => {
+                let class = ObjectType::Py(PyObjectType::Class);
+                names.insert_domain_object(class, name, *doc_path);
+            }
+            Defined::Function(name) => {
+                let function = ObjectType::Py(PyObjectType::Function);
+                names.insert_domain_object(function, name, *doc_path);
+            }
+        }
+        let mut part = ProjectIndex::default();
+        part.define_names(doc_path, &namespace(of), names);
+        index.merge(part);
+    }
+    let entry = |raw: &&str| UnprefixedEntry::try_from((*raw).to_string()).unwrap();
+    let entries: Vec<_> = unprefixed.iter().map(entry).collect();
+    index.unprefixed_types =
+        UnprefixedTypes::listed(&entries, &EntitySchema::empty(), &[]).unwrap();
+    index
+}
+
+/// What `lookup` found: its document as `doc_path_of` says, several with a `!`, or
+/// nothing.
+pub(crate) fn led<T>(lookup: &NameLookup<'_, T>, doc_path_of: impl Fn(&T) -> &str) -> String {
+    match lookup {
+        NameLookup::Defined(definition) => doc_path_of(definition).to_string(),
+        NameLookup::Contested(documents) => {
+            let documents: Vec<&str> = documents.iter().copied().collect();
+            format!("!{}", documents.join(" "))
+        }
+        NameLookup::Missing => String::new(),
+    }
 }
 
 /// The index of `doc_path`, whose `docs` is an alias of `install`.

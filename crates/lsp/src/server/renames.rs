@@ -18,9 +18,9 @@ use lsp_types::{
 };
 use rayon::prelude::*;
 use rinx_analyzer::DocumentAnalysis;
-use rinx_ast::{Namespace, Position, SectionId, Span, TargetName};
+use rinx_ast::{InventorySelector, Namespace, Position, SectionId, Span, TargetName};
 use rinx_entity::EntitySchema;
-use rinx_index::{DefinitionKey, LabelLookup, NameRange, NamesView, ProjectIndex};
+use rinx_index::{DefinitionKey, NameLookup, NameRange, NamesView, ProjectIndex};
 use rinx_parser::PrefixParse;
 
 use super::projects::ProjectId;
@@ -711,7 +711,9 @@ fn refusal_for(link: ChangedLink, old: String, new_name: &str) -> RenameRefusal 
 fn is_contested(names: NamesView<'_>, renamed: &Renamed) -> bool {
     match renamed {
         Renamed::Label(name) => names.own_contested_label(name).is_some(),
-        Renamed::Equation(name) => names.contested_equation(name).is_some(),
+        Renamed::Equation(name) => {
+            matches!(names.own_step().equation(name), NameLookup::Contested(_))
+        }
         Renamed::Entity(id) => {
             names.index().contested_entities.contains_key(id)
                 || names
@@ -736,18 +738,20 @@ fn check_free(
         return Ok(());
     }
     let names = index.names_seen_in(doc_path);
+    let is_label = |name| {
+        let mut steps = names.steps(&InventorySelector::Any);
+        steps.any(|step| !step.label(name).is_missing())
+    };
     let taken = match new {
-        Renamed::Label(name) => names.find_label(name) != LabelLookup::Missing,
-        Renamed::Equation(name) => {
-            names.equation(name).is_some() || names.contested_equation(name).is_some()
-        }
+        Renamed::Label(name) => is_label(name),
+        Renamed::Equation(name) => !names.own_step().equation(name).is_missing(),
         Renamed::Entity(id) => {
             let label = TargetName::new(id.as_str());
             let own_label =
                 matches!(old, Renamed::Entity(old) if TargetName::new(old.as_str()) == label);
             index.entities.contains_key(id)
                 || index.contested_entities.contains_key(id)
-                || (!own_label && names.find_label(&label) != LabelLookup::Missing)
+                || (!own_label && is_label(&label))
         }
     };
     if taken {
