@@ -40,7 +40,10 @@ pub enum Destination {
 pub(super) const SCHEMES: [(&str, &str); 3] = [
     ("project:", "A document, heading or label of this project."),
     ("path:", "A file to download."),
-    ("inv:", "What another site's inventory lists."),
+    (
+        "inv:",
+        "A name of another namespace or of another site's inventory.",
+    ),
 ];
 
 impl DestinationContext {

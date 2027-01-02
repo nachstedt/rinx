@@ -4,6 +4,7 @@
 use lsp_types::{GotoDefinitionResponse, Position};
 
 use super::bazel_manifest_tests::{bazel_workspace, completed_labels, granted, library, manifest};
+use super::preview_tests::{page_of, preview};
 use super::test_support::*;
 
 /// The page of the namespace `ours`, whose references the tests ask about.
@@ -58,13 +59,28 @@ const NOTES: &str = "# Notes\n\n[x](inv:ext#there) [](#ext:only-ext)\n";
 
 /// A server over the two pages, with both open, in a site that lists `unprefixed`
 /// types and has an inventory called `inventory`.
-fn server(name: &str, unprefixed: &str, inventory: &str) -> (Workspace, ServerState) {
-    let of = |namespace: &str| serde_json::json!({ "namespace": namespace });
+pub(super) fn server(name: &str, unprefixed: &str, inventory: &str) -> (Workspace, ServerState) {
+    server_beside(name, "ext", unprefixed, inventory)
+}
+
+/// As [`server`], where the second page has the namespace `theirs`, or none if that
+/// is empty.
+pub(super) fn server_beside(
+    name: &str,
+    theirs: &str,
+    unprefixed: &str,
+    inventory: &str,
+) -> (Workspace, ServerState) {
     let allowed = serde_json::json!({
         "namespace": "ours", "allowed_docs": ["index.rst", "ext.rst", "notes.md"],
     });
     let index = library("//:docs", &["index.rst", "notes.md"], &allowed);
-    let ext = library("//ext:docs", &["ext.rst"], &of("ext"));
+    let extra = if theirs.is_empty() {
+        serde_json::json!({})
+    } else {
+        serde_json::json!({ "namespace": theirs })
+    };
+    let ext = library("//ext:docs", &["ext.rst"], &extra);
     let mut site: serde_json::Value =
         serde_json::from_str(&manifest("//:site", vec![index, ext])).unwrap();
     site["inventories"] = serde_json::json!([{
@@ -80,7 +96,10 @@ fn server(name: &str, unprefixed: &str, inventory: &str) -> (Workspace, ServerSt
         ("site.lsp_manifest.json", &site.to_string()),
     ];
     let workspace = bazel_workspace(name, &files);
-    workspace.write("rinx.toml", &format!("unprefixed_types = {unprefixed}\n"));
+    workspace.write(
+        "rinx.toml",
+        &format!("numfig = true\nunprefixed_types = {unprefixed}\n"),
+    );
     write_python_inventory(&workspace.root.join("python.inv"), &[]);
     let mut state = granted(&workspace);
     handle_notification(&mut state, workspace.open("index.rst", &ours));
@@ -125,8 +144,10 @@ fn test_a_reference_leads_into_another_namespace_by_its_prefix() {
         let found = found.as_ref().map(|(file, line)| (file.as_str(), *line));
         assert_eq!(found, expected, "line {line}");
     }
-    let hover = hover_markdown(&mut state, workspace.uri("index.rst"), 9, 8).unwrap();
-    assert!(hover.contains("Their part"), "{hover}");
+    for (line, title) in [(8, "Our part"), (9, "Their part")] {
+        let hover = hover_markdown(&mut state, workspace.uri("index.rst"), line, 8).unwrap();
+        assert!(hover.contains(title), "{hover}");
+    }
 }
 
 #[test]
@@ -172,30 +193,17 @@ fn test_references_are_those_of_the_namespace_s_own_label() {
 }
 
 #[test]
-fn test_a_rename_refuses_a_use_with_a_prefix_and_checks_its_own_namespace() {
+fn test_a_new_name_of_another_namespace_is_free_unless_a_link_would_find_it() {
     // Given
     let (workspace, mut state) = server("namespace_rename", "[]", "python");
+    let mut to = |new| rename_at(&mut state, workspace.uri("index.rst"), 8, 7, new);
 
-    // When — `both` is used as `ext:both` in the other namespace
-    let theirs = rename_at(&mut state, workspace.uri("ext.rst"), 13, 7, "new");
-    let taken = rename_at(&mut state, workspace.uri("index.rst"), 8, 7, "both-2");
-    let free = rename_at(&mut state, workspace.uri("index.rst"), 8, 7, "only-ext-2");
+    // When
+    let (free, theirs, own) = (to("only-ext-2"), to("only-ext"), to("spare"));
 
-    // Then
-    let refusal = theirs.unwrap_err();
-    assert!(
-        refusal.contains("prefix of its namespace on line 10"),
-        "{refusal}"
-    );
-    assert!(taken.is_ok(), "{taken:?}");
+    // Then — the reference to `only-ext` that leads nowhere would lead to it
     assert!(free.is_ok(), "{free:?}");
-
-    // When — a name that only the other namespace has is free, one of its own is not
-    let theirs_only = rename_at(&mut state, workspace.uri("index.rst"), 8, 7, "only-ext");
-    let own = rename_at(&mut state, workspace.uri("index.rst"), 8, 7, "spare");
-
-    // Then — but the reference to `only-ext` that leads nowhere would lead to it
-    let refusal = theirs_only.unwrap_err();
+    let refusal = theirs.unwrap_err();
     assert!(refusal.contains("leads nowhere now"), "{refusal}");
     assert!(own.unwrap_err().contains("already defined"));
 }
@@ -235,37 +243,6 @@ fn test_a_rename_rewrites_the_name_in_an_inv_link_into_the_namespace() {
     assert!(
         changes.contains(&format!("\"character\":{start}")),
         "{changes}"
-    );
-}
-
-#[test]
-fn test_completion_offers_only_labels_that_resolve_as_they_are_offered() {
-    // Given
-    let (workspace, mut state) = server("namespace_completion", "[]", "python");
-    let text = ":ref:`x`\n";
-    handle_notification(&mut state, workspace.change("index.rst", 2, text));
-
-    // When
-    let offered = completed_labels(&mut state, &workspace, "index.rst", (0, 6));
-
-    // Then — `both` is gone with the text, and the rest is the other's
-    assert!(
-        !offered.iter().any(|label| label.contains("only-ext")),
-        "{offered:?}"
-    );
-
-    // When
-    let last = u32::try_from(THEIRS.lines().count()).unwrap();
-    handle_notification(
-        &mut state,
-        workspace.change("ext.rst", 2, &format!("{THEIRS}{text}")),
-    );
-    let offered = completed_labels(&mut state, &workspace, "ext.rst", (last, 6));
-
-    // Then
-    assert!(
-        offered.iter().any(|label| label == "only-ext"),
-        "{offered:?}"
     );
 }
 
@@ -453,6 +430,47 @@ fn test_each_family_is_found_in_the_own_namespace_or_by_a_prefix() {
 }
 
 #[test]
+fn test_references_of_each_family_are_those_of_its_own_namespace() {
+    // Given
+    let own = TO_EACH.map(|(role, target)| format!(":{role}:`{target}`\n"));
+    let theirs = TO_EACH.map(|(role, target)| format!(":{role}:`ext:{target}`\n"));
+    let references = own.concat() + &theirs.concat();
+    let (workspace, mut state, first) =
+        server_of_families("families_references", "[]", &references);
+
+    for offset in 0..u32::try_from(TO_EACH.len() * 2).unwrap() {
+        // When
+        let line = first + offset;
+        let uri = workspace.uri("index.rst");
+        let found = references_at(&mut state, uri, line, 8, false).unwrap();
+
+        // Then — the use itself alone
+        let lines: Vec<_> = found.iter().map(|at| at.range.start.line).collect();
+        assert_eq!(lines, [line]);
+    }
+}
+
+#[test]
+fn test_the_preview_links_a_name_of_two_namespaces_as_the_build_does() {
+    // Given
+    let (workspace, mut state) = server("namespace_preview", "[]", "python");
+
+    // When
+    let page = page_of(&handle_request(
+        &mut state,
+        preview(workspace.uri("index.rst")),
+    ));
+
+    // Then
+    for link in [
+        "<a href=\"index.html#both\">Our part</a>",
+        "<a href=\"ext.html#both\">Their part</a>",
+    ] {
+        assert!(page.contains(link), "{page}");
+    }
+}
+
+#[test]
 fn test_each_family_of_two_namespaces_is_contested_if_it_is_listed() {
     // Given
     let references = TO_EACH.map(|(role, target)| format!(":{role}:`{target}`\n"));
@@ -481,55 +499,4 @@ fn test_each_family_of_two_namespaces_is_contested_if_it_is_listed() {
             described,
         ]
     );
-}
-
-#[test]
-fn test_a_rename_of_an_equation_refuses_a_use_with_a_prefix() {
-    // Given
-    let (workspace, mut state, first) =
-        server_of_families("families_rename", "[]", ":eq:`euler`\n:eq:`ext:euler`\n");
-    let equation = u32::try_from(
-        FAMILIES
-            .lines()
-            .position(|it| it.contains(":label:"))
-            .unwrap(),
-    );
-    let equation = equation.unwrap();
-
-    // When
-    let ours = rename_at(&mut state, workspace.uri("index.rst"), first, 6, "gauss");
-    let theirs = rename_at(&mut state, workspace.uri("ext.rst"), equation, 13, "gauss");
-
-    // Then
-    let changes = serde_json::to_value(ours.unwrap().unwrap())
-        .unwrap()
-        .to_string();
-    assert!(!changes.contains("ext.rst"), "{changes}");
-    let refusal = theirs.unwrap_err();
-    assert!(
-        refusal.contains("prefix of its namespace on line"),
-        "{refusal}"
-    );
-}
-
-#[test]
-fn test_completion_offers_no_name_that_needs_a_prefix() {
-    for (role, target) in TO_EACH {
-        // Given — only `ext` has the names
-        let (workspace, mut state) = server("families_completion", "[]", "python");
-        handle_notification(&mut state, workspace.change("ext.rst", 2, FAMILIES));
-        let text = format!(":{role}:`x`\n");
-        handle_notification(&mut state, workspace.change("index.rst", 2, &text));
-
-        // When
-        let at = u32::try_from(role.len() + 3).unwrap();
-        let offered = completed_labels(&mut state, &workspace, "index.rst", (0, at));
-
-        // Then
-        let last = target.rsplit([' ', '.']).next().unwrap();
-        assert!(
-            !offered.iter().any(|label| label.contains(last)),
-            "{role}: {offered:?}"
-        );
-    }
 }

@@ -162,10 +162,15 @@ pub fn parse_prefix(
     open: &DocumentStore,
 ) -> PrefixParse {
     let text = rinx_parser::source_text(text).into_owned();
-    parse_configured(uri, doc_path, source_root, settings, open, |name, ctx| {
-        rinx_parser::parse_prefix(name, &text, ctx)
-    })
-    .0
+    let (mut parsed, _) =
+        parse_configured(uri, doc_path, source_root, settings, open, |name, ctx| {
+            rinx_parser::parse_prefix(name, &text, ctx)
+        });
+    // What a role in it finds depends on these.
+    let document = &mut parsed.document;
+    document.site_module.clone_from(&settings.site_module);
+    document.namespace.clone_from(&settings.namespace);
+    parsed
 }
 
 /// What `parse` returns under the context the document at `uri` is parsed

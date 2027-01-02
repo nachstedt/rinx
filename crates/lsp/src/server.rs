@@ -93,6 +93,10 @@ mod inventory_tests;
 #[cfg(test)]
 mod module_path_tests;
 #[cfg(test)]
+mod namespace_completion_tests;
+#[cfg(test)]
+mod namespace_rename_tests;
+#[cfg(test)]
 mod namespace_tests;
 #[cfg(test)]
 mod needs_tests;

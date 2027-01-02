@@ -315,7 +315,7 @@ impl ServerState {
             let on_use = cursor.is_on_use(&path, use_site);
             let (path, start, end) = holder_of_name(use_site, path);
             let text = text_of(&path)?;
-            let place = place_in_use(renamed, &use_site.form, &text, (start, end));
+            let mut place = place_in_use(renamed, &use_site.form, &text, (start, end));
             let written = place.as_ref().map(|place| place.written.as_str());
             let unprefixed = written
                 .filter(|written| !renamed.is_named_by(written))
@@ -330,11 +330,15 @@ impl ServerState {
                 continue;
             }
             if unprefixed.is_some_and(|name| renamed.is_named_by(name)) {
-                return Err(RenameRefusal::Prefixed {
-                    path,
-                    line: start.line,
-                    name: renamed.name().to_string(),
-                });
+                let prefix = namespace.name().unwrap_or_default();
+                place = place.and_then(|place| place.behind_prefix(prefix, &text));
+                if place.is_none() {
+                    return Err(RenameRefusal::Escaped {
+                        path,
+                        line: start.line,
+                        name: renamed.name().to_string(),
+                    });
+                }
             }
             let rewritten = checked_use(renamed, &use_site.form, path, place, (start, end))
                 .map_err(|refusal| with_true_reason(refusal, project, &self.documents))?;

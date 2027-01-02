@@ -30,11 +30,6 @@ impl<'a> NamesView<'a> {
         self.index
     }
 
-    /// Every label of this namespace that a `:numref:` may name.
-    pub fn numref_labels(self) -> impl Iterator<Item = &'a TargetName> {
-        self.own.numref_targets.keys()
-    }
-
     /// The equation of this namespace labelled `name`.
     #[must_use]
     pub fn own_equation(self, name: &TargetName) -> Option<&'a EquationLocation> {
@@ -103,6 +98,5 @@ mod tests {
             objects.collect::<Vec<_>>(),
             [(&ObjectName::new("abc.ABC"), vec![class])]
         );
-        assert_eq!(seen.numref_labels().count(), 0);
     }
 }

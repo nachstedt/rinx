@@ -1263,8 +1263,29 @@ pub(super) fn completed_labels(
     state: &mut ServerState,
     workspace: &Workspace,
     file: &str,
-    (line, character): (u32, u32),
+    at: (u32, u32),
 ) -> Vec<String> {
+    let items = completed_items(state, workspace, file, at);
+    items.into_iter().map(|item| item.label).collect()
+}
+
+/// The items a completion at `at`, a line and a character, of `file` offers.
+pub(super) fn completed_items(
+    state: &mut ServerState,
+    workspace: &Workspace,
+    file: &str,
+    at: (u32, u32),
+) -> Vec<lsp_types::CompletionItem> {
+    completed_list(state, workspace, file, at).items
+}
+
+/// As [`completed_items`], with whether the editor has to ask again.
+pub(super) fn completed_list(
+    state: &mut ServerState,
+    workspace: &Workspace,
+    file: &str,
+    (line, character): (u32, u32),
+) -> lsp_types::CompletionList {
     use lsp_types::request::Completion;
     let request = Request::new(
         RequestId::from(9),
@@ -1285,13 +1306,12 @@ pub(super) fn completed_labels(
     match serde_json::from_value::<Option<lsp_types::CompletionResponse>>(result)
         .expect("a completion")
     {
-        Some(lsp_types::CompletionResponse::List(list)) => {
-            list.items.into_iter().map(|item| item.label).collect()
-        }
-        Some(lsp_types::CompletionResponse::Array(items)) => {
-            items.into_iter().map(|item| item.label).collect()
-        }
-        None => Vec::new(),
+        Some(lsp_types::CompletionResponse::List(list)) => list,
+        Some(lsp_types::CompletionResponse::Array(items)) => lsp_types::CompletionList {
+            is_incomplete: false,
+            items,
+        },
+        None => lsp_types::CompletionList::default(),
     }
 }
 

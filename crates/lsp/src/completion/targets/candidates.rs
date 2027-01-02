@@ -1,6 +1,6 @@
 //! What a role's target may be completed with: every target of the kind the
-//! role names, from the project index and the other sites' inventories, each
-//! with the spellings it might be written in.
+//! role names, from each namespace of the project index and the other sites'
+//! inventories, each with the spellings it might be written in.
 //!
 //! Nothing here decides whether a spelling resolves, nor which one to write:
 //! that is the resolver's to say, asked by [`super::select`]. A candidate
@@ -15,7 +15,9 @@ use rinx_ast::{
     PyObjectType, StdObjectType, resolve_from_document,
 };
 use rinx_entity::EntitySchema;
-use rinx_index::{ExternalInventory, NamesView, ProjectIndex};
+use rinx_index::{
+    DefinitionKey, ExternalInventory, LABEL_TYPE, Label, NamesView, ProjectIndex, TERM_TYPE,
+};
 use rinx_renderer::{InventoryEntryTypes, inventory_entry_types};
 
 use crate::completion::doc_name::{
@@ -24,13 +26,26 @@ use crate::completion::doc_name::{
 
 /// One target a role's text may be completed with.
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub(super) struct Candidate {
+pub(super) struct Candidate<'a> {
     /// The spellings it might be written in, shortest first and in full last.
     pub forms: Vec<String>,
     /// How the editor marks it.
     pub kind: CompletionItemKind,
-    /// Whether it is another site's: offered after this site's own.
-    pub external: bool,
+    pub origin: Origin,
+    /// What it is, each with the document that defines it, since what it is called
+    /// may lead to something else: `ext:setup` is also a label one can write. Empty
+    /// for what belongs to no namespace.
+    pub definitions: Vec<(DefinitionKey, &'a str)>,
+}
+
+/// Whose a candidate is, those that are offered first first.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+pub(super) enum Origin {
+    /// The document's own namespace, or what belongs to none.
+    Own,
+    OtherNamespace,
+    /// Another site.
+    Inventory,
 }
 
 /// What the document being completed in asks of the index: its path, to
@@ -45,16 +60,19 @@ pub(super) struct Asking<'a> {
 
 /// Every candidate for the target of `reference` — a node standing for the
 /// role being typed — under `schema`, from `index` and its inventories.
-pub(super) fn candidates(
+pub(super) fn candidates<'a>(
     reference: &InlineNode,
-    index: &ProjectIndex,
+    index: &'a ProjectIndex,
     schema: &EntitySchema,
     asking: &Asking<'_>,
-) -> Vec<Candidate> {
+) -> Vec<Candidate<'a>> {
     let mut found = Vec::new();
     let selector = selector(reference);
     if selector.allows_local() {
-        local_candidates(reference, index, schema, asking, &mut found);
+        unnamespaced_candidates(reference, index, schema, asking, &mut found);
+    }
+    for namespace in searched_namespaces(index, asking.doc_path, selector) {
+        namespace.candidates(reference, &mut found);
     }
     if let Some(entry_types) = inventory_entry_types(reference) {
         for inventory in &index.external_inventories {
@@ -66,27 +84,18 @@ pub(super) fn candidates(
     found
 }
 
-/// The candidates this site defines for `reference`'s kind of target.
-fn local_candidates(
+/// The candidates for `reference`'s kind of target that belong to no namespace.
+fn unnamespaced_candidates(
     reference: &InlineNode,
     index: &ProjectIndex,
     schema: &EntitySchema,
     asking: &Asking<'_>,
-    found: &mut Vec<Candidate>,
+    found: &mut Vec<Candidate<'_>>,
 ) {
-    let names = index.names_seen_in(asking.doc_path);
     match reference {
-        InlineNode::Reference { .. } => labels(names, found),
-        InlineNode::DocReference { .. } => documents(index, asking, found),
-        InlineNode::TermReference { .. } => terms(names, found),
-        InlineNode::NumberReference { .. } => {
-            found.extend(
-                names
-                    .numref_labels()
-                    .map(|label| single(label.as_str(), CompletionItemKind::REFERENCE)),
-            );
+        InlineNode::DocReference { .. } | InlineNode::AnyReference { .. } => {
+            documents(index, asking, found);
         }
-        InlineNode::EquationReference { .. } => equations(names, found),
         InlineNode::EntityReference { role, .. } => {
             let Some(spec) = schema.role(role) else {
                 return;
@@ -99,45 +108,245 @@ fn local_candidates(
                     .map(|(id, _)| single(id.as_str(), CompletionItemKind::REFERENCE)),
             );
         }
-        InlineNode::OptionReference { .. } => {
-            domain_objects(names, |object_type| object_type == CMDOPTION, found);
-        }
-        InlineNode::DomainObjectReference { object_type, .. } => {
-            let accepted = object_type.role_alias_candidates();
-            domain_objects(names, |defined| accepted.contains(&defined), found);
-        }
-        InlineNode::AnyReference { .. } => {
-            labels_beside_equations(names, found);
-            documents(index, asking, found);
-            terms(names, found);
-            equations(names, found);
-            domain_objects(names, |_| true, found);
-        }
         InlineNode::MarkdownLink(link) => link_targets(&link.target, index, asking, found),
         _ => {}
     }
 }
 
+/// A namespace a reference may lead into, and what it writes to get there.
+struct SearchedNamespace<'a> {
+    names: NamesView<'a>,
+    origin: Origin,
+    /// What may stand in front of its names.
+    prefix: Option<&'a str>,
+    /// Whether only a name of a listed type is found without the prefix.
+    needs_listing: bool,
+}
+
+/// The namespaces that a reference with `selector` in the document at `doc_path`
+/// may lead into. Which of their names it does find is for the resolver to say.
+fn searched_namespaces<'a>(
+    index: &'a ProjectIndex,
+    doc_path: &str,
+    selector: &InventorySelector,
+) -> Vec<SearchedNamespace<'a>> {
+    let own = index.names_seen_in(doc_path);
+    let namespaces = index.names_by_namespace().map(|(namespace, _)| {
+        let name = namespace.name();
+        let origin = if own.is_of(namespace) {
+            Origin::Own
+        } else {
+            Origin::OtherNamespace
+        };
+        let (is_searched, prefix) = match selector {
+            InventorySelector::Any => (true, name),
+            InventorySelector::ExternalOnly => (origin != Origin::Own, name),
+            InventorySelector::Named(named) => (name == Some(named.as_str()), None),
+        };
+        is_searched.then(|| SearchedNamespace {
+            names: index.names_seen_from(namespace),
+            origin,
+            prefix,
+            needs_listing: origin != Origin::Own && *selector == InventorySelector::Any,
+        })
+    });
+    namespaces.flatten().collect()
+}
+
+impl<'a> SearchedNamespace<'a> {
+    /// The candidates this namespace has for `reference`'s kind of target.
+    fn candidates(&self, reference: &InlineNode, found: &mut Vec<Candidate<'a>>) {
+        match reference {
+            InlineNode::Reference { .. } => self.labels(|_| true, found),
+            InlineNode::TermReference { .. } => self.terms(found),
+            InlineNode::NumberReference { .. } => {
+                self.labels(|label| label.numref_target().is_some(), found);
+            }
+            InlineNode::EquationReference { .. } => self.equations(found),
+            InlineNode::OptionReference { .. } => {
+                self.domain_objects(|object_type| object_type == CMDOPTION, found);
+            }
+            InlineNode::DomainObjectReference { object_type, .. } => {
+                let accepted = object_type.role_alias_candidates();
+                self.domain_objects(|defined| accepted.contains(&defined), found);
+            }
+            InlineNode::AnyReference { .. } => self.every_name(found),
+            InlineNode::MarkdownLink(link) => match link.target {
+                MarkdownTarget::Name(_) => self.every_name(found),
+                MarkdownTarget::Inventory(_) => self.listings(found),
+                MarkdownTarget::Document(_) | MarkdownTarget::Path(_) | MarkdownTarget::File(_) => {
+                }
+            },
+            _ => {}
+        }
+    }
+
+    /// Everything of this namespace, each once: the `:name:` of an equation is
+    /// its label too.
+    fn every_name(&self, found: &mut Vec<Candidate<'a>>) {
+        self.labels(|label| label.equation().is_none(), found);
+        self.terms(found);
+        self.equations(found);
+        self.domain_objects(|_| true, found);
+    }
+
+    /// The candidate that is written in one of `forms` in this namespace and is one
+    /// of `definitions`, which an inventory lists as `entry_types`. `None` if no
+    /// reference can lead to it.
+    fn candidate(
+        &self,
+        mut forms: Vec<String>,
+        entry_types: &[&str],
+        kind: CompletionItemKind,
+        definitions: Vec<(DefinitionKey, &'a str)>,
+    ) -> Option<Candidate<'a>> {
+        let unprefixed_types = &self.names.index().unprefixed_types;
+        let is_listed = entry_types.iter().any(|it| unprefixed_types.allows(it));
+        // An own name needs the prefix only if another namespace can contest it.
+        let takes_prefix = self.origin != Origin::Own || is_listed;
+        match self.prefix {
+            Some(prefix) if takes_prefix => {
+                let prefixed: Vec<_> = forms.iter().map(|it| format!("{prefix}:{it}")).collect();
+                forms.extend(prefixed);
+            }
+            None if self.needs_listing && !is_listed => return None,
+            _ => {}
+        }
+        Some(Candidate {
+            forms,
+            kind,
+            origin: self.origin,
+            definitions,
+        })
+    }
+
+    /// Every label that `is_meant`, as a `:ref:` names it.
+    fn labels(&self, is_meant: impl Fn(Label<'a>) -> bool, found: &mut Vec<Candidate<'a>>) {
+        let labels = self.names.own_labels().filter(|label| is_meant(*label));
+        found.extend(labels.filter_map(|label| {
+            self.candidate(
+                vec![label.name().as_str().to_string()],
+                &[LABEL_TYPE],
+                CompletionItemKind::REFERENCE,
+                label_definitions(label),
+            )
+        }));
+    }
+
+    /// Every glossary term.
+    fn terms(&self, found: &mut Vec<Candidate<'a>>) {
+        found.extend(self.names.own_terms().filter_map(|(term, location)| {
+            self.candidate(
+                vec![term.as_str().to_string()],
+                &[TERM_TYPE],
+                CompletionItemKind::TEXT,
+                vec![(DefinitionKey::Term(term.clone()), &location.doc_path)],
+            )
+        }));
+    }
+
+    /// Every labelled equation.
+    fn equations(&self, found: &mut Vec<Candidate<'a>>) {
+        let labels = self.names.own_equation_labels();
+        let located = labels.filter_map(|label| Some((label, self.names.own_equation(label)?)));
+        found.extend(located.filter_map(|(label, location)| {
+            // By its `:name:` it is found as a label too.
+            let entry_types: &[&str] = if location.is_labelled_by_name {
+                &[LABEL_TYPE]
+            } else {
+                &[]
+            };
+            self.candidate(
+                vec![label.as_str().to_string()],
+                entry_types,
+                CompletionItemKind::REFERENCE,
+                vec![(DefinitionKey::Equation(label.clone()), &location.doc_path)],
+            )
+        }));
+    }
+
+    /// Every domain object one of whose types `accepts`, spelled as its
+    /// definition spelled it.
+    fn domain_objects(&self, accepts: impl Fn(ObjectType) -> bool, found: &mut Vec<Candidate<'a>>) {
+        for (name, types) in self.names.own_objects() {
+            let accepted = types.iter().filter(|(defined, _)| accepts(**defined));
+            let (types, definitions): (Vec<_>, Vec<_>) = accepted
+                .map(|(object_type, doc_path)| {
+                    let key = DefinitionKey::Object(*object_type, name.clone());
+                    (*object_type, (key, doc_path.as_str()))
+                })
+                .unzip();
+            let Some(object_type) = types.first().copied() else {
+                continue;
+            };
+            let entry_types: Vec<_> = types.iter().map(ObjectType::domain_qualified_str).collect();
+            let entry_types: Vec<_> = entry_types.iter().map(AsRef::as_ref).collect();
+            found.extend(self.candidate(
+                object_forms(object_type, name.as_str()),
+                &entry_types,
+                object_kind(object_type),
+                definitions,
+            ));
+        }
+    }
+
+    /// Everything an `inv:` link may name here, as it does in an inventory. The
+    /// own names and those of a namespace without a name need no such link, or
+    /// have none.
+    fn listings(&self, found: &mut Vec<Candidate<'a>>) {
+        let Some(namespace) = self.prefix.filter(|_| self.origin != Origin::Own) else {
+            return;
+        };
+        let mut add = |entry_type: &str, name: &str, kind, definitions| {
+            found.push(Candidate {
+                forms: listing_forms(namespace, entry_type, name),
+                kind,
+                origin: self.origin,
+                definitions,
+            });
+        };
+        for label in self.names.own_labels() {
+            let kind = CompletionItemKind::REFERENCE;
+            add(
+                LABEL_TYPE,
+                label.name().as_str(),
+                kind,
+                label_definitions(label),
+            );
+        }
+        for (term, location) in self.names.own_terms() {
+            let kind = CompletionItemKind::TEXT;
+            let key = DefinitionKey::Term(term.clone());
+            add(
+                TERM_TYPE,
+                term.as_str(),
+                kind,
+                vec![(key, &location.doc_path)],
+            );
+        }
+        for (name, types) in self.names.own_objects() {
+            for (object_type, doc_path) in types {
+                let kind = object_kind(*object_type);
+                let entry_type = object_type.domain_qualified_str();
+                let key = DefinitionKey::Object(*object_type, name.clone());
+                add(&entry_type, name.as_str(), kind, vec![(key, doc_path)]);
+            }
+        }
+    }
+}
+
+/// What a reference to `label` may say it leads to: the `:name:` of an equation is
+/// shown as the equation by some.
+fn label_definitions(label: Label<'_>) -> Vec<(DefinitionKey, &str)> {
+    let mut definitions = vec![(label.definition(), label.doc_path())];
+    if label.equation().is_some() {
+        let equation = DefinitionKey::Equation(label.name().clone());
+        definitions.push((equation, label.doc_path()));
+    }
+    definitions
+}
+
 const CMDOPTION: ObjectType = ObjectType::Std(StdObjectType::Cmdoption);
-
-/// Every label of the namespace, as a `:ref:` names it.
-fn labels(names: NamesView<'_>, found: &mut Vec<Candidate>) {
-    found.extend(
-        names
-            .own_labels()
-            .map(|label| single(label.name().as_str(), CompletionItemKind::REFERENCE)),
-    );
-}
-
-/// Every label but the `:name:`s that [`equations`] offers as well.
-fn labels_beside_equations(names: NamesView<'_>, found: &mut Vec<Candidate>) {
-    found.extend(
-        names
-            .own_labels()
-            .filter(|label| label.equation().is_none())
-            .map(|label| single(label.name().as_str(), CompletionItemKind::REFERENCE)),
-    );
-}
 
 /// The path of every document.
 fn document_names(index: &ProjectIndex) -> BTreeSet<&String> {
@@ -147,7 +356,7 @@ fn document_names(index: &ProjectIndex) -> BTreeSet<&String> {
 
 /// Every document a path in the asking one leads to, named as it reads it: one of
 /// another module with the name of that.
-fn documents(index: &ProjectIndex, asking: &Asking<'_>, found: &mut Vec<Candidate>) {
+fn documents(index: &ProjectIndex, asking: &Asking<'_>, found: &mut Vec<Candidate<'_>>) {
     found.extend(document_names(index).into_iter().filter_map(|target| {
         let is_near = index.written_in(asking.doc_path).is_near(target);
         let name = if asking.absolute || !is_near {
@@ -159,23 +368,16 @@ fn documents(index: &ProjectIndex, asking: &Asking<'_>, found: &mut Vec<Candidat
     }));
 }
 
-/// What a link of Markdown may name whose destination is of the kind of `target`.
-/// A file is not in the index.
+/// What a link of Markdown whose destination is of the kind of `target` may name
+/// that belongs to no namespace. A file is not in the index.
 fn link_targets(
     target: &MarkdownTarget,
     index: &ProjectIndex,
     asking: &Asking<'_>,
-    found: &mut Vec<Candidate>,
+    found: &mut Vec<Candidate<'_>>,
 ) {
-    let names = index.names_seen_in(asking.doc_path);
     match target {
-        MarkdownTarget::Name(_) => {
-            slugs(index, asking.doc_path, "", found);
-            labels_beside_equations(names, found);
-            terms(names, found);
-            equations(names, found);
-            domain_objects(names, |_| true, found);
-        }
+        MarkdownTarget::Name(_) => slugs(index, asking.doc_path, "", found),
         MarkdownTarget::Document(_) | MarkdownTarget::Path(_) => {
             if let Some((path, _)) = asking.typed.split_once('#') {
                 if let Ok(named) = resolve_from_document(path, index.written_in(asking.doc_path))
@@ -195,7 +397,7 @@ fn link_targets(
 }
 
 /// The slug of every heading of the document at `doc_path`, behind `before`.
-fn slugs(index: &ProjectIndex, doc_path: &str, before: &str, found: &mut Vec<Candidate>) {
+fn slugs(index: &ProjectIndex, doc_path: &str, before: &str, found: &mut Vec<Candidate<'_>>) {
     let slugs = index.heading_slugs.get(doc_path).into_iter().flatten();
     found.extend(
         slugs.map(|(slug, _)| single(&format!("{before}{slug}"), CompletionItemKind::REFERENCE)),
@@ -204,7 +406,7 @@ fn slugs(index: &ProjectIndex, doc_path: &str, before: &str, found: &mut Vec<Can
 
 /// Every label of the document at `doc_path`, behind `before`, that is no slug of
 /// it too.
-fn labels_of(index: &ProjectIndex, doc_path: &str, before: &str, found: &mut Vec<Candidate>) {
+fn labels_of(index: &ProjectIndex, doc_path: &str, before: &str, found: &mut Vec<Candidate<'_>>) {
     let slugs = index.heading_slugs.get(doc_path);
     let is_slug = |name: &str| slugs.is_some_and(|slugs| slugs.contains_key(name));
     let labels = index.names_seen_in(doc_path).own_labels();
@@ -219,7 +421,7 @@ fn labels_of(index: &ProjectIndex, doc_path: &str, before: &str, found: &mut Vec
 
 /// Every document a path in the asking one leads to, by the path of its file,
 /// as a link names it.
-fn document_paths(index: &ProjectIndex, asking: &Asking<'_>, found: &mut Vec<Candidate>) {
+fn document_paths(index: &ProjectIndex, asking: &Asking<'_>, found: &mut Vec<Candidate<'_>>) {
     found.extend(document_names(index).into_iter().filter_map(|target| {
         let is_near = index.written_in(asking.doc_path).is_near(target);
         let path = if asking.absolute || !is_near {
@@ -233,61 +435,29 @@ fn document_paths(index: &ProjectIndex, asking: &Asking<'_>, found: &mut Vec<Can
 
 /// Every listing of the inventories: by its inventory and name, and with its
 /// type, which tells it from another of that name.
-fn listings(index: &ProjectIndex, found: &mut Vec<Candidate>) {
+fn listings(index: &ProjectIndex, found: &mut Vec<Candidate<'_>>) {
     for inventory in &index.external_inventories {
         let site = inventory.name.as_str();
         for (entry_type, targets) in &inventory.targets {
             for target in targets.values().flatten() {
-                let listing = InventoryFilter::for_listing(site, entry_type.as_str(), &target.name);
-                let listing = listing.to_string();
-                let full = listing.strip_prefix("inv:").unwrap_or(&listing);
-                let name = full.split_once('#').map_or("", |(_, name)| name);
                 found.push(Candidate {
-                    forms: vec![format!("{site}#{name}"), full.to_string()],
+                    forms: listing_forms(site, entry_type.as_str(), &target.name),
                     kind: entry_kind(entry_type.as_str()),
-                    external: true,
+                    origin: Origin::Inventory,
+                    definitions: Vec::new(),
                 });
             }
         }
     }
 }
 
-/// Every glossary term of the own namespace.
-fn terms(names: NamesView<'_>, found: &mut Vec<Candidate>) {
-    found.extend(
-        names
-            .own_terms()
-            .map(|(term, _)| single(term.as_str(), CompletionItemKind::TEXT)),
-    );
-}
-
-/// Every labelled equation of the own namespace.
-fn equations(names: NamesView<'_>, found: &mut Vec<Candidate>) {
-    found.extend(
-        names
-            .own_equation_labels()
-            .map(|label| single(label.as_str(), CompletionItemKind::REFERENCE)),
-    );
-}
-
-/// Every domain object of the own namespace one of whose types `accepts`, spelled
-/// as its definition spelled it.
-fn domain_objects(
-    names: NamesView<'_>,
-    accepts: impl Fn(ObjectType) -> bool,
-    found: &mut Vec<Candidate>,
-) {
-    for (name, types) in names.own_objects() {
-        let mut types = types.keys().copied();
-        let Some(object_type) = types.find(|defined| accepts(*defined)) else {
-            continue;
-        };
-        found.push(Candidate {
-            forms: object_forms(object_type, name.as_str()),
-            kind: object_kind(object_type),
-            external: false,
-        });
-    }
+/// The spellings of `name` of `entry_type` in the inventory or namespace `site`,
+/// behind `inv:`.
+fn listing_forms(site: &str, entry_type: &str, name: &str) -> Vec<String> {
+    let listing = InventoryFilter::for_listing(site, entry_type, name).to_string();
+    let full = listing.strip_prefix("inv:").unwrap_or(&listing);
+    let name = full.split_once('#').map_or("", |(_, name)| name);
+    vec![format!("{site}#{name}"), full.to_string()]
 }
 
 /// The candidates `inventory` lists among `entry_types`. A target is spelled
@@ -298,7 +468,7 @@ fn inventory_candidates(
     inventory: &ExternalInventory,
     entry_types: &InventoryEntryTypes,
     selector: &InventorySelector,
-    found: &mut Vec<Candidate>,
+    found: &mut Vec<Candidate<'_>>,
 ) {
     for (entry_type, targets) in &inventory.targets {
         let listed = match entry_types {
@@ -317,7 +487,8 @@ fn inventory_candidates(
             found.push(Candidate {
                 forms,
                 kind,
-                external: true,
+                origin: Origin::Inventory,
+                definitions: Vec::new(),
             });
         }
     }
@@ -376,11 +547,12 @@ fn option_forms(qualified: &str) -> Vec<String> {
 }
 
 /// A candidate with one spelling.
-fn single(name: &str, kind: CompletionItemKind) -> Candidate {
+fn single<'a>(name: &str, kind: CompletionItemKind) -> Candidate<'a> {
     Candidate {
         forms: vec![name.to_string()],
         kind,
-        external: false,
+        origin: Origin::Own,
+        definitions: Vec::new(),
     }
 }
 
@@ -442,462 +614,4 @@ fn entry_kind(entry_type: &str) -> CompletionItemKind {
 }
 
 #[cfg(test)]
-mod tests {
-    use super::*;
-    use crate::test_support::{names_mut, seen};
-    use rinx_ast::{TargetName, TargetSearchOrder};
-    use rinx_inventory::{EntryType, Inventory, InventoryEntry, InventoryName};
-
-    fn asking() -> Asking<'static> {
-        Asking {
-            doc_path: "guide/notes.rst",
-            absolute: false,
-            typed: "",
-        }
-    }
-
-    #[test]
-    fn test_a_document_of_another_module_is_named_with_its_name() {
-        // Given
-        let mut index = ProjectIndex::default();
-        for doc in ["guide/a.md", "_external/extdocs/b.md"] {
-            index.documents.insert(doc.to_string());
-        }
-        let target = || MarkdownTarget::Path(rinx_ast::FragmentedPath::new(""));
-        let (mut names, mut paths) = (Vec::new(), Vec::new());
-
-        // When
-        documents(&index, &asking(), &mut names);
-        for typed in ["", "/"] {
-            paths.push(link_forms(target(), typed, &index).concat());
-        }
-
-        // Then
-        let names: Vec<_> = names.into_iter().flat_map(|found| found.forms).collect();
-        assert_eq!(names, ["extdocs:/b", "a"]);
-        assert_eq!(paths[0], ["extdocs:/b.md", "a.md"]);
-        assert_eq!(paths[1], ["extdocs:/b.md", "/guide/a.md"]);
-    }
-
-    /// What a link of the kind of `target` in `asking` may name, by its spellings.
-    fn link_forms(target: MarkdownTarget, typed: &str, index: &ProjectIndex) -> Vec<Vec<String>> {
-        let link = InlineNode::MarkdownLink(Box::new(rinx_ast::MarkdownLink {
-            text: Vec::new(),
-            target,
-            title: None,
-            classes: Vec::new(),
-            span: None,
-        }));
-        let asking = Asking {
-            doc_path: "guide/notes.md",
-            absolute: typed.starts_with('/'),
-            typed,
-        };
-        candidates(&link, index, &EntitySchema::empty(), &asking)
-            .into_iter()
-            .map(|found| found.forms)
-            .collect()
-    }
-
-    #[test]
-    fn test_a_markdown_link_names_what_its_kind_has() {
-        // Given
-        let mut index = ProjectIndex::default();
-        index.documents.insert("setup.md".to_string());
-        names_mut(&mut index)
-            .targets
-            .insert(TargetName::new("install"), "setup.md".to_string());
-        let heading = rinx_index::LinkedHeading {
-            id: "first".to_string(),
-            title: "First".to_string(),
-        };
-        let slugs = std::collections::BTreeMap::from([("first".to_string(), heading)]);
-        index.heading_slugs.insert("setup.md".to_string(), slugs);
-        let path = || MarkdownTarget::Path(rinx_ast::FragmentedPath::new(""));
-        let cases = [
-            (MarkdownTarget::Name(String::new()), "", "install"),
-            (path(), "", "../setup.md"),
-            (path(), "/", "/setup.md"),
-        ];
-
-        for (target, typed, expected) in cases {
-            // When / Then
-            assert_eq!(link_forms(target, typed, &index), [[expected]], "{typed}");
-        }
-        // Behind a file, its headings and its labels.
-        assert_eq!(
-            link_forms(path(), "../setup.md#f", &index),
-            [["../setup.md#first"], ["../setup.md#install"]]
-        );
-        let file = MarkdownTarget::File(String::new());
-        assert!(link_forms(file, "", &index).is_empty());
-    }
-
-    #[test]
-    fn test_a_markdown_link_names_a_listing_with_and_without_its_type() {
-        // Given
-        let index = ProjectIndex {
-            external_inventories: vec![python_inventory()],
-            ..ProjectIndex::default()
-        };
-        let target = MarkdownTarget::Inventory(InventoryFilter::new("", ""));
-
-        // When
-        let forms = link_forms(target, "", &index);
-
-        // Then
-        assert_eq!(
-            forms,
-            [
-                ["python#dict", "python:py:class#dict"],
-                ["python#intro", "python:std:label#intro"]
-            ]
-        );
-    }
-
-    fn object_reference(object_type: ObjectType, inventory: InventorySelector) -> InlineNode {
-        InlineNode::DomainObjectReference {
-            object_type,
-            name: "x".to_string(),
-            display: "x".to_string(),
-            link: true,
-            search_order: TargetSearchOrder::default(),
-            span: None,
-            inventory,
-        }
-    }
-
-    fn label_reference() -> InlineNode {
-        InlineNode::Reference {
-            display: None,
-            target: "x".to_string(),
-            link: true,
-            span: None,
-            inventory: InventorySelector::Any,
-        }
-    }
-
-    fn python_inventory() -> ExternalInventory {
-        let entry = |name: &str, entry_type: &str| InventoryEntry {
-            name: name.to_string(),
-            entry_type: EntryType::new(entry_type).unwrap(),
-            priority: 1,
-            uri: format!("{name}.html"),
-            display_name: None,
-        };
-        ExternalInventory::new(
-            InventoryName::new("python").unwrap(),
-            "https://docs.python.org/3/".to_string(),
-            Inventory {
-                project: "Python".to_string(),
-                version: "3.12".to_string(),
-                entries: vec![entry("dict", "py:class"), entry("intro", "std:label")],
-            },
-        )
-    }
-
-    fn forms(found: &[Candidate]) -> Vec<Vec<&str>> {
-        found
-            .iter()
-            .map(|c| c.forms.iter().map(String::as_str).collect())
-            .collect()
-    }
-
-    #[test]
-    fn test_candidates_of_a_domain_role_are_the_objects_its_type_accepts() {
-        // Given — a function, a method, and an exception `:class:` accepts
-        let mut index = ProjectIndex::default();
-        names_mut(&mut index).insert_domain_object(
-            ObjectType::Py(PyObjectType::Function),
-            "pkg.run",
-            "a.rst",
-        );
-        names_mut(&mut index).insert_domain_object(
-            ObjectType::Py(PyObjectType::Exception),
-            "pkg.Oops",
-            "a.rst",
-        );
-        let reference =
-            object_reference(ObjectType::Py(PyObjectType::Class), InventorySelector::Any);
-
-        // When
-        let found = candidates(&reference, &index, &EntitySchema::empty(), &asking());
-
-        // Then
-        assert_eq!(forms(&found), [vec!["Oops", "pkg.Oops"]]);
-        assert_eq!(found[0].kind, CompletionItemKind::CLASS);
-    }
-
-    #[test]
-    fn test_candidates_add_an_inventory_s_entries_after_the_site_s_own() {
-        // Given
-        let mut index = ProjectIndex::default();
-        names_mut(&mut index).insert_domain_object(
-            ObjectType::Py(PyObjectType::Class),
-            "pkg.Box",
-            "a.rst",
-        );
-        index.external_inventories.push(python_inventory());
-        let reference =
-            object_reference(ObjectType::Py(PyObjectType::Class), InventorySelector::Any);
-
-        // When
-        let found = candidates(&reference, &index, &EntitySchema::empty(), &asking());
-
-        // Then
-        assert_eq!(
-            forms(&found),
-            [vec!["Box", "pkg.Box"], vec!["dict", "python:dict"]]
-        );
-        assert!(found[1].external);
-    }
-
-    #[test]
-    fn test_candidates_of_a_role_naming_an_inventory_are_its_entries_alone() {
-        // Given
-        let mut index = ProjectIndex::default();
-        names_mut(&mut index).insert_domain_object(
-            ObjectType::Py(PyObjectType::Class),
-            "pkg.Box",
-            "a.rst",
-        );
-        index.external_inventories.push(python_inventory());
-        let reference = object_reference(
-            ObjectType::Py(PyObjectType::Class),
-            InventorySelector::Named(InventoryName::new("python").unwrap()),
-        );
-
-        // When
-        let found = candidates(&reference, &index, &EntitySchema::empty(), &asking());
-
-        // Then
-        assert_eq!(forms(&found), [vec!["dict"]]);
-    }
-
-    #[test]
-    fn test_candidates_of_a_label_reference_are_labels_and_listed_labels() {
-        // Given
-        let mut index = ProjectIndex::default();
-        names_mut(&mut index)
-            .targets
-            .insert(TargetName::new("install"), "setup.rst".to_string());
-        index.external_inventories.push(python_inventory());
-
-        // When
-        let found = candidates(
-            &label_reference(),
-            &index,
-            &EntitySchema::empty(),
-            &asking(),
-        );
-
-        // Then
-        assert_eq!(
-            forms(&found),
-            [vec!["install"], vec!["intro", "python:intro"]]
-        );
-    }
-
-    #[test]
-    fn test_candidates_name_documents_as_the_asking_document_reads_them() {
-        // Given
-        let mut index = ProjectIndex::default();
-        index.documents.insert("setup.rst".to_string());
-        let reference = InlineNode::DocReference {
-            display: None,
-            target: "x".to_string(),
-            link: true,
-            span: None,
-            inventory: InventorySelector::Any,
-        };
-
-        // When
-        let relative = candidates(&reference, &index, &EntitySchema::empty(), &asking());
-        let absolute = candidates(
-            &reference,
-            &index,
-            &EntitySchema::empty(),
-            &Asking {
-                doc_path: "guide/notes.rst",
-                absolute: true,
-                typed: "",
-            },
-        );
-
-        // Then
-        assert_eq!(forms(&relative), [vec!["../setup"]]);
-        assert_eq!(forms(&absolute), [vec!["/setup"]]);
-    }
-
-    #[test]
-    fn test_candidates_of_an_equation_reference_are_the_equations() {
-        // Given
-        let mut index = ProjectIndex::default();
-        names_mut(&mut index).equations.insert(
-            TargetName::new("euler"),
-            rinx_index::EquationLocation::new("math.rst", 1, "equation-euler"),
-        );
-        let reference = InlineNode::EquationReference {
-            label: "x".to_string(),
-            link: true,
-            span: None,
-        };
-
-        // When
-        let found = candidates(&reference, &index, &EntitySchema::empty(), &asking());
-
-        // Then
-        assert_eq!(forms(&found), [vec!["euler"]]);
-    }
-
-    #[test]
-    fn test_labels_beside_equations_leaves_out_the_name_of_an_equation() {
-        // Given
-        let mut index = ProjectIndex::default();
-        for name in ["euler", "install"] {
-            let name = TargetName::new(name);
-            names_mut(&mut index)
-                .targets
-                .insert(name, "a.rst".to_string());
-        }
-        let mut equation = rinx_index::EquationLocation::new("a.rst", 1, "equation-euler");
-        equation.is_labelled_by_name = true;
-        names_mut(&mut index)
-            .equations
-            .insert(TargetName::new("euler"), equation);
-        let any = InlineNode::AnyReference {
-            display: None,
-            target: "x".to_string(),
-            link: true,
-            span: None,
-            inventory: InventorySelector::Any,
-            format: rinx_ast::SourceFormat::Rst,
-        };
-
-        // When
-        let mut labels = Vec::new();
-        labels_beside_equations(seen(&index), &mut labels);
-        let mut links = Vec::new();
-        let name = MarkdownTarget::Name("x".to_string());
-        link_targets(&name, &index, &asking(), &mut links);
-        let anything = candidates(&any, &index, &EntitySchema::empty(), &asking());
-
-        // Then — offered once where equations are offered too
-        assert_eq!(forms(&labels), [vec!["install"]]);
-        for found in [links, anything] {
-            let names = forms(&found);
-            let eulers = names.iter().filter(|forms| forms.contains(&"euler"));
-            assert_eq!(eulers.count(), 1, "{names:?}");
-        }
-    }
-
-    #[test]
-    fn test_candidates_of_an_any_reference_are_every_kind_of_target() {
-        // Given — a label and a function
-        let mut index = ProjectIndex::default();
-        names_mut(&mut index)
-            .targets
-            .insert(TargetName::new("install"), "setup.rst".to_string());
-        names_mut(&mut index).insert_domain_object(
-            ObjectType::Py(PyObjectType::Function),
-            "pkg.run",
-            "a.rst",
-        );
-        let reference = InlineNode::AnyReference {
-            display: None,
-            target: "x".to_string(),
-            link: true,
-            span: None,
-            inventory: InventorySelector::Any,
-            format: rinx_ast::SourceFormat::Rst,
-        };
-
-        // When
-        let found = candidates(&reference, &index, &EntitySchema::empty(), &asking());
-
-        // Then
-        assert_eq!(forms(&found), [vec!["install"], vec!["run", "pkg.run"]]);
-    }
-
-    #[test]
-    fn test_candidates_of_a_number_reference_are_the_numbered_labels() {
-        // Given
-        let mut index = ProjectIndex::default();
-        names_mut(&mut index).numref_targets.insert(
-            TargetName::new("fig-arch"),
-            rinx_index::NumrefTarget {
-                doc_path: "a.rst".to_string(),
-                subject: rinx_index::NumrefSubject::Element {
-                    ordinal: 0,
-                    kind: rinx_ast::EnumerableKind::Figure,
-                },
-            },
-        );
-        let reference = InlineNode::NumberReference {
-            title: None,
-            target: "x".to_string(),
-            link: true,
-            span: None,
-        };
-
-        // When
-        let found = candidates(&reference, &index, &EntitySchema::empty(), &asking());
-
-        // Then
-        assert_eq!(forms(&found), [vec!["fig-arch"]]);
-    }
-
-    #[test]
-    fn test_dotted_suffixes_lists_the_shortest_first() {
-        // When / Then
-        assert_eq!(
-            dotted_suffixes("pkg.Runner.run"),
-            ["run", "Runner.run", "pkg.Runner.run"]
-        );
-        assert_eq!(dotted_suffixes("run"), ["run"]);
-    }
-
-    #[test]
-    fn test_option_forms_lists_the_option_then_the_program_and_option() {
-        // When / Then
-        assert_eq!(option_forms("dis.-o"), ["-o", "dis -o", "dis.-o"]);
-        assert_eq!(option_forms("-O"), ["-O"]);
-    }
-
-    #[test]
-    fn test_written_forms_keeps_a_label_whole() {
-        // When / Then
-        assert_eq!(written_forms("std:label", "a.b"), ["a.b"]);
-        assert_eq!(
-            written_forms("py:function", "os.getcwd"),
-            ["getcwd", "os.getcwd"]
-        );
-    }
-
-    #[test]
-    fn test_object_kind_marks_a_method_as_one() {
-        // When / Then
-        assert_eq!(
-            object_kind(ObjectType::Py(PyObjectType::Method)),
-            CompletionItemKind::METHOD
-        );
-    }
-
-    #[test]
-    fn test_entry_kind_marks_a_listed_class_as_one() {
-        // When / Then
-        assert_eq!(entry_kind("py:class"), CompletionItemKind::CLASS);
-        assert_eq!(entry_kind("std:label"), CompletionItemKind::REFERENCE);
-    }
-
-    #[test]
-    fn test_selector_admits_only_the_inventory_it_names() {
-        // Given
-        let inventory = python_inventory();
-        let other = InventorySelector::Named(InventoryName::new("numpy").unwrap());
-
-        // When / Then
-        assert!(selector_admits(&InventorySelector::Any, &inventory));
-        assert!(!selector_admits(&other, &inventory));
-    }
-}
+mod tests;

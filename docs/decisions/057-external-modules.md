@@ -219,9 +219,18 @@ whole site, such as the search, reads each `DefinedNames`.
   bare names, whatever that is called.
 - **`inv:` links find labels of a namespace, not its pages.** `inv:extdocs:std:doc#guide`
   finds nothing. A path names a page.
-- A rename changes a label or an equation in its own namespace, where the new name has to be
-  free, and every use without a prefix. It is refused if a use has the prefix in its text, and completion offers
-  only the own names (both #1059).
+- **Completion offers the names of all namespaces**, the own ones first. What it writes is
+  resolved before it is offered, by the search above, and is the shortest spelling that leads
+  there: without the prefix only if the type is listed and no other namespace has the name. An own
+  name that is contested in this way is offered with the prefix of its own namespace. A name that
+  no prefix leads to, of the namespace without a name, is offered only where it resolves.
+  A name can be typed with its prefix or without, so the server is asked again with each
+  character.
+- **A rename changes a label or an equation in its own namespace**, and every use of it in any,
+  with a prefix, which stays as it is written, or without. An equal name of another namespace
+  stays. The new name has to be free in its namespace, and for a listed type in all. As every
+  rename, it is refused if a link would then lead elsewhere, or if a file to change is outside of the
+  workspace, as those of another repository are.
 
 ## Considered
 

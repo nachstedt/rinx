@@ -79,7 +79,7 @@ fn edits_by_file(edit: WorkspaceEdit) -> BTreeMap<String, Vec<TextEdit>> {
 
 /// Each file `edit` changes, by name, as its text on disk reads with the edit
 /// applied. Every test text is ASCII, so a protocol column is a character.
-fn applied(workspace: &Workspace, edit: WorkspaceEdit) -> BTreeMap<String, String> {
+pub(super) fn applied(workspace: &Workspace, edit: WorkspaceEdit) -> BTreeMap<String, String> {
     edits_by_file(edit)
         .into_iter()
         .map(|(name, mut edits)| {

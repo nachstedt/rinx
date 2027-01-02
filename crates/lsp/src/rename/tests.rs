@@ -318,3 +318,30 @@ fn test_reads_as_before_compares_the_markup_that_was_found() {
     ));
     assert!(!reads_as_before(&before, &syntax("{ref}`a`` and {ref}`b`")));
 }
+
+#[test]
+fn test_behind_prefix_is_the_place_of_the_name_alone() {
+    // Given
+    let place = |form, text: &str| {
+        let end = at(1, u32::try_from(text.chars().count()).unwrap() + 1);
+        use_name_place(form, text, at(1, 1), end).unwrap()
+    };
+    let role = ":ref:`x <ext:a:b>`";
+    let bare = "ext:a";
+    let encoded = "#%65xt:a";
+    let link = UseForm::Link(None);
+
+    // When
+    let in_role = place(&UseForm::Role, role).behind_prefix("ext", role);
+    let in_link = place(&link, bare).behind_prefix("ext", bare).unwrap();
+    let in_encoded = place(&link, encoded);
+
+    // Then
+    let in_role = in_role.unwrap();
+    assert_eq!(in_role.written, "a:b");
+    assert_eq!((in_role.start, in_role.end), (at(1, 14), at(1, 17)));
+    assert_eq!(in_link.replacement("new"), "new");
+    assert_eq!(in_encoded.written, "ext:a");
+    assert_eq!(in_encoded.behind_prefix("ext", encoded), None);
+    assert_eq!(place(&link, bare).behind_prefix("other", bare), None);
+}
