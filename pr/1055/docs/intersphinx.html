@@ -332,7 +332,9 @@ its own domains:</p>
 </div>
 <p><code>rinx init --from-sphinx</code> writes the list for a project with an
 <code>intersphinx_mapping</code>, without the types in its
-<code>intersphinx_disabled_reftypes</code>. Add those that other extensions define.</p>
+<code>intersphinx_disabled_reftypes</code>. If the project reads Markdown, the list has
+every type, since links such as <code>[](#dict)</code> do not follow that setting in
+Sphinx. Add those that other extensions define.</p>
 </div>
 <p>If a reference lacks its prefix, the warning names both ways to fix it:</p>
 <div class="highlight-none notranslate">

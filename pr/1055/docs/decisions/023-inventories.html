@@ -625,7 +625,7 @@ that site added a label. So the site lists what may be found without naming an i
 <code>py:exception</code>, and <code>:attr:</code> also <code>py:property</code>. With <code>py:class</code> listed alone,
 <code>:py:class:`ValueError`</code> needs its prefix. Going by the role instead would leave
 <code>:any:</code> and Markdown links, which ask for no type, without an answer. Sphinx filters the
-types in the same way.</p>
+types of a role in the same way. It has no such filter for Markdown links (see below).</p>
 </li>
 <li><p><strong>Step 1 of section 4 searches the listed types alone</strong>, also for a target with a colon.
 Step 2, <code>:external:</code>, <code>:external+name:</code> and <code>inv:</code> links search all, since there the author
@@ -656,10 +656,20 @@ calls <code>UnprefixedTypes::allows</code>.</p>
 the type to list. The pruning of section 3 goes by names and not by types, so the entry is
 still there, and the index grows by the list alone.</p>
 </li>
-<li><p><strong>A Sphinx project in the editor</strong> has no <code>rinx.toml</code>. There, every type is allowed
-that <code>intersphinx_disabled_reftypes</code> does not name, and the message names that setting.
-<code>rinx init --from-sphinx</code> writes the same as a list, if there is an <code>intersphinx_mapping</code>. It cannot
-include the types of other extensions, as it reads no inventory.</p>
+<li><p><strong>A plain Markdown link (<code>[](#dict)</code>) follows the list as well.</strong> MyST-Parser looks such links up
+by itself (<code>_resolve_myst_ref_intersphinx</code>), in every type, and never reads
+<code>intersphinx_disabled_reftypes</code>: pages too, and even with <code>["*"]</code>. Here the reasons for the list
+hold for a link as for a role, and one rule is easier to know than two.</p>
+</li>
+<li><p><strong>A Sphinx project in the editor</strong> has no <code>rinx.toml</code>. There, a role finds every type
+that <code>intersphinx_disabled_reftypes</code> does not name, and the message names that setting. A
+Markdown link finds all types, as the project’s own build does.</p>
+</li>
+<li><p><strong><code>rinx init --from-sphinx</code> writes a list with which every link still works</strong>, if there is an
+<code>intersphinx_mapping</code>: what the setting leaves, or every type, <code>std:doc</code> included, for a project
+that reads Markdown. Its roles then find types they did not find before. The report says so if
+the project disabled more than Sphinx’s default, <code>std:doc</code>. The list cannot
+include the types of other extensions, as init reads no inventory.</p>
 </li>
 </ul>
 <h2 id="consequences">Consequences</h2>

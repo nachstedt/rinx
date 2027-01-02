@@ -137,6 +137,11 @@
           </li>
         
           <li class="toctree-l4">
+            <a href="from_sphinx.html#links-into-other-sites">Links into other sites</a>
+            
+          </li>
+        
+          <li class="toctree-l4">
             <a href="from_sphinx.html#what-to-check-first">What to check first</a>
             
           </li>
@@ -421,6 +426,17 @@ the reason, so that you do not miss them:</p>
 </table>
 </div>
 <p>The extensions <code>fieldlist</code> and <code>section_ref</code> are refused as well.</p>
+<h2 id="links-into-other-sites">Links into other sites</h2>
+<p>In Sphinx, a link such as <code>[](#dict)</code> finds every type of target in an inventory, pages too, whatever
+<code>intersphinx_disabled_reftypes</code> has: that setting is for roles alone. In rinx, one
+list in <code>rinx.toml</code> is for links and roles, see <a href="../../intersphinx.html#unprefixed-types">Without a prefix</a>:</p>
+<div class="highlight-toml notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">unprefixed_types</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-punctuation hl-definition hl-array hl-begin hl-toml">[</span><span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>c<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span><span class="hl-punctuation hl-separator hl-array hl-toml">,</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>cpp<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span><span class="hl-punctuation hl-separator hl-array hl-toml">,</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>js<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span><span class="hl-punctuation hl-separator hl-array hl-toml">,</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>py<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span><span class="hl-punctuation hl-separator hl-array hl-toml">,</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>rst<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span><span class="hl-punctuation hl-separator hl-array hl-toml">,</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>std<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span><span class="hl-punctuation hl-definition hl-array hl-end hl-toml">]</span></span></pre></div>
+</div>
+<p><code>rinx init</code> writes this line when <code>conf.py</code> has an <code>intersphinx_mapping</code>, so that no link breaks.
+If you disabled types, it reports that roles now find them as well. Take out what
+no link needs, and add the domains that other extensions define.</p>
 <h2 id="what-to-check-first">What to check first</h2>
 <ol class="arabic period">
 <li><p>Remove the footnotes. rinx shows them as you wrote them, and reports each.</p>

@@ -305,7 +305,7 @@
 </li>
 <li><p><code>intersphinx_mapping</code> and <code>intersphinx_cache_limit</code>: the other sites the project links into, when <code>extensions</code> declares <code>sphinx.ext.intersphinx</code> (see <a href="vscode.html#vscode-intersphinx">Inventories</a>).</p>
 </li>
-<li><p><code>intersphinx_disabled_reftypes</code>: the types that a reference finds in those sites only with a prefix, as in Sphinx; <code>std:doc</code> by default. A Bazel site lists the types that need none instead, as <code>unprefixed_types</code> in its <code>rinx.toml</code> (see <a href="intersphinx.html#unprefixed-types">Without a prefix</a>).</p>
+<li><p><code>intersphinx_disabled_reftypes</code>: the types that a role finds in those sites only with a prefix, as in Sphinx; <code>std:doc</code> by default. Markdown links such as <code>[](#dict)</code> find every type, as with MyST-Parser. A Bazel site lists the types that need none instead, as <code>unprefixed_types</code> in its <code>rinx.toml</code> (see <a href="intersphinx.html#unprefixed-types">Without a prefix</a>).</p>
 </li>
 <li><p><code>rst_prolog</code> and <code>rst_epilog</code>: text parsed at the start and the end of every document, typically substitutions. Read without running <code>conf.py</code>, only a literal string is taken: an f-string such as CPython’s <code>rst_epilog</code> is reported, and its substitutions stay undefined. A mistake in the text itself is shown at the start of each document it is parsed with.</p>
 </li>
