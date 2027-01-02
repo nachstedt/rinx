@@ -19,7 +19,6 @@ use super::DocumentDiagnostics;
 pub(super) fn collect_duplicate_definition_diagnostics(
     index: &ProjectIndex,
 ) -> Vec<DocumentDiagnostics> {
-    let contested = &index.ambiguous_definitions;
     let mut by_document: BTreeMap<String, Vec<Diagnostic>> = BTreeMap::new();
     // A name only its own document claims is one that document defines
     // twice: its parse reported each later definition where it stands.
@@ -42,59 +41,62 @@ pub(super) fn collect_duplicate_definition_diagnostics(
 
     // An entity is a `:ref:` target too, so a contested id contests its
     // target as well; it is reported once, as the entity it is.
-    let entity_targets: BTreeSet<TargetName> = contested
-        .entities
+    let entity_targets: BTreeSet<TargetName> = index
+        .contested_entities
         .keys()
         .map(|id| TargetName::new(id.as_str()))
         .collect();
-    for (name, claimants) in &contested.targets {
-        if entity_targets.contains(name) {
-            continue;
-        }
-        report(claimants, DiagnosticCode::TargetDuplicateName, &|others| {
-            format!(
-                "Target '{}' is also defined in {others}, so it links to neither; rename one of them.",
-                name.as_str()
-            )
-        });
-    }
-    for (term, claimants) in &contested.glossary_terms {
-        report(
-            &claimants.keys().cloned().collect(),
-            DiagnosticCode::GlossaryDuplicateTerm,
-            &|others| {
+    for (_, names) in index.names_by_namespace() {
+        let contested = &names.ambiguous_definitions;
+        for (name, claimants) in &contested.targets {
+            if entity_targets.contains(name) {
+                continue;
+            }
+            report(claimants, DiagnosticCode::TargetDuplicateName, &|others| {
                 format!(
-                    "Glossary term '{}' is also defined in {others}, so a reference to it reaches neither; keep one definition.",
-                    term.as_str()
+                    "Target '{}' is also defined in {others}, so it links to neither; rename one of them.",
+                    name.as_str()
                 )
-            },
-        );
-    }
-    for (name, by_type) in &contested.domain_objects {
-        for (object_type, claimants) in by_type {
+            });
+        }
+        for (term, claimants) in &contested.glossary_terms {
             report(
-                claimants,
-                DiagnosticCode::ObjectDuplicateDescription,
+                &claimants.keys().cloned().collect(),
+                DiagnosticCode::GlossaryDuplicateTerm,
                 &|others| {
                     format!(
-                        "{}:{} '{}' is also described in {others}, so neither description is a target; mark all but one with :no-index:.",
-                        object_type.domain().as_str(),
-                        object_type.as_str(),
-                        name.as_str()
+                        "Glossary term '{}' is also defined in {others}, so a reference to it reaches neither; keep one definition.",
+                        term.as_str()
                     )
                 },
             );
         }
+        for (name, by_type) in &contested.domain_objects {
+            for (object_type, claimants) in by_type {
+                report(
+                    claimants,
+                    DiagnosticCode::ObjectDuplicateDescription,
+                    &|others| {
+                        format!(
+                            "{}:{} '{}' is also described in {others}, so neither description is a target; mark all but one with :no-index:.",
+                            object_type.domain().as_str(),
+                            object_type.as_str(),
+                            name.as_str()
+                        )
+                    },
+                );
+            }
+        }
+        for (label, claimants) in &contested.equations {
+            report(claimants, DiagnosticCode::MathDuplicateLabel, &|others| {
+                format!(
+                    "Equation label '{}' is also used in {others}, so neither equation can be referenced.",
+                    label.as_str()
+                )
+            });
+        }
     }
-    for (label, claimants) in &contested.equations {
-        report(claimants, DiagnosticCode::MathDuplicateLabel, &|others| {
-            format!(
-                "Equation label '{}' is also used in {others}, so neither equation can be referenced.",
-                label.as_str()
-            )
-        });
-    }
-    for (id, claimants) in &contested.entities {
+    for (id, claimants) in &index.contested_entities {
         report(claimants, DiagnosticCode::EntityDuplicateId, &|others| {
             format!(
                 "Entity id '{}' is also declared in {others}, so neither entity is indexed.",
@@ -129,6 +131,7 @@ fn quote_all(documents: &[&String]) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::test_support::names_mut;
     use rinx_ast::{EntityId, ObjectName, ObjectType, PyObjectType, TermName};
 
     fn claimants(documents: &[&str]) -> BTreeSet<String> {
@@ -163,7 +166,7 @@ mod tests {
     fn test_collect_reports_a_contested_label_on_every_claimant() {
         // Given
         let mut index = ProjectIndex::default();
-        index
+        names_mut(&mut index)
             .ambiguous_definitions
             .targets
             .insert(TargetName::new("setup"), claimants(&["a.rst", "b.rst"]));
@@ -194,7 +197,7 @@ mod tests {
         // Given — a label one document defines twice, which its parse
         // reported where each definition stands.
         let mut index = ProjectIndex::default();
-        index
+        names_mut(&mut index)
             .ambiguous_definitions
             .targets
             .insert(TargetName::new("setup"), claimants(&["a.rst"]));
@@ -211,7 +214,7 @@ mod tests {
         // Given — a term, an object, an equation label and an entity id one
         // document defines twice, each reported where it was parsed.
         let mut index = ProjectIndex::default();
-        let contested = &mut index.ambiguous_definitions;
+        let contested = &mut names_mut(&mut index).ambiguous_definitions;
         contested
             .glossary_terms
             .insert(TermName::new("bytecode"), term_claimants(&["a.rst"]));
@@ -226,7 +229,7 @@ mod tests {
         contested
             .equations
             .insert(TargetName::new("euler"), claimants(&["a.rst"]));
-        contested.entities.insert(
+        index.contested_entities.insert(
             EntityId::new("REQ_1").expect("valid id"),
             claimants(&["a.rst"]),
         );
@@ -242,7 +245,7 @@ mod tests {
     fn test_collect_advises_no_index_for_a_contested_domain_object() {
         // Given
         let mut index = ProjectIndex::default();
-        index
+        names_mut(&mut index)
             .ambiguous_definitions
             .domain_objects
             .entry(ObjectName::new("bytearray"))
@@ -270,10 +273,9 @@ mod tests {
         let mut index = ProjectIndex::default();
         let id = EntityId::new("REQ_1").expect("valid id");
         index
-            .ambiguous_definitions
-            .entities
+            .contested_entities
             .insert(id, claimants(&["a.rst", "b.rst"]));
-        index
+        names_mut(&mut index)
             .ambiguous_definitions
             .targets
             .insert(TargetName::new("REQ_1"), claimants(&["a.rst", "b.rst"]));
@@ -291,11 +293,14 @@ mod tests {
     fn test_collect_reports_glossary_terms_and_equations_under_their_own_codes() {
         // Given
         let mut index = ProjectIndex::default();
-        index.ambiguous_definitions.glossary_terms.insert(
-            TermName::new("bytecode"),
-            term_claimants(&["a.rst", "b.rst"]),
-        );
-        index
+        names_mut(&mut index)
+            .ambiguous_definitions
+            .glossary_terms
+            .insert(
+                TermName::new("bytecode"),
+                term_claimants(&["a.rst", "b.rst"]),
+            );
+        names_mut(&mut index)
             .ambiguous_definitions
             .equations
             .insert(TargetName::new("euler"), claimants(&["a.rst", "b.rst"]));

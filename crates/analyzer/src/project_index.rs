@@ -244,6 +244,7 @@ fn find_root_documents(
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::test_support::names_of;
 
     #[test]
     fn test_link_files_records_the_files_served_among_those_named() {
@@ -445,7 +446,9 @@ mod tests {
 
         // Then
         assert_eq!(
-            index.targets.get(&rinx_ast::TargetName::new("main-toc")),
+            names_of(&index)
+                .targets
+                .get(&rinx_ast::TargetName::new("main-toc")),
             Some(&"index.rst".to_string())
         );
     }

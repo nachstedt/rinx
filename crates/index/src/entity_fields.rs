@@ -20,7 +20,7 @@ use crate::ProjectIndex;
 ///
 /// An entity's effective values come from the index, but not every entity
 /// a page shows is in it: one whose id two documents declare is moved to
-/// [`crate::AmbiguousDefinitions`] and defines nothing, yet each of its
+/// [`ProjectIndex::contested_entities`] and defines nothing, yet each of its
 /// declarations is still drawn. Those fall back to what was written.
 #[derive(Debug, Clone, Copy)]
 pub struct OwnFields<'a> {

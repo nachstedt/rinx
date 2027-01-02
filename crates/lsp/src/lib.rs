@@ -58,6 +58,8 @@ mod semantic_tokens;
 mod server;
 #[cfg(all(test, unix))]
 mod test_scripts;
+#[cfg(test)]
+mod test_support;
 mod uri;
 mod workspace_symbol;
 

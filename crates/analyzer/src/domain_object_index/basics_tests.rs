@@ -5,6 +5,7 @@
 
 use super::super::document_index::analyze;
 use super::*;
+use crate::test_support::names_of;
 use rinx_ast::{
     Directive, Document, Domain, InlineNode, Node, NonEmptyVector, ObjectType, TableSource,
     TargetName, TermName,
@@ -20,7 +21,7 @@ fn lookup_domain_object<'a>(index: &'a ProjectIndex, flat_key: &str) -> Option<&
     let objtype_str = parts.next()?;
     let name = parts.next()?;
     let object_type = ObjectType::from_directive_name(domain, objtype_str)?;
-    index
+    names_of(index)
         .domain_objects
         .get(&ObjectName::new(name))?
         .get(&object_type)
@@ -47,7 +48,7 @@ fn test_analyze_registers_domain_object() {
     let index = analyze(&doc);
 
     // Then
-    assert_eq!(index.domain_objects.len(), 1);
+    assert_eq!(names_of(&index).domain_objects.len(), 1);
     assert_eq!(
         lookup_domain_object(&index, "py:function:greet"),
         Some(&"api.rst".to_string())
@@ -71,7 +72,7 @@ fn test_analyze_registers_module_domain_object() {
     let index = analyze(&doc);
 
     // Then
-    assert_eq!(index.domain_objects.len(), 1);
+    assert_eq!(names_of(&index).domain_objects.len(), 1);
     assert_eq!(
         lookup_domain_object(&index, "py:module:greetings"),
         Some(&"api.rst".to_string())
@@ -105,7 +106,7 @@ fn test_analyze_records_a_modules_synopsis_platform_and_deprecation() {
 
     // Then
     assert_eq!(
-        index.modules.get(&ObjectName::new("greetings")),
+        names_of(&index).modules.get(&ObjectName::new("greetings")),
         Some(&rinx_index::ModuleEntry {
             doc_path: "api.rst".to_string(),
             synopsis: Some("Greeting utilities.".to_string()),
@@ -126,7 +127,11 @@ fn test_analyze_records_a_module_without_an_index_entry() {
     let index = analyze(&doc);
 
     // Then
-    assert!(index.modules.contains_key(&ObjectName::new("greetings")));
+    assert!(
+        names_of(&index)
+            .modules
+            .contains_key(&ObjectName::new("greetings"))
+    );
     assert!(lookup_domain_object(&index, "py:module:greetings").is_some());
     assert!(index.genindex_entries.is_empty());
 }
@@ -142,8 +147,8 @@ fn test_analyze_leaves_a_no_index_module_out_of_every_index() {
     let index = analyze(&doc);
 
     // Then
-    assert!(index.modules.is_empty());
-    assert!(index.domain_objects.is_empty());
+    assert!(names_of(&index).modules.is_empty());
+    assert!(names_of(&index).domain_objects.is_empty());
     assert!(index.genindex_entries.is_empty());
 }
 #[test]
@@ -192,13 +197,13 @@ fn test_record_module_records_nothing_for_another_object_type() {
         module: None,
         body: vec![],
     };
-    let mut index = ProjectIndex::default();
+    let mut names = DefinedNames::default();
 
     // When
-    record_module(&obj, "greet", "api.rst", &mut index);
+    record_module(&obj, "greet", "api.rst", &mut names);
 
     // Then
-    assert!(index.modules.is_empty());
+    assert!(names.modules.is_empty());
 }
 #[test]
 fn test_analyze_registers_data_domain_object() {
@@ -222,7 +227,7 @@ fn test_analyze_registers_data_domain_object() {
 
     // Then — registered under the canonical "py:data:..." key, the same
     // one both `:py:data:` and `:py:const:` roles resolve against.
-    assert_eq!(index.domain_objects.len(), 1);
+    assert_eq!(names_of(&index).domain_objects.len(), 1);
     assert_eq!(
         lookup_domain_object(&index, "py:data:DEFAULT_TIMEOUT"),
         Some(&"api.rst".to_string())
@@ -246,7 +251,7 @@ fn test_analyze_registers_cmdoption_domain_object_without_program() {
     let index = analyze(&doc);
 
     // Then — no ambient `.. program::`, so the key is bare.
-    assert_eq!(index.domain_objects.len(), 1);
+    assert_eq!(names_of(&index).domain_objects.len(), 1);
     assert_eq!(
         lookup_domain_object(&index, "std:cmdoption:-m"),
         Some(&"cmdline.rst".to_string())
@@ -299,7 +304,7 @@ fn test_analyze_registers_each_flag_of_a_comma_separated_cmdoption_spec() {
     let index = analyze(&doc);
 
     // Then — both flags resolve independently, from one directive.
-    assert_eq!(index.domain_objects.len(), 2);
+    assert_eq!(names_of(&index).domain_objects.len(), 2);
     assert_eq!(
         lookup_domain_object(&index, "std:cmdoption:-c"),
         Some(&"zipapp.rst".to_string())
@@ -327,7 +332,7 @@ fn test_analyze_registers_each_flag_of_a_continuation_line_cmdoption() {
     let index = analyze(&doc);
 
     // Then
-    assert_eq!(index.domain_objects.len(), 2);
+    assert_eq!(names_of(&index).domain_objects.len(), 2);
     assert_eq!(
         lookup_domain_object(&index, "std:cmdoption:-h"),
         Some(&"mimetypes.rst".to_string())
@@ -385,7 +390,7 @@ fn test_analyze_indexes_a_cmdoptions_body_once_shared_across_flags() {
 
     // Then
     assert!(
-        index
+        names_of(&index)
             .glossary_terms
             .contains_key(&TermName::new("compression"))
     );
@@ -410,7 +415,7 @@ fn test_analyze_registers_exception_domain_object() {
     let index = analyze(&doc);
 
     // Then
-    assert_eq!(index.domain_objects.len(), 1);
+    assert_eq!(names_of(&index).domain_objects.len(), 1);
     assert_eq!(
         lookup_domain_object(&index, "py:exception:GreeterError"),
         Some(&"api.rst".to_string())
@@ -447,9 +452,9 @@ fn test_analyze_registers_distinct_keys_for_same_name_in_different_domains() {
 
     // Then — same qualified name ("add"), but two distinct object types
     // coexist under it, one entry per domain.
-    assert_eq!(index.domain_objects.len(), 1);
+    assert_eq!(names_of(&index).domain_objects.len(), 1);
     assert_eq!(
-        index
+        names_of(&index)
             .domain_objects
             .get(&ObjectName::new("add"))
             .map(std::collections::BTreeMap::len),
@@ -517,7 +522,7 @@ fn test_analyze_leaves_domain_objects_empty_for_plain_document() {
     let index = analyze(&doc);
 
     // Then
-    assert!(index.domain_objects.is_empty());
+    assert!(names_of(&index).domain_objects.is_empty());
 }
 #[test]
 fn test_analyze_current_module_directive_creates_no_index_entry_of_its_own() {
@@ -535,7 +540,7 @@ fn test_analyze_current_module_directive_creates_no_index_entry_of_its_own() {
     let index = analyze(&doc);
 
     // Then
-    assert!(index.domain_objects.is_empty());
+    assert!(names_of(&index).domain_objects.is_empty());
     assert!(index.genindex_entries.is_empty());
 }
 #[test]
@@ -781,7 +786,7 @@ fn test_analyze_registers_domain_object_nested_in_another_domain_objects_body() 
 
     // Then — both the outer module and the nested function are indexed,
     // the function qualified by the enclosing module's name
-    assert_eq!(index.domain_objects.len(), 2);
+    assert_eq!(names_of(&index).domain_objects.len(), 2);
     assert!(lookup_domain_object(&index, "py:module:greetings").is_some());
     assert!(lookup_domain_object(&index, "py:function:greetings.greet").is_some());
 }
@@ -816,9 +821,13 @@ fn test_analyze_skips_a_no_index_cmdoption_but_indexes_its_body() {
 
     // Then — neither a target nor an index entry, as in Sphinx, while what
     // its description defines is still reachable.
-    assert!(index.domain_objects.is_empty());
+    assert!(names_of(&index).domain_objects.is_empty());
     assert!(index.genindex_entries.is_empty());
-    assert!(index.targets.contains_key(&TargetName::new("verbosity")));
+    assert!(
+        names_of(&index)
+            .targets
+            .contains_key(&TargetName::new("verbosity"))
+    );
 }
 
 #[test]
@@ -860,6 +869,6 @@ fn test_analyze_skips_a_no_index_python_class() {
     let index = analyze(&doc);
 
     // Then
-    assert!(index.domain_objects.is_empty());
+    assert!(names_of(&index).domain_objects.is_empty());
     assert!(index.genindex_entries.is_empty());
 }

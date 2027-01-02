@@ -1,13 +1,13 @@
 use std::collections::BTreeSet;
 
 use rinx_ast::{
-    Child, Directive, Document, DocumentAnchors, IndexEntry, InlineNode, Node, SourceMap,
-    TargetName, collect_toctrees, duplicate_explicit_targets, explicit_targets, for_each_child,
-    for_each_inline_list, for_each_target_title, inline_nodes, page_title,
+    Child, Directive, Document, DocumentAnchors, IndexEntry, InlineNode, Namespace, Node,
+    SourceMap, TargetName, collect_toctrees, duplicate_explicit_targets, explicit_targets,
+    for_each_child, for_each_inline_list, for_each_target_title, inline_nodes, page_title,
 };
 use rinx_index::{
-    DefinitionKey, DefinitionSites, EquationLocation, GenIndexEntry, GenIndexRedirect,
-    GenIndexRedirectKind, ProjectIndex, TermLocation,
+    DefinedNames, DefinitionKey, DefinitionSites, EquationLocation, GenIndexEntry,
+    GenIndexRedirect, GenIndexRedirectKind, ProjectIndex, TermLocation,
 };
 use rinx_scope::DocumentScopes;
 
@@ -54,6 +54,7 @@ pub(crate) fn analyze_with_definitions<'m>(
     source_map: Option<&'m SourceMap>,
 ) -> (ProjectIndex, DefinitionSpans<'m>) {
     let mut index = ProjectIndex::default();
+    let mut names = DefinedNames::default();
     let mut spans = DefinitionSpans::new(source_map);
     index.documents.insert(doc.path.clone());
     if doc.is_left_out_of_search() {
@@ -89,11 +90,11 @@ pub(crate) fn analyze_with_definitions<'m>(
     }
 
     index_internal_targets(
-        &doc.nodes, &anchors, &doc.path, &mut index, &mut spans, source_map,
+        &doc.nodes, &anchors, &doc.path, &mut names, &mut spans, source_map,
     );
     let scopes = DocumentScopes::of(&doc.nodes);
     index_nodes(
-        &doc.nodes, &doc.path, &mut index, &mut spans, &scopes, &anchors,
+        &doc.nodes, &doc.path, &mut index, &mut names, &mut spans, &scopes, &anchors,
     );
     index_inline_index_entries(&doc.nodes, &doc.path, &mut index);
     let numbering = collect_numbering(doc, &anchors);
@@ -102,9 +103,9 @@ pub(crate) fn analyze_with_definitions<'m>(
             .numbering_steps
             .insert(doc.path.clone(), numbering.steps);
     }
-    index.numref_targets.extend(numbering.targets);
+    names.numref_targets.extend(numbering.targets);
     // Once every label's own title, anchor and number subject is recorded.
-    index_label_aliases(&doc.nodes, &anchors, &doc.path, &mut index);
+    index_label_aliases(&doc.nodes, &anchors, &doc.path, &mut names);
     for (label, equation) in anchors.equations() {
         let location = EquationLocation {
             is_labelled_by_name: equation.is_labelled_by_name,
@@ -114,9 +115,10 @@ pub(crate) fn analyze_with_definitions<'m>(
                 &equation.numbered.id,
             )
         };
-        index.equations.insert(label.clone(), location);
+        names.equations.insert(label.clone(), location);
     }
-    contest_duplicates(&spans.duplicates(), &doc.path, &mut index);
+    contest_duplicates(&spans.duplicates(), &doc.path, &mut index, &mut names);
+    *index.names_mut(&Namespace::UNNAMED) = names;
     // Last, once everything a justification may name is recorded.
     index_entity_updates(doc, &anchors, &scopes, &mut index);
     (index, spans)
@@ -140,7 +142,7 @@ fn index_internal_targets(
     nodes: &[Node],
     anchors: &DocumentAnchors,
     doc_path: &str,
-    index: &mut ProjectIndex,
+    names: &mut DefinedNames,
     spans: &mut DefinitionSpans<'_>,
     source_map: Option<&SourceMap>,
 ) {
@@ -152,19 +154,19 @@ fn index_internal_targets(
             continue;
         }
         if duplicates.contains_key(&target.name) {
-            index
+            names
                 .ambiguous_definitions
                 .targets
                 .entry(target.name.clone())
                 .or_default()
                 .insert(doc_path.to_string());
         } else {
-            index
+            names
                 .targets
                 .insert(target.name.clone(), doc_path.to_string());
             let anchor = anchors.target(&target.name);
             if anchor != target.name.as_str() {
-                index
+                names
                     .target_anchors
                     .insert(target.name.clone(), anchor.to_string());
             }
@@ -275,6 +277,7 @@ fn index_entity(
     entity: &rinx_ast::EntityBody,
     doc_path: &str,
     index: &mut ProjectIndex,
+    names: &mut DefinedNames,
     spans: &mut DefinitionSpans<'_>,
 ) {
     super::entity_index::index_entity(entity, doc_path, index);
@@ -288,7 +291,7 @@ fn index_entity(
     // sugar rather than an obligation. `index_internal_targets` records it as
     // one; its anchor is not its name, so a `:ref:` must be told where it is.
     let name = TargetName::new(entity.id.value().as_str());
-    index
+    names
         .target_anchors
         .insert(name, rinx_ast::entity_anchor(entity.id.value().as_str()));
 }
@@ -312,18 +315,19 @@ pub(super) fn index_nodes(
     nodes: &[Node],
     doc_path: &str,
     index: &mut ProjectIndex,
+    names: &mut DefinedNames,
     spans: &mut DefinitionSpans<'_>,
     scopes: &DocumentScopes,
     anchors: &DocumentAnchors,
 ) {
     for_each_target_title(nodes, &mut |name, title| {
-        index.target_titles.insert(name.clone(), title.to_string());
+        names.target_titles.insert(name.clone(), title.to_string());
     });
     for node in nodes {
-        index_node(node, doc_path, index, spans, scopes, anchors);
+        index_node(node, doc_path, index, names, spans, scopes, anchors);
         for_each_child(node, &mut |child| {
             if let Child::Nodes(children) = child {
-                index_nodes(children, doc_path, index, spans, scopes, anchors);
+                index_nodes(children, doc_path, index, names, spans, scopes, anchors);
             }
         });
     }
@@ -336,6 +340,7 @@ fn index_node(
     node: &Node,
     doc_path: &str,
     index: &mut ProjectIndex,
+    names: &mut DefinedNames,
     spans: &mut DefinitionSpans<'_>,
     scopes: &DocumentScopes,
     anchors: &DocumentAnchors,
@@ -344,14 +349,14 @@ fn index_node(
         return;
     };
     match directive {
-        Directive::Entity(entity) => index_entity(entity, doc_path, index, spans),
+        Directive::Entity(entity) => index_entity(entity, doc_path, index, names, spans),
         Directive::Glossary { entries, .. } => {
-            index_glossary(entries, doc_path, index, spans, anchors);
+            index_glossary(entries, doc_path, index, names, spans, anchors);
         }
         Directive::Index { entries, id } => index_genindex_entries(entries, id, doc_path, index),
         Directive::DomainObject { object } => {
             let lines = spans.block_lines(*block);
-            index_domain_object(object, lines, doc_path, index, spans, scopes);
+            index_domain_object(object, lines, doc_path, index, names, spans, scopes);
         }
         Directive::Sectnum(options) => index_sectnum(options, doc_path, index),
         // The equation itself is numbered with the ids of the document
@@ -378,12 +383,13 @@ fn index_glossary(
     entries: &[rinx_ast::GlossaryEntry],
     doc_path: &str,
     index: &mut ProjectIndex,
+    names: &mut DefinedNames,
     spans: &mut DefinitionSpans<'_>,
     anchors: &DocumentAnchors,
 ) {
     for term in entries.iter().flat_map(|entry| &entry.terms) {
         let anchor = anchors.term(&term.name).unwrap_or_default();
-        index
+        names
             .glossary_terms
             .insert(term.name.clone(), TermLocation::new(doc_path, anchor));
         let lines = spans.block_lines(term.block);

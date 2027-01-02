@@ -76,7 +76,7 @@ pub struct EntityFlow {
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub classes: Vec<String>,
     /// `:name:` — reuses [`TargetName`] like every other directive that takes
-    /// one, so it registers in `ProjectIndex::targets` with no conversion.
+    /// one, so it registers in `DefinedNames::targets` with no conversion.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub name: Option<Named<TargetName>>,
     /// Where the directive was written, so the renderer — which is where the

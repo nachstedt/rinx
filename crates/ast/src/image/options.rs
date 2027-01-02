@@ -95,7 +95,7 @@ pub struct ImageOptions {
     /// `:class:` — space-separated class names, already split.
     pub classes: Vec<String>,
     /// `:name:` — reuses [`TargetName`] like the table and math directives do,
-    /// so it registers in `ProjectIndex::targets` with no conversion.
+    /// so it registers in `DefinedNames::targets` with no conversion.
     pub name: Option<Named<TargetName>>,
     /// `:loading:` — how the bytes reach the page.
     pub loading: ImageLoading,

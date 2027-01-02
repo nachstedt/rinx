@@ -286,7 +286,7 @@ pub enum Directive {
         classes: Vec<String>,
         /// `:name:` — reuses [`TargetName`] (the same type explicit
         /// hyperlink targets use) so it can be registered in
-        /// `ProjectIndex::targets` with no extra conversion.
+        /// `DefinedNames::targets` with no extra conversion.
         name: Option<Named<TargetName>>,
         rows: Vec<TableRow>,
     },
@@ -316,7 +316,7 @@ pub enum Directive {
         classes: Vec<String>,
         /// `:name:` — reuses [`TargetName`] (the same type explicit
         /// hyperlink targets use) so it can be registered in
-        /// `ProjectIndex::targets` with no extra conversion.
+        /// `DefinedNames::targets` with no extra conversion.
         name: Option<Named<TargetName>>,
         header_rows: Vec<TableRow>,
         body_rows: Vec<TableRow>,

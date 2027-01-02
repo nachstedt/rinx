@@ -15,7 +15,7 @@ use std::collections::BTreeSet;
 
 use rinx_ast::{
     AnchorIdAllocator, AnonymousLinks, Child, Directive, Document, HyperlinkTarget, ImageTarget,
-    InlineNode, LinkDestination, MarkdownTarget, Node, NonEmptyVector, SourceMap, Span,
+    InlineNode, LinkDestination, MarkdownTarget, Namespace, Node, NonEmptyVector, SourceMap, Span,
     SubstitutionKind, TargetName, TocEntry, WrittenDestinations, explicit_targets, for_each_child,
     inline_nodes, walk_nodes,
 };
@@ -249,16 +249,18 @@ impl<'a> UseResolver<'a> {
         config: &'a SiteConfig,
         schema: &'a EntitySchema,
     ) -> Self {
+        let names = index.names_seen_from(&Namespace::UNNAMED);
         Self {
             resolver: ReferenceResolver {
                 index,
+                names,
                 doc_path,
-                domains: DomainObjectResolver::new(index),
-                options: OptionResolver::new(index),
+                domains: DomainObjectResolver::new(names),
+                options: OptionResolver::new(names),
                 entities: EntityResolver::new(index, schema),
                 numbering: Numbering::without_captions(config),
                 scopes: DocumentScopes::of(&[]),
-                places: LinkPlaces::new(index, None),
+                places: LinkPlaces::new(names, None),
             },
         }
     }
@@ -289,7 +291,7 @@ impl<'a> UseResolver<'a> {
             WrittenUse::NamedReference { chain, .. }
             | WrittenUse::AnonymousReference { chain, .. } => {
                 crate::inline::named_reference_target(
-                    self.resolver.index,
+                    self.resolver.names,
                     chain,
                     self.resolver.doc_path,
                 )
@@ -303,6 +305,7 @@ impl<'a> UseResolver<'a> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::test_support::names_mut;
 
     use rinx_ast::{FileId, ObjectType, Position, PyObjectType, TargetName};
 
@@ -457,13 +460,17 @@ mod tests {
     /// `other.run` there too, and the label `install` in `setup.rst`.
     fn index() -> ProjectIndex {
         let mut index = ProjectIndex::default();
-        index.insert_domain_object(ObjectType::Py(PyObjectType::Function), "pkg.run", "api.rst");
-        index.insert_domain_object(
+        names_mut(&mut index).insert_domain_object(
+            ObjectType::Py(PyObjectType::Function),
+            "pkg.run",
+            "api.rst",
+        );
+        names_mut(&mut index).insert_domain_object(
             ObjectType::Py(PyObjectType::Function),
             "other.run",
             "api.rst",
         );
-        index
+        names_mut(&mut index)
             .targets
             .insert(TargetName::new("install"), "setup.rst".to_string());
         index
@@ -692,10 +699,10 @@ mod tests {
     fn test_targets_of_a_named_reference_are_the_label_of_its_own_page() {
         // Given — `install` is this page's, `setup` another's
         let mut index = ProjectIndex::default();
-        index
+        names_mut(&mut index)
             .targets
             .insert(TargetName::new("install"), "index.rst".to_string());
-        index
+        names_mut(&mut index)
             .targets
             .insert(TargetName::new("setup"), "setup.rst".to_string());
 
@@ -721,7 +728,7 @@ mod tests {
         // Given — `docs` is both an alias and an internal target of the page,
         // so the reference has two destinations and the page draws it broken
         let mut index = ProjectIndex::default();
-        index
+        names_mut(&mut index)
             .targets
             .insert(TargetName::new("install"), "index.rst".to_string());
 

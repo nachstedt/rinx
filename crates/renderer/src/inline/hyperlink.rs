@@ -3,7 +3,7 @@
 use std::fmt::Write as _;
 
 use rinx_ast::{AdvisoryTitle, HyperlinkTarget, LinkDestination, NonEmptyVector, Span, TargetName};
-use rinx_index::{DocumentHyperlinkTargets, ProjectIndex};
+use rinx_index::{DocumentHyperlinkTargets, NamesView};
 
 use super::reference::label_reference_target;
 use crate::{BrokenLink, BrokenLinkKind, ReferenceTarget};
@@ -83,20 +83,19 @@ fn push_attribute(attributes: &mut String, name: &str, value: &str) {
 /// that page. `None` for a section, which
 /// is no label, and for every reference the page draws broken.
 pub(crate) fn named_reference_target(
-    index: &ProjectIndex,
+    names: NamesView<'_>,
     chain: &NonEmptyVector<TargetName>,
     doc_path: &str,
 ) -> Option<ReferenceTarget> {
     let label = chain.as_slice().last()?;
-    if index
-        .targets
-        .get(label)
+    if names
+        .target(label)
         .is_none_or(|defined| defined != doc_path)
     {
         return None;
     }
     Some(label_reference_target(
-        index,
+        names,
         label,
         label.as_str(),
         doc_path,
@@ -107,6 +106,7 @@ pub(crate) fn named_reference_target(
 mod tests {
     use super::*;
     use crate::link::{LinkState, LinkWriter};
+    use crate::test_support::{names_mut, seen};
     use rinx_ast::{AdvisoryTitle, Document, LinkAddress, Node, TargetName};
     use rinx_index::ProjectIndex;
 
@@ -120,7 +120,7 @@ mod tests {
     ) -> (String, Vec<BrokenLink>) {
         let doc = Document::new("page.rst".to_string(), nodes);
         let anchors = rinx_ast::DocumentAnchors::of(&doc.nodes);
-        let document_targets = DocumentHyperlinkTargets::collect(&doc, index, &anchors);
+        let document_targets = DocumentHyperlinkTargets::collect(&doc, seen(index), &anchors);
         let mut broken_links = Vec::new();
         let attributes = hyperlink_attributes(target, None, &document_targets, &mut broken_links);
         let mut html = String::new();
@@ -295,7 +295,7 @@ mod tests {
     fn test_hyperlink_attributes_label_of_this_document() {
         // Given
         let mut index = ProjectIndex::default();
-        index
+        names_mut(&mut index)
             .targets
             .insert(TargetName::new("my-label"), "page.rst".to_string());
 
@@ -341,7 +341,7 @@ mod tests {
         // Given — CPython's `hashlib.rst` writes `constants`_ for a label in
         // another document; docutils, and so Sphinx, reports it unknown.
         let mut index = ProjectIndex::default();
-        index
+        names_mut(&mut index)
             .targets
             .insert(TargetName::new("constants"), "other.rst".to_string());
 

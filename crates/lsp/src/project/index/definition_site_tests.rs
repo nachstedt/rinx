@@ -3,6 +3,7 @@
 
 use super::test_support::*;
 use super::*;
+use crate::test_support::names_of;
 use rinx_ast::{Position, TargetName};
 
 /// The analysis of `source`, the document named `doc_path` at `/work/docs`.
@@ -199,7 +200,11 @@ fn test_index_and_definitions_lends_the_fold_beside_the_sites() {
     let (index, definitions) = folder.index_and_definitions();
 
     // Then
-    assert!(index.targets.contains_key(&TargetName::new("setup")));
+    assert!(
+        names_of(index)
+            .targets
+            .contains_key(&TargetName::new("setup"))
+    );
     assert_eq!(
         definitions
             .site("guide.rst", &label("setup"))

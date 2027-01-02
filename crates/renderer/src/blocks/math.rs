@@ -63,7 +63,7 @@ pub(super) fn render_math(html: &mut String, directive: &Directive, ctx: &mut Re
     // performs.
     let label = directive.equation_label().map(Named::value);
     let location = label
-        .and_then(|name| ctx.index.equations.get(name))
+        .and_then(|name| ctx.names.equation(name))
         .filter(|location| location.doc_path == ctx.original_doc_path);
     let unlabelled = ctx.claim_unlabelled_equation(directive);
     let id = match unlabelled {
@@ -149,6 +149,7 @@ mod tests {
 #[cfg(test)]
 mod render_tests {
     use crate::blocks::render_test_support::with_ctx_over;
+    use crate::test_support::names_mut;
     use rinx_ast::{Directive, Document, Node, TargetName};
     use rinx_index::{EquationLocation, ProjectIndex};
 
@@ -166,7 +167,7 @@ mod render_tests {
 
     fn index_with(label: &str, doc_path: &str, number: usize) -> ProjectIndex {
         let mut index = ProjectIndex::default();
-        index.equations.insert(
+        names_mut(&mut index).equations.insert(
             TargetName::new(label),
             EquationLocation::new(doc_path, number, format!("equation-{label}")),
         );

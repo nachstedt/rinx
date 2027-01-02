@@ -13,6 +13,8 @@
 //! ```
 
 mod commands;
+#[cfg(test)]
+mod test_support;
 
 use anyhow::{Context, Result, anyhow};
 use rinx::process_rst;

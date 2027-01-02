@@ -1,7 +1,7 @@
 use std::collections::BTreeSet;
 
 use rinx_ast::{DomainObjectBody, ObjectName, Span};
-use rinx_index::{DefinitionKey, GenIndexEntry, ModuleEntry, ProjectIndex};
+use rinx_index::{DefinedNames, DefinitionKey, GenIndexEntry, ModuleEntry, ProjectIndex};
 use rinx_scope::{DefinitionNames, DocumentScopes};
 
 use super::definition_spans::DefinitionSpans;
@@ -14,6 +14,7 @@ pub(super) fn index_domain_object(
     span: Option<Span>,
     doc_path: &str,
     index: &mut ProjectIndex,
+    names: &mut DefinedNames,
     spans: &mut DefinitionSpans<'_>,
     scopes: &DocumentScopes,
 ) {
@@ -29,15 +30,15 @@ pub(super) fn index_domain_object(
             DefinitionNames::Options(lines) => {
                 for qualified_name in lines.iter().flatten() {
                     if indexed.insert(qualified_name) {
-                        index_name(obj, qualified_name, span, doc_path, index, spans);
+                        index_name(obj, qualified_name, span, doc_path, index, names, spans);
                     }
                 }
             }
-            DefinitionNames::Object(names) => {
-                for qualified_name in names.as_slice() {
+            DefinitionNames::Object(described) => {
+                for qualified_name in described.as_slice() {
                     if indexed.insert(qualified_name) {
-                        index_name(obj, qualified_name, span, doc_path, index, spans);
-                        record_module(obj, qualified_name, doc_path, index);
+                        index_name(obj, qualified_name, span, doc_path, index, names, spans);
+                        record_module(obj, qualified_name, doc_path, names);
                     }
                 }
             }
@@ -53,9 +54,10 @@ fn index_name(
     span: Option<Span>,
     doc_path: &str,
     index: &mut ProjectIndex,
+    names: &mut DefinedNames,
     spans: &mut DefinitionSpans<'_>,
 ) {
-    index.insert_domain_object(obj.object_type(), qualified_name, doc_path);
+    names.insert_domain_object(obj.object_type(), qualified_name, doc_path);
     spans.record(
         DefinitionKey::Object(obj.object_type(), ObjectName::new(qualified_name)),
         span,
@@ -74,13 +76,13 @@ fn index_name(
     });
 }
 
-/// Records a `.. py:module::` in [`ProjectIndex::modules`], for the module
+/// Records a `.. py:module::` in [`DefinedNames::modules`], for the module
 /// index and the `:mod:` tooltip — what Sphinx's `note_module` does. Any other
 /// object type records nothing. Only reached for a module that is indexed at
 /// all, since `:no-index:` leaves it out of Sphinx's `modules` too.
-fn record_module(obj: &DomainObjectBody, name: &str, doc_path: &str, index: &mut ProjectIndex) {
+fn record_module(obj: &DomainObjectBody, name: &str, doc_path: &str, names: &mut DefinedNames) {
     if let DomainObjectBody::PyModule { options, .. } = obj {
-        index.modules.insert(
+        names.modules.insert(
             rinx_ast::ObjectName::new(name),
             ModuleEntry {
                 doc_path: doc_path.to_string(),

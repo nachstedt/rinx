@@ -56,7 +56,7 @@ the order the index merge saw them in. Folding caused three further problems:
    name is a `TermName`. Sphinx lists it in `objects.inv` as written, at an
    `id` that keeps the case (`GIL`, `#term-GIL`), and resolves a `:term:` by
    the exact spelling first, then case-insensitively.
-   `ProjectIndex::find_term` is that search, for every caller. Where several
+   `NamesView::find_term` is that search, for every caller. Where several
    terms match only without case, it picks none (ADR 039); Sphinx takes the
    last one read. The `id` is recorded in the index, since Sphinx numbers one
    another term of the page has (`C` and `C++`) and one without any usable

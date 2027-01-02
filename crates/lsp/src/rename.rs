@@ -16,7 +16,7 @@ use std::path::PathBuf;
 use rinx_ast::{
     EntityId, MarkdownTarget, Position, SyntaxTable, TargetName, entity_anchor, section_slug,
 };
-use rinx_index::{DefinitionKey, NameRange, ProjectIndex};
+use rinx_index::{DefinitionKey, NameRange, NamesView};
 
 use crate::completion::{is_readable_name, written_destination};
 use crate::project::{ChangedLink, UseForm};
@@ -96,13 +96,13 @@ impl Renamed {
         }
     }
 
-    /// The `id` by which the page defining this definition has it, as `index`
+    /// The `id` by which the page defining this definition has it, as `names`
     /// records it — what a link of raw HTML writes behind its `#`.
     #[must_use]
-    pub fn anchor(&self, index: &ProjectIndex) -> Option<String> {
+    pub fn anchor(&self, names: NamesView<'_>) -> Option<String> {
         match self {
-            Self::Label(name) => Some(index.target_anchor(name).to_string()),
-            Self::Equation(name) => index.equations.get(name).map(|at| at.anchor.clone()),
+            Self::Label(name) => Some(names.target_anchor(name).to_string()),
+            Self::Equation(name) => names.equation(name).map(|at| at.anchor.clone()),
             Self::Entity(id) => Some(entity_anchor(id.as_str())),
         }
     }

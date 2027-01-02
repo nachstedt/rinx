@@ -17,14 +17,14 @@ use rinx_ast::{EntityId, ObjectName, ObjectType, Position, SectionId, TargetName
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord)]
 pub enum DefinitionKey {
     /// An internal target or a directive's `:name:` — a key of
-    /// [`crate::ProjectIndex::targets`].
+    /// [`crate::DefinedNames::targets`].
     Label(TargetName),
-    /// A glossary term — a key of [`crate::ProjectIndex::glossary_terms`].
+    /// A glossary term — a key of [`crate::DefinedNames::glossary_terms`].
     Term(TermName),
     /// A domain object of one type — a key of
-    /// [`crate::ProjectIndex::domain_objects`] and one of its types.
+    /// [`crate::DefinedNames::domain_objects`] and one of its types.
     Object(ObjectType, ObjectName),
-    /// A `.. math::` `:label:` — a key of [`crate::ProjectIndex::equations`].
+    /// A `.. math::` `:label:` — a key of [`crate::DefinedNames::equations`].
     Equation(TargetName),
     /// An entity — a key of [`crate::ProjectIndex::entities`].
     Entity(EntityId),

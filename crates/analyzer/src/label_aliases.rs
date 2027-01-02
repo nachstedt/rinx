@@ -13,7 +13,7 @@ use rinx_ast::{
     DocumentAnchors, ExplicitTargetKind, LinkDestination, Node, SectionId, TargetName,
     WrittenDestinations, explicit_targets, visible_title,
 };
-use rinx_index::{AliasedTarget, NumrefSubject, NumrefTarget, ProjectIndex};
+use rinx_index::{AliasedTarget, DefinedNames, NumrefSubject, NumrefTarget};
 
 /// Records every alias `nodes`, the document at `doc_path`, define of one of
 /// their own labels or sections, with the anchor, title and `:numref:`
@@ -25,7 +25,7 @@ pub(super) fn index_label_aliases(
     nodes: &[Node],
     anchors: &DocumentAnchors,
     doc_path: &str,
-    index: &mut ProjectIndex,
+    names: &mut DefinedNames,
 ) {
     let targets = explicit_targets(nodes);
     let written = WrittenDestinations::of(&targets);
@@ -62,14 +62,14 @@ pub(super) fn index_label_aliases(
             }
         };
         if written.duplicated().contains(&target.name) {
-            index
+            names
                 .ambiguous_definitions
                 .targets
                 .entry(target.name.clone())
                 .or_default()
                 .insert(doc_path.to_string());
         } else {
-            record_alias(&target.name, aliased, &titles, doc_path, index);
+            record_alias(&target.name, aliased, &titles, doc_path, names);
         }
     }
 }
@@ -81,13 +81,13 @@ fn record_alias(
     aliased: AliasedTarget,
     titles: &BTreeMap<&SectionId, String>,
     doc_path: &str,
-    index: &mut ProjectIndex,
+    names: &mut DefinedNames,
 ) {
     let (anchor, title, subject) = match &aliased {
         AliasedTarget::Label(label) => (
-            index.target_anchor(label).to_string(),
-            index.target_titles.get(label).cloned(),
-            index.numref_targets.get(label).cloned(),
+            names.target_anchor(label).to_string(),
+            names.target_titles.get(label).cloned(),
+            names.numref_targets.get(label).cloned(),
         ),
         AliasedTarget::Section(id) => (
             id.as_str().to_string(),
@@ -98,15 +98,15 @@ fn record_alias(
             }),
         ),
     };
-    index.targets.insert(alias.clone(), doc_path.to_string());
-    index.target_anchors.insert(alias.clone(), anchor);
+    names.targets.insert(alias.clone(), doc_path.to_string());
+    names.target_anchors.insert(alias.clone(), anchor);
     if let Some(title) = title {
-        index.target_titles.insert(alias.clone(), title);
+        names.target_titles.insert(alias.clone(), title);
     }
     if let Some(subject) = subject {
-        index.numref_targets.insert(alias.clone(), subject);
+        names.numref_targets.insert(alias.clone(), subject);
     }
-    index.target_aliases.insert(alias.clone(), aliased);
+    names.target_aliases.insert(alias.clone(), aliased);
 }
 
 /// The title of each section of `nodes`, a document's, that shows one, by its id.
@@ -126,6 +126,8 @@ fn section_titles<'a>(
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::test_support::{names_of, seen};
+    use rinx_index::ProjectIndex;
 
     /// The index of the document `page.rst` written as `source`.
     fn index_of(source: &str) -> ProjectIndex {
@@ -148,19 +150,23 @@ mod tests {
         // When / Then
         for alias in ["guide", "chained", "docs", "twice"] {
             let alias = name(alias);
-            assert_eq!(index.targets[&alias], "page.rst");
-            assert_eq!(index.target_anchor(&alias), "install");
-            assert_eq!(index.target_titles[&alias], "Installing");
+            assert_eq!(names_of(&index).targets[&alias], "page.rst");
+            assert_eq!(seen(&index).target_anchor(&alias), "install");
+            assert_eq!(names_of(&index).target_titles[&alias], "Installing");
             assert_eq!(
-                index.numref_targets[&alias],
-                index.numref_targets[&name("install")]
+                names_of(&index).numref_targets[&alias],
+                names_of(&index).numref_targets[&name("install")]
             );
             assert_eq!(
-                index.target_aliases[&alias],
+                names_of(&index).target_aliases[&alias],
                 AliasedTarget::Label(name("install"))
             );
         }
-        assert!(!index.target_aliases.contains_key(&name("install")));
+        assert!(
+            !names_of(&index)
+                .target_aliases
+                .contains_key(&name("install"))
+        );
     }
 
     #[test]
@@ -170,14 +176,17 @@ mod tests {
 
         // When / Then
         let id = rinx_ast::SectionId::from_title("Getting Started");
-        assert_eq!(index.target_anchor(&name("docs")), "getting-started");
-        assert_eq!(index.target_titles[&name("docs")], "Getting Started");
+        assert_eq!(seen(&index).target_anchor(&name("docs")), "getting-started");
         assert_eq!(
-            index.numref_targets[&name("docs")].subject,
+            names_of(&index).target_titles[&name("docs")],
+            "Getting Started"
+        );
+        assert_eq!(
+            names_of(&index).numref_targets[&name("docs")].subject,
             NumrefSubject::Section(id.clone())
         );
         assert_eq!(
-            index.target_aliases[&name("docs")],
+            names_of(&index).target_aliases[&name("docs")],
             AliasedTarget::Section(id)
         );
     }
@@ -188,9 +197,9 @@ mod tests {
         let index = index_of(".. _docs: note_\n\n.. _note:\n\nText.\n");
 
         // When / Then
-        assert_eq!(index.target_anchor(&name("docs")), "note");
-        assert!(!index.target_titles.contains_key(&name("docs")));
-        assert!(!index.numref_targets.contains_key(&name("docs")));
+        assert_eq!(seen(&index).target_anchor(&name("docs")), "note");
+        assert!(!names_of(&index).target_titles.contains_key(&name("docs")));
+        assert!(!names_of(&index).numref_targets.contains_key(&name("docs")));
     }
 
     #[test]
@@ -203,8 +212,8 @@ mod tests {
         );
 
         // When / Then
-        assert!(index.targets.is_empty());
-        assert!(index.target_aliases.is_empty());
+        assert!(names_of(&index).targets.is_empty());
+        assert!(names_of(&index).target_aliases.is_empty());
     }
 
     #[test]
@@ -213,8 +222,8 @@ mod tests {
         let index = index_of(".. _docs: a_\n.. _docs: b_\n\n.. _a:\n\nText.\n\n.. _b:\n\nText.\n");
 
         // When / Then
-        assert!(!index.targets.contains_key(&name("docs")));
-        assert!(index.ambiguous_definitions.targets[&name("docs")].contains("page.rst"));
+        assert!(!names_of(&index).targets.contains_key(&name("docs")));
+        assert!(names_of(&index).ambiguous_definitions.targets[&name("docs")].contains("page.rst"));
     }
 
     #[test]

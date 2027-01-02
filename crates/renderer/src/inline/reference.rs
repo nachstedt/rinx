@@ -4,7 +4,7 @@ use std::fmt::Write as _;
 
 use rinx_ast::{InventorySelector, Span, TargetName};
 use rinx_index::relative_doc_href;
-use rinx_index::{ProjectIndex, SpecialPage};
+use rinx_index::{NamesView, SpecialPage};
 
 use super::external_link::write_external_link;
 use crate::link::LinkWriter;
@@ -48,42 +48,36 @@ enum LabelResolution<'a> {
 /// Resolves the label `target` against this site, then — when no document of
 /// it defines the label — against the other sites' inventories.
 fn resolve_label<'a>(
-    index: &'a ProjectIndex,
+    names: NamesView<'a>,
     target: &str,
     inventory: &InventorySelector,
 ) -> LabelResolution<'a> {
     let name = TargetName::new(target);
-    if let Some(doc_path) = index
-        .targets
-        .get(&name)
-        .filter(|_| inventory.allows_local())
-    {
+    if let Some(doc_path) = names.target(&name).filter(|_| inventory.allows_local()) {
         return LabelResolution::Local { name, doc_path };
     }
     // A label several documents define is this site's, twice: refused here
     // rather than looked up in another site, which would link it elsewhere.
-    let contested = index
-        .ambiguous_definitions
-        .targets
-        .get(&name)
+    let contested = names
+        .contested_target(&name)
         .filter(|_| inventory.allows_local());
     // A page the build writes that no document is (`genindex`, and the module
     // index where enabled): local, so ahead of every inventory, but behind a
     // label a document defines.
     if inventory.allows_local()
-        && let Some(page) = index.special_page(&name)
+        && let Some(page) = names.special_page(&name)
     {
         return LabelResolution::SpecialPage(page);
     }
     let entry_types = InventoryEntryTypes::only(LABEL_ENTRY_TYPE);
     if contested.is_none()
-        && let Some(hit) = resolve_external(index, &entry_types, target, inventory)
+        && let Some(hit) = resolve_external(names.index(), &entry_types, target, inventory)
     {
         return LabelResolution::External(hit);
     }
     LabelResolution::Unresolved(
         unresolved_kind(
-            index,
+            names.index(),
             &entry_types,
             target,
             inventory,
@@ -109,7 +103,7 @@ fn resolve_label<'a>(
 pub(super) fn render_inline_reference(
     html: &mut LinkWriter<'_>,
     reference: LabelRef<'_>,
-    index: &ProjectIndex,
+    names: NamesView<'_>,
     doc_path: &str,
     broken_links: &mut Vec<BrokenLink>,
 ) {
@@ -128,14 +122,14 @@ pub(super) fn render_inline_reference(
         );
         return;
     }
-    match resolve_label(index, target, inventory) {
+    match resolve_label(names, target, inventory) {
         LabelResolution::Local {
             name,
             doc_path: target_path,
         } => {
             let display_escaped =
-                html_escape::encode_text(label_link_text(index, title, &name, target));
-            let href = label_href(index, &name, target_path, doc_path);
+                html_escape::encode_text(label_link_text(names, title, &name, target));
+            let href = label_href(names, &name, target_path, doc_path);
             let href_attr = html_escape::encode_double_quoted_attribute(&href);
             html.write_link(format_args!("href=\"{href_attr}\""), display_escaped);
         }
@@ -149,7 +143,7 @@ pub(super) fn render_inline_reference(
         LabelResolution::Unresolved(kind) => {
             let name = TargetName::new(target);
             let display_escaped =
-                html_escape::encode_text(label_link_text(index, title, &name, target));
+                html_escape::encode_text(label_link_text(names, title, &name, target));
             let target_escaped = html_escape::encode_text(target);
             html.write_broken_link(&format!("#{target_escaped}"), display_escaped);
             broken_links.push(BrokenLink {
@@ -164,16 +158,16 @@ pub(super) fn render_inline_reference(
 /// Where the `:ref:` to `target`, written in the page at `doc_path`, leads —
 /// `None` when [`render_inline_reference`] would draw it broken.
 pub(super) fn label_target(
-    index: &ProjectIndex,
+    names: NamesView<'_>,
     target: &str,
     inventory: &InventorySelector,
     doc_path: &str,
 ) -> Option<ReferenceTarget> {
-    match resolve_label(index, target, inventory) {
+    match resolve_label(names, target, inventory) {
         LabelResolution::Local {
             name,
             doc_path: target_doc,
-        } => Some(label_reference_target(index, &name, target, target_doc)),
+        } => Some(label_reference_target(names, &name, target, target_doc)),
         LabelResolution::SpecialPage(page) => Some(special_page_target(page)),
         LabelResolution::External(hit) => Some(ReferenceTarget::external(
             None,
@@ -188,19 +182,19 @@ pub(super) fn label_target(
 /// The label `name`, written `target` and defined in `target_doc`, as a
 /// reference target — shared with `:any:`, which finds labels the same way.
 pub(super) fn label_reference_target(
-    index: &ProjectIndex,
+    names: NamesView<'_>,
     name: &TargetName,
     target: &str,
     target_doc: &str,
 ) -> ReferenceTarget {
-    let anchor = index.target_anchor(name);
+    let anchor = names.target_anchor(name);
     let found = ReferenceTarget::in_document(
-        label_link_text(index, None, name, target),
+        label_link_text(names, None, name, target),
         target_doc,
         Some(anchor.to_string()),
     )
-    .defined_as(index.target_definition(name));
-    match index.target_entity(name) {
+    .defined_as(names.target_definition(name));
+    match names.target_entity(name) {
         Some((id, _)) => found.naming_entity(id.clone()),
         None => found,
     }
@@ -239,20 +233,20 @@ pub(super) fn write_special_page_link(
 
 /// The text a link to the label `name` shows: the explicit `title` when one
 /// was written, else what the index calls the target
-/// ([`ProjectIndex::target_title`]), else the label as written.
+/// ([`NamesView::target_title`]), else the label as written.
 pub(super) fn label_link_text<'a>(
-    index: &'a ProjectIndex,
+    names: NamesView<'a>,
     title: Option<&'a str>,
     name: &TargetName,
     target: &'a str,
 ) -> &'a str {
-    title.or_else(|| index.target_title(name)).unwrap_or(target)
+    title.or_else(|| names.target_title(name)).unwrap_or(target)
 }
 
 /// The href a page at `doc_path` links the label `name`, defined in
 /// `target_doc`, by.
 pub(super) fn label_href(
-    index: &ProjectIndex,
+    names: NamesView<'_>,
     name: &TargetName,
     target_doc: &str,
     doc_path: &str,
@@ -260,7 +254,7 @@ pub(super) fn label_href(
     format!(
         "{}#{}",
         relative_doc_href(target_doc, doc_path),
-        index.target_anchor(name)
+        names.target_anchor(name)
     )
 }
 
@@ -268,15 +262,17 @@ pub(super) fn label_href(
 mod tests {
     use super::*;
     use crate::link::LinkState;
+    use crate::test_support::{names_mut, seen};
+    use rinx_index::ProjectIndex;
 
     #[test]
     fn test_render_inline_reference_shows_the_section_title_for_a_bare_label() {
         // Given — a label written above a heading titled "Installing"
         let mut index = ProjectIndex::default();
-        index
+        names_mut(&mut index)
             .targets
             .insert(TargetName::new("install"), "guide.rst".to_string());
-        index
+        names_mut(&mut index)
             .target_titles
             .insert(TargetName::new("install"), "Installing".to_string());
         let mut html = String::new();
@@ -292,7 +288,7 @@ mod tests {
                 span: None,
                 inventory: &rinx_ast::InventorySelector::Any,
             },
-            &index,
+            seen(&index),
             "doc.rst",
             &mut broken_links,
         );
@@ -305,10 +301,10 @@ mod tests {
     fn test_render_inline_reference_prefers_an_explicit_title_over_the_section_title() {
         // Given
         let mut index = ProjectIndex::default();
-        index
+        names_mut(&mut index)
             .targets
             .insert(TargetName::new("install"), "guide.rst".to_string());
-        index
+        names_mut(&mut index)
             .target_titles
             .insert(TargetName::new("install"), "Installing".to_string());
         let mut html = String::new();
@@ -324,7 +320,7 @@ mod tests {
                 span: None,
                 inventory: &rinx_ast::InventorySelector::Any,
             },
-            &index,
+            seen(&index),
             "doc.rst",
             &mut broken_links,
         );
@@ -337,10 +333,10 @@ mod tests {
     fn test_render_inline_reference_links_to_a_recorded_anchor() {
         // Given — an entity, whose anchor is `entity-<id>` rather than its name
         let mut index = ProjectIndex::default();
-        index
+        names_mut(&mut index)
             .targets
             .insert(TargetName::new("REQ_001"), "reqs.rst".to_string());
-        index
+        names_mut(&mut index)
             .target_anchors
             .insert(TargetName::new("REQ_001"), "entity-REQ_001".to_string());
         let mut html = String::new();
@@ -356,7 +352,7 @@ mod tests {
                 span: None,
                 inventory: &rinx_ast::InventorySelector::Any,
             },
-            &index,
+            seen(&index),
             "doc.rst",
             &mut broken_links,
         );
@@ -390,7 +386,7 @@ mod tests {
                 span: None,
                 inventory,
             },
-            index,
+            seen(index),
             "guide/page.rst",
             &mut broken_links,
         );
@@ -447,7 +443,7 @@ mod tests {
     fn test_render_inline_reference_prefers_a_local_label_over_an_external_one() {
         // Given — this site defines `tut-intro` too
         let mut index = crate::test_support::index_linking_into_python();
-        index
+        names_mut(&mut index)
             .targets
             .insert(TargetName::new("tut-intro"), "tutorial.rst".to_string());
 
@@ -462,7 +458,7 @@ mod tests {
     fn test_render_inline_reference_skips_a_local_label_when_external() {
         // Given — this site defines `tut-intro`, but the role says `:external:`
         let mut index = crate::test_support::index_linking_into_python();
-        index
+        names_mut(&mut index)
             .targets
             .insert(TargetName::new("tut-intro"), "tutorial.rst".to_string());
 
@@ -478,7 +474,7 @@ mod tests {
     fn test_render_inline_reference_reports_an_external_label_as_broken_without_local_fallback() {
         // Given — only this site defines `local-only`
         let mut index = crate::test_support::index_linking_into_python();
-        index
+        names_mut(&mut index)
             .targets
             .insert(TargetName::new("local-only"), "here.rst".to_string());
 
@@ -522,10 +518,10 @@ mod tests {
     fn test_render_inline_reference_escapes_a_section_title() {
         // Given — a title holding markup-significant characters
         let mut index = ProjectIndex::default();
-        index
+        names_mut(&mut index)
             .targets
             .insert(TargetName::new("cmp"), "guide.rst".to_string());
-        index
+        names_mut(&mut index)
             .target_titles
             .insert(TargetName::new("cmp"), "a < b".to_string());
         let mut html = String::new();
@@ -541,7 +537,7 @@ mod tests {
                 span: None,
                 inventory: &rinx_ast::InventorySelector::Any,
             },
-            &index,
+            seen(&index),
             "doc.rst",
             &mut broken_links,
         );
@@ -554,7 +550,7 @@ mod tests {
     fn test_render_inline_reference_resolved_internal_target() {
         // Given
         let mut index = ProjectIndex::default();
-        index
+        names_mut(&mut index)
             .targets
             .insert(TargetName::new("my-section"), "other.rst".to_string());
         let mut html = String::new();
@@ -570,7 +566,7 @@ mod tests {
                 span: None,
                 inventory: &rinx_ast::InventorySelector::Any,
             },
-            &index,
+            seen(&index),
             "doc.rst",
             &mut broken_links,
         );
@@ -597,7 +593,7 @@ mod tests {
                 span: None,
                 inventory: &rinx_ast::InventorySelector::Any,
             },
-            &index,
+            seen(&index),
             "doc.rst",
             &mut broken_links,
         );
@@ -621,7 +617,7 @@ mod tests {
     fn test_render_inline_reference_resolves_cross_directory_path() {
         // Given — document in a subdir, target in another subdir
         let mut index = ProjectIndex::default();
-        index
+        names_mut(&mut index)
             .targets
             .insert(TargetName::new("target-a"), "team_a/index.rst".to_string());
         let mut html = String::new();
@@ -637,7 +633,7 @@ mod tests {
                 span: None,
                 inventory: &rinx_ast::InventorySelector::Any,
             },
-            &index,
+            seen(&index),
             "team_b/index.rst",
             &mut broken_links,
         );
@@ -654,7 +650,7 @@ mod tests {
         // Given — an explicit-title `:ref:`, mirroring CPython's
         // `:ref:`GenericAlias <types-genericalias>``
         let mut index = ProjectIndex::default();
-        index.targets.insert(
+        names_mut(&mut index).targets.insert(
             TargetName::new("types-genericalias"),
             "stdtypes.rst".to_string(),
         );
@@ -671,7 +667,7 @@ mod tests {
                 span: None,
                 inventory: &rinx_ast::InventorySelector::Any,
             },
-            &index,
+            seen(&index),
             "doc.rst",
             &mut broken_links,
         );
@@ -702,7 +698,7 @@ mod tests {
                 span: None,
                 inventory: &rinx_ast::InventorySelector::Any,
             },
-            &index,
+            seen(&index),
             "doc.rst",
             &mut broken_links,
         );
@@ -741,7 +737,7 @@ mod tests {
                 span: None,
                 inventory: &rinx_ast::InventorySelector::Any,
             },
-            index,
+            seen(index),
             doc_path,
             &mut broken_links,
         );
@@ -794,7 +790,7 @@ mod tests {
     fn test_render_inline_reference_prefers_a_label_a_document_defines() {
         // Given — a document defines its own `genindex` label
         let mut index = ProjectIndex::default();
-        index
+        names_mut(&mut index)
             .targets
             .insert(TargetName::new("genindex"), "guide.rst".to_string());
 

@@ -49,6 +49,7 @@ pub(super) fn render_index_anchor(html: &mut String, id: &str) {
 
 #[cfg(test)]
 mod tests {
+    use crate::test_support::names_mut;
     use rinx_ast::{Directive, Document, InlineNode, Node, TermName};
     use rinx_index::{ProjectIndex, TermLocation};
 
@@ -191,7 +192,7 @@ mod tests {
             }])],
         );
         let mut index = ProjectIndex::default();
-        index.glossary_terms.insert(
+        names_mut(&mut index).glossary_terms.insert(
             TermName::new("environment"),
             TermLocation::new("glossary.rst", "term-environment"),
         );
@@ -218,7 +219,7 @@ mod tests {
             }])],
         );
         let mut index = ProjectIndex::default();
-        index.glossary_terms.insert(
+        names_mut(&mut index).glossary_terms.insert(
             TermName::new("environment"),
             TermLocation::new("glossary.rst", "term-environment"),
         );
@@ -266,7 +267,7 @@ mod tests {
             }])],
         );
         let mut index = ProjectIndex::default();
-        index.glossary_terms.insert(
+        names_mut(&mut index).glossary_terms.insert(
             TermName::new("foo"),
             TermLocation::new("glossary.rst", "term-foo"),
         );

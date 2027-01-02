@@ -38,7 +38,7 @@ use rinx_ast::{
     Domain, InventorySelector, ObjectName, ObjectType, SourceFormat, TargetName, TargetSearchOrder,
     TermName,
 };
-use rinx_index::{EquationLocation, ProjectIndex, SpecialPage, TermLocation, TermLookup};
+use rinx_index::{EquationLocation, NamesView, SpecialPage, TermLocation, TermLookup};
 use rinx_scope::Scope;
 
 use super::{
@@ -69,7 +69,7 @@ pub(crate) enum AnyHit<'a> {
         location: &'a EquationLocation,
     },
     /// A page the build writes that no document is, by its predefined label
-    /// (`genindex`, `py-modindex`) — see [`ProjectIndex::special_page`].
+    /// (`genindex`, `py-modindex`) — see [`NamesView::special_page`].
     SpecialPage { page: SpecialPage },
     /// A `py` or `c` domain object.
     DomainObject {
@@ -123,10 +123,10 @@ pub(crate) enum AnyResolution<'a> {
     NotFound,
 }
 
-/// Resolves `:any:` references against one [`ProjectIndex`], reusing the
+/// Resolves `:any:` references against one [`NamesView`], reusing the
 /// per-page resolvers the dedicated roles search through.
 pub(crate) struct AnyResolver<'r, 'a> {
-    pub index: &'a ProjectIndex,
+    pub names: NamesView<'a>,
     pub domains: &'r DomainObjectResolver<'a>,
     pub options: &'r OptionResolver<'a>,
 }
@@ -147,8 +147,13 @@ impl<'a> AnyResolver<'_, 'a> {
             .allows_local()
             .then(|| self.resolve_local(scope, ambient_program, doc_path, target));
         local.flatten().unwrap_or_else(|| {
-            resolve_external(self.index, &InventoryEntryTypes::Every, target, selector)
-                .map_or(AnyResolution::NotFound, AnyResolution::External)
+            resolve_external(
+                self.names.index(),
+                &InventoryEntryTypes::Every,
+                target,
+                selector,
+            )
+            .map_or(AnyResolution::NotFound, AnyResolution::External)
         })
     }
 
@@ -158,7 +163,7 @@ impl<'a> AnyResolver<'_, 'a> {
     pub(crate) fn resolve_link(&self, doc_path: &str, name: &str) -> AnyResolution<'a> {
         self.resolve_local(&Scope::default(), None, doc_path, name)
             .unwrap_or_else(|| {
-                resolve_external_link(self.index, name)
+                resolve_external_link(self.names.index(), name)
                     .map_or(AnyResolution::NotFound, AnyResolution::External)
             })
     }
@@ -183,16 +188,15 @@ impl<'a> AnyResolver<'_, 'a> {
     /// named `target` — the families `:any:` searches by name alone.
     fn contested_claimants(&self, target: &str) -> std::collections::BTreeSet<String> {
         let name = TargetName::new(target);
-        let contested = &self.index.ambiguous_definitions;
-        let terms: Vec<&String> = match self.index.find_term(target) {
+        let terms: Vec<&String> = match self.names.find_term(target) {
             TermLookup::Contested(claimants) => claimants.keys().collect(),
             TermLookup::SeveralCases(names) => names
                 .into_iter()
                 .flat_map(|name| {
-                    let defined = self.index.glossary_terms.get(name);
-                    let claimants = contested.glossary_terms.get(name);
+                    let defined = self.names.term(name);
+                    let claimants = self.names.contested_term(name);
                     defined
-                        .map(|location| &location.doc_path)
+                        .map(|(_, location)| &location.doc_path)
                         .into_iter()
                         .chain(
                             claimants
@@ -203,13 +207,16 @@ impl<'a> AnyResolver<'_, 'a> {
                 .collect(),
             TermLookup::Defined { .. } | TermLookup::Missing => Vec::new(),
         };
-        [contested.targets.get(&name), contested.equations.get(&name)]
-            .into_iter()
-            .flatten()
-            .flatten()
-            .chain(terms)
-            .cloned()
-            .collect()
+        [
+            self.names.contested_target(&name),
+            self.names.contested_equation(&name),
+        ]
+        .into_iter()
+        .flatten()
+        .flatten()
+        .chain(terms)
+        .cloned()
+        .collect()
     }
 
     /// Every hit of this site, in the module documentation's order.
@@ -222,16 +229,16 @@ impl<'a> AnyResolver<'_, 'a> {
     ) -> Vec<AnyHit<'a>> {
         let name = TargetName::new(target);
         let mut hits = Vec::new();
-        if let Some(label_doc) = self.index.targets.get(&name) {
+        if let Some(label_doc) = self.names.target(&name) {
             // The `:name:` of an equation is its label too: one thing, found as
             // the equation below and shown by its number.
-            if self.index.named_equation(&name).is_none() {
+            if self.names.named_equation(&name).is_none() {
                 hits.push(AnyHit::Label {
                     name: name.clone(),
                     doc_path: label_doc,
                 });
             }
-        } else if let Some(page) = self.index.special_page(&name) {
+        } else if let Some(page) = self.names.special_page(&name) {
             // One label table in Sphinx, so a document's label shadows the
             // predefined one rather than competing with it.
             hits.push(AnyHit::SpecialPage { page });
@@ -247,11 +254,11 @@ impl<'a> AnyResolver<'_, 'a> {
             });
         }
         hits.extend(self.term_hits(target));
-        if let Some(document) = resolve_document(self.index, doc_path, target) {
+        if let Some(document) = resolve_document(self.names.index(), doc_path, target) {
             hits.push(AnyHit::Document { doc_path: document });
         }
         hits.extend(self.domain_object_hits(scope, Domain::C, target));
-        if let Some(location) = self.index.equations.get(&name) {
+        if let Some(location) = self.names.equation(&name) {
             hits.push(AnyHit::Equation {
                 label: name,
                 location,
@@ -265,12 +272,12 @@ impl<'a> AnyResolver<'_, 'a> {
     /// only in case when none is spelled so — none if one of those is itself
     /// contested, which [`Self::contested_claimants`] then reports.
     fn term_hits(&self, target: &str) -> Vec<AnyHit<'a>> {
-        match self.index.find_term(target) {
+        match self.names.find_term(target) {
             TermLookup::Defined { name, location } => vec![AnyHit::Term { name, location }],
             TermLookup::SeveralCases(names) => names
                 .into_iter()
                 .map(|name| {
-                    let (name, location) = self.index.glossary_terms.get_key_value(name)?;
+                    let (name, location) = self.names.term(name)?;
                     Some(AnyHit::Term { name, location })
                 })
                 .collect::<Option<Vec<_>>>()
@@ -304,14 +311,11 @@ impl<'a> AnyResolver<'_, 'a> {
     /// Every object of `domain` indexed under exactly `qualified_name`, of
     /// whatever type — a name can carry several.
     fn objects_named(&self, domain: Domain, qualified_name: &str) -> Vec<AnyHit<'a>> {
-        self.index
-            .domain_objects
-            .get(&ObjectName::new(qualified_name))
-            .into_iter()
-            .flatten()
+        self.names
+            .objects_named(&ObjectName::new(qualified_name))
             .filter(|(object_type, _)| object_type.domain() == domain)
             .map(|(object_type, object_doc)| AnyHit::DomainObject {
-                object_type: *object_type,
+                object_type,
                 qualified_name: qualified_name.to_string(),
                 doc_path: object_doc,
             })
@@ -322,7 +326,9 @@ impl<'a> AnyResolver<'_, 'a> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::test_support::{names_mut, seen};
     use rinx_ast::{CObjectType, PyObjectType, StdObjectType};
+    use rinx_index::ProjectIndex;
 
     fn py(object_type: PyObjectType) -> ObjectType {
         ObjectType::Py(object_type)
@@ -338,10 +344,10 @@ mod tests {
         target: &str,
         selector: &InventorySelector,
     ) -> AnyResolution<'a> {
-        let domains = DomainObjectResolver::new(index);
-        let options = OptionResolver::new(index);
+        let domains = DomainObjectResolver::new(seen(index));
+        let options = OptionResolver::new(seen(index));
         AnyResolver {
-            index,
+            names: seen(index),
             domains: &domains,
             options: &options,
         }
@@ -356,7 +362,7 @@ mod tests {
     fn test_resolve_finds_a_label_case_insensitively() {
         // Given
         let mut index = ProjectIndex::default();
-        index
+        names_mut(&mut index)
             .targets
             .insert(TargetName::new("install"), "guide.rst".to_string());
 
@@ -385,7 +391,7 @@ mod tests {
         assert_eq!(
             resolution,
             AnyResolution::Local(vec![AnyHit::SpecialPage {
-                page: index
+                page: seen(&index)
                     .special_page(&TargetName::new("genindex"))
                     .expect("always written"),
             }])
@@ -396,7 +402,7 @@ mod tests {
     fn test_resolve_prefers_a_documents_label_over_a_special_page() {
         // Given
         let mut index = ProjectIndex::default();
-        index
+        names_mut(&mut index)
             .targets
             .insert(TargetName::new("genindex"), "guide.rst".to_string());
 
@@ -417,7 +423,7 @@ mod tests {
     fn test_resolve_finds_a_glossary_term() {
         // Given
         let mut index = ProjectIndex::default();
-        index.glossary_terms.insert(
+        names_mut(&mut index).glossary_terms.insert(
             TermName::new("Widget"),
             TermLocation::new("glossary.rst", "term-Widget"),
         );
@@ -436,15 +442,18 @@ mod tests {
     fn test_resolve_refuses_terms_differing_in_case_of_which_one_is_contested() {
         // Given
         let mut index = ProjectIndex::default();
-        index
+        names_mut(&mut index)
             .glossary_terms
             .insert(TermName::new("GIL"), TermLocation::new("a.rst", "term-GIL"));
-        index.ambiguous_definitions.glossary_terms.insert(
-            TermName::new("Gil"),
-            ["b.rst", "c.rst"]
-                .map(|document| (document.to_string(), "term-Gil".to_string()))
-                .into(),
-        );
+        names_mut(&mut index)
+            .ambiguous_definitions
+            .glossary_terms
+            .insert(
+                TermName::new("Gil"),
+                ["b.rst", "c.rst"]
+                    .map(|document| (document.to_string(), "term-Gil".to_string()))
+                    .into(),
+            );
 
         // When / Then
         assert_eq!(
@@ -457,7 +466,7 @@ mod tests {
     fn test_resolve_finds_an_option_under_its_embedded_program() {
         // Given
         let mut index = ProjectIndex::default();
-        index.insert_domain_object(
+        names_mut(&mut index).insert_domain_object(
             ObjectType::Std(StdObjectType::Cmdoption),
             "prog.--verbose",
             "cli.rst",
@@ -494,7 +503,7 @@ mod tests {
     fn test_resolve_finds_an_equation() {
         // Given
         let mut index = ProjectIndex::default();
-        index.equations.insert(
+        names_mut(&mut index).equations.insert(
             TargetName::new("euler"),
             EquationLocation::new("math.rst", 1, "equation-euler"),
         );
@@ -514,10 +523,14 @@ mod tests {
         // Given — an equation whose `:name:` is a label and an equation's
         let name = TargetName::new("euler");
         let mut index = ProjectIndex::default();
-        index.targets.insert(name.clone(), "math.rst".to_string());
+        names_mut(&mut index)
+            .targets
+            .insert(name.clone(), "math.rst".to_string());
         let mut location = EquationLocation::new("math.rst", 1, "equation-euler");
         location.is_labelled_by_name = true;
-        index.equations.insert(name.clone(), location);
+        names_mut(&mut index)
+            .equations
+            .insert(name.clone(), location);
 
         // When / Then
         let AnyResolution::Local(hits) = resolve(&index, "euler") else {
@@ -526,7 +539,11 @@ mod tests {
         assert!(matches!(&hits[..], [AnyHit::Equation { .. }]), "{hits:?}");
 
         // Given — a label of its own that has the name of the equation's
-        index.equations.get_mut(&name).unwrap().is_labelled_by_name = false;
+        names_mut(&mut index)
+            .equations
+            .get_mut(&name)
+            .unwrap()
+            .is_labelled_by_name = false;
 
         // When / Then
         let AnyResolution::Local(hits) = resolve(&index, "euler") else {
@@ -539,7 +556,11 @@ mod tests {
     fn test_resolve_finds_a_python_object_through_the_module_scope() {
         // Given
         let mut index = ProjectIndex::default();
-        index.insert_domain_object(py(PyObjectType::Function), "pkg.run", "api.rst");
+        names_mut(&mut index).insert_domain_object(
+            py(PyObjectType::Function),
+            "pkg.run",
+            "api.rst",
+        );
         let mut scope = Scope::default();
         scope.python.set_module("pkg");
 
@@ -558,8 +579,16 @@ mod tests {
     fn test_resolve_prefers_an_exact_python_name_over_suffix_matches() {
         // Given — `close` both as a module function and as two methods
         let mut index = ProjectIndex::default();
-        index.insert_domain_object(py(PyObjectType::Function), "pkg.close", "api.rst");
-        index.insert_domain_object(py(PyObjectType::Method), "pkg.Box.close", "api.rst");
+        names_mut(&mut index).insert_domain_object(
+            py(PyObjectType::Function),
+            "pkg.close",
+            "api.rst",
+        );
+        names_mut(&mut index).insert_domain_object(
+            py(PyObjectType::Method),
+            "pkg.Box.close",
+            "api.rst",
+        );
         let mut scope = Scope::default();
         scope.python.set_module("pkg");
 
@@ -577,8 +606,16 @@ mod tests {
     fn test_resolve_collects_every_python_suffix_match() {
         // Given
         let mut index = ProjectIndex::default();
-        index.insert_domain_object(py(PyObjectType::Method), "a.Box.close", "a.rst");
-        index.insert_domain_object(py(PyObjectType::Method), "b.Other.close", "b.rst");
+        names_mut(&mut index).insert_domain_object(
+            py(PyObjectType::Method),
+            "a.Box.close",
+            "a.rst",
+        );
+        names_mut(&mut index).insert_domain_object(
+            py(PyObjectType::Method),
+            "b.Other.close",
+            "b.rst",
+        );
 
         // When
         let resolution = resolve(&index, "close");
@@ -594,7 +631,11 @@ mod tests {
     fn test_resolve_does_not_suffix_match_a_c_name() {
         // Given
         let mut index = ProjectIndex::default();
-        index.insert_domain_object(ObjectType::C(CObjectType::Member), "Box.size", "c.rst");
+        names_mut(&mut index).insert_domain_object(
+            ObjectType::C(CObjectType::Member),
+            "Box.size",
+            "c.rst",
+        );
 
         // When / Then
         assert_eq!(resolve(&index, "size"), AnyResolution::NotFound);
@@ -605,11 +646,19 @@ mod tests {
         // Given — Sphinx's own example of an ambiguous `:any:`: a label, a C
         // function and a Python function all called `shared`
         let mut index = ProjectIndex::default();
-        index
+        names_mut(&mut index)
             .targets
             .insert(TargetName::new("shared"), "other.rst".to_string());
-        index.insert_domain_object(py(PyObjectType::Function), "shared", "other.rst");
-        index.insert_domain_object(ObjectType::C(CObjectType::Function), "shared", "other.rst");
+        names_mut(&mut index).insert_domain_object(
+            py(PyObjectType::Function),
+            "shared",
+            "other.rst",
+        );
+        names_mut(&mut index).insert_domain_object(
+            ObjectType::C(CObjectType::Function),
+            "shared",
+            "other.rst",
+        );
 
         // When
         let resolution = resolve(&index, "shared");
@@ -662,7 +711,7 @@ mod tests {
     fn test_resolve_searches_no_local_target_for_an_external_selector() {
         // Given — a local label `dict`, and Python's inventory
         let mut index = crate::test_support::index_linking_into_python();
-        index
+        names_mut(&mut index)
             .targets
             .insert(TargetName::new("dict"), "local.rst".to_string());
 

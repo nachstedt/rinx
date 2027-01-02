@@ -8,7 +8,7 @@
 use std::fs;
 
 use anyhow::{Context, Result};
-use rinx_ast::{ObjectType, PyObjectType};
+use rinx_ast::{Namespace, ObjectType, PyObjectType};
 use rinx_index::ProjectIndex;
 use rinx_inventory::{EntryType, Inventory, InventoryEntry, write_inventory};
 use rinx_renderer::config;
@@ -90,14 +90,19 @@ fn document_entries(index: &ProjectIndex) -> Vec<InventoryEntry> {
 /// is nothing of it to list.
 fn label_entries(index: &ProjectIndex) -> Vec<InventoryEntry> {
     index
-        .targets
-        .iter()
-        .map(|(name, doc_path)| InventoryEntry {
-            name: name.as_str().to_string(),
-            entry_type: entry_type("std:label"),
-            priority: HIDDEN_FROM_SEARCH,
-            uri: format!("{}#{}", page_uri(doc_path), index.target_anchor(name)),
-            display_name: index.target_title(name).map(str::to_string),
+        .names_by_namespace()
+        .flat_map(|(namespace, names)| {
+            let seen = index.names_seen_from(namespace);
+            names
+                .targets
+                .iter()
+                .map(move |(name, doc_path)| InventoryEntry {
+                    name: name.as_str().to_string(),
+                    entry_type: entry_type("std:label"),
+                    priority: HIDDEN_FROM_SEARCH,
+                    uri: format!("{}#{}", page_uri(doc_path), seen.target_anchor(name)),
+                    display_name: seen.target_title(name).map(str::to_string),
+                })
         })
         .collect()
 }
@@ -141,6 +146,7 @@ fn domain_object_priority(object_type: ObjectType) -> i32 {
 /// in its place: `special_page` is what this site's `:ref:` asks too.
 fn special_page_entries(index: &ProjectIndex) -> Vec<InventoryEntry> {
     index
+        .names_seen_from(&Namespace::UNNAMED)
         .special_pages()
         .map(|(label, page)| InventoryEntry {
             name: label.to_string(),
@@ -166,6 +172,7 @@ fn entry_type(raw: &str) -> EntryType {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::test_support::names_mut;
     use rinx_ast::{CObjectType, StdObjectType, TargetName, TermName};
     use rinx_index::{DomainIndex, TermLocation};
     use rinx_inventory::read_inventory;
@@ -236,10 +243,10 @@ mod tests {
     fn test_build_inventory_lists_a_label_with_its_section_title() {
         // Given
         let mut index = ProjectIndex::default();
-        index
+        names_mut(&mut index)
             .targets
             .insert(TargetName::new("install"), "guide.rst".to_string());
-        index
+        names_mut(&mut index)
             .target_titles
             .insert(TargetName::new("install"), "Installing".to_string());
 
@@ -256,10 +263,10 @@ mod tests {
     fn test_build_inventory_lists_a_label_at_its_recorded_anchor() {
         // Given — an entity, whose anchor is not its name
         let mut index = ProjectIndex::default();
-        index
+        names_mut(&mut index)
             .targets
             .insert(TargetName::new("REQ_001"), "reqs.rst".to_string());
-        index
+        names_mut(&mut index)
             .target_anchors
             .insert(TargetName::new("REQ_001"), "entity-REQ_001".to_string());
 
@@ -299,7 +306,7 @@ mod tests {
     fn test_build_inventory_lists_a_term_at_its_glossary_anchor() {
         // Given
         let mut index = ProjectIndex::default();
-        index.glossary_terms.insert(
+        names_mut(&mut index).glossary_terms.insert(
             TermName::new("GIL"),
             TermLocation::new("glossary.rst", "term-GIL"),
         );
@@ -316,7 +323,7 @@ mod tests {
     fn test_build_inventory_lists_a_domain_object_under_its_written_spelling() {
         // Given
         let mut index = ProjectIndex::default();
-        index.insert_domain_object(
+        names_mut(&mut index).insert_domain_object(
             ObjectType::Py(PyObjectType::Class),
             "pkg.Greeter",
             "api.rst",
@@ -335,12 +342,12 @@ mod tests {
     fn test_build_inventory_lists_names_differing_only_in_case_apart() {
         // Given — CPython's `PyObject_MALLOC` macro and `PyObject_Malloc` function
         let mut index = ProjectIndex::default();
-        index.insert_domain_object(
+        names_mut(&mut index).insert_domain_object(
             ObjectType::C(CObjectType::Macro),
             "PyObject_MALLOC",
             "c-api/allocation.rst",
         );
-        index.insert_domain_object(
+        names_mut(&mut index).insert_domain_object(
             ObjectType::C(CObjectType::Function),
             "PyObject_Malloc",
             "c-api/memory.rst",
@@ -364,8 +371,16 @@ mod tests {
     fn test_build_inventory_lists_one_entry_per_object_type_of_a_name() {
         // Given — a C function and macro sharing a name
         let mut index = ProjectIndex::default();
-        index.insert_domain_object(ObjectType::C(CObjectType::Function), "add", "c.rst");
-        index.insert_domain_object(ObjectType::C(CObjectType::Macro), "add", "c.rst");
+        names_mut(&mut index).insert_domain_object(
+            ObjectType::C(CObjectType::Function),
+            "add",
+            "c.rst",
+        );
+        names_mut(&mut index).insert_domain_object(
+            ObjectType::C(CObjectType::Macro),
+            "add",
+            "c.rst",
+        );
 
         // When
         let inventory = build_inventory(&index, "Demo", "1.0");
@@ -379,7 +394,7 @@ mod tests {
     fn test_build_inventory_lists_an_option_as_a_cmdoption() {
         // Given
         let mut index = ProjectIndex::default();
-        index.insert_domain_object(
+        names_mut(&mut index).insert_domain_object(
             ObjectType::Std(StdObjectType::Cmdoption),
             "--verbose",
             "cli.rst",
@@ -453,7 +468,7 @@ mod tests {
                 domain_indices: [DomainIndex::PyModindex].into(),
                 ..ProjectIndex::default()
             };
-            index
+            names_mut(&mut index)
                 .targets
                 .insert(TargetName::new(name), "guide.rst".to_string());
 
@@ -478,7 +493,7 @@ mod tests {
             search: true,
             ..ProjectIndex::default()
         };
-        index.ambiguous_definitions.targets.insert(
+        names_mut(&mut index).ambiguous_definitions.targets.insert(
             TargetName::new("search"),
             ["a.rst".to_string(), "b.rst".to_string()].into(),
         );
@@ -533,7 +548,7 @@ mod tests {
     #[test]
     fn test_process_inventory_writes_a_readable_file_with_the_config_metadata() {
         // Given
-        let index_json = r#"{"targets":{},"document_titles":{"index.rst":"Home"}}"#;
+        let index_json = r#"{"names":{},"document_titles":{"index.rst":"Home"}}"#;
         let config: config::SiteConfig =
             toml::from_str("project = \"Demo\"\nversion = \"2.0\"\n").unwrap();
 

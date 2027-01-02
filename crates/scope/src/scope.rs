@@ -48,7 +48,7 @@ impl Scope {
     ///
     /// `Domain::Std` has no tiered scope search of its own — `:option:`
     /// resolution is a distinct ambient-program/global-fallback/embedded-
-    /// program search over `ProjectIndex::domain_objects` directly (see
+    /// program search over `DefinedNames::domain_objects` directly (see
     /// `rinx_renderer::resolution::option::OptionResolver`), which
     /// never calls this method. The arm below exists purely to keep this
     /// match exhaustive as `Domain` gains variants; it is not exercised by

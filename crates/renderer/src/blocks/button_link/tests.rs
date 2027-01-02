@@ -1,3 +1,4 @@
+use crate::test_support::names_mut;
 use rinx_ast::{
     ButtonFlag, ButtonLink, ButtonTarget, Directive, InlineNode, SemanticColor, TextAlign,
 };
@@ -188,7 +189,7 @@ fn test_a_reference_in_the_label_is_drawn_without_its_link() {
     // Given — a resolvable target, so the missing link is this renderer's
     // doing and not a broken one
     let mut index = ProjectIndex::default();
-    index.targets.insert(
+    names_mut(&mut index).targets.insert(
         rinx_ast::TargetName::new("the-guide"),
         "guide.rst".to_string(),
     );

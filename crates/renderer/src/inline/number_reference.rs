@@ -11,7 +11,7 @@
 use std::fmt::Write as _;
 
 use rinx_ast::{EnumerableKind, InlineNode, NumberFormat, Span, TargetName};
-use rinx_index::{NumrefSubject, ProjectIndex, join_number};
+use rinx_index::{NamesView, NumrefSubject, join_number};
 
 use super::reference::label_href;
 use crate::RenderCtx;
@@ -63,7 +63,7 @@ pub(super) fn render_number_reference_node(
             link: *link,
             span: *span,
         },
-        ctx.index,
+        ctx.names,
         ctx.numbering,
         ctx.doc_path,
         ctx.broken_links,
@@ -74,7 +74,7 @@ pub(super) fn render_number_reference_node(
 pub(super) fn render_inline_number_reference(
     html: &mut LinkWriter<'_>,
     reference: NumRef<'_>,
-    index: &ProjectIndex,
+    names: NamesView<'_>,
     numbering: &Numbering<'_>,
     doc_path: &str,
     broken_links: &mut Vec<BrokenLink>,
@@ -83,9 +83,9 @@ pub(super) fn render_inline_number_reference(
         write_unlinked(html, reference.target);
         return;
     }
-    match resolve(reference, index, numbering) {
+    match resolve(reference, names, numbering) {
         Ok(resolved) => {
-            let href = label_href(index, &resolved.label, resolved.doc_path, doc_path);
+            let href = label_href(names, &resolved.label, resolved.doc_path, doc_path);
             html.write_link(
                 format_args!(
                     "class=\"reference internal\" href=\"{}\"",
@@ -120,20 +120,20 @@ pub(super) fn render_inline_number_reference(
 /// [`render_inline_number_reference`] would show it unlinked or broken.
 pub(super) fn number_reference_target(
     reference: NumRef<'_>,
-    index: &ProjectIndex,
+    names: NamesView<'_>,
     numbering: &Numbering<'_>,
 ) -> Option<ReferenceTarget> {
     if !reference.link {
         return None;
     }
-    let resolved = resolve(reference, index, numbering).ok()?;
+    let resolved = resolve(reference, names, numbering).ok()?;
     Some(
         ReferenceTarget::in_document(
             resolved.text,
             resolved.doc_path,
-            Some(index.target_anchor(&resolved.label).to_string()),
+            Some(names.target_anchor(&resolved.label).to_string()),
         )
-        .defined_as(index.target_definition(&resolved.label)),
+        .defined_as(names.target_definition(&resolved.label)),
     )
 }
 
@@ -148,24 +148,25 @@ struct Resolved<'a> {
 /// shown with a number.
 fn resolve<'a>(
     reference: NumRef<'_>,
-    index: &'a ProjectIndex,
+    names: NamesView<'a>,
     numbering: &Numbering<'_>,
 ) -> Result<Resolved<'a>, BrokenLinkKind> {
     let label = TargetName::new(reference.target);
-    let target = index.numref_targets.get(&label).ok_or_else(|| {
-        BrokenLinkKind::NumberReference
-            .unless_contested(index.ambiguous_definitions.targets.get(&label))
+    let target = names.numref_target(&label).ok_or_else(|| {
+        BrokenLinkKind::NumberReference.unless_contested(names.contested_target(&label))
     })?;
     let kind = target.subject.kind();
     if kind != EnumerableKind::Section && !numbering.is_enabled() {
         return Err(BrokenLinkKind::NumberingDisabled);
     }
     let number = match &target.subject {
-        NumrefSubject::Element { ordinal, .. } => index
+        NumrefSubject::Element { ordinal, .. } => names
+            .index()
             .element_numbers
             .get(&target.doc_path)
             .and_then(|numbers| numbers.get(*ordinal)),
-        NumrefSubject::Section(id) => index
+        NumrefSubject::Section(id) => names
+            .index()
             .section_numbers
             .get(&target.doc_path)
             .and_then(|numbers| numbers.number_at(Some(id))),
@@ -177,10 +178,8 @@ fn resolve<'a>(
     // What has a number has a title. Where it is missing it shows no text, and
     // the label stands for it — or, of code, it is that of an example, which the
     // index does not hold.
-    let name = index
-        .target_titles
-        .get(&label)
-        .map(String::as_str)
+    let name = names
+        .labelled_title(&label)
         .or_else(|| (kind != EnumerableKind::CodeBlock).then_some(reference.target));
     if format.requires_name() && name.is_none() {
         return Err(BrokenLinkKind::UncaptionedReference);
@@ -205,9 +204,11 @@ fn write_unlinked(html: &mut String, text: &str) {
 mod tests {
     use super::*;
     use crate::link::LinkState;
+    use crate::test_support::{names_mut, seen};
     use rinx_ast::{
         AssetUri, Directive, Document, Figure, ImageOptions, InlineNode, Node, SectionId,
     };
+    use rinx_index::ProjectIndex;
     use rinx_index::{DocumentNumbers, ElementNumbers, NumrefTarget};
 
     use crate::config::SiteConfig;
@@ -223,13 +224,13 @@ mod tests {
                 kind: EnumerableKind::Figure,
             },
         };
-        index
+        names_mut(&mut index)
             .numref_targets
             .insert(TargetName::new("fig-a"), element(0));
-        index
+        names_mut(&mut index)
             .numref_targets
             .insert(TargetName::new("fig-orphan"), element(1));
-        index.numref_targets.insert(
+        names_mut(&mut index).numref_targets.insert(
             TargetName::new("usage"),
             NumrefTarget {
                 doc_path: "guide.rst".to_string(),
@@ -237,14 +238,14 @@ mod tests {
             },
         );
         for label in ["fig-a", "fig-orphan", "usage"] {
-            index
+            names_mut(&mut index)
                 .targets
                 .insert(TargetName::new(label), "guide.rst".to_string());
         }
-        index
+        names_mut(&mut index)
             .target_titles
             .insert(TargetName::new("fig-a"), "A caption".to_string());
-        index
+        names_mut(&mut index)
             .target_titles
             .insert(TargetName::new("usage"), "Usage".to_string());
         let mut numbers = ElementNumbers::default();
@@ -279,7 +280,7 @@ mod tests {
         render_inline_number_reference(
             &mut LinkWriter::new(&mut html, LinkState::Outside),
             reference,
-            index,
+            seen(index),
             &numbering,
             "index.rst",
             &mut broken,
@@ -381,7 +382,7 @@ mod tests {
     fn test_a_name_field_shows_the_label_as_written_where_a_caption_shows_no_text() {
         // Given
         let mut index = index();
-        index.target_titles.clear();
+        names_mut(&mut index).target_titles.clear();
         let title = NumberFormat::parse("{number}: {name}").expect("valid");
 
         for (label, shown) in [("Fig-A", "2.1: Fig-A"), ("Usage", "2.3: Usage")] {
@@ -398,8 +399,12 @@ mod tests {
     fn test_a_name_field_of_an_example_without_a_known_caption_is_reported() {
         // Given
         let mut index = index();
-        index.target_titles.remove(&TargetName::new("fig-a"));
-        let target = index.numref_targets.get_mut(&TargetName::new("fig-a"));
+        names_mut(&mut index)
+            .target_titles
+            .remove(&TargetName::new("fig-a"));
+        let target = names_mut(&mut index)
+            .numref_targets
+            .get_mut(&TargetName::new("fig-a"));
         target.expect("the figure").subject = NumrefSubject::Element {
             ordinal: 0,
             kind: EnumerableKind::CodeBlock,

@@ -2,6 +2,7 @@
 //! sentence, carries the anchor, and is one more explicit target of its
 //! document for everything that names one.
 
+use crate::test_support::{names_of, seen};
 use rinx_analyzer as analyzer;
 use rinx_ast::DiagnosticCode;
 use rinx_parser as parser;
@@ -200,9 +201,9 @@ fn test_e2e_an_inline_target_is_listed_in_the_inventory_data() {
     // Then — with the anchor the page writes, and no title of its own
     let name = rinx_ast::TargetName::new("a spot");
     assert_eq!(
-        index.targets.get(&name).map(String::as_str),
+        names_of(&index).targets.get(&name).map(String::as_str),
         Some("page.rst")
     );
-    assert_eq!(index.target_anchor(&name), "a-spot");
-    assert!(!index.target_titles.contains_key(&name));
+    assert_eq!(seen(&index).target_anchor(&name), "a-spot");
+    assert!(!names_of(&index).target_titles.contains_key(&name));
 }

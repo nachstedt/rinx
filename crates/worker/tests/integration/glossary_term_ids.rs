@@ -3,6 +3,7 @@
 //! `StandardDomain._resolve_term_xref` finds a term as written before it
 //! ignores case.
 
+use crate::test_support::names_of;
 use rinx_analyzer as analyzer;
 use rinx_ast::{Document, TermName};
 use rinx_entity::EntitySchema;
@@ -106,7 +107,7 @@ fn test_terms_differing_in_case_are_two_terms() {
     assert!(output.broken_links.is_empty(), "{:?}", output.broken_links);
     assert_eq!(output.html.matches("#term-Gil\"").count(), 1);
     assert_eq!(output.html.matches("#term-GIL\"").count(), 2);
-    assert!(index.ambiguous_definitions.is_empty());
+    assert!(names_of(&index).ambiguous_definitions.is_empty());
     let anchors: Vec<_> = index
         .genindex_entries
         .iter()
@@ -155,7 +156,7 @@ fn test_the_index_holds_the_id_the_page_writes() {
 
     // Then
     for (id, name) in terms(&output.html) {
-        let location = &index.glossary_terms[&TermName::new(name)];
+        let location = &names_of(&index).glossary_terms[&TermName::new(name)];
         assert_eq!(location.anchor, id, "{name}");
     }
 }

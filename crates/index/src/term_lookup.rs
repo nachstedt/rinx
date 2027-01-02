@@ -5,7 +5,7 @@ use std::collections::BTreeMap;
 
 use rinx_ast::TermName;
 
-use crate::{ProjectIndex, TermLocation};
+use crate::{NamesView, TermLocation};
 
 /// What a written term name leads to in this site.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -24,7 +24,7 @@ pub enum TermLookup<'a> {
     Missing,
 }
 
-impl ProjectIndex {
+impl<'a> NamesView<'a> {
     /// The glossary term `written` names: the one spelled exactly so, else the
     /// one spelled so but for case, as Sphinx's `_resolve_term_xref` searches.
     ///
@@ -32,17 +32,17 @@ impl ProjectIndex {
     /// last. None is taken here, as for any name with several definitions
     /// (`docs/decisions/039-duplicate-definitions.md`).
     #[must_use]
-    pub fn find_term(&self, written: &str) -> TermLookup<'_> {
+    pub fn find_term(self, written: &str) -> TermLookup<'a> {
         let name = TermName::new(written);
-        let contested = &self.ambiguous_definitions.glossary_terms;
-        if let Some((name, location)) = self.glossary_terms.get_key_value(&name) {
+        let contested = &self.own.ambiguous_definitions.glossary_terms;
+        if let Some((name, location)) = self.own.glossary_terms.get_key_value(&name) {
             return TermLookup::Defined { name, location };
         }
         if let Some(claimants) = contested.get(&name) {
             return TermLookup::Contested(claimants);
         }
-        let found: BTreeMap<&TermName, TermLookup<'_>> = name
-            .spelled_like(&self.glossary_terms)
+        let found: BTreeMap<&TermName, TermLookup<'a>> = name
+            .spelled_like(&self.own.glossary_terms)
             .map(|(name, location)| (name, TermLookup::Defined { name, location }))
             .chain(
                 name.spelled_like(contested)
@@ -59,18 +59,20 @@ impl ProjectIndex {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::ProjectIndex;
+    use crate::test_support::{names_mut, seen};
 
     /// An index defining `defined`, and contesting `contested`.
     fn index(defined: &[&str], contested: &[&str]) -> ProjectIndex {
         let mut index = ProjectIndex::default();
         for name in defined {
-            index.glossary_terms.insert(
+            names_mut(&mut index).glossary_terms.insert(
                 TermName::new(name),
                 TermLocation::new("glossary.rst", format!("term-{name}")),
             );
         }
         for name in contested {
-            index
+            names_mut(&mut index)
                 .ambiguous_definitions
                 .glossary_terms
                 .insert(TermName::new(name), claimants());
@@ -84,7 +86,7 @@ mod tests {
 
     /// The anchor `written` leads to, if it leads to one term.
     fn anchor<'a>(index: &'a ProjectIndex, written: &str) -> Option<&'a str> {
-        match index.find_term(written) {
+        match seen(index).find_term(written) {
             TermLookup::Defined { location, .. } => Some(&location.anchor),
             _ => None,
         }
@@ -98,7 +100,10 @@ mod tests {
         // When / Then
         assert_eq!(anchor(&index, "GIL"), Some("term-GIL"));
         assert_eq!(anchor(&index, " Gil "), Some("term-Gil"));
-        assert_eq!(index.find_term("gil"), TermLookup::Contested(&claimants()));
+        assert_eq!(
+            seen(&index).find_term("gil"),
+            TermLookup::Contested(&claimants())
+        );
     }
 
     #[test]
@@ -109,10 +114,10 @@ mod tests {
         // When / Then
         assert_eq!(anchor(&index, "gil"), Some("term-GIL"));
         assert_eq!(
-            index.find_term("bytecode"),
+            seen(&index).find_term("bytecode"),
             TermLookup::Contested(&claimants())
         );
-        assert_eq!(index.find_term("gi"), TermLookup::Missing);
+        assert_eq!(seen(&index).find_term("gi"), TermLookup::Missing);
     }
 
     #[test]
@@ -122,7 +127,7 @@ mod tests {
 
         // When / Then
         assert_eq!(
-            index.find_term("gil"),
+            seen(&index).find_term("gil"),
             TermLookup::SeveralCases(vec![&TermName::new("GIL"), &TermName::new("Gil")])
         );
     }

@@ -9,7 +9,7 @@ use std::fmt::Write as _;
 
 use math_core::MathDisplay;
 use rinx_ast::Span;
-use rinx_index::{EquationLocation, ProjectIndex};
+use rinx_index::{EquationLocation, NamesView};
 
 use super::RefText;
 use crate::link::LinkWriter;
@@ -55,7 +55,7 @@ pub(super) fn render_inline_math(
 pub(super) fn render_equation_reference(
     html: &mut LinkWriter<'_>,
     reference: RefText<'_>,
-    index: &ProjectIndex,
+    names: NamesView<'_>,
     doc_path: &str,
     broken_links: &mut Vec<BrokenLink>,
 ) {
@@ -74,13 +74,13 @@ pub(super) fn render_equation_reference(
         return;
     }
     let target_name = rinx_ast::TargetName::new(label);
-    if let Some(location) = index.equations.get(&target_name) {
+    if let Some(location) = names.equation(&target_name) {
         write_equation_link(html, location, doc_path);
     } else {
         html.write_broken_link("#", "<span class=\"eqno\">(?)</span>");
         broken_links.push(BrokenLink {
             kind: BrokenLinkKind::EquationReference
-                .unless_contested(index.ambiguous_definitions.equations.get(&target_name)),
+                .unless_contested(names.contested_equation(&target_name)),
             target: label.to_string(),
             span,
         });
@@ -89,11 +89,10 @@ pub(super) fn render_equation_reference(
 
 /// Where the `:eq:` to `label` leads — `None` when
 /// [`render_equation_reference`] would draw it broken.
-pub(super) fn equation_target(index: &ProjectIndex, label: &str) -> Option<ReferenceTarget> {
+pub(super) fn equation_target(names: NamesView<'_>, label: &str) -> Option<ReferenceTarget> {
     let name = rinx_ast::TargetName::new(label);
-    index
-        .equations
-        .get(&name)
+    names
+        .equation(&name)
         .map(|location| equation_reference_target(&name, location))
 }
 
@@ -145,12 +144,14 @@ mod tests {
     use super::*;
     use crate::blocks::render_test_support::with_ctx;
     use crate::link::LinkState;
+    use crate::test_support::{names_mut, names_of, seen};
     use rinx_ast::Position;
     use rinx_index::EquationLocation;
+    use rinx_index::ProjectIndex;
 
     fn index_with(label: &str, doc_path: &str, number: usize) -> ProjectIndex {
         let mut index = ProjectIndex::default();
-        index.equations.insert(
+        names_mut(&mut index).equations.insert(
             rinx_ast::TargetName::new(label),
             EquationLocation::new(doc_path, number, format!("equation-{label}")),
         );
@@ -257,7 +258,7 @@ mod tests {
                 link: true,
                 span: None,
             },
-            &index,
+            seen(&index),
             "math.rst",
             &mut broken,
         );
@@ -275,14 +276,17 @@ mod tests {
     fn test_an_equation_is_linked_by_the_anchor_the_index_records() {
         // Given — an anchor that does not follow from the label
         let mut index = ProjectIndex::default();
-        index.equations.insert(
+        names_mut(&mut index).equations.insert(
             rinx_ast::TargetName::new("a b"),
             EquationLocation::new("math.rst", 2, "equation-0"),
         );
 
         // When
-        let target = equation_target(&index, "a b").unwrap();
-        let href = equation_href(&index.equations[&rinx_ast::TargetName::new("a b")], "x.rst");
+        let target = equation_target(seen(&index), "a b").unwrap();
+        let href = equation_href(
+            &names_of(&index).equations[&rinx_ast::TargetName::new("a b")],
+            "x.rst",
+        );
 
         // Then
         assert_eq!(
@@ -311,7 +315,7 @@ mod tests {
                 link: true,
                 span: None,
             },
-            &index,
+            seen(&index),
             "team_a/index.rst",
             &mut broken,
         );
@@ -340,7 +344,7 @@ mod tests {
                 link: true,
                 span,
             },
-            &index,
+            seen(&index),
             "math.rst",
             &mut broken,
         );

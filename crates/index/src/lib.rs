@@ -10,6 +10,7 @@
 
 mod aliased_target;
 mod ambiguous_definitions;
+mod defined_names;
 mod definition_sites;
 mod document_outline;
 mod domain_index;
@@ -26,16 +27,20 @@ mod href;
 mod hyperlink_target;
 mod linked_heading;
 mod module_entry;
+mod names_view;
 mod page_toc;
 mod project_index;
 mod section_numbers;
 mod special_page;
 mod term_location;
 mod term_lookup;
+#[cfg(test)]
+mod test_support;
 mod unprefixed_types;
 
 pub use aliased_target::AliasedTarget;
 pub use ambiguous_definitions::AmbiguousDefinitions;
+pub use defined_names::{DefinedNames, NamesByNamespace};
 pub use definition_sites::{DefinitionKey, DefinitionSite, DefinitionSites, NameRange};
 pub use document_outline::{
     DocumentOutline, DocumentToctree, OutlineSection, ToctreeParent, ToctreePlace,
@@ -60,6 +65,7 @@ pub use href::{page_path, relative_doc_href, relative_href, relocated_uri};
 pub use hyperlink_target::DocumentHyperlinkTargets;
 pub use linked_heading::LinkedHeading;
 pub use module_entry::ModuleEntry;
+pub use names_view::NamesView;
 pub use page_toc::TocItem;
 pub use project_index::ProjectIndex;
 pub use section_numbers::DocumentNumbers;

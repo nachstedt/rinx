@@ -314,7 +314,10 @@ impl<'a> Collector<'_, 'a> {
         for term in terms(index) {
             self.add(EntryKind::Term, &term, None);
         }
-        for (term, claimants) in &index.ambiguous_definitions.glossary_terms {
+        for (term, claimants) in index
+            .names_by_namespace()
+            .flat_map(|(_, names)| &names.ambiguous_definitions.glossary_terms)
+        {
             for (doc_path, anchor) in claimants {
                 let term = SiteTarget {
                     name: term.as_str(),
@@ -331,7 +334,10 @@ impl<'a> Collector<'_, 'a> {
         for (object_type, object) in objects(index) {
             self.add(EntryKind::Object(object_type), &object, None);
         }
-        for (name, types) in &index.ambiguous_definitions.domain_objects {
+        for (name, types) in index
+            .names_by_namespace()
+            .flat_map(|(_, names)| &names.ambiguous_definitions.domain_objects)
+        {
             for (object_type, claimants) in types {
                 for doc_path in claimants {
                     let object = SiteTarget::object(*object_type, name.as_str(), doc_path);

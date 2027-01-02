@@ -16,7 +16,7 @@ use crate::object_type::StdObjectType;
 ///
 /// `Ord`/`PartialOrd` are derived (in declaration order) so `ObjectType` can
 /// be used as a `BTreeMap` key (the second level of
-/// `ProjectIndex::domain_objects`). `Serialize`/`Deserialize` are hand-written
+/// `DefinedNames::domain_objects`). `Serialize`/`Deserialize` are hand-written
 /// rather than derived: `ObjectType` has non-unit variants, so a derived impl
 /// would serialize as `{"py":"class"}`, and `serde_json` rejects non-string
 /// map keys — the hand-written impl renders/parses the flat `"py:class"`

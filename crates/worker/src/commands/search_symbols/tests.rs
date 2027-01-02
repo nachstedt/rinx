@@ -1,4 +1,5 @@
 use super::*;
+use crate::test_support::names_mut;
 use rinx_ast::{CObjectType, EntityId, ObjectName, PyObjectType, SectionId, StdObjectType};
 use rinx_ast::{TargetName, TermName};
 use rinx_index::{
@@ -104,12 +105,12 @@ fn test_process_search_symbols_writes_the_example_of_the_contract() {
     // Given — ADR-053 §3's example, one entry of each kind it shows
     let doc_path = "library/json.rst";
     let mut index = index_of(&[(doc_path, Some("json — JSON encoder and decoder"))]);
-    index.glossary_terms.insert(
+    names_mut(&mut index).glossary_terms.insert(
         TermName::new("JSON object"),
         TermLocation::new(doc_path, "term-JSON-object"),
     );
-    index.insert_domain_object(FUNCTION, "json.dumps", doc_path);
-    index.insert_domain_object(C_FUNCTION, "PyJSON_Dumps", doc_path);
+    names_mut(&mut index).insert_domain_object(FUNCTION, "json.dumps", doc_path);
+    names_mut(&mut index).insert_domain_object(C_FUNCTION, "PyJSON_Dumps", doc_path);
     entity(&mut index, "REQ_001", "req", Some("Stop within 40 m"));
     for record in index.entities.values_mut() {
         record.doc_path = doc_path.to_string();
@@ -145,8 +146,7 @@ fn test_process_search_symbols_writes_the_example_of_the_contract() {
 #[test]
 fn test_process_search_symbols_writes_an_empty_project() {
     // Given / When
-    let script =
-        process_search_symbols(r#"{"targets":{},"document_titles":{}}"#, &schema()).unwrap();
+    let script = process_search_symbols(r#"{"names":{},"document_titles":{}}"#, &schema()).unwrap();
 
     // Then
     assert_eq!(
@@ -208,9 +208,9 @@ fn test_style_matches_objects_and_entities_as_names() {
 fn test_kinds_are_listed_in_order_and_only_with_entries() {
     // Given
     let mut index = index_of(&[("a.rst", Some("A"))]);
-    index.insert_domain_object(OPTION, "tool.--file", "a.rst");
-    index.insert_domain_object(C_FUNCTION, "f", "a.rst");
-    index.insert_domain_object(CLASS, "K", "a.rst");
+    names_mut(&mut index).insert_domain_object(OPTION, "tool.--file", "a.rst");
+    names_mut(&mut index).insert_domain_object(C_FUNCTION, "f", "a.rst");
+    names_mut(&mut index).insert_domain_object(CLASS, "K", "a.rst");
     entity(&mut index, "S_1", "spec", None);
     entity(&mut index, "R_1", "req", None);
     index
@@ -270,9 +270,9 @@ fn test_entries_are_sorted_by_kind_name_page_and_anchor() {
     // Given — names that a comparison ignoring case would order otherwise
     let mut index = index_of(&[("b.rst", None), ("a.rst", None)]);
     for name in ["é", "z", "Z", "a"] {
-        index.insert_domain_object(FUNCTION, name, "b.rst");
+        names_mut(&mut index).insert_domain_object(FUNCTION, name, "b.rst");
     }
-    index.insert_domain_object(CLASS, "z", "a.rst");
+    names_mut(&mut index).insert_domain_object(CLASS, "z", "a.rst");
 
     // When
     let entries = symbols(&index)["entries"].clone();
@@ -294,13 +294,16 @@ fn test_entries_are_sorted_by_kind_name_page_and_anchor() {
 fn test_an_object_two_documents_define_has_an_entry_in_each() {
     // Given — which leaves neither in `domain_objects`
     let mut index = index_of(&[("a.rst", None), ("b.rst", None)]);
-    index.ambiguous_definitions.domain_objects.insert(
-        ObjectName::new("run"),
-        BTreeMap::from([(
-            FUNCTION,
-            BTreeSet::from(["a.rst".to_string(), "b.rst".to_string()]),
-        )]),
-    );
+    names_mut(&mut index)
+        .ambiguous_definitions
+        .domain_objects
+        .insert(
+            ObjectName::new("run"),
+            BTreeMap::from([(
+                FUNCTION,
+                BTreeSet::from(["a.rst".to_string(), "b.rst".to_string()]),
+            )]),
+        );
     index
         .genindex_entries
         .push(index_entry("run (function)", None, "py:function:run"));
@@ -322,13 +325,16 @@ fn test_an_object_two_documents_define_has_an_entry_in_each() {
 fn test_a_term_two_documents_define_has_an_entry_in_each() {
     // Given — which leaves neither in `glossary_terms`
     let mut index = index_of(&[("a.rst", None), ("b.rst", None)]);
-    index.ambiguous_definitions.glossary_terms.insert(
-        TermName::new("C++"),
-        BTreeMap::from([
-            ("a.rst".to_string(), "term-C".to_string()),
-            ("b.rst".to_string(), "term-0".to_string()),
-        ]),
-    );
+    names_mut(&mut index)
+        .ambiguous_definitions
+        .glossary_terms
+        .insert(
+            TermName::new("C++"),
+            BTreeMap::from([
+                ("a.rst".to_string(), "term-C".to_string()),
+                ("b.rst".to_string(), "term-0".to_string()),
+            ]),
+        );
     index
         .genindex_entries
         .push(index_entry("C++", None, "term-C"));
@@ -350,7 +356,7 @@ fn test_an_entity_is_at_its_own_anchor_beside_a_label_differing_in_case() {
     let mut index = index_of(&[("a.rst", None)]);
     entity(&mut index, "REQ_001", "req", Some("Stop"));
     entity(&mut index, "REQ_002", "req", None);
-    index
+    names_mut(&mut index)
         .target_anchors
         .insert(TargetName::new("req_001"), "req-001".to_string());
 
@@ -455,8 +461,8 @@ fn test_a_section_in_the_content_of_an_object_is_found() {
 fn test_index_entries_others_cover_are_left_out() {
     // Given
     let mut index = index_of(&[("a.rst", Some("Garbage Collection"))]);
-    index.insert_domain_object(FUNCTION, "gc.run", "a.rst");
-    index.glossary_terms.insert(
+    names_mut(&mut index).insert_domain_object(FUNCTION, "gc.run", "a.rst");
+    names_mut(&mut index).glossary_terms.insert(
         TermName::new("arena; pool"),
         TermLocation::new("a.rst", "term-arena-pool"),
     );
@@ -524,7 +530,7 @@ fn test_nothing_without_a_name_or_an_anchor_is_listed() {
         ("nowhere", "a.rst", ""),
         ("elsewhere", "gone.rst", "term-elsewhere"),
     ] {
-        index
+        names_mut(&mut index)
             .glossary_terms
             .insert(TermName::new(name), TermLocation::new(doc_path, anchor));
     }
@@ -551,12 +557,12 @@ fn test_is_citation_needs_a_registrys_group_and_a_subentry() {
 /// An index of one document with an entry of every kind, titled `Title`.
 fn index_of_every_kind() -> ProjectIndex {
     let mut index = index_of(&[("a.rst", Some("Title")), ("b.rst", Some("Other"))]);
-    index.glossary_terms.insert(
+    names_mut(&mut index).glossary_terms.insert(
         TermName::new("Term"),
         TermLocation::new("a.rst", "term-Term"),
     );
-    index.insert_domain_object(FUNCTION, "load", "a.rst");
-    index.insert_domain_object(OPTION, "tool.-v", "a.rst");
+    names_mut(&mut index).insert_domain_object(FUNCTION, "load", "a.rst");
+    names_mut(&mut index).insert_domain_object(OPTION, "tool.-v", "a.rst");
     entity(&mut index, "REQ_001", "req", Some("Stop"));
     outline(
         &mut index,
@@ -596,7 +602,7 @@ fn test_a_no_search_document_without_entries_is_no_page() {
     // Given — one listed before the page an entry is on
     let mut index = index_of(&[("0.rst", Some("Hidden")), ("a.rst", Some("Shown"))]);
     index.no_search_documents.insert("0.rst".to_string());
-    index.insert_domain_object(FUNCTION, "load", "a.rst");
+    names_mut(&mut index).insert_domain_object(FUNCTION, "load", "a.rst");
 
     // When
     let symbols = symbols(&index);

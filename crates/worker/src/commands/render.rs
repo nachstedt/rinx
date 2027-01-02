@@ -428,7 +428,7 @@ mod tests {
         // Given
         let doc =
             r#"{"path":"test.rst","nodes":[{"Heading":{"level":1,"text":[{"Text":"Title"}]}}]}"#;
-        let index = r#"{"targets":{},"document_titles":{},"nav_tree":[]}"#;
+        let index = r#"{"names":{},"document_titles":{},"nav_tree":[]}"#;
         let config = config::SiteConfig::default();
         let template = "{{ body }}";
 
@@ -459,7 +459,7 @@ mod tests {
     fn test_process_render_reports_broken_reference() {
         // Given
         let doc = r#"{"path":"test.rst","nodes":[{"Paragraph":{"content":[{"Reference":{"display":"missing","target":"missing","link":true}}]}}]}"#;
-        let index = r#"{"targets":{},"document_titles":{},"nav_tree":[]}"#;
+        let index = r#"{"names":{},"document_titles":{},"nav_tree":[]}"#;
         let config = config::SiteConfig::default();
         let template = "{{ body }}";
 
@@ -494,7 +494,7 @@ mod tests {
             {"Directive":{"directive":{"DomainObject":{"object":{"PyClass":{"signatures":["Fault"],"is_final":false,"body":[]}}}}}},
             {"Paragraph":{"content":[{"DomainObjectReference":{"object_type":"py:exception","name":"Fault","display":"Fault","link":true}}]}}
         ]}"#;
-        let index = r#"{"targets":{},"document_titles":{},"nav_tree":[],"glossary_terms":{},"domain_objects":{"Fault":{"py:class":"test.rst"}},"genindex_entries":[]}"#;
+        let index = r#"{"names":{"":{"targets":{},"domain_objects":{"Fault":{"py:class":"test.rst"}}}},"document_titles":{},"nav_tree":[],"genindex_entries":[]}"#;
         let config = config::SiteConfig::default();
         let template = "{{ body }}";
 

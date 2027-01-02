@@ -100,6 +100,7 @@ mod markup_example;
 mod module_options;
 mod module_path;
 mod named;
+mod namespace;
 mod node;
 mod non_empty_vector;
 mod number_format;
@@ -228,6 +229,7 @@ pub use module_path::{
     InvalidModuleName, ModuleName, ModulePath, SiteModule, unknown_module_message,
 };
 pub use named::{NameId, Named};
+pub use namespace::Namespace;
 pub use node::Node;
 pub use non_empty_vector::NonEmptyVector;
 pub use number_format::{InvalidNumberFormat, NumberFormat};

@@ -16,7 +16,7 @@ use rinx_ast::{
     Diagnostic, DiagnosticCode, Document, ObjectType, Position, PyObjectType, SourceMap, Span,
     TargetName, where_defined,
 };
-use rinx_index::{DefinitionKey, ProjectIndex};
+use rinx_index::{DefinedNames, DefinitionKey, ProjectIndex};
 
 use super::definition_spans::Placement;
 use super::document_index::analyze_with_definitions;
@@ -29,13 +29,14 @@ pub(crate) fn contest_duplicates(
     duplicates: &[(DefinitionKey, Vec<Placement>)],
     doc_path: &str,
     index: &mut ProjectIndex,
+    names: &mut DefinedNames,
 ) {
     let claimant = || std::iter::once(doc_path.to_string());
     for (key, _) in duplicates {
-        let contested = &mut index.ambiguous_definitions;
+        let contested = &mut names.ambiguous_definitions;
         match key {
             DefinitionKey::Term(term) => {
-                if let Some(location) = index.glossary_terms.remove(term) {
+                if let Some(location) = names.glossary_terms.remove(term) {
                     contested
                         .glossary_terms
                         .entry(term.clone())
@@ -44,7 +45,7 @@ pub(crate) fn contest_duplicates(
                 }
             }
             DefinitionKey::Equation(label) => {
-                index.equations.remove(label);
+                names.equations.remove(label);
                 contested
                     .equations
                     .entry(label.clone())
@@ -52,14 +53,14 @@ pub(crate) fn contest_duplicates(
                     .extend(claimant());
             }
             DefinitionKey::Object(object_type, name) => {
-                if let Some(by_type) = index.domain_objects.get_mut(name) {
+                if let Some(by_type) = names.domain_objects.get_mut(name) {
                     by_type.remove(object_type);
                     if by_type.is_empty() {
-                        index.domain_objects.remove(name);
+                        names.domain_objects.remove(name);
                     }
                 }
                 if *object_type == ObjectType::Py(PyObjectType::Module) {
-                    index.modules.remove(name);
+                    names.modules.remove(name);
                 }
                 contested
                     .domain_objects
@@ -71,16 +72,16 @@ pub(crate) fn contest_duplicates(
             }
             DefinitionKey::Entity(id) => {
                 index.entities.remove(id);
-                contested
-                    .entities
+                index
+                    .contested_entities
                     .entry(id.clone())
                     .or_default()
                     .extend(claimant());
                 let target = TargetName::new(id.as_str());
-                index.targets.remove(&target);
-                index.target_titles.remove(&target);
-                index.target_anchors.remove(&target);
-                index.numref_targets.remove(&target);
+                names.targets.remove(&target);
+                names.target_titles.remove(&target);
+                names.target_anchors.remove(&target);
+                names.numref_targets.remove(&target);
                 contested
                     .targets
                     .entry(target)
@@ -341,14 +342,15 @@ mod tests {
         let name = ObjectName::new("pkg");
         let module = ObjectType::Py(PyObjectType::Module);
         let mut index = ProjectIndex::default();
-        index
+        let mut names = DefinedNames::default();
+        names
             .glossary_terms
             .insert(term.clone(), TermLocation::new("page.rst", "term-foo"));
-        index.equations.insert(
+        names.equations.insert(
             label.clone(),
             EquationLocation::new("page.rst", 1, "equation-eq1"),
         );
-        index.insert_domain_object(module, "pkg", "page.rst");
+        names.insert_domain_object(module, "pkg", "page.rst");
         let duplicates = [
             (DefinitionKey::Term(term.clone()), twice()),
             (DefinitionKey::Equation(label.clone()), twice()),
@@ -356,13 +358,13 @@ mod tests {
         ];
 
         // When
-        contest_duplicates(&duplicates, "page.rst", &mut index);
+        contest_duplicates(&duplicates, "page.rst", &mut index, &mut names);
 
         // Then
-        assert!(index.glossary_terms.is_empty());
-        assert!(index.equations.is_empty());
-        assert!(index.domain_objects.is_empty());
-        let contested = &index.ambiguous_definitions;
+        assert!(names.glossary_terms.is_empty());
+        assert!(names.equations.is_empty());
+        assert!(names.domain_objects.is_empty());
+        let contested = &names.ambiguous_definitions;
         assert_eq!(
             contested.glossary_terms[&term],
             BTreeMap::from([("page.rst".to_string(), "term-foo".to_string())])
@@ -377,6 +379,7 @@ mod tests {
         let id = EntityId::new("REQ_001").unwrap();
         let target = TargetName::new("REQ_001");
         let mut index = ProjectIndex::default();
+        let mut names = DefinedNames::default();
         index.entities.insert(
             id.clone(),
             EntityRecord {
@@ -389,8 +392,8 @@ mod tests {
                 relation_spans: std::collections::BTreeMap::new(),
             },
         );
-        index.targets.insert(target.clone(), "page.rst".to_string());
-        index
+        names.targets.insert(target.clone(), "page.rst".to_string());
+        names
             .target_anchors
             .insert(target.clone(), "entity-REQ_001".to_string());
 
@@ -399,14 +402,15 @@ mod tests {
             &[(DefinitionKey::Entity(id.clone()), twice())],
             "page.rst",
             &mut index,
+            &mut names,
         );
 
         // Then
         assert!(index.entities.is_empty());
-        assert!(index.targets.is_empty());
-        assert!(index.target_anchors.is_empty());
-        let contested = &index.ambiguous_definitions;
-        assert_eq!(contested.entities.get(&id), Some(&page_alone()));
+        assert!(names.targets.is_empty());
+        assert!(names.target_anchors.is_empty());
+        let contested = &names.ambiguous_definitions;
+        assert_eq!(index.contested_entities.get(&id), Some(&page_alone()));
         assert_eq!(contested.targets.get(&target), Some(&page_alone()));
     }
 
@@ -415,17 +419,19 @@ mod tests {
         // Given
         let label = TargetName::new("intro");
         let mut index = ProjectIndex::default();
-        index.targets.insert(label.clone(), "page.rst".to_string());
+        let mut names = DefinedNames::default();
+        names.targets.insert(label.clone(), "page.rst".to_string());
 
         // When
         contest_duplicates(
             &[(DefinitionKey::Label(label.clone()), twice())],
             "page.rst",
             &mut index,
+            &mut names,
         );
 
         // Then
-        assert!(index.targets.contains_key(&label));
-        assert!(index.ambiguous_definitions.is_empty());
+        assert!(names.targets.contains_key(&label));
+        assert!(names.ambiguous_definitions.is_empty());
     }
 }

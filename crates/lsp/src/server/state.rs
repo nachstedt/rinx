@@ -48,7 +48,7 @@ use lsp_types::{
     FileEvent, FileSystemWatcher, FoldingRange, GlobPattern, GotoDefinitionResponse, Hover, Range,
     Registration, RegistrationParams, SemanticTokens, Uri,
 };
-use rinx_ast::{DiagnosticCode, EntityId, SourceFormat, TargetName, find_docname};
+use rinx_ast::{DiagnosticCode, EntityId, Namespace, SourceFormat, TargetName, find_docname};
 use rinx_index::DefinitionKey;
 use rinx_renderer::{Destination, ReferenceResolver, ReferenceTarget};
 use std::borrow::Cow;
@@ -1039,18 +1039,24 @@ impl ServerState {
         let doc_path = tracked.parsed.document.path.clone();
         let index = self.projects.get_mut(&id)?.project_index();
         let name = TargetName::new(&value.value);
-        let defines = |defined_in: Option<&String>| defined_in == Some(&doc_path);
+        let names = index.names_seen_from(&Namespace::UNNAMED);
+        let defines = |defined_in: Option<&str>| defined_in == Some(&doc_path);
         let key = match value.option.to_lowercase().as_str() {
-            "name" if defines(index.targets.get(&name)) => DefinitionKey::Label(name),
+            "name" if defines(names.target(&name)) => DefinitionKey::Label(name),
             "label"
                 if value.directive.name.eq_ignore_ascii_case("math")
-                    && defines(index.equations.get(&name).map(|at| &at.doc_path)) =>
+                    && defines(names.equation(&name).map(|at| at.doc_path.as_str())) =>
             {
                 DefinitionKey::Equation(name)
             }
             "id" => {
                 let entity = EntityId::new(&value.value).ok()?;
-                if !defines(index.entities.get(&entity).map(|record| &record.doc_path)) {
+                if !defines(
+                    index
+                        .entities
+                        .get(&entity)
+                        .map(|record| record.doc_path.as_str()),
+                ) {
                     return None;
                 }
                 DefinitionKey::Entity(entity)

@@ -44,7 +44,7 @@ module, and a project can switch it off with `html_domain_indices`.
    synopsis would render markup Sphinx shows as source, and would put a
    `:pep:` in it into the general index, which Sphinx does not.
 2. **The index records each module** as a `ModuleEntry` (document, synopsis,
-   platform, deprecated) in `ProjectIndex::modules`, keyed like
+   platform, deprecated) in `DefinedNames::modules`, keyed like
    `domain_objects` so a resolved `:mod:` finds its entry, and merged per
    document like every other index field, so the live preview sees it too.
    The key is the module's name as written (ADR 051), so it is also the
@@ -120,7 +120,7 @@ module, and a project can switch it off with `html_domain_indices`.
 
 5. **The predefined labels resolve.** Sphinx predefines `genindex` ("Index")
    and `modindex` ("Module Index"), and each domain index adds its own
-   (`py-modindex`, "Python Module Index"). `ProjectIndex::special_page` is
+   (`py-modindex`, "Python Module Index"). `NamesView::special_page` is
    the one lookup `:ref:` and `:any:` both consult, after the labels
    documents define and before any inventory. It answers `genindex` always,
    and the module index labels only where the site writes the page: Sphinx

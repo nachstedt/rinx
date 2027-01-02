@@ -18,9 +18,9 @@ use lsp_types::{
 };
 use rayon::prelude::*;
 use rinx_analyzer::DocumentAnalysis;
-use rinx_ast::{Position, SectionId, Span, TargetName};
+use rinx_ast::{Namespace, Position, SectionId, Span, TargetName};
 use rinx_entity::EntitySchema;
-use rinx_index::{DefinitionKey, NameRange, ProjectIndex};
+use rinx_index::{DefinitionKey, NameRange, NamesView, ProjectIndex};
 use rinx_parser::PrefixParse;
 
 use super::projects::ProjectId;
@@ -218,7 +218,7 @@ impl ServerState {
             let defined = defining.analysis.index_fragment();
             for (old, new) in &renames {
                 // HTML that links an id the page keeps stays right.
-                let kept = new.anchor(defined);
+                let kept = new.anchor(defined.names_seen_from(&Namespace::UNNAMED));
                 check_html_links(project, &plan.doc_path, old, kept.as_deref())?;
             }
         }
@@ -267,17 +267,13 @@ impl ServerState {
         let Some(project) = self.projects.get_mut(&project_id) else {
             return Ok(None);
         };
-        if is_contested(&project.project_index().ambiguous_definitions, &renamed) {
+        let seen = project.project_index().names_seen_from(&Namespace::UNNAMED);
+        if is_contested(seen, &renamed) {
             return Err(RenameRefusal::Ambiguous {
                 name: renamed.name().to_string(),
             });
         }
-        let aliases: BTreeSet<TargetName> = project
-            .project_index()
-            .target_aliases
-            .keys()
-            .cloned()
-            .collect();
+        let aliases: BTreeSet<TargetName> = seen.aliases().cloned().collect();
         let site = project
             .definitions()
             .site(&target.doc_path, &renamed.key())
@@ -437,7 +433,8 @@ fn check_html_links(
     renamed: &Renamed,
     kept: Option<&str>,
 ) -> Result<(), RenameRefusal> {
-    let Some(anchor) = renamed.anchor(project.project_index()) else {
+    let Some(anchor) = renamed.anchor(project.project_index().names_seen_from(&Namespace::UNNAMED))
+    else {
         return Ok(());
     };
     if kept == Some(anchor.as_str()) {
@@ -661,15 +658,15 @@ fn is_read_back(
 }
 
 /// Whether two documents define `renamed`, which therefore leads nowhere.
-fn is_contested(ambiguous: &rinx_index::AmbiguousDefinitions, renamed: &Renamed) -> bool {
+fn is_contested(names: NamesView<'_>, renamed: &Renamed) -> bool {
     match renamed {
-        Renamed::Label(name) => ambiguous.targets.contains_key(name),
-        Renamed::Equation(name) => ambiguous.equations.contains_key(name),
+        Renamed::Label(name) => names.contested_target(name).is_some(),
+        Renamed::Equation(name) => names.contested_equation(name).is_some(),
         Renamed::Entity(id) => {
-            ambiguous.entities.contains_key(id)
-                || ambiguous
-                    .targets
-                    .contains_key(&TargetName::new(id.as_str()))
+            names.index().contested_entities.contains_key(id)
+                || names
+                    .contested_target(&TargetName::new(id.as_str()))
+                    .is_some()
         }
     }
 }
@@ -687,21 +684,21 @@ fn check_free(
     if new == old {
         return Ok(());
     }
-    let ambiguous = &index.ambiguous_definitions;
+    let names = index.names_seen_from(&Namespace::UNNAMED);
     let taken = match new {
         Renamed::Label(name) => {
-            index.targets.contains_key(name) || ambiguous.targets.contains_key(name)
+            names.target(name).is_some() || names.contested_target(name).is_some()
         }
         Renamed::Equation(name) => {
-            index.equations.contains_key(name) || ambiguous.equations.contains_key(name)
+            names.equation(name).is_some() || names.contested_equation(name).is_some()
         }
         Renamed::Entity(id) => {
             let label = TargetName::new(id.as_str());
             let own_label =
                 matches!(old, Renamed::Entity(old) if TargetName::new(old.as_str()) == label);
             index.entities.contains_key(id)
-                || ambiguous.entities.contains_key(id)
-                || (!own_label && index.targets.contains_key(&label))
+                || index.contested_entities.contains_key(id)
+                || (!own_label && names.target(&label).is_some())
         }
     };
     if taken {
