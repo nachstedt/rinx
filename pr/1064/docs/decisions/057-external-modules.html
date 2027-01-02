@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>57. Libraries of other modules — rinx</title>
+  <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../version_switcher.js"></script>
+  <script defer src="../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">rinx</h2>
+        
+        <div class="version-switcher" data-json-url="https:&#x2f;&#x2f;nachstedt.github.io&#x2f;rinx&#x2f;versions.json" hidden></div>
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
+        <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <p class="caption"><span class="caption-text">Start</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../getting_started.html">Getting started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../showcase.html">Real projects</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Writing</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../features/index.html">Features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../entities/index.html">Entities</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Building with Bazel</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../rules.html">Bazel rules</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../intersphinx.html">Linking between documentation sites</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Editors</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../vscode.html">VS Code Extension</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../editors.html">Other editors</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../compatibility.html">Supported features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../diagnostics.html">Diagnostic codes</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Development</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1 ancestor has-children">
+            <a href="index.html">Decision records</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Decision records"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="001-template-system.html">1. HTML templates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="002-doctest-execution.html">2. Doctests</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="003-diagnostics.html">3. Diagnostics</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="004-math-rendering.html">4. Math</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="005-toctree-model.html">5. Toctrees</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="006-syntax-highlighting.html">6. Syntax highlighting</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="007-image-assets.html">7. Images</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="008-source-transclusion.html">8. Included sources</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="009-entities.html">9. Entities</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="010-entity-export.html">10. Entity export</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="011-entity-listing.html">11. Entity tables</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="012-entity-diagrams.html">12. Entity diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="013-source-templating.html">13. Jinja templates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="014-entity-flow.html">14. Entity flowcharts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="015-builder-conditionals.html">15. Conditional content</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="016-needimport.html">16. Importing entities</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="017-entity-pie.html">17. Pie charts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="018-button-link.html">18. Button links</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="019-entity-update.html">19. Entity updates</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="020-entity-sequence.html">20. Sequence diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="021-entity-bar.html">21. Bar charts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="022-value-patterns.html">22. Value patterns</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="023-inventories.html">23. Inventories</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="024-versioned-docs.html">24. Versioned documentation</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="025-any-role.html">25. any role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="026-doc-role.html">26. doc role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="027-download-role.html">27. download role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="028-numref-role.html">28. numref role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="029-code-role.html">29. code role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="030-pep-role.html">30. pep role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="031-collapsed-navigation.html">31. Collapsed navigation</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="032-python-module-index.html">32. Python module index</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="033-pep-reference-role.html">33. pep-reference role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="034-registry-roles.html">34. Registry roles</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="035-index-role.html">35. index role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="036-script-roles.html">36. Sub- and superscript</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="037-default-role.html">37. Default role</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="038-language-server.html">38. Language server</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="039-duplicate-definitions.html">39. Duplicate definitions</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="040-rst-prolog.html">40. Prolog and epilog</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="041-dependency-quick-fix.html">41. Dependency quick fix</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="042-preview-diagrams.html">42. Diagrams in the preview</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="043-directive-table.html">43. Table of directives</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="044-role-table.html">44. Table of roles</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="045-definition-spans.html">45. Lines of definitions</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="046-rename.html">46. Rename</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="047-syntax-table.html">47. Syntax for editors</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="048-preview-scroll-sync.html">48. Scrolling the preview</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="049-init-from-sphinx.html">49. Migration from Sphinx</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="050-rules-rs.html">50. Building with rules_rs</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="051-case-sensitive-object-names.html">51. Case of object names</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="052-rst-example.html">52. Source and result</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="053-search.html">53. Site search</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="054-myst-markdown.html">54. MyST Markdown</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="055-markup-example.html">55. Both formats</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="056-warnings-report.html">56. Report of all warnings</a>
+            
+          </li>
+        
+          <li class="toctree-l2 current has-children">
+            <a href="057-external-modules.html">57. Libraries of other modules</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle 57. Libraries of other modules"></span></summary>
+              <ul>
+                
+          <li class="toctree-l3">
+            <a href="057-external-modules.html#status">Status</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="057-external-modules.html#context">Context</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="057-external-modules.html#decision">Decision</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="057-external-modules.html#considered">Considered</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="057-external-modules.html#consequences">Consequences</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="056-warnings-report.html">&larr; 56. A report of all warnings</a>
+        
+      </nav>
+      
+      <h1 id="libraries-of-other-modules">57. Libraries of other modules</h1>
+<h2 id="status">Status</h2>
+<p>Accepted. This record covers the whole design of issue #631. Implemented so far are the
+addresses of pages (#1042), the paths within a module and into another (#1042, #1043),
+the list of types that need no prefix, for inventories (#1044), and the namespaces of
+labels (#1057). Each point below that is still to
+come names its issue.</p>
+<h2 id="context">Context</h2>
+<p>A <code>rinx_site</code> could name a library of another repository in <code>deps</code>, but no phase agreed
+with another on what its documents are called. The parser said <code>external/extdocs+/a.rst</code>,
+where the file is in the sandbox, and the rules <code>../extdocs+/a.rst</code>, its <code>short_path</code>. A
+toctree in such a library failed, and its pages were written beside the site.</p>
+<p>Whatever name they agree on is the address of the page. Bazel’s own, <code>extdocs+</code>, is not an
+API, and becomes <code>extdocs+1.2</code> when a second version enters the build.</p>
+<h2 id="decision">Decision</h2>
+<p><strong>A library of another module goes into <code>deps</code> like a local one, and its documents are pages
+of the site.</strong> Two kinds of prefix say where something belongs, and both are the name of the
+module by default:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr>
+<th></th>
+<th><p>Identified by</p>
+</th>
+<th><p>Example</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p>Pages and files</p>
+</td>
+<td><p>module name and path</p>
+</td>
+<td><p><code>extdocs:/other</code></p>
+</td>
+</tr>
+<tr>
+<td><p>Labels, terms, domain objects, entities</p>
+</td>
+<td><p>namespace and name</p>
+</td>
+<td><p><code>extdocs:installation</code></p>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="addresses">Addresses</h3>
+<ul>
+<li><p><strong>A page of another module is at <code>_external/&lt;module&gt;/&lt;path&gt;.html</code>.</strong> The directory is
+reserved, as <code>_images/</code> is, so a module cannot clash with a directory of the site’s own
+repository. A file of a library in a top-level directory of that name is an error, in
+every repository, as each may have a site. Pages of the module whose site is built have no
+prefix, also when it is not the main repository.</p>
+</li>
+<li><p><strong><code>&lt;module&gt;</code> is the name in <code>module(name = ...)</code>.</strong> A rule cannot ask for it, so
+<code>rinx_library</code> is a small macro that passes <code>native.module_name()</code> on.</p>
+</li>
+<li><p><strong>A repository that is no module is an error</strong>, which points to <code>bazel_dep</code>. Bazel
+8.7 and 9.2 report an empty name for one added with <code>use_repo_rule</code>. For one that a module
+extension creates, they report the module that has the extension. It is told apart by its
+canonical name: that of a module is <code>&lt;module&gt;+</code> or <code>&lt;module&gt;+&lt;version&gt;</code>, and that of a
+generated repository has more parts. Should Bazel change this format,
+the libraries of other modules fail with the error, rather than get other addresses.</p>
+</li>
+<li><p><strong>Two versions of one module in a site are an error.</strong> Their pages would have the same
+addresses.</p>
+</li>
+</ul>
+<h3 id="paths">Paths</h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr>
+<th><p>Written</p>
+</th>
+<th><p>Starts at</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p><code>other</code></p>
+</td>
+<td><p>the document’s directory</p>
+</td>
+</tr>
+<tr>
+<td><p><code>/other</code></p>
+</td>
+<td><p>the root of the document’s own repository</p>
+</td>
+</tr>
+<tr>
+<td><p><code>extdocs:/other</code></p>
+</td>
+<td><p>the root of the module <code>extdocs</code></p>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li><p>This holds for pages, images, downloads and everything the parser reads. A library
+therefore builds the same in its own repository and in a site that includes it, and
+nothing is looked up in two places. A path that climbs above its own repository is refused,
+as one above the main repository is.</p>
+</li>
+<li><p><strong>The root is read from the document’s name.</strong> <code>rinx_ast::repository_root</code> takes
+<code>_external/&lt;module&gt;/</code> from it, and all paths are resolved in that file, so no phase has
+to be told of a root.</p>
+</li>
+<li><p><strong><code>ModulePath::parse</code> alone reads <code>extdocs:/other</code></strong>, in every construct that takes a path.
+It takes a name that Bazel allows for a module, <code>:</code> and one <code>/</code>. <code>https://...</code> has two, a
+drive one letter, and the schemes that are written with one slash (<code>file:/</code>, <code>mailto:</code>)
+are never a module. What follows the prefix is never passed on as a link: an unknown module
+is reported by its name.</p>
+</li>
+<li><p><strong>It works in both directions</strong>, and a module may name itself. <code>maindocs:/x</code> in <code>extdocs</code> is
+at the root in a site of <code>maindocs</code>, and at <code>_external/maindocs/x</code> in one of a third module.
+The path stays in the <code>.ast</code> as written. What resolves it is the document’s name together
+with <code>Document::site_module</code>, the module that has the root (<code>WrittenIn</code>).</p>
+</li>
+<li><p><strong><code>/_external/extdocs/x</code> and <code>/external/extdocs+/x</code> are refused</strong>, with the path to write.
+The first is an address and the second Bazel’s name, and a path that works beside the
+right one would be written.</p>
+</li>
+<li><p><strong>A file of a repository that is no module</strong>, such as an <code>http_file</code>, has no name for a path.
+It stays <code>/external/&lt;Bazel's name&gt;/...</code>, in the document of any module. What should replace
+this is open.</p>
+</li>
+<li><p><strong>A toctree glob stays in the repository it starts in.</strong> <code>/**</code> would otherwise match
+<code>_external/extdocs/a</code> in one site and not in another. <code>extdocs:/**</code> starts in <code>extdocs</code>.</p>
+</li>
+</ul>
+<h3 id="one-name-for-a-library-that-several-sites-share">One name for a library that several sites share</h3>
+<p>A library is parsed once, whichever sites it is in, so its <code>.ast</code> cannot know which module’s
+site will read it. No single name fits both a site of the main repository, where the page is
+<code>_external/extdocs/a</code>, and one of <code>extdocs</code> itself, where it is <code>a</code>.</p>
+<ul>
+<li><p><strong>The <code>.ast</code> has the name for a site of the main repository.</strong> Nearly every site is one,
+and it needs no further action. The parser is told the main module’s name with
+<code>--site-module</code>, as the files it reads may be in that module.</p>
+</li>
+<li><p><strong>The repository rule <code>rules/main_module.bzl</code> reads that name</strong> from the main
+<code>MODULE.bazel</code>, for the libraries of other modules. <code>native.module_name()</code> is that of the library’s own module, and a module
+extension sees only the modules that use it. Renaming the main module parses all
+libraries again.</p>
+</li>
+<li><p><strong>A site of another repository renames its documents</strong> with a cheap action for each,
+<code>RinxRenameDocument</code>, before it indexes them. It changes the module that has the root, the
+document’s name, those of the files it includes and the keys of its embedded images. What the author wrote is stored as
+written and resolved later, so nothing else changes, and no later phase knows of two names.</p>
+</li>
+<li><p><code>rules/project_path.bzl</code> gives every file its name, for the parser, the site and the
+manifest of the language server alike. Libraries hand on each file with its path and
+the repository it is in, which may be another one than the library’s, and the site puts
+them together.</p>
+</li>
+</ul>
+<h3 id="messages">Messages</h3>
+<ul>
+<li><p><strong>A message names a file by Bazel’s path, <code>external/extdocs+/a.rst:3:1</code>.</strong> The project path
+exists nowhere, and this one can be opened from the execution root, or from a checkout
+with a link to the output base’s <code>external</code>.</p>
+</li>
+<li><p>That path is no stable name, so it must not reach the <code>.ast</code>, the index or a page. The
+rules pass where each repository is with <code>--repository</code>, and the worker puts it in as it
+words a message (<code>shown_paths.rs</code>). They pass nothing for a repository whose files are at
+their project paths, so a site without other modules has the same actions as before.</p>
+</li>
+<li><p><strong>What an author wrote stays as written</strong>, such as a toctree entry. As it can look like a
+project path, a finding says which files its message names (<code>Diagnostic::files</code>). Only the
+parser’s messages are searched for them, as an author in a module does not write its root.</p>
+</li>
+<li><p>A generated file is named as if it lay beside its source, as in the main repository.</p>
+</li>
+</ul>
+<h3 id="names">Names</h3>
+<p>Labels have namespaces (#1057). Until the issues named here are done, all other names are
+shared by the whole site, as before: terms, domain objects, options and equations (#1058) and
+entities (#1046).</p>
+<ul>
+<li><p><strong>Every <code>rinx_library</code> has a <code>namespace</code>, by default the name of its module.</strong>
+Within it, a name is written as it is, and from outside with the
+namespace in front: <code>:ref:`extdocs:installation`</code>, or
+<code>:external+extdocs:ref:`installation`</code>, as for an inventory. The rule is the same for
+local and external libraries. By default a module has one namespace, so nothing changes
+within a project. A library can have its own, such as one per team, and those that set the
+same one share it, also across modules. A namespace and an inventory of one name are an error.</p>
+</li>
+<li><p><strong>Paths do not use the namespace.</strong> <code>:external+extdocs:doc:`other`</code> means
+<code>extdocs:/other</code>, and so takes the name of the module.</p>
+</li>
+<li><p><strong><code>unprefixed_types</code> in <code>rinx.toml</code> lists the types that need no prefix from another
+namespace.</strong> An entry is a domain (<code>py</code>) or a
+type (<code>py:class</code>, <code>std:label</code>, <code>entity:req</code>); <code>entity</code> alone is refused. The list is empty
+by default and applies to namespaces and inventories alike (ADR 023, section 6). Of the
+names in this site, only labels need it so far, and an entity type in the list has no effect
+until #1046.</p>
+</li>
+<li><p>A reference searches its own namespace first, then the listed types of the others, then
+those of the inventories. A bare <code>:any:</code> finds only the listed types outside its
+namespace. <code>:numref:</code> and <code>:eq:</code> take the prefix too. <code>:numref:</code> works without it if
+<code>std:label</code> is listed.</p>
+</li>
+<li><p><strong>No name may be defined twice within what a reference without a prefix can search.</strong> Two
+namespaces may both have a label <code>installation</code> unless labels are listed. ADR 039 has every
+case.</p>
+</li>
+<li><p>Entity tables, diagrams and <code>entity-update</code> see what such a reference sees. As a relation
+states no type, all entity types share one search (#1046).</p>
+</li>
+</ul>
+<p>The index keeps the names by namespace (#1056). <code>ProjectIndex::names</code> holds one <code>DefinedNames</code>
+per namespace, and a merge contests a name within its namespace only. What is not a label
+yet stays in the unnamed one, which <code>ProjectIndex::names_shared_by_site</code> alone reads for a
+reference. #1058 removes that function, and the compiler then lists what is left to change. A
+reference asks a <code>NamesView</code>, the names as seen from one namespace. What lists the names of the
+whole site, such as the search, reads each <code>DefinedNames</code>.</p>
+<h3 id="labels">Labels</h3>
+<ul>
+<li><p><strong>The library says it, and the <code>.ast</code> has it</strong> (<code>Document::namespace</code>). A document
+without one, as in a module without a name, a Sphinx project or a plain <code>rinx parse</code>, belongs to
+the unnamed namespace, and its <code>.ast</code> is as it was. The namespace is the same in every site
+that has the library.</p>
+</li>
+<li><p><strong>The order</strong> is that of <code>resolution::label</code> in the renderer, for all roles and links: the
+name as written in the own namespace, then the pages the build writes (<code>genindex</code>), then, if listed, the other
+namespaces, then the inventories. Only then is a prefix read, so a label that contains a
+colon keeps working. An own label comes first, and everything of the site before what
+others publish.</p>
+</li>
+<li><p><strong>A prefix may be that of the own namespace.</strong> A module can write its references so that they
+could be moved to another one.</p>
+</li>
+<li><p><strong><code>:external:</code> searches all namespaces but the own one, then the inventories</strong>, and a prefix in
+it does not lead back into the own one. <code>:external+extdocs:</code> and <code>inv:extdocs#x</code> search that
+alone, which may be the own one.</p>
+</li>
+<li><p><strong>The unnamed namespace has no prefix.</strong> It occurs beside a named one only if the main module
+has no name. From another namespace, <code>:external:</code> finds its labels, and the message
+says to write that.</p>
+</li>
+<li><p><strong>A link with a path, <code>[](extdocs:/guide.md#setup)</code>, asks the namespace of the page it
+names</strong>, so it needs no prefix.</p>
+</li>
+<li><p><strong>Content shown on another page</strong>, such as the text of an <code>entity-update</code>, finds the labels of
+the namespace it is written in.</p>
+</li>
+<li><p><strong>A namespace and an inventory of one name are an error</strong> when the index is built, and
+the language server reports it alike.</p>
+</li>
+<li><p><strong><code>objects.inv</code> has no namespaces.</strong> A label is listed under its own name. If several
+namespaces define it, that is the site’s, and the others are listed as
+<code>extdocs:installation</code>. Another project writes <code>site:extdocs:installation</code>, and Sphinx
+finds that as well. One in the unnamed namespace is left out if the site’s own namespace
+has it too, as there is no name for it.</p>
+</li>
+<li><p><strong>The site’s namespace is that of its own documents</strong>, those at the root, if they all have the
+same. Otherwise it is the name of its module. So a project with one namespace lists
+bare names, whatever that is called.</p>
+</li>
+<li><p><strong><code>inv:</code> links find labels of a namespace, not its pages.</strong> <code>inv:extdocs:std:doc#guide</code>
+finds nothing. A path names a page.</p>
+</li>
+<li><p>A rename changes the label in its own namespace, where the new name has to be free, and every
+use without a prefix. It is refused if a use has the prefix in its text, and completion offers
+only the own labels (both #1059).</p>
+</li>
+</ul>
+<p>The view answers for one name at a time. A search that tries several, such as the enclosing
+scopes and then the suffix of an object’s name, has to try them all in one namespace before
+the next. Otherwise an exact match elsewhere would win over a suffix match of its own.</p>
+<h2 id="considered">Considered</h2>
+<ul>
+<li><p><em><code>external/extdocs+/a.html</code>, Bazel’s name.</em> Least work, but an address that Bazel may
+change.</p>
+</li>
+<li><p><em><code>extdocs/a.html</code>.</em> Adding a module could clash with a directory that is there.</p>
+</li>
+<li><p><em>An attribute for the module’s name in paths.</em> Each library of a module would have to
+repeat it, and two modules could choose the same one. It can be added if repositories
+without a module name need support.</p>
+</li>
+<li><p><em>The namespace for pages and files, too.</em> Libraries can share one, so it has no single
+directory to start from, included files and images belong to none, and published addresses
+would change with it.</p>
+</li>
+<li><p><em>The module’s name as the only prefix for names.</em> Local libraries would be treated
+differently from external ones, and renaming a module would break references to its labels.</p>
+</li>
+<li><p><em>A namespace’s own name hiding a listed one of another.</em> Deleting it would silently move
+references to the other.</p>
+</li>
+<li><p><em>The list of types on <code>rinx_library</code>.</em> Uniqueness is a property of the whole site, and one
+clash would be an error for one library and none for another.</p>
+</li>
+<li><p><em><code>/other</code> from the root of the site.</em> A library using it would build in one place only.</p>
+</li>
+<li><p><em>A flag telling the index, the renders and the checks which module’s site they are for.</em>
+Each would have to rename what it reads. One that forgets would fail only in a site of
+another repository, which is rarely built.</p>
+</li>
+<li><p><em>Replacing <code>maindocs:/x</code> by its project path when parsing.</em> The <code>.ast</code> would still have to
+say which module has the root, and messages could not show what the author wrote.</p>
+</li>
+<li><p><em>Project paths in messages.</em> They say which module and which path in it, but no editor or
+terminal can open them.</p>
+</li>
+<li><p><em>Names unique across the whole site, without prefixes.</em> A label defined both here and in an
+included module would break references in files the site’s author does not own.</p>
+</li>
+<li><p><em>Requiring <code>deps</code> for links.</em> Documentation links in both directions, which Bazel
+rejects as a cycle.</p>
+</li>
+</ul>
+<h2 id="consequences">Consequences</h2>
+<ul>
+<li><p>The command line of a parse names each file the library of another module reads, as none lies
+at its project path. Adding one parses the library again, which a new input does anyway.</p>
+</li>
+<li><p>A path such as <code>img:/a.png</code> from a directory <code>img:</code> is now read as one of a module. So is
+an autolink in Markdown whose scheme is followed by one slash, such as <code>&lt;tel:/12&gt;</code>, which
+was an address. <code>url_schemes</code> under <code>[myst]</code> keeps it one.</p>
+</li>
+<li><p>Only a Bazel build has modules. In a project the language server knows no build of, such as
+a Sphinx project, <code>_external/</code> and <code>external/</code> are directories like any other, and a path
+that names a module is refused (<code>SiteModule::NoBuild</code>).</p>
+</li>
+<li><p>The manifest for the language server has version 3: paths are project paths, and it locates
+each file that lies elsewhere. The server reads other repositories in the output base, as
+a build removes those it does not need from the execution root.</p>
+</li>
+</ul>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="056-warnings-report.html">&larr; 56. A report of all warnings</a>
+        
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>
