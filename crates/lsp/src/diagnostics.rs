@@ -14,7 +14,7 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
 
 use lsp_types::{CodeDescription, NumberOrString, Range, Uri};
-use rinx_analyzer::assets_above_root;
+use rinx_analyzer::refused_assets;
 use rinx_ast::{
     Diagnostic, DiagnosticCode, Document, SourceFormat, SourceMap, Span, retain_reportable,
     section_slug,
@@ -118,6 +118,7 @@ pub fn parse_source(
     ) = parse_configured(uri, doc_path, source_root, settings, open, |name, ctx| {
         rinx_parser::parse(name, &text, ctx)
     });
+    document.site_module.clone_from(&settings.site_module);
     // What `rinx parse` adds to the parser's own warnings, so the two agree.
     let duplicates = rinx_analyzer::report_duplicate_definitions(&document, &source_map);
     document.diagnostics.extend(duplicates);
@@ -128,8 +129,12 @@ pub fn parse_source(
         .unwrap_or_default();
     // A document of no project has no source root to lead out of.
     if let Some(source_root) = source_root {
-        undeclared.extend(assets_above_root(&document, &|above| {
-            settings.limit.file_at(above.path(), source_root).is_some()
+        undeclared.extend(refused_assets(&document, &|refused| {
+            refused.names_unknown_module()
+                || settings
+                    .limit
+                    .file_at(refused.path(), source_root)
+                    .is_some()
         }));
     }
     ParsedSource {
@@ -178,7 +183,8 @@ fn parse_configured<T>(
     let (parsed, mut reads) = if let Some(path) = file_path(uri) {
         let files = WorkspaceFiles::for_document(&path, source_root, open)
             .limited_to(&settings.limit)
-            .restricted_to(settings.parse_data.as_ref());
+            .restricted_to(settings.parse_data.as_ref())
+            .in_site_of(&settings.site_module);
         let name = doc_path.map_or_else(|| path.to_string_lossy(), Cow::Borrowed);
         let ctx = configured(
             ParseCtx::new(settings.domain, &files),

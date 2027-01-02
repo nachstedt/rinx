@@ -6,8 +6,8 @@ rinx worker binary and propagates them via RinxInfo.
 """
 
 load("//:providers.bzl", "RinxInfo")
-load("//rules:lsp_manifest.bzl", "lsp_document", "lsp_file", "lsp_label", "lsp_relocated_files")
-load("//rules:project_path.bzl", "path_in_project", "project_of", "project_root", "relocated_args", "relocated_files", "shown_path_args")
+load("//rules:lsp_manifest.bzl", "lsp_document", "lsp_file", "lsp_label", "lsp_path", "lsp_relocated_files")
+load("//rules:project_path.bzl", "declare_file", "main_module_args", "parsed_path", "project_of", "project_root", "relocated_args", "relocated_files", "shown_path_args")
 
 def _stem(src):
     """The file name of a document without its suffix, whichever that is.
@@ -17,7 +17,7 @@ def _stem(src):
     """
     return src.basename.removesuffix("." + src.extension)
 
-def _refuse_two_formats(label, root, srcs):
+def _refuse_two_formats(label, srcs):
     """Fails where two of `srcs` differ in nothing but their suffix.
 
     A page's address has no suffix, so both would be the same page. Bazel would
@@ -25,7 +25,7 @@ def _refuse_two_formats(label, root, srcs):
     """
     seen = {}
     for src in srcs:
-        path = root + src.path
+        path = parsed_path(src)
         page = path.removesuffix("." + src.file.extension)
         if page in seen:
             fail("%s: '%s' and '%s' would both become the page '%s.html'. Rename or remove one of them." %
@@ -35,18 +35,18 @@ def _refuse_two_formats(label, root, srcs):
 def _rinx_library_impl(ctx):
     worker = ctx.executable._worker
 
-    # Every file is named from the root of this library's own repository.
-    # `root` is where that is for the parser, whichever site is built.
+    # Every file is named from the root of its own repository, which is most
+    # often this library's.
     project = project_of(ctx.label, ctx.attr.module_name)
-    root = project_root(project)
 
     def declared(files):
-        return [struct(file = file, path = path_in_project(ctx.label, project, file)) for file in files]
+        return [declare_file(ctx.label, project, file) for file in files]
 
     srcs = declared(ctx.files.srcs)
     parse_data = declared(ctx.files.parse_data)
     images = declared(ctx.files.images)
     downloads = declared(ctx.files.downloads)
+    files = srcs + parse_data + images + downloads
 
     # The entity schema is the vocabulary the *parser* works from: without it,
     # a `.. req::` is an unknown directive rather than an entity. It therefore
@@ -103,20 +103,22 @@ def _rinx_library_impl(ctx):
     # Where the parser finds what does not lie at its project path. The schema
     # is among them because the paths in its `[import_keys]` are relative to it.
     # The prolog and the epilog are named in diagnostics.
+    spliced = declared(schema_inputs + splice_inputs)
     parse_file_args = relocated_args(
         ctx,
         "--parse-file",
-        relocated_files(root, parse_data + declared(schema_inputs + splice_inputs)),
+        relocated_files(parse_data + spliced),
     )
-    shown_args = shown_path_args(ctx, [(root, project)])
-    image_args = relocated_args(ctx, "--image", relocated_files(root, images))
+    projects = {it: None for it in [project] + [file.project for file in files + spliced]}
+    shown_args = shown_path_args(ctx, [(project_root(it), it) for it in projects])
+    image_args = relocated_args(ctx, "--image", relocated_files(images))
 
     documents = []
     doctest_plans = []
     parse_warnings = []
 
     # With their suffixes, which say what format each document is in.
-    local_doc_names = [root + src.path for src in srcs]
+    local_doc_names = [parsed_path(src) for src in srcs]
 
     allowed_doc_names_list = list(local_doc_names)
     for dep in ctx.attr.deps:
@@ -125,11 +127,11 @@ def _rinx_library_impl(ctx):
     allowed_doc_names = depset(allowed_doc_names_list)
 
     # A toctree error may name a document of a library in `deps`.
-    toctree_projects = {project: None}
+    toctree_projects = dict(projects)
     for dep in ctx.attr.deps:
-        toctree_projects[dep[RinxInfo].project] = None
+        toctree_projects.update([(it, None) for it in dep[RinxInfo].direct_projects])
     toctree_shown_args = shown_path_args(ctx, [(project_root(it), it) for it in toctree_projects])
-    _refuse_two_formats(ctx.label, root, srcs)
+    _refuse_two_formats(ctx.label, srcs)
 
     for declared_src in srcs:
         src = declared_src.file
@@ -146,7 +148,7 @@ def _rinx_library_impl(ctx):
         # By this the worker names a document as the rules do in `--doc-path`
         # and `--allowed`. Not among the arguments all documents share, or
         # adding a document would parse the others again.
-        src_args = relocated_args(ctx, "--parse-file", relocated_files(root, [declared_src]))
+        src_args = relocated_args(ctx, "--parse-file", relocated_files([declared_src]))
 
         ctx.actions.run(
             executable = worker,
@@ -156,7 +158,7 @@ def _rinx_library_impl(ctx):
                 "--output", ast_raw.path,
                 "--warnings-sidecar", warnings_out.path,
                 "--default-domain", ctx.attr.default_domain,
-            ] + schema_args + diagram_args + jinja_args + default_role_args + splice_args + parse_config_args + [src_args, parse_file_args, shown_args],
+            ] + main_module_args(project) + schema_args + diagram_args + jinja_args + default_role_args + splice_args + parse_config_args + [src_args, parse_file_args, shown_args],
             # `parse_data` files join the parse action's inputs because the
             # parser genuinely reads them: `.. csv-table::`'s `:file:`, and the
             # sources `.. include::`/`.. literalinclude::`/`.. uml::` splice
@@ -253,7 +255,7 @@ def _rinx_library_impl(ctx):
             progress_message = "Embedding assets for %s" % src.short_path,
         )
         documents.append(struct(
-            project = project,
+            project = declared_src.project,
             path = declared_src.path.removesuffix("." + src.extension),
             ast = ast_out,
             embeds = embeds_out,
@@ -265,15 +267,14 @@ def _rinx_library_impl(ctx):
     # rather than in the site, because only the library sees its attributes;
     # a string, because a depset's elements must be hashable.
     #
-    # Paths are from the root of the library's repository; the site puts before
-    # them where that is in it (`lsp_libraries_in_site`).
+    # A path is from the root of its file's repository; the site puts before it
+    # where that is in it (`lsp_libraries_in_site`).
     lsp_library = json.encode(struct(
-        project = project,
         label = lsp_label(ctx.label),
         srcs = [lsp_document(src) for src in srcs],
-        parse_data = [declared_file.path for declared_file in parse_data],
-        images = [image.path for image in images],
-        downloads = [download.path for download in downloads],
+        parse_data = [lsp_path(data) for data in parse_data],
+        images = [lsp_path(image) for image in images],
+        downloads = [lsp_path(download) for download in downloads],
         relocated = lsp_relocated_files(parse_data + images + downloads),
         deps = [lsp_label(dep.label) for dep in ctx.attr.deps],
         default_domain = ctx.attr.default_domain,
@@ -297,18 +298,18 @@ def _rinx_library_impl(ctx):
         DefaultInfo(files = depset([document.ast for document in documents])),
         OutputGroupInfo(doctest_plans = depset(doctest_plans)),
         RinxInfo(
-            project = project,
-            projects = depset([project], transitive = [info.projects for info in dep_infos]),
+            direct_projects = projects.keys(),
+            projects = depset(projects.keys(), transitive = [info.projects for info in dep_infos]),
             documents = depset(documents, transitive = [info.documents for info in dep_infos]),
             direct_doc_names = local_doc_names,
             images = depset(
-                [struct(project = project, path = image.path, file = image.file) for image in images],
+                images,
                 transitive = [info.images for info in dep_infos],
             ),
             # No action of this library reads them: a download is served, not
             # parsed, rendered or embedded, so it only rides to the site.
             downloads = depset(
-                [struct(project = project, path = download.path, file = download.file) for download in downloads],
+                downloads,
                 transitive = [info.downloads for info in dep_infos],
             ),
             parse_warnings = depset(
@@ -339,15 +340,15 @@ rinx_library = rule(
         ),
         "parse_data": attr.label_list(
             allow_files = True,
-            doc = "Files this library's documents read *at parse time*: the data behind `.. csv-table::`'s `:file:` option, and the sources spliced in by `.. include::`, `.. literalinclude::` and `.. uml::`. Paths in the document resolve relative to the file the directive was written in (the document, or an including fragment), or to the source root with a leading `/`; declaring the file here is what puts it in the parse action's sandbox. A file a rule generates is named by its path in the workspace too, as if it lay beside its source. A document included this way must NOT also appear in `srcs` — that would additionally publish it as a page of its own.",
+            doc = "Files this library's documents read *at parse time*: the data behind `.. csv-table::`'s `:file:` option, and the sources spliced in by `.. include::`, `.. literalinclude::` and `.. uml::`. Paths in the document resolve relative to the file the directive was written in (the document, or an including fragment), or to the source root with a leading `/`, or to that of another module (`extdocs:/data.csv`); declaring the file here is what puts it in the parse action's sandbox. A file a rule generates is named by its path in the workspace too, as if it lay beside its source. A document included this way must NOT also appear in `srcs` — that would additionally publish it as a page of its own.",
         ),
         "images": attr.label_list(
             allow_files = True,
-            doc = "Image files this library's documents show via `.. image::`/`.. figure::`. Paths in the document resolve relative to the document itself, or to the source root with a leading `/`. Declaring the file here is what gets it bundled into the site's `_images/` directory and, for a `:loading: embed` image, into the build action that inlines it; an undeclared image fails the site's image validation.",
+            doc = "Image files this library's documents show via `.. image::`/`.. figure::`. Paths in the document resolve relative to the document itself, or to the source root with a leading `/`, or to that of another module (`extdocs:/file`). Declaring the file here is what gets it bundled into the site's `_images/` directory and, for a `:loading: embed` image, into the build action that inlines it; an undeclared image fails the site's image validation.",
         ),
         "downloads": attr.label_list(
             allow_files = True,
-            doc = "Files this library's documents link with the `:download:` role, or in Markdown with `[text](file)` or `<path:file>`. Paths in the document resolve relative to the document itself, or to the source root with a leading `/`. Declaring the file here is what copies it into the site's `_downloads/` directory, at its source-root-relative path; an undeclared one fails the site's asset validation. No parse or render action takes these as inputs, so editing a downloadable file re-renders no page.",
+            doc = "Files this library's documents link with the `:download:` role, or in Markdown with `[text](file)` or `<path:file>`. Paths in the document resolve relative to the document itself, or to the source root with a leading `/`, or to that of another module (`extdocs:/file`). Declaring the file here is what copies it into the site's `_downloads/` directory, at its source-root-relative path; an undeclared one fails the site's asset validation. No parse or render action takes these as inputs, so editing a downloadable file re-renders no page.",
         ),
         "deps": attr.label_list(
             providers = [RinxInfo],

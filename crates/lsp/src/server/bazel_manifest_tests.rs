@@ -6,6 +6,8 @@
 use super::bazel_manifests::{
     BAZEL_MANIFESTS_CHANGED_METHOD, BAZEL_MANIFESTS_METHOD, ManifestSource,
 };
+use lsp_types::{GotoDefinitionResponse, Position};
+
 use super::test_support::*;
 
 /// A schema declaring the `req` entity type.
@@ -441,10 +443,10 @@ fn test_a_generated_document_is_named_and_read_from_its_workspace_path() {
 fn test_a_site_with_a_library_of_another_module_is_read_as_it_is_built() {
     // Given the document `guide/a.rst` of `extdocs`, whose paths start in its
     // own repository, and a page here linking to it
-    let theirs = "A\n=\n\n.. _theirs:\n\nPart\n----\n\n:doc:`/b` :doc:`../b` :doc:`/index`\n\n\
-                  .. image:: /a.png\n\n.. image:: ../ours.png\n\n.. include:: /part.rst\n";
-    let index = "Home\n====\n\n:ref:`theirs` :ref:`lost`\n\n.. toctree::\n\n   \
-                 /_external/extdocs/guide/a\n";
+    let theirs = "A\n=\n\n.. _theirs:\n\nPart\n----\n\n:doc:`/b` :doc:`extdocs:/b` :doc:`/index` \
+                  :doc:`maindocs:/index`\n\n.. image:: /a.png\n\n.. image:: ../ours.png\n\n.. include:: extdocs:/part.rst\n";
+    let index = "Home\n====\n\n:ref:`theirs` :ref:`lost` :doc:`extdocs:/b` :doc:`typo:/b`\n\n\
+                 .. toctree::\n\n   extdocs:/guide/a\n   /_external/extdocs/b\n";
     let located = |path: &str| {
         serde_json::json!({
             "source": format!("../extdocs+/{path}"), "path": format!("_external/extdocs/{path}"),
@@ -459,12 +461,16 @@ fn test_a_site_with_a_library_of_another_module_is_read_as_it_is_built() {
     });
     let ours = serde_json::json!({
         "images": ["ours.png"],
-        "allowed_docs": ["index.rst", "_external/extdocs/guide/a.rst"],
+        "allowed_docs": [
+            "index.rst", "_external/extdocs/guide/a.rst", "_external/extdocs/b.rst",
+        ],
     });
     let libraries = vec![
         library("//:docs", &["index.rst"], &ours),
         library("@@extdocs+//:docs", &[], &extdocs),
     ];
+    let manifest = manifest("//:site", libraries)
+        .replace("\"config\"", "\"module\": \"maindocs\", \"config\"");
     let workspace = bazel_workspace(
         "bazel_another_module",
         &[
@@ -472,7 +478,7 @@ fn test_a_site_with_a_library_of_another_module_is_read_as_it_is_built() {
             ("external/extdocs+/guide/a.rst", theirs),
             ("external/extdocs+/b.rst", "B\n=\n\n:doc:`guide/a`\n"),
             ("external/extdocs+/part.rst", "Part.\n"),
-            ("site.lsp_manifest.json", &manifest("//:site", libraries)),
+            ("site.lsp_manifest.json", &manifest),
         ],
     );
     let mut state = granted(&workspace);
@@ -484,10 +490,41 @@ fn test_a_site_with_a_library_of_another_module_is_read_as_it_is_built() {
     let rendered = render_all(&mut state);
     let codes = |file: &str| workspace.codes_for(&rendered, file).expect("a report");
 
-    // Then — what leads nowhere is the label nobody defines, the page that only
-    // this repository has, and the picture that only this one declares
-    assert_eq!(codes("index.rst"), ["link.broken-ref"]);
+    // Then — what leads nowhere is the label nobody defines, the module nobody
+    // has, the path not to be written so, the page that only this repository has,
+    // and the picture that only this one declares
+    assert_eq!(
+        codes("index.rst"),
+        [
+            "link.broken-ref",
+            "link.broken-doc",
+            "toctree.missing-document",
+            "toctree.undeclared-dependency"
+        ]
+    );
     assert_eq!(codes(their_file), ["link.broken-doc", "image.undeclared"]);
+
+    // When — asking where a path into either module leads
+    let mut leads_to = |file: &str, text: &str, reference: &str| {
+        let line = text.lines().position(|line| line.contains(reference));
+        let line = line.expect("the reference is written");
+        let column = text.lines().nth(line).unwrap().find(reference).unwrap() + 2;
+        let place = Position::new(line.try_into().unwrap(), column.try_into().unwrap());
+        state.definition(&workspace.uri(file), place)
+    };
+
+    // Then
+    for (file, text, reference, expected) in [
+        ("index.rst", index, "extdocs:/b", "external/extdocs+/b.rst"),
+        ("index.rst", index, "extdocs:/guide/a", their_file),
+        (their_file, theirs, "extdocs:/b", "external/extdocs+/b.rst"),
+        (their_file, theirs, "maindocs:/index", "index.rst"),
+    ] {
+        let Some(GotoDefinitionResponse::Scalar(found)) = leads_to(file, text, reference) else {
+            panic!("{reference} in {file} leads to one place");
+        };
+        assert_eq!(found.uri, workspace.uri(expected), "{reference} in {file}");
+    }
 }
 
 #[test]

@@ -2,7 +2,7 @@
 
 use super::*;
 use rinx_ast::{AdmonitionKind, AssetUri, Figure, SubstitutionDefinition};
-use test_support::{document, image, span_on};
+use test_support::{document, image, placed, span_on};
 
 #[test]
 fn test_image_paths_resolve_against_the_document() {
@@ -16,7 +16,7 @@ fn test_image_paths_resolve_against_the_document() {
     );
 
     // When
-    let paths = image_paths(&doc);
+    let paths = placed(image_paths(&doc));
 
     // Then
     assert_eq!(
@@ -60,7 +60,7 @@ fn test_image_paths_find_a_figure_and_a_substitution_image() {
     );
 
     // When
-    let paths = image_paths(&doc);
+    let paths = placed(image_paths(&doc));
 
     // Then — the definition's own line stands in for the image's
     assert_eq!(
@@ -100,7 +100,7 @@ fn test_image_paths_find_an_image_in_a_text_at_any_depth() {
     );
 
     // When
-    let paths = image_paths(&doc);
+    let paths = placed(image_paths(&doc));
 
     // Then
     let a = Ok(PathBuf::from("guide/a.png"));
@@ -118,7 +118,7 @@ fn test_image_paths_find_a_substituted_image_once_where_it_is_defined() {
     let doc = rinx_parser::parse("page.rst", source, &ctx).document;
 
     // When
-    let paths = image_paths(&doc);
+    let paths = placed(image_paths(&doc));
 
     // Then
     let [(path, Some(span))] = paths.as_slice() else {

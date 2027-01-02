@@ -107,7 +107,11 @@ impl Walk<'_> {
         else {
             return Vec::new();
         };
-        let (targets, _) = expand_toctree(&toctree.toctree, doc_path, self.universe);
+        let (targets, _) = expand_toctree(
+            &toctree.toctree,
+            self.index.written_in(doc_path),
+            self.universe,
+        );
         targets
             .into_iter()
             .filter_map(|target| match target {

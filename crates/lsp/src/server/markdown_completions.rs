@@ -12,7 +12,7 @@ use rinx_ast::{
 };
 use rinx_parser::{MystConfig, PrefixParse, front_matter_lines};
 
-use super::completions::files_in;
+use super::completions::NameableFiles;
 use super::projects::ProjectId;
 use super::state::ServerState;
 use crate::completion::{
@@ -228,7 +228,7 @@ impl ServerState {
     ) -> Option<Items> {
         let style = self.completion;
         let project = self.projects.get_mut(&place.project)?;
-        let (repository, path) = project.model().in_repository(place.doc_path);
+        let nameable = NameableFiles::of(project.model(), place.doc_path);
         let settings = project.model().parse_settings(Some(place.doc_path));
         let (domain, schema) = (settings.domain, Arc::clone(&settings.schema));
         let vocabulary = DirectiveVocabulary {
@@ -236,7 +236,7 @@ impl ServerState {
             schema: &schema,
             index: project.project_index(),
             format: SourceFormat::Markdown,
-            files: &|directory| files_in(&repository, path, directory),
+            files: &|directory| nameable.in_directory(directory),
         };
         let at = |index: usize| (place.range)(&(index..index)).start;
         let (mut items, incomplete) = directive_items(context, &vocabulary, &at, style);
@@ -303,10 +303,13 @@ impl ServerState {
         link: ProbedLink,
     ) -> Option<Items> {
         let model = self.projects.get(&place.project)?.model();
-        let (repository, path) = model.in_repository(place.doc_path);
+        let nameable = NameableFiles::of(model, place.doc_path);
+        let site_module = model
+            .parse_settings(Some(place.doc_path))
+            .site_module
+            .clone();
         let files = |typed: &str, range| {
-            let list =
-                |directory: &str| files_in(&repository, path, &directory.replace("%20", " "));
+            let list = |directory: &str| nameable.in_directory(&directory.replace("%20", " "));
             file_items(typed, range, &list)
         };
         let (mut items, incomplete) = match (link, context.destination()?) {
@@ -344,7 +347,8 @@ impl ServerState {
                 let (mut items, incomplete) =
                     self.targets_of(place.uri, place.project, node, &typed, range)?;
                 if takes_files {
-                    let named = |label: &str| resolve_from_document(label, place.doc_path);
+                    let written_in = site_module.written_in(place.doc_path);
+                    let named = |label: &str| resolve_from_document(label, written_in);
                     let documents: std::collections::BTreeSet<_> =
                         items.iter().map(|item| named(&item.label)).collect();
                     let mut files = files(&typed, range);

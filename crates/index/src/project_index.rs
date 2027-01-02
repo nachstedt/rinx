@@ -6,7 +6,8 @@ use crate::{
     NumrefTarget, TermLocation,
 };
 use rinx_ast::{
-    AttributeValue, EntityId, ObjectName, ObjectType, SectnumOptions, TargetName, TermName,
+    AttributeValue, EntityId, ObjectName, ObjectType, SectnumOptions, SiteModule, TargetName,
+    TermName, WrittenIn, module_root,
 };
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
@@ -119,6 +120,10 @@ pub struct ProjectIndex {
     /// is set once the index is built, and never merged.
     #[serde(default, skip_serializing_if = "BTreeSet::is_empty")]
     pub linked_files: BTreeSet<String>,
+    /// The module whose files are at the source root, as every document says
+    /// ([`Document::site_module`](rinx_ast::Document::site_module)).
+    #[serde(default, skip_serializing_if = "SiteModule::is_unnamed")]
+    pub site_module: SiteModule,
     /// Where each glossary term is defined, by its name as its glossary
     /// spells it: Sphinx's inventory, general index and first lookup keep the
     /// case. A `:term:` may be written in another, so look one up through
@@ -317,6 +322,24 @@ impl ProjectIndex {
         )
     }
 
+    /// What decides where a path written in the document at `doc_path` starts.
+    #[must_use]
+    pub fn written_in<'a>(&'a self, doc_path: &'a str) -> WrittenIn<'a> {
+        self.site_module.written_in(doc_path)
+    }
+
+    /// Whether the site has a page or a linked file of the module `name`, whose own
+    /// files are not at the source root.
+    #[must_use]
+    pub fn has_module(&self, name: &str) -> bool {
+        let root = module_root(name);
+        let has_one = |paths: &BTreeSet<String>| {
+            let first = paths.range(root.clone()..).next();
+            first.is_some_and(|path| path.starts_with(&root))
+        };
+        has_one(&self.documents) || has_one(&self.linked_files)
+    }
+
     /// The document at `doc_path`, its path with its suffix, borrowed from
     /// the index, or `None` when this site has no such document.
     #[must_use]
@@ -465,6 +488,9 @@ impl ProjectIndex {
         // Accumulates like `genindex_entries`; applying it is a later phase's
         // job, not this merge's.
         self.entity_updates.extend(other.entity_updates);
+        if !other.site_module.is_unnamed() {
+            self.site_module = other.site_module;
+        }
         // root_documents, page_order, section_numbers, element_numbers,
         // entity_backlinks, entity_update_history and title_headings are built globally
         // from the whole graph, so they are recomputed rather than merged;
@@ -512,7 +538,7 @@ impl ProjectIndex {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use rinx_ast::{CObjectType, Domain, PyObjectType};
+    use rinx_ast::{CObjectType, Domain, ModuleName, PyObjectType};
 
     /// Looks up a domain object by the pre-refactor flat `"domain:objtype:name"`
     /// key shape (e.g. `"py:function:greet"`), so test expectations can stay
@@ -531,6 +557,37 @@ mod tests {
             .domain_objects
             .get(&ObjectName::new(name))?
             .get(&object_type)
+    }
+
+    #[test]
+    fn test_has_module_looks_at_pages_and_linked_files() {
+        // Given
+        let mut index = ProjectIndex::default();
+        for doc in ["a.rst", "_external/b/a.rst"] {
+            index.documents.insert(doc.to_string());
+        }
+        index.linked_files.insert("_external/c/a.csv".to_string());
+
+        // When / Then
+        assert!(index.has_module("b"));
+        assert!(index.has_module("c"));
+        assert!(!index.has_module("a"));
+    }
+
+    #[test]
+    fn test_written_in_knows_the_module_at_the_source_root() {
+        // Given
+        let index = ProjectIndex {
+            site_module: ModuleName::new("maindocs").ok().into(),
+            ..ProjectIndex::default()
+        };
+
+        // When
+        let written_in = index.written_in("_external/extdocs/a.rst");
+
+        // Then
+        assert_eq!(written_in.doc_path(), "_external/extdocs/a.rst");
+        assert_eq!(written_in.site_module(), Some("maindocs"));
     }
 
     /// An index with the target `name`, defined in `doc_path` with `anchor`, and

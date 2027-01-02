@@ -19,6 +19,12 @@ module(
 
 # ── Rust toolchain and crates ─────────────────────────────────────────────────
 
+# The name of the module that a user's build starts from, which only a
+# repository rule can find out (`rules/main_module.bzl`).
+main_module = use_repo_rule("//rules:main_module.bzl", "main_module")
+
+main_module(name = "rinx_main_module")
+
 bazel_dep(name = "rules_rs", version = "0.2.1")
 
 # Declares the Rust version rinx needs (`rust-version` in Cargo.toml) without

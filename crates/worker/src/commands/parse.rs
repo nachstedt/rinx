@@ -16,7 +16,7 @@ use super::parse_inputs::{
     splices_from_args,
 };
 use super::relocated_files::RelocatedFiles;
-use super::shown_paths::{ShownPaths, paths_below};
+use super::shown_paths::{ShownPaths, paths_in_modules};
 
 /// Whether the library a document belongs to opted in to diagrams.
 ///
@@ -54,9 +54,9 @@ pub(super) struct ParsedDocument {
     /// An `error:` line for each diagram of a library without diagrams. Any
     /// fails the build.
     pub disabled_diagrams: Vec<String>,
-    /// An `error:` line for each picture and download above the source root.
+    /// An `error:` line for each picture and download whose path no build follows.
     /// Any fails the build.
-    pub assets_above_root: Vec<String>,
+    pub refused_assets: Vec<String>,
 }
 
 /// `parse_files` is injected rather than built here so this stays the pure,
@@ -84,15 +84,15 @@ pub(super) fn process_parse(
     // phase has.
     let duplicates = rinx_analyzer::report_duplicate_definitions(&doc, &source_map);
     doc.diagnostics.extend(duplicates);
-    let root = ast::repository_root(path);
     for diagnostic in &mut doc.diagnostics {
-        let files = paths_below(root, &diagnostic.message);
+        let files = paths_in_modules(&diagnostic.message);
         diagnostic.files = files.into_iter().map(str::to_string).collect();
     }
     // Stamped here rather than inside the parser: it identifies the *build's*
     // schema, and only the worker knows which file that came from. The index
     // phase compares it against its own.
     doc.entity_schema_hash = inputs.schema_hash();
+    doc.site_module = inputs.files.site_module().cloned().into();
     // The document's own `.. noqa:` comments decide what is worth showing.
     let origin = WarningOrigin::new(path, &doc.source_files, shown);
     let warnings = ast::retain_reportable(&doc.diagnostics, &doc.suppressions)
@@ -110,13 +110,13 @@ pub(super) fn process_parse(
         DiagramSupport::Enabled => Vec::new(),
         DiagramSupport::Disabled => errors(rinx_analyzer::disabled_diagrams(&doc)),
     };
-    let assets_above_root = errors(rinx_analyzer::assets_above_root(&doc, &|_| false));
+    let refused_assets = errors(rinx_analyzer::refused_assets(&doc, &|_| false));
     doc.diagnostics.clear();
     Ok(ParsedDocument {
         json: serde_json::to_string(&doc).context("Serialization error")?,
         warnings,
         disabled_diagrams,
-        assets_above_root,
+        refused_assets,
     })
 }
 
@@ -187,6 +187,17 @@ fn dump_rendered_source(args: &[String], rst: &str, inputs: &ParseInputs<'_>) ->
     fs::write(&path, rendered).with_context(|| format!("Error writing '{path}'"))
 }
 
+/// The module that `--site-module` says has its files at the source root.
+///
+/// # Errors
+///
+/// Fails for a name that no module can have.
+pub(super) fn site_module_from_args(args: &[String]) -> Result<Option<ast::ModuleName>> {
+    flag_value_opt(args, "--site-module")
+        .map(|name| ast::ModuleName::new(&name).context("Invalid --site-module"))
+        .transpose()
+}
+
 pub(crate) fn cmd_parse(args: &[String]) -> Result<()> {
     let input = flag_value(args, "--input")?;
     let output = flag_value(args, "--output")?;
@@ -205,7 +216,8 @@ pub(crate) fn cmd_parse(args: &[String]) -> Result<()> {
     let jinja = jinja_from_args(args)?;
     let default_role = default_role_from_args(args, &schema)?;
     let splices = splices_from_args(args, &relocated)?;
-    let parse_files = DocumentRelativeFiles::for_document(&doc_path, relocated);
+    let parse_files = DocumentRelativeFiles::for_document(&doc_path, relocated)
+        .in_site_of(site_module_from_args(args)?);
     let config = parser_config_from_args(args)?;
     let inputs = ParseInputs {
         default_domain,
@@ -226,8 +238,8 @@ pub(crate) fn cmd_parse(args: &[String]) -> Result<()> {
     refuse(&shown_path, &parsed.disabled_diagrams, DISABLED_DIAGRAMS)?;
     refuse(
         &shown_path,
-        &parsed.assets_above_root,
-        "image(s) or download(s) above the source root",
+        &parsed.refused_assets,
+        "image(s) or download(s) whose path the build does not follow",
     )?;
 
     // A file that could not be read means a whole table or section is missing
@@ -238,7 +250,7 @@ pub(crate) fn cmd_parse(args: &[String]) -> Result<()> {
     let failures = parse_files.failures();
     if !failures.is_empty() {
         for failure in &failures {
-            let files = paths_below(ast::repository_root(&doc_path), failure);
+            let files = paths_in_modules(failure);
             let failure = shown.in_message(failure, &files);
             eprintln!("error: {shown_path}: {failure}");
         }
@@ -372,7 +384,7 @@ mod tests {
         let parsed = parse_with_diagrams(rst, DiagramSupport::Disabled).unwrap();
 
         // Then
-        let errors = &parsed.assets_above_root;
+        let errors = &parsed.refused_assets;
         assert_eq!(errors.len(), 2, "{errors:?}");
         for (error, parts) in errors.iter().zip([
             ["index.rst:3", " image.above-source-root: ", "'../logo.png'"],

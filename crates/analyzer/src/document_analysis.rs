@@ -50,7 +50,8 @@ impl DocumentAnalysis {
     /// does not need: no build phase reads a site.
     #[must_use]
     pub fn of(doc: &Document, source_map: Option<&SourceMap>) -> Self {
-        let (index, sites) = analyze_with_sites(doc, source_map);
+        let (mut index, sites) = analyze_with_sites(doc, source_map);
+        index.site_module.clone_from(&doc.site_module);
         Self {
             index,
             orphan: doc.metadata.contains_key(ORPHAN_FIELD),

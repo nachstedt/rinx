@@ -9,7 +9,9 @@ rinx_library(
     images = ["guide/a.svg"],
     parse_data = ["@assets//:rows.csv"],
     deps = [
+        "//cross",
         "@renamed//:docs",
+        "@renamed//cross",
         "@renamed//foreign",
     ],
 )

@@ -78,7 +78,7 @@ fn test_undeclared_assets_does_not_take_an_image_for_a_download() {
 }
 
 #[test]
-fn test_assets_above_root_reports_each_at_its_construct_and_nothing_else_does() {
+fn test_refused_assets_reports_each_at_its_construct_and_nothing_else_does() {
     // Given — a picture and a download above, whose namesakes the site bundles
     let doc = document(
         "guide/intro.rst",
@@ -94,7 +94,7 @@ fn test_assets_above_root_reports_each_at_its_construct_and_nothing_else_does() 
     };
 
     // When
-    let found = assets_above_root(&doc, &|_| false);
+    let found = refused_assets(&doc, &|_| false);
 
     // Then
     assert_eq!(
@@ -113,7 +113,7 @@ fn test_assets_above_root_reports_each_at_its_construct_and_nothing_else_does() 
 }
 
 #[test]
-fn test_assets_above_root_leaves_out_what_the_build_reaches() {
+fn test_refused_assets_leaves_out_what_the_build_reaches() {
     // Given — pages one folder below the root of their build
     let doc = document(
         "index.rst",
@@ -124,10 +124,66 @@ fn test_assets_above_root_leaves_out_what_the_build_reaches() {
     );
 
     // When
-    let found = assets_above_root(&doc, &|above| above.path() == Path::new("../a.csv"));
+    let found = refused_assets(&doc, &|above| above.path() == Path::new("../a.csv"));
 
     // Then
     assert_eq!(lines(&found), [2]);
+}
+
+#[test]
+fn test_undeclared_assets_call_a_file_of_a_module_as_it_is_written() {
+    // Given
+    let doc = document(
+        "index.rst",
+        vec![
+            Node::directive(Directive::Image(Box::new(image("extdocs:/a.png", 1)))),
+            Node::directive(Directive::Image(Box::new(image("extdocs:/b.png", 2)))),
+            Node::paragraph(vec![download("typo:/a.csv", 3)]),
+        ],
+    );
+    let bundled = Bundled {
+        images: vec!["_external/extdocs/a.png"],
+        downloads: Vec::new(),
+    };
+
+    // When
+    let found = undeclared_assets(&doc, &bundled);
+
+    // Then
+    assert_eq!(lines(&found), [2, 3]);
+    assert!(found[0].message.starts_with("image extdocs:/b.png was not"));
+    assert!(found[0].message.ends_with("images attribute"));
+    assert!(found[0].files.is_empty());
+    assert!(found[1].message.contains("no downloads of a module 'typo'"));
+}
+
+#[test]
+fn test_refused_assets_tell_how_to_name_a_file_of_a_module() {
+    // Given
+    let doc = document(
+        "index.md",
+        vec![
+            Node::directive(Directive::Image(Box::new(image(
+                "/_external/extdocs/a.png",
+                1,
+            )))),
+            Node::paragraph(vec![download("external/extdocs+/a.csv", 2)]),
+        ],
+    );
+
+    // When — whatever else the project reaches
+    let found = refused_assets(&doc, &|_| true);
+
+    // Then
+    assert_eq!(
+        codes(&found),
+        [
+            DiagnosticCode::ImageUndeclared,
+            DiagnosticCode::DownloadUndeclared
+        ]
+    );
+    assert!(found[0].message.ends_with("write 'extdocs:/a.png'"));
+    assert!(found[1].message.ends_with("write 'extdocs:/a.csv'"));
 }
 
 #[test]

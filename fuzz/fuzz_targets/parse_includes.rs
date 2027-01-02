@@ -14,7 +14,7 @@ use std::sync::LazyLock;
 
 use libfuzzer_sys::fuzz_target;
 use read_back::read_back;
-use rinx_ast::{Document, Domain, Node, Span, resolve_from_document};
+use rinx_ast::{Document, Domain, Node, Span, WrittenIn, resolve_from_document};
 use rinx_markdown::normalize;
 use rinx_parser::{LoadedFile, ParseCtx, ParseFileLoader, ParserConfig, load_parser_config, parse};
 
@@ -76,8 +76,9 @@ impl<'t> Files<'t> {
 
 impl ParseFileLoader for Files<'_> {
     fn load(&self, path: &str, relative_to: Option<&str>) -> Result<LoadedFile, String> {
-        let id = resolve_from_document(path, relative_to.unwrap_or(self.path))
-            .map_err(|above| above.to_string())?;
+        let id =
+            resolve_from_document(path, WrittenIn::new(relative_to.unwrap_or(self.path), None))
+                .map_err(|above| above.to_string())?;
         let id = id.to_string_lossy().into_owned();
         let text = self.text(&id).ok_or_else(|| format!("no file '{id}'"))?;
         Ok(LoadedFile {

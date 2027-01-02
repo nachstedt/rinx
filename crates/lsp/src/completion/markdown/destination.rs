@@ -3,7 +3,7 @@
 use std::fmt::Write as _;
 use std::ops::Range;
 
-use rinx_ast::{FragmentedPath, InventoryFilter, MarkdownTarget};
+use rinx_ast::{FragmentedPath, InventoryFilter, MarkdownTarget, ModulePath};
 
 /// How a link writes its destination.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -68,6 +68,10 @@ impl DestinationContext {
                 };
                 return named(kind, scheme);
             }
+        }
+        // `extdocs:/a.md`, which names a page or a file as a path without one does.
+        if ModulePath::parse(typed).is_some() {
+            return named(MarkdownTarget::Path(path()), "");
         }
         match self.form {
             LinkForm::Autolink => typed
@@ -137,6 +141,9 @@ mod tests {
             ("project:#a", LinkForm::Autolink, Some(("#", 9))),
             ("project:a", LinkForm::Autolink, Some(("", 8))),
             ("path:a", LinkForm::Written, Some(("", 5))),
+            ("extdocs:/a", LinkForm::Written, Some(("", 0))),
+            ("extdocs:/a", LinkForm::Autolink, Some(("", 0))),
+            ("https://a", LinkForm::Written, None),
             ("inv:a", LinkForm::Autolink, Some(("inv:#", 4))),
             ("https://a", LinkForm::Written, None),
             ("//a", LinkForm::Written, None),

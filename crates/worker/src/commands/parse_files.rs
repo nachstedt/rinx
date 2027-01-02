@@ -20,9 +20,10 @@
 //! [`DocumentRelativeFiles::failures`] is what lets the `parse` subcommand
 //! turn that into a failed build, the same way a missing diagram image does.
 
-use rinx_ast::AboveSourceRoot;
+use rinx_ast::{ModuleName, ModulePath, RefusedPath, WrittenIn, unknown_module_message};
 use rinx_parser::{self as parser, LoadedFile, ParseFileLoader};
 use std::cell::RefCell;
+use std::fmt::Write as _;
 use std::io::ErrorKind;
 use std::path::Path;
 
@@ -36,8 +37,10 @@ pub(super) struct DocumentRelativeFiles {
     /// out source-root-relative too — the same key `AssetUri::resolve` and the
     /// asset embedder produce.
     doc_path: String,
-    /// The files a rule generated.
+    /// The files a rule generated, and those of another module.
     relocated: RelocatedFiles,
+    /// The module whose files are at the source root.
+    site_module: Option<ModuleName>,
     /// `RefCell` because [`ParseFileLoader::load`] takes `&self` — the parser
     /// only ever borrows the loader immutably, and a parse is single-threaded.
     failures: RefCell<Vec<String>>,
@@ -50,8 +53,22 @@ impl DocumentRelativeFiles {
         Self {
             doc_path: doc_path.to_string(),
             relocated,
+            site_module: None,
             failures: RefCell::new(Vec::new()),
         }
+    }
+
+    /// This loader, in a project with the files of `site_module` at its root.
+    pub(super) fn in_site_of(self, site_module: Option<ModuleName>) -> Self {
+        Self {
+            site_module,
+            ..self
+        }
+    }
+
+    /// The module whose files are at the source root, where that has a name.
+    pub(super) const fn site_module(&self) -> Option<&ModuleName> {
+        self.site_module.as_ref()
     }
 
     /// The messages for every file this loader could not read, in the order
@@ -67,12 +84,13 @@ impl ParseFileLoader for DocumentRelativeFiles {
         // fragment, so a fragment can name its neighbours without knowing
         // which document pulled it in.
         let anchor = relative_to.unwrap_or(&self.doc_path);
-        let resolved = rinx_ast::resolve_from_document(path, anchor).and_then(|resolved| {
+        let written_in = WrittenIn::new(anchor, self.site_module.as_ref());
+        let resolved = rinx_ast::resolve_from_document(path, written_in).and_then(|resolved| {
             // A schema may lie above the source root, and name its neighbours.
             let is_above = resolved.starts_with("..")
                 && !rinx_ast::normalize_path(Path::new(&self.doc_path)).starts_with("..");
             if is_above {
-                return Err(AboveSourceRoot::named_from_above(resolved));
+                return Err(RefusedPath::named_from_above(resolved));
             }
             Ok(resolved)
         });
@@ -85,7 +103,10 @@ impl ParseFileLoader for DocumentRelativeFiles {
         match std::fs::read_to_string(self.relocated.locate(&resolved)) {
             Ok(text) => Ok(LoadedFile { id, text }),
             Err(error) => {
-                let mut message = format!("cannot read '{id}': {error}");
+                // One in a module is called as its author does.
+                let is_in_module = ModulePath::parse(path).is_some();
+                let named = if is_in_module { path } else { &id };
+                let mut message = format!("cannot read '{named}': {error}");
                 // A file that is there but unreadable was declared.
                 if error.kind() == ErrorKind::NotFound {
                     message.push_str(&start_in_an_included_file(path, relative_to));
@@ -93,6 +114,14 @@ impl ParseFileLoader for DocumentRelativeFiles {
                         " — if this is a Bazel build, add the file to the library's parse_data \
                          attribute so it reaches the parse action",
                     );
+                    let has_module = |module: &str| self.relocated.has_module(module);
+                    if let Some(module) = written_in.unknown_module(path, has_module) {
+                        let _ = write!(
+                            message,
+                            "; {}",
+                            unknown_module_message(module, "parse_data")
+                        );
+                    }
                 }
                 self.failures.borrow_mut().push(message.clone());
                 Err(message)
@@ -109,10 +138,10 @@ impl ParseFileLoader for DocumentRelativeFiles {
 /// What to say of `path`, which names no file, when the included file
 /// `written_in` names it: its author may expect it to start beside the page, as
 /// it does in MyST-Parser. Empty for a path of the page itself, and for one from
-/// the source root.
+/// the root of a repository.
 fn start_in_an_included_file(path: &str, written_in: Option<&str>) -> String {
     match written_in {
-        Some(file) if !path.starts_with('/') => {
+        Some(file) if !path.starts_with('/') && ModulePath::parse(path).is_none() => {
             format!("; '{path}' is looked for in the folder of '{file}', which names it")
         }
         _ => String::new(),
@@ -164,6 +193,50 @@ mod tests {
 
         // Then
         assert_eq!(loader.document_id(), Some(file.id));
+    }
+
+    #[test]
+    fn test_load_follows_a_path_into_another_module() {
+        // Given a document of `maindocs`, and a file of `extdocs`
+        let dir = temp_document("module", &[("theirs.txt", "Theirs.\n")]);
+        let theirs = dir.join("theirs.txt").to_string_lossy().into_owned();
+        let args = ["--parse-file", "_external/extdocs/a.txt", &theirs].map(str::to_string);
+        let relocated = RelocatedFiles::from_args(&args, "--parse-file").unwrap();
+        let loader = DocumentRelativeFiles::for_document("guide/index.rst", relocated)
+            .in_site_of(Some(ModuleName::new("maindocs").unwrap()));
+        let refused = |path: &str| loader.load(path, None).err().expect(path);
+
+        // When
+        let file = loader.load("extdocs:/a.txt", None).expect("read the file");
+
+        // Then
+        assert_eq!(file.text, "Theirs.\n");
+        assert_eq!(file.id, "_external/extdocs/a.txt");
+        let missing = refused("extdocs:/b.txt");
+        assert!(missing.starts_with("cannot read 'extdocs:/b.txt': "));
+        assert!(!missing.contains("no parse_data of a module"), "{missing}");
+        assert!(refused("typo:/a.txt").contains("no parse_data of a module 'typo'"));
+        assert!(!refused("maindocs:/none.txt").contains("no parse_data of a module"));
+        for old in ["/external/extdocs+/a.txt", "/_external/extdocs/a.txt"] {
+            assert!(refused(old).ends_with("write 'extdocs:/a.txt'"), "{old}");
+        }
+    }
+
+    #[test]
+    fn test_load_starts_a_path_from_the_root_in_the_repository_of_the_included_file() {
+        // Given
+        let dir = temp_document("rooted_in_module", &[("theirs.txt", "Theirs.\n")]);
+        let theirs = dir.join("theirs.txt").to_string_lossy().into_owned();
+        let args = ["--parse-file", "_external/extdocs/a.txt", &theirs].map(str::to_string);
+        let relocated = RelocatedFiles::from_args(&args, "--parse-file").unwrap();
+        let loader = DocumentRelativeFiles::for_document("index.rst", relocated);
+
+        // When
+        let file = loader.load("/a.txt", Some("_external/extdocs/b/c.txt"));
+
+        // Then
+        assert_eq!(file.unwrap().text, "Theirs.\n");
+        assert!(loader.load("/a.txt", None).is_err());
     }
 
     #[test]

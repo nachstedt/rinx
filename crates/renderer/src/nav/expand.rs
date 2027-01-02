@@ -111,7 +111,11 @@ pub(crate) fn entry_documents(entry: &TocEntry, owner: &str, index: &ProjectInde
         entries: vec![entry.clone()],
         ..Toctree::default()
     };
-    let (targets, _) = rinx_toctree::expand_toctree(&toctree, owner, &navigable_documents(index));
+    let (targets, _) = rinx_toctree::expand_toctree(
+        &toctree,
+        index.written_in(owner),
+        &navigable_documents(index),
+    );
     targets
         .into_iter()
         .filter_map(|target| match target {
@@ -133,7 +137,8 @@ fn expand_one(
         return Vec::new();
     }
 
-    let (targets, _) = rinx_toctree::expand_toctree(toctree, owner, &walk.universe);
+    let (targets, _) =
+        rinx_toctree::expand_toctree(toctree, walk.index.written_in(owner), &walk.universe);
     targets
         .into_iter()
         .flat_map(|target| match target {

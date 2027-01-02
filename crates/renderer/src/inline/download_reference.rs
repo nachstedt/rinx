@@ -9,7 +9,7 @@
 
 use std::fmt::Write as _;
 
-use rinx_ast::{AboveSourceRoot, AssetUri, resolve_from_document};
+use rinx_ast::{AssetUri, RefusedPath, WrittenIn, resolve_from_document};
 
 use crate::asset_href::{AssetDir, relative_asset_href};
 use crate::link::LinkWriter;
@@ -25,7 +25,7 @@ pub(super) struct DownloadRef<'a> {
     pub link: bool,
     /// The document the role is written in, which a relative path is resolved
     /// from — another one than the page's in copied content.
-    pub written_in: &'a str,
+    pub written_in: WrittenIn<'a>,
 }
 
 /// Renders a `:download:` reference as Sphinx 9.1's HTML builder does: an
@@ -55,8 +55,8 @@ pub(super) fn render_inline_download_reference(
         AssetUri::External(uri) => ("external", uri.clone()),
         AssetUri::Document(written) => {
             // The build refused one above the source root while parsing.
-            let resolved = resolve_from_document(written, written_in)
-                .unwrap_or_else(AboveSourceRoot::into_path);
+            let resolved =
+                resolve_from_document(written, written_in).unwrap_or_else(RefusedPath::into_path);
             (
                 "internal",
                 relative_asset_href(AssetDir::Downloads, &resolved, doc_path),
@@ -117,7 +117,7 @@ mod tests {
                 title,
                 target: &target,
                 link,
-                written_in: doc_path,
+                written_in: WrittenIn::new(doc_path, None),
             },
             doc_path,
         );

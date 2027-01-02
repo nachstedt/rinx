@@ -1,0 +1,16 @@
+load("@rinx//:defs.bzl", "rinx_library", "rinx_site")
+
+# Entities of a file in the other module, named by its path and by a key.
+rinx_library(
+    name = "imports",
+    srcs = ["index.rst"],
+    entity_schema = "entities.toml",
+    parse_data = ["@renamed//shared:read"],
+)
+
+rinx_site(
+    name = "site",
+    entity_schema = "entities.toml",
+    strict_links = True,
+    deps = [":imports"],
+)

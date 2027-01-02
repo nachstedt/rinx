@@ -100,22 +100,42 @@ module, and name its library in ``deps`` like one of your own:
 
 Its pages are then part of the site, below ``_external/`` and the name of the
 module: ``guide.rst`` of ``extdocs`` is ``_external/extdocs/guide.html``. The
-pages of the module whose site is built keep their addresses. A toctree of yours
-names a page there from the root, and its labels are referenced like your own:
+pages of the module whose site is built keep their addresses. A path there starts
+with the name of the module, and its labels are referenced like your own:
 
 .. code-block:: rst
 
    .. toctree::
 
-      /_external/extdocs/guide
+      extdocs:/guide
 
-- **A path starts in the document's own repository.** In a document of
-  ``extdocs``, ``/guide`` is the ``guide`` of ``extdocs``, and so for images,
-  downloads and included files. The same library therefore builds in its own
-  repository and in every site that includes it. No path in it leads to a file
-  of your repository.
+   Start with :doc:`extdocs:/install`.
+
+   .. image:: extdocs:/img/overview.svg
+
+- **Every path can name a module**: those of pages, images, downloads, included files,
+  ``:file:`` options, PlantUML files, Jinja templates and imported entities, and links
+  and images in Markdown. After ``extdocs:/``, a path is the one from the root of
+  that repository.
+- **Every other path starts in the document's own repository.** In a document of
+  ``extdocs``, ``/guide`` is the ``guide`` of ``extdocs``. The same library therefore
+  builds in its own repository and in every site that includes it.
+- **An included file has two such places.** Files read while parsing, such as those of
+  an ``.. include::`` or a ``:file:`` option in it, start in its own repository. Pages,
+  images and downloads start in that of the page. A fragment for other modules therefore
+  writes ``extdocs:/img/overview.svg`` in its ``.. image::``.
+- **It works in both directions.** If ``extdocs`` depends on your module, its documents
+  can name your files, such as ``maindocs:/guide``. Bazel allows two modules to depend on
+  each other. A module can also name itself.
+- **The dependencies are the same as for your own files.** A toctree entry needs the
+  library in ``deps``. A file is declared by its label: ``images =
+  ["@extdocs//:img/overview.svg"]``.
 - **The name is the one the module gives itself** with ``module(name = ...)``. A
-  ``repo_name`` in your ``MODULE.bazel`` changes no address.
+  ``repo_name`` in your ``MODULE.bazel`` changes neither an address nor a path.
+- **The directories of other modules are no paths.** ``/_external/extdocs/guide`` and
+  ``/external/extdocs+/guide`` are refused, and the message has the path to write. Only
+  a file of a repository that is no module, such as an ``http_file``, is named by the
+  path Bazel gives it: ``/external/<canonical name>/file``.
 - **It has to be a module.** The library of a repository added by other means,
   such as ``http_archive`` or a module extension, fails the build. ``bazel_dep``
   also works for a project in no registry, with an ``archive_override`` or a
@@ -123,7 +143,7 @@ names a page there from the root, and its labels are referenced like your own:
 - **One version of a module.** Two in one site would have the same addresses, and
   fail the build.
 - **A glob stays in its repository.** ``/**`` in a toctree with ``:glob:`` matches
-  no page of another module. ``/_external/extdocs/**`` matches those of ``extdocs``.
+  no page of another module. ``extdocs:/**`` matches those of ``extdocs``.
 - **Warnings name the file itself**, such as ``external/extdocs+/guide.rst``; see
   :ref:`warnings-report` on how to open it.
 - **The directory is reserved.** A file of a library in a top-level directory
@@ -162,7 +182,8 @@ Parses a set of documents, in reStructuredText or :ref:`Markdown
        ``.. csv-table:: :file:``, the sources ``.. include::`` and
        ``.. literalinclude::`` splice in, the diagram a ``.. uml::`` names, and
        the templates a Jinja ``{% include %}`` reads. A path resolves relative to the file the
-       directive is written in, or to the source root with a leading ``/``.
+       directive is written in, to the source root with a leading ``/``, or to that of
+       :ref:`another module <external-modules>` with ``extdocs:/``.
        One that leads above the source root, which is the root of the library's repository,
        fails the build, here as in ``images`` and ``downloads``.
        A file a Bazel rule generates is named by its path in the workspace,

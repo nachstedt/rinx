@@ -2,10 +2,11 @@
 //! the name another site knows the document by.
 //!
 //! A library's `.ast` is shared by every site that has the library, and names
-//! the document as a site of the main repository does: one of the module
-//! `extdocs` is `_external/extdocs/guide.rst`. In a site of `extdocs` itself,
-//! built from elsewhere, the page is `guide.html`. Renaming the document once,
-//! before the site reads it, leaves every later phase with one name for it.
+//! every file as a site of the main repository does: one of the module `extdocs`
+//! is `_external/extdocs/guide.rst`, and one of the main module `guide.rst`. In a
+//! site of `extdocs` itself, built from elsewhere, the first is `guide.rst` and the
+//! second `_external/main/guide.rst`. Renaming the document once, before the site
+//! reads it, leaves every later phase with one name for each.
 
 use anyhow::{Context, Result};
 use rinx_ast as ast;
@@ -15,57 +16,72 @@ use std::path::Path;
 
 use super::artifact_json::read_artifact;
 use super::cli_args::flag_value;
+use super::parse::site_module_from_args;
 
-/// Where a repository's files are before and after: each empty, or a path from
-/// the source root that ends in `/`.
+/// A site, by the module whose files are at its root, and how it differs from one
+/// of the main repository, which a library is parsed for.
 #[derive(Debug, Clone, Copy)]
-struct Roots<'a> {
-    from: &'a str,
-    to: &'a str,
+struct OtherSite<'a> {
+    /// The main module, where that has a name.
+    main_module: Option<&'a ast::ModuleName>,
+    /// The module of this site, where its repository is one.
+    site_module: Option<&'a ast::ModuleName>,
 }
 
-impl Roots<'_> {
-    /// The new name of the file at `path`; that of a file elsewhere stays.
-    fn renamed(self, path: &str) -> String {
-        match path.strip_prefix(self.from) {
-            Some(path) => format!("{}{path}", self.to),
-            None => path.to_string(),
+impl OtherSite<'_> {
+    /// The name that the file called `path` in a site of the main repository has
+    /// in this one.
+    ///
+    /// # Errors
+    ///
+    /// Fails for a file of a main repository without a name.
+    fn renamed(self, path: &str) -> Result<String> {
+        let own = self.site_module.map(|own| ast::module_root(own.as_str()));
+        if let Some(path) = own.and_then(|own| path.strip_prefix(&own)) {
+            return Ok(path.to_string());
         }
+        if !ast::repository_root(path).is_empty() {
+            return Ok(path.to_string());
+        }
+        let main_module = self
+            .main_module
+            .with_context(|| format!("'{path}' is of a main repository without a name"))?;
+        Ok(ast::module_root(main_module.as_str()) + path)
     }
 }
 
-/// The document `ast_json` with its name, and those of the files it includes,
-/// under `roots`. What its author wrote is kept in it as written, and follows.
-fn process_rename_document(ast_json: &str, roots: Roots<'_>) -> Result<String> {
+/// A document and its embedded images, under the names `site_module`'s site has
+/// for them and the files they include. What the document's author wrote is kept in
+/// it as written, and starts from the new names.
+fn process_rename_document(
+    ast_json: &str,
+    assets: &EmbeddedAssets,
+    site_module: Option<&ast::ModuleName>,
+) -> Result<(String, EmbeddedAssets)> {
     let mut doc: ast::Document = read_artifact(ast_json, "AST")?;
-    doc.path = roots.renamed(&doc.path);
+    let main_module = doc.site_module.name().cloned();
+    let site = OtherSite {
+        main_module: main_module.as_ref(),
+        site_module,
+    };
+    doc.path = site.renamed(&doc.path)?;
     for file in &mut doc.source_files {
-        *file = roots.renamed(file);
+        *file = site.renamed(file)?;
     }
-    serde_json::to_string(&doc).context("Serialization error")
-}
-
-/// `assets`, each found by its new name.
-fn rename_embedded_assets(assets: &EmbeddedAssets, roots: Roots<'_>) -> EmbeddedAssets {
+    doc.site_module = site_module.cloned().into();
     let mut renamed = EmbeddedAssets::new();
     for (path, data_uri) in assets.iter() {
-        renamed.insert(Path::new(&roots.renamed(path)), data_uri.to_string());
+        renamed.insert(Path::new(&site.renamed(path)?), data_uri.to_string());
     }
-    renamed
+    let json = serde_json::to_string(&doc).context("Serialization error")?;
+    Ok((json, renamed))
 }
 
 pub(crate) fn cmd_rename_document(args: &[String]) -> Result<()> {
     let (input, output) = (flag_value(args, "--input")?, flag_value(args, "--output")?);
     let embeds = flag_value(args, "--embeds")?;
     let embeds_output = flag_value(args, "--embeds-output")?;
-    let (from, to) = (
-        flag_value(args, "--from-root")?,
-        flag_value(args, "--to-root")?,
-    );
-    let roots = Roots {
-        from: &from,
-        to: &to,
-    };
+    let site_module = site_module_from_args(args)?;
     let read =
         |path: &str| fs::read_to_string(path).with_context(|| format!("Error reading '{path}'"));
     let write = |path: &str, text: String| {
@@ -74,9 +90,10 @@ pub(crate) fn cmd_rename_document(args: &[String]) -> Result<()> {
 
     let assets: EmbeddedAssets = serde_json::from_str(&read(&embeds)?)
         .with_context(|| format!("Error parsing embedded assets '{embeds}'"))?;
-    write(&output, process_rename_document(&read(&input)?, roots)?)?;
-    let assets = serde_json::to_string(&rename_embedded_assets(&assets, roots))
-        .context("Failed to serialize embedded assets")?;
+    let (document, assets) =
+        process_rename_document(&read(&input)?, &assets, site_module.as_ref())?;
+    write(&output, document)?;
+    let assets = serde_json::to_string(&assets).context("Failed to serialize embedded assets")?;
     write(&embeds_output, assets)
 }
 
@@ -84,25 +101,55 @@ pub(crate) fn cmd_rename_document(args: &[String]) -> Result<()> {
 mod tests {
     use super::*;
 
-    const OWN_SITE: Roots<'static> = Roots {
-        from: "_external/extdocs/",
-        to: "",
-    };
-    const OF_THE_MAIN_REPOSITORY: Roots<'static> = Roots {
-        from: "",
-        to: "_external/main/",
-    };
+    fn module(name: &str) -> ast::ModuleName {
+        ast::ModuleName::new(name).unwrap()
+    }
 
     #[test]
-    fn test_renamed_exchanges_the_root() {
-        for (roots, path, expected) in [
-            (OWN_SITE, "_external/extdocs/a/b.rst", "a/b.rst"),
-            (OWN_SITE, "_external/other/b.rst", "_external/other/b.rst"),
-            (OF_THE_MAIN_REPOSITORY, "a/b.rst", "_external/main/a/b.rst"),
+    fn test_renamed_moves_the_modules_of_both_sites() {
+        // Given
+        let (main_module, site_module) = (module("main"), module("extdocs"));
+        let site = OtherSite {
+            main_module: Some(&main_module),
+            site_module: Some(&site_module),
+        };
+        for (path, expected) in [
+            ("_external/extdocs/a/b.rst", "a/b.rst"),
+            ("_external/third/b.rst", "_external/third/b.rst"),
+            ("a/b.rst", "_external/main/a/b.rst"),
         ] {
-            // Given / When / Then
-            assert_eq!(roots.renamed(path), expected);
+            // When / Then
+            assert_eq!(site.renamed(path).unwrap(), expected);
         }
+    }
+
+    #[test]
+    fn test_renamed_refuses_a_file_of_a_main_module_without_a_name() {
+        // Given
+        let site_module = module("extdocs");
+        let site = OtherSite {
+            main_module: None,
+            site_module: Some(&site_module),
+        };
+
+        // When / Then
+        assert!(site.renamed("a.rst").is_err());
+        assert!(site.renamed("_external/extdocs/a.rst").is_ok());
+    }
+
+    #[test]
+    fn test_renamed_leaves_every_module_below_the_root_of_a_site_of_none() {
+        // Given
+        let main_module = module("main");
+        let site = OtherSite {
+            main_module: Some(&main_module),
+            site_module: None,
+        };
+
+        // When / Then
+        assert_eq!(site.renamed("a.rst").unwrap(), "_external/main/a.rst");
+        let other = "_external/extdocs/a.rst";
+        assert_eq!(site.renamed(other).unwrap(), other);
     }
 
     #[test]
@@ -114,34 +161,26 @@ mod tests {
                 "_external/extdocs/ as text".to_string(),
             )])],
         );
-        doc.source_files = vec!["_external/extdocs/part.rst".to_string()];
+        doc.source_files = ["_external/extdocs/part.rst", "main.rst"]
+            .map(str::to_string)
+            .to_vec();
+        doc.site_module = Some(module("main")).into();
         let json = serde_json::to_string(&doc).unwrap();
+        let mut assets = EmbeddedAssets::new();
+        let data_uri = "data:image/png;base64,";
+        assets.insert(Path::new("_external/extdocs/a.png"), data_uri.to_string());
 
         // When
-        let renamed = process_rename_document(&json, OWN_SITE).unwrap();
+        let (renamed, assets) =
+            process_rename_document(&json, &assets, Some(&module("extdocs"))).unwrap();
 
         // Then
         doc.path = "guide/a.rst".to_string();
-        doc.source_files = vec!["part.rst".to_string()];
+        doc.source_files = ["part.rst", "_external/main/main.rst"]
+            .map(str::to_string)
+            .to_vec();
+        doc.site_module = Some(module("extdocs")).into();
         assert_eq!(renamed, serde_json::to_string(&doc).unwrap());
-    }
-
-    #[test]
-    fn test_rename_embedded_assets_finds_an_image_by_its_new_name() {
-        // Given
-        let mut assets = EmbeddedAssets::new();
-        assets.insert(
-            Path::new("_external/extdocs/a.png"),
-            "data:image/png;base64,".to_string(),
-        );
-
-        // When
-        let renamed = rename_embedded_assets(&assets, OWN_SITE);
-
-        // Then
-        assert_eq!(
-            renamed.iter().collect::<Vec<_>>(),
-            [("a.png", "data:image/png;base64,")]
-        );
+        assert_eq!(assets.iter().collect::<Vec<_>>(), [("a.png", data_uri)]);
     }
 }

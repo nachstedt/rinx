@@ -27,16 +27,27 @@ def lsp_file(file):
         return {"source": file.short_path}
     return {"generated": file.path}
 
+def lsp_path(declared):
+    """The path of a file, until a site tells where its repository is there.
+
+    Args:
+      declared: a struct as `declare_file` returns it.
+
+    Returns:
+      A dictionary of its `project` and `path`.
+    """
+    return {"path": declared.path, "project": declared.project}
+
 def lsp_document(declared):
     """A file whose text names others, with the path these names start from.
 
     Args:
-      declared: a struct of the `file` and its `path` in its project.
+      declared: a struct as `declare_file` returns it.
 
     Returns:
-      As `lsp_file`, with that `path`.
+      As `lsp_file`, with its `lsp_path`.
     """
-    return lsp_file(declared.file) | {"path": declared.path}
+    return lsp_file(declared.file) | lsp_path(declared)
 
 def lsp_relocated_files(files):
     """Where the files are that the server cannot find from their path alone.
@@ -48,13 +59,17 @@ def lsp_relocated_files(files):
       files: structs as `lsp_document` takes them.
 
     Returns:
-      A dictionary of each such file, as `lsp_file` names it, by its path.
+      A list of `lsp_document`s.
     """
-    return {
-        declared.path: lsp_file(declared.file)
+    return [
+        lsp_document(declared)
         for declared in files
         if not declared.file.is_source or declared.file.short_path.startswith("../")
-    }
+    ]
+
+def _place(document):
+    """What `lsp_file` says of a decoded `lsp_document`."""
+    return {name: value for name, value in document.items() if name not in ["path", "project"]}
 
 def lsp_libraries_in_site(libraries, root_of):
     """The libraries as the manifest of one site describes them.
@@ -68,21 +83,22 @@ def lsp_libraries_in_site(libraries, root_of):
       `deps`, with each path from the site's root, and `allowed_docs`: the
       documents that the toctrees of the library may name.
     """
+
+    def path_of(declared):
+        return root_of(struct(**declared["project"])) + declared["path"]
+
+    def located(document):
+        return _place(document) | {"path": path_of(document)}
+
     described = {}
     for library in libraries:
-        root = root_of(struct(**library["project"]))
-
-        def located(document):
-            return document | {"path": root + document["path"]} if document else None
-
-        fields = {name: value for name, value in library.items() if name != "project"}
-        described[library["label"]] = fields | {
+        described[library["label"]] = library | {
             "srcs": [located(src) for src in library["srcs"]],
-            "parse_data": [root + path for path in library["parse_data"]],
-            "images": [root + path for path in library["images"]],
-            "downloads": [root + path for path in library["downloads"]],
-            "relocated": {root + path: file for path, file in library["relocated"].items()},
-            "entity_schema": located(library["entity_schema"]),
+            "parse_data": [path_of(data) for data in library["parse_data"]],
+            "images": [path_of(image) for image in library["images"]],
+            "downloads": [path_of(download) for download in library["downloads"]],
+            "relocated": {path_of(file): _place(file) for file in library["relocated"]},
+            "entity_schema": located(library["entity_schema"]) if library["entity_schema"] else None,
         }
     for library in described.values():
         owners = [library] + [described[dep] for dep in library["deps"]]

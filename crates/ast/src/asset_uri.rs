@@ -20,7 +20,7 @@ use std::path::PathBuf;
 
 use serde::{Deserialize, Serialize};
 
-use crate::path_normalization::{AboveSourceRoot, resolve_from_document};
+use crate::path_normalization::{RefusedPath, WrittenIn, resolve_from_document};
 
 /// Whether `raw` names a resource outside this project.
 ///
@@ -76,20 +76,14 @@ impl AssetUri {
     }
 
     /// This URI as a path from the source root, given the document that wrote
-    /// it, or that it leads above that root. `None` for [`Self::External`],
-    /// which names no project file.
-    ///
-    /// A leading `/` means "from the source root" in docutils, which is the root
-    /// of the document's repository ([`crate::repository_root`]), not "from the
-    /// filesystem root"; anything else resolves against the directory holding
-    /// `doc_path`. `..` components are resolved here, so the result is a key
-    /// the bundler, the validator and the renderer all agree on.
+    /// it, or why no build follows it: what [`resolve_from_document`] says.
+    /// `None` for [`Self::External`], which names no project file.
     #[must_use]
-    pub fn resolve(&self, doc_path: &str) -> Option<Result<PathBuf, AboveSourceRoot>> {
+    pub fn resolve(&self, written_in: WrittenIn<'_>) -> Option<Result<PathBuf, RefusedPath>> {
         let Self::Document(written) = self else {
             return None;
         };
-        Some(resolve_from_document(written, doc_path))
+        Some(resolve_from_document(written, written_in))
     }
 }
 
@@ -163,7 +157,7 @@ mod tests {
         let uri = AssetUri::new("images/logo.png");
 
         // When
-        let resolved = uri.resolve("guide/intro.rst");
+        let resolved = uri.resolve(WrittenIn::new("guide/intro.rst", None));
 
         // Then
         assert_eq!(resolved, Some(Ok(PathBuf::from("guide/images/logo.png"))));
@@ -175,7 +169,7 @@ mod tests {
         let uri = AssetUri::new("logo.png");
 
         // When
-        let resolved = uri.resolve("index.rst");
+        let resolved = uri.resolve(WrittenIn::new("index.rst", None));
 
         // Then
         assert_eq!(resolved, Some(Ok(PathBuf::from("logo.png"))));
@@ -187,7 +181,7 @@ mod tests {
         let uri = AssetUri::new("/shared/logo.png");
 
         // When
-        let resolved = uri.resolve("deep/nested/page.rst");
+        let resolved = uri.resolve(WrittenIn::new("deep/nested/page.rst", None));
 
         // Then
         assert_eq!(resolved, Some(Ok(PathBuf::from("shared/logo.png"))));
@@ -199,11 +193,13 @@ mod tests {
         let uri = AssetUri::new("../logo.png");
 
         // When
-        let resolved = uri.resolve("index.rst").expect("a project file");
+        let resolved = uri
+            .resolve(WrittenIn::new("index.rst", None))
+            .expect("a project file");
 
         // Then
         assert_eq!(
-            resolved.map_err(AboveSourceRoot::into_path),
+            resolved.map_err(RefusedPath::into_path),
             Err(PathBuf::from("../logo.png"))
         );
     }
@@ -214,7 +210,7 @@ mod tests {
         let uri = AssetUri::new("../shared/logo.png");
 
         // When
-        let resolved = uri.resolve("guide/intro.rst");
+        let resolved = uri.resolve(WrittenIn::new("guide/intro.rst", None));
 
         // Then
         assert_eq!(resolved, Some(Ok(PathBuf::from("shared/logo.png"))));
@@ -226,7 +222,7 @@ mod tests {
         let uri = AssetUri::new("https://example.com/logo.png");
 
         // When
-        let resolved = uri.resolve("index.rst");
+        let resolved = uri.resolve(WrittenIn::new("index.rst", None));
 
         // Then
         assert_eq!(resolved, None);

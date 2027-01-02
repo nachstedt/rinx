@@ -216,7 +216,7 @@ fn find_root_documents(
     let mut referenced: BTreeSet<String> = BTreeSet::new();
     for (owner, toctrees) in &index.toctrees {
         for toctree in toctrees {
-            let (targets, _) = expand_toctree(&toctree.toctree, owner, &universe);
+            let (targets, _) = expand_toctree(&toctree.toctree, index.written_in(owner), &universe);
             for target in targets {
                 // A `self` entry names its own document, which must not make
                 // that document a non-root.

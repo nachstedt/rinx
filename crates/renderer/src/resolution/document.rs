@@ -7,6 +7,9 @@
 //! name is linked by `:doc:` under the same name.
 
 use rinx_index::ProjectIndex;
+use rinx_toctree::PathFault;
+
+use crate::broken_link::{BrokenLinkKind, PathConstruct};
 
 /// The path of the document `target` names when written in the
 /// document at `doc_path`, borrowed from `index`, or `None` when this site
@@ -19,12 +22,49 @@ pub(crate) fn resolve_document<'a>(
     doc_path: &str,
     target: &str,
 ) -> Option<&'a str> {
-    rinx_toctree::resolve_document(doc_path, target, |path| index.find_document(path))
+    let written_in = index.written_in(doc_path);
+    rinx_toctree::resolve_document(written_in, target, |path| index.find_document(path))
+}
+
+/// `missed`, what a reference to `target` in the document at `doc_path` is that
+/// reached no document, or that its path is to blame.
+pub(crate) fn unless_path_fault(
+    missed: BrokenLinkKind,
+    construct: PathConstruct,
+    index: &ProjectIndex,
+    doc_path: &str,
+    target: &str,
+) -> BrokenLinkKind {
+    let fault = PathFault::of(index.written_in(doc_path), target, |module| {
+        index.has_module(module)
+    });
+    match fault {
+        Some(fault) => BrokenLinkKind::WrongPath {
+            construct,
+            why: why(&fault, construct),
+        },
+        None => missed,
+    }
+}
+
+/// What to tell the author of `fault`: in Markdown, where one slash may follow the
+/// scheme of an address too, also how to have it read as one.
+fn why(fault: &PathFault, construct: PathConstruct) -> String {
+    match (fault, construct) {
+        (PathFault::UnknownModule(message), PathConstruct::Link) => {
+            format!(
+                "{message}; for an address, list its scheme in `url_schemes` under `[myst]`, \
+                 beside `https` and the others in use"
+            )
+        }
+        _ => fault.message().to_string(),
+    }
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+    use rinx_ast::ModuleName;
 
     fn index_of(documents: &[&str]) -> ProjectIndex {
         let mut index = ProjectIndex::default();
@@ -109,5 +149,70 @@ mod tests {
 
         // Then
         assert_eq!(found, None);
+    }
+
+    /// A site of `maindocs` with a page of its own and one of `extdocs`.
+    fn two_modules() -> ProjectIndex {
+        ProjectIndex {
+            site_module: ModuleName::new("maindocs").ok().into(),
+            ..index_of(&["a.rst", "_external/extdocs/a.rst"])
+        }
+    }
+
+    #[test]
+    fn test_resolve_document_follows_a_path_into_either_module() {
+        // Given
+        let index = two_modules();
+        let theirs = "_external/extdocs/a.rst";
+        for (doc_path, target, expected) in [
+            ("a.rst", "extdocs:/a", Some(theirs)),
+            ("a.rst", "maindocs:/a", Some("a.rst")),
+            (theirs, "maindocs:/a", Some("a.rst")),
+            (theirs, "extdocs:/a", Some(theirs)),
+            (theirs, "/a", Some(theirs)),
+            ("a.rst", "/_external/extdocs/a", None),
+            ("a.rst", "typo:/a", None),
+        ] {
+            // When
+            let found = resolve_document(&index, doc_path, target);
+
+            // Then
+            assert_eq!(found, expected, "{target} in {doc_path}");
+        }
+    }
+
+    #[test]
+    fn test_unless_path_fault_blames_the_path_only_where_it_is_wrong() {
+        // Given
+        let index = two_modules();
+        let why = |target| {
+            let missed = BrokenLinkKind::DocReference;
+            match unless_path_fault(missed, PathConstruct::Doc, &index, "a.rst", target) {
+                BrokenLinkKind::WrongPath { why, .. } => Some(why),
+                _ => None,
+            }
+        };
+
+        // When / Then
+        assert_eq!(why("none"), None);
+        assert_eq!(why("extdocs:/none"), None);
+        assert!(why("typo:/a").unwrap().contains("a module 'typo'"));
+        let old = why("/external/extdocs+/a").unwrap();
+        assert!(old.ends_with("write 'extdocs:/a'"), "{old}");
+    }
+
+    #[test]
+    fn test_why_names_the_setting_for_schemes_to_a_link_alone() {
+        // Given
+        let fault = PathFault::UnknownModule("no module".to_string());
+
+        // When / Then
+        assert_eq!(why(&fault, PathConstruct::Doc), "no module");
+        let link = why(&fault, PathConstruct::Link);
+        assert!(link.contains("`url_schemes`"), "{link}");
+        // The setting replaces the schemes known without it
+        assert!(link.contains("beside `https`"), "{link}");
+        let refused = PathFault::Refused("no".to_string());
+        assert_eq!(why(&refused, PathConstruct::Link), "no");
     }
 }

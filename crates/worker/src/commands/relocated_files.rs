@@ -8,6 +8,7 @@
 //! reach a file other actions are keyed on.
 
 use anyhow::Result;
+use rinx_ast::module_root;
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 
@@ -48,6 +49,13 @@ impl RelocatedFiles {
             .unwrap_or_else(|| project_path.to_path_buf())
     }
 
+    /// Whether any of the files is of the module `name`, whose own are not at the
+    /// source root.
+    pub(super) fn has_module(&self, name: &str) -> bool {
+        let root = module_root(name);
+        self.locations.keys().any(|path| path.starts_with(&root))
+    }
+
     /// The project path of the file lying at `location` — what the paths
     /// written in it resolve against.
     pub(super) fn project_path_of<'a>(&'a self, location: &'a Path) -> &'a Path {
@@ -79,6 +87,21 @@ mod tests {
             "bazel-out/bin/docs/b.svg",
         ]);
         RelocatedFiles::from_args(&args, "--image").expect("should read")
+    }
+
+    #[test]
+    fn test_has_module_knows_the_modules_of_the_files() {
+        // Given
+        let args = [
+            "--image",
+            "_external/extdocs/a.svg",
+            "external/extdocs+/a.svg",
+        ];
+        let files = RelocatedFiles::from_args(&strings(&args), "--image").unwrap();
+
+        // When / Then
+        assert!(files.has_module("extdocs"));
+        assert!(!files.has_module("ext"));
     }
 
     #[test]

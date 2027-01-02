@@ -10,7 +10,7 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use rinx_ast::{SourceFormat, UndeclaredEntry, find_named_document};
+use rinx_ast::{SourceFormat, UndeclaredEntry, WrittenIn, find_named_document};
 use rinx_toctree::matching_documents;
 
 use super::model::LibraryModel;
@@ -74,7 +74,7 @@ pub fn missing_deps(
                 .iter()
                 .flat_map(|library| library.documents.iter().map(String::as_str))
                 .collect();
-            matching_documents(pattern, documents, doc_path)
+            matching_documents(pattern, documents, WrittenIn::new(doc_path, None))
                 .into_iter()
                 .filter_map(listing)
                 .collect()

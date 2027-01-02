@@ -22,8 +22,10 @@ use super::reference::{
 };
 use super::term_reference::{term_href, term_reference_target};
 use crate::link::LinkWriter;
-use crate::resolution::{AnyHit, AnyResolution, AnyResolver, ExternalHit, unresolved_kind};
-use crate::{BrokenLink, BrokenLinkKind, ReferenceTarget};
+use crate::resolution::{
+    AnyHit, AnyResolution, AnyResolver, ExternalHit, unless_path_fault, unresolved_kind,
+};
+use crate::{BrokenLink, BrokenLinkKind, PathConstruct, ReferenceTarget};
 
 /// An `:any:` as the author wrote it.
 #[derive(Debug, Clone, Copy)]
@@ -114,7 +116,13 @@ pub(super) fn render_inline_any_reference(
             unresolved_kind(
                 inventory,
                 &resolver.index.external_inventories,
-                BrokenLinkKind::AnyReference,
+                unless_path_fault(
+                    BrokenLinkKind::AnyReference,
+                    PathConstruct::Any,
+                    resolver.index,
+                    written_in,
+                    target,
+                ),
             ),
         ),
     }

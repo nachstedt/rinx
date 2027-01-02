@@ -10,7 +10,7 @@
 use std::fmt::Write as _;
 
 use rinx_ast::{
-    AboveSourceRoot, AssetUri, ImageAlign, ImageLoading, ImageOptions, ImageTarget,
+    AssetUri, ImageAlign, ImageLoading, ImageOptions, ImageTarget, RefusedPath,
     resolve_from_document,
 };
 
@@ -37,12 +37,12 @@ fn image_src(options: &ImageOptions, ctx: &mut RenderCtx) -> String {
 
     // The build refused one above the source root while parsing; the editor's
     // locator knows whether its project can reach it.
-    let resolved = resolve_from_document(written, ctx.original_doc_path);
+    let resolved = resolve_from_document(written, ctx.index.written_in(ctx.original_doc_path));
     let hint = match &resolved {
         Ok(_) => " — in a Bazel build, add the file to the library's images attribute",
         Err(_) => "",
     };
-    let resolved = resolved.unwrap_or_else(AboveSourceRoot::into_path);
+    let resolved = resolved.unwrap_or_else(RefusedPath::into_path);
 
     if options.loading == ImageLoading::Embed {
         if let Some(data_uri) = ctx.embedded_assets.get(&resolved) {

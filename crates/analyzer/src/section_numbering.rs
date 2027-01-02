@@ -150,7 +150,8 @@ impl Walk<'_> {
 
     /// The documents that `placed`, a toctree of `owner`, lists.
     fn listed_documents(&self, owner: &str, placed: &DocumentToctree) -> Vec<String> {
-        let (targets, _) = expand_toctree(&placed.toctree, owner, self.universe);
+        let (targets, _) =
+            expand_toctree(&placed.toctree, self.index.written_in(owner), self.universe);
         let documents = targets.into_iter().filter_map(|target| match target {
             TocTarget::Document { doc_path, .. } => Some(doc_path),
             TocTarget::External { .. } => None,

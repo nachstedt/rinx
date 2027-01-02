@@ -37,7 +37,7 @@ use std::io;
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
-use rinx_ast::{Diagnostic, DiagnosticCode, Domain, Position, Span};
+use rinx_ast::{Diagnostic, DiagnosticCode, Domain, ModuleName, Position, Span, module_of};
 use rinx_entity::EntitySchema;
 use rinx_index::{DomainIndex, UnknownDomainIndex};
 use rinx_inventory::InventoryName;
@@ -192,6 +192,9 @@ struct Manifest {
 #[derive(Debug, Deserialize)]
 struct ManifestSite {
     label: String,
+    /// The module whose files are at the site's root, where that has a name.
+    #[serde(default)]
+    module: Option<ModuleName>,
     config: ManifestFile,
     entity_schema: Option<ManifestFile>,
     /// The page template; absent, the one `rinx_site` defaults to.
@@ -316,6 +319,15 @@ fn bundled_files(libraries: &[ManifestLibrary], roots: &BazelRoots) -> BundledFi
             .flat_map(|library| &library.relocated)
             .map(|(path, file)| (PathBuf::from(path), file.path(roots)))
             .collect(),
+        modules: libraries
+            .iter()
+            .flat_map(|library| {
+                let documents = library.srcs.iter().map(|src| &src.path);
+                documents.chain(library.relocated.keys())
+            })
+            .filter_map(|path| module_of(path))
+            .map(str::to_string)
+            .collect(),
     }
 }
 
@@ -399,12 +411,13 @@ impl Reader<'_> {
                     sources.push((doc_path, path));
                 }
             }
-            libraries.push(self.library(library, &bundled));
+            libraries.push(self.library(library, &bundled, parsed.site.module.as_ref()));
         }
         let settings = ProjectSettings {
             root_doc: site.root_doc.clone(),
             parse: ParseSettings {
                 schema,
+                site_module: parsed.site.module.clone().into(),
                 ..ParseSettings::default()
             },
             membership: Membership::Listed(listing),
@@ -456,8 +469,14 @@ impl Reader<'_> {
         }
     }
 
-    /// One library's parse settings, in a site bundling `bundled`.
-    fn library(&mut self, library: ManifestLibrary, bundled: &Arc<BundledFiles>) -> LibraryModel {
+    /// One library's parse settings, in a site bundling `bundled`, with the files of
+    /// `site_module` at its root.
+    fn library(
+        &mut self,
+        library: ManifestLibrary,
+        bundled: &Arc<BundledFiles>,
+        site_module: Option<&ModuleName>,
+    ) -> LibraryModel {
         let schema = self.schema(library.entity_schema.as_ref().map(|schema| &schema.file));
         let domain = library.default_domain.parse().unwrap_or_else(|()| {
             self.invalid(format!(
@@ -519,6 +538,7 @@ impl Reader<'_> {
                 import_keys,
                 parse_data: Some(parse_data),
                 limit: SourceLimit::SourceRoot,
+                site_module: site_module.cloned().into(),
                 // As `library.bzl` passes it: the context only with `--jinja`,
                 // in the order of its names.
                 jinja: library

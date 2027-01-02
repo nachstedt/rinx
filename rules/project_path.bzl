@@ -9,6 +9,8 @@ finds the repository's root again from the name alone
 (`crates/ast/src/path_normalization.rs`).
 """
 
+load("@rinx_main_module//:main_module.bzl", "MAIN_MODULE")
+
 # The directory at a site's root that holds the pages of other modules.
 _EXTERNAL = "_external"
 
@@ -51,11 +53,24 @@ def project_of(label, module):
              (label, label.repo_name))
     return struct(repository = label.repo_name, module = module)
 
-def path_in_project(label, project, file):
-    """The path by which the documents of `project` name `file`.
+def _module_of_repository(repository):
+    """The module whose own repository `repository` is, or "".
 
-    That is its path in their repository. A file of another repository, which
-    may be no module, has the path Bazel gives it in the sandbox.
+    The name is read from the canonical one, as a file's label tells nothing
+    else of it: `<module>+` or `<module>+<version>`, and a repository that is no
+    module, as one that an extension creates, has more.
+    """
+    if not repository:
+        return MAIN_MODULE
+    module, plus, version = repository.partition("+")
+    return module if plus and "+" not in version else ""
+
+def declare_file(label, project, file):
+    """A file that a library declares, by the name its documents have for it.
+
+    That is its path in its own repository, `/guide` or `extdocs:/guide`. A file
+    of a repository that is no module has no such name. It gets the path Bazel
+    has for it in the sandbox, as if the library's repository had it.
 
     Args:
       label: the library declaring the file, for the error.
@@ -63,17 +78,22 @@ def path_in_project(label, project, file):
       file: the File.
 
     Returns:
-      The path from the root of the project's repository.
+      A struct of the `file`, the `project` it belongs to and its `path` from
+      the root of that project's repository.
     """
     repository, path = "", file.short_path
     if path.startswith("../"):
         repository, _, path = path.removeprefix("../").partition("/")
     if repository != project.repository:
-        return "external/%s/%s" % (repository or "_main", path)
+        module = _module_of_repository(repository)
+        if not module:
+            path = "external/%s/%s" % (repository or "_main", path)
+            return struct(file = file, project = project, path = path)
+        project = struct(repository = repository, module = module)
     if path.startswith(_EXTERNAL + "/"):
         fail(("%s: '%s' is in the top-level directory '%s', where a site has the pages of other " +
               "modules. Rename the directory.") % (label, path, _EXTERNAL))
-    return path
+    return struct(file = file, project = project, path = path)
 
 def project_root(project):
     """Where the files of `project` are, for what does not know the site.
@@ -85,7 +105,7 @@ def project_root(project):
       project: a `project_of`.
 
     Returns:
-      "" or a path ending in `/`, to put before a `path_in_project`.
+      "" or a path ending in `/`, to put before the `path` of a `declare_file`.
     """
     return _root_of_module(project) if project.repository else ""
 
@@ -102,9 +122,55 @@ def project_root_in_site(site, project):
     if project.repository == site.repo_name:
         return ""
     if not project.module:
-        fail(("%s has a library of the main repository, whose MODULE.bazel states no name to " +
-              "publish its pages below. Add `module(name = ...)` there.") % site)
+        fail(("%s has files of the main repository, whose MODULE.bazel states no name to " +
+              "publish them below. Add `module(name = ...)` there.") % site)
     return _root_of_module(project)
+
+def parsed_path(declared):
+    """The path of a file for the parser: `project_root` and its `path`.
+
+    Args:
+      declared: a struct as `declare_file` returns it.
+
+    Returns:
+      The path.
+    """
+    return project_root(declared.project) + declared.path
+
+def site_module_args(module):
+    """The arguments telling the worker whose files are at the root.
+
+    Args:
+      module: the name of that module, "" where it has none.
+
+    Returns:
+      A list of strings.
+    """
+    return ["--site-module", module] if module else []
+
+def main_module_args(project):
+    """The `site_module_args` of a library, which every site shares.
+
+    Bazel tells a library of the main repository the name itself.
+
+    Args:
+      project: the library's `project_of`.
+
+    Returns:
+      A list of strings.
+    """
+    return site_module_args(MAIN_MODULE if project.repository else project.module)
+
+def module_of_site(site):
+    """The module whose files are at the root of `site`.
+
+    Args:
+      site: the site's label.
+
+    Returns:
+      Its name, or "" where the repository is no module.
+    """
+    return _module_of_repository(site.repo_name)
 
 def _root_of_module(project):
     return "%s/%s/" % (_EXTERNAL, project.module)
@@ -139,7 +205,7 @@ def refuse_two_versions(site, projects):
 
     Args:
       site: the site's label.
-      projects: the `project_of` of each library.
+      projects: the project of each library and of each file it declares.
     """
     repositories = {}
     for project in projects:
@@ -147,12 +213,12 @@ def refuse_two_versions(site, projects):
             continue
         other = repositories.setdefault(project.module, project.repository)
         if other != project.repository:
-            fail(("%s has libraries of two versions of the module '%s', '@@%s' and '@@%s', whose " +
-                  "pages would have the same addresses. Have all of them use one version: a " +
+            fail(("%s has files of two versions of the module '%s', '@@%s' and '@@%s', which " +
+                  "would have the same addresses. Have all of them use one version: a " +
                   "`multiple_version_override` in the main MODULE.bazel is what allows two.") %
                  (site, project.module, other, project.repository))
 
-def relocated_files(root, files):
+def relocated_files(files):
     """Where each file lies that is not at its project path.
 
     A source file of the main repository is at its project path in the sandbox;
@@ -160,16 +226,15 @@ def relocated_files(root, files):
     `external/`.
 
     Args:
-      root: the `project_root` of the library declaring the files.
-      files: a list of structs of a `file` and its `path` in the project.
+      files: a list of structs as `declare_file` returns them.
 
     Returns:
       A dictionary of each File by its project path.
     """
     return {
-        root + declared.path: declared.file
+        parsed_path(declared): declared.file
         for declared in files
-        if declared.file.path != root + declared.path
+        if declared.file.path != parsed_path(declared)
     }
 
 def relocated_args(ctx, flag, relocated):

@@ -8,5 +8,7 @@ Main
 .. toctree::
 
    guide/index
-   /_external/extdocs/index
-   /_external/extdocs/foreign/index
+   cross/index
+   extdocs:/index
+   extdocs:/foreign/index
+   extdocs:/cross/index

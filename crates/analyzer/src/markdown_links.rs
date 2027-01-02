@@ -4,8 +4,8 @@
 use std::collections::{BTreeMap, BTreeSet};
 
 use rinx_ast::{
-    AboveSourceRoot, Document, FragmentedPath, InlineNode, MarkdownTarget, for_each_inline_list,
-    inline_nodes, resolve_from_document,
+    Document, FragmentedPath, InlineNode, MarkdownTarget, RefusedPath, WrittenIn,
+    for_each_inline_list, inline_nodes, resolve_from_document,
 };
 use rinx_index::{LinkedHeading, ProjectIndex};
 
@@ -30,42 +30,43 @@ impl MarkdownLinks {
         for_each_inline_list(&doc.nodes, &mut |inlines| {
             for inline in inline_nodes(inlines) {
                 if let InlineNode::MarkdownLink(link) = inline {
-                    links.record(&link.target, &doc.path);
+                    links.record(&link.target, doc.written_in());
                 }
             }
         });
         links
     }
 
-    /// Records what `target`, written in the document at `doc_path`, names.
-    fn record(&mut self, target: &MarkdownTarget, doc_path: &str) {
+    /// Records what `target`, written in the document `written_in`, names.
+    fn record(&mut self, target: &MarkdownTarget, written_in: WrittenIn<'_>) {
         match target {
             MarkdownTarget::Name(_) => {
-                self.with_fragment.insert(doc_path.to_string());
+                self.with_fragment.insert(written_in.doc_path().to_string());
             }
-            MarkdownTarget::Document(path) => self.record_fragment(path, doc_path),
+            MarkdownTarget::Document(path) => self.record_fragment(path, written_in),
             MarkdownTarget::Path(path) => {
-                self.record_fragment(path, doc_path);
-                self.maybe_files.insert(linked_path(&path.path, doc_path));
+                self.record_fragment(path, written_in);
+                self.maybe_files.insert(linked_path(&path.path, written_in));
             }
             MarkdownTarget::File(_) | MarkdownTarget::Inventory(_) => {}
         }
     }
 
     /// Records `path` when a place in it is named.
-    fn record_fragment(&mut self, path: &FragmentedPath, doc_path: &str) {
+    fn record_fragment(&mut self, path: &FragmentedPath, written_in: WrittenIn<'_>) {
         if path.fragment.is_some() {
-            self.with_fragment.insert(linked_path(&path.path, doc_path));
+            self.with_fragment
+                .insert(linked_path(&path.path, written_in));
         }
     }
 }
 
-/// The path from the source root that `written` names in the document at
-/// `doc_path`. One that leads above that root starts with `..`, as nothing of
+/// The path from the source root that `written` names in the document
+/// `written_in`. One that leads above that root starts with `..`, as nothing of
 /// the project is called.
-fn linked_path(written: &str, doc_path: &str) -> String {
-    resolve_from_document(written, doc_path)
-        .unwrap_or_else(AboveSourceRoot::into_path)
+fn linked_path(written: &str, written_in: WrittenIn<'_>) -> String {
+    resolve_from_document(written, written_in)
+        .unwrap_or_else(RefusedPath::into_path)
         .to_string_lossy()
         .into_owned()
 }
@@ -175,7 +176,10 @@ mod tests {
 
         // When / Then
         for (written, path) in cases {
-            assert_eq!(linked_path(written, "a/page.md"), path);
+            assert_eq!(
+                linked_path(written, WrittenIn::new("a/page.md", None)),
+                path
+            );
         }
     }
 

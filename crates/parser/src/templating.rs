@@ -15,7 +15,7 @@
 use std::cell::RefCell;
 use std::rc::Rc;
 
-use rinx_ast::{Diagnostic, DiagnosticCode, FileId, Span};
+use rinx_ast::{Diagnostic, DiagnosticCode, FileId, ModulePath, Span};
 use rinx_template::{
     ColumnMap, LoadedTemplate, RenderedSource, TemplateError, TemplateErrorKind, TemplateLoader,
     named_templates, render_source,
@@ -200,7 +200,8 @@ fn diagnose(error: &TemplateError, file: Option<FileId>) -> Diagnostic {
 /// builds is rooted at the Sphinx source directory, so a project's shared
 /// header is named the same way from every document, however deep. Prefixing
 /// `/` is how that is said to the loader, whose leading-slash convention
-/// already means exactly this.
+/// already means exactly this. The root is that of the repository the including
+/// template is in, as for every path.
 struct ParseFileTemplates<'a, 'b> {
     ctx: &'a ParseCtx<'b>,
     /// The templates read so far.
@@ -219,19 +220,21 @@ impl<'a, 'b> ParseFileTemplates<'a, 'b> {
     /// read for it name as included. The render reads none behind its error.
     fn note_named(&self, input: &str) {
         let read = self.read.borrow();
-        let texts = read.iter().map(|file| file.text.as_str());
-        for name in std::iter::once(input)
-            .chain(texts)
-            .flat_map(named_templates)
-        {
-            self.ctx.note_included(&from_root(&name), None);
+        let files = read
+            .iter()
+            .map(|file| (file.text.as_str(), Some(&*file.id)));
+        for (text, written_in) in std::iter::once((input, None)).chain(files) {
+            for name in named_templates(text) {
+                self.ctx.note_included(&from_root(&name), written_in);
+            }
         }
     }
 }
 
-/// The template name `path` as the loader is told that it starts at the root.
+/// The template name `path` as the loader is told that it starts at the root, which
+/// one in another module does already.
 fn from_root(path: &str) -> String {
-    if path.starts_with('/') {
+    if path.starts_with('/') || ModulePath::parse(path).is_some() {
         path.to_string()
     } else {
         format!("/{path}")
@@ -239,10 +242,10 @@ fn from_root(path: &str) -> String {
 }
 
 impl TemplateLoader for ParseFileTemplates<'_, '_> {
-    fn load(&self, path: &str, _relative_to: Option<&str>) -> Result<LoadedTemplate, String> {
+    fn load(&self, path: &str, relative_to: Option<&str>) -> Result<LoadedTemplate, String> {
         let path = from_root(path);
-        self.ctx.note_included(&path, None);
-        let file = self.ctx.load_file(&path, None)?;
+        self.ctx.note_included(&path, relative_to);
+        let file = self.ctx.load_file(&path, relative_to)?;
         self.read.borrow_mut().push(Rc::clone(&file));
         Ok(LoadedTemplate {
             id: file.id.clone(),
@@ -296,6 +299,14 @@ mod tests {
         parse("guide.rst", rst, &ctx).document
     }
 
+    #[test]
+    fn test_from_root_leaves_a_path_in_another_module() {
+        // When / Then
+        assert_eq!(from_root("part.txt"), "/part.txt");
+        assert_eq!(from_root("/part.txt"), "/part.txt");
+        assert_eq!(from_root("extdocs:/part.txt"), "extdocs:/part.txt");
+    }
+
     /// A loader keeping what it is told is included.
     struct NotingFiles(FakeFiles, RefCell<Vec<String>>);
 
@@ -326,6 +337,47 @@ mod tests {
         // Then — the one read, then those named in the page and in it
         assert_eq!(parsed.document.diagnostics.len(), 1);
         assert_eq!(*loader.1.borrow(), ["/a.rst", "/a.rst", "/c.rst", "/b.rst"]);
+    }
+
+    /// A loader keeping which file names each one it is asked for or told of.
+    struct NamingFiles(FakeFiles, RefCell<Vec<(String, Option<String>)>>);
+
+    impl ParseFileLoader for NamingFiles {
+        fn load(&self, path: &str, relative_to: Option<&str>) -> Result<LoadedFile, String> {
+            self.note_included(path, relative_to);
+            self.0.load(path, relative_to)
+        }
+
+        fn note_included(&self, path: &str, relative_to: Option<&str>) {
+            let name = (path.to_string(), relative_to.map(str::to_string));
+            self.1.borrow_mut().push(name);
+        }
+    }
+
+    #[test]
+    fn test_the_loader_is_told_which_template_names_another() {
+        // Given — one that renders, and one whose error keeps its name from being read
+        for (end, first_pass) in [("", 4), ("{{ x\n", 2)] {
+            let text = format!("{{% include \"b.rst\" %}}\n{end}");
+            let files = [("extdocs:/a.rst", text.as_str()), ("b.rst", "B\n")];
+            let loader = NamingFiles(FakeFiles::with(&files), RefCell::default());
+            let ctx = ParseCtx::new(Domain::Py, &loader).with_jinja(&[]);
+
+            // When
+            let _ = parse("guide.rst", "{% include \"extdocs:/a.rst\" %}\n", &ctx);
+
+            // Then
+            let named = loader.1.borrow();
+            let page = ("extdocs:/a.rst".to_string(), None);
+            let nested = ("/b.rst".to_string(), Some("extdocs:/a.rst".to_string()));
+            assert!(named.len() >= first_pass, "{named:?}");
+            assert!(
+                named.contains(&page) && named.contains(&nested),
+                "{named:?}"
+            );
+            let known = named.iter().all(|it| *it == page || *it == nested);
+            assert!(known, "{named:?}");
+        }
     }
 
     /// The text of every paragraph in `nodes`.

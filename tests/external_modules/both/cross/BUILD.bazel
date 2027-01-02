@@ -1,0 +1,29 @@
+load("@rinx//:defs.bzl", "rinx_library", "rinx_site")
+
+rinx_library(
+    name = "cross",
+    srcs = [
+        "index.rst",
+        "markdown.md",
+    ],
+    diagrams = True,
+    downloads = ["@REPOSITORY//shared:rows.csv"],
+    images = [
+        "@REPOSITORY//shared:a.svg",
+        "@REPOSITORY//shared:embedded.svg",
+    ],
+    jinja = True,
+    parse_data = [
+        "own.txt",
+        "@REPOSITORY//shared:read",
+    ],
+    visibility = ["//visibility:public"],
+    deps = ["@REPOSITORY//shared:docs"],
+)
+
+rinx_site(
+    name = "site",
+    config = "rinx.toml",
+    strict_links = True,
+    deps = [":cross"],
+)

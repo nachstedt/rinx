@@ -48,7 +48,7 @@ fn visit(
         return;
     };
     for placed in toctrees {
-        let (targets, _) = expand_toctree(&placed.toctree, doc_path, universe);
+        let (targets, _) = expand_toctree(&placed.toctree, index.written_in(doc_path), universe);
         for target in targets {
             // Sections are not pages, and an external link is not part of this
             // project's reading order.

@@ -67,6 +67,13 @@ pub enum BrokenLinkKind {
     /// An `:any:` role whose target names nothing, here or in any inventory
     /// it may search.
     AnyReference,
+    /// A reference to a path that names a module the site has nothing of, or
+    /// leads into another module without naming it.
+    WrongPath {
+        construct: PathConstruct,
+        /// What is wrong with the path.
+        why: String,
+    },
     /// An `:any:` role whose target names several things of this site at
     /// once. Deliberately unresolved, as an ambiguous domain-object reference
     /// is (real Sphinx links the first); each candidate is the role that would
@@ -121,6 +128,17 @@ pub enum BrokenLinkKind {
     UnknownInventory(InventoryName),
 }
 
+/// What references a document by its path.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum PathConstruct {
+    /// A `:doc:` role.
+    Doc,
+    /// An `:any:` role.
+    Any,
+    /// A Markdown link.
+    Link,
+}
+
 impl BrokenLinkKind {
     /// Why a reference to `name`, which leads nowhere among `targets`, links
     /// nothing: the document defines it twice, or not at all.
@@ -168,8 +186,16 @@ impl BrokenLinkKind {
             Self::EntityTypeMismatch { .. } => DiagnosticCode::EntityRoleTypeMismatch,
             Self::DomainObjectReference { .. } => DiagnosticCode::LinkBrokenObject,
             Self::AmbiguousDomainObjectReference { .. } => DiagnosticCode::LinkAmbiguousObject,
-            Self::DocReference => DiagnosticCode::LinkBrokenDoc,
-            Self::AnyReference => DiagnosticCode::LinkBrokenAny,
+            Self::DocReference
+            | Self::WrongPath {
+                construct: PathConstruct::Doc,
+                ..
+            } => DiagnosticCode::LinkBrokenDoc,
+            Self::AnyReference
+            | Self::WrongPath {
+                construct: PathConstruct::Any,
+                ..
+            } => DiagnosticCode::LinkBrokenAny,
             Self::AmbiguousAnyReference { .. } | Self::AmbiguousLink { .. } => {
                 DiagnosticCode::LinkAmbiguousAny
             }
@@ -180,6 +206,10 @@ impl BrokenLinkKind {
             | Self::LinkToPath
             | Self::LinkAboveSourceRoot
             | Self::LinkToDocument
+            | Self::WrongPath {
+                construct: PathConstruct::Link,
+                ..
+            }
             | Self::LinkIntoDocument { .. } => DiagnosticCode::LinkBrokenMarkdown,
             Self::InventoryLink => DiagnosticCode::LinkBrokenInventory,
             Self::AmbiguousInventoryLink { .. } => DiagnosticCode::LinkAmbiguousInventory,
@@ -227,8 +257,16 @@ impl BrokenLinkKind {
             Self::EntityTypeMismatch { .. } => "entity type mismatch",
             Self::DomainObjectReference { .. } => "domain object",
             Self::AmbiguousDomainObjectReference { .. } => "ambiguous domain object",
-            Self::DocReference => "doc reference",
-            Self::AnyReference => "any reference",
+            Self::DocReference
+            | Self::WrongPath {
+                construct: PathConstruct::Doc,
+                ..
+            } => "doc reference",
+            Self::AnyReference
+            | Self::WrongPath {
+                construct: PathConstruct::Any,
+                ..
+            } => "any reference",
             Self::AmbiguousAnyReference { .. } => "ambiguous any reference",
             Self::AmbiguousTarget { .. } => "ambiguous target",
             Self::AmbiguousTermReference { .. } => "ambiguous term",
@@ -237,6 +275,10 @@ impl BrokenLinkKind {
             | Self::LinkAboveSourceRoot
             | Self::LinkToDocument
             | Self::LinkIntoDocument { .. }
+            | Self::WrongPath {
+                construct: PathConstruct::Link,
+                ..
+            }
             | Self::InventoryLink => "link",
             Self::AmbiguousLink { .. } | Self::AmbiguousInventoryLink { .. } => "ambiguous link",
             Self::UnknownInventory(_) => "reference into an undeclared inventory",
@@ -329,6 +371,7 @@ impl BrokenLinkKind {
             Self::LinkAboveSourceRoot => " (the path leads above the source root, where no build \
                                           reads a file)"
                 .to_string(),
+            Self::WrongPath { why, .. } => format!(" ({why})"),
             Self::LinkToDocument => " (there is no such document)".to_string(),
             Self::LinkIntoDocument { document } => {
                 format!(" (no heading or label of {document} has this name)")
@@ -453,6 +496,26 @@ mod tests {
             BrokenLinkKind::AnyReference.subject(),
             Some(DiagnosticSubject::AnyReference)
         );
+    }
+
+    #[test]
+    fn test_a_wrong_path_is_a_broken_link_of_what_names_it() {
+        // Given
+        for (construct, missed) in [
+            (PathConstruct::Doc, BrokenLinkKind::DocReference),
+            (PathConstruct::Any, BrokenLinkKind::AnyReference),
+            (PathConstruct::Link, BrokenLinkKind::LinkToPath),
+        ] {
+            let why = "write 'extdocs:/a'".to_string();
+
+            // When
+            let wrong = link(BrokenLinkKind::WrongPath { construct, why }, "a");
+
+            // Then
+            assert_eq!(wrong.kind.code(), missed.code());
+            let message = wrong.message();
+            assert!(message.contains(" (write 'extdocs:/a')"), "{message}");
+        }
     }
 
     #[test]

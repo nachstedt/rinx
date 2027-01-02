@@ -14,8 +14,8 @@
 //! matcher against its narrower list, or not checking globs at all.
 
 use rinx_ast::{
-    SourceFormat, Span, TocEntry, Toctree, ToctreeFlag, find_docname, find_named_document,
-    resolve_document_name,
+    RefusedPath, SourceFormat, Span, TocEntry, Toctree, ToctreeFlag, WrittenIn, find_docname,
+    find_named_document, module_root, resolve_document_name, unknown_module_message,
 };
 use std::collections::BTreeSet;
 
@@ -50,10 +50,50 @@ pub struct UnmatchedEntry {
     /// What it was resolved to against the document writing it: a name or a
     /// pattern from the source root, with a suffix only where one was written.
     pub resolved: String,
+    /// What is wrong with the path itself, if anything is.
+    pub path_fault: Option<PathFault>,
     /// Set when only the suffix the entry was written with keeps it from
     /// naming a document.
     pub other_format: Option<OtherFormat>,
     pub span: Option<Span>,
+}
+
+/// What is wrong with the path of a document, whichever documents there are.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum PathFault {
+    /// No build follows it, for the reason given.
+    Refused(String),
+    /// It names a module that the universe has nothing of, as the text says.
+    UnknownModule(String),
+}
+
+impl PathFault {
+    /// What to tell the author.
+    #[must_use]
+    pub fn message(&self) -> &str {
+        match self {
+            Self::Refused(message) | Self::UnknownModule(message) => message,
+        }
+    }
+
+    /// What is wrong with the path of `written`, the name of a document or a
+    /// pattern for several in `written_in`, where `has_module` knows the modules
+    /// that are not at the source root. `None` where only the document is missing.
+    pub fn of(
+        written_in: WrittenIn<'_>,
+        written: &str,
+        has_module: impl Fn(&str) -> bool,
+    ) -> Option<Self> {
+        match name_from_root(written_in, written) {
+            Err(refused) if refused.names_unknown_module() => {
+                Some(Self::UnknownModule(refused.reason()))
+            }
+            Err(refused) => Some(Self::Refused(refused.reason())),
+            Ok(_) => written_in
+                .unknown_module(written, has_module)
+                .map(|module| Self::UnknownModule(unknown_module_message(module, "page"))),
+        }
+    }
 }
 
 /// The document an entry would name without the suffix it was written with,
@@ -97,7 +137,7 @@ pub enum UnmatchedKind {
 }
 
 /// The document an author means by `written` in the document
-/// `referencing_doc`, among those `find` knows by their paths — or `None`
+/// `written_in`, among those `find` knows by their paths — or `None`
 /// when it knows no such document.
 ///
 /// The one rule for a document named in running text or in a toctree, so a
@@ -105,11 +145,11 @@ pub enum UnmatchedKind {
 /// same name: resolved against the referencing document by [`name_from_root`],
 /// then looked up by [`find_named_document`].
 pub fn resolve_document<T>(
-    referencing_doc: &str,
+    written_in: WrittenIn<'_>,
     written: &str,
     find: impl Fn(&str) -> Option<T>,
 ) -> Option<T> {
-    find_named_document(&name_from_root(referencing_doc, written), find)
+    find_named_document(&name_from_root(written_in, written).ok()?, find)
 }
 
 /// `written`, a document's name or a pattern for several, resolved against
@@ -118,17 +158,31 @@ pub fn resolve_document<T>(
 ///
 /// A leading `/` makes the name absolute — relative to the root of the
 /// document's repository rather than to the referencing document — which is
-/// Sphinx's rule. Everything else is relative to the referencing document's
+/// Sphinx's rule, and a [`rinx_ast::ModulePath`] starts from the module it
+/// names. Everything else is relative to the referencing document's
 /// directory. Also as in Sphinx, a name does not climb above that root.
-fn name_from_root(referencing_doc: &str, written: &str) -> String {
-    resolve_document_name(written, referencing_doc)
-        .to_string_lossy()
-        .replace('\\', "/")
+///
+/// # Errors
+///
+/// As [`resolve_document_name`].
+fn name_from_root(written_in: WrittenIn<'_>, written: &str) -> Result<String, RefusedPath> {
+    let name = resolve_document_name(written, written_in)?;
+    Ok(name.to_string_lossy().replace('\\', "/"))
+}
+
+/// Whether `universe`, paths of documents, has one of the module `name` that is
+/// not at the source root.
+fn has_documents_of(universe: &BTreeSet<String>, name: &str) -> bool {
+    let root = module_root(name);
+    universe
+        .range(root.clone()..)
+        .next()
+        .is_some_and(|path| path.starts_with(&root))
 }
 
 /// Expands `toctree`'s entries into the documents and links they name.
 ///
-/// `owner` is the path of the document containing the toctree, used to
+/// `written_in` is the document containing the toctree, used to
 /// resolve relative entries, to give `self` its meaning, and to keep a glob
 /// from matching the document that wrote it. `universe` holds the path of
 /// every document the caller considers to exist.
@@ -144,9 +198,12 @@ fn name_from_root(referencing_doc: &str, written: &str) -> String {
 #[must_use]
 pub fn expand_toctree(
     toctree: &Toctree,
-    owner: &str,
+    written_in: WrittenIn<'_>,
     universe: &BTreeSet<String>,
 ) -> (Vec<TocTarget>, Vec<UnmatchedEntry>) {
+    let owner = written_in.doc_path();
+    let path_fault =
+        |written: &str| PathFault::of(written_in, written, |it| has_documents_of(universe, it));
     let mut targets = Vec::new();
     let mut unmatched = Vec::new();
     let mut listed: BTreeSet<String> = BTreeSet::new();
@@ -169,7 +226,7 @@ pub fn expand_toctree(
                 span,
             } => {
                 if let Some(doc_path) =
-                    resolve_document(owner, docname, |path| universe.get(path).cloned())
+                    resolve_document(written_in, docname, |path| universe.get(path).cloned())
                 {
                     listed.insert(doc_path.clone());
                     targets.push(TocTarget::Document {
@@ -178,13 +235,14 @@ pub fn expand_toctree(
                         span: *span,
                     });
                 } else {
-                    let resolved = name_from_root(owner, docname);
+                    let resolved = name_from_root(written_in, docname).unwrap_or_default();
                     let other_format = OtherFormat::of(docname, &resolved, |name| {
                         find_docname(name, |path| universe.get(path).cloned())
                     });
                     unmatched.push(UnmatchedEntry {
                         kind: UnmatchedKind::MissingDocument,
                         text: docname.clone(),
+                        path_fault: path_fault(docname),
                         resolved,
                         other_format,
                         span: *span,
@@ -195,18 +253,23 @@ pub fn expand_toctree(
                 // A pattern is written relative to the referencing document
                 // just as a plain entry is, so it is resolved the same way
                 // before matching.
-                let resolved = name_from_root(owner, pattern);
+                let resolved = name_from_root(written_in, pattern).unwrap_or_default();
                 let matched =
-                    matching_documents(&resolved, universe.iter().map(String::as_str), owner);
+                    matching_documents(&resolved, universe.iter().map(String::as_str), written_in);
                 if matched.is_empty() {
                     let other_format = OtherFormat::of(pattern, &resolved, |stripped| {
-                        matching_documents(stripped, universe.iter().map(String::as_str), owner)
-                            .first()
-                            .map(ToString::to_string)
+                        matching_documents(
+                            stripped,
+                            universe.iter().map(String::as_str),
+                            written_in,
+                        )
+                        .first()
+                        .map(ToString::to_string)
                     });
                     unmatched.push(UnmatchedEntry {
                         kind: UnmatchedKind::GlobMatchedNothing,
                         text: pattern.clone(),
+                        path_fault: path_fault(pattern),
                         other_format,
                         resolved,
                         span: *span,
@@ -235,7 +298,7 @@ pub fn expand_toctree(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use rinx_ast::ToctreeOptions;
+    use rinx_ast::{ModuleName, ToctreeOptions};
 
     fn universe(paths: &[&str]) -> BTreeSet<String> {
         paths.iter().map(|p| (*p).to_string()).collect()
@@ -276,7 +339,9 @@ mod tests {
     /// The document of `known` that `written` names in `owner`.
     fn resolved(owner: &str, written: &str, known: &[&str]) -> Option<String> {
         let known = universe(known);
-        resolve_document(owner, written, |path| known.get(path).cloned())
+        resolve_document(WrittenIn::new(owner, None), written, |path| {
+            known.get(path).cloned()
+        })
     }
 
     #[test]
@@ -325,18 +390,91 @@ mod tests {
     fn test_name_from_root_resolves_parent_segments() {
         // Given / When / Then
         assert_eq!(
-            name_from_root("docs/team_a/index.rst", "../team_b/index"),
-            "docs/team_b/index"
+            name_from_root(
+                WrittenIn::new("docs/team_a/index.rst", None),
+                "../team_b/index"
+            ),
+            Ok("docs/team_b/index".to_string())
         );
     }
 
     #[test]
     fn test_name_from_root_treats_a_leading_slash_as_source_root_relative() {
         // Given — Sphinx's absolute-docname form.
-        let name = name_from_root("docs/team_a/index.rst", "/intro");
+        let name = name_from_root(WrittenIn::new("docs/team_a/index.rst", None), "/intro");
 
         // When / Then — not `docs/team_a/intro`.
-        assert_eq!(name, "intro");
+        assert_eq!(name, Ok("intro".to_string()));
+    }
+
+    #[test]
+    fn test_expand_toctree_follows_an_entry_into_another_module() {
+        // Given
+        let maindocs = ModuleName::new("maindocs").unwrap();
+        let glob = |pattern: &str| TocEntry::Glob {
+            pattern: pattern.to_string(),
+            span: None,
+        };
+        let universe = universe(&[
+            "a.rst",
+            "guide/b.rst",
+            "_external/extdocs/a.rst",
+            "_external/extdocs/guide/b.rst",
+        ]);
+        let toctree = toctree(vec![
+            document("extdocs:/a"),
+            glob("extdocs:/**"),
+            document("maindocs:/a"),
+            glob("maindocs:/**"),
+        ]);
+        for owner in ["index.rst", "_external/extdocs/guide/index.rst"] {
+            // When
+            let written_in = WrittenIn::new(owner, Some(&maindocs));
+            let (targets, unmatched) = expand_toctree(&toctree, written_in, &universe);
+
+            // Then — and a glob stays in the module it names
+            assert!(unmatched.is_empty());
+            assert_eq!(
+                resolved_paths(&targets),
+                [
+                    "_external/extdocs/a.rst",
+                    "_external/extdocs/guide/b.rst",
+                    "a.rst",
+                    "guide/b.rst"
+                ]
+            );
+        }
+    }
+
+    #[test]
+    fn test_expand_toctree_says_what_is_wrong_with_a_path() {
+        // Given
+        let toctree = toctree(vec![
+            document("/_external/extdocs/a"),
+            document("typo:/a"),
+            document("extdocs:/none"),
+        ]);
+        let universe = universe(&["_external/extdocs/a.rst"]);
+
+        // When
+        let (targets, unmatched) =
+            expand_toctree(&toctree, WrittenIn::new("index.rst", None), &universe);
+
+        // Then
+        assert!(targets.is_empty());
+        let [spelling, unknown, missing] = &unmatched[..] else {
+            panic!("{unmatched:?}");
+        };
+        assert!(matches!(
+            &spelling.path_fault,
+            Some(PathFault::Refused(why)) if why.ends_with("write 'extdocs:/a'")
+        ));
+        assert!(matches!(
+            &unknown.path_fault,
+            Some(PathFault::UnknownModule(why)) if why.contains("a module 'typo' here")
+        ));
+        assert_eq!(missing.path_fault, None);
+        assert_eq!(missing.resolved, "_external/extdocs/none");
     }
 
     #[test]
@@ -345,7 +483,11 @@ mod tests {
         let toctree = toctree(vec![document("intro")]);
 
         // When
-        let (targets, unmatched) = expand_toctree(&toctree, "index.rst", &universe(&["intro.rst"]));
+        let (targets, unmatched) = expand_toctree(
+            &toctree,
+            WrittenIn::new("index.rst", None),
+            &universe(&["intro.rst"]),
+        );
 
         // Then
         assert!(unmatched.is_empty());
@@ -367,7 +509,8 @@ mod tests {
         let universe = universe(&["api/client.rst", "api/server.md", "usage.md"]);
 
         // When
-        let (targets, unmatched) = expand_toctree(&toctree, "index.rst", &universe);
+        let (targets, unmatched) =
+            expand_toctree(&toctree, WrittenIn::new("index.rst", None), &universe);
 
         // Then
         assert!(unmatched.is_empty());
@@ -383,7 +526,11 @@ mod tests {
         let toctree = toctree(vec![document("missing")]);
 
         // When
-        let (targets, unmatched) = expand_toctree(&toctree, "index.rst", &universe(&["intro.rst"]));
+        let (targets, unmatched) = expand_toctree(
+            &toctree,
+            WrittenIn::new("index.rst", None),
+            &universe(&["intro.rst"]),
+        );
 
         // Then
         assert!(targets.is_empty());
@@ -401,7 +548,11 @@ mod tests {
         }]);
 
         // When
-        let (targets, unmatched) = expand_toctree(&toctree, "guide/index.rst", &universe(&[]));
+        let (targets, unmatched) = expand_toctree(
+            &toctree,
+            WrittenIn::new("guide/index.rst", None),
+            &universe(&[]),
+        );
 
         // Then — `self` needs no entry in the universe; it is the owner.
         assert!(unmatched.is_empty());
@@ -425,7 +576,8 @@ mod tests {
         }]);
 
         // When
-        let (targets, unmatched) = expand_toctree(&toctree, "index.rst", &universe(&[]));
+        let (targets, unmatched) =
+            expand_toctree(&toctree, WrittenIn::new("index.rst", None), &universe(&[]));
 
         // Then — never looked up, so never missing.
         assert!(unmatched.is_empty());
@@ -449,7 +601,8 @@ mod tests {
         let universe = universe(&["api/server.rst", "api/client.rst", "intro.rst"]);
 
         // When
-        let (targets, unmatched) = expand_toctree(&toctree, "index.rst", &universe);
+        let (targets, unmatched) =
+            expand_toctree(&toctree, WrittenIn::new("index.rst", None), &universe);
 
         // Then
         assert!(unmatched.is_empty());
@@ -469,7 +622,8 @@ mod tests {
         let universe = universe(&["guide/index.rst", "guide/setup.rst", "intro.rst"]);
 
         // When
-        let (targets, _) = expand_toctree(&toctree, "guide/index.rst", &universe);
+        let (targets, _) =
+            expand_toctree(&toctree, WrittenIn::new("guide/index.rst", None), &universe);
 
         // Then — matches inside `guide/`, and not the owner or the top level.
         assert_eq!(resolved_paths(&targets), vec!["guide/setup.rst"]);
@@ -486,7 +640,8 @@ mod tests {
         let universe = universe(&["index.rst", "intro.rst", "setup.rst"]);
 
         // When
-        let (targets, unmatched) = expand_toctree(&toctree, "index.rst", &universe);
+        let (targets, unmatched) =
+            expand_toctree(&toctree, WrittenIn::new("index.rst", None), &universe);
 
         // Then — `s*` adds nothing, but it did match.
         assert_eq!(resolved_paths(&targets), vec!["setup.rst", "intro.rst"]);
@@ -502,7 +657,11 @@ mod tests {
         }]);
 
         // When
-        let (targets, unmatched) = expand_toctree(&toctree, "index.rst", &universe(&["intro.rst"]));
+        let (targets, unmatched) = expand_toctree(
+            &toctree,
+            WrittenIn::new("index.rst", None),
+            &universe(&["intro.rst"]),
+        );
 
         // Then
         assert!(targets.is_empty());
@@ -523,7 +682,11 @@ mod tests {
         ]);
 
         // When
-        let (_, unmatched) = expand_toctree(&toctree, "guide/index.rst", &universe(&[]));
+        let (_, unmatched) = expand_toctree(
+            &toctree,
+            WrittenIn::new("guide/index.rst", None),
+            &universe(&[]),
+        );
 
         // Then — each from the source root, with no suffix it was not given
         let resolved: Vec<&str> = unmatched
@@ -547,7 +710,7 @@ mod tests {
         let universe = universe(&["api/client.rst", "api/server.rst", "intro.rst"]);
 
         // When
-        let (targets, _) = expand_toctree(&toctree, "index.rst", &universe);
+        let (targets, _) = expand_toctree(&toctree, WrittenIn::new("index.rst", None), &universe);
 
         // Then — the glob's own matches are reversed too, not just its slot.
         assert_eq!(
@@ -562,7 +725,11 @@ mod tests {
         let toctree = toctree(vec![document("b"), document("a")]);
 
         // When
-        let (targets, _) = expand_toctree(&toctree, "index.rst", &universe(&["a.rst", "b.rst"]));
+        let (targets, _) = expand_toctree(
+            &toctree,
+            WrittenIn::new("index.rst", None),
+            &universe(&["a.rst", "b.rst"]),
+        );
 
         // Then
         assert_eq!(resolved_paths(&targets), vec!["b.rst", "a.rst"]);
@@ -578,7 +745,11 @@ mod tests {
         }]);
 
         // When
-        let (targets, _) = expand_toctree(&toctree, "index.rst", &universe(&["intro.rst"]));
+        let (targets, _) = expand_toctree(
+            &toctree,
+            WrittenIn::new("index.rst", None),
+            &universe(&["intro.rst"]),
+        );
 
         // Then
         assert_eq!(
@@ -597,8 +768,11 @@ mod tests {
         let tree = toctree(vec![document("page.md"), document("/sub/other.rst")]);
 
         // When
-        let (_, unmatched) =
-            expand_toctree(&tree, "index.rst", &universe(&["page.rst", "sub/other.md"]));
+        let (_, unmatched) = expand_toctree(
+            &tree,
+            WrittenIn::new("index.rst", None),
+            &universe(&["page.rst", "sub/other.md"]),
+        );
 
         // Then
         let found: Vec<_> = unmatched
@@ -631,7 +805,11 @@ mod tests {
         ]);
 
         // When
-        let (_, unmatched) = expand_toctree(&tree, "index.rst", &universe(&["page.rst"]));
+        let (_, unmatched) = expand_toctree(
+            &tree,
+            WrittenIn::new("index.rst", None),
+            &universe(&["page.rst"]),
+        );
 
         // Then
         assert_eq!(unmatched.len(), 4);
@@ -644,8 +822,11 @@ mod tests {
         let tree = toctree(vec![glob("sub/*.md")]);
 
         // When
-        let (_, unmatched) =
-            expand_toctree(&tree, "index.rst", &universe(&["sub/b.rst", "sub/a.rst"]));
+        let (_, unmatched) = expand_toctree(
+            &tree,
+            WrittenIn::new("index.rst", None),
+            &universe(&["sub/b.rst", "sub/a.rst"]),
+        );
 
         // Then
         assert_eq!(

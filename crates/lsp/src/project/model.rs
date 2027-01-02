@@ -16,7 +16,7 @@ use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
 use rinx_analyzer::{IndexSettings, duplicate_docname};
-use rinx_ast::{Diagnostic, Domain, ResolvedLanguage, SourceFormat, normalize_path};
+use rinx_ast::{Diagnostic, Domain, ResolvedLanguage, SiteModule, SourceFormat, normalize_path};
 use rinx_entity::{EntitySchema, ImportKey};
 use rinx_index::DomainIndex;
 use rinx_parser::{DefaultRole, ParserConfig};
@@ -106,6 +106,9 @@ pub struct ParseSettings {
     pub jinja: Option<Vec<(String, String)>>,
     /// Above which directory no file that a document names is read.
     pub limit: SourceLimit,
+    /// The module whose files are at the source root, which a path may name, where
+    /// there is a build.
+    pub site_module: SiteModule,
     /// What the document's library declared, whose absence fails the build
     /// — `None` outside a Bazel project, which declares nothing.
     pub declarations: Option<BuildDeclarations>,
@@ -125,6 +128,7 @@ impl Default for ParseSettings {
             parse_data: None,
             jinja: None,
             limit: SourceLimit::SourceRoot,
+            site_module: SiteModule::NoBuild,
             declarations: None,
         }
     }
@@ -583,7 +587,10 @@ impl ProjectModel {
     /// another module, which lies where the build says.
     #[must_use]
     pub fn in_repository<'a>(&self, doc_path: &'a str) -> (PathBuf, &'a str) {
-        let (root, inside) = doc_path.split_at(rinx_ast::repository_root(doc_path).len());
+        let (root, inside) = {
+            let written_in = self.settings.parse.site_module.written_in(doc_path);
+            doc_path.split_at(written_in.repository_root_of(doc_path).len())
+        };
         let file = self.source_path(doc_path);
         let directory = file.ancestors().nth(Path::new(inside).components().count());
         match directory {
@@ -592,6 +599,22 @@ impl ProjectModel {
             }
             _ => (self.source_root.clone(), doc_path),
         }
+    }
+
+    /// The modules that a path may name, each with the directory of its repository:
+    /// those with a document in the project.
+    #[must_use]
+    pub fn modules(&self) -> BTreeMap<String, PathBuf> {
+        let Membership::Listed(listing) = &self.settings.membership else {
+            return BTreeMap::new();
+        };
+        let others = listing.documents.keys().filter_map(|doc_path| {
+            let module = rinx_ast::module_of(doc_path)?;
+            Some((module.to_string(), self.in_repository(doc_path).0))
+        });
+        let own = self.settings.parse.site_module.name();
+        let own = own.map(|module| (module.as_str().to_string(), self.source_root.clone()));
+        others.chain(own).collect()
     }
 
     /// The configuration the server renders this project's documents with,
@@ -984,6 +1007,7 @@ mod tests {
     fn test_in_repository_finds_that_of_another_module() {
         // Given
         let mut model = bazel();
+        model.settings.parse.site_module = SiteModule::Unnamed;
         let Membership::Listed(listing) = &mut model.settings.membership else {
             panic!("a listed project");
         };
@@ -995,12 +1019,31 @@ mod tests {
             model.in_repository("_external/extdocs/guide/a.rst"),
             (PathBuf::from("/cache/external/extdocs+"), "guide/a.rst")
         );
+        let theirs = PathBuf::from("/cache/external/extdocs+");
+        assert_eq!(
+            model.modules(),
+            BTreeMap::from([("extdocs".to_string(), theirs.clone())])
+        );
         for elsewhere in ["guide/a.rst", "_external/a.rst"] {
             assert_eq!(
                 model.in_repository(elsewhere),
                 (model.source_root.clone(), elsewhere)
             );
         }
+
+        // Given no build, and then the name of the module here
+        model.settings.parse.site_module = SiteModule::NoBuild;
+        let doc_path = "_external/extdocs/guide/a.rst";
+        let own = (model.source_root.clone(), doc_path);
+        assert_eq!(model.in_repository(doc_path), own);
+        model.settings.parse.site_module = rinx_ast::ModuleName::new("maindocs").ok().into();
+
+        // When / Then
+        let own = ("maindocs".to_string(), model.source_root.clone());
+        assert_eq!(
+            model.modules(),
+            BTreeMap::from([own, ("extdocs".to_string(), theirs)])
+        );
     }
 
     #[test]

@@ -1,0 +1,10 @@
+{
+  "current_version": "1.0",
+  "versions": {
+    "1.0": {
+      "needs": {
+        "R_1": {"id": "R_1", "type": "req", "title": "IMPORTED-FROM-OWN"}
+      }
+    }
+  }
+}

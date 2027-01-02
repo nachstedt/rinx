@@ -1,0 +1,19 @@
+load("@rinx//:defs.bzl", "rinx_library")
+
+# The pages and files that the documents of the other module name.
+rinx_library(
+    name = "docs",
+    srcs = glob(["**/*.rst"]),
+    visibility = ["//visibility:public"],
+)
+
+exports_files(glob(["*.*"]))
+
+filegroup(
+    name = "read",
+    srcs = glob(
+        ["*.*"],
+        exclude = ["*.rst"],
+    ),
+    visibility = ["//visibility:public"],
+)

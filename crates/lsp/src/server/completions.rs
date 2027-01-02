@@ -2,11 +2,12 @@
 //! answer it, for a document in reStructuredText. [`super::markdown_completions`]
 //! has one in Markdown, but for the lines it holds in an `{eval-rst}`.
 
-use std::path::Path;
+use std::collections::BTreeMap;
+use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
 use lsp_types::{CompletionItem, CompletionList, CompletionResponse, Uri};
-use rinx_ast::{Document, InlineNode, SourceFormat, resolve_from_document};
+use rinx_ast::{Document, InlineNode, ModulePath, SourceFormat, WrittenIn, resolve_from_document};
 use rinx_renderer::ReferenceResolver;
 
 use super::projects::ProjectId;
@@ -19,7 +20,7 @@ use crate::completion::{
 };
 use crate::diagnostics::parse_prefix;
 use crate::position::{char_index_of, to_lsp_position};
-use crate::project::ParseSettings;
+use crate::project::{ParseSettings, ProjectModel};
 use crate::reference_at::reference_at;
 use crate::uri::file_path;
 
@@ -29,11 +30,49 @@ pub(super) const MARKDOWN_TRIGGERS: [&str; 3] = ["{", "(", "#"];
 /// How many names of files one answer holds at most.
 const MOST_FILES: usize = 1000;
 
-/// The files and directories in the directory that the document at `doc_path` in
-/// `repository` names `directory`, sorted, a directory with a `/` behind its
-/// name. None are listed outside of `repository`, nor hidden ones.
-pub(super) fn files_in(repository: &Path, doc_path: &str, directory: &str) -> Vec<String> {
-    let Ok(inside) = resolve_from_document(directory, doc_path) else {
+/// Where the files are that a document of a project may name.
+pub(super) struct NameableFiles {
+    /// The directory with the document's repository, and the document's path in it.
+    own: (PathBuf, String),
+    /// The directory of each module that a path of the document may name.
+    modules: BTreeMap<String, PathBuf>,
+}
+
+impl NameableFiles {
+    /// Of the document named `doc_path` in `model`.
+    pub(super) fn of(model: &ProjectModel, doc_path: &str) -> Self {
+        let (repository, path) = model.in_repository(doc_path);
+        Self {
+            own: (repository, path.to_string()),
+            modules: model.modules(),
+        }
+    }
+
+    /// The files and directories in the directory that the document names
+    /// `directory`, sorted, a directory with a `/` behind its name. None are listed
+    /// outside of a repository, nor hidden ones. Beside the document there are the
+    /// roots of the modules too, `extdocs:/`.
+    pub(super) fn in_directory(&self, directory: &str) -> Vec<String> {
+        if let Some(ModulePath { module, path }) = ModulePath::parse(directory) {
+            return self
+                .modules
+                .get(module)
+                .map(|root| files_in(root, "", &format!("/{path}")))
+                .unwrap_or_default();
+        }
+        let (repository, doc_path) = &self.own;
+        let mut names = files_in(repository, doc_path, directory);
+        if directory.is_empty() {
+            names.extend(self.modules.keys().map(|module| format!("{module}:/")));
+        }
+        names
+    }
+}
+
+/// What [`NameableFiles::in_directory`] lists in one `repository`, for the document
+/// at `doc_path` in it.
+fn files_in(repository: &Path, doc_path: &str, directory: &str) -> Vec<String> {
+    let Ok(inside) = resolve_from_document(directory, WrittenIn::without_build(doc_path)) else {
         return Vec::new();
     };
     if inside.is_absolute() {
@@ -156,8 +195,8 @@ impl ServerState {
         } else if let Some(context) = directive_at(&lines, line_index, cursor) {
             let style = self.completion;
             let project = self.projects.get_mut(&project)?;
-            let (repository, path) = project.model().in_repository(&doc_path);
-            let files = |directory: &str| files_in(&repository, path, directory);
+            let nameable = NameableFiles::of(project.model(), &doc_path);
+            let files = |directory: &str| nameable.in_directory(directory);
             let index = project.project_index();
             let vocabulary = DirectiveVocabulary {
                 domain,
@@ -358,5 +397,24 @@ mod tests {
         assert_eq!(listed("../"), listed("/"));
         assert_eq!(listed("../../"), Vec::<String>::new());
         assert_eq!(listed("none/"), Vec::<String>::new());
+    }
+
+    #[test]
+    fn test_nameable_files_are_those_of_the_modules_too() {
+        // Given
+        let files = [("a/b.md", ""), ("there/img/x.png", ""), ("there/c.txt", "")];
+        let workspace = Workspace::new("nameable_files", &files);
+        let nameable = NameableFiles {
+            own: (workspace.root.join("a"), "b.md".to_string()),
+            modules: BTreeMap::from([("extdocs".to_string(), workspace.root.join("there"))]),
+        };
+        let listed = |directory| nameable.in_directory(directory);
+
+        // When / Then
+        assert_eq!(listed(""), ["b.md", "extdocs:/"]);
+        assert_eq!(listed("/"), ["b.md"]);
+        assert_eq!(listed("extdocs:/"), ["c.txt", "img/"]);
+        assert_eq!(listed("extdocs:/img/"), ["x.png"]);
+        assert_eq!(listed("typo:/"), Vec::<String>::new());
     }
 }

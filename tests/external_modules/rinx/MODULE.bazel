@@ -4,3 +4,7 @@ module(name = "rinx", version = "1.0")
 
 # For `rules/doctest.bzl`, which `defs.bzl` loads.
 bazel_dep(name = "rules_python", version = "2.0.0")
+
+main_module = use_repo_rule("//rules:main_module.bzl", "main_module")
+
+main_module(name = "rinx_main_module")

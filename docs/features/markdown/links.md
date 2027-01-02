@@ -42,7 +42,11 @@ See [](text.md), the [entry page](index.md) or [](../links/hyperlinks.rst).
 ````
 
 The page may be in either format, and in any library of the site. A path that starts with
-`/` is seen from the root of the workspace.
+`/` is seen from the root of the workspace. In a site with the
+{ref}`documentation of another module <external-modules>`, `[](extdocs:/guide.md)` names a page
+of the module `extdocs`. An address of the web has two slashes there, so the two are never
+mixed up. For an address with one, such as `<tel:/12>`, list its scheme
+among [your own](#markdown-url-schemes).
 
 ## Links to headings
 

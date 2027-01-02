@@ -8,7 +8,7 @@
 
 use std::path::{Component, Path};
 
-use rinx_ast::{FragmentedPath, MarkdownTarget};
+use rinx_ast::{FragmentedPath, MarkdownTarget, ModulePath};
 
 /// What applies to the Markdown being read. That of a document changes
 /// nothing.
@@ -72,12 +72,12 @@ impl MarkdownInclusion<'_> {
 }
 
 /// `path`, which starts from `directory`, as named from where `directory` is
-/// named from. One from the source root stays as it is.
+/// named from. One from the source root or that of a module stays as it is.
 ///
 /// MyST-Parser makes even that one relative when `:relative-docs:` is `/`,
 /// which then names no file.
 fn path_from(directory: &str, path: &str) -> String {
-    if path.starts_with('/') {
+    if path.starts_with('/') || ModulePath::parse(path).is_some() {
         return path.to_string();
     }
     let mut parts: Vec<&str> = Vec::new();
@@ -160,6 +160,7 @@ mod tests {
             ("", "pear.png", "pear.png"),
             ("sub", "..", "."),
             ("sub", "/pear.png", "/pear.png"),
+            ("sub", "extdocs:/pear.png", "extdocs:/pear.png"),
         ];
 
         for (directory, path, expected) in cases {

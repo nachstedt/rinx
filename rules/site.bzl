@@ -8,29 +8,28 @@ one to HTML (Phase 3: render) using the rinx worker binary.
 load("//:providers.bzl", "RinxInfo", "RinxInventoryInfo")
 load("//rules:lsp_manifest.bzl", "lsp_file", "lsp_label", "lsp_libraries_in_site")
 load("//rules:pagefind.bzl", "run_pagefind")
-load("//rules:project_path.bzl", "project_root", "project_root_in_site", "refuse_two_versions", "shown_path_args")
+load("//rules:project_path.bzl", "module_of_site", "project_root_in_site", "refuse_two_versions", "shown_path_args", "site_module_args")
 
 def _pagefind_label(search):
     """The default of `_pagefind`: none where it would be downloaded for nothing."""
     return Label("//rules/pagefind") if search else None
 
-def _rename_document(ctx, document, root, root_in_site):
+def _rename_document(ctx, document, path):
     """Gives a document the name it has in this site, which is not its `.ast`'s.
 
-    A library's `.ast` is the same for every site, so it names a document as a
-    site of the main repository does. Only one of another repository, whose own
-    pages have no prefix while those of the main one do, renames them.
+    A library's `.ast` is the same for every site, so it names a file, and reads
+    `extdocs:/guide`, as a site of the main repository does. One of another
+    repository, which has its own files at the root, renames every document.
 
     Args:
       ctx: the site's context.
       document: a struct as `RinxInfo.documents` has them.
-      root: where the document's repository is in the `.ast`.
-      root_in_site: where it is in this site.
+      path: its path in this site.
 
     Returns:
       The renamed `.ast` and sidecar of embedded images.
     """
-    out = ctx.label.name + "_documents/" + root_in_site + document.path
+    out = ctx.label.name + "_documents/" + path
     ast = ctx.actions.declare_file(out + ".ast")
     embeds = ctx.actions.declare_file(out + ".embeds.json")
     args = ctx.actions.args()
@@ -39,8 +38,7 @@ def _rename_document(ctx, document, root, root_in_site):
     args.add("--embeds", document.embeds)
     args.add("--output", ast)
     args.add("--embeds-output", embeds)
-    args.add("--from-root", root)
-    args.add("--to-root", root_in_site)
+    args.add_all(site_module_args(module_of_site(ctx.label)))
     ctx.actions.run(
         executable = ctx.executable._worker,
         arguments = [args],
@@ -66,12 +64,12 @@ def _documents_in_site(ctx, root_of):
     documents = depset(transitive = [dep[RinxInfo].documents for dep in ctx.attr.deps]).to_list()
     placed = []
     for document in documents:
-        root, root_in_site = project_root(document.project), root_of(document.project)
+        path = root_of(document.project) + document.path
         ast, embeds = document.ast, document.embeds
-        if root != root_in_site:
-            ast, embeds = _rename_document(ctx, document, root, root_in_site)
+        if ctx.label.repo_name:
+            ast, embeds = _rename_document(ctx, document, path)
         placed.append(struct(
-            path = root_in_site + document.path,
+            path = path,
             ast = ast,
             embeds = embeds,
             diagrams = document.diagrams,
@@ -684,6 +682,7 @@ mkdir -p "$OUT"
         version = 3,
         site = struct(
             label = lsp_label(ctx.label),
+            module = module_of_site(ctx.label) or None,
             config = lsp_file(config_file),
             template = lsp_file(template_file),
             css = lsp_file(css_file),

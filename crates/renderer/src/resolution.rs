@@ -24,7 +24,7 @@ mod markdown_link;
 mod option;
 
 pub(crate) use any::{AnyHit, AnyResolution, AnyResolver};
-pub(crate) use document::resolve_document;
+pub(crate) use document::{resolve_document, unless_path_fault};
 pub(crate) use domain_object::{DomainObjectResolution, DomainObjectResolver};
 pub(crate) use entity::{EntityResolution, EntityResolver};
 pub(crate) use external::{

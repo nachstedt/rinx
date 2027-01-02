@@ -35,10 +35,11 @@
 
 use std::cell::RefCell;
 use std::collections::{BTreeMap, BTreeSet};
+use std::fmt::Write as _;
 use std::io::ErrorKind;
 use std::path::{Path, PathBuf};
 
-use rinx_ast::AboveSourceRoot;
+use rinx_ast::{ModulePath, RefusedPath, SiteModule, unknown_module_message};
 use rinx_parser::{LoadedFile, ParseFileLoader};
 
 use crate::documents::DocumentStore;
@@ -137,6 +138,8 @@ pub struct WorkspaceFiles<'a> {
     limit: SourceLimit,
     open: &'a DocumentStore,
     declared: Option<&'a DeclaredReads>,
+    /// The module whose files are at the source root.
+    site_module: &'a SiteModule,
     reads: RefCell<FileReads>,
 }
 
@@ -156,6 +159,7 @@ impl<'a> WorkspaceFiles<'a> {
             limit: SourceLimit::SourceRoot,
             open,
             declared: None,
+            site_module: &SiteModule::NoBuild,
             reads: RefCell::default(),
         }
     }
@@ -173,6 +177,15 @@ impl<'a> WorkspaceFiles<'a> {
     pub fn limited_to(self, limit: &SourceLimit) -> Self {
         let limit = limit.clone();
         Self { limit, ..self }
+    }
+
+    /// This loader, in a project with the files of `site_module` at its root.
+    #[must_use]
+    pub fn in_site_of(self, site_module: &'a SiteModule) -> Self {
+        Self {
+            site_module,
+            ..self
+        }
     }
 
     /// Everything this loader was asked for.
@@ -212,7 +225,7 @@ impl WorkspaceFiles<'_> {
             Some(declared) => declared.workspace_path_of(&anchor),
             None => anchor,
         };
-        if path.starts_with('/') {
+        if path.starts_with('/') || ModulePath::parse(path).is_some() {
             let Some(root) = &self.source_root else {
                 return Err(format!(
                     "cannot read '{path}': the document belongs to no project, so it has no source root"
@@ -231,10 +244,25 @@ impl WorkspaceFiles<'_> {
         Ok((from.to_path_buf(), anchor.to_string_lossy().into_owned()))
     }
 
+    /// The module that `path`, written in the file `relative_to`, names and that the
+    /// library declares no file of.
+    fn unknown_module<'p>(&self, path: &'p str, relative_to: Option<&str>) -> Option<&'p str> {
+        let root = self.source_root.as_deref()?;
+        let (_, written_in) = self.start_of(path, relative_to).ok()?;
+        self.site_module
+            .written_in(&written_in)
+            .unknown_module(path, |module| {
+                let directory = root.join(rinx_ast::module_root(module));
+                self.declared
+                    .is_some_and(|declared| reads_at_or_under(&declared.declared, &directory))
+            })
+    }
+
     /// Where `path`, written in the file `relative_to`, leads.
     fn locate(&self, path: &str, relative_to: Option<&str>) -> Result<Located, String> {
         let (from, written_in) = self.start_of(path, relative_to)?;
-        let resolved = match rinx_ast::resolve_from_document(path, &written_in) {
+        let written_in = self.site_module.written_in(&written_in);
+        let resolved = match rinx_ast::resolve_from_document(path, written_in) {
             Ok(resolved) => {
                 let resolved = from.join(resolved);
                 // A schema may lie above the limit, and name its neighbours.
@@ -242,10 +270,13 @@ impl WorkspaceFiles<'_> {
                 let is_above = limit.is_some_and(|limit| !resolved.starts_with(limit));
                 if self.declared.is_none() && is_above {
                     self.reads.borrow_mut().refused.insert(resolved.clone());
-                    let above = AboveSourceRoot::named_from_above(resolved);
+                    let above = RefusedPath::named_from_above(resolved);
                     return Err(format!("cannot read {above}"));
                 }
                 resolved
+            }
+            Err(refused) if !refused.is_above_source_root() => {
+                return Err(format!("cannot read {refused}"));
             }
             // From the source root, a path may still stay below the limit.
             Err(above) => self.limit.file_at(above.path(), &from).ok_or_else(|| {
@@ -275,12 +306,23 @@ impl ParseFileLoader for WorkspaceFiles<'_> {
             written: resolved,
             location,
         } = self.locate(path, relative_to)?;
-        let written = resolved.to_string_lossy();
+        // One in a module is called as its author does.
+        let written = match ModulePath::parse(path) {
+            Some(_) => path.into(),
+            None => resolved.to_string_lossy(),
+        };
         let Some(location) = location else {
-            let message = format!(
+            let mut message = format!(
                 "cannot read '{written}': it is not in the library's parse_data attribute, so it \
                  does not reach the build's parse action"
             );
+            if let Some(module) = self.unknown_module(path, relative_to) {
+                let _ = write!(
+                    message,
+                    "; {}",
+                    unknown_module_message(module, "parse_data")
+                );
+            }
             self.reads.borrow_mut().paths.insert(resolved);
             return Err(message);
         };
@@ -333,6 +375,7 @@ impl ParseFileLoader for WorkspaceFiles<'_> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use rinx_ast::ModuleName;
 
     /// A scratch directory holding `files`.
     fn temp_directory(name: &str, files: &[(&str, &str)]) -> PathBuf {
@@ -507,6 +550,7 @@ mod tests {
         let open = DocumentStore::default();
         let files =
             WorkspaceFiles::for_document(&repository.join("guide/a.rst"), Some(&root), &open)
+                .in_site_of(&SiteModule::Unnamed)
                 .restricted_to(Some(&declared));
 
         // When / Then
@@ -519,6 +563,42 @@ mod tests {
             let error = files.load(path, None).err().expect(path);
             assert!(error.contains("above the source root"), "{error}");
         }
+    }
+
+    #[test]
+    fn test_a_path_into_another_module_is_followed_to_its_repository() {
+        // Given
+        let files = [("external/extdocs+/a.rst", "theirs"), ("index.rst", "")];
+        let root = temp_directory("into_a_module", &files);
+        let in_site = root.join("_external/extdocs/a.rst");
+        let location = root.join("external/extdocs+/a.rst");
+        let declared = DeclaredReads::new(
+            BTreeSet::from([in_site.clone()]),
+            BTreeMap::from([(in_site, location.clone())]),
+        );
+        let (open, own) = (
+            DocumentStore::default(),
+            SiteModule::from(ModuleName::new("maindocs").ok()),
+        );
+        let files = WorkspaceFiles::for_document(&root.join("index.rst"), Some(&root), &open)
+            .in_site_of(&own)
+            .restricted_to(Some(&declared));
+        let refused = |path: &str| files.load(path, None).err().expect(path);
+
+        // When
+        let loaded = files.load("extdocs:/a.rst", None).unwrap();
+
+        // Then
+        assert_eq!(loaded.text, "theirs");
+        assert_eq!(loaded.id, location.to_string_lossy());
+        let undeclared = refused("extdocs:/b.rst");
+        assert!(undeclared.starts_with("cannot read 'extdocs:/b.rst': it is not in"));
+        assert!(
+            !undeclared.contains("no parse_data of a module"),
+            "{undeclared}"
+        );
+        assert!(refused("typo:/a.rst").contains("no parse_data of a module 'typo'"));
+        assert!(refused("/external/extdocs+/a.rst").ends_with("write 'extdocs:/a.rst'"));
     }
 
     #[test]

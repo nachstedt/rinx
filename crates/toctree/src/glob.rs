@@ -6,14 +6,14 @@
 //! On top of it, [`matching_documents`] excludes the document the toctree is
 //! written in, as Sphinx does.
 
-use rinx_ast::{SourceFormat, repository_root};
+use rinx_ast::{SourceFormat, WrittenIn};
 
 use crate::pattern::SphinxPattern;
 
-/// Every document in `universe` that `pattern` matches, excluding `owner`, in
-/// the order of their docnames.
+/// Every document in `universe` that `pattern` matches, excluding the one it is
+/// `written_in`, in the order of their docnames.
 ///
-/// `universe` and `owner` are document paths, `pattern` a normalized one from
+/// `universe` has document paths, `pattern` a normalized one from
 /// the source root. An author writes a pattern against docnames: `api/*`
 /// matches `api/client.rst`. One ending in a format's suffix matches whole
 /// paths too, as a plain entry may be written with its suffix: `api/*.md`
@@ -30,15 +30,16 @@ use crate::pattern::SphinxPattern;
 pub fn matching_documents<'a>(
     pattern: &str,
     universe: impl IntoIterator<Item = &'a str>,
-    owner: &str,
+    written_in: WrittenIn<'_>,
 ) -> Vec<&'a str> {
     let matcher = SphinxPattern::new(pattern);
-    let repository = repository_root(pattern);
+    let repository = written_in.repository_root_of(pattern);
     let names_a_format = SourceFormat::of_path(pattern).is_some();
 
     let mut hits: Vec<&str> = universe
         .into_iter()
-        .filter(|path| *path != owner && repository_root(path) == repository)
+        .filter(|path| *path != written_in.doc_path())
+        .filter(|path| written_in.repository_root_of(path) == repository)
         .filter(|path| {
             matcher.is_match(SourceFormat::docname(path))
                 || (names_a_format && matcher.is_match(path))
@@ -63,14 +64,15 @@ mod tests {
     ];
 
     fn matches(pattern: &str) -> Vec<&'static str> {
-        matching_documents(pattern, UNIVERSE, "index.rst")
+        matching_documents(pattern, UNIVERSE, WrittenIn::new("index.rst", None))
     }
 
     #[test]
     fn test_a_pattern_matches_no_document_of_another_repository() {
         // Given
         let universe = ["a.rst", "_external/b/a.rst", "_external/c/a.rst"];
-        let matched = |pattern| matching_documents(pattern, universe, "index.rst");
+        let matched =
+            |pattern| matching_documents(pattern, universe, WrittenIn::new("index.rst", None));
 
         // When / Then
         assert_eq!(matched("**"), ["a.rst"]);
@@ -103,7 +105,7 @@ mod tests {
     #[test]
     fn test_question_mark_matches_one_character() {
         // Given / When
-        let matched = matching_documents("intr?", UNIVERSE, "index.rst");
+        let matched = matching_documents("intr?", UNIVERSE, WrittenIn::new("index.rst", None));
 
         // Then
         assert_eq!(matched, vec!["intro.rst"]);
@@ -112,7 +114,7 @@ mod tests {
     #[test]
     fn test_character_class_matches_one_of_its_members() {
         // Given / When
-        let matched = matching_documents("api/[cs]*", UNIVERSE, "index.rst");
+        let matched = matching_documents("api/[cs]*", UNIVERSE, WrittenIn::new("index.rst", None));
 
         // Then
         assert_eq!(matched, vec!["api/client.rst", "api/server.rst"]);
@@ -124,7 +126,7 @@ mod tests {
         let universe = ["b/two.rst", "b/one.rst", "b/three.rst"];
 
         // When
-        let matched = matching_documents("b/*", universe, "index.rst");
+        let matched = matching_documents("b/*", universe, WrittenIn::new("index.rst", None));
 
         // Then — expansion order decides nav order and section numbers, so it
         // must not depend on indexing order.
@@ -137,7 +139,7 @@ mod tests {
         let universe = ["index.rst", "intro.rst"];
 
         // When
-        let matched = matching_documents("*", universe, "index.rst");
+        let matched = matching_documents("*", universe, WrittenIn::new("index.rst", None));
 
         // Then — a document must not list itself, which would be a cycle.
         assert_eq!(matched, vec!["intro.rst"]);
@@ -150,7 +152,7 @@ mod tests {
         let universe = ["ab.rst", "ac.rst", "a{b,c}.rst"];
 
         // When
-        let matched = matching_documents("a{b,c}", universe, "index.rst");
+        let matched = matching_documents("a{b,c}", universe, WrittenIn::new("index.rst", None));
 
         // Then
         assert_eq!(matched, vec!["a{b,c}.rst"]);
@@ -171,7 +173,7 @@ mod tests {
         let matched = matching_documents(
             "api/[unclosed",
             ["api/[unclosed.rst", "api/u.rst"],
-            "index.rst",
+            WrittenIn::new("index.rst", None),
         );
 
         // Then
@@ -181,7 +183,7 @@ mod tests {
     #[test]
     fn test_double_star_matches_inside_a_component() {
         // Given — `globset` refuses this pattern; Sphinx reads `**` as `.*`.
-        let matched = matching_documents("api**", UNIVERSE, "index.rst");
+        let matched = matching_documents("api**", UNIVERSE, WrittenIn::new("index.rst", None));
 
         // Then
         assert_eq!(
@@ -197,7 +199,7 @@ mod tests {
         let universe = ["a-b.rst", "a.rst"];
 
         // When
-        let matched = matching_documents("*", universe, "index.rst");
+        let matched = matching_documents("*", universe, WrittenIn::new("index.rst", None));
 
         // Then
         assert_eq!(matched, vec!["a.rst", "a-b.rst"]);
@@ -209,7 +211,7 @@ mod tests {
         let universe = ["a-b.rst", "a.md", "b.md", "a-c.md"];
 
         // When
-        let matched = matching_documents("*", universe, "index.rst");
+        let matched = matching_documents("*", universe, WrittenIn::new("index.rst", None));
 
         // Then
         assert_eq!(matched, vec!["a.md", "a-b.rst", "a-c.md", "b.md"]);
@@ -221,8 +223,9 @@ mod tests {
         let universe = ["api/client.rst", "api/server.md"];
 
         // When
-        let restructured = matching_documents("api/*.rst", universe, "index.rst");
-        let markdown = matching_documents("api/*.md", universe, "index.rst");
+        let restructured =
+            matching_documents("api/*.rst", universe, WrittenIn::new("index.rst", None));
+        let markdown = matching_documents("api/*.md", universe, WrittenIn::new("index.rst", None));
 
         // Then
         assert_eq!(restructured, vec!["api/client.rst"]);
@@ -235,10 +238,12 @@ mod tests {
         let universe = ["api/client.rst", "api/word.md"];
 
         // When
-        let matched = matching_documents("api/*[td]", universe, "index.rst");
+        let matched = matching_documents("api/*[td]", universe, WrittenIn::new("index.rst", None));
 
         // Then
         assert_eq!(matched, vec!["api/client.rst", "api/word.md"]);
-        assert!(matching_documents("api/*.*", universe, "index.rst").is_empty());
+        assert!(
+            matching_documents("api/*.*", universe, WrittenIn::new("index.rst", None)).is_empty()
+        );
     }
 }

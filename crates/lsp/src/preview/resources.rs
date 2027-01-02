@@ -9,7 +9,7 @@ use std::io;
 use std::path::{Path, PathBuf};
 use std::time::SystemTime;
 
-use rinx_ast::{AboveSourceRoot, Document};
+use rinx_ast::{Document, RefusedPath};
 use rinx_renderer::{EmbeddedAssets, ImageLocator, image_data_uri, image_media_type};
 
 use crate::project::{BundledFiles, SourceLimit};
@@ -97,7 +97,7 @@ impl ImageFiles<'_> {
     pub(crate) fn embedded_assets(&self, document: &Document) -> EmbeddedAssets {
         let mut assets = EmbeddedAssets::new();
         for path in rinx_analyzer::embedded_image_paths(document) {
-            let path = path.unwrap_or_else(AboveSourceRoot::into_path);
+            let path = path.unwrap_or_else(RefusedPath::into_path);
             let available = self
                 .bundled
                 .is_none_or(|bundled| bundled.images.contains(&path));
